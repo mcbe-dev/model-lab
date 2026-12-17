@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moss Mage BP",
+    "description": "A woodland caster with a golden charge",
+    "uuid": "cd0c0e1d-9f70-4633-839e-b9ed4046155d",
+    "version": [
+      1,
+      1,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "be9dae2a-2b2e-425a-8a1b-eec1230abbb3",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "uuid": "3717b83f-0d1e-4151-8595-9d05b7bc4e71",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1d22c718-325b-45b4-8ea7-1ea29f41f8cc",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

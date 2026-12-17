@@ -1,0 +1,71 @@
+# Moss Mage
+
+A four-footed woodland monster casts spells through a floating yellow TNT orb. The crooked violet hat, gold star eyes and turquoise scarf make the caster easy to spot among trees. The orb stays with the mage and never destroys terrain.
+
+![Textured Moss Mage](previews/moss_mage-3d.png)
+
+[Bedrock add-on](moss_mage.mcaddon) · [Editable Blockbench model](moss_mage.bbmodel) · [Resource pack](RP/) · [Behavior pack](BP/)
+
+## Try it
+
+Import the add-on, enable both packs in a test world and summon the mage with commands enabled. The manifests target Bedrock 1.21.90 with @minecraft/server 2.0.0.
+
+~~~mcfunction
+/summon modelling:moss_mage ~ ~ ~5
+~~~
+
+Use Survival or Adventure within 12 blocks. The mage starts with 28 health and cycles through attack, defense, attack and healing. Damage it before the fourth cast to see healing. At full health it attacks instead. A wall or a move out of range before impact interrupts damage. The model is 2.25 blocks tall including the hat, with a 0.85 × 2 block collision box.
+
+## Spells
+
+| Attack | Defense | Healing |
+| --- | --- | --- |
+| ![Fire bolt](previews/moss_mage-attack.gif) | ![Three-way summon](previews/moss_mage-defense.gif) | ![Rising crosses](previews/moss_mage-healing.gif) |
+| 5 points of magic damage | Resistance II for 5 seconds | Restore up to 6 health |
+
+Attack and healing take effect at tick 16. The bolt shows the casting direction. The [server script](BP/scripts/main.js) checks the target and line of sight independently of the animated bolt.
+
+### Three-way defense
+
+![Summon, guarded idle, guarded attack and release](previews/moss_mage-defense_cycle.gif)
+
+The front shield and two rear shields face outward at 120° intervals. Resistance II applies in every direction from 1.0 to 6.0 seconds. The three shields are visual indicators of damage reduction. They have no projectile collision.
+
+| Time from cast | Clip | Motion |
+| --- | --- | --- |
+| 0–2 s | `defense` | All three shields grow in place from their own centers. |
+| 2–4 s | `defense_idle` | The shields orbit the mage once every two seconds, facing outward and staying 120° apart. |
+| 4–6 s | `defense_attack` | The formation expands as the bolt fires. Without a visible target, guarded idle continues. |
+| 6–6.8 s | `defense_end` | Resistance ends. All three shields shrink to their centers together. |
+
+| Guarded idle | Guarded attack | Release |
+| --- | --- | --- |
+| ![Guarded idle](previews/moss_mage-defense_idle.gif) | ![Guarded attack](previews/moss_mage-defense_attack.gif) | ![Shield release](previews/moss_mage-defense_end.gif) |
+
+[Ward keyframes](wards.mjs) use a common resting pose at clip boundaries. The GIFs repeat for review. Only guarded idle loops during the defense sequence in game.
+
+| Idle | Walking |
+| --- | --- |
+| ![Orb bob](previews/moss_mage-idle.gif) | ![Diagonal steps](previews/moss_mage-walk.gif) |
+
+## Views
+
+| Front | Back | Left |
+| --- | --- | --- |
+| ![Front](previews/moss_mage-front.png) | ![Back](previews/moss_mage-back.png) | ![Left](previews/moss_mage-left.png) |
+| Right | Top | Bottom |
+| ![Right](previews/moss_mage-right.png) | ![Top](previews/moss_mage-top.png) | ![Bottom](previews/moss_mage-bottom.png) |
+
+| [128 × 96 atlas](RP/textures/entity/moss_mage.png) | [16 × 16 pack icon](moss_mage.png) |
+| --- | --- |
+| ![Enlarged texture](previews/moss_mage-texture.png) | ![Enlarged icon](previews/moss_mage-icon.png) |
+
+## Pixel art
+
+[paint.mjs](paint.mjs) holds the material palettes, pixel patterns and separate icon. The hat casts a shadow over the moss, the scarf shades the robe and short highlights pick out the gold fittings. The orb keeps a finer grid so the TNT lettering stays legible. The [Mojang samples](https://github.com/Mojang/bedrock-samples/tree/main/resource_pack/textures) supplied color references for cloth, moss and paper. The pack contains original artwork.
+
+## Rebuild and verify
+
+Run `npm ci`, `npm run build` and `npm test` here with Node.js 22 or later. [build.mjs](build.mjs) regenerates the model, packs and archive. Preserve manual Blockbench changes separately before rebuilding. Each paw has its own moss pattern. Repeated spell pieces share UVs. The small orb uses negative inflation to fit the lettering.
+
+The saved model passed Blockbench validation. Offline checks cover embedded texture bytes, pack contents, animation references, sampled bounds, GIF decoding and timing, and simulated casts. The previews use an offline renderer. In-game loading, targeting, timing and graphics remain unverified.

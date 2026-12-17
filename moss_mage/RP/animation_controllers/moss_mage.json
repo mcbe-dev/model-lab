@@ -1,0 +1,185 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.moss_mage": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "defense": {
+          "animations": [
+            "defense"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "healing": {
+          "animations": [
+            "healing"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "defense_idle": {
+          "animations": [
+            "defense_idle"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "defense_attack": {
+          "animations": [
+            "defense_attack"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_end": "q.property('modelling:spell') == 6"
+            }
+          ]
+        },
+        "defense_end": {
+          "animations": [
+            "defense_end"
+          ],
+          "transitions": [
+            {
+              "idle": "q.property('modelling:spell') == 0"
+            },
+            {
+              "attack": "q.property('modelling:spell') == 1"
+            },
+            {
+              "defense": "q.property('modelling:spell') == 2"
+            },
+            {
+              "healing": "q.property('modelling:spell') == 3"
+            },
+            {
+              "defense_idle": "q.property('modelling:spell') == 4"
+            },
+            {
+              "defense_attack": "q.property('modelling:spell') == 5"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

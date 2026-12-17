@@ -1,3 +1,4 @@
+import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -34,12 +35,11 @@ function tile(u,v,n,kind){
     c=edge===1?'10091b':gem[['2464','3575','6423','5312'][y-2][x-2]]
    }
    if(kind==='orb')c=gem[edge===0?(x+y<5?3:1):x===1&&y===1?7:x+y<5?6:edge===2?5:4]
-   if(kind==='spark')c=gem[f%2?6:4]
    pixel(atlas,ox+x,oy+y,c)
   }
  }
 }
-tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon');tile(0,50,5,'orb');tile(26,50,1,'spark')
+tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon');tile(0,50,5,'orb')
 
 const icon=img(16)
 const rows=['................','..xxx......xxx..','..xPx......xpx..','..xxx######xxx..','...#bbbbbbbb#...','...#bPPppPPb#...','...#bPpvvpPb#...','...#bpvxxvpb#...','...#bpvxxvpb#...','...#bPpvvpPb#...','...#bPPppPPb#...','...#bbbbbbbb#...','..xxx######xxx..','..xpx......xPx..','..xxx......xxx..','................']
@@ -71,10 +71,8 @@ for(let axis=0;axis<3;axis++){
 for(let y=50;y<60;y++)for(let x=31;x<51;x++){
  pixel(atlas,x,y,gem[(x+y)%7===0?7:(y<54||x%5===1?5:4)])
 }
-for(let i=0;i<8;i++)cube('mote_'+i,[0,18,0],1,[26,50])
 const png=PNG.sync.write(atlas)
 save('RP/textures/entity/'+id+'.png',png)
-json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:64,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 const animations={},clips=[]
 const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
 function clip(type,length,loop){
@@ -91,6 +89,8 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
+const particle_effects=installDust({bones,elements,groups,clips,animations,uuid,json,save})
+json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:64,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:64,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 
@@ -113,7 +113,7 @@ json('RP/render_controllers/'+id+'.json',{format_version:'1.8.0',render_controll
  geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default'],part_visibility:[{bolt:'!('+dead+')'}]
 }}})
 json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
- identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
+ identifier:ns,particle_effects,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
  animations:{...Object.fromEntries(clips.map(c=>[c.name.split('.').at(-1),c.name])),state:ctl,flinch},
  scripts:{animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
 }}})
@@ -130,7 +130,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,1,0],pack={}
+const version=[1,2,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})
@@ -139,3 +139,6 @@ for(const p of ['BP','RP']){
  for(const f of fs.readdirSync(p,{recursive:true}))if(fs.statSync(p+'/'+f).isFile())pack[p+'/'+f.replaceAll('\\','/')]=fs.readFileSync(p+'/'+f)
 }
 save('./void_watcher.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
+
+const editorFiles=[id+'.bbmodel',...Object.keys(pack).filter(p=>p.startsWith('RP/particles/')||p.startsWith('RP/textures/particle/'))]
+save('./void_watcher-blockbench.zip',zipSync(Object.fromEntries(editorFiles.map(p=>[p,fs.readFileSync(p)])),{mtime:new Date(2025,0,1)}))

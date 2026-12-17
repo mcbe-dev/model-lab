@@ -1,6 +1,6 @@
 {
   "name": "void_watcher",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Void Watcher Bedrock model and animation tools",
   "scripts": {
     "test": "node check.mjs",
@@ -13,5 +13,11 @@
     "omggif": "^1.0.10",
     "pngjs": "^7.0.0"
   },
-  "private": true
+  "private": true,
+  "devDependencies": {
+    "wintersky": "^1.4.0"
+  },
+  "overrides": {
+    "molangjs": "1.6.6"
+  }
 }

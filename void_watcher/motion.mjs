@@ -37,17 +37,4 @@ export function animate(clip,moons){
  attack('bolt','position',[[0,[0,0,-11]],[.45,[0,-1,-11]],[1,[0,-1,-14]],[1.7,[0,0,-17]],[1.95,[0,0,-18]],[2.05,[0,0,-24]],[2.35,[0,-2,-46]],[2.45,[0,-2,-52]],[2.8,[0,0,-11]]])
  scale(attack,'bolt',[[0,0],[.45,0],[.55,.12],[.85,.37],[1.2,.78],[1.55,1.22],[1.8,1.58],[1.95,1.75],[2.05,1.55],[2.35,1.15],[2.45,0],[2.8,0]])
  attack('bolt','rotation',[[0,zero],[.45,zero],[1.95,[35,45,225]],[2.45,[115,135,450]],[2.8,zero]])
- for(let i=0;i<8;i++){
-  const b='mote_'+i,a=i*Math.PI/4
-  const point=(r,ang,z)=>[r*Math.cos(ang),r*Math.sin(ang),z]
-  const path=wave(t=>point(20+1.5*Math.cos(t*2+a),a+t,-5+5*Math.cos(t+a)))
-  const size=.65+.35*Math.sin(2*a)
-  idle(b,'position',path)
-  idle(b,'scale',wave(t=>Array(3).fill(.65+.35*Math.sin(3*t+2*a))))
-  const spiral=Array.from({length:10},(_,j)=>[(15+j*20)/100,point(20-j*1.5,a+.2+j*.53,-6-j*1.55)])
-  attack(b,'position',[path[0],...spiral,[2.3,point(20,a+5,-26-i%3*3)],[2.45,point(21,a+5,-30)],[2.55,path[0][1]],[2.8,path[0][1]]])
-  scale(attack,b,[[0,size],[1.7,1.4],[1.95,.6],[2.1,1.65],[2.45,0],[2.55,0],[2.8,size]])
-  death(b,'position',[path[0],[.25,point(16,a+.6,-6)],[.5,point(3,a+1.3,-4)],[.75,point(19,a+1.45,-7)],[.95,point(25,a+1.5,-8)]])
-  scale(death,b,[[0,size],[.35,1.4],[.5,2.6],[.65,2],[.8,1.2],[.95,0]])
- }
 }

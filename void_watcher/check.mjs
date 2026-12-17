@@ -1,3 +1,4 @@
+import {simulate} from './dust-preview.mjs'
 import {composite,single,route,hits,duration} from './playback.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -22,7 +23,7 @@ for(const [file,bytes] of Object.entries(pack)){
  if(file.endsWith('.json'))read(file)
 }
 assert.equal(read('BP/manifest.json').dependencies[0].uuid,read('RP/manifest.json').header.uuid)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,m.elements.length)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,m.elements.filter(e=>e.type==="cube").length)
 for(const bone of g.bones)for(const [index,cube] of bone.cubes.entries()){
  const group=m.outliner.find(x=>x.name===bone.name),e=m.elements.find(el=>el.uuid===group.children[index])
  const {origin:[x,y,z],size:[w,h,d],uv:[u,v]}=cube
@@ -85,7 +86,7 @@ for(const b of Object.values(single('death',.95)))assert.equal(b.scale[0],0)
 let boundaries=0,maxStep=0,maxTurn=0
 function compare(a,b,epsilon=false){
  for(const name of Object.keys(a)){
-  if(name==='bolt'||name.startsWith('mote_')&&!epsilon)continue
+  if(name==='bolt')continue
   for(const key of ['position','rotation','scale']){
    const delta=Math.hypot(...a[name][key].map((x,i)=>x-b[name][key][i]))
    assert(Number.isFinite(delta))
@@ -121,3 +122,40 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.position,[0,0,0])
   assert.deepEqual(b.rotation,[0,0,0])
 }
+const editor=unzipSync(fs.readFileSync('void_watcher-blockbench.zip'))
+assert.deepEqual(Buffer.from(editor['void_watcher.bbmodel']),fs.readFileSync('void_watcher.bbmodel'))
+assert.equal(g.bones.length,6)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,9)
+const core=g.bones.find(b=>b.name==='core')
+const aliases=new Set()
+let events=0
+for(const animation of m.animations){
+ const exported=clips[animation.name]
+ assert(!Object.keys(exported.bones).some(b=>b.startsWith('mote_')))
+ const keys=animation.animators.effects.keyframes
+ assert.equal(keys.length,Object.keys(exported.particle_effects).length)
+ for(const {channel,time,data_points:[{locator,effect,file}]} of keys){
+  assert.equal(channel,'particle')
+  assert(time>=0&&time<animation.length)
+  assert.deepEqual(exported.particle_effects[time.toFixed(2)],{locator,effect})
+  const loc=m.elements.find(e=>e.name===locator&&e.type==='locator')
+  assert(m.outliner.find(b=>b.name==='core').children.includes(loc.uuid))
+  assert.deepEqual(loc.position,core.locators[locator])
+  const {description,components}=read(file).particle_effect
+  assert.equal(description.identifier,client.particle_effects[effect])
+  for(const p of [file,'RP/'+description.basic_render_parameters.texture+'.png']){
+   assert.deepEqual(Buffer.from(pack[p]),fs.readFileSync(p))
+   assert.deepEqual(Buffer.from(editor[p]),fs.readFileSync(p))
+  }
+  const frames=simulate(effect,events++)
+  assert.equal(frames[0].length,components['minecraft:emitter_rate_instant'].num_particles)
+  assert(frames.length>1&&frames.length<20)
+  const radius=row=>row.reduce((sum,p)=>sum+Math.hypot(...p.xyz),0)/row.length
+  assert.equal(radius(frames.at(-1))<radius(frames[0]),effect==='dust_focus')
+  assert(frames.flat().every(p=>p.half>0&&p.alpha>=0&&p.alpha<=1))
+  assert(frames.at(-1)[0].alpha<frames[0][0].alpha)
+  aliases.add(effect)
+ }
+}
+assert.equal(aliases.size,5)
+console.log('PASS',events,'particle keyframes, two locators, five Wintersky simulations and editor archive')

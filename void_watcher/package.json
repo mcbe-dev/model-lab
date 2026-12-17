@@ -3,13 +3,14 @@
   "version": "1.3.0",
   "description": "Void Watcher Bedrock model and animation tools",
   "scripts": {
-    "test": "node check.mjs",
+    "test": "node check-billboard.mjs && node check.mjs",
     "build": "node build.mjs && node render.mjs"
   },
   "type": "commonjs",
   "dependencies": {
     "fflate": "^0.8.4",
     "gifenc": "^1.0.3",
+    "molangjs": "1.6.6",
     "omggif": "^1.0.10",
     "pngjs": "^7.0.0"
   },

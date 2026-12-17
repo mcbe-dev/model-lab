@@ -1,8 +1,9 @@
 import fs from 'node:fs'
 import {clips,route,hits,frame} from './playback.mjs'
 
-// Offline position and tint preview only. Bedrock supplies its own sprites,
-// block lighting, collisions and random lifetime. No vanilla assets are bundled.
+import {vanillaDust} from './vanilla-source.mjs'
+const {emit,draw}=await vanillaDust()
+export const drawDust=draw
 const model=JSON.parse(fs.readFileSync('RP/models/entity/void_watcher.geo.json'))['minecraft:geometry'][0]
 const locators=model.bones.find(b=>b.name==='core').locators
 const batches=new Map()
@@ -20,10 +21,8 @@ function emissions(type){
    ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
    ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
    const xyz=[x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z].map((v,i)=>v+pose.position[i])
-   const rgb=Array.from(fx.pre_effect_script.matchAll(/= ([\d.]+)/g),m=>Math.round(Number(m[1])*255))
-   const seed=Math.round(Number(key)*20)+name.length
-   const life=1.44/(.2+.8*((seed*37)%101)/101)
-   events.push({xyz,rgb,at,life,half:1.2+1.2*((seed*41)%103)/103})
+   const seed=(Math.round(Number(key)*1000)+name.length*3571)*2654435761
+   events.push({at,particle:emit(xyz,fx.pre_effect_script,seed)})
   }
  }
  if(type==='sequence'){
@@ -36,27 +35,9 @@ function emissions(type){
 }
 export function dustAt(type,t){
  const particles=[]
- for(const {xyz:[x,y,z],rgb,at,life,half} of emissions(type)){
-  const age=t-at
-  if(age<0||age>=life)continue
-  particles.push({xyz:[x,y-8*age*age,z],rgb,half:half*(1-.8*age/life)})
+ for(const {at,particle} of emissions(type)){
+  const p=particle.at(t-at)
+  if(p)particles.push(p)
  }
  return particles
-}
-export function drawDust(particles,project,scale,im,zbuf){
- const {width:w,height:h,data}=im
- const dots=particles.map(p=>({...p,point:project(p.xyz)})).sort((a,b)=>a.point[2]-b.point[2])
- for(const {point:[cx,cy,z],rgb,half} of dots){
-  const r=half*scale
-  for(let y=Math.max(0,Math.floor(cy-r));y<Math.min(h,cy+r);y++)
-   for(let x=Math.max(0,Math.floor(cx-r));x<Math.min(w,cx+r);x++){
-    const idx=y*w+x
-    if(zbuf[idx]>z)continue
-    const u=Math.floor((x+.5-cx+r)*4/r)-3.5,v=Math.floor((y+.5-cy+r)*4/r)-3.5
-    const d=u*u+v*v
-    if(d>12)continue
-    const light=d<4?1:.8
-    for(let k=0;k<3;k++)data[idx*4+k]=Math.round(rgb[k]*light)
-   }
- }
 }

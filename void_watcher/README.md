@@ -1,6 +1,6 @@
 # Void Watcher
 
-A floating, square-eyed monster with an obsidian shell and four violet satellites. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
+A floating, square-eyed monster with an obsidian shell and four violet satellites. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in purple directional portal effect.
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)
 
@@ -10,7 +10,7 @@ A floating, square-eyed monster with an obsidian shell and four violet satellite
 
 ![Looping hover](previews/void_watcher-idle.gif)
 
-The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple dust falls from points around the shell.
+The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple portal particles drift around the shell.
 
 ## Attack · 2.8 seconds
 
@@ -19,7 +19,7 @@ The eye floats through two breaths per loop. Each satellite drifts in depth on a
 | Time | Action |
 | --- | --- |
 | 0–0.45 s | The shell draws back and the satellites open. The projectile stays hidden. |
-| 0.45–1.95 s | Dust appears at alternating points around the muzzle. The orb grows continuously from zero to 1.75 times its base size. |
+| 0.45–1.95 s | Portal particles appear around the shell and muzzle. The orb grows continuously from zero to 1.75 times its base size. |
 | 1.95–2.45 s | The orb launches along local −Z. The eye kicks back and the satellites spread. |
 | 2.45–2.8 s | The invisible bolt resets while the body returns to its starting pose. |
 
@@ -45,25 +45,15 @@ The camera stays fixed. Attack starts at 1.2 s, a hit lands during charging at 1
 
 The offline sampler freezes the outgoing pose and blends toward the incoming clip over 0.20 s from idle or 0.25 s from attack. It fades an interrupted hit over 0.10 s. The test checks positions, rotations and scales on either side of 141 sampled boundaries, including 16 idle phases and six interrupted attack times. The bolt is excluded from continuity comparisons because death deliberately hides it. Separate tests check the charge delay, growth, release, hit recovery and final scale.
 
-## Vanilla purple dust
+## Vanilla portal aura
 
-The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `purple_dust` to `minecraft:falling_dust`. Each animation event passes a purple tint directly to the emitter. The add-on contains no particle definitions, particle textures or overrides. The shader, sprite, lifetime and downward motion come from the installed game.
+The [client entity](RP/entity/void_watcher.entity.json) maps the alias `portal` to `minecraft:portal_directional`. A name such as `aura_2` identifies a location on the model. It has no texture or color of its own. Twelve points surround the shell and four sit in front of the eye.
 
-```json
-{
-  "effect": "purple_dust",
-  "locator": "dust_2",
-  "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
-}
-```
+Every keyframe emits one portal particle. A short Molang script sets a fresh random displacement in X, Y and Z. Bedrock provides the color, movement, lifetime and sprite. The model emits 32 particles per four-second idle cycle, 27 per attack, four per hit and ten during death. The add-on contains no custom particle files or texture overrides.
 
-Each event emits one particle. Twelve locators surround the core and four sit in front of the eye. Idle emits 24 particles over four seconds. Attack emits 16, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
+This recreates the scattered appearance of an Enderman aura with animation keyframes. Mojang's [directional portal definition](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/portal_directional.json) emits instantly, while [mob_portal](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/mob_portal.json) uses manual emission. The vanilla Enderman's internal spawning logic has not been verified.
 
-The Blockbench project stores the keyframes, aliases, locators and scripts without a local particle file. Blockbench may show only the rig unless a local copy of the matching vanilla falling_dust.json is assigned to the Effects track for preview. No separate editor archive is needed.
-
-The gallery uses approximate dots at the exported event positions, with the requested tint and an estimate of vanilla gravity and lifetime. It does not reproduce the vanilla sprite sheet or measure the in-game color. The six views at rest exclude effects.
-
-The tint channels and motion are based on Mojang's [Bedrock 1.21.90 sample](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/falling_dust.json) and [later sample](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/falling_dust.json).
+Blockbench retains the effect aliases, locators and scripts. To preview an effect in Animate, select its Effects keyframe and assign a local vanilla portal_directional.json using Select Keyframe File. The gallery uses a fixed random seed and approximate sprites to illustrate the exported emission schedule. The actual game chooses its own random values. The six static views omit particles.
 
 ## Test in Bedrock
 

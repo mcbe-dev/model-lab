@@ -1,4 +1,4 @@
-import {dustAt,drawDust} from './dust-preview.mjs'
+import {portalAt,drawPortal} from './portal-preview.mjs'
 import {frame,clips,duration,single} from './playback.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
@@ -67,19 +67,19 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
    }
   }
  }
- drawDust(particles,project,scale,im,zbuf)
+ drawPortal(particles,project,scale,im,zbuf)
  return im
 }
 for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]){
  still(name,render(576,576,single(null,0),y,p,42))
 }
-still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,dustAt('idle',.25)))
+still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,portalAt('idle',.25)))
 for(const type of [...Object.keys(clips),'sequence']){
  const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){
-  const pose=frame(type,f/20),dust=dustAt(type,f/20)
-  const im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust):render(512,512,pose,.43,.28,type==='death'?58:48,0,dust)
+  const pose=frame(type,f/20),portal=portalAt(type,f/20)
+  const im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,portal):render(512,512,pose,.43,.28,type==='death'?58:48,0,portal)
   if(!palette)palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }

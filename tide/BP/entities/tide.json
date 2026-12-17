@@ -1,0 +1,21 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:tide_display",
+      "is_summonable": true,
+      "is_spawnable": false,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 0.5,
+        "height": 0.94
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      }
+    }
+  }
+}

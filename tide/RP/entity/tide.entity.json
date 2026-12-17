@@ -1,0 +1,20 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tide_display",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/tide"
+      },
+      "geometry": {
+        "default": "geometry.modelling.tide"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ]
+    }
+  }
+}

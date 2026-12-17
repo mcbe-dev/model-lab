@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tide Lantern BP",
+    "description": "Blockbench study",
+    "uuid": "c77e9d67-f6ff-447c-8882-55db4661a90c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "030c951e-dd9f-487d-9f70-1c4802c882cb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4e146f26-47f2-46b6-b3d0-2fe8352f30c9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ Each product directory contains the current source files, behavior and resource 
 
 | Product | Description |
 | --- | --- |
+| [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Void Watcher](void_watcher/) | Floating eye with four satellites, a looping hover, charged shot, hit reaction and death sequence. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |
 

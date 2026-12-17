@@ -1,0 +1,163 @@
+import {animateWard,wardPivotY} from './wards.mjs'
+import fs from 'node:fs'
+import {createHash} from 'node:crypto'
+import {PNG} from 'pngjs'
+import {zipSync} from 'fflate'
+process.chdir(import.meta.dirname)
+const id='moss_mage', ns='modelling:'+id, geo='geometry.modelling.'+id
+const uuid=s=>createHash('sha256').update(id+s).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
+const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{recursive:true});fs.writeFileSync(file,data)}
+const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
+const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:128,height:96})
+function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
+
+import {paint,ink,sprite,spriteColor} from './paint.mjs'
+const bones=[],groups=[],elements=[]
+function bone(name,pivot){
+ const cubes=[],children=[]
+ bones.push({name,pivot,cubes})
+ const origin=[-pivot[0],...pivot.slice(1)]
+ groups.push({name,uuid:uuid(name),origin,children})
+ return (label,x,y,z,w,h,d,u,v,c,inflate=0)=>{
+ const size=[w,h,d],o=[x-w/2,y,z-d/2]
+ cubes.push({origin:o,size,uv:[u,v],...(inflate?{inflate}:{})})
+ const key=uuid(name+label)
+ children.push(key)
+ elements.push({name:label,type:'cube',uuid:key,from:[-o[0]-w,y,o[2]],to:[-o[0],y+h,o[2]+d],origin,inflate,box_uv:true,uv_offset:[u,v],faces:Object.fromEntries(['north','south','east','west','up','down'].map(f=>[f,{texture:0,uv:[0,0,1,1]}]))})
+ for(const [face,X,Y,W,H] of [[0,0,d,d,h],[1,d,d,w,h],[2,d+w,d,d,h],[3,2*d+w,d,w,h],[4,d,0,w,d],[5,w+d,0,w,d]]){
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){
+ const value=paint(label,i,j,face,W,H,u)
+ pixel(atlas,u+X+i,v+Y+j,typeof value==='number'?ink(c,value):value)
+ }}
+ }
+}
+
+const hat=bone('hat',[0,23,0])
+hat('brim',0,23,0,18,1,16,0,0,'p')
+hat('crown',0,24,0,12,4,10,68,0,'p')
+hat('fold',-.5,28,0,9,3,8,0,17,'p')
+hat('bend',-2,31,0,6,3,6,34,17,'p')
+hat('tip',-4,34,0,5,2,4,58,17,'p')
+hat('hook',-7,33,0,2,2,2,76,17,'p')
+hat('bell',-7,31,0,2,2,2,84,17,'g')
+hat('setting',0,24,-5.5,4,4,1,92,17,'g')
+hat('crystal',0,25,-6.5,2,2,1,102,17,'t')
+const head=bone('mask',[0,19,0])
+head('moss',0,15,0,12,8,10,0,28,'m')
+for(const s of [-1,1]){
+ head('leaf'+s,s*7,18,0,2,4,3,44,28,'m')
+ head('bud'+s,s*8.5,20,0,1,2,2,54,28,'m')
+}
+const coat=bone('coat',[0,10,0])
+coat('neck',0,14,0,6,2,5,98,28,'m')
+coat('cloak',0,6,0,8,9,6,60,28,'p')
+coat('scarf',0,13,0,10,2,8,0,46,'t',.22)
+coat('clasp',0,12.8,-4.65,3,3,1,44,46,'g')
+const legs=[]
+for(const x of [-3,3])for(const z of [-3.5,3.5]){
+ const name='paw'+legs.length
+ legs.push(name)
+ bone(name,[x,6,z])('boot',x,0,z,4,6,4,52+16*(legs.length-1),46,'m')
+}
+const orb=bone('orb',[15,18,-4])
+
+orb('charge',15,12,-4,12,12,12,0,58,'g',-3.5)
+orb('fuse',15,20.5,-4,1,1,1,48,58,'p')
+orb('spark',15,21.5,-4,1,1,1,52,58,'r')
+const bolt=bone('bolt',[0,11,0])
+bolt('flare',0,9,0,4,4,4,56,58,'r')
+for(let k=0;k<3;k++){
+ const x=0,y=11,z=0
+ const ward=bone('ward'+k,[x,wardPivotY,z])
+ ward('shield',x,y-3,z,7,7,1,72,58,'b')
+ ward('point',x,y-4,z,5,1,1,88,58,'b')
+ ward('end',x,y-5,z,3,1,1,100,58,'b')
+ const heal=bone('heal'+k,[x,y,z])
+ heal('bar',x,y-.5,z,3,1,1,108,58,'h')
+ for(const s of [-1,1])heal('stem'+s,x,y+s-.5,z,1,1,1,116,58,'h')
+}
+const png=PNG.sync.write(atlas)
+save('RP/textures/entity/'+id+'.png',png)
+const icon=img(16)
+sprite.forEach((row,y)=>[...row].forEach((v,x)=>{if(v!=='.')pixel(icon,x,y,spriteColor(v))}))
+save('./moss_mage.png',PNG.sync.write(icon))
+const animations={},clips=[]
+const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
+function clip(type,length,loop){
+ const name='animation.modelling.'+id+'.'+type, tracks={},animators={}
+ animations[name]={loop,animation_length:length,bones:tracks}
+ clips.push({name,uuid:uuid(type),loop:loop===true?'loop':loop?'hold':'once',length,snapping:20,animators})
+ return (bone,channel,keys)=>{
+  const a=animators[uuid(bone)]??={name:bone,type:'bone',keyframes:[]}
+  const values=(tracks[bone]??={})[channel]={}
+  for(const [t,raw] of keys){
+   const v=round(channel==='position'&&/^(bolt|heal)/.test(bone)?raw.map((a,i)=>a+[15,7,-4][i]):raw);values[t.toFixed(2)]=v
+   a.keyframes.push({channel,time:t,uuid:uuid(name+bone+channel+t),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+  }
+ }
+}
+
+
+const spells=['idle','attack','defense','healing','defense_idle','defense_attack','defense_end'],zero=[0,0,0]
+const states={},aliases={},ctl='controller.animation.modelling.moss_mage'
+for(const [i,key] of spells.entries()){
+ const length=i===6?.8:2
+ const put=clip(key,length,i===0||i===4)
+ const scale=(b,pairs)=>put(b,'scale',pairs.map(([t,x])=>[t,uniform(x)]))
+ const casting=[1,2,3,5].includes(i)
+ if(i===6){
+  for(const b of ['orb','hat','mask'])put(b,'position',[[0,zero],[.3,[0,b==='orb'?.8:.25,0]],[.8,zero]])
+ }else{
+
+ const lift=casting?3:1.3
+ put('orb','position',[[0,zero],[.5,[0,lift,-1]],[1,[0,0,casting?-5:0]],[1.5,[0,-1,0]],[2,zero]])
+ put('orb','rotation',[[0,zero],[.5,[0,25,8]],[1,[0,-10,-6]],[1.5,[0,-20,0]],[2,zero]])
+ if(casting)scale('orb',[[0,1],[.5,1.23],[.8,.85],[1.25,1],[2,1]])
+ for(const b of ['hat','mask'])put(b,'position',[[0,zero],[.5,[0,casting?.75:.28,0]],[1,zero],[1.5,[0,.12,0]],[2,zero]])
+ }
+ for(const b of bones.map(b=>b.name).filter(n=>/^(bolt|ward|heal)/.test(n))){
+ const k=+b.at(-1)||0
+ if((i===1||i===5)&&b==='bolt'){
+ scale(b,[[0,0],[.45,0],[.65,1.5],[1,1],[1.15,0]])
+ put(b,'position',[[0,zero],[.45,[0,3,-1]],[.65,[-3,2,-7]],[1.15,[-15,0,-32]]])
+ put(b,'rotation',[[0,zero],[1.15,[180,90,45]]])
+ }else if(key.startsWith('defense')&&b.startsWith('ward')){
+ animateWard(put,b,k,key)
+ }else if(i===3&&b.startsWith('heal')){
+ const t=.3+k*.2
+ scale(b,[[0,0],[t,0],[t+.25,1.35],[t+.9,1],[t+1.2,0]])
+ const x=[-23,-15,-7][k]
+ put(b,'position',[[0,zero],[t,[0,2,-1]],[t+.35,[x,-7,-4]],[t+1.2,[x,7,-4]]])
+ }else scale(b,[[0,0],[length,0]])
+ }
+ states[key]={animations:[key],transitions:spells.flatMap((s,j)=>i===j?[]:[{[s]:"q.property('modelling:spell') == "+j}])}
+ aliases[key]=clips.at(-1).name
+}
+const walk=clip('walk',.8,true)
+legs.forEach((b,i)=>walk(b,'position',Array.from({length:9},(_,k)=>{
+ const a=k*Math.PI/4+(i===1||i===2?Math.PI:0)
+ return [k/10,[0,Math.max(0,Math.sin(a)),1.2*Math.cos(a)]]
+})))
+aliases.walk=clips.at(-1).name
+json('RP/models/entity/moss_mage.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:96,visible_bounds_width:6,visible_bounds_height:3,visible_bounds_offset:[0,1,-.75]},bones}]})
+json('RP/animations/moss_mage.animation.json',{format_version:'1.8.0',animations})
+json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,3,1],resolution:{width:128,height:96},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
+json('RP/animation_controllers/moss_mage.json',{format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states}}})
+json('RP/entity/moss_mage.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
+ identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
+ animations:{...aliases,state:ctl},scripts:{animate:['state',{walk:'q.modified_move_speed > 0.01'}]},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#463478',overlay_color:'#fbd43a'}
+}}})
+json('BP/entities/moss_mage.json',{format_version:'1.21.90','minecraft:entity':{
+ description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:spell':{type:'int',range:[0,spells.length-1],default:0,client_sync:true}}},
+ components:{'minecraft:type_family':{family:['moss_mage','monster','mob']},'minecraft:collision_box':{width:.85,height:2},'minecraft:physics':{},'minecraft:health':{value:28,max:28},'minecraft:movement':{value:.18},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:true},'minecraft:jump.static':{},'minecraft:behavior.float':{priority:0},'minecraft:behavior.look_at_player':{priority:1,look_distance:12,probability:1,look_time:[2,4]},'minecraft:behavior.random_stroll':{priority:4,speed_multiplier:.8}}
+}})
+const version=[1,1,1],pack={}
+for(const p of ['BP','RP']){
+ const bp=p==='BP'
+ json(p+'/manifest.json',{format_version:2,header:{name:'Moss Mage '+p,description:'A woodland caster with a golden charge',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:bp?'data':'resources',uuid:uuid(p+'module'),version},...(bp?[{type:'script',language:'javascript',entry:'scripts/main.js',uuid:uuid('script'),version}]:[])],...(bp?{dependencies:[{uuid:uuid('RP'),version},{module_name:'@minecraft/server',version:'2.0.0'}]}:{})})
+ save(p+'/texts/en_US.lang','entity.modelling:moss_mage.name=Moss Mage\nitem.spawn_egg.entity.modelling:moss_mage.name=Spawn Moss Mage\n')
+ json(p+'/texts/languages.json',['en_US'])
+ save(p+'/pack_icon.png',fs.readFileSync('moss_mage.png'))
+ for(const f of fs.readdirSync(p,{recursive:true}))if(fs.statSync(p+'/'+f).isFile())pack[p+'/'+f.replaceAll('\\','/')]=fs.readFileSync(p+'/'+f)
+}
+save('./moss_mage.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))

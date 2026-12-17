@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:moss_mage",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/moss_mage"
+      },
+      "geometry": {
+        "default": "geometry.modelling.moss_mage"
+      },
+      "animations": {
+        "idle": "animation.modelling.moss_mage.idle",
+        "attack": "animation.modelling.moss_mage.attack",
+        "defense": "animation.modelling.moss_mage.defense",
+        "healing": "animation.modelling.moss_mage.healing",
+        "defense_idle": "animation.modelling.moss_mage.defense_idle",
+        "defense_attack": "animation.modelling.moss_mage.defense_attack",
+        "defense_end": "animation.modelling.moss_mage.defense_end",
+        "walk": "animation.modelling.moss_mage.walk",
+        "state": "controller.animation.modelling.moss_mage"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          {
+            "walk": "q.modified_move_speed > 0.01"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#463478",
+        "overlay_color": "#fbd43a"
+      }
+    }
+  }
+}

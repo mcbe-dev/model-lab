@@ -1,0 +1,17 @@
+{
+  "name": "moss_mage",
+  "version": "1.0.0",
+  "description": "Moss Mage Bedrock model and animation tools",
+  "scripts": {
+    "test": "node check.mjs",
+    "build": "node build.mjs && node render.mjs"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gifenc": "^1.0.3",
+    "omggif": "^1.0.10",
+    "pngjs": "^7.0.0"
+  },
+  "private": true
+}

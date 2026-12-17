@@ -1,9 +1,21 @@
 # Blockbench modeling and texture delivery
 
-Keep shared guides at the repository root and project skills under .agents/skills/. Follow [.agents/skills/bedrock-art/SKILL.md](.agents/skills/bedrock-art/SKILL.md). Keep MCP development and service management outside this repository.
+## Language and shared resources
 
-Name each top-level deliverable directory after the full product in snake_case. Keep only current sources, exports and previews. Remove obsolete versions and comparison images. Link each directory from the root README. In each product README.md, introduce the product and embed its textured 3D render, directional views, enlarged texture, separate icon when available and playable GIF for flipbooks or moving animations. Use relative paths.
+Write all documentation and commit messages in English, including titles and body text. Keep shared guides at the repository root and project skills under `.agents/skills/`. Follow the [Bedrock art workflow](.agents/skills/bedrock-art/SKILL.md).
 
-Prefer the modelling-blockbench MCP for controlling the editor. The MCP source and guide are in ../blockbench-mcp. If the tools are unavailable in this session, run node ../blockbench-mcp/bridge.mjs bb_status or another documented command from the signed-in user session. Distinguish saved projects from unsaved editor tabs. Close Blockbench only on explicit request.
+## Product directories
 
-Include both an enlarged texture preview and a textured 3D render inline in the final chat whenever creating or changing models or textures. Include a separate icon preview when available. Mobile readers should be able to review the images directly in chat.
+- Use the full product name in snake_case for each top-level product directory. Keep only current sources, exports and previews. Remove obsolete versions and comparison images.
+- Link each product from the root README. Introduce the product in its own README.md and use relative paths to embed the previews.
+- Include a textured 3D render, directional views, an enlarged texture and a separate icon when available. Include a playable GIF for each flipbook or moving animation.
+
+## Editor access
+
+Prefer the modelling-blockbench MCP. Its source and guide live in `../blockbench-mcp`. Handle MCP development and service management in a separate repository and session.
+
+If the tools are unavailable, run `node ../blockbench-mcp/bridge.mjs bb_status` or another documented command from the signed-in user session. Distinguish saved projects from unsaved tabs. Close Blockbench only on explicit request.
+
+## Chat previews
+
+Whenever you create or modify models or textures, embed the enlarged texture and a 3D render of the textured model in the final reply. Include a separate icon preview when available so mobile readers can review everything directly in chat.

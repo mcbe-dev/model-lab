@@ -1,48 +1,56 @@
-# 텍스처 작업표
+# Texture guide
 
-## 캔버스와 UV
+## Canvas and UV layout
 
-| 대상 | 이 샘플의 기준 | 변경할 때 |
+| Asset | Tide Lantern settings | When adapting the design |
 | --- | --- | --- |
-| 아이콘 | 16×16 투명 PNG | 작은 크기에서 구멍과 손잡이를 읽을 수 있게 외곽선을 단순화한다. 모델의 전개도를 그대로 축소하면 여러 면이 섞인다. |
-| 모델 | 64×64 RGBA PNG, 모델 1단위당 1픽셀 | 면적이 부족하면 캔버스를 키우고 UV를 재배치한다. 세부 묘사를 늘릴 때는 모든 부품의 픽셀 밀도를 함께 높인다. |
-| 선택 맵 | 기본 색과 동일한 UV 배치 | 기본 색을 확정한 뒤 같은 위치에 재질 마스크를 만든다. |
+| Icon | Transparent 16×16 PNG | Simplify the silhouette so the handle and opening remain legible. Shrinking the UV sheet mixes unrelated faces. |
+| Model | 64×64 RGBA PNG, one pixel per model unit | Enlarge the canvas and rearrange UVs when space runs out. Increase pixel density consistently across parts. |
+| Optional maps | Same UV layout as the base color | Finalize the base colors before painting material masks at matching coordinates. |
 
-1. Edit에서 회전부를 분리하고 치수를 고정한다. Box UV는 직육면체를 빠르게 펴기에 좋다. 면마다 다른 크기나 방향이 필요하면 Per-face UV를 선택한다. 문자와 비대칭 문양은 좌우 반전을 확인한다.
-2. 새 모델은 Textures → Create Texture에서 템플릿을 만들고 UV 편집기에서 위치를 잡는다. 기존 그림이 있다면 복사본에서 재배치한다. 같은 무늬를 공유할 면만 의도적으로 겹친다. 바깥 여백은 섬 사이에 두고 상자 내부의 연결된 면은 그대로 둔다.
-3. 각 면에 임시 방향 표시를 찍어 정면·뒤·윗면·아랫면을 돌려 본다. 작은 격자가 특정 부품에서만 크게 보이면 밀도를 맞춘다. UV 바깥으로 색이 번지면 인접 섬과 거리를 벌리고 빈 가장자리에 가까운 색을 연장해 비교한다.
+1. Separate rotating parts and finalize dimensions in Edit mode. Use Box UV for cuboids or per-face UV for independent face sizes and orientations. Check text and asymmetric motifs for mirroring.
+2. For a new model, choose **Textures → Create Texture** and arrange the template in the UV editor. Rearrange existing artwork on a copy. Overlap faces only when they share a pattern. Leave padding between islands and keep connected faces within a box together.
+3. Paint temporary orientation marks and inspect the front, back, top and bottom. Use a small grid to spot inconsistent pixel density. If colors bleed across edges, increase island spacing and test extending nearby colors into the padding.
 
-### Tide의 Box UV 지도
+### Tide Lantern Box UV map
 
-좌상단이 (0,0)이다. 폭 W, 높이 H, 깊이 D인 축 정렬 상자의 전개도 외곽은 가로 2(W+D), 세로 H+D다. 첫 D행은 윗면과 밑면, 그 아래는 네 옆면이다.
+The top-left corner is (0, 0). For an axis-aligned box of width W, height H and depth D, the layout spans 2(W+D) pixels horizontally and H+D vertically. The first D rows contain the top and bottom. The four sides sit below them.
 
-| 부위 | UV 시작점 | 전개도 외곽 |
+| Part | UV origin | Layout size |
 | --- | --- | --- |
-| 받침 / 상단 테 | (0,0) / (0,11) | 각각 32×10 |
-| 뚜껑 | (0,22) | 24×7 |
-| 렌즈 | (34,0) | 24×13 |
-| 기둥 4개 | (34,15), (39,15), (44,15), (49,15) | 각각 4×8 |
-| 손잡이 양옆 / 가로대 | (0,31), (6,31) / (12,31) | 4×3 두 개 / 10×2 |
+| Base / upper rim | (0,0) / (0,11) | 32×10 each |
+| Cap | (0,22) | 24×7 |
+| Lens | (34,0) | 24×13 |
+| Four posts | (34,15), (39,15), (44,15), (49,15) | 4×8 each |
+| Handle arms / crossbar | (0,31), (6,31) / (12,31) | Two 4×3 arms / 10×2 bar |
 
-## 채색과 내보내기
+## Painting and export
 
-- Paint에서 1px 연필로 큰 색면 → 접합부 그림자 → 모서리 반사광 → 국소적인 흠집 순으로 그린다. 매 면의 중심을 밝히면 볼록해 보이므로 금속은 짧은 선을 쓰고 렌즈에만 밝은 중심을 둔다.
-- Tide Lantern은 황동에 #392934 → #885038 → #D99A54 → #F8C977, 뚜껑에 #203444 → #527575, 렌즈에 #10535C → #31C0AB → #CAFFDA → #FFFFD7을 주요 색으로 쓴다. 아이콘 외곽은 #23202C이다.
-- 아이콘은 외곽부터 그리고 1배율에서 명암 덩어리를 확인한다. 밝은 배경과 어두운 배경 양쪽에서 얇은 선과 반투명 테두리를 점검한다. 확대·축소 시 최근접 보간을 사용한다.
-- 작업 레이어를 보존한 뒤 배포본은 알파가 유지되는 PNG로 저장한다. 파일명은 소문자로 통일하고 RP 경로는 확장자 없이 쓴다. 모델의 texture_width와 texture_height는 UV 기준 크기다. 이 샘플에서는 PNG 크기와 일치시킨다.
-- 아이콘은 item_texture.json, 모델은 클라이언트 엔티티와 어태처블의 textures에서 참조한다. terrain_texture.json은 블록용이다. 지형 밉맵 설정을 바꾸면 다른 블록도 영향받는다. 움직이는 렌즈는 본 애니메이션이나 렌더 컨트롤러의 텍스처 전환을 검토한다. 블록 플립북을 아이콘에 그대로 적용한다고 가정하지 않는다.
+- Use a 1 px pencil in Paint mode. Start with large color shapes, then add contact shadows, edge highlights and scattered scratches. Bright centers make faces look rounded. Use short highlights for metal and reserve the bright core for the lens.
+- Draw the icon silhouette first. Check the main light and dark shapes at native size. Inspect thin lines and translucent edges against light and dark backgrounds. Use nearest-neighbor scaling.
+- Preserve working layers and export PNGs with alpha. Use lowercase filenames and omit extensions in resource pack texture references. The geometry’s `texture_width` and `texture_height` define the UV coordinate space. They match the PNG dimensions in this example.
+- Reference icons in `item_texture.json` and model textures in the client entity and attachable. Blocks use `terrain_texture.json`. Terrain mipmap changes can affect other blocks. For a moving lens, consider animating a bone or swapping textures through a render controller. Verify support before using a block flipbook on an icon.
 
-[Blockbench 스타일 가이드](https://blockbench.net/wiki/guides/minecraft-style-guide/)의 픽셀 배치와 밴딩 방지 원칙을 적용했다. 기둥의 양 끝은 테에 가려지므로 어둡게 하고 중간에는 반사광을 길게 묶는다. 렌즈는 밝은 심을 아래로 옮기고 위쪽은 불규칙하게 좁힌다. 아이콘에서는 밝은 심의 너비를 넓혀 16픽셀에서도 읽히게 한다.
+### Tide Lantern palette
 
-## 투명도와 발광을 결정하는 순서
-
-| 원하는 결과 | 선택과 확인 |
+| Surface | Colors from shadow to highlight |
 | --- | --- |
-| 불투명 또는 구멍이 있는 면 | 기본 entity_alphatest로 시작한다. 구멍은 알파 0, 남길 픽셀은 255로 비교한다. |
-| 안쪽이 비치는 유리 | 블렌딩 재질을 별도 시험한다. 유리를 별도 본으로 분리하고 앞뒤 정렬과 내부 면 누락을 확인한다. |
-| 어둠에서도 밝게 보이는 무늬 | 위키의 entity_emissive_alpha 사례는 낮은 비영 알파를 발광 강도로 해석한다. 별도 복사본에서 렌즈만 10~20% 불투명도로 시험하고 완전 투명·불투명 표본과 비교한다. 광택과의 조합은 별도 확인한다. |
-| 주변 블록까지 밝히기 | 자체 발광 표현과 월드 조명은 별개다. 실제 조명 기능을 별도로 설계하고 인접 블록 밝기로 검증한다. |
+| Brass | `#392934` → `#885038` → `#D99A54` → `#F8C977` |
+| Cap | `#203444` → `#527575` |
+| Lens | `#10535C` → `#31C0AB` → `#CAFFDA` → `#FFFFD7` |
+| Icon outline | `#23202C` |
 
-Vibrant Visuals나 RTX가 목표라면 대상 렌더 경로에서 지원되는지 먼저 확인한다. 지원되는 경우 색 PNG 옆에 같은 기본 이름의 `.texture_set.json`을 두고 color와 선택 맵을 지정한다. normal과 heightmap 중 하나만 쓴다. MER는 R 금속성, G 발광, B 거칠기다. VV용 MERS는 A에 표면하 산란을 추가한다. MER와 MERS를 동시에 넣지 않는다. 기본 모드에서도 읽히는 색을 유지하고 모드별 발광 과다와 광택을 비교한다. 이 예제에는 추가 맵이 없다.
+The [Blockbench style guide](https://blockbench.net/wiki/guides/minecraft-style-guide/) informed pixel placement and banding control. Darken both ends of each post where the rims shade them. Group the middle highlights into longer strokes. Shift the bright lens core downward and taper its upper edge unevenly. Widen the core in the icon to keep it visible at 16 pixels.
 
-근거는 [텍스처와 아틀라스 및 픽셀 아트](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/textures-and-atlases.mdx), [재질별 알파 해석](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/materials-and-shaders.mdx), [VV와 RTX](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/vibrant-visuals-and-rtx.mdx)에서 확인할 수 있다.
+## Transparency and emission
+
+| Goal | Approach |
+| --- | --- |
+| Solid surface or cutout | Start with `entity_alphatest`. Compare alpha 0 for holes and 255 for solid pixels. |
+| Glass with a visible interior | Test a blending material separately. Put the glass on its own bone and check face sorting and missing interior faces. |
+| Detail visible in darkness | The wiki’s `entity_emissive_alpha` example interprets low nonzero alpha as emission strength. On a copy, test the lens at 10–20% opacity against fully transparent and opaque samples. Test gloss separately. |
+| Light on nearby blocks | Implement world lighting separately and verify the brightness of neighboring blocks. |
+
+For Vibrant Visuals or RTX, verify support in the target rendering mode. Place a matching `.texture_set.json` beside the color PNG and specify `color` and the optional maps. Choose either `normal` or `heightmap`. MER stores metalness in red, emission in green and roughness in blue. MERS adds subsurface scattering in alpha for Vibrant Visuals. Use one of MER or MERS at a time. Preserve readability in the default mode and compare emission and gloss across modes. Tide Lantern uses no additional maps.
+
+See [Textures, atlases and pixel art](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/textures-and-atlases.mdx), [Material alpha behavior](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/materials-and-shaders.mdx) and [Vibrant Visuals and RTX](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/vibrant-visuals-and-rtx.mdx).

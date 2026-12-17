@@ -1,53 +1,57 @@
-# Bedrock 모델링과 텍스처 작업대
+# Minecraft Bedrock modeling and textures
 
-결과물마다 전용 디렉터리에 편집 원본, BP·RP, 검사 도구와 미리보기를 모은다. 제작 절차는 [저장소 스킬](.agents/skills/bedrock-art/SKILL.md)과 [텍스처 작업표](TEXTURES.md)를 따른다. 플립북과 움직이는 애니메이션은 previews/에 재생용 GIF도 함께 둔다.
+Each product directory contains the current source files, behavior and resource packs, checks and previews. Open a product to see its gallery and usage instructions.
 
-## 작업물
-
-| 작업물 | 설명 |
+| Product | Description |
 | --- | --- |
-| [Tide Lantern](tide_lantern/) | 황동 테와 민트색 렌즈를 갖춘 휴대용 랜턴과 전시용 엔티티 |
+| [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |
 
-작업물 이름을 선택하면 설명과 미리보기를 볼 수 있다. 폴더명은 제품명 전체를 소문자와 밑줄로 표기한다. 각 폴더에는 최신 파일만 두고 README.md에 설명과 미리보기를 함께 싣는다.
+Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README, including a GIF for flipbooks and moving animations.
 
-## 제작 순서
+## Modeling workflow
 
-1. **용도와 크기**를 먼저 정한다. 아이콘만 필요하면 아이템과 아이콘 아틀라스를 연결한다. 손에 장착한 모델은 인벤토리·바닥·액자의 3D 표시까지 보장하지 않는다. 그 범위가 필요하면 [위키의 블록 아이템 경로](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-items-3d.mdx)에서 `block_placer`, `replace_block_item`, `item_display_transforms`의 적용 조건을 따로 확인한다.
-2. **Blockbench → Bedrock Model**에서 시작한다. 한 블록을 16단위로 보고 바닥 중앙을 원점으로 둔다. 정면과 측면에서 외곽선을 잡고 실제 두께가 필요한 곳만 큐브로 만든다. 같은 평면이 겹쳐 깜박이면 치수부터 조정한다. 리벳과 홈은 그림으로 처리한다.
-3. **Outliner**에서 함께 움직이는 부품을 그룹으로 묶는다. 예제는 `base` 아래 `lens`와 `handle`이 있다. 손잡이는 힌지 [0,12,0]을 중심으로 시험 회전시켜 간섭을 본다. 본 이름은 고유하게 유지한다. 본을 바꾸면 애니메이션과 렌더 컨트롤러의 참조도 갱신한다.
-4. **[텍스처 작업표](TEXTURES.md)**에 따라 UV를 확정한 뒤 채색한다. Edit에서 치수를 바꿨다면 Paint에서 뒤·밑면까지 다시 확인한다.
-5. **저장과 내보내기**를 구분한다. 편집 원본은 `.bbmodel`로 저장하고 Bedrock Geometry와 PNG를 각각 RP 경로로 내보낸다. 원본의 내장 PNG와 RP 파일은 독립된 복사본이다. 기본 모델을 수정하면 장착 모델에도 같은 본과 UV를 반영하고 아래의 전용 루트를 유지한다. 아이콘은 별도로 다시 그린다.
+1. **Choose the use case and scale.** For an inventory icon, connect the item to the icon atlas. A held model does not guarantee 3D rendering in inventory, on the ground or in an item frame. Check the [block item guide](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-items-3d.mdx) for the conditions governing `block_placer`, `replace_block_item` and `item_display_transforms`.
+2. **Start a Bedrock Model in Blockbench.** Use 16 units per block and center the origin on the floor. Block out the silhouette from the front and side. Reserve cubes for details that need depth. Adjust overlapping faces to prevent flicker. Paint rivets and grooves onto the texture.
+3. **Group moving parts in the Outliner.** Tide Lantern groups `lens` and `handle` under `base`. Test the handle around its hinge at [0, 12, 0] and check for collisions. Use unique bone names and update animation and render controller references after renaming bones.
+4. **Lay out UVs before painting.** Follow the [texture guide](TEXTURES.md). After resizing parts in Edit mode, inspect the back and underside in Paint mode.
+5. **Save and export.** Save the editable project as a `.bbmodel`. Export Bedrock geometry and PNGs separately to the resource pack. The embedded PNG and exported PNG are independent copies. Keep bones and UVs in sync across both models while preserving the held model’s root. Draw the icon separately.
 
-## 두 가지 연결 방식
+## How Tide Lantern connects to Bedrock
 
-**손에 드는 아이템** — BP와 RP 어태처블의 ID는 `modelling:tide`로 맞춘다. 장착용 geometry는 `geometry.modelling.tide_held`로 구분한다. 포맷 1.16.0 이상에서 최상위 그룹 하나에 Edit Binding → Item Slot을 적용한다. JSON에서는 `binding`이 `q.item_slot_to_bone_name(c.item_slot)`인지 확인한다. 이 예제의 `grip_root` 아래에 `base`가 있다. 갑옷은 슬롯에 따라 머리·몸·팔다리 본을 따로 검토한다.
+### Held item
 
-기본 `controller.render.item_default`용으로 default와 enchanted 재질·텍스처를 모두 선언했다. `scripts.animate`가 hold를 실행하며 `c.is_first_person`으로 시점을 나눈다. 위키의 활 자세를 시작값으로 사용했다. 손잡이가 손바닥에 오도록 위치를 한 축씩 조정하고 회전과 크기를 맞춘다. 발밑에 나오면 포맷과 바인딩, 사라지면 손 숨김 옵션·시야 밖 이동·컬링 범위를 확인한다.
+The behavior pack item and resource pack attachable share the ID `modelling:tide`. The held geometry uses `geometry.modelling.tide_held`. For format 1.16.0 or later, select **Edit Binding → Item Slot** on a single top-level group. Verify that `binding` is `q.item_slot_to_bone_name(c.item_slot)`. In this example, `grip_root` contains `base`. For armor, check the head, body and limb bones for each slot.
 
-**엔티티** — BP의 `entities/`와 RP의 `entity/`에서 ID를 `modelling:tide_display`로 맞춘다. BP는 소환·중력·충돌을, RP는 외형을 담당한다. 충돌 폭 0.5와 높이 0.94는 이 크기에 맞춘 예시다. `visible_bounds_*`는 렌더링 범위이므로 큰 동작이 있으면 동작 전체를 포함하도록 조정한다.
+The default `controller.render.item_default` uses both default and enchanted materials and textures. The `scripts.animate` list runs `hold`, which selects the pose with `c.is_first_person`. The initial values came from the wiki’s bow pose. Align the handle with the palm one axis at a time, then adjust rotation and scale. If the model appears at the feet, check the format and binding. If it disappears, check hand visibility, camera framing and culling bounds.
 
-기본 렌더 컨트롤러는 클라이언트 정의의 Geometry.default, Texture.default, Material.default를 사용한다. 변형이 필요하면 RP/render_controllers에서 geometry는 문자열, textures는 배열, materials는 본별 대응으로 작성하고 클라이언트에 등록한다. 애니메이션은 Animate에서 본별 키프레임을 만들고 RP/animations로 내보낸다. 전체 ID를 클라이언트의 animations 별칭에 매핑하고 scripts.animate에서 호출한다. 대기·걷기 등 상태 전환이 복잡해지면 animation_controllers를 추가한다.
+### Display entity
 
-## 확인 절차
+Use `modelling:tide_display` in both the behavior pack’s `entities/` and the resource pack’s `entity/`. The behavior pack controls summoning, gravity and collisions. The resource pack defines appearance. The example collision box is 0.5 blocks wide and 0.94 high. Expand `visible_bounds_*` to cover the full range of motion.
 
-저장소 루트에서 Node.js 22 이상으로 `node tide_lantern/check.mjs`를 실행한다. 초기 샘플의 참조와 Box UV를 확인하는 검사다. 실제 렌더링은 별도로 확인한다.
+The default render controller uses Geometry.default, Texture.default and Material.default from the client definition. For variants, define geometry as a string, textures as an array and materials as bone mappings in `RP/render_controllers/`. Register the controller on the client entity.
 
-테스트 월드에 BP와 RP를 함께 적용한다. manifest 최소 엔진은 예제 기준 1.21.90이다. 명령 사용이 가능한 월드에서 아래 두 대상을 따로 확인한다.
+Create bone keyframes in Animate and export to `RP/animations/`. Map each full ID to an alias in `animations` and call it from `scripts.animate`. Use `animation_controllers` for transitions between states such as idle and walking.
+
+## Verification
+
+Run `node tide_lantern/check.mjs` from the repository root with Node.js 22 or later to check Tide Lantern’s references and Box UV layout. Inspect the renders separately.
+
+Enable both packs in a test world with commands enabled. The sample manifests specify a minimum engine version of 1.21.90.
 
 ```mcfunction
 /give @s modelling:tide
 /summon modelling:tide_display ~ ~ ~2
 ```
 
-- 핫바 원본 크기, 밝고 어두운 배경, 주손 1인칭과 3인칭 앞뒤, 휘두르기, 인벤토리 인형을 확인한다.
-- 소환물의 바닥 접촉, 앞뒤와 밑면, 근거리와 원거리, 화면 가장자리에서 갑자기 사라지는지 본다.
-- 콘텐츠 로그에서 첫 오류부터 고친다. 아이콘만 누락되면 아틀라스 키, 모델만 누락되면 geometry ID와 controller 별칭, 그림만 깨지면 경로와 UV를 추적한다.
-- 기록에는 게임 버전, 기기, 그래픽 모드, 팩 순서, 시점, 스크린샷, 로그를 남긴다. 현재 샘플은 게임 실측 전이다.
+- Check the hotbar icon at native size against light and dark backgrounds. Inspect first-person and third-person views, swings and the inventory character preview.
+- Check ground contact and inspect the front, back and underside. Look for unexpected culling at different distances and near the screen edges.
+- Fix the first content log error first. Check atlas keys for missing icons, geometry IDs and controller aliases for missing models, and paths and UVs for texture issues.
+- Record game version, device, graphics mode, pack order, camera view, screenshots and logs. Tide Lantern has not been tested in game.
 
-## 조사 기준
+## References
 
-[mcbe-dev/wiki의 조사 시점 코드](https://github.com/mcbe-dev/wiki/tree/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs)에서 아래 문서를 참고했다. 위키의 특정 빌드 실측과 커뮤니티 제보는 버전별로 다시 확인한다. 샘플의 치수와 팔레트는 작업 예시다.
+These guides informed the example at the [recorded wiki revision](https://github.com/mcbe-dev/wiki/tree/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs). Recheck build-specific tests and community reports against your target version. The dimensions and palette are examples.
 
-- [도구](https://github.com/mcbe-dev/wiki/blob/main/docs/tools/modeling.mdx) · [모델과 컬링](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/models-and-geometry.mdx) · [커스텀 엔티티](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-entity.mdx)
-- [어태처블 실측과 제약](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/attachables-and-items.mdx) · [Microsoft 장착 방식](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable)
-- [렌더 컨트롤러](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/render-controllers.mdx) · [애니메이션](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/animations-and-controllers.mdx)
+- [Modeling tools](https://github.com/mcbe-dev/wiki/blob/main/docs/tools/modeling.mdx) · [Geometry and culling](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/models-and-geometry.mdx) · [Custom entities](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-entity.mdx)
+- [Attachable tests and limitations](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/attachables-and-items.mdx) · [Microsoft attachable guide](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable)
+- [Render controllers](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/render-controllers.mdx) · [Animations and controllers](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/animations-and-controllers.mdx)

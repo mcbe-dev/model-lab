@@ -1,13 +1,13 @@
 ---
 name: bedrock-art
-description: Minecraft Bedrock 모델, 텍스처, 아이콘, 플립북 또는 애니메이션을 Blockbench로 제작하거나 수정하고 결과물별 미리보기를 준비할 때 사용한다.
+description: Create and deliver Minecraft Bedrock models, textures, icons, flipbooks and animation previews in this Blockbench workspace.
 ---
 
-저장소 루트의 AGENTS.md, README.md, TEXTURES.md를 읽고 대상의 기존 파일과 저장 상태를 확인한다. Bedrock 연결은 README의 mcbe-dev/wiki, 픽셀 표현은 TEXTURES의 Blockbench 스타일 가이드를 참고한다.
+Write documentation and commit messages in English. Read the repository instructions, product README and existing sources. Identify target version, graphics mode, display contexts and the parts that move.
 
-1. 결과물마다 루트에 제품명 전체를 snake_case로 쓴 디렉터리를 만든다. 수정 시 기존 디렉터리를 사용한다. 편집 원본과 해당 BP, RP, 검사 스크립트와 미리보기는 최신본만 유지한다. 구버전과 이전 버전 비교 이미지는 제거한다.
-2. modelling-blockbench MCP로 편집기 상태를 확인한다. 저장된 파일과 미저장 탭을 구별하고 사용자의 탭을 닫지 않는다. MCP 개발과 서비스 관리는 별도 세션에 맡긴다.
-3. 모델의 실루엣, 회전축, UV를 확인하고 내장 텍스처와 내보낸 PNG를 대조한다. 팩의 ID와 경로, 본 참조를 검사한다. tide_lantern/check.mjs와 tide_lantern/preview.mjs는 Tide 전용이다.
-4. 결과물 내부 previews/에 실제 모델과 텍스처로 렌더한 사선 3D PNG와 정면·후면·좌우·위·아래 스냅샷을 저장한다. 텍스처와 별도 아이콘은 최근접 보간으로 확대한다. 플립북이나 시간에 따라 움직이는 애니메이션은 실제 프레임 순서와 재생 시간을 반영한 GIF도 저장하고 재생을 확인한다.
-5. 루트 README.md에 작업물 디렉터리를 연결한다. 각 작업물의 README.md 첫 화면에 제품명, 특징, 용도와 대표 이미지를 배치한다. 방향별 이미지, 확대 텍스처, 아이콘과 GIF도 해당하는 경우 상대 경로로 본문에 삽입한다. 원본과 사용법, 검증 범위를 적는다.
-6. 파일과 링크를 검사하고 모바일용 확대 텍스처, 3D 렌더, 별도 아이콘과 GIF가 있으면 해당 이미지까지 채팅에 인라인으로 첨부한다. 게임에서 확인한 범위와 오프라인 검사를 구분한다.
+1. Use the full product name in snake_case at the repository root. Keep the latest editable sources, packs, checks and previews together. Remove obsolete versions and comparison images.
+2. Inspect Blockbench through modelling-blockbench MCP. Distinguish saved files from unsaved tabs. Leave the user's tabs open. Handle MCP development and service management in a separate session.
+3. Check silhouette, pivots and UVs. Compare embedded textures with exports. Verify pack IDs, paths and bone references. The two scripts under tide_lantern are specific to that lantern.
+4. Save a three-quarter render of the textured model and front, back, left, right, top and bottom views in previews/. Enlarge textures and icons using nearest-neighbor sampling. For flipbooks and moving animations, verify GIF frame order, timing and playback.
+5. Link the directory from the root README. Lead the product README with name, features, purpose and main image. Use relative paths to embed all previews. Include source files, usage and verification status.
+6. Verify links and embed enlarged textures, textured renders, separate icons and applicable GIFs in chat for mobile readers. Distinguish offline checks from game tests.

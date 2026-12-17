@@ -4,7 +4,7 @@ Each product directory contains the current source files, behavior and resource 
 
 | Product | Description |
 | --- | --- |
-| [Void Watcher](void_watcher/) | Floating eye with four satellites, a looping hover and a charged projectile animation. |
+| [Void Watcher](void_watcher/) | Floating eye with four satellites, a looping hover, charged shot, hit reaction and death sequence. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |
 
 Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README, including a GIF for flipbooks and moving animations.

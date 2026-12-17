@@ -8,8 +8,11 @@
           "animations": [
             "idle"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.2,
           "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
             {
               "attack": "q.property('modelling:attacking')"
             }
@@ -19,10 +22,44 @@
           "animations": [
             "attack"
           ],
-          "blend_transition": 0.15,
+          "blend_transition": 0.25,
           "transitions": [
             {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
               "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.void_watcher.flinch": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "hit": "q.hurt_time > 0 && !(!q.is_alive || q.property('modelling:dying'))"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "ready": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ready": "q.all_animations_finished && q.hurt_time <= 0"
             }
           ]
         }

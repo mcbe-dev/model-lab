@@ -2,24 +2,17 @@
 
 결과물마다 전용 디렉터리에 편집 원본, BP·RP, 검사 도구와 미리보기를 모은다. 제작 절차는 [저장소 스킬](.agents/skills/bedrock-art/SKILL.md)과 [텍스처 작업표](TEXTURES.md)를 따른다. 플립북과 움직이는 애니메이션은 previews/에 재생용 GIF도 함께 둔다.
 
-## Tide Lantern
+## 작업물
 
-[3D 렌더](tide/previews/tide-3d.png) · [확대 텍스처](tide/previews/tide-uv.png) · [아이콘](tide/previews/tide-icon.png)<br>
-[정면](tide/previews/tide-front.png) · [후면](tide/previews/tide-back.png) · [왼쪽](tide/previews/tide-left.png) · [오른쪽](tide/previews/tide-right.png) · [위](tide/previews/tide-top.png) · [아래](tide/previews/tide-bottom.png)
-
-저장소 루트에서 `node tide/preview.mjs`로 현재 샘플의 Box UV 모델과 PNG를 렌더한다. 게임 캡처와 구분한다. 손 자세는 시점별 고정값이므로 재생할 동작은 없다.
-
-[Tide Lantern 원본](tide/tide.bbmodel)을 Blockbench에서 열면 PNG가 함께 로드된다. 높이 15, 폭과 깊이 8인 랜턴으로 아이템과 전시용 엔티티 두 경로를 비교한다. 이름과 색은 연습용이다. 두 대상은 같은 그림을 쓰며 배치 기능이나 실제 광원은 없다.
-
-| 확인할 모습 | 파일과 연결 |
+| 작업물 | 설명 |
 | --- | --- |
-| 인벤토리 | [BP 아이템](tide/BP/items/tide.json)의 `minecraft:icon` → [atlas.items](tide/RP/textures/item_texture.json)의 `modelling_tide` → [16×16 아이콘](tide/RP/textures/items/tide.png) |
-| 손에 든 랜턴 | [어태처블](tide/RP/attachables/tide.json) → [장착 모델](tide/RP/models/entity/tide_held.geo.json) + [손 자세](tide/RP/animations/tide.animation.json) + [64×64 PNG](tide/RP/textures/entity/tide.png) |
-| 월드에 소환한 랜턴 | [BP 엔티티](tide/BP/entities/tide.json) ↔ [RP 클라이언트 엔티티](tide/RP/entity/tide.entity.json) → [기본 모델](tide/RP/models/entity/tide.geo.json) + 같은 PNG |
+| [Tide Lantern](tide_lantern/) | 황동 테와 민트색 렌즈를 갖춘 휴대용 랜턴과 전시용 엔티티 |
+
+작업물 이름을 선택하면 설명과 미리보기를 볼 수 있다. 폴더명은 제품명 전체를 소문자와 밑줄로 표기한다. 각 폴더에는 최신 파일만 두고 README.md에 설명과 미리보기를 함께 싣는다.
 
 ## 제작 순서
 
-1. **용도와 크기**를 먼저 정한다. 아이콘만 필요하면 첫 줄로 끝난다. 손에 장착한 모델은 인벤토리·바닥·액자의 3D 표시까지 보장하지 않는다. 그 범위가 필요하면 [위키의 블록 아이템 경로](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-items-3d.mdx)에서 `block_placer`, `replace_block_item`, `item_display_transforms`의 적용 조건을 따로 확인한다.
+1. **용도와 크기**를 먼저 정한다. 아이콘만 필요하면 아이템과 아이콘 아틀라스를 연결한다. 손에 장착한 모델은 인벤토리·바닥·액자의 3D 표시까지 보장하지 않는다. 그 범위가 필요하면 [위키의 블록 아이템 경로](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-items-3d.mdx)에서 `block_placer`, `replace_block_item`, `item_display_transforms`의 적용 조건을 따로 확인한다.
 2. **Blockbench → Bedrock Model**에서 시작한다. 한 블록을 16단위로 보고 바닥 중앙을 원점으로 둔다. 정면과 측면에서 외곽선을 잡고 실제 두께가 필요한 곳만 큐브로 만든다. 같은 평면이 겹쳐 깜박이면 치수부터 조정한다. 리벳과 홈은 그림으로 처리한다.
 3. **Outliner**에서 함께 움직이는 부품을 그룹으로 묶는다. 예제는 `base` 아래 `lens`와 `handle`이 있다. 손잡이는 힌지 [0,12,0]을 중심으로 시험 회전시켜 간섭을 본다. 본 이름은 고유하게 유지한다. 본을 바꾸면 애니메이션과 렌더 컨트롤러의 참조도 갱신한다.
 4. **[텍스처 작업표](TEXTURES.md)**에 따라 UV를 확정한 뒤 채색한다. Edit에서 치수를 바꿨다면 Paint에서 뒤·밑면까지 다시 확인한다.
@@ -37,7 +30,7 @@
 
 ## 확인 절차
 
-저장소 루트에서 Node.js 22 이상으로 `node tide/check.mjs`를 실행한다. 초기 샘플의 참조와 Box UV를 확인하는 검사다. 실제 렌더링은 별도로 확인한다.
+저장소 루트에서 Node.js 22 이상으로 `node tide_lantern/check.mjs`를 실행한다. 초기 샘플의 참조와 Box UV를 확인하는 검사다. 실제 렌더링은 별도로 확인한다.
 
 테스트 월드에 BP와 RP를 함께 적용한다. manifest 최소 엔진은 예제 기준 1.21.90이다. 명령 사용이 가능한 월드에서 아래 두 대상을 따로 확인한다.
 

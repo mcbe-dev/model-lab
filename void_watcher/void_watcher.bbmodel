@@ -747,163 +747,163 @@
     },
     {
       "type": "locator",
-      "name": "dust_0",
-      "position": [
-        -19,
-        21,
-        -6
-      ],
-      "uuid": "6f9b2eda-13e1-4d33-8984-aebb15e6f9f6"
-    },
-    {
-      "type": "locator",
-      "name": "dust_1",
+      "name": "aura_0",
       "position": [
         -16,
-        28,
+        26,
+        -6
+      ],
+      "uuid": "ab979022-a2e6-423d-8eee-7508d1d3a588"
+    },
+    {
+      "type": "locator",
+      "name": "aura_1",
+      "position": [
+        -14,
+        32,
         0
       ],
-      "uuid": "37753cda-1f4e-4b24-8c46-febeb2fad97c"
+      "uuid": "ed25d362-1d88-4585-8748-6955399f08f9"
     },
     {
       "type": "locator",
-      "name": "dust_2",
+      "name": "aura_2",
       "position": [
-        -10,
-        33,
+        -8,
+        36,
         6
       ],
-      "uuid": "7c259f0c-9efa-4342-8cc6-798347bc9a75"
+      "uuid": "3237c877-c041-49a9-8592-681e7d36e0c0"
     },
     {
       "type": "locator",
-      "name": "dust_3",
+      "name": "aura_3",
       "position": [
         0,
-        35,
+        38,
         -6
       ],
-      "uuid": "0da3897c-8e10-403e-8b40-8bbbcaccd35d"
+      "uuid": "92c29ccb-a103-4b39-85e6-eddf14393af3"
     },
     {
       "type": "locator",
-      "name": "dust_4",
+      "name": "aura_4",
       "position": [
-        9,
-        33,
+        8,
+        36,
         0
       ],
-      "uuid": "c3d95436-7e23-45f9-8281-4626b88c4101"
+      "uuid": "520efb55-ac61-474b-8dd8-e73882ac8e04"
     },
     {
       "type": "locator",
-      "name": "dust_5",
+      "name": "aura_5",
       "position": [
-        16,
-        28,
-        6
-      ],
-      "uuid": "e753bb9f-0fb9-4cb0-88b7-14e18abff62a"
-    },
-    {
-      "type": "locator",
-      "name": "dust_6",
-      "position": [
-        19,
-        21,
-        -6
-      ],
-      "uuid": "61114bc0-5614-4dbc-81a7-c504e6a3d925"
-    },
-    {
-      "type": "locator",
-      "name": "dust_7",
-      "position": [
-        16,
         14,
-        0
-      ],
-      "uuid": "460e89a3-47ff-41ee-8342-2e4c50a382d1"
-    },
-    {
-      "type": "locator",
-      "name": "dust_8",
-      "position": [
-        10,
-        9,
+        32,
         6
       ],
-      "uuid": "41e38747-5f30-4ff8-8754-ac10e603c2d9"
+      "uuid": "396d648b-3239-41a2-822c-8fa781b67917"
     },
     {
       "type": "locator",
-      "name": "dust_9",
+      "name": "aura_6",
+      "position": [
+        16,
+        26,
+        -6
+      ],
+      "uuid": "bb8a46b8-9963-4e04-887b-f79508a049c1"
+    },
+    {
+      "type": "locator",
+      "name": "aura_7",
+      "position": [
+        14,
+        20,
+        0
+      ],
+      "uuid": "e1cc2368-97e6-48d1-8c41-354a99e040eb"
+    },
+    {
+      "type": "locator",
+      "name": "aura_8",
+      "position": [
+        8,
+        16,
+        6
+      ],
+      "uuid": "dd646769-7e8a-4a5b-8a92-6403b0412cab"
+    },
+    {
+      "type": "locator",
+      "name": "aura_9",
       "position": [
         0,
-        7,
+        14,
         -6
       ],
-      "uuid": "22d5feba-c325-42c5-830c-c441ab264c68"
+      "uuid": "c428e4a9-f115-4747-8e0b-09f394fbb3f5"
     },
     {
       "type": "locator",
-      "name": "dust_10",
+      "name": "aura_10",
       "position": [
-        -10,
-        9,
+        -8,
+        16,
         0
       ],
-      "uuid": "0b168098-a5dc-4a16-8fc6-be5623d5bb29"
+      "uuid": "09b973b8-1277-4a54-8afe-3ef501ea9903"
     },
     {
       "type": "locator",
-      "name": "dust_11",
+      "name": "aura_11",
       "position": [
-        -16,
-        14,
+        -14,
+        20,
         6
       ],
-      "uuid": "1df73b6c-70f0-4148-8138-348ae2e3a4b7"
+      "uuid": "3325c2b1-aaeb-4a8f-8229-442008da0ff1"
     },
     {
       "type": "locator",
-      "name": "dust_12",
+      "name": "aura_12",
       "position": [
         5,
         23,
         -17
       ],
-      "uuid": "a84b01c8-72dd-4fa7-8470-ca026118f1fd"
+      "uuid": "f5932442-241c-4717-8ef4-633acb4bedb7"
     },
     {
       "type": "locator",
-      "name": "dust_13",
+      "name": "aura_13",
       "position": [
         -5,
         23,
         -17
       ],
-      "uuid": "65146462-6852-4ef5-87c5-f94e856b1e8d"
+      "uuid": "0212c84e-bb97-4fb9-89a3-5b2f4761d08a"
     },
     {
       "type": "locator",
-      "name": "dust_14",
+      "name": "aura_14",
       "position": [
         -5,
         13,
         -17
       ],
-      "uuid": "9439b12a-c190-4515-8a98-d84195503645"
+      "uuid": "6d9277cb-996f-4e51-8dcf-6a4a0dcda4fa"
     },
     {
       "type": "locator",
-      "name": "dust_15",
+      "name": "aura_15",
       "position": [
         5,
         13,
         -17
       ],
-      "uuid": "10d216c9-4815-49f1-82e6-129c490ef75a"
+      "uuid": "a8c2bfe2-63e9-45bd-8fb0-17279ee9eafb"
     }
   ],
   "outliner": [
@@ -917,22 +917,22 @@
       "uuid": "e11cb36a-182d-426d-8b1a-94fa82adeffa",
       "children": [
         "034d4c20-97bc-4b86-8e87-4b8abdc47139",
-        "6f9b2eda-13e1-4d33-8984-aebb15e6f9f6",
-        "37753cda-1f4e-4b24-8c46-febeb2fad97c",
-        "7c259f0c-9efa-4342-8cc6-798347bc9a75",
-        "0da3897c-8e10-403e-8b40-8bbbcaccd35d",
-        "c3d95436-7e23-45f9-8281-4626b88c4101",
-        "e753bb9f-0fb9-4cb0-88b7-14e18abff62a",
-        "61114bc0-5614-4dbc-81a7-c504e6a3d925",
-        "460e89a3-47ff-41ee-8342-2e4c50a382d1",
-        "41e38747-5f30-4ff8-8754-ac10e603c2d9",
-        "22d5feba-c325-42c5-830c-c441ab264c68",
-        "0b168098-a5dc-4a16-8fc6-be5623d5bb29",
-        "1df73b6c-70f0-4148-8138-348ae2e3a4b7",
-        "a84b01c8-72dd-4fa7-8470-ca026118f1fd",
-        "65146462-6852-4ef5-87c5-f94e856b1e8d",
-        "9439b12a-c190-4515-8a98-d84195503645",
-        "10d216c9-4815-49f1-82e6-129c490ef75a"
+        "ab979022-a2e6-423d-8eee-7508d1d3a588",
+        "ed25d362-1d88-4585-8748-6955399f08f9",
+        "3237c877-c041-49a9-8592-681e7d36e0c0",
+        "92c29ccb-a103-4b39-85e6-eddf14393af3",
+        "520efb55-ac61-474b-8dd8-e73882ac8e04",
+        "396d648b-3239-41a2-822c-8fa781b67917",
+        "bb8a46b8-9963-4e04-887b-f79508a049c1",
+        "e1cc2368-97e6-48d1-8c41-354a99e040eb",
+        "dd646769-7e8a-4a5b-8a92-6403b0412cab",
+        "c428e4a9-f115-4747-8e0b-09f394fbb3f5",
+        "09b973b8-1277-4a54-8afe-3ef501ea9903",
+        "3325c2b1-aaeb-4a8f-8229-442008da0ff1",
+        "f5932442-241c-4717-8ef4-633acb4bedb7",
+        "0212c84e-bb97-4fb9-89a3-5b2f4761d08a",
+        "6d9277cb-996f-4e51-8dcf-6a4a0dcda4fa",
+        "a8c2bfe2-63e9-45bd-8fb0-17279ee9eafb"
       ]
     },
     {
@@ -3295,312 +3295,416 @@
             {
               "channel": "particle",
               "time": 0,
-              "uuid": "ce3486e8-6999-4d8c-8111-2f8dcbed7463",
+              "uuid": "48860f1e-82f2-4d08-8a72-0fdcb7d5eea3",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_2",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 0.15,
-              "uuid": "f176c4a0-9028-4bd0-88e5-ffd98a752d24",
+              "time": 0.1,
+              "uuid": "4ad2d8f8-3740-46a2-8f32-bb850484e5da",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_6",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.25,
+              "uuid": "903c9451-4a22-4916-8c8e-456a6adba30e",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.35,
-              "uuid": "1bd25b4c-296f-4f3b-8559-29519adc953d",
+              "uuid": "307c8e0f-3658-4114-83a1-b775f5cdd72d",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_11",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.5,
-              "uuid": "146c82d1-0700-43eb-8b05-6b907d75d7be",
+              "uuid": "3e74f86b-5260-4b12-86e7-b77c1053e556",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_4",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_8",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 0.65,
-              "uuid": "6c3e6855-e6f3-400d-8e4b-43b424bd39bd",
+              "time": 0.6,
+              "uuid": "8138e534-187d-43c4-8b2f-85e5614b7ca8",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_8",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_1",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.75,
+              "uuid": "cc649022-b670-4f0e-8f30-d70e5ec839e6",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_5",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.85,
-              "uuid": "b594c1ac-3162-4864-8b81-ac40343899d5",
+              "uuid": "3f27b0bf-5b33-482d-86ae-30c889bb14be",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_1",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_10",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1,
-              "uuid": "da286e17-7f97-46c6-84bd-7fae296f17a8",
+              "uuid": "793fc1af-9d9b-45aa-8c45-63b330752d49",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_5",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_3",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 1.15,
-              "uuid": "04b76ce4-b24a-4b0f-833e-7a1501772ffd",
+              "time": 1.1,
+              "uuid": "936aceb6-6492-4d9e-8e58-cb0ab20d727d",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_10",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_7",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.25,
+              "uuid": "f3c92957-d8dd-431d-8ca8-d90d0e9e1fea",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.35,
-              "uuid": "0cd4c9f9-6d48-490b-872a-b06f46d148fc",
+              "uuid": "765d482a-a12b-4893-8723-8302d4e57e94",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_3",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_9",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.5,
-              "uuid": "01534120-bf26-4e68-8994-f28a37c1f7c1",
+              "uuid": "d305c97a-2188-4faa-83aa-b25753c2d3e8",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_7",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 1.65,
-              "uuid": "74c86625-d695-4a39-89f6-62a3db818d43",
+              "time": 1.6,
+              "uuid": "a87cb372-7357-43df-8118-8ccecd13981a",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_0",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.75,
+              "uuid": "6049bba7-cbf1-49ba-8b8d-3bf8431680d2",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_7",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.85,
-              "uuid": "fff496e5-9dc0-4f58-805e-b40633d0b57e",
+              "uuid": "f6fd920e-ca5a-4a85-869c-b4673650233f",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_9",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2,
-              "uuid": "567ec6fc-7a37-441f-8558-92da55caf4c0",
+              "uuid": "6e773b09-5730-475d-8955-295fdaf7b58d",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_2",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_10",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 2.15,
-              "uuid": "358add4e-269c-4204-858a-7afa5646d7bb",
+              "time": 2.1,
+              "uuid": "e0612332-36ac-4052-8009-0869b69a6311",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_6",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.25,
+              "uuid": "54890901-0d28-4881-82ee-8236c1b2310d",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_1",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.35,
-              "uuid": "0a457104-8430-46d2-86a8-942a35dfd76a",
+              "uuid": "3d89a59b-fc1f-4a61-85ab-e92742feb8d0",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_11",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_8",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.5,
-              "uuid": "28a5724a-0273-487a-81c0-b1edc8042b01",
+              "uuid": "06422af2-31f1-4f06-868f-b08ef1390575",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_4",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_3",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 2.65,
-              "uuid": "8c89500b-e500-4882-873c-8467b280efe5",
+              "time": 2.6,
+              "uuid": "54268a3a-5fa2-4cce-8726-bafa13f1780a",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_8",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.75,
+              "uuid": "b6a464f7-1998-4d45-89be-9a19e7452203",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_5",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.85,
-              "uuid": "0ae1af0a-24a5-4f43-8675-0e3f8d59e12c",
+              "uuid": "39046046-0f9e-40cd-85f8-37992318e81c",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_1",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_9",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 3,
-              "uuid": "a5e56b0f-065e-411e-890e-219389db4277",
+              "uuid": "d82a5c6f-e55b-423f-8e76-5e41c1b0eb4f",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_5",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 3.15,
-              "uuid": "7db61c9a-8b55-4840-8eca-9d621fafaa38",
+              "time": 3.1,
+              "uuid": "8d91858a-0170-43ca-81eb-d0c6d66a8c95",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_10",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_3",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 3.25,
+              "uuid": "1cdba7ee-4d01-48f9-814f-c78c7419fae0",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_10",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 3.35,
-              "uuid": "530cbc04-d739-451f-8523-e10aa6627407",
+              "uuid": "88441571-ae5b-4f13-8546-8fce3b663001",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_3",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 3.5,
-              "uuid": "b01625bd-04c8-48c5-81c5-2c852879cd09",
+              "uuid": "d7019d83-5b20-432d-8fe2-4124a557064f",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_7",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 3.65,
-              "uuid": "7cbfa4f7-8633-4256-84e4-31c50edf9f3d",
+              "time": 3.6,
+              "uuid": "d715a58d-297b-4b47-872b-f92b0811ceaf",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_0",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_9",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 3.75,
+              "uuid": "6ebbcfea-3f63-4e60-8fab-905e5d8a6ac9",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 3.85,
-              "uuid": "dbb9be72-e64d-4350-8a7b-1345458ce6c4",
+              "uuid": "b0bc3fec-a068-4947-8a09-f5eee310e21e",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_9",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             }
@@ -5140,208 +5244,351 @@
             {
               "channel": "particle",
               "time": 0,
-              "uuid": "2f4fcfd7-e555-4d2b-87c5-3c72704e6f25",
+              "uuid": "06a7e9d6-106f-42cc-8994-5f95812ffe6e",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_4",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 0.25,
-              "uuid": "1c84efb5-bdd6-4378-87c1-e57d00d9ce29",
+              "time": 0.15,
+              "uuid": "98277bde-d34b-444f-8eba-75878cb16713",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_0",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.3,
+              "uuid": "9d0daac3-a806-4af8-86ee-e6cc8eef0666",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_1",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.45,
-              "uuid": "02cf7f1a-2135-40ea-8ee2-cdc99f93b76f",
+              "uuid": "fa598ae0-0025-4efc-8ad5-9be5a0f25d60",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_12",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_12",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.55,
+              "uuid": "e4d014f9-1cf9-4261-8349-4185af21ec0d",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_7",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.65,
-              "uuid": "80e12fd5-338f-4633-8e63-0b268a439ed9",
+              "uuid": "a10fa7c1-6a87-49b6-802d-11b52797b888",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_13",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_13",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.8,
+              "uuid": "05992b65-3b00-46aa-8715-18fc94cec847",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.85,
-              "uuid": "98ec190b-845f-43e7-8ab6-77f9b584171b",
+              "uuid": "7d02f013-b14f-4a41-8f5b-69d72fd2ff61",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_14",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_14",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.95,
+              "uuid": "d7b368de-4209-4b62-875c-6f1ed8ad99ce",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.05,
-              "uuid": "a2dd9003-5f26-47af-8e0d-0236fb334ac7",
+              "uuid": "97ff17e7-76c1-4afa-8501-4377b5828093",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_15",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_15",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.15,
+              "uuid": "8cc78ffb-6380-42a2-879e-4f3ef24c78cf",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.25,
-              "uuid": "3e28d1f9-793d-4006-885e-f81109ee185a",
+              "uuid": "808ca11b-7a6c-4445-8027-74934adca0b4",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_12",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_12",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.35,
+              "uuid": "e7fa8e07-401f-4f60-8f04-bd9e946ed2d5",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_5",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.45,
-              "uuid": "e56c1c71-b74d-4b0f-86df-104b51ff7c40",
+              "uuid": "1774a865-73ac-4e3c-8216-294fd93df7a4",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_13",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_13",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.55,
+              "uuid": "06836ccd-5edc-435b-89a6-3b91a7610baa",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_3",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.65,
-              "uuid": "e70269a5-0566-4a9a-8590-f3b06331a404",
+              "uuid": "4979cd36-1818-468d-8c59-5aa52c008ada",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_14",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_14",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.75,
+              "uuid": "a007d6cd-072e-47e8-8021-4845cf0c13b6",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.85,
-              "uuid": "6cdb769c-e208-4c0e-85eb-7bf6796c84e5",
+              "uuid": "dd5d078a-5908-43c8-8b83-17dd561affc6",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_15",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_15",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 1.95,
-              "uuid": "cdd9cfb5-9289-4955-8d9a-51666aa556d4",
+              "uuid": "e94b5c22-240f-47cb-8525-998062e68af2",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_12",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_12",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2,
-              "uuid": "c7b63146-8fd9-41fe-88c9-bb12c958732f",
+              "uuid": "ed09b909-a8a2-4621-8eaa-2df77b21d771",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_14",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_14",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.05,
-              "uuid": "2a71f71c-8d4a-4b9b-8e41-d7b4037928ce",
+              "uuid": "f0630d68-9fdc-45ee-88ef-36c6a82eef8e",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_13",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_13",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.1,
-              "uuid": "480e815a-6036-4671-86b0-0ce55dabd410",
+              "uuid": "140c2851-b5f0-4ff1-8a66-5dfd99fe2329",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_15",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_15",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.2,
+              "uuid": "71b9a5bc-4918-4a79-88db-3625913fbffc",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.3,
-              "uuid": "a16b75fc-8d87-4d84-8521-cc61afe9566f",
+              "uuid": "8af2c1b7-e7fb-49b9-8cda-de868be29477",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_3",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_3",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.45,
+              "uuid": "bee0e7da-8bc4-4ff3-8ee4-997c84339195",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 2.55,
-              "uuid": "28a2403b-06a3-43e1-83cc-6cde0b3be0dd",
+              "uuid": "5e07801a-2f89-4d6e-8197-b81254b3ff93",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_6",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.7,
+              "uuid": "83451a15-890c-4888-89ad-9a80069255d3",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             }
@@ -6082,52 +6329,52 @@
             {
               "channel": "particle",
               "time": 0.05,
-              "uuid": "b94205b1-9d55-4f37-8b85-5d5963ee1a3c",
+              "uuid": "1a220ba0-97fb-45d7-84bd-327c0ecc52cd",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_5",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_5",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.1,
-              "uuid": "0a77cb0d-28ac-4386-801a-d018a6b0b0af",
+              "uuid": "4ef33006-d46f-4b1c-8c00-f49e1b886031",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_1",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_1",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.15,
-              "uuid": "2346138f-5fb8-4aa4-8993-fc4a25ac5a96",
+              "uuid": "257df5fb-9854-4b81-83eb-db822155eaec",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_11",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.2,
-              "uuid": "571b716b-d2c7-496c-8df3-34e4f30519ec",
+              "uuid": "2968bc81-8871-4011-88f0-74ae0ac50385",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_7",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_7",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             }
@@ -7316,130 +7563,130 @@
             {
               "channel": "particle",
               "time": 0.15,
-              "uuid": "dcc351ac-7578-4bb1-8ed4-bcf3c915c5c4",
+              "uuid": "3b430b86-fdf5-4d5a-80db-be1ca7a296f0",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_4",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.25,
-              "uuid": "4d77733a-022e-44bf-80a7-0d8aa8041a89",
+              "uuid": "42b2557f-8d6a-4044-8bfd-07fbf8876199",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_1",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_1",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.4,
-              "uuid": "8789ffee-5d1a-4a43-81c4-3f8e66f794ed",
+              "uuid": "de578f36-5ef4-4412-86d5-d1cd3e124320",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_6",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_6",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.45,
-              "uuid": "001dde6c-026c-4e0b-8c54-b4e51d2ee9fc",
+              "uuid": "75505cdb-d229-4834-815c-85d2225a4ece",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_0",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_0",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.5,
-              "uuid": "29e7af65-c36e-4cc4-8df0-c86c63938c78",
+              "uuid": "143e2733-abb9-45a2-81e6-50584a1e449d",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_5",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_5",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.55,
-              "uuid": "92b15d26-9096-4bb1-8357-7ab107c35c06",
+              "uuid": "028a20ff-34fa-4455-80c6-5ef84827f3a7",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_11",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_11",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.6,
-              "uuid": "c1f7370e-e847-47ec-8ed1-c768298f765b",
+              "uuid": "e62a6e51-1bbc-42a1-814b-2e836bd0cdab",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_2",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_2",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.65,
-              "uuid": "f6afe8ad-43d4-4df6-8fea-f2103caaac18",
+              "uuid": "5edada86-fef9-4277-88d0-3f33dd2f1089",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_8",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_8",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.7,
-              "uuid": "1411cb82-46b6-4f02-8eeb-4e825ef76c1b",
+              "uuid": "9fc9a947-f74e-4b6b-8c1d-1c2010502cde",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_4",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_4",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             },
             {
               "channel": "particle",
               "time": 0.75,
-              "uuid": "2db9fddc-70ce-41d1-8fc0-42002c3099b9",
+              "uuid": "f2a9a357-ce9e-4d06-8480-dfd464925b89",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "purple_dust",
-                  "locator": "dust_10",
-                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                  "effect": "portal",
+                  "locator": "aura_10",
+                  "script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
                 }
               ]
             }

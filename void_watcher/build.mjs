@@ -89,7 +89,7 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
-const particle_effects=installDust({bones,elements,groups,clips,animations,uuid,json,save})
+const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
 json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:64,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:64,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
@@ -130,7 +130,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,2,0],pack={}
+const version=[1,3,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})
@@ -139,6 +139,3 @@ for(const p of ['BP','RP']){
  for(const f of fs.readdirSync(p,{recursive:true}))if(fs.statSync(p+'/'+f).isFile())pack[p+'/'+f.replaceAll('\\','/')]=fs.readFileSync(p+'/'+f)
 }
 save('./void_watcher.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
-
-const editorFiles=[id+'.bbmodel',...Object.keys(pack).filter(p=>p.startsWith('RP/particles/')||p.startsWith('RP/textures/particle/'))]
-save('./void_watcher-blockbench.zip',zipSync(Object.fromEntries(editorFiles.map(p=>[p,fs.readFileSync(p)])),{mtime:new Date(2025,0,1)}))

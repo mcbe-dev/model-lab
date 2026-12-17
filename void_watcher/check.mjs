@@ -121,7 +121,7 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.position,[0,0,0])
   assert.deepEqual(b.rotation,[0,0,0])
 }
-assert.deepEqual(client.particle_effects,{portal:'minecraft:portal_directional'})
+assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
 assert.equal(g.bones.length,6)
 assert.equal(g.bones.flatMap(b=>b.cubes).length,9)
 assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\//.test(p)))
@@ -135,8 +135,8 @@ for(const animation of m.animations){
  for(const {channel,time,data_points:[{locator,effect,file,script}]} of keys){
   assert.equal(channel,'particle')
   assert(!file)
-  assert.equal(effect,'portal')
-  assert.equal(script,'variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);')
+  assert.equal(effect,'purple_dust')
+  assert.equal(script,'variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;')
   assert(time>=0&&time<animation.length)
   assert.deepEqual(exported[time.toFixed(2)],{locator,effect,pre_effect_script:script})
   const loc=m.elements.find(e=>e.name===locator&&e.type==='locator')
@@ -148,4 +148,4 @@ for(const animation of m.animations){
  }
 }
 assert.equal(used.size,Object.keys(core.locators).length)
-console.log('PASS',events,'vanilla directional portal events,',used.size,'locators, no custom particle definitions or textures')
+console.log('PASS',events,'vanilla falling dust events,',used.size,'locators, no custom particle definitions or textures')

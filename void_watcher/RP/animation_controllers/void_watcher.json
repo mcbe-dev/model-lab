@@ -1,0 +1,32 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.void_watcher": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "attack": "q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

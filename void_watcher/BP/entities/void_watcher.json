@@ -1,0 +1,66 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:void_watcher",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:attacking": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 1.65
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      }
+    },
+    "component_groups": {
+      "modelling:charge": {
+        "minecraft:timer": {
+          "looping": false,
+          "time": 1.6,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "events": {
+      "modelling:attack": {
+        "add": {
+          "component_groups": [
+            "modelling:charge"
+          ]
+        },
+        "set_property": {
+          "modelling:attacking": true
+        }
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:charge"
+          ]
+        },
+        "set_property": {
+          "modelling:attacking": false
+        }
+      }
+    }
+  }
+}

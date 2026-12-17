@@ -1,3 +1,4 @@
+import {animate,durations} from './motion.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
@@ -79,7 +80,7 @@ const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
 function clip(type,length,loop){
  const name='animation.modelling.'+id+'.'+type, tracks={},animators={}
  animations[name]={loop,animation_length:length,bones:tracks}
- clips.push({name,uuid:uuid(type),loop:loop?'loop':'once',length,snapping:20,animators})
+ clips.push({name,uuid:uuid(type),loop:loop===true?'loop':loop?'hold':'once',length,snapping:20,animators})
  return (bone,channel,keys)=>{
   const a=animators[uuid(bone)]??={name:bone,type:'bone',keyframes:[]}
   const values=(tracks[bone]??={})[channel]={}
@@ -89,48 +90,47 @@ function clip(type,length,loop){
   }
  }
 }
-const idle=clip('idle',4,true),attack=clip('attack',1.6,false)
-const wave=fn=>Array.from({length:17},(_,i)=>[i/4,fn(Math.PI*i/8)])
-idle('core','position',wave(t=>[0,1.3*Math.sin(2*t),0]))
-idle('core','rotation',wave(t=>[3*Math.sin(2*t),6*Math.sin(t),2*Math.sin(t*2)]))
-attack('core','position',[[0,[0,0,0]],[.35,[0,-1,2]],[.65,[0,-1.3,3]],[.8,[0,.6,-2]],[.9,[0,1,4]],[1.15,[0,.5,1]],[1.4,[0,-.3,-.5]],[1.6,[0,0,0]]])
-attack('core','rotation',[[0,[0,0,0]],[.65,[-10,0,-8]],[.8,[8,0,3]],[.95,[-12,0,0]],[1.3,[3,0,0]],[1.6,[0,0,0]]])
-moons.forEach(([x,y,z],i)=>{
- const b='satellite_'+i,s=Math.sign(x),h=Math.sign(y)
- idle(b,'position',wave(t=>{
-  const a=.24*Math.sin(t),r=1+.045*Math.sin(2*t+i)
-  return [r*(x*Math.cos(a)-y*Math.sin(a))-x,r*(x*Math.sin(a)+y*Math.cos(a))-y+1.25*Math.sin(t*2+i),5*Math.sin(t+i*1.57)]
- }))
- idle(b,'rotation',wave(t=>[8*Math.sin(t+i),18*Math.sin(t+i*2),10*Math.sin(t*2+i)]))
- const move=(X,Y,Z)=>[s*X-x,h*Y-y,Z-z]
- attack(b,'position',[[0,[0,0,0]],[.25,move(15,12,-1)],[.55,move(11,10,-14)],[.75,move(8,8,-16)],[.85,move(10,10,-12)],[1.05,move(16,13,2)],[1.35,move(14,11,z+2)],[1.6,[0,0,0]]])
- attack(b,'rotation',[[0,[0,0,0]],[.4,[0,s*23,h*s*18]],[.75,[0,0,0]],[1.05,[h*24,-s*35,-s*h*25]],[1.6,[0,0,0]]])
-})
-attack('bolt','position',[[0,[0,0,0]],[.25,[0,-1,-7]],[.55,[0,-1,-12]],[.75,[0,0,-17]],[.85,[0,0,-21]],[1.25,[0,-2,-49]],[1.3,[0,-2,-52]],[1.35,[0,0,0]],[1.6,[0,0,0]]])
-attack('bolt','scale',[[0,1],[.2,.01],[.4,.42],[.7,1.15],[.8,1.4],[.9,1],[1.2,.85],[1.3,0],[1.35,0],[1.6,1]].map(([t,n])=>[t,uniform(n)]))
-attack('bolt','rotation',[[0,[0,0,0]],[.8,[32,45,135]],[1.3,[96,135,360]],[1.6,[0,0,360]]])
-for(let i=0;i<8;i++){
- const b='mote_'+i,a=i*Math.PI/4
- const point=(r,ang,z)=>[r*Math.cos(ang),r*Math.sin(ang),z]
- idle(b,'position',wave(t=>point(20+1.5*Math.cos(t*2+a),a+t,-5+5*Math.cos(t+a))))
- idle(b,'scale',wave(t=>uniform(.65+.35*Math.sin(3*t+2*a))))
- attack(b,'position',[[0,point(20,a,-5)],[.3,point(17,a+.5,-9)],[.65,point(7,a+1.4,-16)],[.8,point(3,a+1.9,-20)],[1.15,point(20,a+2,-26-i%3*4)],[1.4,point(23,a+2,-30)],[1.45,point(20,a,-5)],[1.6,point(20,a,-5)]])
- attack(b,'scale',[[0,.6],[.65,1.35],[.8,.45],[.95,1.65],[1.35,0],[1.45,0],[1.6,.6]].map(([t,n])=>[t,uniform(n)]))
-}
+animate(clip,moons)
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:64,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 
-const ctl='controller.animation.modelling.'+id,flag='modelling:attacking',test="q.property('"+flag+"')"
-json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
- idle:{animations:['idle'],blend_transition:.15,transitions:[{attack:test}]},
- attack:{animations:['attack'],blend_transition:.15,transitions:[{idle:'!'+test}]}
-}}}})
-json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},animations:{idle:clips[0].name,attack:clips[1].name,state:ctl},scripts:{animate:['state']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}}}})
-json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{[flag]:{type:'bool',default:false,client_sync:true}}},
+const ctl='controller.animation.modelling.'+id,flag='modelling:attacking',dying='modelling:dying'
+const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')"
+const flinch=ctl+'.flinch'
+json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{
+ [ctl]:{initial_state:'idle',states:{
+  idle:{animations:['idle'],blend_transition:.2,transitions:[{death:dead},{attack:test}]},
+  attack:{animations:['attack'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
+  death:{animations:['death']}
+ }},
+ [flinch]:{initial_state:'ready',states:{
+  ready:{transitions:[{hit:'q.hurt_time > 0 && !('+dead+')'}]},
+  hit:{animations:['hit'],blend_transition:.1,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
+ }}
+}})
+const rc='controller.render.modelling.'+id
+json('RP/render_controllers/'+id+'.json',{format_version:'1.8.0',render_controllers:{[rc]:{
+ geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default'],part_visibility:[{bolt:'!('+dead+')'}]
+}}})
+json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
+ identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
+ animations:{...Object.fromEntries(clips.map(c=>[c.name.split('.').at(-1),c.name])),state:ctl,flinch},
+ scripts:{animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
+}}})
+const timer=(time,event)=>({'minecraft:timer':{looping:false,time,time_down_event:{event,target:'self'}}})
+const sync={type:'bool',default:false,client_sync:true}
+json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
+ description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{[flag]:sync,[dying]:sync}},
  components:{'minecraft:collision_box':{width:1,height:1.65},'minecraft:physics':{has_gravity:false,has_collision:true},'minecraft:health':{value:20,max:20}},
- component_groups:{'modelling:charge':{'minecraft:timer':{looping:false,time:1.6,time_down_event:{event:'modelling:reset',target:'self'}}}},
- events:{'modelling:attack':{add:{component_groups:['modelling:charge']},set_property:{[flag]:true}},'modelling:reset':{remove:{component_groups:['modelling:charge']},set_property:{[flag]:false}}}}})
-const version=[1,0,0],pack={}
+ component_groups:{'modelling:charge':timer(durations.attack,'modelling:reset'),'modelling:fade':timer(1.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}},
+ events:{
+  'modelling:attack':{add:{component_groups:['modelling:charge']},set_property:{[flag]:true}},
+  'modelling:reset':{remove:{component_groups:['modelling:charge']},set_property:{[flag]:false}},
+  'modelling:death':{remove:{component_groups:['modelling:charge']},add:{component_groups:['modelling:fade']},set_property:{[flag]:false,[dying]:true}},
+  'modelling:remove':{add:{component_groups:['modelling:gone']}}
+ }
+}})
+const version=[1,1,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

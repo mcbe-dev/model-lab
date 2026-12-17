@@ -1,10 +1,10 @@
+import {frame,clips,duration,single} from './playback.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 process.chdir(import.meta.dirname)
 const read=p=>JSON.parse(fs.readFileSync(p)),png=p=>PNG.sync.read(fs.readFileSync(p))
 const bones=read('RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0].bones
-const clips=Object.values(read('RP/animations/void_watcher.animation.json').animations)
 const tex=png('RP/textures/entity/void_watcher.png'), icon=png('void_watcher.png')
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/void_watcher-'+k
@@ -21,20 +21,7 @@ still('texture',enlarge(tex,12));still('icon',enlarge(icon,24))
 const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
-function sample(track,t,def=0){
- if(!track)return [def,def,def]
- const keys=Object.keys(track).sort((a,b)=>a-b)
- let prev=keys[0]
- for(const k of keys){
-  if(+k>=t){
-   const f=k===prev?0:(t-prev)/(k-prev)
-   return track[prev].map((v,i)=>v*(1-f)+track[k][i]*f)
-  }
-  prev=k
- }
- return track[prev]
-}
-function render(w,h,clip,t,yaw,pitch,span,offset=0){
+function render(w,h,pose,yaw,pitch,span,offset=0){
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
  const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]
@@ -45,7 +32,7 @@ function render(w,h,clip,t,yaw,pitch,span,offset=0){
   buf[a]=66+88*q;buf[a+1]=63+79*q;buf[a+2]=94+99*q;buf[a+3]=255
  }
  for(const {name,pivot,cubes} of bones)for(const cube of cubes){
-  const tracks=clip?.bones[name],pos=sample(tracks?.position,t),s=sample(tracks?.scale,t,1)[0],rot=sample(tracks?.rotation,t).map(x=>x*PI/180)
+  const {position:pos,scale:[s],rotation}=pose[name],rot=rotation.map(x=>x*PI/180)
   if(s<.001)continue
   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
   function turn([x,y,z]){
@@ -82,14 +69,15 @@ function render(w,h,clip,t,yaw,pitch,span,offset=0){
  return im
 }
 for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]){
- still(name,render(576,576,null,0,y,p,42))
+ still(name,render(576,576,single(null,0),y,p,42))
 }
-still('3d',render(864,864,clips[0],.25,.43,.28,45))
-for(const [i,type] of ['idle','attack'].entries()){
- const gif=gifenc.GIFEncoder(),clip=clips[i]
+still('3d',render(864,864,frame("idle",.25),.43,.28,45))
+for(const type of [...Object.keys(clips),'sequence']){
+ const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
- for(let f=0;f<clip.animation_length*20;f++){
-  const im=i?render(672,448,clip,f/20,.74,.22,78,9):render(512,512,clip,f/20,.43,.28,48)
+ for(let f=0;f<Math.round(seconds*20);f++){
+  const pose=frame(type,f/20)
+  const im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9):render(512,512,pose,.43,.28,type==='death'?58:48)
   if(!palette)palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }

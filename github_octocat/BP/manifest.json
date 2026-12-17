@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "GitHub Octocat BP",
+    "description": "Branch and merge with a redstone companion",
+    "uuid": "64e4e044-006e-41cd-8d61-656cec7cb237",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4dac455a-9ae9-475d-8313-54b4e734b46c",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d8d29350-2825-42f7-8032-8adee8bfd517",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

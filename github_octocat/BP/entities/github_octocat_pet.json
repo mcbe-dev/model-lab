@@ -1,0 +1,130 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:github_octocat_pet",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "merge_pet",
+          "mob"
+        ]
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 1.45
+      },
+      "minecraft:physics": {},
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:attack": {
+        "damage": 4
+      }
+    },
+    "component_groups": {
+      "modelling:wild": {
+        "minecraft:tameable": {
+          "probability": 1,
+          "tame_items": [
+            "minecraft:redstone"
+          ],
+          "tame_event": {
+            "event": "modelling:tamed",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:companion": {
+        "minecraft:is_tamed": {},
+        "minecraft:behavior.owner_hurt_by_target": {
+          "priority": 1
+        },
+        "minecraft:behavior.owner_hurt_target": {
+          "priority": 2
+        },
+        "minecraft:behavior.follow_owner": {
+          "priority": 4,
+          "speed_multiplier": 1.2,
+          "start_distance": 5,
+          "stop_distance": 2
+        }
+      },
+      "modelling:emerging": {
+        "minecraft:timer": {
+          "time": 3.4,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:land",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:active": {
+        "minecraft:movement": {
+          "value": 0.28
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_duration": 1,
+          "hit_delay_pct": 0.5,
+          "track_target": true,
+          "reach_multiplier": 1.5,
+          "speed_multiplier": 1.2
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.8
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 6
+        }
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:emerging"
+          ]
+        }
+      },
+      "modelling:tamed": {
+        "remove": {
+          "component_groups": [
+            "modelling:wild"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:companion"
+          ]
+        }
+      },
+      "modelling:land": {
+        "remove": {
+          "component_groups": [
+            "modelling:emerging"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:active",
+            "modelling:wild"
+          ]
+        }
+      }
+    }
+  }
+}

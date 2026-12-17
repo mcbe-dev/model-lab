@@ -1,0 +1,4 @@
+entity.modelling:github_octocat_pet.name=Octocat Companion
+item.spawn_egg.entity.modelling:github_octocat_pet.name=Spawn Octocat Companion
+entity.modelling:github_octocat_monster.name=Octocat Monster
+item.spawn_egg.entity.modelling:github_octocat_monster.name=Spawn Octocat Monster

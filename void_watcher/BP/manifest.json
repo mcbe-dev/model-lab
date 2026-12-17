@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Void Watcher BP",
+    "description": "Floating eye with a charged attack",
+    "uuid": "489b97ea-5187-4746-8780-cb6e022c099e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8a0619f2-0e68-42c8-8ee1-d21b39cc5303",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bbc5583d-7e1f-40f1-87ea-0758c1af63b9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

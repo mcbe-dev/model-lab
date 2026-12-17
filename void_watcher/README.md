@@ -61,7 +61,7 @@ Each event emits one particle. Twelve locators surround the core and four sit in
 
 The Blockbench project stores the keyframes, aliases, locators and scripts without a local particle file. Blockbench may show only the rig unless a local copy of the matching vanilla falling_dust.json is assigned to the Effects track for preview. No separate editor archive is needed.
 
-The gallery uses approximate dots at the exported event positions, with the requested tint and an estimate of vanilla gravity and lifetime. It does not reproduce the vanilla sprite sheet or measure the in-game color. The six views at rest exclude effects.
+The gallery samples the original 128×128 vanilla sheet from the external MCP cache. The renderer selects one of eight 8×8 frames by normalized age, evaluates size and rotation with MolangJS, multiplies the sampled color by the event tint and depth-tests the sprite against the model. A fixed seed makes the preview repeatable. The six static views exclude animation effects. World lighting, collision and exact engine randomness are outside this offline preview.
 
 The tint channels and motion are based on Mojang's [Bedrock 1.21.90 sample](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/falling_dust.json) and [later sample](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/falling_dust.json).
 
@@ -98,6 +98,14 @@ The [geometry](RP/models/entity/void_watcher.geo.json) has 6 bones, 9 cubes and 
 
 ## Rebuild and check
 
-With Node.js 22 or later, run `npm ci` in this directory. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Run `node render.mjs` to render the exported pack. The renderer assumes axis-aligned rest geometry, independent bones, uniform scale and linear keyframes.
+With Node.js 22 or later, run `npm ci` in this directory. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Rendering uses the [Blockbench MCP particle resolver](https://github.com/mcbe-dev/blockbench-mcp/commit/e15402573474ed78601e3e27e689521eb8f6b375). Place the MCP checkout beside this repository or set BLOCKBENCH_MCP_DIR to its absolute directory. From the product directory, populate the external cache once and run the offline renderer.
+
+```powershell
+node ../../blockbench-mcp/vanilla-particle.mjs v1.21.90.3 minecraft:falling_dust
+node render.mjs
+```
+
+When using a custom MCP directory, replace the CLI path above accordingly. The reader verifies the pinned sample revision and both file hashes. A missing cache stops the render. The original sheet and effect definition stay outside the add-on and repository.
+ The renderer assumes axis-aligned rest geometry, independent bones, uniform scale and linear keyframes.
 
 `npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. The live Blockbench viewport and in-game rendering remain unverified.

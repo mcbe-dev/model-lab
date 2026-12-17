@@ -1,4 +1,3 @@
-import {simulate} from './dust-preview.mjs'
 import {composite,single,route,hits,duration} from './playback.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -122,40 +121,31 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.position,[0,0,0])
   assert.deepEqual(b.rotation,[0,0,0])
 }
-const editor=unzipSync(fs.readFileSync('void_watcher-blockbench.zip'))
-assert.deepEqual(Buffer.from(editor['void_watcher.bbmodel']),fs.readFileSync('void_watcher.bbmodel'))
+assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
 assert.equal(g.bones.length,6)
 assert.equal(g.bones.flatMap(b=>b.cubes).length,9)
+assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\//.test(p)))
 const core=g.bones.find(b=>b.name==='core')
-const aliases=new Set()
+const used=new Set()
 let events=0
 for(const animation of m.animations){
- const exported=clips[animation.name]
- assert(!Object.keys(exported.bones).some(b=>b.startsWith('mote_')))
+ const exported=clips[animation.name].particle_effects
  const keys=animation.animators.effects.keyframes
- assert.equal(keys.length,Object.keys(exported.particle_effects).length)
- for(const {channel,time,data_points:[{locator,effect,file}]} of keys){
+ assert.equal(keys.length,Object.keys(exported).length)
+ for(const {channel,time,data_points:[{locator,effect,file,script}]} of keys){
   assert.equal(channel,'particle')
+  assert(!file)
+  assert.equal(effect,'purple_dust')
+  assert.equal(script,'variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;')
   assert(time>=0&&time<animation.length)
-  assert.deepEqual(exported.particle_effects[time.toFixed(2)],{locator,effect})
+  assert.deepEqual(exported[time.toFixed(2)],{locator,effect,pre_effect_script:script})
   const loc=m.elements.find(e=>e.name===locator&&e.type==='locator')
   assert(m.outliner.find(b=>b.name==='core').children.includes(loc.uuid))
-  assert.deepEqual(loc.position,core.locators[locator])
-  const {description,components}=read(file).particle_effect
-  assert.equal(description.identifier,client.particle_effects[effect])
-  for(const p of [file,'RP/'+description.basic_render_parameters.texture+'.png']){
-   assert.deepEqual(Buffer.from(pack[p]),fs.readFileSync(p))
-   assert.deepEqual(Buffer.from(editor[p]),fs.readFileSync(p))
-  }
-  const frames=simulate(effect,events++)
-  assert.equal(frames[0].length,components['minecraft:emitter_rate_instant'].num_particles)
-  assert(frames.length>1&&frames.length<20)
-  const radius=row=>row.reduce((sum,p)=>sum+Math.hypot(...p.xyz),0)/row.length
-  assert.equal(radius(frames.at(-1))<radius(frames[0]),effect==='dust_focus')
-  assert(frames.flat().every(p=>p.half>0&&p.alpha>=0&&p.alpha<=1))
-  assert(frames.at(-1)[0].alpha<frames[0][0].alpha)
-  aliases.add(effect)
+  const [x,y,z]=core.locators[locator]
+  assert.deepEqual(loc.position,[-x||0,y,z])
+  used.add(locator)
+  events++
  }
 }
-assert.equal(aliases.size,5)
-console.log('PASS',events,'particle keyframes, two locators, five Wintersky simulations and editor archive')
+assert.equal(used.size,Object.keys(core.locators).length)
+console.log('PASS',events,'vanilla falling dust events,',used.size,'locators, no custom particle definitions or textures')

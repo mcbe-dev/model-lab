@@ -4,11 +4,7 @@
     "description": {
       "identifier": "modelling:void_watcher",
       "particle_effects": {
-        "dust_drift": "modelling:dust_drift",
-        "dust_focus": "modelling:dust_focus",
-        "dust_release": "modelling:dust_release",
-        "dust_impact": "modelling:dust_impact",
-        "dust_shatter": "modelling:dust_shatter"
+        "purple_dust": "minecraft:falling_dust"
       },
       "materials": {
         "default": "entity_alphatest"

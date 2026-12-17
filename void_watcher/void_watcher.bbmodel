@@ -747,23 +747,163 @@
     },
     {
       "type": "locator",
-      "name": "dust_center",
+      "name": "dust_0",
       "position": [
-        0,
-        18,
-        0
+        -19,
+        21,
+        -6
       ],
-      "uuid": "9ac76e2e-3708-4c1b-8ba1-6e6346783104"
+      "uuid": "6f9b2eda-13e1-4d33-8984-aebb15e6f9f6"
     },
     {
       "type": "locator",
-      "name": "dust_muzzle",
+      "name": "dust_1",
+      "position": [
+        -16,
+        28,
+        0
+      ],
+      "uuid": "37753cda-1f4e-4b24-8c46-febeb2fad97c"
+    },
+    {
+      "type": "locator",
+      "name": "dust_2",
+      "position": [
+        -10,
+        33,
+        6
+      ],
+      "uuid": "7c259f0c-9efa-4342-8cc6-798347bc9a75"
+    },
+    {
+      "type": "locator",
+      "name": "dust_3",
       "position": [
         0,
-        18,
-        -16
+        35,
+        -6
       ],
-      "uuid": "61433784-3a1e-4c05-82a0-52495967e017"
+      "uuid": "0da3897c-8e10-403e-8b40-8bbbcaccd35d"
+    },
+    {
+      "type": "locator",
+      "name": "dust_4",
+      "position": [
+        9,
+        33,
+        0
+      ],
+      "uuid": "c3d95436-7e23-45f9-8281-4626b88c4101"
+    },
+    {
+      "type": "locator",
+      "name": "dust_5",
+      "position": [
+        16,
+        28,
+        6
+      ],
+      "uuid": "e753bb9f-0fb9-4cb0-88b7-14e18abff62a"
+    },
+    {
+      "type": "locator",
+      "name": "dust_6",
+      "position": [
+        19,
+        21,
+        -6
+      ],
+      "uuid": "61114bc0-5614-4dbc-81a7-c504e6a3d925"
+    },
+    {
+      "type": "locator",
+      "name": "dust_7",
+      "position": [
+        16,
+        14,
+        0
+      ],
+      "uuid": "460e89a3-47ff-41ee-8342-2e4c50a382d1"
+    },
+    {
+      "type": "locator",
+      "name": "dust_8",
+      "position": [
+        10,
+        9,
+        6
+      ],
+      "uuid": "41e38747-5f30-4ff8-8754-ac10e603c2d9"
+    },
+    {
+      "type": "locator",
+      "name": "dust_9",
+      "position": [
+        0,
+        7,
+        -6
+      ],
+      "uuid": "22d5feba-c325-42c5-830c-c441ab264c68"
+    },
+    {
+      "type": "locator",
+      "name": "dust_10",
+      "position": [
+        -10,
+        9,
+        0
+      ],
+      "uuid": "0b168098-a5dc-4a16-8fc6-be5623d5bb29"
+    },
+    {
+      "type": "locator",
+      "name": "dust_11",
+      "position": [
+        -16,
+        14,
+        6
+      ],
+      "uuid": "1df73b6c-70f0-4148-8138-348ae2e3a4b7"
+    },
+    {
+      "type": "locator",
+      "name": "dust_12",
+      "position": [
+        5,
+        23,
+        -17
+      ],
+      "uuid": "a84b01c8-72dd-4fa7-8470-ca026118f1fd"
+    },
+    {
+      "type": "locator",
+      "name": "dust_13",
+      "position": [
+        -5,
+        23,
+        -17
+      ],
+      "uuid": "65146462-6852-4ef5-87c5-f94e856b1e8d"
+    },
+    {
+      "type": "locator",
+      "name": "dust_14",
+      "position": [
+        -5,
+        13,
+        -17
+      ],
+      "uuid": "9439b12a-c190-4515-8a98-d84195503645"
+    },
+    {
+      "type": "locator",
+      "name": "dust_15",
+      "position": [
+        5,
+        13,
+        -17
+      ],
+      "uuid": "10d216c9-4815-49f1-82e6-129c490ef75a"
     }
   ],
   "outliner": [
@@ -777,8 +917,22 @@
       "uuid": "e11cb36a-182d-426d-8b1a-94fa82adeffa",
       "children": [
         "034d4c20-97bc-4b86-8e87-4b8abdc47139",
-        "9ac76e2e-3708-4c1b-8ba1-6e6346783104",
-        "61433784-3a1e-4c05-82a0-52495967e017"
+        "6f9b2eda-13e1-4d33-8984-aebb15e6f9f6",
+        "37753cda-1f4e-4b24-8c46-febeb2fad97c",
+        "7c259f0c-9efa-4342-8cc6-798347bc9a75",
+        "0da3897c-8e10-403e-8b40-8bbbcaccd35d",
+        "c3d95436-7e23-45f9-8281-4626b88c4101",
+        "e753bb9f-0fb9-4cb0-88b7-14e18abff62a",
+        "61114bc0-5614-4dbc-81a7-c504e6a3d925",
+        "460e89a3-47ff-41ee-8342-2e4c50a382d1",
+        "41e38747-5f30-4ff8-8754-ac10e603c2d9",
+        "22d5feba-c325-42c5-830c-c441ab264c68",
+        "0b168098-a5dc-4a16-8fc6-be5623d5bb29",
+        "1df73b6c-70f0-4148-8138-348ae2e3a4b7",
+        "a84b01c8-72dd-4fa7-8470-ca026118f1fd",
+        "65146462-6852-4ef5-87c5-f94e856b1e8d",
+        "9439b12a-c190-4515-8a98-d84195503645",
+        "10d216c9-4815-49f1-82e6-129c490ef75a"
       ]
     },
     {
@@ -3145,24 +3299,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_2",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 0.25,
-              "uuid": "bbff8ae1-1b05-48c9-8e9e-46805bcf64fe",
+              "time": 0.15,
+              "uuid": "f176c4a0-9028-4bd0-88e5-ffd98a752d24",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_6",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.35,
+              "uuid": "1bd25b4c-296f-4f3b-8559-29519adc953d",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_11",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3173,24 +3338,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_4",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 0.75,
-              "uuid": "a4b36749-630a-4eb5-8b2d-5e0947ea775e",
+              "time": 0.65,
+              "uuid": "6c3e6855-e6f3-400d-8e4b-43b424bd39bd",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_8",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.85,
+              "uuid": "b594c1ac-3162-4864-8b81-ac40343899d5",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_1",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3201,24 +3377,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_5",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 1.25,
-              "uuid": "d6aeee8a-f4b6-4c47-877e-d43f204b83d9",
+              "time": 1.15,
+              "uuid": "04b76ce4-b24a-4b0f-833e-7a1501772ffd",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_10",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.35,
+              "uuid": "0cd4c9f9-6d48-490b-872a-b06f46d148fc",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_3",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3229,24 +3416,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_7",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 1.75,
-              "uuid": "d78db7e4-ae0d-43e7-8b17-b1425a5cf35a",
+              "time": 1.65,
+              "uuid": "74c86625-d695-4a39-89f6-62a3db818d43",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_0",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.85,
+              "uuid": "fff496e5-9dc0-4f58-805e-b40633d0b57e",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_9",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3257,24 +3455,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_2",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 2.25,
-              "uuid": "f52165f4-8990-45bd-8159-48a2ca5c9e1f",
+              "time": 2.15,
+              "uuid": "358add4e-269c-4204-858a-7afa5646d7bb",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_6",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.35,
+              "uuid": "0a457104-8430-46d2-86a8-942a35dfd76a",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_11",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3285,24 +3494,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_4",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 2.75,
-              "uuid": "5959bb78-3a55-4d2f-8ea2-0f0e59d73a9d",
+              "time": 2.65,
+              "uuid": "8c89500b-e500-4882-873c-8467b280efe5",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_8",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.85,
+              "uuid": "0ae1af0a-24a5-4f43-8675-0e3f8d59e12c",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_1",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3313,24 +3533,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_5",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 3.25,
-              "uuid": "96fca9ee-b88f-4e3f-87d5-b259d0213125",
+              "time": 3.15,
+              "uuid": "7db61c9a-8b55-4840-8eca-9d621fafaa38",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_10",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 3.35,
+              "uuid": "530cbc04-d739-451f-8523-e10aa6627407",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_3",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -3341,24 +3572,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_7",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 3.75,
-              "uuid": "8354dbf4-a1bc-4cf4-87f4-785638503c43",
+              "time": 3.65,
+              "uuid": "7cbfa4f7-8633-4256-84e4-31c50edf9f3d",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_0",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 3.85,
+              "uuid": "dbb9be72-e64d-4350-8a7b-1345458ce6c4",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_9",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             }
@@ -4902,10 +5144,22 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_4",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.25,
+              "uuid": "1c84efb5-bdd6-4378-87c1-e57d00d9ce29",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_0",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4916,10 +5170,9 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_12",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4930,10 +5183,9 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_13",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4944,10 +5196,9 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_14",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4958,10 +5209,9 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_15",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4972,10 +5222,9 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_12",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -4986,10 +5235,35 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_focus",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_focus.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_13",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.65,
+              "uuid": "e70269a5-0566-4a9a-8590-f3b06331a404",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_14",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 1.85,
+              "uuid": "6cdb769c-e208-4c0e-85eb-7bf6796c84e5",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_15",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
@@ -5000,24 +5274,74 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_release",
-                  "locator": "dust_muzzle",
-                  "file": "RP/particles/dust_release.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_12",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             },
             {
               "channel": "particle",
-              "time": 2.5,
-              "uuid": "ea570a0d-45f3-4c59-8f66-3c8cc334ba65",
+              "time": 2,
+              "uuid": "c7b63146-8fd9-41fe-88c9-bb12c958732f",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_drift",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_drift.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_14",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.05,
+              "uuid": "2a71f71c-8d4a-4b9b-8e41-d7b4037928ce",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_13",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.1,
+              "uuid": "480e815a-6036-4671-86b0-0ce55dabd410",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_15",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.3,
+              "uuid": "a16b75fc-8d87-4d84-8521-cc61afe9566f",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_3",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 2.55,
+              "uuid": "28a2403b-06a3-43e1-83cc-6cde0b3be0dd",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_6",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             }
@@ -5762,10 +6086,48 @@
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_impact",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_impact.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_5",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.1,
+              "uuid": "0a77cb0d-28ac-4386-801a-d018a6b0b0af",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_1",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.15,
+              "uuid": "2346138f-5fb8-4aa4-8993-fc4a25ac5a96",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_11",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.2,
+              "uuid": "571b716b-d2c7-496c-8df3-34e4f30519ec",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_7",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             }
@@ -6953,15 +7315,131 @@
           "keyframes": [
             {
               "channel": "particle",
+              "time": 0.15,
+              "uuid": "dcc351ac-7578-4bb1-8ed4-bcf3c915c5c4",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_4",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.25,
+              "uuid": "4d77733a-022e-44bf-80a7-0d8aa8041a89",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_1",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.4,
+              "uuid": "8789ffee-5d1a-4a43-81c4-3f8e66f794ed",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_6",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.45,
+              "uuid": "001dde6c-026c-4e0b-8c54-b4e51d2ee9fc",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_0",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
               "time": 0.5,
               "uuid": "29e7af65-c36e-4cc4-8df0-c86c63938c78",
               "interpolation": "linear",
               "data_points": [
                 {
-                  "effect": "dust_shatter",
-                  "locator": "dust_center",
-                  "file": "RP/particles/dust_shatter.particle.json",
-                  "script": ""
+                  "effect": "purple_dust",
+                  "locator": "dust_5",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.55,
+              "uuid": "92b15d26-9096-4bb1-8357-7ab107c35c06",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_11",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.6,
+              "uuid": "c1f7370e-e847-47ec-8ed1-c768298f765b",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_2",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.65,
+              "uuid": "f6afe8ad-43d4-4df6-8fea-f2103caaac18",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_8",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.7,
+              "uuid": "1411cb82-46b6-4f02-8eeb-4e825ef76c1b",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_4",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+                }
+              ]
+            },
+            {
+              "channel": "particle",
+              "time": 0.75,
+              "uuid": "2db9fddc-70ce-41d1-8fc0-42002c3099b9",
+              "interpolation": "linear",
+              "data_points": [
+                {
+                  "effect": "purple_dust",
+                  "locator": "dust_10",
+                  "script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
                 }
               ]
             }

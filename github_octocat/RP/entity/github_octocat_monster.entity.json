@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:github_octocat_monster",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/github_octocat"
+      },
+      "geometry": {
+        "default": "geometry.modelling.github_octocat"
+      },
+      "animations": {
+        "idle": "animation.modelling.github_octocat.idle",
+        "summon": "animation.modelling.github_octocat.summon",
+        "attack": "animation.modelling.github_octocat.attack",
+        "hit": "animation.modelling.github_octocat.hit",
+        "death": "animation.modelling.github_octocat.death",
+        "motion": "controller.animation.modelling.github_octocat"
+      },
+      "scripts": {
+        "animate": [
+          "motion"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#292942",
+        "overlay_color": "#ff884c"
+      }
+    }
+  }
+}

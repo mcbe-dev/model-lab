@@ -1,0 +1,1 @@
+{"name":"github_octocat","private":true,"scripts":{"build":"node build.mjs && node render.mjs","test":"node test.mjs"},"dependencies":{"fflate":"0.8.4","gifenc":"1.0.3","omggif":"1.0.10","pngjs":"7.0.0","molangjs":"1.6.6"}}

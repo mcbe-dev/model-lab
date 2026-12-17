@@ -1,0 +1,42 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+
+process.chdir(import.meta.dirname)
+const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {encoding:'utf8'}).split('\0').filter(Boolean)
+const tracked = new Set(files)
+let docs = 0, examples = 0, images = 0, links = 0
+for (const file of files.filter(f => f.endsWith('.md'))) {
+  docs++
+  const source = fs.readFileSync(file, 'utf8')
+  assert(!/\p{Script=Hangul}/u.test(source), file + ' contains Korean text')
+  for (const [, json] of source.matchAll(/^```json\r?\n([\s\S]*?)^```/gm)) {
+    try { JSON.parse(json) } catch (error) { throw new Error(file + ' ' + error.message) }
+    examples++
+  }
+  const gallery = new Set()
+  for (const [tag, href] of source.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)) {
+    if (/^(https?:|#)/.test(href)) continue
+    const target = path.posix.join(path.posix.dirname(file), href.split('#')[0])
+    assert(tracked.has(target) || files.some(f => f.startsWith(target.replace(/\/$/, '') + '/')), file + ' missing ' + target)
+    assert(fs.existsSync(target), target)
+    links++
+    if (tag.startsWith('!')) {
+      assert(fs.statSync(target).size > 0, target)
+      gallery.add(target)
+      images++
+    }
+  }
+  if (/^[^/.][^/]*\/README\.md$/.test(file)) {
+    const folder = path.posix.dirname(file)
+    for (const preview of files.filter(f => f.startsWith(folder + '/previews/') && /\.(png|gif)$/i.test(f))) {
+      assert(gallery.has(preview), 'Missing gallery image ' + preview)
+    }
+  }
+}
+for (const file of files.filter(f => /^[^/.][^/]*\/.*\.bbmodel$/.test(f))) {
+  const product = file.split('/')[0]
+  assert(tracked.has(product + '/README.md'), product + ' needs a README')
+}
+console.log({docs, examples, images, links})

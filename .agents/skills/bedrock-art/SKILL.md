@@ -11,3 +11,15 @@ Write documentation and commit messages in English. Read the repository instruct
 4. Save a three-quarter render of the textured model and front, back, left, right, top and bottom views in previews/. Enlarge textures and icons using nearest-neighbor sampling. For flipbooks and moving animations, verify GIF frame order, timing and playback.
 5. Link the directory from the root README. Lead the product README with name, features, purpose and main image. Use relative paths to embed all previews. Include source files, usage and verification status.
 6. Verify links and embed enlarged textures, textured renders, separate icons and applicable GIFs in chat for mobile readers. Distinguish offline checks from game tests.
+
+## Production skills
+
+Use the relevant procedures below for each stage of the product.
+
+| Stage | Work |
+| --- | --- |
+| [Geometry and rigging](../bedrock-geometry/SKILL.md) | Plan the silhouette, convert coordinates, place pivots and check UVs and bounds. |
+| [Pixel art and materials](../bedrock-paint/SKILL.md) | Build palettes, tile surfaces, draw icons and isolate PBR channels. |
+| [Pack integration](../bedrock-integration/SKILL.md) | Connect blocks, display entities, held items, armor and render variants. |
+| [Motion and effects](../bedrock-motion/SKILL.md) | Animate joints, drive MoLang states, attach particles and time flipbooks and GIFs. |
+| [Review and delivery](../bedrock-delivery/SKILL.md) | Check exports, frame previews and separate offline results from game tests. |

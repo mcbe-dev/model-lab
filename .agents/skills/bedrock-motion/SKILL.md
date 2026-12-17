@@ -1,0 +1,80 @@
+---
+name: bedrock-motion
+description: Author Bedrock skeletal animation, MoLang expressions, state controllers, locator effects, flipbook textures and accurately timed GIFs.
+---
+
+# Motion and effects
+
+Choose a bone when the silhouette moves, a terrain flipbook for a repeating block surface, a render-controller texture array for entity frames, or a particle emitter for independent sparks. A fixed hand pose selected by camera does not need a motion GIF.
+
+## Animate a joint
+
+Use the hinge in the geometry example. In Animate, key the rest pose and both extremes first. Scrub through the contact points. Check the tip travels on an arc and the pin stays still. Offset secondary parts slightly after the driving motion. For a loop, match the seam in pose and velocity. For a hinged stop, hold the contact pose instead of interpolating through the housing.
+
+Save this clip under RP/animations. The linear example makes timing easy to inspect. Add ease-in and ease-out keys near each reversal if a softer stop is appropriate.
+
+```json
+{
+  "format_version":"1.8.0",
+  "animations":{
+    "animation.studio.swing":{
+      "loop":true,"animation_length":1,
+      "bones":{"hinge":{"rotation":{"0.0":[0,0,-20],"0.5":[0,0,20],"1.0":[0,0,-20]}}}
+    }
+  }
+}
+```
+
+First map swing to animation.studio.swing in the client description and run it directly with scripts.animate. Once motion is visible, put this controller under RP/animation_controllers.
+
+```json
+{
+  "format_version":"1.10.0",
+  "animation_controllers":{
+    "controller.animation.studio.motion":{
+      "initial_state":"idle",
+      "states":{
+        "idle":{"transitions":[{"moving":"q.ground_speed > 0.08"}]},
+        "moving":{"animations":["swing"],"blend_transition":0.1,
+                  "transitions":[{"idle":"q.ground_speed < 0.03"}]}
+      }
+    }
+  }
+}
+```
+
+Replace direct playback with these client description fields. Use a moving entity for the example. A stationary display will stay idle.
+
+```json
+{
+  "animations":{"swing":"animation.studio.swing","motion":"controller.animation.studio.motion"},
+  "scripts":{"animate":["motion"]}
+}
+```
+
+Transitions are evaluated in order. Put urgent exits first. Different start and stop speeds prevent flicker near a threshold. Test a forced true condition, then restore the query. For a one-shot, disable looping and test q.all_animations_finished in a state containing only finite clips. Avoid running the same clip directly and through the controller at once.
+
+Use q. for engine queries, v. for entity variables and t. for temporary values within an expression. For a procedural one-second rotation, try `math.sin(q.life_time * 360) * 20` on one axis. MoLang trigonometric inputs use degrees. Check the query in the intended context. For entity texture cycling at 5 fps over four frames, index the texture array with `math.mod(math.floor(q.life_time * 5), 4)`. This clock starts at entity creation. For event-relative playback subtract a recorded start time.
+
+## Attach a burst
+
+Define a short-lived particle in RP/particles with an identifier and a texture. Map the alias spark to that identifier under particle_effects in the client description. Add `"particle_effects":{"0.5":{"effect":"spark","locator":"tip"}}` to the clip. Test one burst with the entity still and moving. Use emitter local space for particles meant to follow the locator. Leave a trail in world space. Keep persistent effects tied to state lifetime so repeated keyframes cannot accumulate endless emitters. For sound, map a client sound_effects alias to a sound event and trigger that alias once at contact.
+
+## Animate a block texture
+
+Stack four 16×16 frames vertically into a 16×64 PNG. Define studio_panel in RP/textures/terrain_texture.json under texture_data with textures set to textures/blocks/panel. Reference that key from the block material. Add this entry to the array in RP/textures/flipbook_textures.json.
+
+```json
+[
+  {"atlas_tile":"studio_panel","flipbook_texture":"textures/blocks/panel",
+   "ticks_per_frame":2,"frames":[0,1,2,3,2,1],"blend_frames":false}
+]
+```
+
+Count frames downward from zero. The six steps take 12 ticks, or 0.6 seconds at 20 ticks per second. Mirror the frame layout in associated material maps. If static, check the atlas name, path, strip dimensions and selected tile variant. A regular item atlas icon will not inherit this terrain animation. For an animated block-item icon, test a flat item visual using the animated terrain material and inspect its GUI orientation. A shared terrain loop need not start at frame zero when a block changes state.
+
+## Deliver a faithful GIF
+
+For the example, export frames in the stated order at 10 centiseconds per step. Preserve repeated indices as holds. For a blended flipbook, render intermediate blended samples. For bones, render the textured model at each sample time with a fixed camera, crop and lighting. Sample a one-second loop at 20 fps at times 0 through 0.95 seconds. The next frame is the first pose again.
+
+Quantize cumulative time to GIF centiseconds and take successive differences. For example, 24 fps needs a mixture of 4 and 5 centiseconds. Use a consistent palette and check for trails around transparent edges. Decode the GIF and compare duration, event frames and loop seam to the source. Keep one-shot timing explicit in the product README.

@@ -1,0 +1,29 @@
+---
+name: bedrock-delivery
+description: Validate Bedrock art exports and produce mobile-readable renders, galleries, previews and verification reports.
+---
+
+# Review and delivery
+
+## Establish the source
+
+Use bb_status to check the editor connection and bb_list to inventory saved projects. Inspect the selected source and verify its path before opening or editing. A saved file list cannot establish that all editor tabs are saved. Leave tabs open. If a requested edit depends on unsaved work, identify the correct tab before exporting. Keep MCP installation and service work separate.
+
+## Verify the export
+
+- Reopen the saved project. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
+- Parse JSON and check manifest dependencies, namespace IDs, geometry identifiers, asset path case, atlas keys, controller aliases, bones and locators. Check the full motion envelope. Look for accidental UV overlaps, inverted lettering, unpainted underside faces and alpha fringes.
+- For Tide Lantern run `node tide_lantern/check.mjs` and `node tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and the sample's PNG encoding. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
+
+## Compose the gallery
+
+Set a neutral background and leave clear space around the extreme pose. Use a three-quarter view that exposes the main silhouette and important joints. Capture front, back, left, right, top and bottom orthographic views with consistent orientation. Confirm left and right against an asymmetric feature. Hide grids, selection outlines and transform handles. Keep the original pixel edges in enlarged textures and icons.
+
+Save the images in previews/ using a shared stem and descriptive suffixes. Embed the hero first, then a compact grid of six views, a texture and icon row, and the GIF where applicable. Describe the function, dimensions, controls or commands, source path, limitations and verification status. For a texture-only product use the intended surface for the applied preview and label any demonstration fixture.
+
+## Test and report
+
+1. Load both packs in a clean test world. Record game build, platform, graphics mode, experiments and pack order. Check the first content log error after a fresh reload.
+2. Compare the inventory, hotbar, character, hands, dropped item and frame where relevant. Check day and night, light and dark backgrounds, adjacent blocks and long distances. Repeat motion across several loops and interrupt it mid-state.
+3. Reproduce any defect with a single changing variable. Replace the texture with a diagnostic grid for UV issues, freeze the pose for clipping, force a single texture index for variant errors or remove optional maps for shading problems.
+4. Run `node check-docs.mjs` at the root. Open the product README and inspect images at mobile width. Report exactly which offline checks and live tests ran. Include inline previews in the final response.

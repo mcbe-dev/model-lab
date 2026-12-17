@@ -8,9 +8,21 @@ Each product directory contains the current source files, behavior and resource 
 
 Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README, including a GIF for flipbooks and moving animations.
 
+## Production skills
+
+| Stage | Work |
+| --- | --- |
+| [Geometry and rigging](.agents/skills/bedrock-geometry/SKILL.md) | Plan the silhouette, convert coordinates, place pivots and check UVs and bounds. |
+| [Pixel art and materials](.agents/skills/bedrock-paint/SKILL.md) | Build palettes, tile surfaces, draw icons and isolate PBR channels. |
+| [Pack integration](.agents/skills/bedrock-integration/SKILL.md) | Connect blocks, display entities, held items, armor and render variants. |
+| [Motion and effects](.agents/skills/bedrock-motion/SKILL.md) | Animate joints, drive MoLang states, attach particles and time flipbooks and GIFs. |
+| [Review and delivery](.agents/skills/bedrock-delivery/SKILL.md) | Check exports, frame previews and separate offline results from game tests. |
+
+Run `node check-docs.mjs` from the repository root to parse JSON examples and check relative Markdown links and product gallery references.
+
 ## Modeling workflow
 
-1. **Choose the use case and scale.** For an inventory icon, connect the item to the icon atlas. A held model does not guarantee 3D rendering in inventory, on the ground or in an item frame. Check the [block item guide](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-items-3d.mdx) for the conditions governing `block_placer`, `replace_block_item` and `item_display_transforms`.
+1. **Choose the use case and scale.** For an inventory icon, connect the item to the icon atlas. A held model does not guarantee 3D rendering in inventory, on the ground or in an item frame. For a block-shaped inventory item, use a matching block and item ID, enable `replace_block_item` in `minecraft:block_placer`, omit the sprite icon and put `item_display_transforms` beside the geometry’s bones. Test placement and each display context separately.
 2. **Start a Bedrock Model in Blockbench.** Use 16 units per block and center the origin on the floor. Block out the silhouette from the front and side. Reserve cubes for details that need depth. Adjust overlapping faces to prevent flicker. Paint rivets and grooves onto the texture.
 3. **Group moving parts in the Outliner.** Tide Lantern groups `lens` and `handle` under `base`. Test the handle around its hinge at [0, 12, 0] and check for collisions. Use unique bone names and update animation and render controller references after renaming bones.
 4. **Lay out UVs before painting.** Follow the [texture guide](TEXTURES.md). After resizing parts in Edit mode, inspect the back and underside in Paint mode.
@@ -48,10 +60,16 @@ Enable both packs in a test world with commands enabled. The sample manifests sp
 - Fix the first content log error first. Check atlas keys for missing icons, geometry IDs and controller aliases for missing models, and paths and UVs for texture issues.
 - Record game version, device, graphics mode, pack order, camera view, screenshots and logs. Tide Lantern has not been tested in game.
 
-## References
+## Sources and scope
 
-These guides informed the example at the [recorded wiki revision](https://github.com/mcbe-dev/wiki/tree/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs). Recheck build-specific tests and community reports against your target version. The dimensions and palette are examples.
+The workflows synthesize the following sources. The repository examples are original and have not been verified in game. The existing Tide Lantern example draws on the [recorded wiki revision](https://github.com/mcbe-dev/wiki/tree/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs). Recheck build-specific tests and community reports against your target version. The dimensions and palette are examples.
 
 - [Modeling tools](https://github.com/mcbe-dev/wiki/blob/main/docs/tools/modeling.mdx) · [Geometry and culling](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/models-and-geometry.mdx) · [Custom entities](https://github.com/mcbe-dev/wiki/blob/main/docs/guides/custom-entity.mdx)
 - [Attachable tests and limitations](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/attachables-and-items.mdx) · [Microsoft attachable guide](https://learn.microsoft.com/en-us/minecraft/creator/documents/attachables?view=minecraft-bedrock-stable)
 - [Render controllers](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/render-controllers.mdx) · [Animations and controllers](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/animations-and-controllers.mdx)
+
+- Geometry and UV conventions — [Blockbench Bedrock exporter](https://github.com/JannisX11/blockbench/blob/a9603c8f144de07ef2fad03102fe0ef648ff014e/js/formats/bedrock/bedrock.js) · [Bedrock modeling and animation](https://blockbench.net/wiki/guides/bedrock-modeling/)
+- Texture design — [Blockbench style guide](https://blockbench.net/wiki/guides/minecraft-style-guide/) · [Saint11 on cluster sketching](https://saint11.art/pixel_art_articles/article2/) · [Lospec community tutorials](https://lospec.com/pixel-art-tutorials/tags/clusters)
+- Item rendering — [Block items and display transforms](https://github.com/mcbe-dev/wiki/blob/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs/guides/custom-items-3d.mdx) · [Community attachable guide](https://wiki.bedrock.dev/items/attachables)
+- Frame order and timing — [Mojang flipbook samples](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/textures/flipbook_textures.json) · [Community block texture animation guide](https://wiki.bedrock.dev/blocks/flipbook-textures)
+- Motion and effects — [Microsoft controller reference](https://learn.microsoft.com/en-us/minecraft/creator/documents/animations/animationcontroller?view=minecraft-bedrock-stable) · [Particle attachment notes](https://github.com/mcbe-dev/wiki/blob/f33270c11c80465aa6f17bc18611dd0faf977c3e/docs/rendering/particles.mdx)

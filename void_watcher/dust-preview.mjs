@@ -20,12 +20,10 @@ function emissions(type){
    ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
    ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
    const xyz=[x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z].map((v,i)=>v+pose.position[i])
-   let seed=177+Math.round(Number(key)*2000)+name.length*377
-   const random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
-   const dir=Array.from(fx.pre_effect_script.matchAll(/random\(([-.\d]+), ([-.\d]+)\)/g),([,lo,hi])=>Number(lo)+(hi-lo)*random())
-   const tint=.4+.6*random()
-   const rgb=[255,76.5,229.5].map(v=>Math.round(tint*v))
-   events.push({xyz,rgb,dir,at,life:2+.45*random(),half:.8+.32*random()})
+   const rgb=Array.from(fx.pre_effect_script.matchAll(/= ([\d.]+)/g),m=>Math.round(Number(m[1])*255))
+   const seed=Math.round(Number(key)*20)+name.length
+   const life=1.44/(.2+.8*((seed*37)%101)/101)
+   events.push({xyz,rgb,at,life,half:1.2+1.2*((seed*41)%103)/103})
   }
  }
  if(type==='sequence'){
@@ -36,17 +34,16 @@ function emissions(type){
  batches.set(type,events)
  return events
 }
-export function portalAt(type,t){
+export function dustAt(type,t){
  const particles=[]
- for(const {xyz:[x,y,z],rgb,dir,at,life,half} of emissions(type)){
+ for(const {xyz:[x,y,z],rgb,at,life,half} of emissions(type)){
   const age=t-at
   if(age<0||age>=life)continue
-  const u=age/life,offset=16*(1+u-2*u*u)
-  particles.push({xyz:[x+dir[0]*offset,y+dir[1]*offset-16*u,z+dir[2]*offset],rgb,half:half*u*(2-u)})
+  particles.push({xyz:[x,y-8*age*age,z],rgb,half:half*(1-.8*age/life)})
  }
  return particles
 }
-export function drawPortal(particles,project,scale,im,zbuf){
+export function drawDust(particles,project,scale,im,zbuf){
  const {width:w,height:h,data}=im
  const dots=particles.map(p=>({...p,point:project(p.xyz)})).sort((a,b)=>a.point[2]-b.point[2])
  for(const {point:[cx,cy,z],rgb,half} of dots){
@@ -57,7 +54,7 @@ export function drawPortal(particles,project,scale,im,zbuf){
     if(zbuf[idx]>z)continue
     const u=Math.floor((x+.5-cx+r)*4/r)-3.5,v=Math.floor((y+.5-cy+r)*4/r)-3.5
     const d=u*u+v*v
-    if(d>13||Math.min(Math.abs(u),Math.abs(v))>1.5)continue
+    if(d>12)continue
     const light=d<4?1:.8
     for(let k=0;k<3;k++)data[idx*4+k]=Math.round(rgb[k]*light)
    }

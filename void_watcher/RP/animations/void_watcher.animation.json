@@ -902,164 +902,124 @@
       },
       "particle_effects": {
         "0.00": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "0.10": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.25": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "0.15": {
+          "effect": "purple_dust",
+          "locator": "dust_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.35": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_11",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.50": {
-          "effect": "portal",
-          "locator": "aura_8",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "0.60": {
-          "effect": "portal",
-          "locator": "aura_1",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.75": {
-          "effect": "portal",
-          "locator": "aura_5",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "0.65": {
+          "effect": "purple_dust",
+          "locator": "dust_8",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.85": {
-          "effect": "portal",
-          "locator": "aura_10",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.00": {
-          "effect": "portal",
-          "locator": "aura_3",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "1.10": {
-          "effect": "portal",
-          "locator": "aura_7",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.25": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "1.15": {
+          "effect": "purple_dust",
+          "locator": "dust_10",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.35": {
-          "effect": "portal",
-          "locator": "aura_9",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.50": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "1.60": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.75": {
-          "effect": "portal",
-          "locator": "aura_7",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "1.65": {
+          "effect": "purple_dust",
+          "locator": "dust_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.85": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_9",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.00": {
-          "effect": "portal",
-          "locator": "aura_10",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "2.10": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "2.25": {
-          "effect": "portal",
-          "locator": "aura_1",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "2.15": {
+          "effect": "purple_dust",
+          "locator": "dust_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.35": {
-          "effect": "portal",
-          "locator": "aura_8",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_11",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.50": {
-          "effect": "portal",
-          "locator": "aura_3",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "2.60": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "2.75": {
-          "effect": "portal",
-          "locator": "aura_5",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "2.65": {
+          "effect": "purple_dust",
+          "locator": "dust_8",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.85": {
-          "effect": "portal",
-          "locator": "aura_9",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "3.00": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "3.10": {
-          "effect": "portal",
-          "locator": "aura_3",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "3.25": {
-          "effect": "portal",
-          "locator": "aura_10",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "3.15": {
+          "effect": "purple_dust",
+          "locator": "dust_10",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "3.35": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "3.50": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "3.60": {
-          "effect": "portal",
-          "locator": "aura_9",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "3.75": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "3.65": {
+          "effect": "purple_dust",
+          "locator": "dust_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "3.85": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_9",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         }
       }
     },
@@ -1678,139 +1638,84 @@
       },
       "particle_effects": {
         "0.00": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
-        "0.15": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.30": {
-          "effect": "portal",
-          "locator": "aura_1",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+        "0.25": {
+          "effect": "purple_dust",
+          "locator": "dust_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.45": {
-          "effect": "portal",
-          "locator": "aura_12",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.55": {
-          "effect": "portal",
-          "locator": "aura_7",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_12",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.65": {
-          "effect": "portal",
-          "locator": "aura_13",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.80": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_13",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.85": {
-          "effect": "portal",
-          "locator": "aura_14",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "0.95": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_14",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.05": {
-          "effect": "portal",
-          "locator": "aura_15",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.15": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_15",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.25": {
-          "effect": "portal",
-          "locator": "aura_12",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.35": {
-          "effect": "portal",
-          "locator": "aura_5",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_12",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.45": {
-          "effect": "portal",
-          "locator": "aura_13",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.55": {
-          "effect": "portal",
-          "locator": "aura_3",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_13",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.65": {
-          "effect": "portal",
-          "locator": "aura_14",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "1.75": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_14",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.85": {
-          "effect": "portal",
-          "locator": "aura_15",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_15",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "1.95": {
-          "effect": "portal",
-          "locator": "aura_12",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_12",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.00": {
-          "effect": "portal",
-          "locator": "aura_14",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_14",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.05": {
-          "effect": "portal",
-          "locator": "aura_13",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_13",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.10": {
-          "effect": "portal",
-          "locator": "aura_15",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "2.20": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_15",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.30": {
-          "effect": "portal",
-          "locator": "aura_3",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "2.45": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "2.55": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
-        },
-        "2.70": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         }
       }
     },
@@ -2116,24 +2021,24 @@
       },
       "particle_effects": {
         "0.05": {
-          "effect": "portal",
-          "locator": "aura_5",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.10": {
-          "effect": "portal",
-          "locator": "aura_1",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.15": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_11",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.20": {
-          "effect": "portal",
-          "locator": "aura_7",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         }
       }
     },
@@ -2623,54 +2528,54 @@
       },
       "particle_effects": {
         "0.15": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.25": {
-          "effect": "portal",
-          "locator": "aura_1",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.40": {
-          "effect": "portal",
-          "locator": "aura_6",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.45": {
-          "effect": "portal",
-          "locator": "aura_0",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.50": {
-          "effect": "portal",
-          "locator": "aura_5",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.55": {
-          "effect": "portal",
-          "locator": "aura_11",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_11",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.60": {
-          "effect": "portal",
-          "locator": "aura_2",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.65": {
-          "effect": "portal",
-          "locator": "aura_8",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_8",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.70": {
-          "effect": "portal",
-          "locator": "aura_4",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         },
         "0.75": {
-          "effect": "portal",
-          "locator": "aura_10",
-          "pre_effect_script": "variable.direction.x = math.random(-0.46, 0.46); variable.direction.y = math.random(-0.25, 0.55); variable.direction.z = math.random(-0.45, 0.45);"
+          "effect": "purple_dust",
+          "locator": "dust_10",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
         }
       }
     }

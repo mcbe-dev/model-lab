@@ -4,7 +4,7 @@
     "description": {
       "identifier": "modelling:void_watcher",
       "particle_effects": {
-        "portal": "minecraft:portal_directional"
+        "purple_dust": "minecraft:falling_dust"
       },
       "materials": {
         "default": "entity_alphatest"

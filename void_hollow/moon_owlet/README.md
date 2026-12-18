@@ -1,6 +1,6 @@
 # Moon Owlet
 
-A pocket-sized owl with a heart-shaped facial disc and gold talons.
+A small owl with an obsidian mask, ivory ear tufts and a single violet eye.
 
 From the highest basalt column, the owlet listens for the note missing from the shrine. When a Shardback arrives with the right crystal, it calls Starfin down.
 
@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The owlet lifts its wings, extends its talons and dives feet first.
 
-The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

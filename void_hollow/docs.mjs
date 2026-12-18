@@ -24,7 +24,7 @@ for(const p of products){
   '[Blockbench project]('+id+'.bbmodel) · [Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
   src.elements.length+' cubes · '+src.outliner.length+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
  if(mob)list.push(gallery(id),'## Combat and summoning',attack,
-  (p.friend?'The eyes flare and close as the creature goes limp.':'The dying eye flashes, cracks and loses its light before the body gives way.')+' A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
+  'The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
   '## Movement',
   p.movement?p.movement:id==='gloom_moth'?'The wings beat faster in flight and the tails follow with a delay.':id==='rift_skitter'?'The skitter alternates two tripods and folds its legs in the air.':'The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.',
   'Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.')
@@ -44,7 +44,7 @@ for(const p of products){
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
  '![Nine creatures tend a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.2.0](void_hollow.mcaddon)** · Nine creatures and three blocks · [Repository](../README.md)',
+ '**[Download Void Hollow 1.2.1](void_hollow.mcaddon)** · Nine creatures and three blocks · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four eyes out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',

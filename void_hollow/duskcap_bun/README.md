@@ -1,6 +1,6 @@
 # Duskcap Bun
 
-A round rabbit with velvet ears poking through a spotted mushroom brim.
+A silent burrower with long, ivory-tipped ears. A Duskcap hardens into a shield of black stone above its single eye.
 
 The first bun to hear a crystal fall drums three times on the basalt. Its stolen mushroom cap muffles the echo, so a Sentinel can tell which tunnel to open.
 
@@ -48,7 +48,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The ears fold back as the bun crouches, then spring upright on a bounding headbutt.
 
-The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

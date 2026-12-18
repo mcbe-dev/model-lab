@@ -126,7 +126,12 @@ for(const p of products){
  save(p.out+'3d',hero)
  const tex=enlarge(p.tex,p.tex.width===64?12:6)
  save(p.out+'texture',tex)
- const icon=p.friend?render(p,32,0,0,'',0,'icon',(p.id==='starfin'?34:32)/p.span):render(p,32,.16,.14,'',0,'icon',1.03)
+ const iconView={
+  duskcap_bun:[15,0,0,32],lantern_kit:[11,.42,.18,34],
+  shardback:[10,.36,.24,32],starfin:[14,.67,.22,46],moon_owlet:[15,0,0,34]
+ }[p.id]
+ const [center,turn,tilt,span]=iconView??[p.center,.16,.14,p.span*1.03]
+ const icon=render({...p,center},32,turn,tilt,'',0,'icon',span/p.span)
  save(p.dir+p.id,icon)
  const big=enlarge(icon,12)
  save(p.out+'icon',big)

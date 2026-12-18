@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
 import {PNG} from 'pngjs'
 import {GifReader} from 'omggif'
+import {rock,gem,ivory} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
@@ -35,7 +36,8 @@ function validateGif(f,duration){
   frames++
  }
 }
-for(const {id,mob} of products){
+const hollowColors=new Set([...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
+for(const {id,mob,friend} of products){
  const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  pack(a)
  for(const [k,b] of Object.entries(a)){
@@ -44,6 +46,11 @@ for(const {id,mob} of products){
  }
  const kind=mob?'entity':'blocks',g=json(r+'RP/models/'+kind+'/'+id+'.geo.json')['minecraft:geometry'][0]
  const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
+ if(friend){
+  const {data}=PNG.sync.read(tex)
+  for(let i=0;i<data.length;i+=4)if(data[i+3])assert(hollowColors.has(data.readUInt32BE(i)),id+' outside the Watcher palette')
+  assert.equal(project.elements.filter(c=>c.name.startsWith('iris_')).length,1)
+ }
  assert.deepEqual(tex,Buffer.from(project.textures[0].source.split(',')[1],'base64'))
  assert.deepEqual([width,height],[g.description.texture_width,g.description.texture_height])
  const cubes=g.bones.flatMap(b=>b.cubes)

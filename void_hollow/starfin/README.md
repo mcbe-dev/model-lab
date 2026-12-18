@@ -1,6 +1,6 @@
 # Starfin
 
-A floating whale calf with a star on its brow and a split lavender fluke.
+A whale calf that swims through the dark. A crystal crowns its back and a violet seam traces each half of its fluke.
 
 Once the shrine wakes, Starfin swims up through the dark with the last spark balanced on its brow. A single beat of its tail sends the spark back into the sky.
 
@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The calf rises nose first, then sweeps both flippers back in a plunging ram.
 
-The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

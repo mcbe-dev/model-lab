@@ -15,7 +15,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileS
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,2,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,2,1]:entries[0].friend?[1,0,1]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -45,15 +45,10 @@ for(const p of products){
  separateFaces(p)
  if(mob){
   bones.push(...inserts(bones,(b,c)=>{
-   if(c.paint.endsWith('Face'))return {pad:0}
-   if(c.paint==='eye')return {}
+   if(c.paint==='eye'||c.paint==='iris')return {}
    if(c.paint==='wingeye')return {sides:[-1,1]}
    if(c.paint==='sigil')return {sides:[id==='rift_skitter'?1:-1],pad:0}
   }))
-  if(p.friend){
-   const face=bones.find(b=>b.name==='head').cubes[0].paint
-   for(const b of bones)if(/^(spent|flash)_/.test(b.name))b.cubes[0].paint=face+'_'+b.cubes[0].paint
-  }
   const cubes=[{origin:[-12,0,-12],size:[24,1,24],paint:'portal'}]
   for(let i=0;i<12;i++){
    const a=i*Math.PI/6,r=i%2?10:8

@@ -1,6 +1,6 @@
 # Lantern Kit
 
-A little fox with a ruff of pale fur and a brush tipped in violet fire.
+An obsidian fox with a blade-like ruff. A violet ember burns at the tip of its brush.
 
 A kit dips its brush into a patch of glowing spores before setting out. Young Shardbacks follow that violet tip all the way to the shrine.
 
@@ -48,7 +48,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The kit leans back, lashes its brush and pounces with both front paws.
 
-The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

@@ -7,7 +7,11 @@
         "default": "geometry.modelling.ribbon_koi"
       },
       "textures": {
-        "default": "textures/entity/ribbon_koi"
+        "default": "textures/entity/ribbon_koi",
+        "dim1": "textures/entity/ribbon_koi_dim1",
+        "dim2": "textures/entity/ribbon_koi_dim2",
+        "dim3": "textures/entity/ribbon_koi_dim3",
+        "dim4": "textures/entity/ribbon_koi_dim4"
       },
       "materials": {
         "default": "entity_emissive_alpha"
@@ -21,6 +25,12 @@
         "state": "controller.animation.modelling.ribbon_koi"
       },
       "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state"
         ]

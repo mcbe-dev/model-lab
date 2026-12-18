@@ -6,6 +6,7 @@ import {products} from './models.mjs'
 import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
+import {dimSteps, dimStep} from './paint.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -23,6 +24,7 @@ export function load({id, mob, yaw, pitch}) {
   id, mob, yaw, pitch,
   bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones,
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
+  dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
   atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
   clips: mob ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
    .map(([name, clip]) => [name.split('.').at(-1), clip])) : {},
@@ -77,10 +79,13 @@ function gif(file, count, draw) {
 }
 function animations(p) {
  const frame = motionFrame(p)
- const draw = pose => shot(p, 352, frame, pose, {glow: false})
+ const draw = (pose, key, time) => {
+  const step = key === 'death' ? dimStep(time) : 0
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
+ }
  renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => poseAt(p.bones, p.clips[key], time), draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time)))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time), key, time))
  }
 }
 

@@ -6,7 +6,7 @@ A crocodile carries the court temple on its back. The great lotus opens above fo
 
 [Standalone add-on](ziggurat_maw.mcaddon) · [Blockbench project](ziggurat_maw.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:ziggurat_maw ~ ~ ~`. This boss rig has 28 bones and 280 cubes. The entity has 400 health. It plays `bloom` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ziggurat_maw ~ ~ ~`. This boss rig has 30 bones and 282 cubes. The entity has 400 health. It plays `bloom` every twelve seconds at rest.
 
 ## Commanded clips
 

@@ -6,7 +6,7 @@
         "identifier": "geometry.modelling.scroll_snail",
         "texture_width": 256,
         "texture_height": 80,
-        "visible_bounds_width": 4,
+        "visible_bounds_width": 5,
         "visible_bounds_height": 4,
         "visible_bounds_offset": [
           0,

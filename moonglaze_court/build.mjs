@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
 import {products} from './models.mjs'
-import {paint, emissive} from './paint.mjs'
+import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 
@@ -101,8 +101,13 @@ function entityFiles(p, clips, files) {
  const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
  const move = travel(id), idleAction = gesture(id), commands = triggers(id)
  const action = "q.property('modelling:action')"
+ const dying = "!q.is_alive || q.property('modelling:dying')"
+ const textures = {
+  default: 'textures/entity/' + id,
+  ...Object.fromEntries(Array.from({length: dimSteps}, (_, i) => ['dim' + (i + 1), 'textures/entity/' + id + '_dim' + (i + 1)]))
+ }
  const urgent = [
-  {death: "!q.is_alive || q.property('modelling:dying')"},
+  {death: dying},
   ...commands.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))
  ]
  const hurt = {hit: 'q.hurt_time > 0'}
@@ -118,13 +123,20 @@ function entityFiles(p, clips, files) {
   }
  }}}
  files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
-  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}], textures: ['Texture.default']
+  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}],
+  arrays: {textures: {'Array.glow': Object.keys(textures).map(key => 'Texture.' + key)}},
+  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.court_fade / ' + dimInterval + '))]']
  }}}
  files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
-  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures: {default: 'textures/entity/' + id},
+  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
   materials: {default: 'entity_emissive_alpha'},
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
-  scripts: {animate: ['state']}, render_controllers: [render],
+  scripts: {
+   initialize: ['v.court_fade = 0.0;'],
+   pre_animation: ['v.court_fade = (' + dying + ') ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;'],
+   animate: ['state']
+  },
+  render_controllers: [render],
   spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
  }}}
  const timer = (key, time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
@@ -191,6 +203,7 @@ for (const p of products) {
  }]}
  files['RP/textures/' + kind + '/' + id + '.png'] = mob ? emissive(image) : png
  if (mob) {
+  for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = emissive(image, i / dimSteps)
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
   entityFiles(p, clips, files)
  } else blockFiles(p, files)

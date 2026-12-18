@@ -4,8 +4,9 @@ import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
-import {emission} from './paint.mjs'
+import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {clashes} from './clearance.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -23,6 +24,20 @@ function openPack(file) {
  assert.deepEqual(bp.dependencies, [{uuid: rp.header.uuid, version: rp.header.version}])
  return zip
 }
+function checkDimming(id, client, zip, texture) {
+ const read = key => PNG.sync.read(Buffer.from(zip['RP/' + client.textures[key] + '.png'])).data
+ assert.equal(Object.keys(client.textures).length, dimSteps + 1)
+ let last = texture.data
+ for (let step = 1; step <= dimSteps; step++) {
+  const data = read('dim' + step)
+  for (let i = 0; i < data.length; i += 4) {
+   if (!emission.has(texture.data[i + 3])) continue
+   assert(data[i + 2] < last[i + 2] && data[i + 3] >= last[i + 3], id + ' dim step ' + step)
+  }
+  last = data
+ }
+ for (let i = 3; i < last.length; i += 4) assert(last[i] === 0 || last[i] === 255, id + ' glows after death')
+}
 function checkAtlas({bones}, {width, height, data}) {
  const owner = new Map()
  for (const {size: [w, h, d], uv: [u, v]} of bones.flatMap(b => b.cubes)) {
@@ -33,7 +48,7 @@ function checkAtlas({bones}, {width, height, data}) {
    for (let y = v + b; y < v + b + H; y++) for (let x = u + a; x < u + a + W; x++) {
     const pixel = y * width + x
     assert.equal(owner.get(pixel) ?? island, island)
-    assert(data[pixel * 4 + 3])
+    assert(w === 0 || data[pixel * 4 + 3])
     owner.set(pixel, island)
    }
   }
@@ -89,6 +104,10 @@ function checkMotion({id, bones}, clips, view) {
     if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1), .01, name + ' ' + bone + ' loop seam')
    }
   }
+  const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))
+  for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
+   assert(growth < 2.4, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
+  }
   for (let i = 0; i <= clip.animation_length * 20; i++) {
    const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20)))
    assert(low[1] > -1.5, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
@@ -113,6 +132,7 @@ for (const {id, mob} of products) {
  const {bones, description} = geometry
  assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
  assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ if (mob) checkDimming(id, json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description, zip, texture)
  for (let i = 3; i < texture.data.length; i += 4) if (mob && emission.has(texture.data[i])) texture.data[i] = 255
  assert(texture.data.equals(atlas.data))
  const seen = new Set()

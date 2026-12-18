@@ -14,7 +14,7 @@ export function product(list, id, options) {
  }
  function box(paint, x, y, z, w, h, d, {pitch = 0, yaw = 0, roll = 0, pivot = [x, y, z]} = {}) {
   const turned = pitch || yaw || roll
-  const inflate = +(.0015 * (count++ % 48)).toFixed(4)
+  const inflate = Math.min(w, h, d) ? +(.0015 * (count++ % 48)).toFixed(4) : 0
   current.cubes.push({
    paint, inflate, origin: [x - w / 2, y - h / 2, z - d / 2], size: [w, h, d],
    ...(turned ? {rotation: [-pitch, yaw, -roll], pivot} : {})

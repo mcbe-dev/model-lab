@@ -45,7 +45,7 @@ Stack a [Broken Capital](broken_capital/) on two or more [Fluted Shafts](fluted_
 
 Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
 
-The tests compare every export with its archive, check UV islands and emission, and sample each clip at 20 fps for ground contact and visible bounds. Live gameplay, material brightness and collision behavior remain unverified.
+The tests compare every export with its archive, check UV islands and emission, and sample each clip at 20 fps for ground contact and visible bounds. They also check that moving parts stay clear of each other and that the lights go out on death. Live gameplay, material brightness and collision behavior remain unverified.
 `)
 
 for (const p of products) {

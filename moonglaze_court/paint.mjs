@@ -205,17 +205,32 @@ function petalColor(f, tone, from, to) {
  const rim = W > 2 && (x === 0 || x === W - 1) ? .9 : 0
  return ramps.petal[clamp(tone + reach * 4.6 - rim + (cluster(x, y, W, H) > .8 ? .7 : 0), 8)]
 }
-function ribbonColor(f, odd) {
- const {x, y, W, H, side} = f
- const band = Math.floor(((side > 3 ? y : x) + 3 * odd) / 3) % 3
- if (side > 3 && W > 3 && (x === 0 || x === W - 1)) return ramps.petal[band === 1 ? 6 : 3]
- return band === 0 ? glaze(f) : ramps.petal[(band === 1 ? 5 : 4) + (cluster(x, y, W, H) > .6 ? 1 : 0)]
+const sashes = {
+ 1: [[0, 4], [14, 14], [30, 9], [44, 15], [55, 21]],
+ '-1': [[0, 16], [14, 8], [30, 4], [43, 10], [55, 7]]
+}
+function sashHeight(curve, at) {
+ const next = Math.max(1, curve.findIndex(([x]) => x >= at))
+ const [[x0, y0], [x1, y1]] = [curve[next - 1], curve[next]]
+ return y0 + (y1 - y0) * (1 - Math.cos(Math.PI * (at - x0) / (x1 - x0))) / 2
+}
+function sashColor({side, x, y, W, H}, curve, segment) {
+ if (side !== 0 && side !== 2) return
+ const along = segment * W + (side === 2 ? x : W - 1 - x) + .5
+ const slope = sashHeight(curve, Math.min(55, along + .5)) - sashHeight(curve, along - .5)
+ const half = (3 - along / 40) * Math.hypot(1, slope)
+ const level = (H - y - .5 - sashHeight(curve, along)) / half
+ if (Math.abs(level) > 1) return
+ if (along > 51) return ramps.marble[level > 0 ? 7 : 5]
+ if (level > .5) return ramps.petal[6]
+ if (level < -.5) return ramps.cobalt[1]
+ return Math.floor(along / 4) % 2 ? ramps.petal[4] : ramps.cobalt[4]
 }
 
 export function color(paint, face) {
  const [style, a, b, c] = paint.split(':')
  if (style === 'petal') return petalColor(face, Number(a), Number(b) / 100, Number(c) / 100)
- if (style === 'ribbon') return ribbonColor(face, Number(a))
+ if (style === 'sash') return sashColor(face, sashes[a], Number(b))
  return styles[style](face)
 }
 
@@ -254,8 +269,8 @@ export function paint({bones}) {
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const hex = color(paint, {side, x, y, W, H})
-    if (!hex) throw Error('No color for ' + [paint, side, x, y, W, H])
-    image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
+    if (!hex && !paint.startsWith('sash')) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }
   })
  }
@@ -266,13 +281,18 @@ const luminous = new Map([
  ...ramps.glow.map(hex => [hex, 32]),
  ...ramps.petal.slice(5).map((hex, i) => [hex, 150 - i * 30])
 ])
+const accents = new Set([...ramps.glow, ...ramps.petal]), ember = [18, 24, 54]
 export const emission = new Set(luminous.values())
 // entity_emissive_alpha treats low nonzero alpha as stronger emission.
-export function emissive(image) {
+export function emissive(image, fade = 0) {
  const data = Buffer.from(image.data)
  for (let i = 0; i < data.length; i += 4) {
-  const alpha = luminous.get(data.toString('hex', i, i + 3))
-  if (alpha && data[i + 3]) data[i + 3] = alpha
+  const hex = data.toString('hex', i, i + 3), alpha = luminous.get(hex) ?? 255
+  if (!data[i + 3] || !accents.has(hex)) continue
+  data[i + 3] = Math.round(255 - (255 - alpha) * (1 - fade))
+  ember.forEach((v, c) => { data[i + c] = Math.round(data[i + c] + (v - data[i + c]) * .86 * fade) })
  }
  return PNG.sync.write({...image, data})
 }
+export const dimSteps = 4, dimInterval = .2
+export const dimStep = time => Math.min(dimSteps, Math.floor(time / dimInterval + 1e-6))

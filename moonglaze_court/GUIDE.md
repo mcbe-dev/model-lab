@@ -8,6 +8,9 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 - Work in Bedrock units, 16 per block, with whole-number box sizes. Build petals and curves from stepped boxes. [kit.mjs](kit.mjs) supplies `box`, `petal`, `ring`, `lotus` and `tassel`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
+- Give armor that sits over a limb its own bone on the body. Ziggurat Maw's `shoulder` bones only rise and fall while the legs swing beneath them.
+- Draw thin cloth as zero-width boxes with a cutout texture. Each koi ribbon is one painted curve across five hinged planes.
+- Keep hands to a single block.
 - Keep block models within 30 units on each axis and on a single bone.
 
 ## Pixel art
@@ -29,7 +32,9 @@ Draw the lotus emblem from [motifs.mjs](motifs.mjs). It holds separate drawings 
 
 ## Emission
 
-Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays opaque wherever it has paint. The resource pack copy lowers alpha on the lamp colors and the upper petal tones. Blocks keep opaque textures and emit light through their block component. Check the result in Bedrock, since the previews only approximate it.
+Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays opaque wherever it has paint. The resource pack copy lowers alpha on the lamp colors and the upper petal tones. Blocks keep opaque textures and emit light through their block component.
+
+On death the render controller steps through four `dim` textures, one every 0.2 seconds. They darken the glow and petal ramps and raise their alpha to 255, so eyes, lamps, pearls, flowers and wings go out. Check the result in Bedrock, since the previews only approximate it.
 
 ## Motion
 
@@ -40,7 +45,9 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `bite`, `sweep` and `banish` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
-| Death | Settle on the ground and hold. Keep the lowest point within 1.5 units of the floor. |
+| Death | Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor. |
+
+Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Turn limbs away from the body and keep the amplitude low near the root of a tail.
 
 [motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
 

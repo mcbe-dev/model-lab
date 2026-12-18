@@ -35,7 +35,7 @@ export function renderScene(models) {
  const cast = [
   ['summit_mammoth', 24, 0, 26, .7, .9, 62, 24], ['trail_calf', -94, 0, -40, -.55, .4, 22, 9],
   ['pathfinder_penguin', -44, 0, -60, .12, .8, 20, 8], ['pack_husky', 40, 0, -54, -.62, .5, 20, 8],
-  ['scarf_seal', 106, 0, -56, .3, .6, 26, 9]
+  ['scarf_seal', 106, 0, -56, .3, .6, 26, 9], ['marker_hare', 0, 0, -74, -.3, .4, 14, 6]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const [x, z] of [[-138, 4], [-98, 24], [112, 24], [138, 4]]) {
@@ -54,6 +54,7 @@ export function renderScene(models) {
  put('courier_owl', -92, 84, 10, -.2, .05)
  put('antler_wisp', -126, 40, 30, -.3, .6)
  put('balloon_scout', 122, 64, 20, .16, .5)
+ put('drift_narwhal', -8, 106, 10, -1.2, .7)
  view.halo(4.2, .45)
  return view.finish()
 }

@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:marker_hare",
+      "geometry": {
+        "default": "geometry.modelling.marker_hare"
+      },
+      "textures": {
+        "default": "textures/entity/marker_hare",
+        "dim1": "textures/entity/marker_hare_dim1",
+        "dim2": "textures/entity/marker_hare_dim2",
+        "dim3": "textures/entity/marker_hare_dim3",
+        "dim4": "textures/entity/marker_hare_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.marker_hare.idle",
+        "hop": "animation.modelling.marker_hare.hop",
+        "thump": "animation.modelling.marker_hare.thump",
+        "hit": "animation.modelling.marker_hare.hit",
+        "death": "animation.modelling.marker_hare.death",
+        "state": "controller.animation.modelling.marker_hare"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.marker_hare"
+      ],
+      "spawn_egg": {
+        "base_color": "#faf4ea",
+        "overlay_color": "#191e29"
+      }
+    }
+  }
+}

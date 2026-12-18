@@ -480,4 +480,95 @@ function creature(id, options) {
  }
 }
 
+{
+ const {bone, box} = creature('marker_hare', {
+  story: 'An arctic hare runs ahead with the trail markers in its saddle pack. It thumps the ice twice where the crust is thin.',
+  role: 'Creature', health: 12, collision: {width: .8, height: 1.4}, yaw: .7, pitch: .22
+ })
+ bone('heart', 0, 6, 4, 'root')
+ box('white', 0, 10.5, 1.5, 10, 9, 15)
+ box('white', 0, 11, 6.5, 11, 10, 8)
+ box('fluff', 0, 9.5, -6.5, 8, 8, 3)
+ box('blanket', 0, 16.5, 3, 11, 2, 10)
+ for (const s of sides) {
+  box('blanket', s * 6, 14.5, 3, 2, 3, 10)
+  box('pouch', s * 7, 10.5, 3.5, 2, 6, 7)
+  box('hem', s * 7.2, 13.5, 3.5, 3, 1, 8)
+  box('buckle', s * 8.2, 11, 3.5, 1, 3, 3)
+ }
+ box('roll:x', 0, 19.5, 5.5, 12, 4, 4)
+ for (const s of sides) box('webbing', s * 4, 19.5, 5.5, 2, 5, 5)
+ box('pole', -4, 24, 1, 1, 14, 1)
+ box('brass', -4, 31.5, 1, 2, 1, 2)
+ bone('pennant', -4, 30.5, 1.5)
+ box('tag', -4, 28, 5, 0, 5, 7)
+ bone('tail', 0, 12, 10.5)
+ box('fluff', 0, 13, 11.5, 5, 5, 4)
+
+ bone('head', 0, 13, -6)
+ box('white', 0, 17, -10, 9, 8, 8)
+ box('fluff', 0, 14.5, -14.5, 5, 3, 2)
+ box('blush', 0, 16.4, -15.8, 2, 1, 1)
+ for (const s of sides) {
+  box('eye', s * 2.9, 18.5, -14.3, 3, 3, 1)
+  box('white', s * 3.8, 15, -11, 3, 4, 6)
+ }
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2.2, 20.5, -8.5, 'head')
+  box('ear', s * 2.6, 26, -8.5, 3, 12, 2, {roll: -s * 8, pivot: [s * 2.2, 20.5, -8.5]})
+ }
+
+ for (const s of sides) {
+  bone('leg_front_' + side(s), s * 2.6, 7, -5, 'root')
+  box('white', s * 2.6, 4.5, -5, 3, 6, 3)
+  box('fluff', s * 2.6, 1, -5.5, 3, 2, 4)
+  bone('leg_rear_' + side(s), s * 4.4, 9, 6.5, 'root')
+  box('white', s * 4.4, 8, 6.5, 3, 7, 7)
+  box('white', s * 4.4, 3.5, 8.5, 3, 4, 3)
+  box('fluff', s * 4.4, 1, 5, 3, 2, 9)
+  for (const i of [-1, 1]) box('tooth', s * 4.4 + i * .9, .8, .1, 1, 1, 1)
+ }
+}
+
+{
+ const {bone, box} = creature('drift_narwhal', {
+  story: 'A narwhal swims through the aurora above the caravan with the spare bedrolls strapped to its back. Its ice tusk always points at the next camp.',
+  role: 'Creature', health: 26, collision: {width: 1.2, height: 1.6}, yaw: .64, pitch: .2, floats: true
+ })
+ bone('heart', 0, 14, 0, 'root')
+ box('narwhal', 0, 14, 0, 12, 11, 20)
+ box('belly', 0, 9, 0, 10, 2, 18)
+ box('webbing', 0, 14, -3, 13, 12, 3)
+ box('buckle', 0, 8.6, -3, 4, 1, 4)
+ box('blanket', 0, 20, 2, 10, 2, 10)
+ box('roll:x', 0, 23, 2.5, 14, 4, 5)
+ for (const s of sides) {
+  box('webbing', s * 4, 23, 2.5, 2, 5, 6)
+  box('pouch', s * 6.6, 14, 4, 2, 5, 6)
+  box('hem', s * 6.8, 17, 4, 3, 1, 7)
+ }
+
+ bone('head', 0, 14, -10)
+ box('narwhal', 0, 14, -14, 10, 9, 8)
+ box('narwhal', 0, 13.5, -18.5, 8, 7, 2)
+ for (const s of sides) box('eye', s * 5, 15, -15, 1, 3, 3)
+ bone('tusk', -1, 14.5, -19, 'head')
+ box('ice', -1, 14.5, -21, 3, 3, 4)
+ box('ice', -1, 15, -26, 2, 2, 7, {pitch: 4})
+ box('ice', -1, 15.6, -32.5, 2, 2, 7, {pitch: 4})
+ box('ice', -1, 16.1, -37.5, 1, 1, 5, {pitch: 4})
+
+ for (const s of sides) {
+  bone('flipper_' + side(s), s * 5.5, 10.5, -6)
+  box('narwhal', s * 8.5, 9.5, -5, 6, 2, 5, {roll: -s * 24, yaw: -s * 18, pivot: [s * 5.5, 10.5, -6]})
+ }
+ bone('tail_0', 0, 14, 9)
+ box('narwhal', 0, 14, 13.5, 9, 8, 9)
+ bone('tail_1', 0, 14, 17.5, 'tail_0')
+ box('narwhal', 0, 14, 21, 6, 6, 7)
+ bone('tail_2', 0, 14, 24, 'tail_1')
+ box('narwhal', 0, 14, 25.5, 4, 3, 3)
+ for (const s of sides) box('narwhal', s * 4.5, 14, 28, 8, 2, 5, {yaw: -s * 22, pivot: [0, 14, 25.5]})
+}
+
 addBlocks(products)

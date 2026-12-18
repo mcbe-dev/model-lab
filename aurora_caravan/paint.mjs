@@ -222,6 +222,28 @@ const styles = {
   return tone('cloth', 3 + (cluster(f) > .6 ? 1 : 0))
  },
  rope: f => tone('ruff', 1 + (f.x + f.y) % 2),
+ ear(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4 || side < 4 && y < 2 + (x + side) % 2) return tone('black', 2 + (y === 0 ? 1 : 0))
+  if (side === 1 && W > 2 && x > 0 && x < W - 1 && y > 3 && y < H - 2) return tone('blush', y < H / 2 ? 2 : 1)
+  return styles.white(f)
+ },
+ tag(f) {
+  if (f.side !== 0 && f.side !== 2) return
+  const along = f.side === 2 ? f.x : f.W - 1 - f.x, half = f.H / 2 * (1 - along / f.W) + .3
+  if (Math.abs(f.y + .5 - f.H / 2) > half) return
+  if (along === 1) return tone('fur', 6)
+  return tone('cloth', 3 + (f.y + .5 < f.H / 2 ? 1 : 0) - (along > f.W - 3 ? 1 : 0))
+ },
+ narwhal(f) {
+  const {x, y, H, side} = f
+  if (side === 5) return tone('fur', 3 + (cluster(f) > .6 ? 1 : 0) - (noise(x, y, 4) > .72 ? 1 : 0))
+  if (side < 4 && H > 4 && y >= H * .62 + noise(x, side, 3) * 1.5) return tone('fur', y === H - 1 ? 3 : 4 + (cluster(f, 2) > .7 ? 1 : 0))
+  const n = cluster(f, 5), speck = noise(x, y, side + 11)
+  if (speck > .94) return tone('mint', 1 + (x + y) % 2)
+  return tone('hide', 1 + (n > .72 ? 2 : n > .45 ? 1 : 0) + (side === 4 && (speck < .15 || y === 0 && x % 3 === 1) ? 1 : 0) + (side < 4 && y === 0 ? 1 : 0))
+ },
+ belly: f => tone('fur', 4 + (cluster(f, 6) > .66 ? 1 : 0) - (f.side === 5 ? 1 : 0)),
  gloom: solid('black', 1),
  beak: solid('black', 2),
  down_black: solid('black', 1),

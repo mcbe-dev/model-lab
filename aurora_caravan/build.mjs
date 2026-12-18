@@ -95,7 +95,8 @@ function visibleBounds(bones, clips) {
 const eggs = {
  summit_mammoth: ['#e2d5c6', '#42404c'], trail_calf: ['#504d5a', '#ea7420'], courier_owl: ['#f0e6d8', '#8cc6b8'],
  balloon_scout: ['#f68f38', '#faf4ea'], antler_wisp: ['#d65c14', '#f8e2a8'], pathfinder_penguin: ['#191e29', '#ea7420'],
- pack_husky: ['#4e5260', '#faf4ea'], scarf_seal: ['#f0e6d8', '#d65c14']
+ pack_husky: ['#4e5260', '#faf4ea'], scarf_seal: ['#f0e6d8', '#d65c14'],
+ marker_hare: ['#faf4ea', '#191e29'], drift_narwhal: ['#35343f', '#a2e4da']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision, runs} = p, type = 'modelling:' + id

@@ -627,9 +627,147 @@ const seal = {
  }
 }
 
+const hareFront = legs({height: 7, toe: 2.5, heel: 1.5, top: 0, half: 0, belly: 0})
+const hare = {
+ clips: [
+  {key: 'idle', length: 3.2, loop: true}, {key: 'hop', length: .7, loop: true, travel: true},
+  {key: 'thump', length: 2.4, gesture: true}, hit(), death(2)
+ ],
+ ears(p, pitch, roll = 0, yaw = 0) {
+  for (const s of sides) p.turn('ear_' + side(s), pitch, s * yaw, s * roll)
+ },
+ idle(p, u) {
+  p.move('heart', 0, .25 * wave(u, 0, 2))
+  p.turn('head', 2 * wave(u, .1, 2), 7 * wave(u), 2 * wave(u, .3))
+  for (const s of sides) p.turn('ear_' + side(s), 3 * wave(u, s > 0 ? .1 : .35), 0, s * 3 * breath(2 * u))
+  p.turn('ear_right', 0, 10 * hold(u, .55, .62, .72, .8))
+  p.turn('tail', 0, 0, 8 * wave(u, .2, 2))
+  p.turn('pennant', 0, 10 * wave(u, .25, 2))
+ },
+ hop(p, u) {
+  const air = max(0, wave(u))
+  p.move('root', 0, 3.6 * air + 1.2 * lift(u, .1))
+  p.turn('heart', 4 * wave(u, -.04))
+  p.turn('head', -5 * wave(u, -.04))
+  for (const s of sides) {
+   p.turn('leg_rear_' + side(s), -18 * lift(u, .1))
+   hareFront.plant(p, 'leg_front_' + side(s), 26 * lift(u, .32) - 12 * lift(u, .72))
+  }
+  hare.ears(p, 4 + 12 * air)
+  p.turn('tail', 12 * wave(u, .1))
+  p.turn('pennant', 0, 14 * wave(u, .2))
+ },
+ thump(p, u) {
+  const k = hold(u, .04, .2, .82, .97), a = 13 * k * PI / 180
+  const stamp = bump(u, .42, .07) + bump(u, .6, .07), shake = bump(u, .46, .04) + bump(u, .64, .04)
+  p.turn('heart', 13 * k - 1.2 * shake)
+  p.move('heart', 0, 1.2 * k)
+  p.turn('head', -11 * k)
+  for (const s of sides) {
+   p.move('leg_front_' + side(s), 0, cos(a) + 9 * sin(a) - 1 + 1.2 * k, sin(a) - 9 * cos(a) + 9)
+   p.turn('leg_front_' + side(s), 28 * k)
+  }
+  p.move('leg_rear_right', 0, 1.2 * stamp)
+  p.turn('leg_rear_right', 14 * stamp)
+  hare.ears(p, -4 * k, 8 * k, 14 * k * wave(u, 0, 2))
+  p.turn('tail', 0, 0, 10 * k * wave(u, 0, 6))
+  p.turn('pennant', 0, 12 * wave(u, .1, 3) * k + 8 * shake)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.move('heart', 0, 0, 1.2 * k)
+  p.turn('heart', 4 * k)
+  p.turn('head', 6 * k, 9 * k)
+  hare.ears(p, 24 * k, 6 * k)
+  p.turn('pennant', 0, 18 * k)
+ },
+ death(p, u) {
+  const tip = drop((u - .12) / .38), settle = ramp(u, .5, .82)
+  p.move('root', 10 * tip)
+  p.turn('root', 0, 0, -6 * hold(u, 0, .08, .1, .2) + 86 * tip - 5 * bump(u, .58, .07))
+  for (const s of sides) {
+   p.turn('leg_front_' + side(s), 16 * settle)
+   p.turn('leg_rear_' + side(s), -22 * settle)
+  }
+  hare.ears(p, 26 * settle, 0, 0)
+  p.turn('head', -6 * settle)
+  p.turn('pennant', 0, 10 * (1 - settle) * wave(u, 0, 3))
+  return 1
+ }
+}
+
+const narwhal = {
+ clips: [
+  {key: 'idle', length: 3.2, loop: true}, {key: 'swim', length: 1.6, loop: true, travel: true},
+  {key: 'breach', length: 3.2, gesture: true}, {key: 'lunge', length: 2, trigger: true}, hit(), death(2.4)
+ ],
+ stroke(p, u, cycles, amount) {
+  p.turn('heart', -.25 * amount * wave(u, .4, cycles))
+  p.turn('tail_0', amount * wave(u, 0, cycles))
+  p.turn('tail_1', 1.3 * amount * wave(u, .12, cycles))
+  p.turn('tail_2', 1.6 * amount * wave(u, .24, cycles))
+ },
+ fins(p, u, cycles, amount, rest = 0) {
+  for (const s of sides) p.turn('flipper_' + side(s), 0, -s * rest, s * amount * wave(u, .2, cycles))
+ },
+ idle(p, u) {
+  p.move('root', 0, 6 + 1.5 * wave(u))
+  narwhal.stroke(p, u, 2, 8)
+  narwhal.fins(p, u, 2, 10)
+  p.turn('head', 1.5 * wave(u, .3), 4 * wave(u))
+ },
+ swim(p, u) {
+  p.move('root', 0, 7 + wave(u, .1))
+  p.turn('heart', 0, 3 * wave(u, .3))
+  narwhal.stroke(p, u, 1, 16)
+  narwhal.fins(p, u, 1, 8, 16)
+  p.turn('head', 0, -2 * wave(u, .3))
+ },
+ breach(p, u) {
+  const k = hold(u, .04, .2, .8, .97)
+  const up = hold(u, .06, .28, .34, .5), down = hold(u, .44, .6, .68, .94)
+  p.move('root', 0, 6 + 9 * bump(u, .44, .3), -4 * up + 4 * down)
+  p.turn('heart', 26 * up - 22 * down)
+  narwhal.stroke(p, u, 4, 14 * k)
+  narwhal.fins(p, u, 4, 18 * k, 10 * k)
+  p.turn('head', 6 * up)
+ },
+ lunge(p, u) {
+  const wind = hold(u, 0, .3, .36, .46), thrust = hold(u, .42, .52, .66, .92)
+  p.move('root', 0, 6 + 2 * wind - 1.5 * thrust, 5 * wind - 14 * thrust)
+  p.turn('heart', 10 * wind - 6 * thrust)
+  p.turn('head', -4 * wind + 6 * thrust)
+  p.turn('tail_0', -12 * wind + 16 * thrust * wave(u, 0, 4))
+  p.turn('tail_1', -14 * wind + 20 * thrust * wave(u, .12, 4))
+  p.turn('tail_2', -16 * wind + 24 * thrust * wave(u, .24, 4))
+  narwhal.fins(p, u, 3, 6, 24 * thrust)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.move('root', 0, 6 - .8 * k, 2 * k)
+  p.turn('heart', 8 * k, 0, 10 * k)
+  p.turn('head', -6 * k)
+  p.turn('tail_0', 12 * k)
+  p.turn('tail_1', 10 * k)
+  for (const s of sides) p.turn('flipper_' + side(s), 0, 0, s * 20 * k)
+ },
+ death(p, u) {
+  const fall = drop(u / .55), roll = ramp(u, .06, .5), settle = ramp(u, .5, .85)
+  p.move('root', 0, 6)
+  p.turn('heart', -4 * settle, 0, 168 * roll)
+  for (const s of sides) p.turn('flipper_' + side(s), 0, 0, s * (24 * hold(u, .04, .2, .3, .6) - 10 * settle))
+  p.turn('tail_0', -6 * settle + 10 * (1 - settle) * wave(u, 0, 3))
+  p.turn('tail_1', -8 * settle + 12 * (1 - settle) * wave(u, .12, 3))
+  p.turn('tail_2', -10 * settle)
+  p.turn('head', 4 * settle)
+  return fall
+ }
+}
+
 export const motions = {
  summit_mammoth: mammoth, trail_calf: calf, courier_owl: owl, balloon_scout: balloon,
- antler_wisp: wisp, pathfinder_penguin: penguin, pack_husky: husky, scarf_seal: seal
+ antler_wisp: wisp, pathfinder_penguin: penguin, pack_husky: husky, scarf_seal: seal,
+ marker_hare: hare, drift_narwhal: narwhal
 }
 const keyOf = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => keyOf(id, c => c.travel || c.key === 'walk')

@@ -9,15 +9,15 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Aurora Caravan
 
-![Eight polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Ten polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 ${collectionTable(products)}
 
-[Download all sixteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all eighteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
-On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole.
+On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole. A hare runs ahead with the trail markers, and a narwhal swims through the aurora overhead with the spare bedrolls.
 
 ## Playing in Bedrock
 
@@ -28,7 +28,7 @@ ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

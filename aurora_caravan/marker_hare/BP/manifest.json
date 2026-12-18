@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Marker Hare BP",
+    "description": "Aurora Caravan: Marker Hare",
+    "uuid": "6fa1da70-8786-4605-853b-f61e9d262ea5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "52ebfabb-10d6-4a40-8494-49c988c81791",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3dcdc918-ab34-46f5-887d-2bca1777b36b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

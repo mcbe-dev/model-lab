@@ -68,6 +68,11 @@ for(const {id} of products){
  }
  assert.equal(i,bb.elements.length)
  const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
+ if(id==='coffer_crab'){
+  const cargo=bb.elements.filter(e=>/^(gold|pink)_/.test(e.name))
+  assert(cargo.length>=2&&cargo.every(e=>groups.get('body').children.includes(e.uuid)))
+  assert(clips[client.animations.reveal].bones.lid.rotation)
+ }
  const played=new Set()
  for(const state of Object.values(ctl.states)){
   for(const key of state.animations){assert(clips[client.animations[key]]);played.add(client.animations[key])}

@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 0.85 blocks
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![rose_medusa full animation reel](previews/rose_medusa-all.gif)
 
-summon → idle → walk ×3 → pulse → hit → death
+idle → walk ×3 → pulse → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rose_medusa-summon.gif) · 1 s · once | [Idle](previews/rose_medusa-idle.gif) · 2.6 s · loop |
+| [Idle](previews/rose_medusa-idle.gif) · 2.6 s · loop | [Walk](previews/rose_medusa-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![rose_medusa summon](previews/rose_medusa-summon.gif) | ![rose_medusa idle](previews/rose_medusa-idle.gif) |
+| ![rose_medusa idle](previews/rose_medusa-idle.gif) | ![rose_medusa walk](previews/rose_medusa-walk.gif) |
 
-| [Walk](previews/rose_medusa-walk.gif) · 1 s · loop | [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · once |
+| [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · once | [Hit](previews/rose_medusa-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![rose_medusa walk](previews/rose_medusa-walk.gif) | ![rose_medusa pulse](previews/rose_medusa-pulse.gif) |
-
-| [Hit](previews/rose_medusa-hit.gif) · 0.45 s · once | [Death](previews/rose_medusa-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![rose_medusa hit](previews/rose_medusa-hit.gif) | ![rose_medusa death](previews/rose_medusa-death.gif) |
+| ![rose_medusa pulse](previews/rose_medusa-pulse.gif) | ![rose_medusa hit](previews/rose_medusa-hit.gif) |
 
 <!-- clips:end -->
 

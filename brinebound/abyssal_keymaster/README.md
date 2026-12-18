@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 2.1 blocks 
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![abyssal_keymaster full animation reel](previews/abyssal_keymaster-all.gif)
 
-summon → idle → walk ×3 → unlock → hit → death
+idle → walk ×3 → unlock → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/abyssal_keymaster-summon.gif) · 1 s · once | [Idle](previews/abyssal_keymaster-idle.gif) · 2.6 s · loop |
+| [Idle](previews/abyssal_keymaster-idle.gif) · 2.6 s · loop | [Walk](previews/abyssal_keymaster-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![abyssal_keymaster summon](previews/abyssal_keymaster-summon.gif) | ![abyssal_keymaster idle](previews/abyssal_keymaster-idle.gif) |
+| ![abyssal_keymaster idle](previews/abyssal_keymaster-idle.gif) | ![abyssal_keymaster walk](previews/abyssal_keymaster-walk.gif) |
 
-| [Walk](previews/abyssal_keymaster-walk.gif) · 1 s · loop | [Unlock](previews/abyssal_keymaster-unlock.gif) · 1.6 s · once |
+| [Unlock](previews/abyssal_keymaster-unlock.gif) · 1.6 s · once | [Hit](previews/abyssal_keymaster-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![abyssal_keymaster walk](previews/abyssal_keymaster-walk.gif) | ![abyssal_keymaster unlock](previews/abyssal_keymaster-unlock.gif) |
-
-| [Hit](previews/abyssal_keymaster-hit.gif) · 0.45 s · once | [Death](previews/abyssal_keymaster-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![abyssal_keymaster hit](previews/abyssal_keymaster-hit.gif) | ![abyssal_keymaster death](previews/abyssal_keymaster-death.gif) |
+| ![abyssal_keymaster unlock](previews/abyssal_keymaster-unlock.gif) | ![abyssal_keymaster hit](previews/abyssal_keymaster-hit.gif) |
 
 <!-- clips:end -->
 

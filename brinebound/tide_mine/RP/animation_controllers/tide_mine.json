@@ -2,33 +2,14 @@
   "format_version": "1.10.0",
   "animation_controllers": {
     "controller.animation.modelling.tide_mine": {
-      "initial_state": "summon",
+      "initial_state": "idle",
       "states": {
-        "summon": {
-          "animations": [
-            "summon"
-          ],
-          "transitions": [
-            {
-              "death": "!q.is_alive"
-            },
-            {
-              "hit": "q.hurt_time > 0"
-            },
-            {
-              "idle": "q.all_animations_finished"
-            }
-          ]
-        },
         "idle": {
           "animations": [
             "idle"
           ],
           "blend_transition": 0.15,
           "transitions": [
-            {
-              "death": "!q.is_alive"
-            },
             {
               "hit": "q.hurt_time > 0"
             },
@@ -47,9 +28,6 @@
           "blend_transition": 0.15,
           "transitions": [
             {
-              "death": "!q.is_alive"
-            },
-            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -64,9 +42,6 @@
           "blend_transition": 0.1,
           "transitions": [
             {
-              "death": "!q.is_alive"
-            },
-            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -74,19 +49,11 @@
             }
           ]
         },
-        "death": {
-          "animations": [
-            "death"
-          ]
-        },
         "hit": {
           "animations": [
             "hit"
           ],
           "transitions": [
-            {
-              "death": "!q.is_alive"
-            },
             {
               "idle": "q.all_animations_finished && q.hurt_time <= 0"
             }

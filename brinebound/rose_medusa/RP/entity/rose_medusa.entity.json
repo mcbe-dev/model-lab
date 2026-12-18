@@ -13,12 +13,10 @@
         "default": "entity_emissive_alpha"
       },
       "animations": {
-        "summon": "animation.modelling.rose_medusa.summon",
         "idle": "animation.modelling.rose_medusa.idle",
         "walk": "animation.modelling.rose_medusa.walk",
         "pulse": "animation.modelling.rose_medusa.pulse",
         "hit": "animation.modelling.rose_medusa.hit",
-        "death": "animation.modelling.rose_medusa.death",
         "state": "controller.animation.modelling.rose_medusa"
       },
       "scripts": {

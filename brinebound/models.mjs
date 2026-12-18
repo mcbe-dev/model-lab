@@ -183,18 +183,24 @@ for(const s of sides){
 }
 joint('lantern',[-11,12,-7],'sleeve0',[6,0,6],[-41,0,18],.31)
 lamp(-11,7,-7)
-start('coffer_crab','reveal','A six-legged crab carries a lockbox on its back. The lid swings open to reveal coins and a coral ruby between its pincers.',51,15,1.35,1.4,'#de513c',.52,.34,true)
+start('coffer_crab','reveal','A six-legged crab carries a lockbox on its back. The lid swings open to reveal a fixed bed of coins and a coral ruby inside.',51,15,1.35,1.4,'#de513c',.52,.34,true)
 box('rose',0,7,0,17,6,13)
 box('oak',0,13,0,19,7,14)
 box('reef',0,16,0,20,2,15)
 box('bronze',0,14,-8,5,5,2)
 box('dark',0,14,-9,2,2,1)
 box('dark',0,13,-9.1,1,2,1)
-joint('lid',[0,17,7],'body',[2,0,0],[68,0,0])
-box('reef',0,20,0,19,5,14)
+// Hollow lid clears the fixed cargo throughout the hinge arc.
+joint('lid',[0,17,7],'body',[0,0,0],[72,0,0])
+box('reef',0,21.55,0,19,1,14)
+for(const s of sides){
+ box('reef',0,19,s*6.5,19,4,1)
+ box('reef',s*9,19,0,1,4,12)
+}
 box('reef',0,23,0,19,2,10)
 for(const s of sides){
- box('bronze',s*6,20,0,2,6,15)
+ for(const t of sides)box('bronze',s*6,19.5,t*7,2,5,1)
+ box('bronze',s*6,21.65,0,2,1,15)
  box('bronze',s*6,23,0,2,3,11)
  use('body')
  box('bronze',s*6,13,0,2,7,15)
@@ -215,9 +221,14 @@ for(const s of sides){
  box('blush',s*12,4,-18,2,2,2)
  use('lid')
 }
-joint('treasure',[0,16,0],'body')
-for(let i=-2;i<=2;i++)box('gold',3*i,15,-3,3,2+Math.abs(i%2),4,i*6)
-box('pink',4,15,1,4,4,4,45)
+use('body')
+for(let i=-2;i<=2;i++){
+ const h=i===-1?3:i%2?2:1
+ box('gold',3*i,16.96+h/2,-3,3,h,3,i*3)
+}
+box('gold',-4,18.35,1,4,3,3,-5)
+box('gold',0,17.9,1,3,2,3)
+box('pink',4,18.65,.5,3,3,3,45)
 start('penny_squid','jet','The smallest courier wears a patinated thimble for a helmet. Its striped arms fan out and tuck under the visor for a jet hop.',30,11,.66,1.1,'#65bc99')
 box('reef',0,13,0,12,11,10)
 box('bronze',0,16,0,13,2,11)

@@ -13,12 +13,10 @@
         "default": "entity_emissive_alpha"
       },
       "animations": {
-        "summon": "animation.modelling.coffer_crab.summon",
         "idle": "animation.modelling.coffer_crab.idle",
         "walk": "animation.modelling.coffer_crab.walk",
         "reveal": "animation.modelling.coffer_crab.reveal",
         "hit": "animation.modelling.coffer_crab.hit",
-        "death": "animation.modelling.coffer_crab.death",
         "state": "controller.animation.modelling.coffer_crab"
       },
       "scripts": {

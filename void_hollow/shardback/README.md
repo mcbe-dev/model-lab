@@ -8,9 +8,9 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 [Blockbench project](shardback.bbmodel) · [Individual add-on](shardback.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-81 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shardback.png)
+50 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shardback.png)
 
-The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
 ### Low light
 
@@ -80,7 +80,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:shardback,c=1] modelling:death
 ```
 
-Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The ranged effects use particle billboards. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

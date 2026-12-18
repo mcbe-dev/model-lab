@@ -22,19 +22,11 @@ export function arm(p){
  const source=p.bones.flatMap(b=>b.cubes).find(c=>['eye','iris'].includes(c.paint))
  const [x,y,z]=source.origin
  p.cast={title,kind,count,y:p.muzzle?.[0]??((p.family??p.id)==='rift_wyrm'?59:y+source.size[1]/2),z:p.muzzle?.[1]??((p.family??p.id)==='rift_wyrm'?-62:z)}
- const effect=(name,size,paint)=>{
-  const [w,h,d]=size
-  p.bones.push({name:'bolt_'+name,pivot:[0,p.center,0],cubes:[{origin:[-w/2,p.center-h/2,paint==='beam'?-d:-d/2],size,paint}]})
- }
- for(let i=0;i<count;i++){
-  effect(i,[4,4,4],'ember')
-  const pieces=p.bones.at(-1).cubes
-  for(const [w,h,d] of [[5,3,3],[3,5,3],[3,3,5]])pieces.push({origin:[-w/2,p.center-h/2,-d/2],size:[w,h,d],paint:'ember'})
-  for(const side of [-1,1])pieces.push({origin:[side*1.5-.5,p.center-.5,2],size:[1,1,side===1?3:2],paint:'amethyst'})
- }
- if((p.family??p.id)==='rift_wyrm')for(let i=0;i<12;i++)effect('fire_'+i,[4,4,6],'ember')
- for(let i=0;i<3;i++)effect('seal_'+i,[12,12,0],'seal')
- if((p.family??p.id)==='eclipse_engine'||kind==='beam')effect('ray',[4,4,32],'beam')
+ const anchor=name=>p.bones.push({name:'bolt_'+name,pivot:[0,p.center,0],cubes:[]})
+ for(let i=0;i<count;i++)anchor(i)
+ if((p.family??p.id)==='rift_wyrm')for(let i=0;i<12;i++)anchor('fire_'+i)
+ for(let i=0;i<3;i++)p.bones.push({name:'bolt_seal_'+i,pivot:[0,p.center,0],cubes:[{origin:[-6,p.center-6,0],size:[12,12,0],paint:'seal'}]})
+ if((p.family??p.id)==='eclipse_engine'||kind==='beam')anchor('ray')
 }
 export function cast(p,rig,primary=false){
  const {y,z,count}=p.cast,kind=primary?'beam':p.cast.kind

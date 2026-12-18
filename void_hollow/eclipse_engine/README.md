@@ -8,9 +8,9 @@ The shrine once used twelve counterweights to keep the island afloat. When the s
 
 [Blockbench project](eclipse_engine.bbmodel) · [Individual add-on](eclipse_engine.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-509 cubes · 60 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
+473 cubes · 60 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
 
-The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
 ### Low light
 
@@ -18,7 +18,7 @@ The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the char
 
 Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
 
-At rest the adult stands about 7.35 blocks tall. Its 422 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 78 body cubes.
+At rest the adult stands about 7.35 blocks tall. Its 436 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 78 body cubes.
 
 <!-- clips:start -->
 
@@ -66,7 +66,7 @@ The death clip runs for 3.2 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The twelve vanes turn continuously. Each quarter turn advances three slots, so the ivory tips line up at the loop boundary. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.
+Two swept ivory horns sit in sockets on the fixed brow. The twelve metal vanes turn continuously, advancing three slots each quarter turn. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
@@ -82,7 +82,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:eclipse_engine,c=1] modelling:death
 ```
 
-Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The ranged effects use particle billboards. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

@@ -2,7 +2,7 @@
 
 The night the star broke, the Watcher sent one satellite to each edge of the garden. Three came back with the sound of crystal. The fourth still listens for the note that will wake the Eye Reliquary.
 
-A floating, square-eyed monster with an obsidian shell, two stepped ivory horns and four violet satellites. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
+A floating, square-eyed monster with an obsidian shell, two stepped ivory horns and four violet satellites. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. An animated locator carries a camera-facing PixelFX orb. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)
 
@@ -65,7 +65,7 @@ When moved horizontally or vertically, the eye pitches forward and the satellite
 | 1.95–2.45 s | The orb launches along local −Z. The eye kicks back and the satellites spread. |
 | 2.45–2.8 s | The invisible bolt resets while the body returns to its starting pose. |
 
-The projectile is animated geometry. It has no targeting AI, damage or independent collision.
+The projectile is a visual effect. It has no targeting AI, damage or independent collision.
 
 ## Hit · 0.6 seconds
 
@@ -89,7 +89,7 @@ The offline sampler freezes the outgoing pose and blends toward the incoming cli
 
 ## Vanilla purple dust
 
-The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `purple_dust` to `minecraft:falling_dust`. Each animation event passes a purple tint directly to the emitter. The add-on contains no particle definitions, particle textures or overrides. The shader, sprite, lifetime and downward motion come from the installed game.
+The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `purple_dust` to `minecraft:falling_dust`. Each dust event passes a purple tint directly to the emitter. The add-on defines its own orb particle and leaves vanilla dust unchanged. The shader, sprite, lifetime and downward motion come from the installed game.
 
 ```json
 {
@@ -99,7 +99,7 @@ The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `pu
 }
 ```
 
-Each event emits one particle. Twelve locators surround the core and four sit in front of the eye. Summon emits 12. Idle emits 24 particles over four seconds. Glide emits 12 per cycle. Attack emits 16, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
+Each dust event emits one particle. Twelve locators surround the core and four sit in front of the eye. Summon emits 12. Idle emits 24 particles over four seconds. Glide emits 12 per cycle. Attack emits 16 around the core plus a short trail from the moving orb, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
 
 The Blockbench project stores the keyframes, aliases, locators and scripts without a local particle file. Blockbench may show only the rig unless a local copy of the matching vanilla falling_dust.json is assigned to the Effects track for preview. No separate editor archive is needed.
 
@@ -136,7 +136,7 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 16 solid cubes, 10 eye planes, 24 effect planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 11 solid cubes, 10 eye planes, 24 effect planes and 17 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites are 8 units wide. A separate 12-frame sheet animates the orb. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 

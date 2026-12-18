@@ -3,6 +3,10 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:gloom_moth",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:gloom_moth_ranged_orb_0"
+      },
       "geometry": {
         "default": "geometry.modelling.gloom_moth"
       },

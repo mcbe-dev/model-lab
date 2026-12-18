@@ -8,9 +8,9 @@ The Sentinel keeps its fists raised until it hears the right knock. Three taps f
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-101 cubes · 46 bones · 512×256 atlas · [32×32 gallery icon](hollow_sentinel.png)
+81 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
-The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
 ### Low light
 
@@ -80,7 +80,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:death
 ```
 
-Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The ranged effects use particle billboards. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

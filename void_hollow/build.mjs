@@ -1,3 +1,4 @@
+import {installParticles} from './particles.mjs'
 import {drive} from './rotor.mjs'
 import {sprites,paintFx,fxTracks} from './fx.mjs'
 import {material} from './material.mjs'
@@ -19,7 +20,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,7,0]:entries[0].adult?[2,3,0]:entries[0].mob?[1,4,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,8,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -49,12 +50,7 @@ for(const p of products){
  separateFaces(p)
  if(mob){
   arm(p)
-  const cubes=[{origin:[-12,0,-12],size:[24,1,24],paint:'portal'}]
-  for(let i=0;i<12;i++){
-   const a=i*Math.PI/6,r=i%2?10:8
-   cubes.push({origin:[Math.cos(a)*r-.5,1+i*7%5,Math.sin(a)*r-.5],size:[1,1,1],paint:'spark'})
-  }
-  bones.push({name:'portal',pivot:[0,0,0],cubes})
+  bones.push({name:'portal',pivot:[0,0,0],cubes:[]})
  }
  const fx=mob&&sprites(bones)
  const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot)
@@ -101,6 +97,7 @@ for(const p of products){
    animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
+  const particle_effects=installParticles({id,bones,elements,groups:outliner,clips:animations,animations:clips,uuid,save:(key,data)=>files[key]=data})
   const ctl='controller.animation.modelling.'+id,attacking="q.property('modelling:attacking')"
   const ranged="q.property('modelling:ranged')",dead="!q.is_alive || q.property('modelling:dying')"
   const priority=[{death:dead},{ranged},{attack:attacking}]
@@ -124,7 +121,7 @@ for(const p of products){
   const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)
   files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller}}}
   files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
-   identifier:ns,geometry:{default:geo},textures:fx.textures,materials:{default:material},
+   identifier:ns,particle_effects,geometry:{default:geo},textures:fx.textures,materials:{default:material},
    animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead),animate:['state','reaction']},render_controllers:[rc],
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}
@@ -162,6 +159,7 @@ for(const p of products){
 execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
 for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/void_watcher.mcaddon')))){
  if(key.endsWith('/manifest.json')||key.includes('/texts/'))continue
+ if(key in all&&Buffer.isBuffer(all[key])&&all[key].equals(Buffer.from(data)))continue
  if(key in all)throw Error('Duplicate collection path '+key)
  all[key]=Buffer.from(data)
 }

@@ -129,7 +129,7 @@ export function addBosses(product,products){
 function engine(product,products){
  const bone=product('eclipse_engine','A mechanical eclipse with a spherical iron shell, a recessed mechanical iris and twelve orbiting vanes. A second ring turns behind the lens.',62,154,'**Meridian laser** · Twelve vanes separate as the focusing collar turns. A white-hot beam burns through three violet rings.')
  const p=products.at(-1)
- Object.assign(p,{adult:true,boss:true,airborne:true,collision:{width:5.2,height:7.2},movement:'The twelve vanes turn continuously. Each quarter turn advances three slots, so the ivory tips line up at the loop boundary. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.'})
+ Object.assign(p,{adult:true,boss:true,airborne:true,collision:{width:5.2,height:7.2},movement:'Two swept ivory horns sit in sockets on the fixed brow. The twelve metal vanes turn continuously, advancing three slots each quarter turn. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.'})
  const core=joint(p,bone,'body',0,62,0)
  // Parallel chords on each latitude produce rounded shoulders, even in profile.
  for(let i=-7;i<=7;i++){
@@ -145,6 +145,16 @@ function engine(product,products){
   core(s*38,62,0,7,22,22,'mail')
   core(s*42,62,0,4,14,14,'coil')
  }
+ // Two sockets bridge the stationary lens bezel and the base of each horn.
+ for(const s of sides){
+  core(s*14,78,-43,10,8,7,'plate',-s*30)
+  core(s*15,80,-47,8,7,5,'mail',-s*28)
+  core(s*16,82,-49,6,7,6,'tusk',-s*32)
+  core(s*19,86,-50,5,6,5,'tusk',-s*30)
+  core(s*21,90,-50,4,5,4,'tusk',-s*17)
+  core(s*22,94,-49,3,5,3,'tusk',-s*6)
+  core(s*22,97,-48,2,3,2,'tusk',s*7)
+ }
  const dial=joint(p,bone,'dial',0,62,0)
  bone('rotor',0,62,0)
  // Radial components have their long side along the tangent.
@@ -155,7 +165,7 @@ function engine(product,products){
   }
  }
  ring(core,24,20,-41,6,5,6,'mail')
- ring(core,24,23,-38,6,3,6,i=>i%3?'rock':'tusk')
+ ring(core,24,23,-38,6,3,6,i=>i%3?'rock':'mail')
  ring(dial,24,27,-35,7,5,7,i=>i%2?'plate':'mail')
  ring(dial,12,27,-39,3,3,3,'vein')
  ring(core,24,32,-29,8,7,8,'mail',7.5)
@@ -181,11 +191,11 @@ function engine(product,products){
   put(47,15,6,4,3,'vein')
   for(const s of sides){
    put(47,-1,3,15,23,'mail',8*s)
-   put(48,-13,2,7,4,'tusk',8*s)
+   put(48,-13,2,7,4,'plate',8*s)
   }
   put(53,0,12,4,13,'mail')
-  put(55,0,7,4,9,i%3?'rock':'tusk',3,-16)
+  put(55,0,7,4,9,i%3?'rock':'plate',3,-16)
   if(i%3!==0)put(56,0,3,5,5,'mail',7,-62)
-  if(i%3===0)put(56,0,3,8,6,'tusk',8,-70)
+  if(i%3===0)put(56,0,3,8,6,'mail',8,-70)
  }
 }

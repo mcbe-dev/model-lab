@@ -3,6 +3,23 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:rift_wyrm",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "attack_orb_0": "modelling:rift_wyrm_attack_orb_0",
+        "attack_breath_1": "modelling:rift_wyrm_attack_breath_1",
+        "attack_breath_2": "modelling:rift_wyrm_attack_breath_2",
+        "attack_breath_3": "modelling:rift_wyrm_attack_breath_3",
+        "attack_breath_4": "modelling:rift_wyrm_attack_breath_4",
+        "attack_breath_5": "modelling:rift_wyrm_attack_breath_5",
+        "attack_breath_6": "modelling:rift_wyrm_attack_breath_6",
+        "attack_breath_7": "modelling:rift_wyrm_attack_breath_7",
+        "attack_breath_8": "modelling:rift_wyrm_attack_breath_8",
+        "attack_breath_9": "modelling:rift_wyrm_attack_breath_9",
+        "attack_breath_10": "modelling:rift_wyrm_attack_breath_10",
+        "attack_breath_11": "modelling:rift_wyrm_attack_breath_11",
+        "attack_breath_12": "modelling:rift_wyrm_attack_breath_12",
+        "ranged_orb_0": "modelling:rift_wyrm_ranged_orb_0"
+      },
       "geometry": {
         "default": "geometry.modelling.rift_wyrm"
       },

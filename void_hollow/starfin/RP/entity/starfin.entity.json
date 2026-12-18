@@ -3,6 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:starfin",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:starfin_ranged_orb_0",
+        "ranged_orb_1": "modelling:starfin_ranged_orb_1",
+        "ranged_orb_2": "modelling:starfin_ranged_orb_2"
+      },
       "geometry": {
         "default": "geometry.modelling.starfin"
       },

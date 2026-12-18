@@ -11,7 +11,8 @@ function emissions(type){
  if(batches.has(type))return batches.get(type)
  const events=[]
  function add(name,start,end=Infinity){
-  for(const [key,fx] of Object.entries(clips[name].particle_effects)){
+  for(const [key,list] of Object.entries(clips[name].particle_effects))for(const fx of [].concat(list)){
+   if(!locators[fx.locator])continue
    const at=start+Number(key)
    if(at>=end)continue
    const pose=at<0?frame(name,Number(key)).core:frame(type,at).core

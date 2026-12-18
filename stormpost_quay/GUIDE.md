@@ -45,7 +45,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | State | Direction |
 | --- | --- |
 | Idle | Breathe or hover over 2 to 4 seconds. Delay scarves, lanterns, tails and the gondola behind the body. Match the first and last keys. |
-| Travel | Pair diagonal feet on four-legged rigs. Keep the stork's feet level through the step. Spin propellers in whole turns so the loop closes. |
+| Travel | Pair diagonal feet on four-legged rigs. Slide grounded feet backward and swing lifted feet forward. Keep the stork's feet level through the step. Spin propellers in whole turns so the loop closes. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `ram`, `slap`, `charge`, `dive`, `whirl`, `stomp` and `gore` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |

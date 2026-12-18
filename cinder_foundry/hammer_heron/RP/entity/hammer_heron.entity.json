@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:hammer_heron",
+      "geometry": {
+        "default": "geometry.modelling.hammer_heron"
+      },
+      "textures": {
+        "default": "textures/entity/hammer_heron",
+        "dim1": "textures/entity/hammer_heron_dim1",
+        "dim2": "textures/entity/hammer_heron_dim2",
+        "dim3": "textures/entity/hammer_heron_dim3",
+        "dim4": "textures/entity/hammer_heron_dim4",
+        "dim5": "textures/entity/hammer_heron_dim5",
+        "dim6": "textures/entity/hammer_heron_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.hammer_heron.idle",
+        "walk": "animation.modelling.hammer_heron.walk",
+        "strike": "animation.modelling.hammer_heron.strike",
+        "hit": "animation.modelling.hammer_heron.hit",
+        "death": "animation.modelling.hammer_heron.death",
+        "state": "controller.animation.modelling.hammer_heron"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.hammer_heron"
+      ],
+      "spawn_egg": {
+        "base_color": "#7b7880",
+        "overlay_color": "#c05648"
+      }
+    }
+  }
+}

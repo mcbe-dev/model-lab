@@ -95,7 +95,8 @@ function visibleBounds(bones, clips) {
 const eggs = {
  furnace_titan: ['#38313c', '#fa8e16'], bellows_bat: ['#8a2e2c', '#ee660c'], ember_rotor: ['#b0adb2', '#a53e36'],
  tongs_smith: ['#5d5662', '#e2c08c'], rivet_boar: ['#7b7880', '#a53e36'], ingot_armadillo: ['#96939a', '#fcc844'],
- coal_chick: ['#2b252f', '#e0802a'], slag_snail: ['#a53e36', '#fdb626']
+ coal_chick: ['#2b252f', '#e0802a'], slag_snail: ['#a53e36', '#fdb626'],
+ crucible_crab: ['#4b4450', '#fa8e16'], hammer_heron: ['#7b7880', '#c05648']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

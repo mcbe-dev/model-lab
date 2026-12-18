@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:crucible_crab",
+      "geometry": {
+        "default": "geometry.modelling.crucible_crab"
+      },
+      "textures": {
+        "default": "textures/entity/crucible_crab",
+        "dim1": "textures/entity/crucible_crab_dim1",
+        "dim2": "textures/entity/crucible_crab_dim2",
+        "dim3": "textures/entity/crucible_crab_dim3",
+        "dim4": "textures/entity/crucible_crab_dim4",
+        "dim5": "textures/entity/crucible_crab_dim5",
+        "dim6": "textures/entity/crucible_crab_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.crucible_crab.idle",
+        "scuttle": "animation.modelling.crucible_crab.scuttle",
+        "pour": "animation.modelling.crucible_crab.pour",
+        "hit": "animation.modelling.crucible_crab.hit",
+        "death": "animation.modelling.crucible_crab.death",
+        "state": "controller.animation.modelling.crucible_crab"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.crucible_crab"
+      ],
+      "spawn_egg": {
+        "base_color": "#4b4450",
+        "overlay_color": "#fa8e16"
+      }
+    }
+  }
+}

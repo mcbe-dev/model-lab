@@ -9,15 +9,15 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Cinder Foundry
 
-![Eight foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Ten foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 ${collectionTable(products)}
 
-[Download all seventeen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all nineteen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
-The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. The chick hatched in the coal bin.
+The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. A crab carries a cracked crucible, and a heron with a hammer for a beak wades in the quench trough. The chick hatched in the coal bin.
 
 ## Playing in Bedrock
 
@@ -28,7 +28,7 @@ ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eight creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

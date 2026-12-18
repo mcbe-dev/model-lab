@@ -564,9 +564,128 @@ const snail = {
  }
 }
 
+const crabLegs = sides.flatMap(s => [0, 1, 2].map(i => ({bone: 'leg_' + i + '_' + side(s), s, i})))
+const crab = {
+ clips: [
+  {key: 'idle', length: 2.8, loop: true}, {key: 'scuttle', length: .8, loop: true, travel: true},
+  {key: 'pour', length: 2.8, gesture: true}, hit, death(2)
+ ],
+ claws(p, raise, open, spread = 0) {
+  for (const s of sides) {
+   p.turn('claw_' + side(s), raise, s * spread)
+   p.turn('pincer_' + side(s), raise * .4)
+   p.turn('nip_' + side(s), -open)
+  }
+ },
+ idle(p, u) {
+  p.move('heart', 0, .3 * breath(u))
+  crab.claws(p, 3 * wave(u, .1), 6 * lift(u, .2, 2) ** 3)
+  p.turn('crucible', 0, 0, 1.5 * wave(u, .3))
+  for (const {bone, s, i} of crabLegs) p.turn(bone, 0, 0, s * 2 * wave(u, i * .15))
+ },
+ scuttle(p, u) {
+  for (const {bone, s, i} of crabLegs) {
+   const delay = (i + (s > 0 ? 0 : 1)) % 2 ? .5 : 0
+   p.turn(bone, 0, 10 * wave(u, delay), -s * 10 * lift(u, delay))
+  }
+  p.turn('heart', 0, 0, 2.5 * wave(u, .25, 2))
+  p.turn('crucible', 0, 0, -1.5 * wave(u, .35, 2))
+  crab.claws(p, 6 + 3 * wave(u, .1, 2), 4)
+  p.land(1, /leg_/)
+ },
+ pour(p, u) {
+  const k = hold(u, .06, .3, .7, .94), drip = k * lift(u, .1, 6)
+  p.turn('crucible', -32 * k + 2 * drip)
+  p.turn('heart', -5 * k)
+  for (const {bone, s, i} of crabLegs) p.turn(bone, 0, 0, s * (i === 2 ? -6 : 4) * k)
+  crab.claws(p, 22 * k, 18 * k * lift(u, 0, 3), 10 * k)
+  p.land(1, /leg_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 8 * k, 0, 4 * k)
+  p.move('heart', 0, 0, 1.5 * k)
+  p.turn('crucible', 6 * k)
+  crab.claws(p, 26 * k, 22 * k, -8 * k)
+  for (const {bone, s} of crabLegs) p.turn(bone, 0, 0, -s * 8 * k)
+  p.land(1, /leg_/)
+ },
+ death(p, u) {
+  const start = hold(u, 0, .12, .2, .36), sink = smooth((u - .16) / .36), curl = smooth((u - .3) / .4)
+  p.turn('heart', 6 * start - 4 * sink, 0, 8 * start - 10 * sink + 3 * bounce(u, .55, .08))
+  for (const {bone, s, i} of crabLegs) p.turn(bone, 0, (i - 1) * 8 * curl, s * (20 * curl + 6 * start))
+  crab.claws(p, 14 * start - 10 * curl, 20 * start, 14 * curl)
+  p.turn('crucible', -14 * curl, 0, -6 * curl)
+  p.land()
+ }
+}
+
+const heron = {
+ clips: [
+  {key: 'idle', length: 3.2, loop: true}, {key: 'walk', length: 1.4, loop: true},
+  {key: 'strike', length: 2.4, gesture: true}, hit, death(2.2)
+ ],
+ stance(p, pitch) {
+  p.turn('heart', pitch)
+  for (const s of sides) p.turn('leg_' + side(s), -pitch)
+ },
+ idle(p, u) {
+  p.turn('neck', 3 * wave(u, .1), 6 * wave(u))
+  p.turn('head', -2 * wave(u, .2), 5 * wave(u, .05))
+  p.turn('beak', 2 * lift(u, .3, 2) ** 4)
+  p.move('heart', 0, -.3 * breath(u))
+  for (const s of sides) p.move('leg_' + side(s), 0, .3 * breath(u))
+ },
+ walk(p, u) {
+  for (const s of sides) {
+   const delay = s > 0 ? 0 : .5
+   p.turn('leg_' + side(s), 22 * wave(u, delay) + 6 * lift(u, delay))
+   p.turn('shin_' + side(s), -4 - 30 * lift(u, delay + .1))
+  }
+  p.turn('heart', 2 * wave(u, .1, 2), 3 * wave(u), 2 * wave(u, .25))
+  p.turn('neck', -10 + 8 * wave(u, .15, 2))
+  p.move('neck', 0, 0, -.6 * wave(u, .2, 2))
+  p.turn('head', 10 - 8 * wave(u, .15, 2), -3 * wave(u))
+  p.land(1, /shin_/)
+ },
+ strike(p, u) {
+  const k = hold(u, .04, .2, .8, .96)
+  const taps = k * hold(u, .2, .26, .74, .8)
+  const blow = taps * (1 - lift(u, .05, 3) ** 2)
+  const raise = 20 * k * (1 - taps) + 26 * taps * (1 - blow)
+  heron.stance(p, -18 * k - 12 * blow)
+  p.turn('neck', raise - 40 * blow, 0)
+  p.turn('head', -10 * k + 4 * raise / 26 - 30 * blow)
+  p.turn('beak', -4 * blow)
+  for (const s of sides) p.turn('shin_' + side(s), -6 * k)
+  p.land(1, /shin_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  heron.stance(p, 10 * k)
+  p.turn('neck', 22 * k, 10 * k)
+  p.turn('head', -12 * k, 8 * k)
+  p.turn('beak', 6 * k)
+  p.land(1, /shin_/)
+ },
+ death(p, u) {
+  const sway = hold(u, 0, .12, .2, .34), knees = drop((u - .16) / .26), fall = drop((u - .34) / .3), rest = smooth((u - .6) / .3)
+  p.turn('heart', 6 * sway - 10 * knees, 0, -82 * fall + 4 * bounce(u, .66, .07))
+  for (const s of sides) {
+   p.turn('leg_' + side(s), 8 * sway + 40 * knees - (s > 0 ? 10 : 24) * rest)
+   p.turn('shin_' + side(s), -70 * knees + 30 * rest)
+  }
+  p.turn('neck', 14 * sway - 20 * knees + 30 * rest, 0, 12 * rest)
+  p.turn('head', -10 * sway - 14 * rest, 10 * rest)
+  p.turn('beak', -6 * rest)
+  p.land()
+ }
+}
+
 export const motions = {
  furnace_titan: titan, bellows_bat: bat, ember_rotor: rotor, tongs_smith: smith,
- rivet_boar: boar, ingot_armadillo: armadillo, coal_chick: chick, slag_snail: snail
+ rivet_boar: boar, ingot_armadillo: armadillo, coal_chick: chick, slag_snail: snail,
+ crucible_crab: crab, hammer_heron: heron
 }
 const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crucible Crab BP",
+    "description": "Cinder Foundry • Crucible Crab",
+    "uuid": "029a5b87-1507-496f-8a1a-e1fe09eb7365",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "20900835-b5f4-42e9-85bf-66e9db650b21",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "da81f0c3-e0cf-4fc3-84b9-3f00d799a1a6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

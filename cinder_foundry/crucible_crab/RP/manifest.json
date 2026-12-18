@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crucible Crab RP",
+    "description": "Cinder Foundry • Crucible Crab",
+    "uuid": "da81f0c3-e0cf-4fc3-84b9-3f00d799a1a6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e54c157f-94f3-4350-8629-14da42beee01",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

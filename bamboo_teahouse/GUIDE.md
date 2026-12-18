@@ -47,7 +47,7 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 | State | Direction |
 | --- | --- |
 | Idle | Breathe over 2 to 4 seconds and blink. Plant the feet by moving the legs against the body. |
-| Travel | Pair diagonal feet on four-legged rigs. Let two-legged cooks waddle. |
+| Travel | Pair diagonal feet on four-legged rigs. Slide grounded feet backward and swing lifted feet forward. Let two-legged cooks waddle. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `slam`, `fling`, `charge` and `lunge` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds with closed eyes. |

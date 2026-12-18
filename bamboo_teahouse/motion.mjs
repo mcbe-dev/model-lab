@@ -173,7 +173,7 @@ const boar = {
   p.turn('head', 3 * wave(u, .1, 2), -2 * wave(u))
   for (const leg of four) {
    p.turn(leg, 15 * wave(u, diagonal(leg)))
-   p.move(leg, 0, .4 * lift(u, diagonal(leg)))
+   p.move(leg, 0, 1.1 * lift(u, diagonal(leg)))
   }
   p.turn('lid', 2.5 * max(0, wave(u, .2, 2)))
  },
@@ -529,10 +529,11 @@ const gecko = {
   p.blink(t, 1.1, 2.4, 2.6)
  },
  walk(p, u) {
-  p.turn('heart', 0, 6 * wave(u))
-  p.turn('head', 0, -9 * wave(u, .05))
+  p.turn('heart', 0, 3 * wave(u))
+  p.turn('head', 0, -6 * wave(u, .05))
   for (const leg of four) {
-   p.turn(leg, 0, (leg.endsWith('-1') ? 1 : -1) * 20 * wave(u, diagonal(leg)))
+   const reach = leg.includes('front') ? 20 : 26
+   p.turn(leg, 0, (leg.endsWith('-1') ? -1 : 1) * reach * wave(u, diagonal(leg)))
    p.move(leg, 0, 1.4 * lift(u, diagonal(leg)))
   }
   curl.forEach((name, i) => p.turn(name, 2, i < 3 ? 8 * wave(u, .15 + .1 * i) : 0))
@@ -584,8 +585,8 @@ const tortoise = {
   p.turn('heart', 0, 2 * wave(u), 2 * wave(u, .25))
   p.turn('neck', 3 * wave(u, .1, 2), -3 * wave(u))
   for (const leg of four) {
-   p.turn(leg, 16 * wave(u, diagonal(leg)))
-   p.move(leg, 0, .5 * lift(u, diagonal(leg)))
+   p.turn(leg, 14 * wave(u, diagonal(leg)) + (leg.includes('front') ? 5 : 0))
+   p.move(leg, 0, 1.4 * lift(u, diagonal(leg)))
   }
   p.turn('handle', 3 * wave(u, .2, 2))
   p.move('lid', 0, .5 * lift(u, .1, 2))

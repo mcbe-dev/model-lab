@@ -89,6 +89,15 @@ function checkStates(id, client, server, controller, clips) {
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }
+function checkGait(name, bones, poses) {
+ for (const {name: leg} of bones.filter(b => b.name.startsWith('leg_'))) {
+  const steps = poses.map(pose => bounds(vertices(bones, pose, b => b.name === leg)))
+   .map(({low, high}) => ({height: low[1], z: (low[2] + high[2]) / 2}))
+  const heights = steps.map(s => s.height), middle = (Math.min(...heights) + Math.max(...heights)) / 2
+  const push = steps.slice(1).reduce((sum, {height, z}, i) => (height + steps[i].height) / 2 < middle ? sum + z - steps[i].z : sum, 0)
+  assert(push > 1, name + ' ' + leg + ' pushes backward by only ' + push.toFixed(1))
+ }
+}
 function checkMotion({id, bones}, clips, view) {
  const names = new Set(bones.map(b => b.name))
  const reach = view.visible_bounds_width * 8
@@ -105,6 +114,7 @@ function checkMotion({id, bones}, clips, view) {
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 20) + 1}, (_, i) => poseAt(bones, clip, i / 20))
+  if (name.endsWith('.walk')) checkGait(name, bones, poses)
   for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
    assert(growth < 1.8, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 20)
   }

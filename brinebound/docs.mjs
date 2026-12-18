@@ -18,7 +18,7 @@ ${collectionTable(products)}
 
 The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
 
-The supplied concept painting above guides all seven rigs. Weathered copper ties the equipment together. Coral pink marks soft tissue, and lemon yellow picks out eyes, windows and lamps. Both jellyfish in the painting share one design.
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all seven creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
 
 ## Meet the crew
 

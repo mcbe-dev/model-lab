@@ -3,6 +3,7 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
+import {renderScene} from './scene.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
 const {sin,cos,PI}=Math
@@ -155,8 +156,11 @@ if(audit){
  }
  process.exit()
 }
-const selected=products.filter(p=>!process.argv.includes('--only')||process.argv.includes(p.id))
+const sceneOnly=process.argv.includes('--scene')
+const selected=products.filter(p=>!sceneOnly&&(!process.argv.includes('--only')||process.argv.includes(p.id)))
 const reelsOnly=process.argv.includes('--reels-only')
+if(sceneOnly||!reelsOnly&&!process.argv.includes('--only'))
+ save('previews/brinebound',renderScene(camera,products))
 for(const p of selected){
  const {yaw,pitch}=p
  if(reelsOnly)continue

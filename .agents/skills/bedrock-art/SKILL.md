@@ -14,6 +14,8 @@ Write documentation and commit messages in English. Read the repository instruct
 
 For Void Hollow, follow the [collection guide](../../../void_hollow/GUIDE.md) for the shared palette, geometry, emission mask, eye drawings, combat cues and verification.
 
+For particle artwork across all collections and standalone products, start with [PixelFX](https://github.com/patch-gg/pixelfx). Use locator-bound Bedrock particles for flames, sparks and similar effects. Keep physical housings and wicks in the model. Follow the [particle workflow](../bedrock-motion/SKILL.md) for custom flipbooks, licensing and previews.
+
 ## Production skills
 
 Use the relevant procedures below for each stage of the product.

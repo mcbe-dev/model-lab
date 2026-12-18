@@ -1,0 +1,53 @@
+# Vellum Hare
+
+A hovering courier listens for a chime with two long ears and presents a sealed almanac.
+
+![Vellum Hare 3d](previews/vellum_hare-3d.png)
+
+[Standalone add-on](vellum_hare.mcaddon) · [Blockbench project](vellum_hare.bbmodel) · [Meridian Vault](../)
+
+Enable both packs and run `/summon modelling:vellum_hare ~ ~ ~`. This passive rig has 5 bones and 32 cubes.
+
+<!-- clips:start -->
+
+## Animation gallery · 4 clips
+
+### All animations · 8.15 s
+
+![vellum_hare full animation reel](previews/vellum_hare-all.gif)
+
+idle → walk ×3 → present → hit
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Idle](previews/vellum_hare-idle.gif) · 2.4 s · loop | [Walk](previews/vellum_hare-walk.gif) · 1 s · loop |
+|:---:|:---:|
+| ![vellum_hare idle](previews/vellum_hare-idle.gif) | ![vellum_hare walk](previews/vellum_hare-walk.gif) |
+
+| [Present](previews/vellum_hare-present.gif) · 1.6 s · once | [Hit](previews/vellum_hare-hit.gif) · 0.4 s · once |
+|:---:|:---:|
+| ![vellum_hare present](previews/vellum_hare-present.gif) | ![vellum_hare hit](previews/vellum_hare-hit.gif) |
+
+<!-- clips:end -->
+
+## Orthographic views
+
+| Front | Back | Left |
+| --- | --- | --- |
+| ![Vellum Hare front](previews/vellum_hare-front.png) | ![Vellum Hare back](previews/vellum_hare-back.png) | ![Vellum Hare left](previews/vellum_hare-left.png) |
+| Right | Top | Bottom |
+| ![Vellum Hare right](previews/vellum_hare-right.png) | ![Vellum Hare top](previews/vellum_hare-top.png) | ![Vellum Hare bottom](previews/vellum_hare-bottom.png) |
+
+## Artwork
+
+| Editor texture | [32 px portrait](vellum_hare.png) |
+| --- | --- |
+| ![Vellum Hare texture](previews/vellum_hare-texture.png) | ![Vellum Hare icon](previews/vellum_hare-icon.png) |
+
+[Geometry](RP/models/entity/vellum_hare.geo.json) · [Animation](RP/animations/vellum_hare.animation.json) · [Emissive texture](RP/textures/entity/vellum_hare.png) · [Behavior](BP/entities/vellum_hare.json)
+
+The portrait is a separate gallery asset. The game uses a two-color spawn egg. Offline pack and preview checks are covered by the [collection tests](../check.mjs). Live Bedrock testing is pending.

@@ -1,0 +1,105 @@
+import {drive} from './rotor.mjs'
+import {installFire} from './fire.mjs'
+import fs from 'node:fs'
+import path from 'node:path'
+import {createHash} from 'node:crypto'
+import {PNG} from 'pngjs'
+import {zipSync} from 'fflate'
+import {products} from './models.mjs'
+import {paint,emissive} from './paint.mjs'
+import {animate} from './motion.mjs'
+process.chdir(import.meta.dirname)
+const root=id=>id==='meridian_vault'?'.':id
+const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
+const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
+const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
+function bundle(id,title,files,entries){
+ const version=[1,0,0],lang=[]
+ for(const p of entries){
+  const ns='modelling:'+p.id
+  if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+ }
+ for(const side of ['BP','RP']){
+  const rp=side==='RP'
+  files[side+'/manifest.json']={format_version:2,header:{name:title+' '+side,description:'Meridian Vault • '+title,uuid:uuid(id+side),version,min_engine_version:[1,21,90]},modules:[{type:rp?'resources':'data',uuid:uuid(id+side+'module'),version}],...rp?{}:{dependencies:[{uuid:uuid(id+'RP'),version}]}}
+  files[side+'/texts/languages.json']=['en_US']
+  files[side+'/texts/en_US.lang']=lang.join('\n')
+ }
+ const pack={}
+ for(const [key,data] of Object.entries(files)){
+  pack[key]=encode(data)
+  if(id!=='meridian_vault')write(root(id)+'/'+key,pack[key])
+ }
+ write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
+}
+const all={}
+for(const p of products){
+ const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
+ const im=paint(p),groups=new Map()
+ const png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[],animations=[],files={}
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
+  const group={name:bone.name,origin,uuid:uuid(id+bone.name),children}
+  groups.set(bone.name,group)
+  if(bone.parent)groups.get(bone.parent).children.push(group)
+  else outliner.push(group)
+  for(const cube of bone.cubes){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
+   const key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ const description={identifier:geo,texture_width:width,texture_height:height}
+ if(mob)Object.assign(description,{visible_bounds_width:8,visible_bounds_height:7,visible_bounds_offset:[0,1,0]})
+ files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
+ files['RP/textures/entity/'+id+'.png']=emissive(im)
+  const clips=animate(p),aliases={}
+  for(const [name,clip] of Object.entries(clips)){
+   aliases[name.split('.').at(-1)]=name
+   const animators={}
+   for(const [bone,tracks] of Object.entries(clip.bones)){
+    const keyframes=[]
+    animators[uuid(id+bone)]={name:bone,type:'bone',keyframes}
+    for(const [channel,track] of Object.entries(tracks))for(const [time,v] of Object.entries(track)){
+     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+    }
+   }
+   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
+  }
+  files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
+ const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
+ const hurt={hit:'q.hurt_time > 0'},done={idle:'q.all_animations_finished'}
+ files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
+  idle:{animations:['idle'],blend_transition:.15,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.6'}]},
+  walk:{animations:['walk'],blend_transition:.15,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
+  ritual:{animations:[p.action],blend_transition:.1,transitions:[hurt,done]},
+  hit:{animations:['hit'],transitions:[{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
+ }}}}
+ files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
+ files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
+  identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
+  animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
+  spawn_egg:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7'}[p.action]}
+ }}}
+ files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
+  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},
+  components:{'minecraft:physics':{},'minecraft:health':{value:30,max:30},'minecraft:collision_box':p.collision,
+   'minecraft:movement':{value:.17},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:true},
+   'minecraft:jump.static':{},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
+   'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}}
+ }}
+ drive(id,clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
+ if(id==='vigil_cantor')installFire({id,bones,elements,groups,uuid,files,client:files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description})
+ write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+bundle('meridian_vault','Meridian Vault',all,products)

@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:equinox_ray",
+      "geometry": {
+        "default": "geometry.modelling.equinox_ray"
+      },
+      "textures": {
+        "default": "textures/entity/equinox_ray"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.equinox_ray.idle",
+        "walk": "animation.modelling.equinox_ray.walk",
+        "bank": "animation.modelling.equinox_ray.bank",
+        "hit": "animation.modelling.equinox_ray.hit",
+        "state": "controller.animation.modelling.equinox_ray"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.equinox_ray"
+      ],
+      "spawn_egg": {
+        "base_color": "#283e58",
+        "overlay_color": "#3de5bc"
+      }
+    }
+  }
+}

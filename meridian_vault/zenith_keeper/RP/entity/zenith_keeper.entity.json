@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:zenith_keeper",
+      "geometry": {
+        "default": "geometry.modelling.zenith_keeper"
+      },
+      "textures": {
+        "default": "textures/entity/zenith_keeper"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.zenith_keeper.idle",
+        "walk": "animation.modelling.zenith_keeper.walk",
+        "calibrate": "animation.modelling.zenith_keeper.calibrate",
+        "hit": "animation.modelling.zenith_keeper.hit",
+        "state": "controller.animation.modelling.zenith_keeper"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "initialize": [
+          "v.phase = 0.0;",
+          "v.rate = 37.5;"
+        ],
+        "pre_animation": [
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.zenith_keeper"
+      ],
+      "spawn_egg": {
+        "base_color": "#292338",
+        "overlay_color": "#efbf69"
+      }
+    }
+  }
+}

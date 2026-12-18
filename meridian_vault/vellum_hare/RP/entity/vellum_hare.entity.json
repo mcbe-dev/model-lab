@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:vellum_hare",
+      "geometry": {
+        "default": "geometry.modelling.vellum_hare"
+      },
+      "textures": {
+        "default": "textures/entity/vellum_hare"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.vellum_hare.idle",
+        "walk": "animation.modelling.vellum_hare.walk",
+        "present": "animation.modelling.vellum_hare.present",
+        "hit": "animation.modelling.vellum_hare.hit",
+        "state": "controller.animation.modelling.vellum_hare"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.vellum_hare"
+      ],
+      "spawn_egg": {
+        "base_color": "#fff2cc",
+        "overlay_color": "#46617a"
+      }
+    }
+  }
+}

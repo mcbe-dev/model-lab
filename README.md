@@ -4,6 +4,13 @@ Products in a collection live under its folder. Each product directory contains 
 
 | Product | Description |
 | --- | --- |
+| [Meridian Vault](meridian_vault/) | Six clockwork custodians guard a celestial archive lit by blue fire. |
+| [Zenith Keeper](meridian_vault/zenith_keeper/) | The keeper raises a forked astrolabe to reset the vault clock. |
+| [Solstice Hart](meridian_vault/solstice_hart/) | This stag carries the two branches of the solar calendar. Its antlers dip to trace the shortest day. |
+| [Escapement Crab](meridian_vault/escapement_crab/) | A six-legged mechanic tests worn gear teeth with two hinged pincers. |
+| [Equinox Ray](meridian_vault/equinox_ray/) | A sky ray sweeps dust from the star charts with articulated porcelain fins. Its tail marks true north. |
+| [Vellum Hare](meridian_vault/vellum_hare/) | A hovering courier listens for a chime with two long ears and presents a sealed almanac. |
+| [Vigil Cantor](meridian_vault/vigil_cantor/) | A choir of blue flames keeps time in the unlit stacks. The cantor swings two censers beneath a double brass crown. |
 | [Void Hollow](void_hollow/) | Nine creatures, two juveniles, two bosses and three blocks in a floating garden where a fallen star broke into singing crystals. |
 | [Rift Wyrm](void_hollow/rift_wyrm/) | A horned dragon breathes violet fire and scatters meteors. |
 | [Eclipse Engine](void_hollow/eclipse_engine/) | A mechanical sphere focuses a laser and fires six spiraling charges. |

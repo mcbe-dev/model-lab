@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamer Boar RP",
+    "description": "Bamboo Teahouse • Steamer Boar",
+    "uuid": "5ec9e5c5-33f2-4058-8378-08ec3f63d4c4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b1cf92a0-cfac-4ba4-846a-f694ef661914",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

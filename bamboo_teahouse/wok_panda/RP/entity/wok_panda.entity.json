@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:wok_panda",
+      "geometry": {
+        "default": "geometry.modelling.wok_panda"
+      },
+      "textures": {
+        "default": "textures/entity/wok_panda",
+        "dim1": "textures/entity/wok_panda_dim1",
+        "dim2": "textures/entity/wok_panda_dim2",
+        "dim3": "textures/entity/wok_panda_dim3",
+        "dim4": "textures/entity/wok_panda_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.wok_panda.idle",
+        "walk": "animation.modelling.wok_panda.walk",
+        "slam": "animation.modelling.wok_panda.slam",
+        "fling": "animation.modelling.wok_panda.fling",
+        "toss": "animation.modelling.wok_panda.toss",
+        "hit": "animation.modelling.wok_panda.hit",
+        "death": "animation.modelling.wok_panda.death",
+        "state": "controller.animation.modelling.wok_panda"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.wok_panda"
+      ],
+      "spawn_egg": {
+        "base_color": "#27232e",
+        "overlay_color": "#e8dcd4"
+      }
+    }
+  }
+}

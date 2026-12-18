@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Pole BP",
+    "description": "Bamboo Teahouse • Bamboo Pole",
+    "uuid": "31d9e7fa-3ab8-4ca9-8bf8-2c63d6c63744",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d9fc176a-4998-4a02-8e1e-909f0b60a878",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "401a3cc1-e6ef-4f83-8f98-ca8536da377d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

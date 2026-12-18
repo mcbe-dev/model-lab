@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chili Gecko BP",
+    "description": "Bamboo Teahouse • Chili Gecko",
+    "uuid": "ef17fe9e-72ea-40fb-892c-f162d317ac9e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fa3afd05-21e7-49fa-8884-6b80b00ba697",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "427ccc42-eb3d-441f-89ba-d09e49af6935",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

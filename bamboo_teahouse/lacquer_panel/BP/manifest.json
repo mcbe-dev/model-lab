@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lacquer Panel BP",
+    "description": "Bamboo Teahouse • Lacquer Panel",
+    "uuid": "72dacbac-eb22-4b03-8a09-abc9d403041a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "97846834-63c3-452b-875a-836beb13f24a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "21e0bb52-ce65-443f-8afe-4dde68067e0f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bao Chick RP",
+    "description": "Bamboo Teahouse • Bao Chick",
+    "uuid": "411481d1-227c-4795-8136-1d699f6a3dc0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7d4aa004-179d-4a4b-863a-e2e184416bbf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

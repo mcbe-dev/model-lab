@@ -86,6 +86,25 @@ Products in a collection live under its folder. Each product directory contains 
 | [Trail Ice](aurora_caravan/trail_ice/) | Polished ice paves the camp floor. |
 | [Glacier Fissure](aurora_caravan/glacier_fissure/) | Green light leaks through a crack in the ice. |
 | [Camp Lantern](aurora_caravan/camp_lantern/) | An oil lantern burns under a cap of snow. |
+| [Bamboo Teahouse](bamboo_teahouse/) | Eight kitchen creatures and ten blocks from a mountain teahouse. |
+| [Wok Panda](bamboo_teahouse/wok_panda/) | The head chef tosses a full wok and never drops a carrot. |
+| [Steamer Boar](bamboo_teahouse/steamer_boar/) | A boar carries three bamboo steamers and lifts the lid when the buns are ready. |
+| [Noodle Sage](bamboo_teahouse/noodle_sage/) | A hermit with a noodle bowl for a head leans on a pair of giant chopsticks. |
+| [Silk Magpie](bamboo_teahouse/silk_magpie/) | A patchwork magpie delivers orders and trails two green ribbons. |
+| [Dumpling Trio](bamboo_teahouse/dumpling_trio/) | Three dumplings settle arguments by building a tower. |
+| [Bao Chick](bamboo_teahouse/bao_chick/) | A chick in a kitchen apron believes it is a steamed bun. |
+| [Chili Gecko](bamboo_teahouse/chili_gecko/) | A pepper-red gecko curls its tail tighter as the day gets hotter. |
+| [Teapot Tortoise](bamboo_teahouse/teapot_tortoise/) | A tortoise wears a lacquered teapot with a rattling lid. |
+| [Steamer Stack](bamboo_teahouse/steamer_stack/) | Two bamboo baskets share one woven lid. |
+| [Scallion Pot](bamboo_teahouse/scallion_pot/) | Kitchen greens grow in a steamer basket. |
+| [Bamboo Stalk](bamboo_teahouse/bamboo_stalk/) | A living column segment with two leaves. |
+| [Bamboo Pole](bamboo_teahouse/bamboo_pole/) | A cured pole for gates and railings. |
+| [Flower Lantern](bamboo_teahouse/flower_lantern/) | A red silk lantern glows with the house blossom. |
+| [Blossom Banner](bamboo_teahouse/blossom_banner/) | A red door curtain hangs from a short pole. |
+| [Tea Counter](bamboo_teahouse/tea_counter/) | A wooden counter has lacquered doors. |
+| [Lacquer Panel](bamboo_teahouse/lacquer_panel/) | Red lacquer sits in a bamboo frame. |
+| [Jade Panel](bamboo_teahouse/jade_panel/) | Green lacquer sits in a bamboo frame. |
+| [Jade Tile](bamboo_teahouse/jade_tile/) | Glazed green tiles pave the kitchen stage. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |

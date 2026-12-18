@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:teapot_tortoise",
+      "geometry": {
+        "default": "geometry.modelling.teapot_tortoise"
+      },
+      "textures": {
+        "default": "textures/entity/teapot_tortoise",
+        "dim1": "textures/entity/teapot_tortoise_dim1",
+        "dim2": "textures/entity/teapot_tortoise_dim2",
+        "dim3": "textures/entity/teapot_tortoise_dim3",
+        "dim4": "textures/entity/teapot_tortoise_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.teapot_tortoise.idle",
+        "walk": "animation.modelling.teapot_tortoise.walk",
+        "brew": "animation.modelling.teapot_tortoise.brew",
+        "hit": "animation.modelling.teapot_tortoise.hit",
+        "death": "animation.modelling.teapot_tortoise.death",
+        "state": "controller.animation.modelling.teapot_tortoise"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.teapot_tortoise"
+      ],
+      "spawn_egg": {
+        "base_color": "#689c44",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

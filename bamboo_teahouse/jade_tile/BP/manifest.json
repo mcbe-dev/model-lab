@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jade Tile BP",
+    "description": "Bamboo Teahouse • Jade Tile",
+    "uuid": "d10f956f-818e-432b-868d-5e924e04a4c8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0fbf5011-a812-4fd4-8106-96df4c31fd5d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c1de32dd-1f7d-48cb-84aa-eef555523fee",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

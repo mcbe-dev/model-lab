@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jade Tile RP",
+    "description": "Bamboo Teahouse • Jade Tile",
+    "uuid": "c1de32dd-1f7d-48cb-84aa-eef555523fee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "add8e002-4047-4c69-84b6-1edb1e849938",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

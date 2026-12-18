@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Flower Lantern BP",
+    "description": "Bamboo Teahouse • Flower Lantern",
+    "uuid": "a57942c6-e2b4-43d0-85b5-7c591c674770",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "19b2e183-3a7e-41d2-849d-1c37decaf252",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "71308c34-0cfb-49e9-869f-116f2da7b0f9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

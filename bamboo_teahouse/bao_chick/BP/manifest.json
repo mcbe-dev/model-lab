@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bao Chick BP",
+    "description": "Bamboo Teahouse • Bao Chick",
+    "uuid": "c3fa257d-e681-4418-86f6-b7c678398fed",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5a286a45-f822-4f0b-8dff-e3c4098c0ce4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "411481d1-227c-4795-8136-1d699f6a3dc0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

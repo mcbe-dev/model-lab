@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jade Panel RP",
+    "description": "Bamboo Teahouse • Jade Panel",
+    "uuid": "427a70ee-c354-4f51-8a61-6f25d5f4b2d6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a5a4183e-4f25-41f7-8463-1a9e8cdcd46f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

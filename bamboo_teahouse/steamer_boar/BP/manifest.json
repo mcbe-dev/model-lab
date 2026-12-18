@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamer Boar BP",
+    "description": "Bamboo Teahouse • Steamer Boar",
+    "uuid": "66176114-f067-4908-87b8-7ecada5d8fed",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2e38f0e5-981f-47a2-8089-e071c4b4ffce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5ec9e5c5-33f2-4058-8378-08ec3f63d4c4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

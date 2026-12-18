@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Noodle Sage RP",
+    "description": "Bamboo Teahouse • Noodle Sage",
+    "uuid": "9ac6d8e4-8309-4c61-8a4b-05b2cd9c7559",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "627d4cf1-1589-4b3d-8a15-36f071f3c0f3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

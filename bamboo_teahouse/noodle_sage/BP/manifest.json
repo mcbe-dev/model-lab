@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Noodle Sage BP",
+    "description": "Bamboo Teahouse • Noodle Sage",
+    "uuid": "330a8c39-7754-4032-8023-fd56b4bda0e7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f017927e-b69f-45b9-87a5-df3be1a3909f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9ac6d8e4-8309-4c61-8a4b-05b2cd9c7559",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

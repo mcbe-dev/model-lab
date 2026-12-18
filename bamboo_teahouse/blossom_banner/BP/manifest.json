@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blossom Banner BP",
+    "description": "Bamboo Teahouse • Blossom Banner",
+    "uuid": "87449f1b-6b44-4adb-8c1a-cd88e53fad2f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4c947448-2c4c-48aa-8511-ae2cb377245a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a6e8a400-c53a-4367-8a83-8e91280f4625",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

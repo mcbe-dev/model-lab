@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Wok Panda RP",
+    "description": "Bamboo Teahouse • Wok Panda",
+    "uuid": "fd2d544e-e66f-4592-8acc-35aa1afe4e13",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "adf03994-517a-4af7-8662-016c8894050b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

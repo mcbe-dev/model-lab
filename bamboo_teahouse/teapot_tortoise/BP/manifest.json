@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Teapot Tortoise BP",
+    "description": "Bamboo Teahouse • Teapot Tortoise",
+    "uuid": "dfc87619-5b24-4409-8c9b-799d936b9f12",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "17fbe455-be38-46e3-8a48-66a90cc27adb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4cf4106a-7a92-45ed-8a9e-f83c19ffae4e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

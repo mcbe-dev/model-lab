@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dumpling Trio BP",
+    "description": "Bamboo Teahouse • Dumpling Trio",
+    "uuid": "c1f863b3-ce09-47de-839e-02923a3cab9b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ff4c6bc0-fd02-4a8e-838f-cee69c89455d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e1a9aba3-0d8f-439f-8639-74f15eed01c8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
-import {collectionTable,gallery} from '../motion/catalog.mjs'
+import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 const write=(file,text)=>fs.writeFileSync(file,text.trim()+'\n')
 const summon=id=>'/summon modelling:'+id+' ~ ~ ~'
@@ -43,12 +43,10 @@ npm test
 [Models](models.mjs) defines the silhouettes and joints. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
 
 ${status}`)
-const rows=['| [Brinebound](brinebound/) | Seven copper-clad sea creatures and salvagers at a drowned gate. |']
 for(const p of products){
  const {id,title,action,story,collision}=p,stem='previews/'+id+'-'
  const im=k=>'!['+title+' '+k+']('+stem+k+'.png)'
  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
- rows.push('| ['+title+'](brinebound/'+id+'/) | '+story+' |')
  write(id+'/README.md',`# ${title}
 
 ${story}
@@ -87,6 +85,3 @@ The editable project contains ${model.elements.length} cubes. Inspect the [geome
 
 ${status}`)
 }
-const index='../README.md'
-const root=fs.readFileSync(index,'utf8').replace(/^\| .*?\]\(brinebound\/.*\r?\n/gm,'')
-write(index,root.replace('| [Meridian Vault]',rows.join('\n')+'\n| [Meridian Vault]'))

@@ -1,4 +1,4 @@
-import {renderReel} from '../motion/reel.mjs'
+import {renderReel} from '../_motion/reel.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'

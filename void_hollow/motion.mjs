@@ -1,5 +1,5 @@
 import {cast,bossMotion} from './combat.mjs'
-import {cycle} from '../motion/gaits.mjs'
+import {cycle} from '../_motion/gaits.mjs'
 const zero=[0,0,0]
 const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),values[i].map(v=>+v.toFixed(3))]))
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])

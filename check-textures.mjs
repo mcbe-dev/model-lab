@@ -2,7 +2,7 @@ import {products} from './products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-const {PNG}=createRequire(new URL('./github_octocat/package.json',import.meta.url))('pngjs')
+const {PNG}=createRequire(new URL('./etc/github_octocat/package.json',import.meta.url))('pngjs')
 process.chdir(import.meta.dirname)
 let models=0,faces=0
 const flat=[]

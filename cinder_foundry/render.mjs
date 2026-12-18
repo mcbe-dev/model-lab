@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
-import {renderReel} from '../motion/reel.mjs'
+import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
 import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'

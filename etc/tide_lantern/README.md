@@ -49,4 +49,6 @@ The held model uses a fixed pose for each camera perspective. The previews are o
 
 From this directory, run `node check.mjs` with Node.js 22 or later to check pack references and UVs. Run `node preview.mjs` to regenerate the previews.
 
-[Modeling guide](../README.md) · [UV layout and palette](../TEXTURES.md)
+[Modeling guide](../../README.md) · [UV layout and palette](../../TEXTURES.md)
+
+[Standalone packs](../) · [All themes](../../README.md)

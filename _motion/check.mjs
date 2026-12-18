@@ -2,7 +2,7 @@ import {productPath} from '../products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-const Molang=createRequire(new URL('../github_octocat/package.json',import.meta.url))('molangjs')
+const Molang=createRequire(new URL('../etc/github_octocat/package.json',import.meta.url))('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
 for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","rift_wyrmling","eclipse_seed","rift_wyrm","eclipse_engine"]){

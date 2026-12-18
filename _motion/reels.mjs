@@ -25,7 +25,7 @@ assert(targets.length&&(!names.size||names.size===targets.length),'Expected anim
 const run=(...args)=>execFileSync(process.execPath,args,{stdio:'inherit'})
 if(!check){
  for(const file of scripts)run(file,'--reels-only')
- run('motion/catalog.mjs')
+ run('_motion/catalog.mjs')
  if(targets.some(t=>t.dir.startsWith('void_hollow/')))run('void_hollow/docs.mjs')
 }
 for(const {id,dir,owner,model} of targets){

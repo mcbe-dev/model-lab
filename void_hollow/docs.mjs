@@ -1,5 +1,5 @@
 import {spells} from './combat.mjs'
-import {gallery,collectionTable} from '../motion/catalog.mjs'
+import {gallery,collectionTable} from '../_motion/catalog.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
 process.chdir(import.meta.dirname)

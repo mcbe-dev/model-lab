@@ -1,4 +1,4 @@
-import {cycle} from '../../motion/gaits.mjs'
+import {cycle} from '../../_motion/gaits.mjs'
 export const durations={summon:2.4,idle:4,glide:1.6,attack:2.8,hit:.6,death:2.4}
 export function animate(clip,moons){
  const idle=clip('idle',4,true),attack=clip('attack',durations.attack,false)

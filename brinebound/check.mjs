@@ -101,5 +101,5 @@ for(const {id} of products){
  }
  console.log('PASS',id,i,'cubes',names.size,'bones')
 }
-for(const args of [['render.mjs','--audit'],['../motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
+for(const args of [['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
  execFileSync(process.execPath,args,{stdio:'inherit'})

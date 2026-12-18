@@ -1,5 +1,5 @@
-import {fall} from '../motion/fall.mjs'
-import {locomotion,cycle} from '../motion/gaits.mjs'
+import {fall} from '../../_motion/fall.mjs'
+import {locomotion,cycle} from '../../_motion/gaits.mjs'
 import {animateWard,wardPivotY} from './wards.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'

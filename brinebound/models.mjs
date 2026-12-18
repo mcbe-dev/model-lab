@@ -14,9 +14,7 @@ function joint(name,pivot,parent='root',wave=[0,0,0],accent=[0,0,0],phase=0){
 }
 function use(name){b=p.bones.find(v=>v.name===name)}
 function box(paint,x,y,z,w,h,d,rz=0,rx=0,ry=0,inflate=0){
- // Stagger coincident face planes on adjoining plates.
- inflate+=.055*Math.sin(2.4*(p.serial=(p.serial??0)+1))
- b.cubes.push({paint,origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],inflate,...(rz||rx||ry?{pivot:[x,y,z],rotation:[-rx,ry,-rz]}:{})})
+ b.cubes.push({paint,origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],...(inflate?{inflate}:{}),...(rz||rx||ry?{pivot:[x,y,z],rotation:[-rx,ry,-rz]}:{})})
 }
 function line(m,x,y,X,Y,z,t,d=t){
  box(m,(x+X)/2,(y+Y)/2,z,Math.round(Math.hypot(X-x,Y-y)) +1,t,d,Math.atan2(Y-y,X-x)/rad)

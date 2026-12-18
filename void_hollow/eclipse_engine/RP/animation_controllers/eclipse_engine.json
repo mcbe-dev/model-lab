@@ -52,6 +52,7 @@
             }
           ],
           "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
           "on_entry": [
             "v.rate = 28.125;"
           ]
@@ -75,6 +76,7 @@
             }
           ],
           "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
           "on_entry": [
             "v.rate = 56.25;"
           ]
@@ -87,6 +89,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -110,6 +113,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -153,6 +157,7 @@
             "v.void_hit = 0.0;"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"

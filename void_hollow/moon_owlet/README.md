@@ -42,7 +42,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![moon_owlet fly](previews/moon_owlet-fly.gif) | ![moon_owlet attack](previews/moon_owlet-attack.gif) |
 
-| [Ranged](previews/moon_owlet-ranged.gif) · 2.8 s · hold | [Hit](previews/moon_owlet-hit.gif) · 0.5 s · once |
+| [Ranged](previews/moon_owlet-ranged.gif) · 2.8 s · hold | [Hit](previews/moon_owlet-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![moon_owlet ranged](previews/moon_owlet-ranged.gif) | ![moon_owlet hit](previews/moon_owlet-hit.gif) |
 

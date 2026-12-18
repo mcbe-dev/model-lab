@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![pack_husky idle](previews/pack_husky-idle.gif) | ![pack_husky walk](previews/pack_husky-walk.gif) |
 
-| [Run](previews/pack_husky-run.gif) · 0.5 s · loop | [Howl](previews/pack_husky-howl.gif) · 2.8 s · once |
+| [Run](previews/pack_husky-run.gif) · 0.5 s · loop | [Howl](previews/pack_husky-howl.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![pack_husky run](previews/pack_husky-run.gif) | ![pack_husky howl](previews/pack_husky-howl.gif) |
 
-| [Hit](previews/pack_husky-hit.gif) · 0.4 s · once | [Death](previews/pack_husky-death.gif) · 1.8 s · hold |
+| [Hit](previews/pack_husky-hit.gif) · 0.4 s · hold | [Death](previews/pack_husky-death.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![pack_husky hit](previews/pack_husky-hit.gif) | ![pack_husky death](previews/pack_husky-death.gif) |
 

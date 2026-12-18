@@ -52,7 +52,7 @@ assert.equal(summon(1).fork_node.scale[0],1)
 assert.equal(summon(1).crate.scale[0],0)
 assert.equal(summon(1.6).crate.scale[0],1)
 assert.equal(summon(1.85).lid.rotation[0],0)
-assert(summon(2.15).lid.rotation[0]>90)
+assert(summon(2.15).lid.rotation[0]<-90)
 for(let f=0;f<=37;f++)assert.equal(summon(f/20).head.scale[0],0)
 for(const name of ['head','body',...arms]){
  const p=summon(2.05)[name]

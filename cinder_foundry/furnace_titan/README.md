@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![furnace_titan idle](previews/furnace_titan-idle.gif) | ![furnace_titan walk](previews/furnace_titan-walk.gif) |
 
-| [Slam](previews/furnace_titan-slam.gif) · 2 s · once | [Roar](previews/furnace_titan-roar.gif) · 2.4 s · once |
+| [Slam](previews/furnace_titan-slam.gif) · 2 s · hold | [Roar](previews/furnace_titan-roar.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![furnace_titan slam](previews/furnace_titan-slam.gif) | ![furnace_titan roar](previews/furnace_titan-roar.gif) |
 
-| [Stoke](previews/furnace_titan-stoke.gif) · 2.4 s · once | [Hit](previews/furnace_titan-hit.gif) · 0.4 s · once |
+| [Stoke](previews/furnace_titan-stoke.gif) · 2.4 s · hold | [Hit](previews/furnace_titan-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![furnace_titan stoke](previews/furnace_titan-stoke.gif) | ![furnace_titan hit](previews/furnace_titan-hit.gif) |
 

@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![glaze_darter idle](previews/glaze_darter-idle.gif) | ![glaze_darter fly](previews/glaze_darter-fly.gif) |
 
-| [Dart](previews/glaze_darter-dart.gif) · 1.6 s · once | [Hit](previews/glaze_darter-hit.gif) · 0.4 s · once |
+| [Dart](previews/glaze_darter-dart.gif) · 1.6 s · hold | [Hit](previews/glaze_darter-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![glaze_darter dart](previews/glaze_darter-dart.gif) | ![glaze_darter hit](previews/glaze_darter-hit.gif) |
 

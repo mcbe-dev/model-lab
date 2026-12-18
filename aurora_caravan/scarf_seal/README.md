@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![scarf_seal idle](previews/scarf_seal-idle.gif) | ![scarf_seal scoot](previews/scarf_seal-scoot.gif) |
 
-| [Applaud](previews/scarf_seal-applaud.gif) · 2.4 s · once | [Hit](previews/scarf_seal-hit.gif) · 0.4 s · once |
+| [Applaud](previews/scarf_seal-applaud.gif) · 2.4 s · hold | [Hit](previews/scarf_seal-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![scarf_seal applaud](previews/scarf_seal-applaud.gif) | ![scarf_seal hit](previews/scarf_seal-hit.gif) |
 

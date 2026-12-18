@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![courier_stork idle](previews/courier_stork-idle.gif) | ![courier_stork walk](previews/courier_stork-walk.gif) |
 
-| [Clatter](previews/courier_stork-clatter.gif) · 2.8 s · once | [Hit](previews/courier_stork-hit.gif) · 0.4 s · once |
+| [Clatter](previews/courier_stork-clatter.gif) · 2.8 s · hold | [Hit](previews/courier_stork-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![courier_stork clatter](previews/courier_stork-clatter.gif) | ![courier_stork hit](previews/courier_stork-hit.gif) |
 

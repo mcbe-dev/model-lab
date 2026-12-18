@@ -1,3 +1,4 @@
+import {radians} from '../../_build/sides.mjs'
 import {wanted} from '../../_build/select.mjs'
 import {header,inks,schedule} from '../../_motion/header.mjs'
 import {renderReel} from '../../_motion/reel.mjs'
@@ -38,7 +39,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,centerY=11){
   buf[a]=86+78*q;buf[a+1]=107+84*q;buf[a+2]=146+67*q;buf[a+3]=255
  }
  for(const {name,pivot,cubes} of bones)for(const cube of cubes){
-  const {position:pos,scale:[s],rotation}=pose[name],rot=rotation.map(x=>x*PI/180)
+  const {position:pos,scale:[s],rotation}=pose[name],rot=radians(rotation)
   if(s<.001)continue
   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
   function turn([x,y,z]){

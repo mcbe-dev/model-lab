@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![archive_scribe idle](previews/archive_scribe-idle.gif) | ![archive_scribe walk](previews/archive_scribe-walk.gif) |
 
-| [Inscribe](previews/archive_scribe-inscribe.gif) · 1.6 s · once | [Hit](previews/archive_scribe-hit.gif) · 0.4 s · once |
+| [Inscribe](previews/archive_scribe-inscribe.gif) · 1.6 s · hold | [Hit](previews/archive_scribe-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![archive_scribe inscribe](previews/archive_scribe-inscribe.gif) | ![archive_scribe hit](previews/archive_scribe-hit.gif) |
 

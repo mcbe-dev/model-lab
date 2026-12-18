@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![void_watcher glide](previews/void_watcher-glide.gif) | ![void_watcher attack](previews/void_watcher-attack.gif) |
 
-| [Hit](previews/void_watcher-hit.gif) · 0.6 s · once | [Death](previews/void_watcher-death.gif) · 2.4 s · hold |
+| [Hit](previews/void_watcher-hit.gif) · 0.6 s · hold | [Death](previews/void_watcher-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![void_watcher hit](previews/void_watcher-hit.gif) | ![void_watcher death](previews/void_watcher-death.gif) |
 

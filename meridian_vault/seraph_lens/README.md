@@ -30,7 +30,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![seraph_lens idle](previews/seraph_lens-idle.gif) | ![seraph_lens walk](previews/seraph_lens-walk.gif) |
 
-| [Unseal](previews/seraph_lens-unseal.gif) · 1.6 s · once | [Hit](previews/seraph_lens-hit.gif) · 0.4 s · once |
+| [Unseal](previews/seraph_lens-unseal.gif) · 1.6 s · hold | [Hit](previews/seraph_lens-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![seraph_lens unseal](previews/seraph_lens-unseal.gif) | ![seraph_lens hit](previews/seraph_lens-hit.gif) |
 

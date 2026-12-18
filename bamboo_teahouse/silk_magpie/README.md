@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![silk_magpie idle](previews/silk_magpie-idle.gif) | ![silk_magpie fly](previews/silk_magpie-fly.gif) |
 
-| [Swoop](previews/silk_magpie-swoop.gif) · 2.4 s · once | [Hit](previews/silk_magpie-hit.gif) · 0.4 s · once |
+| [Swoop](previews/silk_magpie-swoop.gif) · 2.4 s · hold | [Hit](previews/silk_magpie-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![silk_magpie swoop](previews/silk_magpie-swoop.gif) | ![silk_magpie hit](previews/silk_magpie-hit.gif) |
 

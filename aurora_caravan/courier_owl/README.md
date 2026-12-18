@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![courier_owl idle](previews/courier_owl-idle.gif) | ![courier_owl fly](previews/courier_owl-fly.gif) |
 
-| [Scout](previews/courier_owl-scout.gif) · 3.2 s · once | [Dive](previews/courier_owl-dive.gif) · 2 s · once |
+| [Scout](previews/courier_owl-scout.gif) · 3.2 s · hold | [Dive](previews/courier_owl-dive.gif) · 2 s · hold |
 |:---:|:---:|
 | ![courier_owl scout](previews/courier_owl-scout.gif) | ![courier_owl dive](previews/courier_owl-dive.gif) |
 
-| [Hit](previews/courier_owl-hit.gif) · 0.4 s · once | [Death](previews/courier_owl-death.gif) · 2 s · hold |
+| [Hit](previews/courier_owl-hit.gif) · 0.4 s · hold | [Death](previews/courier_owl-death.gif) · 2 s · hold |
 |:---:|:---:|
 | ![courier_owl hit](previews/courier_owl-hit.gif) | ![courier_owl death](previews/courier_owl-death.gif) |
 

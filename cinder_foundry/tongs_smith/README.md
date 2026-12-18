@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![tongs_smith idle](previews/tongs_smith-idle.gif) | ![tongs_smith walk](previews/tongs_smith-walk.gif) |
 
-| [Quench](previews/tongs_smith-quench.gif) · 2 s · once | [Inspect](previews/tongs_smith-inspect.gif) · 3.2 s · once |
+| [Quench](previews/tongs_smith-quench.gif) · 2 s · hold | [Inspect](previews/tongs_smith-inspect.gif) · 3.2 s · hold |
 |:---:|:---:|
 | ![tongs_smith quench](previews/tongs_smith-quench.gif) | ![tongs_smith inspect](previews/tongs_smith-inspect.gif) |
 
-| [Hit](previews/tongs_smith-hit.gif) · 0.4 s · once | [Death](previews/tongs_smith-death.gif) · 2.4 s · hold |
+| [Hit](previews/tongs_smith-hit.gif) · 0.4 s · hold | [Death](previews/tongs_smith-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![tongs_smith hit](previews/tongs_smith-hit.gif) | ![tongs_smith death](previews/tongs_smith-death.gif) |
 

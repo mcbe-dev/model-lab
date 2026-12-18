@@ -1,6 +1,7 @@
 import {fall} from '../../_motion/fall.mjs'
 import {locomotion,cycle} from '../../_motion/gaits.mjs'
 import {animateWard,wardPivotY} from './wards.mjs'
+import {separateFaces} from '../../_build/depth.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
@@ -78,6 +79,9 @@ for(let k=0;k<3;k++){
  heal('bar',x,y-.5,z,3,1,1,108,58,'h')
  for(const s of [-1,1])heal('stem'+s,x,y+s-.5,z,1,1,1,116,58,'h')
 }
+// The bolt, wards and charms stay at zero scale outside their own spells.
+separateFaces(id,bones.filter(b=>!/^(bolt|ward|heal)/.test(b.name)))
+for(const [i,{inflate}] of bones.flatMap(b=>b.cubes).entries())if(inflate)elements[i].inflate=inflate
 const png=PNG.sync.write(atlas)
 save('RP/textures/entity/'+id+'.png',png)
 const icon=img(16)
@@ -93,8 +97,8 @@ function clip(type,length,loop){
   const a=animators[uuid(bone)]??={name:bone,type:'bone',keyframes:[]}
   const values=(tracks[bone]??={})[channel]={}
   for(const [t,raw] of keys){
-   const v=round(channel==='position'&&/^(bolt|heal)/.test(bone)?raw.map((a,i)=>a+[15,7,-4][i]):raw);values[t.toFixed(2)]=v
-   a.keyframes.push({channel,time:t,uuid:uuid(name+bone+channel+t),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+   const v=round(channel==='position'&&/^(bolt|heal)/.test(bone)?raw.map((a,i)=>a+[15,7,-4][i]):channel==='rotation'?raw.map((a,i)=>i===1?a:-a):raw);values[t.toFixed(2)]=v
+   a.keyframes.push({channel,time:t,uuid:uuid(name+bone+channel+t),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
   }
  }
 }
@@ -104,7 +108,7 @@ const spells=['idle','attack','defense','healing','defense_idle','defense_attack
 const states={},aliases={},ctl='controller.animation.modelling.moss_mage'
 for(const [i,key] of spells.entries()){
  const length=i===6?.8:2
- const put=clip(key,length,i===0||i===4)
+ const put=clip(key,length,i===0||i===4||'hold_on_last_frame')
  const scale=(b,pairs)=>put(b,'scale',pairs.map(([t,x])=>[t,uniform(x)]))
  const casting=[1,2,3,5].includes(i)
  if(i===6){
@@ -153,13 +157,13 @@ legs.forEach((b,i)=>{
  jump(b,'position',[[0,zero],[.1,[0,front?1:0,0]],[.25,[0,2,front?-1:1]],[.5,[0,.6,0]]])
  jump(b,'rotation',[[0,zero],[.25,[front?16:-16,0,0]],[.5,[5,0,0]]])
 })
-const hit=extra('hit',.4,false),death=extra('death',.95,'hold_on_last_frame')
+const hit=extra('hit',.4,'hold_on_last_frame'),death=extra('death',.95,'hold_on_last_frame')
 for(const b of ['hat','mask','coat','orb']){
  const delay=b==='hat'||b==='orb'?.05:0
  run(b,'position',cycle(.5,a=>[0,.85*Math.sin(a-delay*6)**2,0]))
  jump(b,'rotation',[[0,zero],[.15,[-7,0,0]],[.5,[5,0,0]]])
  hit(b,'position',[[0,zero],[.1+delay,[0,.6,1.5]],[.3,[0,0,-.25]],[.4,zero]])
- hit(b,'rotation',[[0,zero],[.1+delay,[-8,0,6]],[.4,zero]])
+ hit(b,'rotation',[[0,zero],[.1+delay,[8,0,6]],[.4,zero]])
 }
 const topple=fall(bones.filter(b=>/^(paw|mask|hat|coat)/.test(b.name)),.95)
 for(const {name:b} of bones){
@@ -178,7 +182,7 @@ const movement=locomotion(id,{transitions:[{stop:'!q.is_alive'}]})
 movement.stop={}
 const reaction={
  ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
- hurt:{animations:['hit'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+ hurt:{animations:['hit'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
 }
 json('RP/models/entity/moss_mage.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:96,visible_bounds_width:6,visible_bounds_height:3,visible_bounds_offset:[0,1,-.75]},bones}]})
 json('RP/animations/moss_mage.animation.json',{format_version:'1.8.0',animations})

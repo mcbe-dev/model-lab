@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![teapot_tortoise idle](previews/teapot_tortoise-idle.gif) | ![teapot_tortoise walk](previews/teapot_tortoise-walk.gif) |
 
-| [Brew](previews/teapot_tortoise-brew.gif) · 3 s · once | [Hit](previews/teapot_tortoise-hit.gif) · 0.4 s · once |
+| [Brew](previews/teapot_tortoise-brew.gif) · 3 s · hold | [Hit](previews/teapot_tortoise-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![teapot_tortoise brew](previews/teapot_tortoise-brew.gif) | ![teapot_tortoise hit](previews/teapot_tortoise-hit.gif) |
 

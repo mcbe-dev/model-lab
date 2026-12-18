@@ -30,7 +30,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![escapement_crab idle](previews/escapement_crab-idle.gif) | ![escapement_crab walk](previews/escapement_crab-walk.gif) |
 
-| [Pinch](previews/escapement_crab-pinch.gif) · 1.6 s · once | [Hit](previews/escapement_crab-hit.gif) · 0.4 s · once |
+| [Pinch](previews/escapement_crab-pinch.gif) · 1.6 s · hold | [Hit](previews/escapement_crab-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![escapement_crab pinch](previews/escapement_crab-pinch.gif) | ![escapement_crab hit](previews/escapement_crab-hit.gif) |
 

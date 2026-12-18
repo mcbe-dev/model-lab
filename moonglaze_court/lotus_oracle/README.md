@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lotus_oracle idle](previews/lotus_oracle-idle.gif) | ![lotus_oracle glide](previews/lotus_oracle-glide.gif) |
 
-| [Bless](previews/lotus_oracle-bless.gif) · 3 s · once | [Banish](previews/lotus_oracle-banish.gif) · 1.8 s · once |
+| [Bless](previews/lotus_oracle-bless.gif) · 3 s · hold | [Banish](previews/lotus_oracle-banish.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![lotus_oracle bless](previews/lotus_oracle-bless.gif) | ![lotus_oracle banish](previews/lotus_oracle-banish.gif) |
 
-| [Hit](previews/lotus_oracle-hit.gif) · 0.4 s · once | [Death](previews/lotus_oracle-death.gif) · 2.6 s · hold |
+| [Hit](previews/lotus_oracle-hit.gif) · 0.4 s · hold | [Death](previews/lotus_oracle-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![lotus_oracle hit](previews/lotus_oracle-hit.gif) | ![lotus_oracle death](previews/lotus_oracle-death.gif) |
 

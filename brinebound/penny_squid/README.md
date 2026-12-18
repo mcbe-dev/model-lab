@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![penny_squid idle](previews/penny_squid-idle.gif) | ![penny_squid walk](previews/penny_squid-walk.gif) |
 
-| [Jet](previews/penny_squid-jet.gif) · 1.6 s · once | [Hit](previews/penny_squid-hit.gif) · 0.45 s · once |
+| [Jet](previews/penny_squid-jet.gif) · 1.6 s · hold | [Hit](previews/penny_squid-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![penny_squid jet](previews/penny_squid-jet.gif) | ![penny_squid hit](previews/penny_squid-hit.gif) |
 

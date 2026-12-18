@@ -46,7 +46,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![duskcap_bun jump](previews/duskcap_bun-jump.gif) | ![duskcap_bun attack](previews/duskcap_bun-attack.gif) |
 
-| [Ranged](previews/duskcap_bun-ranged.gif) · 2.8 s · hold | [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once |
+| [Ranged](previews/duskcap_bun-ranged.gif) · 2.8 s · hold | [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![duskcap_bun ranged](previews/duskcap_bun-ranged.gif) | ![duskcap_bun hit](previews/duskcap_bun-hit.gif) |
 

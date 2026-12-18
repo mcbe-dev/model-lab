@@ -57,15 +57,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![zenith_keeper idle](previews/zenith_keeper-idle.gif) | ![zenith_keeper walk](previews/zenith_keeper-walk.gif) |
 
-| [Calibrate](previews/zenith_keeper-calibrate.gif) · 1.6 s · once | [Lance](previews/zenith_keeper-lance.gif) · 1.9 s · once |
+| [Calibrate](previews/zenith_keeper-calibrate.gif) · 1.6 s · hold | [Lance](previews/zenith_keeper-lance.gif) · 1.9 s · hold |
 |:---:|:---:|
 | ![zenith_keeper calibrate](previews/zenith_keeper-calibrate.gif) | ![zenith_keeper lance](previews/zenith_keeper-lance.gif) |
 
-| [Pulse](previews/zenith_keeper-pulse.gif) · 1.7 s · once | [Trident](previews/zenith_keeper-trident.gif) · 2 s · once |
+| [Pulse](previews/zenith_keeper-pulse.gif) · 1.7 s · hold | [Trident](previews/zenith_keeper-trident.gif) · 2 s · hold |
 |:---:|:---:|
 | ![zenith_keeper pulse](previews/zenith_keeper-pulse.gif) | ![zenith_keeper trident](previews/zenith_keeper-trident.gif) |
 
-[Hit](previews/zenith_keeper-hit.gif) · 0.4 s · once
+[Hit](previews/zenith_keeper-hit.gif) · 0.4 s · hold
 
 ![zenith_keeper hit](previews/zenith_keeper-hit.gif)
 

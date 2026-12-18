@@ -15,7 +15,7 @@ export function product(list, id, options) {
  const bones = []
  list.push({id, title, bones, ...options})
  const frames = []
- let current, count = 0
+ let current
 
  const place = point => frames.reduceRight((p, {at, turn}) => rotate(p, turn).map((v, i) => v + at[i]), point)
 
@@ -27,10 +27,9 @@ export function product(list, id, options) {
   const center = place([x, y, z])
   const turn = frames.reduceRight((inner, frame) => compose(frame.turn, inner), [pitch, yaw, roll].map(radians))
   const turned = turn.some(v => Math.abs(v) > 1e-6)
-  const inflate = Math.min(w, h, d) ? +(.0015 * (count++ % 48)).toFixed(4) : 0
   const size = [w, h, d]
   current.cubes.push({
-   paint, inflate, origin: center.map((v, i) => tidy(v - size[i] / 2)), size,
+   paint, origin: center.map((v, i) => tidy(v - size[i] / 2)), size,
    ...(turned ? {
     rotation: turn.map((v, i) => tidy((i === 1 ? v : -v) * 180 / Math.PI)),
     pivot: center.map(tidy)

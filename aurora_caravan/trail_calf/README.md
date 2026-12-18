@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![trail_calf idle](previews/trail_calf-idle.gif) | ![trail_calf walk](previews/trail_calf-walk.gif) |
 
-| [Spray](previews/trail_calf-spray.gif) · 2.4 s · once | [Hit](previews/trail_calf-hit.gif) · 0.4 s · once |
+| [Spray](previews/trail_calf-spray.gif) · 2.4 s · hold | [Hit](previews/trail_calf-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![trail_calf spray](previews/trail_calf-spray.gif) | ![trail_calf hit](previews/trail_calf-hit.gif) |
 

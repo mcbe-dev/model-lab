@@ -1,4 +1,5 @@
 import {sides} from './kit.mjs'
+import {side} from '../_build/sides.mjs'
 
 const {sin, cos, PI, max, min} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -33,10 +34,10 @@ function bloom({turn}, total, amount) {
 function swing({turn}, names, u, pitch, roll) {
  names.forEach((name, i) => turn(name, pitch * wave(u, .18 + i * .11), 0, roll * wave(u, .3 + i * .13)))
 }
-const hit = (length = .4) => ({key: 'hit', length, loop: false})
-const death = length => ({key: 'death', length, loop: 'hold_on_last_frame'})
+const hit = (length = .4) => ({key: 'hit', length})
+const death = length => ({key: 'death', length})
 
-const mawTassels = sides.flatMap(s => [0, 1, 2].map(i => 'tassel_' + s + '_' + i))
+const mawTassels = sides.flatMap(s => [0, 1, 2].map(i => 'tassel_' + side(s) + '_' + i))
 function mawRest(p, u, sway = 5) {
  for (let i = 0; i < 6; i++) p.turn('tail_' + i, 0, sway * (.3 + i * .2) * wave(u, .1 + i * .12))
  swing(p, mawTassels, u, 5, 4)
@@ -61,9 +62,9 @@ const maw = {
   p.turn('jaw', -3)
   for (const s of sides) for (const [name, e] of [['front', 1], ['rear', -1]]) {
    const delay = s * e > 0 ? 0 : .5
-   p.turn('leg_' + name + '_' + s, 12 * wave(u, delay))
-   p.move('leg_' + name + '_' + s, 0, 2.2 * lift(u, delay))
-   if (e > 0) p.move('shoulder_' + s, 0, 1.8 * lift(u, delay + .04))
+   p.turn('leg_' + name + '_' + side(s), 12 * wave(u, delay))
+   p.move('leg_' + name + '_' + side(s), 0, 2.2 * lift(u, delay))
+   if (e > 0) p.move('shoulder_' + side(s), 0, 1.8 * lift(u, delay + .04))
   }
   mawRest(p, u, 6)
  },
@@ -71,7 +72,7 @@ const maw = {
   const wind = hold(u, 0, .36, .44, .56), snap = hold(u, .46, .56, .68, 1)
   p.move('heart', 0, -wind, 1.2 * wind - 4 * snap)
   for (const s of sides) for (const name of ['front', 'rear']) {
-   p.move('leg_' + name + '_' + s, 0, wind, -1.2 * wind + 4 * snap)
+   p.move('leg_' + name + '_' + side(s), 0, wind, -1.2 * wind + 4 * snap)
   }
   p.move('head', 0, 0, -2 * snap)
   p.turn('head', 14 * wind - 5 * snap)
@@ -85,7 +86,7 @@ const maw = {
   p.turn('head', 5 * wind, 7 * wind - 8 * lash)
   p.turn('jaw', -14 * (wind + lash))
   for (let i = 0; i < 6; i++) p.turn('tail_' + i, 0, (5 + 2 * i) * wind - (6 + 3 * i) * lash)
-  for (const s of sides) for (let i = 0; i < 3; i++) p.turn('tassel_' + s + '_' + i, 0, 0, s * 14 * (wind + lash))
+  for (const s of sides) for (let i = 0; i < 3; i++) p.turn('tassel_' + side(s) + '_' + i, 0, 0, s * 14 * (wind + lash))
  },
  bloom(p, u) {
   const open = hold(u, .05, .42, .7, 1), roar = hold(u, .3, .45, .68, .85)
@@ -108,8 +109,8 @@ const maw = {
   const spread = smooth(u / .25)
   p.move('heart', 0, -9 * fall + strike(u, .6, .08))
   for (const s of sides) {
-   for (const [name, e] of [['front', 1], ['rear', -1]]) p.move('leg_' + name + '_' + s, s * 5 * spread, 9 * fall, -e * 4 * spread)
-   p.move('shoulder_' + s, s * 6.5 * spread, 0, -4 * spread)
+   for (const [name, e] of [['front', 1], ['rear', -1]]) p.move('leg_' + name + '_' + side(s), s * 5 * spread, 9 * fall, -e * 4 * spread)
+   p.move('shoulder_' + side(s), s * 6.5 * spread, 0, -4 * spread)
   }
   p.turn('head', -3 * rest, 5 * rest)
   bloom(p, 8, 15 * rest)
@@ -126,8 +127,8 @@ const crane = {
   p.turn('neck', 2 * wave(u))
   p.turn('throat', -2 * wave(u, .1), 5 * wave(u, .15))
   p.turn('head', 2 * wave(u, .2), 6 * wave(u, .2))
-  for (const s of sides) p.turn('wing_' + s, 0, 0, s * 2 * breath(u))
-  swing(p, ['tassel_-1', 'tassel_1'], u, 8, 5)
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * 2 * breath(u))
+  swing(p, ['tassel_right', 'tassel_left'], u, 8, 5)
  },
  walk(p, u) {
   p.move('heart', 0, .7 * breath(2 * u) - .35, 0)
@@ -136,13 +137,13 @@ const crane = {
   for (const s of sides) {
    const delay = s > 0 ? 0 : .5
    const thigh = 22 * wave(u, delay) + 12 * lift(u, delay), shin = -34 * lift(u, delay)
-   p.turn('leg_' + s, thigh)
-   p.turn('shin_' + s, shin)
-   p.turn('foot_' + s, -thigh - shin)
-   p.move('leg_' + s, 0, .5 + 1.2 * lift(u, delay))
-   p.turn('wing_' + s, 0, 0, s * 3 * breath(2 * u))
+   p.turn('leg_' + side(s), thigh)
+   p.turn('shin_' + side(s), shin)
+   p.turn('foot_' + side(s), -thigh - shin)
+   p.move('leg_' + side(s), 0, .5 + 1.2 * lift(u, delay))
+   p.turn('wing_' + side(s), 0, 0, s * 3 * breath(2 * u))
   }
-  swing(p, ['tassel_-1', 'tassel_1'], u, 16, 5)
+  swing(p, ['tassel_right', 'tassel_left'], u, 16, 5)
  },
  bow(p, u) {
   const k = hold(u, .06, .36, .62, .95)
@@ -150,25 +151,25 @@ const crane = {
   p.turn('throat', -22 * k)
   p.turn('head', 26 * k)
   for (const s of sides) {
-   p.turn('wing_' + s, 0, 0, s * 44 * k)
-   p.turn('tassel_' + s, 30 * k + 14 * k * wave(u, 0, 3))
+   p.turn('wing_' + side(s), 0, 0, s * 44 * k)
+   p.turn('tassel_' + side(s), 30 * k + 14 * k * wave(u, 0, 3))
   }
  },
  hit(p, u) {
   const k = breath(u)
   p.turn('neck', 14 * k)
   p.turn('head', -12 * k)
-  for (const s of sides) p.turn('wing_' + s, 0, 0, s * 24 * k)
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * 24 * k)
  },
  death(p, u) {
   const fold = smooth(u / .5), rest = smooth((u - .35) / .5)
   p.move('heart', 0, -4 * fold + 1.5 * fold * (1 - fold))
   for (const s of sides) {
-   p.turn('leg_' + s, -42 * fold)
-   p.turn('shin_' + s, 72 * fold)
-   p.turn('foot_' + s, -30 * fold)
-   p.turn('wing_' + s, 0, 0, s * 16 * rest)
-   p.turn('tassel_' + s, 30 * rest)
+   p.turn('leg_' + side(s), -42 * fold)
+   p.turn('shin_' + side(s), 72 * fold)
+   p.turn('foot_' + side(s), -30 * fold)
+   p.turn('wing_' + side(s), 0, 0, s * 16 * rest)
+   p.turn('tassel_' + side(s), 30 * rest)
   }
   p.turn('neck', -52 * rest)
   p.turn('throat', -14 * rest)
@@ -178,7 +179,7 @@ const crane = {
 
 function ribbons(p, u, amount) {
  for (const s of sides) for (let i = 0; i < 5; i++) {
-  p.turn('ribbon_' + s + '_' + i, 0, amount * wave(u, i * .16 + (s > 0 ? 0 : .12)))
+  p.turn('ribbon_' + side(s) + '_' + i, 0, amount * wave(u, i * .16 + (s > 0 ? 0 : .12)))
  }
 }
 const koi = {
@@ -192,8 +193,8 @@ const koi = {
   p.turn('tail', 0, 8 * wave(u, .2))
   p.turn('dorsal', 0, 0, 4 * wave(u, .1))
   for (const s of sides) {
-   p.turn('fin_' + s, 0, 0, s * 12 * wave(u, .1))
-   p.turn('pelvic_' + s, 0, 0, s * 10 * wave(u, .3))
+   p.turn('fin_' + side(s), 0, 0, s * 12 * wave(u, .1))
+   p.turn('pelvic_' + side(s), 0, 0, s * 10 * wave(u, .3))
   }
   ribbons(p, u, 5)
  },
@@ -203,8 +204,8 @@ const koi = {
   p.turn('head', 0, -7 * wave(u, .05))
   p.turn('tail', 0, 20 * wave(u, .2))
   for (const s of sides) {
-   p.turn('fin_' + s, 0, s * 18, s * 16 * wave(u, .1))
-   p.turn('pelvic_' + s, 0, s * 14)
+   p.turn('fin_' + side(s), 0, s * 18, s * 16 * wave(u, .1))
+   p.turn('pelvic_' + side(s), 0, s * 14)
   }
   ribbons(p, u, 8)
  },
@@ -213,7 +214,7 @@ const koi = {
   p.move('heart', 0, 24 * arc)
   p.turn('heart', 12 * wave(smooth(u), -.25) * hold(u, .1, .35, .65, .9), 0, 360 * smooth((u - .2) / .6))
   p.turn('tail', 0, 14 * wave(u, 0, 2))
-  for (const s of sides) p.turn('fin_' + s, 0, 0, -s * 30 * arc)
+  for (const s of sides) p.turn('fin_' + side(s), 0, 0, -s * 30 * arc)
   ribbons(p, u, 7 * arc)
  },
  hit(p, u) {
@@ -227,8 +228,8 @@ const koi = {
   p.turn('heart', 0, 0, 84 * roll)
   p.turn('tail', 0, -5 * roll)
   for (const s of sides) {
-   p.turn('fin_' + s, 0, 0, (s > 0 ? 34 : 56) * roll)
-   p.turn('ribbon_' + s + '_0', 0, -s * 8 * roll)
+   p.turn('fin_' + side(s), 0, 0, (s > 0 ? 34 : 56) * roll)
+   p.turn('ribbon_' + side(s) + '_0', 0, -s * 8 * roll)
   }
  }
 }
@@ -240,12 +241,12 @@ const darter = {
  ],
  beat(p, u, cycles, amount) {
   for (const s of sides) {
-   p.turn('wing_fore_' + s, 0, 0, s * amount * wave(u, 0, cycles))
-   p.turn('wing_hind_' + s, 0, 0, s * amount * wave(u, .25, cycles))
+   p.turn('wing_fore_' + side(s), 0, 0, s * amount * wave(u, 0, cycles))
+   p.turn('wing_hind_' + side(s), 0, 0, s * amount * wave(u, .25, cycles))
   }
  },
  legs(p, pitch) {
-  for (const s of sides) for (let i = 0; i < 3; i++) p.turn('leg_' + s + '_' + i, pitch)
+  for (const s of sides) for (let i = 0; i < 3; i++) p.turn('leg_' + side(s) + '_' + i, pitch)
  },
  idle(p, u) {
   p.move('heart', .8 * wave(u, .25), 1.2 * wave(u))
@@ -278,8 +279,8 @@ const darter = {
   p.move('heart', 0, -8.6 * sink)
   p.turn('heart', -10 * hold(u, 0, .3, .5, .75), 200 * sink)
   for (const s of sides) {
-   p.turn('wing_fore_' + s, 0, -s * 16 * sink, -s * 22 * sink)
-   p.turn('wing_hind_' + s, 0, 0, -s * 10 * sink)
+   p.turn('wing_fore_' + side(s), 0, -s * 16 * sink, -s * 22 * sink)
+   p.turn('wing_hind_' + side(s), 0, 0, -s * 10 * sink)
   }
   darter.legs(p, -58 * sink)
   for (let i = 0; i < 5; i++) p.turn('tail_' + i, 0, 9 * sink)
@@ -293,8 +294,8 @@ const oracle = {
  ],
  petals(p, forward, rise) {
   for (const s of sides) {
-   p.turn('petal_low_' + s, 0, s * forward, s * rise)
-   p.turn('petal_high_' + s, 0, s * forward * .8, s * rise * .8)
+   p.turn('petal_low_' + side(s), 0, s * forward, s * rise)
+   p.turn('petal_high_' + side(s), 0, s * forward * .8, s * rise * .8)
   }
  },
  idle(p, u) {
@@ -302,8 +303,8 @@ const oracle = {
   p.turn('head', 2 * wave(u, .1), 5 * wave(u, .2))
   p.turn('robe', 3 * wave(u, .2), 0, 2 * wave(u, .35))
   oracle.petals(p, 4 * wave(u, .1), 6 * wave(u, .15))
-  for (const s of sides) p.turn('arm_' + s, 4 * wave(u, .1), 0, s * 4 * wave(u, .25))
-  swing(p, ['tassel_-1', 'tassel_1'], u, 8, 6)
+  for (const s of sides) p.turn('arm_' + side(s), 4 * wave(u, .1), 0, s * 4 * wave(u, .25))
+  swing(p, ['tassel_right', 'tassel_left'], u, 8, 6)
  },
  glide(p, u) {
   p.turn('heart', -12)
@@ -311,9 +312,9 @@ const oracle = {
   p.turn('head', 10)
   p.turn('robe', -12 + 5 * wave(u, .2))
   oracle.petals(p, -22, 8 * wave(u))
-  for (const s of sides) p.turn('arm_' + s, -18 + 5 * wave(u, .2), 0, -s * 8)
-  swing(p, ['tassel_-1', 'tassel_1'], u, 9, 4)
-  for (const s of sides) p.turn('tassel_' + s, -14)
+  for (const s of sides) p.turn('arm_' + side(s), -18 + 5 * wave(u, .2), 0, -s * 8)
+  swing(p, ['tassel_right', 'tassel_left'], u, 9, 4)
+  for (const s of sides) p.turn('tassel_' + side(s), -14)
  },
  bless(p, u) {
   const k = hold(u, .05, .38, .66, .97)
@@ -321,8 +322,8 @@ const oracle = {
   p.turn('head', -14 * k)
   oracle.petals(p, -6 * k, 12 * k)
   for (const s of sides) {
-   p.turn('arm_' + s, 26 * k, 0, s * 8 * k)
-   p.turn('tassel_' + s, -26 * k + 8 * k * wave(u, 0, 3))
+   p.turn('arm_' + side(s), 26 * k, 0, s * 8 * k)
+   p.turn('tassel_' + side(s), -26 * k + 8 * k * wave(u, 0, 3))
   }
  },
  banish(p, u) {
@@ -332,8 +333,8 @@ const oracle = {
   p.turn('robe', -8 * wind + 10 * push)
   oracle.petals(p, -10 * wind + 4 * push, 14 * wind + 8 * push)
   for (const s of sides) {
-   p.turn('arm_' + s, 10 * wind + 48 * push, 0, s * 10 * (wind + push))
-   p.turn('tassel_' + s, -10 * wind - 40 * push)
+   p.turn('arm_' + side(s), 10 * wind + 48 * push, 0, s * 10 * (wind + push))
+   p.turn('tassel_' + side(s), -10 * wind - 40 * push)
   }
  },
  hit(p, u) {
@@ -349,13 +350,13 @@ const oracle = {
   p.turn('head', -11 * close)
   oracle.petals(p, -34 * close, 0)
   for (const s of sides) {
-   p.turn('arm_' + s, 0, 0, -s * 10 * close)
-   p.turn('tassel_' + s, 0, 0, s * 10 * close)
+   p.turn('arm_' + side(s), 0, 0, -s * 10 * close)
+   p.turn('tassel_' + side(s), 0, 0, s * 10 * close)
   }
  }
 }
 
-const toadLegs = ['leg_front_-1', 'leg_front_1', 'leg_rear_-1', 'leg_rear_1']
+const toadLegs = ['leg_front_right', 'leg_front_left', 'leg_rear_right', 'leg_rear_left']
 const toad = {
  clips: [
   {key: 'idle', length: 2.4, loop: true}, {key: 'hop', length: 1, loop: true, travel: true},
@@ -395,7 +396,7 @@ const toad = {
   const flop = smooth(u / .5), rest = smooth((u - .4) / .4)
   p.move('heart', 0, -1.4 * flop)
   for (const name of toadLegs) {
-   const s = name.endsWith('-1') ? -1 : 1
+   const s = name.endsWith('right') ? -1 : 1
    p.move(name, s * 3 * flop, 1.4 * flop, (name.includes('rear') ? 4 : -2) * flop)
   }
   p.turn('head', -4 * rest)
@@ -421,8 +422,8 @@ const hatchling = {
   p.turn('head', 0, -7 * wave(u))
   for (const s of sides) for (const [name, e] of [['front', 1], ['rear', -1]]) {
    const delay = s * e > 0 ? 0 : .5
-   p.turn('leg_' + name + '_' + s, 15 * wave(u, delay))
-   p.move('leg_' + name + '_' + s, s * .6, 1.2 * lift(u, delay))
+   p.turn('leg_' + name + '_' + side(s), 15 * wave(u, delay))
+   p.move('leg_' + name + '_' + side(s), s * .6, 1.2 * lift(u, delay))
   }
   for (let i = 0; i < 5; i++) p.turn('tail_' + i, 0, 11 * wave(u, .1 + i * .12))
  },
@@ -430,7 +431,7 @@ const hatchling = {
   const k = hold(u, .05, .35, .68, .95)
   p.turn('heart', 5 * k)
   p.move('heart', 0, .6 * k)
-  for (const s of sides) p.turn('leg_front_' + s, -5 * k)
+  for (const s of sides) p.turn('leg_front_' + side(s), -5 * k)
   p.turn('head', 12 * k, 3 * k * wave(u, 0, 8))
   p.turn('jaw', -32 * k)
   for (let i = 0; i < 5; i++) p.turn('tail_' + i, -4 * k, 6 * wave(u, i * .1, 2))
@@ -446,7 +447,7 @@ const hatchling = {
   p.move('heart', 0, -4 * fall)
   for (const s of sides) for (const [name, e] of [['front', -1], ['rear', 1]]) {
    const spread = smooth(u / .25)
-   p.move('leg_' + name + '_' + s, s * 3 * spread, 4 * fall, e * 2 * spread)
+   p.move('leg_' + name + '_' + side(s), s * 3 * spread, 4 * fall, e * 2 * spread)
   }
   p.turn('head', -2 * rest, 8 * rest)
   p.move('head', 0, 1.2 * rest)
@@ -460,12 +461,12 @@ const snail = {
   {key: 'tuck', length: 3, gesture: true}, hit(), death(2)
  ],
  stalks(p, pitch, roll) {
-  for (const s of sides) p.turn('stalk_' + s, pitch, 0, -s * roll)
+  for (const s of sides) p.turn('stalk_' + side(s), pitch, 0, -s * roll)
  },
  idle(p, u) {
   p.turn('head', 0, 5 * wave(u))
-  p.turn('stalk_-1', 7 * wave(u, .1), 0, 5 * wave(u, .2))
-  p.turn('stalk_1', 7 * wave(u, .4), 0, 5 * wave(u, .6))
+  p.turn('stalk_right', 7 * wave(u, .1), 0, 5 * wave(u, .2))
+  p.turn('stalk_left', 7 * wave(u, .4), 0, 5 * wave(u, .6))
   p.turn('shell', 0, 0, 1.5 * wave(u, .2))
  },
  crawl(p, u) {
@@ -507,7 +508,7 @@ export const triggers = id => motions[id].clips.filter(c => c.trigger).map(c => 
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id) {
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = false}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame'}) => {
   const step = length <= 1 || id === 'glaze_darter' ? .05 : .1
   const count = Math.round(length / step)
   const bones = {}

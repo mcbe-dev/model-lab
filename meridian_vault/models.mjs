@@ -9,9 +9,8 @@ function rig(id,story,span,center,width,height,yaw=.44,pitch=.24,action){
   bones.push(current)
  }
  function box(paint,x,y,z,w,h,d,roll=0,pitch=0,yaw=0){
-  // A slight relief keeps layered trim clear of adjacent surfaces.
-  const inflate=({bronze:.014,ivory:.024,gold:.042,jade:.06,star:.07,face:.05,robe:.008,sigil:.016}[paint]??0)+.0003*current.cubes.length
-  current.cubes.push({paint,inflate,origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],...(roll||pitch||yaw?{rotation:[-pitch,yaw,-roll],pivot:[x,y,z]}:{})})
+  const inflate=({bronze:.014,ivory:.024,gold:.042,jade:.06,star:.07,face:.05,robe:.008,sigil:.016}[paint]??0)
+  current.cubes.push({paint,...(inflate?{inflate}:{}),origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],...(roll||pitch||yaw?{rotation:[-pitch,yaw,-roll],pivot:[x,y,z]}:{})})
  }
  function dial(x,y,z,r){
   box('gold',x,y,z,r,r,2,45)

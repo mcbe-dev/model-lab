@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![wreck_lamplighter idle](previews/wreck_lamplighter-idle.gif) | ![wreck_lamplighter walk](previews/wreck_lamplighter-walk.gif) |
 
-| [Signal](previews/wreck_lamplighter-signal.gif) · 1.6 s · once | [Hit](previews/wreck_lamplighter-hit.gif) · 0.45 s · once |
+| [Signal](previews/wreck_lamplighter-signal.gif) · 1.6 s · hold | [Hit](previews/wreck_lamplighter-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![wreck_lamplighter signal](previews/wreck_lamplighter-signal.gif) | ![wreck_lamplighter hit](previews/wreck_lamplighter-hit.gif) |
 

@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![chili_gecko idle](previews/chili_gecko-idle.gif) | ![chili_gecko walk](previews/chili_gecko-walk.gif) |
 
-| [Spice](previews/chili_gecko-spice.gif) · 2.4 s · once | [Hit](previews/chili_gecko-hit.gif) · 0.4 s · once |
+| [Spice](previews/chili_gecko-spice.gif) · 2.4 s · hold | [Hit](previews/chili_gecko-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![chili_gecko spice](previews/chili_gecko-spice.gif) | ![chili_gecko hit](previews/chili_gecko-hit.gif) |
 

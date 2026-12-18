@@ -1,4 +1,4 @@
-import {side} from './sides.mjs'
+import {side} from '../_build/sides.mjs'
 // Angles below use the preview's right-handed model space. Box UVs stay integral.
 const sides=[-1,1]
 const rad=Math.PI/180

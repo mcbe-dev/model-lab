@@ -3,14 +3,14 @@ import {bake} from './rotor.mjs'
 export function hover(t){
  const a=t*Math.PI*2/3
  return {position:[.8*Math.sin(a),1.6*Math.sin(a+.8),1.2*Math.cos(a)],
-  rotation:[2*Math.cos(a),6*Math.sin(a),1.5*Math.sin(a+.5)]}
+  rotation:[-2*Math.cos(a),6*Math.sin(a),-1.5*Math.sin(a+.5)]}
 }
 export function animate(p){
  const clips={}
  const skills=spells[p.id]??[]
  const stride=({chime:1.2,bank:2.4,present:.8})[p.action]??1
- for(const [key,length,loop] of [['idle',2.4,true],['walk',stride,true],[p.action,1.6,false],
-  ...skills.map(s=>[s.key,(s.hits.at(-1)+16)/20,false]),['hit',.4,false]]){
+ for(const [key,length,loop='hold_on_last_frame'] of [['idle',2.4,true],['walk',stride,true],[p.action,1.6],
+  ...skills.map(s=>[s.key,(s.hits.at(-1)+16)/20]),['hit',.4]]){
   const skill=skills.find(s=>s.key===key)
   const bones={},moving=key==='walk',act=key===p.action
   clips['animation.modelling.'+p.id+'.'+key]={animation_length:length,loop,bones}
@@ -21,7 +21,8 @@ export function animate(p){
    const steps=p.id==='escapement_crab'?8:Math.round(length*20)
    bone[channel]=Object.fromEntries(Array.from({length:steps+1},(_,n)=>{
     const a=n*2*Math.PI/steps
-    return [(n*length/steps).toFixed(2),fn(Math.sin(a),(1-Math.cos(a))/2,a).map(v=>+v.toFixed(3))]
+    const value=fn(Math.sin(a),(1-Math.cos(a))/2,a)
+    return [(n*length/steps).toFixed(2),value.map((v,i)=>+(channel==='rotation'&&i!==1?-v:v).toFixed(3)||0)]
    }))
   }
   if(skill){

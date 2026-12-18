@@ -9,6 +9,7 @@
             "idle"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "echo": "q.property('modelling:cast') == 1"
@@ -38,6 +39,7 @@
             "walk"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "echo": "q.property('modelling:cast') == 1"
@@ -64,6 +66,7 @@
             "chime"
           ],
           "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "echo": "q.property('modelling:cast') == 1"
@@ -112,6 +115,7 @@
             "echo"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "idle": "q.property('modelling:cast') == 0"
@@ -126,6 +130,7 @@
             "stasis"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "idle": "q.property('modelling:cast') == 0"
@@ -140,6 +145,7 @@
             "cross"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "idle": "q.property('modelling:cast') == 0"

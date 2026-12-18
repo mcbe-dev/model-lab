@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![kiln_hatchling idle](previews/kiln_hatchling-idle.gif) | ![kiln_hatchling walk](previews/kiln_hatchling-walk.gif) |
 
-| [Roar](previews/kiln_hatchling-roar.gif) · 1.8 s · once | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · once |
+| [Roar](previews/kiln_hatchling-roar.gif) · 1.8 s · hold | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![kiln_hatchling roar](previews/kiln_hatchling-roar.gif) | ![kiln_hatchling hit](previews/kiln_hatchling-hit.gif) |
 

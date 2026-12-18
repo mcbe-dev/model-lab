@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lilypad_toad idle](previews/lilypad_toad-idle.gif) | ![lilypad_toad hop](previews/lilypad_toad-hop.gif) |
 
-| [Croak](previews/lilypad_toad-croak.gif) · 2 s · once | [Hit](previews/lilypad_toad-hit.gif) · 0.4 s · once |
+| [Croak](previews/lilypad_toad-croak.gif) · 2 s · hold | [Hit](previews/lilypad_toad-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![lilypad_toad croak](previews/lilypad_toad-croak.gif) | ![lilypad_toad hit](previews/lilypad_toad-hit.gif) |
 

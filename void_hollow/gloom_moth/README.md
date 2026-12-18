@@ -42,7 +42,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![gloom_moth fly](previews/gloom_moth-fly.gif) | ![gloom_moth attack](previews/gloom_moth-attack.gif) |
 
-| [Ranged](previews/gloom_moth-ranged.gif) · 2.8 s · hold | [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once |
+| [Ranged](previews/gloom_moth-ranged.gif) · 2.8 s · hold | [Hit](previews/gloom_moth-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![gloom_moth ranged](previews/gloom_moth-ranged.gif) | ![gloom_moth hit](previews/gloom_moth-hit.gif) |
 

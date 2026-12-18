@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![parcel_mouse idle](previews/parcel_mouse-idle.gif) | ![parcel_mouse scurry](previews/parcel_mouse-scurry.gif) |
 
-| [Present](previews/parcel_mouse-present.gif) · 2.4 s · once | [Hit](previews/parcel_mouse-hit.gif) · 0.4 s · once |
+| [Present](previews/parcel_mouse-present.gif) · 2.4 s · hold | [Hit](previews/parcel_mouse-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![parcel_mouse present](previews/parcel_mouse-present.gif) | ![parcel_mouse hit](previews/parcel_mouse-hit.gif) |
 

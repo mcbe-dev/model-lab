@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![slag_snail idle](previews/slag_snail-idle.gif) | ![slag_snail crawl](previews/slag_snail-crawl.gif) |
 
-| [Simmer](previews/slag_snail-simmer.gif) · 2.4 s · once | [Hit](previews/slag_snail-hit.gif) · 0.4 s · once |
+| [Simmer](previews/slag_snail-simmer.gif) · 2.4 s · hold | [Hit](previews/slag_snail-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![slag_snail simmer](previews/slag_snail-simmer.gif) | ![slag_snail hit](previews/slag_snail-hit.gif) |
 

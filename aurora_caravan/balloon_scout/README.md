@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![balloon_scout idle](previews/balloon_scout-idle.gif) | ![balloon_scout fly](previews/balloon_scout-fly.gif) |
 
-| [Survey](previews/balloon_scout-survey.gif) · 3.6 s · once | [Ascend](previews/balloon_scout-ascend.gif) · 2.4 s · once |
+| [Survey](previews/balloon_scout-survey.gif) · 3.6 s · hold | [Ascend](previews/balloon_scout-ascend.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![balloon_scout survey](previews/balloon_scout-survey.gif) | ![balloon_scout ascend](previews/balloon_scout-ascend.gif) |
 
-| [Hit](previews/balloon_scout-hit.gif) · 0.4 s · once | [Death](previews/balloon_scout-death.gif) · 2.8 s · hold |
+| [Hit](previews/balloon_scout-hit.gif) · 0.4 s · hold | [Death](previews/balloon_scout-death.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![balloon_scout hit](previews/balloon_scout-hit.gif) | ![balloon_scout death](previews/balloon_scout-death.gif) |
 

@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![steamer_boar idle](previews/steamer_boar-idle.gif) | ![steamer_boar walk](previews/steamer_boar-walk.gif) |
 
-| [Charge](previews/steamer_boar-charge.gif) · 2 s · once | [Steam](previews/steamer_boar-steam.gif) · 3.2 s · once |
+| [Charge](previews/steamer_boar-charge.gif) · 2 s · hold | [Steam](previews/steamer_boar-steam.gif) · 3.2 s · hold |
 |:---:|:---:|
 | ![steamer_boar charge](previews/steamer_boar-charge.gif) | ![steamer_boar steam](previews/steamer_boar-steam.gif) |
 
-| [Hit](previews/steamer_boar-hit.gif) · 0.4 s · once | [Death](previews/steamer_boar-death.gif) · 2.4 s · hold |
+| [Hit](previews/steamer_boar-hit.gif) · 0.4 s · hold | [Death](previews/steamer_boar-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![steamer_boar hit](previews/steamer_boar-hit.gif) | ![steamer_boar death](previews/steamer_boar-death.gif) |
 

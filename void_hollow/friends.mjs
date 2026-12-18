@@ -1,4 +1,4 @@
-import {side} from './sides.mjs'
+import {side} from '../_build/sides.mjs'
 // Coordinates use the horizontal center and the bottom of each box.
 export function addFriends(product,products){
  const sides=[-1,1]

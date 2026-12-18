@@ -2,7 +2,7 @@ import {cycle} from '../../_motion/gaits.mjs'
 export const durations={summon:2.4,idle:4,glide:1.6,attack:2.8,hit:.6,death:2.4}
 export function animate(clip,moons){
  const idle=clip('idle',4,true),attack=clip('attack',durations.attack,'hold_on_last_frame')
- const hit=clip('hit',durations.hit,false),fall=clip('death',durations.death,'hold_on_last_frame')
+ const hit=clip('hit',durations.hit,'hold_on_last_frame'),fall=clip('death',durations.death,'hold_on_last_frame')
  const wave=fn=>Array.from({length:17},(_,i)=>[i/4,fn(Math.PI*i/8)])
  const zero=[0,0,0],scale=(fn,b,keys)=>fn(b,'scale',keys.map(([t,k])=>[t,[k,k,k]]))
  const glide=clip('glide',durations.glide,true)

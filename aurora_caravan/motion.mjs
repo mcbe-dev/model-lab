@@ -1,5 +1,6 @@
 import {sides} from './kit.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {side} from '../_build/sides.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -27,8 +28,8 @@ function poser() {
   }
  }
 }
-const hit = (length = .4) => ({key: 'hit', length, loop: false})
-const death = length => ({key: 'death', length, loop: 'hold_on_last_frame'})
+const hit = (length = .4) => ({key: 'hit', length})
+const death = length => ({key: 'death', length})
 
 function legs({height, toe, heel, top, half, belly}) {
  const settle = angle => {
@@ -45,13 +46,13 @@ function legs({height, toe, heel, top, half, belly}) {
   trot(p, u, swing, rise) {
    for (const s of sides) for (const [name, e] of [['front', 1], ['rear', -1]]) {
     const delay = s * e > 0 ? 0 : .5
-    plant(p, 'leg_' + name + '_' + s, swing * wave(u, delay), rise * lift(u, delay))
+    plant(p, 'leg_' + name + '_' + side(s), swing * wave(u, delay), rise * lift(u, delay))
    }
   },
   fold(p, front, rear) {
    for (const s of sides) {
-    plant(p, 'leg_front_' + s, front)
-    plant(p, 'leg_rear_' + s, -rear)
+    plant(p, 'leg_front_' + side(s), front)
+    plant(p, 'leg_rear_' + side(s), -rear)
    }
    const touch = max(reach(front), reach(-rear)) - belly, start = height + top - belly
    p.move('heart', 0, touch - start * (1 - min(front, rear) / 82))
@@ -62,7 +63,7 @@ function legs({height, toe, heel, top, half, belly}) {
 const mammothLegs = legs({height: 16, toe: 9, heel: 7, top: 6, half: 6.5, belly: 26})
 function mammothRest(p, u, sway = 1) {
  for (let i = 0; i < 4; i++) p.turn('flag_' + i, 0, (5 + i * 3) * wave(u, i * .16, 2))
- for (const s of sides) p.turn('lantern_' + s, 5 * sway * wave(u, .1), 0, s * 1.5 * sway * (1 + wave(u, .3)))
+ for (const s of sides) p.turn('lantern_' + side(s), 5 * sway * wave(u, .1), 0, s * 1.5 * sway * (1 + wave(u, .3)))
  p.turn('tail', 0, 0, 5 * sway * wave(u, .1))
  p.turn('tail_tip', 0, 0, 7 * sway * wave(u, .25))
 }
@@ -76,7 +77,7 @@ const mammoth = {
   p.move('heart', 0, .5 * wave(u))
   p.turn('head', 1.5 * wave(u, .1), 2 * wave(u, .25))
   for (let i = 0; i < 6; i++) p.turn('trunk_' + i, (1 + i * .5) * wave(u, i * .08), (1 + i * .5) * wave(u, .2 + i * .08))
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * 4 * breath(2 * u))
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 4 * breath(2 * u))
   mammothRest(p, u)
  },
  walk(p, u) {
@@ -85,7 +86,7 @@ const mammoth = {
   p.turn('head', 1.5 * wave(u, .2, 2), 2 * wave(u))
   mammothLegs.trot(p, u, 13, 3)
   for (let i = 0; i < 6; i++) p.turn('trunk_' + i, 1.5 * wave(u, i * .1, 2), (1 + i * .6) * wave(u, .15 + i * .08))
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * 5 * breath(2 * u))
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 5 * breath(2 * u))
   mammothRest(p, u, 1.4)
  },
  stomp(p, u) {
@@ -94,10 +95,10 @@ const mammoth = {
   p.turn('head', 6 * rear - 5 * slam)
   for (const s of sides) {
    const a = 15 * PI / 180 * rear
-   p.turn('leg_front_' + s, -14 * rear * (s > 0 ? 1 : .6))
-   p.move('leg_front_' + s, 0, 32 * sin(a), 32 * (1 - cos(a)))
-   p.turn('ear_' + s, 0, 0, s * (16 * rear + 8 * slam))
-   p.turn('lantern_' + s, -15 * rear + 14 * slam * wave(u, .1, 6))
+   p.turn('leg_front_' + side(s), -14 * rear * (s > 0 ? 1 : .6))
+   p.move('leg_front_' + side(s), 0, 32 * sin(a), 32 * (1 - cos(a)))
+   p.turn('ear_' + side(s), 0, 0, s * (16 * rear + 8 * slam))
+   p.turn('lantern_' + side(s), -15 * rear + 14 * slam * wave(u, .1, 6))
   }
   for (let i = 0; i < 6; i++) {
    p.turn('trunk_' + i, 9 * rear + 2 * slam)
@@ -109,11 +110,11 @@ const mammoth = {
   const wind = hold(u, 0, .34, .4, .52), heave = hold(u, .44, .58, .7, 1)
   p.move('heart', 0, -1.5 * wind, 1.5 * wind - 4 * heave)
   for (const s of sides) {
-   mammothLegs.plant(p, 'leg_front_' + s, 4 * wind)
-   p.turn('ear_' + s, 0, 0, s * 12 * (wind + heave))
-   p.turn('lantern_' + s, -6 * wind + 12 * heave)
+   mammothLegs.plant(p, 'leg_front_' + side(s), 4 * wind)
+   p.turn('ear_' + side(s), 0, 0, s * 12 * (wind + heave))
+   p.turn('lantern_' + side(s), -6 * wind + 12 * heave)
   }
-  for (const name of ['front', 'rear']) for (const s of sides) p.move('leg_' + name + '_' + s, 0, 0, 1 * wind - 3.5 * heave)
+  for (const name of ['front', 'rear']) for (const s of sides) p.move('leg_' + name + '_' + side(s), 0, 0, 1 * wind - 3.5 * heave)
   p.move('head', 0, 0, -3 * (wind + heave))
   p.turn('head', -10 * wind + 12 * heave, 6 * wind - 6 * heave)
   for (let i = 0; i < 6; i++) {
@@ -127,7 +128,7 @@ const mammoth = {
   p.turn('jaw', -16 * k)
   p.move('trunk_0', 0, -2 * k, -3 * k)
   for (let i = 0; i < 6; i++) p.turn('trunk_' + i, [20, 18, 18, 18, 17, 12][i] * k, 1.2 * shake)
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * (14 * k + 6 * k * wave(u, 0, 4)))
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * (14 * k + 6 * k * wave(u, 0, 4)))
   mammothRest(p, u)
  },
  hit(p, u) {
@@ -136,8 +137,8 @@ const mammoth = {
   p.move('head', 0, 0, -1.2 * k)
   p.turn('head', 5 * k, 4 * k)
   for (const s of sides) {
-   p.turn('ear_' + s, 0, 0, s * 12 * k)
-   p.turn('lantern_' + s, 9 * k)
+   p.turn('ear_' + side(s), 0, 0, s * 12 * k)
+   p.turn('lantern_' + side(s), 9 * k)
   }
   for (let i = 0; i < 6; i++) p.turn('trunk_' + i, 4 * k)
  },
@@ -149,8 +150,8 @@ const mammoth = {
   p.turn('head', 5 * hold(u, 0, .12, .2, .45) - 4 * droop, 5 * droop)
   for (let i = 0; i < 6; i++) p.turn('trunk_' + i, [8, 7, 8, 12, 14, 8][i] * droop, 3 * droop)
   for (const s of sides) {
-   p.turn('ear_' + s, 0, 0, s * 5 * droop)
-   p.turn('lantern_' + s, 12 * (1 - u) * wave(u, 0, 4))
+   p.turn('ear_' + side(s), 0, 0, s * 5 * droop)
+   p.turn('lantern_' + side(s), 12 * (1 - u) * wave(u, 0, 4))
   }
   for (let i = 0; i < 4; i++) p.turn('flag_' + i, 0, (5 + i * 3) * wave(u, i * .16, 2) * (1 - droop))
   p.turn('tail', 10 * sink)
@@ -167,7 +168,7 @@ const calf = {
   p.move('heart', 0, .3 * wave(u))
   p.turn('head', 2 * wave(u, .1), 5 * wave(u, .2))
   for (let i = 0; i < 4; i++) p.turn('trunk_' + i, 3 * wave(u, i * .1, 2), 4 * wave(u, i * .1))
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * 9 * breath(2 * u))
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 9 * breath(2 * u))
   p.turn('tail', 0, 0, 12 * wave(u, .1, 2))
  },
  walk(p, u) {
@@ -176,7 +177,7 @@ const calf = {
   p.turn('head', 2 * wave(u, .2, 2), -3 * wave(u))
   calfLegs.trot(p, u, 20, 1.6)
   for (let i = 0; i < 4; i++) p.turn('trunk_' + i, 2 + 3 * wave(u, i * .1, 2), 4 * wave(u, i * .1))
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * 12 * breath(2 * u))
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 12 * breath(2 * u))
   p.turn('tail', 0, 0, 14 * wave(u, .1))
  },
  spray(p, u) {
@@ -185,8 +186,8 @@ const calf = {
   p.move('trunk_0', 0, -k, -2 * k)
   for (let i = 0; i < 4; i++) p.turn('trunk_' + i, 4 * dip + [26, 26, 24, 20][i] * k, 2 * k * wave(u, i * .1, 5))
   for (const s of sides) {
-   p.turn('ear_' + s, 0, 0, s * (20 * k + 8 * k * wave(u, 0, 5)))
-   calfLegs.plant(p, 'leg_front_' + s, 0, s > 0 ? 2.4 * k * lift(u, 0, 5) : 0)
+   p.turn('ear_' + side(s), 0, 0, s * (20 * k + 8 * k * wave(u, 0, 5)))
+   calfLegs.plant(p, 'leg_front_' + side(s), 0, s > 0 ? 2.4 * k * lift(u, 0, 5) : 0)
   }
   p.turn('tail', 0, 0, 16 * wave(u, 0, 4) * k)
  },
@@ -194,7 +195,7 @@ const calf = {
   const k = breath(u)
   p.turn('head', 8 * k, 6 * k)
   p.turn('heart', 0, 0, 3 * k)
-  for (const s of sides) p.turn('ear_' + s, 0, 0, s * 20 * k)
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 20 * k)
   for (let i = 0; i < 4; i++) p.turn('trunk_' + i, 8 * k)
  },
  death(p, u) {
@@ -202,9 +203,9 @@ const calf = {
   p.move('root', 13 * tip)
   p.turn('root', 0, 0, -6 * hold(u, 0, .08, .1, .2) + 88 * tip - 6 * bump(u, .58, .07))
   for (const s of sides) {
-   p.turn('leg_front_' + s, 10 * tip)
-   p.turn('leg_rear_' + s, -10 * tip)
-   p.turn('ear_' + s, 0, 0, s < 0 ? 0 : 10 * settle)
+   p.turn('leg_front_' + side(s), 10 * tip)
+   p.turn('leg_rear_' + side(s), -10 * tip)
+   p.turn('ear_' + side(s), 0, 0, s < 0 ? 0 : 10 * settle)
   }
   p.turn('head', -4 * settle)
   for (let i = 0; i < 4; i++) p.turn('trunk_' + i, 6 * settle, -5 * settle)
@@ -219,10 +220,10 @@ const owl = {
  ],
  beat(p, u, cycles, amount, {tilt = 52, raise = 16} = {}) {
   for (const s of sides) {
-   p.turn('wing_' + s, tilt)
-   p.turn('arm_' + s, 0, 0, s * (raise + amount * wave(u, 0, cycles)))
-   p.turn('mid_' + s, 0, 0, s * (6 + amount * .6 * wave(u, .16, cycles)))
-   p.turn('tip_' + s, 0, 0, s * (6 + amount * .5 * wave(u, .28, cycles)))
+   p.turn('wing_' + side(s), tilt)
+   p.turn('arm_' + side(s), 0, 0, s * (raise + amount * wave(u, 0, cycles)))
+   p.turn('mid_' + side(s), 0, 0, s * (6 + amount * .6 * wave(u, .16, cycles)))
+   p.turn('tip_' + side(s), 0, 0, s * (6 + amount * .5 * wave(u, .28, cycles)))
   }
  },
  trail(p, u, pitch, cycles = 1) {
@@ -230,7 +231,7 @@ const owl = {
   p.turn('scarf_1', pitch * .5 + 9 * wave(u, .2, cycles))
  },
  tuck(p, angle) {
-  for (const s of sides) p.turn('leg_' + s, -angle)
+  for (const s of sides) p.turn('leg_' + side(s), -angle)
  },
  idle(p, u) {
   p.move('root', 0, 8 + 1.4 * wave(u, .3, 3))
@@ -267,10 +268,10 @@ const owl = {
   p.move('head', 0, 1.6 * swoop)
   p.turn('head', -8 * climb + 20 * swoop)
   for (const s of sides) {
-   p.turn('wing_' + s, 52 - 36 * swoop)
-   p.turn('arm_' + s, 0, 0, s * ((16 + 22 * wave(u, 0, 4)) * (1 - swoop) + 14 * climb + 26 * swoop))
-   p.turn('mid_' + s, 0, 0, s * ((6 + 13 * wave(u, .16, 4)) * (1 - swoop) + 10 * swoop))
-   p.turn('tip_' + s, 0, 0, s * ((6 + 11 * wave(u, .28, 4)) * (1 - swoop) + 10 * swoop))
+   p.turn('wing_' + side(s), 52 - 36 * swoop)
+   p.turn('arm_' + side(s), 0, 0, s * ((16 + 22 * wave(u, 0, 4)) * (1 - swoop) + 14 * climb + 26 * swoop))
+   p.turn('mid_' + side(s), 0, 0, s * ((6 + 13 * wave(u, .16, 4)) * (1 - swoop) + 10 * swoop))
+   p.turn('tip_' + side(s), 0, 0, s * ((6 + 11 * wave(u, .28, 4)) * (1 - swoop) + 10 * swoop))
   }
   p.turn('fan', -16 * swoop)
   owl.tuck(p, 12 + 20 * swoop)
@@ -290,11 +291,11 @@ const owl = {
   p.move('root', 0, 8)
   p.turn('heart', 84 * back)
   for (const s of sides) {
-   p.turn('wing_' + s, 52 + 44 * back)
-   p.turn('arm_' + s, 0, 0, s * (16 * (1 - back) + 34 * hold(u, .06, .24, .34, .62)))
-   p.turn('mid_' + s, 0, 0, s * (6 * (1 - back) + 20 * hold(u, .1, .3, .4, .66)))
-   p.turn('tip_' + s, 0, 0, s * (6 * (1 - back) + 16 * hold(u, .14, .36, .46, .7)))
-   p.turn('leg_' + s, -12 * (1 - back) + 12 * settle)
+   p.turn('wing_' + side(s), 52 + 44 * back)
+   p.turn('arm_' + side(s), 0, 0, s * (16 * (1 - back) + 34 * hold(u, .06, .24, .34, .62)))
+   p.turn('mid_' + side(s), 0, 0, s * (6 * (1 - back) + 20 * hold(u, .1, .3, .4, .66)))
+   p.turn('tip_' + side(s), 0, 0, s * (6 * (1 - back) + 16 * hold(u, .14, .36, .46, .7)))
+   p.turn('leg_' + side(s), -12 * (1 - back) + 12 * settle)
   }
   p.turn('fan', 50 * back)
   p.turn('head', 0, 14 * settle)
@@ -310,8 +311,8 @@ const balloon = {
  ],
  hang(p, u, cycles, amount) {
   for (const s of sides) {
-   p.turn('arm_' + s, amount * wave(u, .2, cycles), 0, s * (4 + 3 * wave(u, .3, cycles)))
-   p.turn('leg_' + s, amount * wave(u, s > 0 ? .25 : .4, cycles))
+   p.turn('arm_' + side(s), amount * wave(u, .2, cycles), 0, s * (4 + 3 * wave(u, .3, cycles)))
+   p.turn('leg_' + side(s), amount * wave(u, s > 0 ? .25 : .4, cycles))
   }
  },
  idle(p, u) {
@@ -325,7 +326,7 @@ const balloon = {
   p.turn('heart', 8 + 1.5 * wave(u, .1))
   p.turn('balloon', -4 + 1.5 * wave(u, .3), 0, 1.5 * wave(u))
   balloon.hang(p, u, 1, 6)
-  for (const s of sides) p.turn('leg_' + s, -14)
+  for (const s of sides) p.turn('leg_' + side(s), -14)
  },
  survey(p, u) {
   const k = hold(u, .04, .2, .82, .98), scan = wave(u, 0, 2) * k
@@ -333,8 +334,8 @@ const balloon = {
   p.turn('heart', 0, 26 * scan)
   p.turn('balloon', 0, -14 * scan)
   for (const s of sides) {
-   p.turn('arm_' + s, 58 * k + 6 * k * wave(u, s * .1, 4), 0, s * 6 * k)
-   p.turn('leg_' + s, 5 * wave(u, .2, 2))
+   p.turn('arm_' + side(s), 58 * k + 6 * k * wave(u, s * .1, 4), 0, s * 6 * k)
+   p.turn('leg_' + side(s), 5 * wave(u, .2, 2))
   }
  },
  ascend(p, u) {
@@ -343,8 +344,8 @@ const balloon = {
   p.turn('heart', 0, 0, 2 * rise * wave(u, 0, 3))
   p.turn('balloon', 0, 0, -2 * rise * wave(u, .1, 3))
   for (const s of sides) {
-   p.turn('arm_' + s, 0, 0, s * (4 + 10 * dip + 34 * rise))
-   p.turn('leg_' + s, 12 * rise * wave(u, s * .2, 3))
+   p.turn('arm_' + side(s), 0, 0, s * (4 + 10 * dip + 34 * rise))
+   p.turn('leg_' + side(s), 12 * rise * wave(u, s * .2, 3))
   }
  },
  hit(p, u) {
@@ -352,7 +353,7 @@ const balloon = {
   p.move('root', 0, 6 - 1.5 * k)
   p.turn('heart', 10 * k, 0, 6 * k)
   p.turn('balloon', -5 * k, 0, -4 * k)
-  for (const s of sides) p.turn('arm_' + s, 0, 0, s * (4 + 22 * k))
+  for (const s of sides) p.turn('arm_' + side(s), 0, 0, s * (4 + 22 * k))
  },
  death(p, u) {
   const land = drop(u / .36), tip = drop((u - .4) / .34)
@@ -361,8 +362,8 @@ const balloon = {
   p.turn('heart', 0, 0, 4 * wave(u, 0, 4) * (1 - land))
   p.turn('balloon', 0, 0, -3 * wave(u, .1, 4) * (1 - land))
   for (const s of sides) {
-   p.turn('arm_' + s, 14 * tip, 0, s < 0 ? 0 : 18 * tip)
-   p.turn('leg_' + s, 9 * s * tip)
+   p.turn('arm_' + side(s), 14 * tip, 0, s < 0 ? 0 : 18 * tip)
+   p.turn('leg_' + side(s), 9 * s * tip)
   }
   return land
  }
@@ -449,8 +450,8 @@ const penguin = {
  idle(p, u) {
   p.move('heart', 0, .3 * wave(u))
   p.turn('head', 2 * wave(u, .1), 10 * wave(u))
-  p.turn('arm_1', 3 * wave(u, .1), 0, 4 * breath(u))
-  p.turn('arm_-1', 0, 0, -1.5 * breath(u))
+  p.turn('arm_left', 3 * wave(u, .1), 0, 4 * breath(u))
+  p.turn('arm_right', 0, 0, -1.5 * breath(u))
  },
  walk(p, u) {
   p.move('heart', 0, .8)
@@ -458,11 +459,11 @@ const penguin = {
   p.turn('head', 0, -3 * wave(u), -4 * wave(u, .25))
   for (const s of sides) {
    const delay = s > 0 ? 0 : .5
-   p.move('leg_' + s, 0, 1.6 * lift(u, delay), -3 * wave(u, delay))
-   p.turn('leg_' + s, 8 * lift(u, delay))
+   p.move('leg_' + side(s), 0, 1.6 * lift(u, delay), -3 * wave(u, delay))
+   p.turn('leg_' + side(s), 8 * lift(u, delay))
   }
-  p.turn('arm_1', 14 * wave(u, .5), 0, 8)
-  p.turn('arm_-1', 5 * wave(u), 0, -3)
+  p.turn('arm_left', 14 * wave(u, .5), 0, 8)
+  p.turn('arm_right', 5 * wave(u), 0, -3)
   p.turn('pick', -5 * wave(u))
   p.move('pick', 0, 1.6)
  },
@@ -472,25 +473,25 @@ const penguin = {
   const raise = u < .5 ? wind(beat) : wind(beat), swing = hits(beat)
   p.turn('heart', 4 * raise - 8 * swing)
   p.turn('head', -2 * raise + 4 * swing)
-  p.move('arm_-1', -1.5 * (raise + swing))
-  p.turn('arm_-1', 100 * raise + 52 * swing)
+  p.move('arm_right', -1.5 * (raise + swing))
+  p.turn('arm_right', 100 * raise + 52 * swing)
   p.turn('pick', -10 * raise - 146 * swing)
-  p.turn('arm_1', -14 * raise + 18 * swing, 0, 14 * (raise + swing))
+  p.turn('arm_left', -14 * raise + 18 * swing, 0, 14 * (raise + swing))
  },
  hit(p, u) {
   const k = breath(u)
   p.turn('heart', 7 * k)
   p.turn('head', -5 * k, 6 * k)
-  p.turn('arm_1', 0, 0, 24 * k)
-  p.turn('arm_-1', 0, 0, -8 * k)
+  p.turn('arm_left', 0, 0, 24 * k)
+  p.turn('arm_right', 0, 0, -8 * k)
  },
  death(p, u) {
   const tip = drop((u - .1) / .42), settle = ramp(u, .5, .8)
   p.move('root', 0, 0, -14 * tip)
   p.turn('root', -5 * hold(u, 0, .07, .1, .2) + 90 * tip - 6 * bump(u, .6, .07))
   for (const s of sides) {
-   p.turn('arm_' + s, 0, 0, s * 26 * tip)
-   p.turn('leg_' + s, 10 * tip * (s > 0 ? 1 : .4))
+   p.turn('arm_' + side(s), 0, 0, s * 26 * tip)
+   p.turn('leg_' + side(s), 10 * tip * (s > 0 ? 1 : .4))
   }
   p.turn('pick', 0, 0, 34 * tip)
   p.turn('head', 0, 10 * settle)
@@ -532,10 +533,10 @@ const husky = {
   p.turn('head', -1.3 * rock)
   for (const s of sides) {
    const skew = s > 0 ? 0 : .08
-   p.turn('leg_front_' + s, 34 * wave(u, skew))
-   p.move('leg_front_' + s, 0, bob + 16 * sin(rock * PI / 180))
-   p.turn('leg_rear_' + s, 34 * wave(u, .5 + skew))
-   p.move('leg_rear_' + s, 0, bob)
+   p.turn('leg_front_' + side(s), 34 * wave(u, skew))
+   p.move('leg_front_' + side(s), 0, bob + 16 * sin(rock * PI / 180))
+   p.turn('leg_rear_' + side(s), 34 * wave(u, .5 + skew))
+   p.move('leg_rear_' + side(s), 0, bob)
   }
   husky.pant(p, u, 1)
   for (let i = 0; i < 5; i++) p.turn('tail_' + i, [26, -4, -6, -4, -4][i] + 4 * wave(u, i * .1))
@@ -579,7 +580,7 @@ const seal = {
   p.turn('head', 2 * wave(u, .1), 9 * wave(u), 3 * wave(u, .2))
   p.turn('rump', 0, 4 * wave(u, .2))
   p.turn('fluke', 6 * breath(2 * u), 5 * wave(u, .3))
-  for (const s of sides) p.turn('flipper_' + s, 0, 0, s * 3 * breath(u))
+  for (const s of sides) p.turn('flipper_' + side(s), 0, 0, s * 3 * breath(u))
   seal.scarf(p, u, 4)
  },
  scoot(p, u) {
@@ -589,7 +590,7 @@ const seal = {
   p.turn('head', -5 * push)
   p.turn('rump', -8 * push)
   p.turn('fluke', 12 * breath(u + .15))
-  for (const s of sides) p.turn('flipper_' + s, 0, -s * 22 * wave(u, .1), s * 12 * lift(u, .85) - s * 6 * push)
+  for (const s of sides) p.turn('flipper_' + side(s), 0, -s * 22 * wave(u, .1), s * 12 * lift(u, .85) - s * 6 * push)
   seal.scarf(p, u, 8)
  },
  applaud(p, u) {
@@ -599,7 +600,7 @@ const seal = {
   p.turn('head', 4 * k, 4 * k * wave(u, 0, 2), 5 * k * wave(u, .1, 2))
   p.turn('rump', -9 * k)
   p.turn('fluke', 14 * k * breath(5 * u))
-  for (const s of sides) p.turn('flipper_' + s, 0, 0, s * k * (36 * breath(5 * u) - 4))
+  for (const s of sides) p.turn('flipper_' + side(s), 0, 0, s * k * (36 * breath(5 * u) - 4))
   seal.scarf(p, u, 10 * k, 3)
  },
  hit(p, u) {
@@ -607,7 +608,7 @@ const seal = {
   p.move('head', 0, 0, .8 * k)
   p.turn('head', 6 * k, 8 * k)
   p.turn('fluke', 18 * k)
-  for (const s of sides) p.turn('flipper_' + s, 0, 0, s * 16 * k)
+  for (const s of sides) p.turn('flipper_' + side(s), 0, 0, s * 16 * k)
   seal.scarf(p, u, 10 * k)
  },
  death(p, u) {
@@ -615,10 +616,10 @@ const seal = {
   const tuck = ramp(u, .1, .5)
   p.move('root', 8 * roll)
   p.turn('root', 0, 0, 84 * roll - 5 * bump(u, .64, .06))
-  p.move('flipper_1', 2.4 * ramp(u, 0, .16))
-  p.turn('flipper_1', 0, 48 * ramp(u, .04, .24), 6 * settle)
-  p.move('flipper_-1', -2 * tuck)
-  p.turn('flipper_-1', 0, 0, -84 * tuck)
+  p.move('flipper_left', 2.4 * ramp(u, 0, .16))
+  p.turn('flipper_left', 0, 48 * ramp(u, .04, .24), 6 * settle)
+  p.move('flipper_right', -2 * tuck)
+  p.turn('flipper_right', 0, 0, -84 * tuck)
   p.turn('head', 5 * hold(u, 0, .1, .2, .4), 0, -4 * settle)
   p.turn('rump', 0, 5 * settle)
   p.turn('fluke', 0, 6 * settle)
@@ -644,7 +645,7 @@ const step = .05
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id, rig) {
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = false}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame'}) => {
   const count = Math.round(length / step), bones = {}
   for (let i = 0; i <= count; i++) {
    const p = poser()

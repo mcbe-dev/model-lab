@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rivet_boar idle](previews/rivet_boar-idle.gif) | ![rivet_boar walk](previews/rivet_boar-walk.gif) |
 
-| [Charge](previews/rivet_boar-charge.gif) · 1.8 s · once | [Snort](previews/rivet_boar-snort.gif) · 2.4 s · once |
+| [Charge](previews/rivet_boar-charge.gif) · 1.8 s · hold | [Snort](previews/rivet_boar-snort.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![rivet_boar charge](previews/rivet_boar-charge.gif) | ![rivet_boar snort](previews/rivet_boar-snort.gif) |
 
-| [Hit](previews/rivet_boar-hit.gif) · 0.4 s · once | [Death](previews/rivet_boar-death.gif) · 2 s · hold |
+| [Hit](previews/rivet_boar-hit.gif) · 0.4 s · hold | [Death](previews/rivet_boar-death.gif) · 2 s · hold |
 |:---:|:---:|
 | ![rivet_boar hit](previews/rivet_boar-hit.gif) | ![rivet_boar death](previews/rivet_boar-death.gif) |
 

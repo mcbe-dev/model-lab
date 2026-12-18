@@ -89,7 +89,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    const vertex=corner=>{
-    const v=corner.map((k,i)=>k*(cube.size[i]/2+cube.inflate))
+    const v=corner.map((k,i)=>k*(cube.size[i]/2+(cube.inflate??0)))
     const point=world(transform((local?orient(v):v).map((n,i)=>n+cube.origin[i]+cube.size[i]/2)))
     const screen=project(point)
     if(audit){

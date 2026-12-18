@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![eclipse_seed fly](previews/eclipse_seed-fly.gif) | ![eclipse_seed attack](previews/eclipse_seed-attack.gif) |
 
-| [Ranged](previews/eclipse_seed-ranged.gif) · 4 s · hold | [Hit](previews/eclipse_seed-hit.gif) · 0.5 s · once |
+| [Ranged](previews/eclipse_seed-ranged.gif) · 4 s · hold | [Hit](previews/eclipse_seed-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![eclipse_seed ranged](previews/eclipse_seed-ranged.gif) | ![eclipse_seed hit](previews/eclipse_seed-hit.gif) |
 

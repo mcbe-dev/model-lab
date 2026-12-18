@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![dynamo_beetle idle](previews/dynamo_beetle-idle.gif) | ![dynamo_beetle scuttle](previews/dynamo_beetle-scuttle.gif) |
 
-| [Overcharge](previews/dynamo_beetle-overcharge.gif) · 3 s · once | [Gore](previews/dynamo_beetle-gore.gif) · 1.8 s · once |
+| [Overcharge](previews/dynamo_beetle-overcharge.gif) · 3 s · hold | [Gore](previews/dynamo_beetle-gore.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![dynamo_beetle overcharge](previews/dynamo_beetle-overcharge.gif) | ![dynamo_beetle gore](previews/dynamo_beetle-gore.gif) |
 
-| [Hit](previews/dynamo_beetle-hit.gif) · 0.4 s · once | [Death](previews/dynamo_beetle-death.gif) · 2.4 s · hold |
+| [Hit](previews/dynamo_beetle-hit.gif) · 0.4 s · hold | [Death](previews/dynamo_beetle-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![dynamo_beetle hit](previews/dynamo_beetle-hit.gif) | ![dynamo_beetle death](previews/dynamo_beetle-death.gif) |
 

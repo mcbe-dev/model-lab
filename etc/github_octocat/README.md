@@ -18,7 +18,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/github_octocat-summon.gif) · 3.4 s · once | [Idle](previews/github_octocat-idle.gif) · 2 s · loop |
+| [Summon](previews/github_octocat-summon.gif) · 3.4 s · hold | [Idle](previews/github_octocat-idle.gif) · 2 s · loop |
 |:---:|:---:|
 | ![github_octocat summon](previews/github_octocat-summon.gif) | ![github_octocat idle](previews/github_octocat-idle.gif) |
 
@@ -26,11 +26,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![github_octocat walk](previews/github_octocat-walk.gif) | ![github_octocat run](previews/github_octocat-run.gif) |
 
-| [Jump](previews/github_octocat-jump.gif) · 0.5 s · hold | [Attack](previews/github_octocat-attack.gif) · 1 s · once |
+| [Jump](previews/github_octocat-jump.gif) · 0.5 s · hold | [Attack](previews/github_octocat-attack.gif) · 1 s · hold |
 |:---:|:---:|
 | ![github_octocat jump](previews/github_octocat-jump.gif) | ![github_octocat attack](previews/github_octocat-attack.gif) |
 
-| [Hit](previews/github_octocat-hit.gif) · 0.4 s · once | [Death](previews/github_octocat-death.gif) · 0.9 s · hold |
+| [Hit](previews/github_octocat-hit.gif) · 0.4 s · hold | [Death](previews/github_octocat-death.gif) · 0.9 s · hold |
 |:---:|:---:|
 | ![github_octocat hit](previews/github_octocat-hit.gif) | ![github_octocat death](previews/github_octocat-death.gif) |
 

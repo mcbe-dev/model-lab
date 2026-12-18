@@ -9,6 +9,7 @@
             "idle"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "hit": "q.hurt_time > 0"
@@ -29,6 +30,7 @@
             "walk"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "hit": "q.hurt_time > 0"
@@ -46,6 +48,7 @@
             "pinch"
           ],
           "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "hit": "q.hurt_time > 0"

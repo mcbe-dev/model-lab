@@ -58,7 +58,7 @@ export function arm({id,bones,elements,groups,uuid,files,client,states,clips,ani
    // The same clock runs through locomotion, gestures and hit reactions.
    clip.bones.staff={
     position:{'0.00':['0.8 * math.sin(q.life_time * 120)','1.6 * math.sin(q.life_time * 120 + 45.84)','1.2 * math.cos(q.life_time * 120)']},
-    rotation:{'0.00':['2 * math.cos(q.life_time * 120)','6 * math.sin(q.life_time * 120)','1.5 * math.sin(q.life_time * 120 + 28.65)']}
+    rotation:{'0.00':['-2 * math.cos(q.life_time * 120)','6 * math.sin(q.life_time * 120)','-1.5 * math.sin(q.life_time * 120 + 28.65)']}
    }
   }
  }
@@ -91,14 +91,14 @@ export function arm({id,bones,elements,groups,uuid,files,client,states,clips,ani
     'minecraft:particle_initial_speed':0,
     'minecraft:particle_lifetime_expression':{max_lifetime:life},
     'minecraft:particle_appearance_billboard':beam?{
-     size:['variable.half_span',art==='fork'?1.4:2],facing_camera_mode:'direction_x',
-     direction:{mode:'custom_direction',custom_direction:['variable.axis_x',0,'variable.axis_z']},uv
+     size:['variable.half_span',art==='fork'?1.4:2],facing_camera_mode:'lookat_direction',
+     direction:{mode:'custom',custom_direction:['variable.axis_x',0,'variable.axis_z']},uv
     }:{size:[size,size],facing_camera_mode:'lookat_xyz',uv}
    }
   }}
  }
  for(const {key,hits} of list){
-  states[key]={animations:[key],blend_transition:.08,transitions:[{idle:property+' == 0'}]}
+  states[key]={animations:[key],blend_transition:.08,blend_via_shortest_path:true,transitions:[{idle:property+' == 0'}]}
   const name=client.animations[key],events=clips[name].particle_effects={}
   const anim=animations.find(a=>a.name===name)
   const keys=[]
@@ -107,7 +107,7 @@ export function arm({id,bones,elements,groups,uuid,files,client,states,clips,ani
    const effect=key+(tick?'_cast':'_charge')
    events[(tick/20).toFixed(2)]=sockets.map(([,locator])=>{
     keys.push({channel:'particle',time:tick/20,uuid:uuid(name+locator+tick),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]})
-    return {effect,locator,bind_to_actor:true}
+    return {effect,locator}
    })
   }
  }

@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![letter_wren idle](previews/letter_wren-idle.gif) | ![letter_wren fly](previews/letter_wren-fly.gif) |
 
-| [Loop](previews/letter_wren-loop.gif) · 2 s · once | [Hit](previews/letter_wren-hit.gif) · 0.4 s · once |
+| [Loop](previews/letter_wren-loop.gif) · 2 s · hold | [Hit](previews/letter_wren-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![letter_wren loop](previews/letter_wren-loop.gif) | ![letter_wren hit](previews/letter_wren-hit.gif) |
 

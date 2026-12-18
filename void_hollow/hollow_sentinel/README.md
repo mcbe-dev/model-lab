@@ -46,7 +46,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![hollow_sentinel attack](previews/hollow_sentinel-attack.gif) | ![hollow_sentinel ranged](previews/hollow_sentinel-ranged.gif) |
 
-| [Hit](previews/hollow_sentinel-hit.gif) · 0.5 s · once | [Death](previews/hollow_sentinel-death.gif) · 2.4 s · hold |
+| [Hit](previews/hollow_sentinel-hit.gif) · 0.5 s · hold | [Death](previews/hollow_sentinel-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![hollow_sentinel hit](previews/hollow_sentinel-hit.gif) | ![hollow_sentinel death](previews/hollow_sentinel-death.gif) |
 

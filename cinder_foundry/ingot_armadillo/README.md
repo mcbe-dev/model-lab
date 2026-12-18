@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ingot_armadillo idle](previews/ingot_armadillo-idle.gif) | ![ingot_armadillo walk](previews/ingot_armadillo-walk.gif) |
 
-| [Rattle](previews/ingot_armadillo-rattle.gif) · 2 s · once | [Hit](previews/ingot_armadillo-hit.gif) · 0.4 s · once |
+| [Rattle](previews/ingot_armadillo-rattle.gif) · 2 s · hold | [Hit](previews/ingot_armadillo-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ingot_armadillo rattle](previews/ingot_armadillo-rattle.gif) | ![ingot_armadillo hit](previews/ingot_armadillo-hit.gif) |
 

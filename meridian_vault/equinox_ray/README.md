@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![equinox_ray idle](previews/equinox_ray-idle.gif) | ![equinox_ray walk](previews/equinox_ray-walk.gif) |
 
-| [Bank](previews/equinox_ray-bank.gif) · 1.6 s · once | [Hit](previews/equinox_ray-hit.gif) · 0.4 s · once |
+| [Bank](previews/equinox_ray-bank.gif) · 1.6 s · hold | [Hit](previews/equinox_ray-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![equinox_ray bank](previews/equinox_ray-bank.gif) | ![equinox_ray hit](previews/equinox_ray-hit.gif) |
 

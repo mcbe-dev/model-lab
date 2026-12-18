@@ -1,6 +1,6 @@
 import {regions,encodeEmission} from './material.mjs'
 import {PNG} from 'pngjs'
-import {lift} from './faces.mjs'
+import {lift} from './spacing.mjs'
 import {rock,gem} from './void_watcher/palette.mjs'
 
 // One aperture per drawing. Both lids travel in parallel across the full width.

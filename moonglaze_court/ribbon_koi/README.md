@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ribbon_koi idle](previews/ribbon_koi-idle.gif) | ![ribbon_koi swim](previews/ribbon_koi-swim.gif) |
 
-| [Leap](previews/ribbon_koi-leap.gif) · 2.4 s · once | [Hit](previews/ribbon_koi-hit.gif) · 0.4 s · once |
+| [Leap](previews/ribbon_koi-leap.gif) · 2.4 s · hold | [Hit](previews/ribbon_koi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ribbon_koi leap](previews/ribbon_koi-leap.gif) | ![ribbon_koi hit](previews/ribbon_koi-hit.gif) |
 

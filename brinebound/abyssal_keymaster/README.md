@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![abyssal_keymaster idle](previews/abyssal_keymaster-idle.gif) | ![abyssal_keymaster walk](previews/abyssal_keymaster-walk.gif) |
 
-| [Unlock](previews/abyssal_keymaster-unlock.gif) · 1.6 s · once | [Hit](previews/abyssal_keymaster-hit.gif) · 0.45 s · once |
+| [Unlock](previews/abyssal_keymaster-unlock.gif) · 1.6 s · hold | [Hit](previews/abyssal_keymaster-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![abyssal_keymaster unlock](previews/abyssal_keymaster-unlock.gif) | ![abyssal_keymaster hit](previews/abyssal_keymaster-hit.gif) |
 

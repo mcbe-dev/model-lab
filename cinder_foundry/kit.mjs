@@ -5,7 +5,7 @@ export function product(list, id, options) {
  const bones = []
  const entry = {id, title, bones, ...options}
  list.push(entry)
- let current, count = 0
+ let current
 
  function bone(name, x, y, z, parent = 'heart') {
   current = {name, pivot: [x, y, z], cubes: [], ...(parent ? {parent} : {})}
@@ -13,7 +13,7 @@ export function product(list, id, options) {
  }
  function box(paint, x, y, z, w, h, d, {pitch = 0, yaw = 0, roll = 0, pivot = [x, y, z]} = {}) {
   current.cubes.push({
-   paint, inflate: +(.0015 * (count++ % 48)).toFixed(4),
+   paint,
    origin: [x - w / 2, y - h / 2, z - d / 2], size: [w, h, d],
    ...(pitch || yaw || roll ? {rotation: [-pitch, yaw, -roll], pivot} : {})
   })

@@ -13,6 +13,7 @@ Use bb_status to check the editor connection and bb_list to inventory saved proj
 
 - Reopen the saved project. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
 - Parse JSON and check manifest dependencies, namespace IDs, geometry identifiers, asset path case, atlas keys, controller aliases, bones and locators. Check the full motion envelope. Look for accidental UV overlaps, inverted lettering, unpainted underside faces and alpha fringes.
+- Run `node _build/game.mjs`. It checks bone names, the distance between parallel faces, the end of each one-shot clip and the blend setting of each controller state. Passing it does not replace the live test below.
 - For Tide Lantern run `node etc/tide_lantern/check.mjs` and `node etc/tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and uses pngjs from etc/github_octocat. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
 
 ## Compose the gallery
@@ -31,7 +32,10 @@ Use the [shared reel CLI](../../../_motion/README.md) from the repository root. 
 
 ## Test and report
 
-1. Load both packs in a clean test world. Record game build, platform, graphics mode, experiments and pack order. Check the first content log error after a fresh reload.
+1. Load both packs in a clean test world. Record game build, platform, graphics mode, experiments and pack order. Check the first content log error after a fresh reload. Read every later error too: a rejected block geometry, particle or animation is missing in game while the previews still show it.
 2. Compare the inventory, hotbar, character, hands, dropped item and frame where relevant. Check day and night, light and dark backgrounds, adjacent blocks and long distances. Repeat motion across several loops and interrupt it mid-state.
+   - Put the creature beside its preview at the same angle. Confirm that every bone is drawn and that each limb leans the same way.
+   - Look from 3, 24 and 45 blocks while the camera moves. Depth flicker appears at a distance and a single screenshot can miss it, so record video or compare several frames.
+   - Slow a test copy of a clip or blend to inspect eyelid swaps, joints at both extremes and the return to idle.
 3. Reproduce any defect with a single changing variable. Replace the texture with a diagnostic grid for UV issues, freeze the pose for clipping, force a single texture index for variant errors or remove optional maps for shading problems.
 4. Run `node check-docs.mjs` at the root. Open the product README and inspect images at mobile width. Report exactly which offline checks and live tests ran. Include inline previews in the final response.

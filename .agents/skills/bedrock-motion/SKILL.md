@@ -27,6 +27,10 @@ Save this clip under RP/animations. The linear example makes timing easy to insp
 }
 ```
 
+### Rotation signs
+
+The offline renderers must turn bones the way the game does. Positive X and Z angles in an exported animation or cube rotation turn against the axes of the geometry file, and positive Y turns with them. Convert angles with `radians()` from `_build/sides.mjs` and apply X, then Y, then Z. Blockbench keyframes use the exported angle with X and Y negated, and the exported position with X negated. Test a new renderer with an asymmetric pose on each axis and compare it with a screenshot from the game. A renderer with the wrong signs can make a bad pose look right.
+
 First map swing to animation.studio.swing in the client description and run it directly with scripts.animate. Once motion is visible, put this controller under RP/animation_controllers.
 
 ```json
@@ -38,6 +42,7 @@ First map swing to animation.studio.swing in the client description and run it d
       "states":{
         "idle":{"transitions":[{"moving":"q.ground_speed > 0.08"}]},
         "moving":{"animations":["swing"],"blend_transition":0.1,
+                  "blend_via_shortest_path":true,
                   "transitions":[{"idle":"q.ground_speed < 0.03"}]}
       }
     }
@@ -54,7 +59,7 @@ Replace direct playback with these client description fields. Use a moving entit
 }
 ```
 
-Transitions are evaluated in order. Put urgent exits first. Different start and stop speeds prevent flicker near a threshold. Test a forced true condition, then restore the query. For a one-shot, disable looping and test q.all_animations_finished in a state containing only finite clips. Avoid running the same clip directly and through the controller at once.
+Transitions are evaluated in order. Put urgent exits first. Different start and stop speeds prevent flicker near a threshold. Test a forced true condition, then restore the query. For a one-shot, set `"loop":"hold_on_last_frame"` and test q.all_animations_finished in a state containing only finite clips. The query still becomes true while the last frame is held. With `"loop":false` the rig returns to the bind pose before the state changes, so a spent projectile or a folded wing can appear for a moment. Set `"blend_via_shortest_path":true` on every state with a `blend_transition`. Otherwise a part held at 360 degrees unwinds a full turn during the blend. Avoid running the same clip directly and through the controller at once.
 
 Use q. for engine queries, v. for entity variables and t. for temporary values within an expression. For a procedural one-second rotation, try `math.sin(q.life_time * 360) * 20` on one axis. MoLang trigonometric inputs use degrees. Check the query in the intended context. For entity texture cycling at 5 fps over four frames, index the texture array with `math.mod(math.floor(q.life_time * 5), 4)`. This clock starts at entity creation. For event-relative playback subtract a recorded start time.
 
@@ -67,6 +72,8 @@ Use Bedrock particle billboards for flames, embers and similar effects. Anchor e
 ## Attach a burst
 
 Define a short-lived particle in RP/particles with an identifier and a texture. Map the alias spark to that identifier under particle_effects in the client description. Add `"particle_effects":{"0.5":{"effect":"spark","locator":"tip"}}` to the clip. Test one burst with the entity still and moving. Use emitter local space for particles meant to follow the locator. Leave a trail in world space. Keep persistent effects tied to state lifetime so repeated keyframes cannot accumulate endless emitters. For sound, map a client sound_effects alias to a sound event and trigger that alias once at contact.
+
+For a beam along a world direction, set `facing_camera_mode` to `lookat_direction` and `direction` to `{"mode":"custom","custom_direction":[x,y,z]}`. The image runs along its X axis. Bedrock 1.26.71.1 draws the `direction_x` and `direction_z` modes from one side only. It rejects the direction mode `custom_direction` and a clip event with `bind_to_actor` set to true. View the beam from both sides in game.
 
 ## Animate a block texture
 

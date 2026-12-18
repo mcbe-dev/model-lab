@@ -3,6 +3,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
+import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
@@ -114,11 +115,11 @@ function entityFiles(p, clips, files) {
  files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
   initial_state: 'idle',
   states: {
-   idle: {animations: ['idle'], blend_transition: .2, transitions: [...urgent, hurt, {[move]: 'q.ground_speed > 0.08'}, {[idleAction]: 'math.mod(q.life_time, 12) > 11.8'}]},
-   [move]: {animations: [move], blend_transition: .15, transitions: [...urgent, hurt, {idle: 'q.ground_speed < 0.03'}]},
-   [idleAction]: {animations: [idleAction], blend_transition: .15, transitions: [...urgent, hurt, {idle: 'q.all_animations_finished'}]},
-   ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
-   hit: {animations: ['hit'], blend_transition: .1, transitions: [...urgent, {idle: 'q.all_animations_finished && q.hurt_time <= 0'}]},
+   idle: {animations: ['idle'], blend_transition: .2, blend_via_shortest_path: true, transitions: [...urgent, hurt, {[move]: 'q.ground_speed > 0.08'}, {[idleAction]: 'math.mod(q.life_time, 12) > 11.8'}]},
+   [move]: {animations: [move], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {idle: 'q.ground_speed < 0.03'}]},
+   [idleAction]: {animations: [idleAction], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {idle: 'q.all_animations_finished'}]},
+   ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, blend_via_shortest_path: true, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
+   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, {idle: 'q.all_animations_finished && q.hurt_time <= 0'}]},
    death: {animations: ['death']}
   }
  }}}
@@ -208,6 +209,7 @@ function blockFiles({id, light, solid, pick, facing, axis, cutout}, files) {
 const combined = {}
 for (const p of products) {
  const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
+ separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
  const tree = editorTree(p)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint

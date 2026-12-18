@@ -1,4 +1,4 @@
-import {sign} from './sides.mjs'
+import {sign} from '../_build/sides.mjs'
 // Effect bones live inside the rig at rest. Only the active cast exposes them.
 export const spells={
  rift_skitter:['Twin fangs','split',2],

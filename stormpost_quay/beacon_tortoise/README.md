@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![beacon_tortoise idle](previews/beacon_tortoise-idle.gif) | ![beacon_tortoise walk](previews/beacon_tortoise-walk.gif) |
 
-| [Beacon](previews/beacon_tortoise-beacon.gif) · 3.2 s · once | [Stomp](previews/beacon_tortoise-stomp.gif) · 2.2 s · once |
+| [Beacon](previews/beacon_tortoise-beacon.gif) · 3.2 s · hold | [Stomp](previews/beacon_tortoise-stomp.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![beacon_tortoise beacon](previews/beacon_tortoise-beacon.gif) | ![beacon_tortoise stomp](previews/beacon_tortoise-stomp.gif) |
 
-| [Hit](previews/beacon_tortoise-hit.gif) · 0.4 s · once | [Death](previews/beacon_tortoise-death.gif) · 2.4 s · hold |
+| [Hit](previews/beacon_tortoise-hit.gif) · 0.4 s · hold | [Death](previews/beacon_tortoise-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![beacon_tortoise hit](previews/beacon_tortoise-hit.gif) | ![beacon_tortoise death](previews/beacon_tortoise-death.gif) |
 

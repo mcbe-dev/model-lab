@@ -1,5 +1,6 @@
 import {sides} from './kit.mjs'
 import {vertices, bounds, effect} from './rig.mjs'
+import {side} from '../_build/sides.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -40,12 +41,12 @@ function puffs(p, names, u, {cycles, strength, travel: [x, y, z], spread = .33, 
   p.grow(name, strength * smooth((phase - .06) / .2) * (1 - smooth((phase - .55) / .39)))
  })
 }
-const hit = {key: 'hit', length: .4, loop: false}
-const death = length => ({key: 'death', length, loop: 'hold_on_last_frame'})
+const hit = {key: 'hit', length: .4}
+const death = length => ({key: 'death', length})
 const recoil = u => sin(PI * min(1, u * 1.6) ** .7) * (u < .625 ? 1 : 0)
 
 function smoke(p, u, cycles, strength = 1, rise = 18) {
- for (const s of sides) puffs(p, [0, 1, 2].map(i => 'smoke_' + s + '_' + i), u, {
+ for (const s of sides) puffs(p, [0, 1, 2].map(i => 'smoke_' + side(s) + '_' + i), u, {
   cycles, strength, travel: [4, rise, 7], offset: s > 0 ? .5 : 0
  })
 }
@@ -57,12 +58,12 @@ const titan = {
  ],
  idle(p, u) {
   p.move('heart', 0, -.4 * breath(u))
-  for (const s of sides) p.move('leg_' + s, 0, .4 * breath(u))
+  for (const s of sides) p.move('leg_' + side(s), 0, .4 * breath(u))
   p.turn('head', 2 * wave(u, .1), 6 * wave(u, .05))
   p.turn('jaw', -2 * breath(2 * u))
-  p.turn('arm_1', 3 * wave(u, .15))
-  p.turn('arm_-1', 2 * wave(u, .3))
-  p.turn('hand_-1', -3 * wave(u, .35))
+  p.turn('arm_left', 3 * wave(u, .15))
+  p.turn('arm_right', 2 * wave(u, .3))
+  p.turn('hand_right', -3 * wave(u, .35))
   smoke(p, u, 2)
  },
  walk(p, u) {
@@ -70,12 +71,12 @@ const titan = {
   p.turn('head', 2 * wave(u, .1, 2), -3 * wave(u))
   for (const s of sides) {
    const delay = s > 0 ? 0 : .5
-   p.turn('leg_' + s, 16 * wave(u, delay), 0, -2.5 * wave(u, .25))
-   p.move('leg_' + s, 0, 2.6 * lift(u, delay) - 2.6)
+   p.turn('leg_' + side(s), 16 * wave(u, delay), 0, -2.5 * wave(u, .25))
+   p.move('leg_' + side(s), 0, 2.6 * lift(u, delay) - 2.6)
   }
-  p.turn('arm_1', -15 * wave(u))
-  p.turn('arm_-1', 7 * wave(u))
-  p.turn('hand_-1', -5 * wave(u, .1))
+  p.turn('arm_left', -15 * wave(u))
+  p.turn('arm_right', 7 * wave(u))
+  p.turn('hand_right', -5 * wave(u, .1))
   smoke(p, u, 1, 1, 14)
   p.land(1, /leg_/)
  },
@@ -84,14 +85,14 @@ const titan = {
   const lean = 7 * wind - 15 * blow
   p.turn('heart', lean, 7 * blow - 5 * wind)
   p.move('heart', 0, 0, 2 * wind - 5 * blow)
-  for (const s of sides) p.turn('leg_' + s, -lean)
+  for (const s of sides) p.turn('leg_' + side(s), -lean)
   p.turn('head', 6 * blow - 3 * wind, -6 * blow)
   p.turn('jaw', -16 * blow)
-  p.turn('arm_-1', 62 * wind + 17 * blow, 0, -2 * blow)
-  p.turn('forearm_-1', 12 * wind - 50 * blow)
-  p.turn('hand_-1', -22 * wind - 32 * blow)
-  p.turn('arm_1', -12 * wind + 24 * blow)
-  for (const s of sides) p.move('stack_' + s, 0, 1.6 * jolt)
+  p.turn('arm_right', 62 * wind + 17 * blow, 0, -2 * blow)
+  p.turn('forearm_right', 12 * wind - 50 * blow)
+  p.turn('hand_right', -22 * wind - 32 * blow)
+  p.turn('arm_left', -12 * wind + 24 * blow)
+  for (const s of sides) p.move('stack_' + side(s), 0, 1.6 * jolt)
   smoke(p, u, 2, 1 + .5 * blow, 16 + 8 * blow)
   p.land(1, /leg_/)
  },
@@ -99,12 +100,12 @@ const titan = {
   const wind = hold(u, 0, .22, .3, .42), call = hold(u, .32, .44, .74, 1)
   const lean = -7 * wind + 8 * call, shake = call * wave(u, 0, 14)
   p.turn('heart', lean, shake * .7)
-  for (const s of sides) p.turn('leg_' + s, -lean)
+  for (const s of sides) p.turn('leg_' + side(s), -lean)
   p.turn('head', -3 * wind + 4 * call, 1.5 * shake)
   p.turn('jaw', -24 * call)
-  p.turn('arm_1', -8 * wind + 14 * call, 0, 16 * call)
-  p.turn('arm_-1', -4 * wind + 14 * call, 0, -16 * call)
-  for (const s of sides) p.move('stack_' + s, 0, .9 * call * (1 + wave(u, s * .25, 8)))
+  p.turn('arm_left', -8 * wind + 14 * call, 0, 16 * call)
+  p.turn('arm_right', -4 * wind + 14 * call, 0, -16 * call)
+  for (const s of sides) p.move('stack_' + side(s), 0, .9 * call * (1 + wave(u, s * .25, 8)))
   smoke(p, u, 4, 1 + .6 * call, 16 + 14 * call)
   p.land(1, /leg_/)
  },
@@ -113,11 +114,11 @@ const titan = {
   p.turn('heart', 0, 0, 2.5 * k * wave(u, 0, 4))
   for (const s of sides) {
    const pump = k * lift(u, s > 0 ? 0 : .5, 4)
-   p.turn('leg_' + s, 0, 0, -2.5 * k * wave(u, 0, 4))
-   p.move('stack_' + s, 0, 2.4 * pump)
+   p.turn('leg_' + side(s), 0, 0, -2.5 * k * wave(u, 0, 4))
+   p.move('stack_' + side(s), 0, 2.4 * pump)
   }
-  p.turn('arm_1', 10 * k + 7 * k * wave(u, .1, 4))
-  p.turn('arm_-1', 5 * k * wave(u, .6, 4))
+  p.turn('arm_left', 10 * k + 7 * k * wave(u, .1, 4))
+  p.turn('arm_right', 5 * k * wave(u, .6, 4))
   p.turn('head', 2 * k, 5 * k * wave(u, .1, 2))
   p.turn('jaw', -7 * k * lift(u, .2, 4))
   smoke(p, u, 3, 1 + .4 * k, 18 + 6 * k)
@@ -126,11 +127,11 @@ const titan = {
  hit(p, u) {
   const k = recoil(u)
   p.turn('heart', 5 * k, -4 * k)
-  for (const s of sides) p.turn('leg_' + s, -5 * k)
+  for (const s of sides) p.turn('leg_' + side(s), -5 * k)
   p.turn('head', 4 * k, 7 * k)
   p.turn('jaw', -10 * k)
-  p.turn('arm_1', 10 * k, 0, 6 * k)
-  p.turn('arm_-1', 5 * k, 0, -5 * k)
+  p.turn('arm_left', 10 * k, 0, 6 * k)
+  p.turn('arm_right', 5 * k, 0, -5 * k)
   smoke(p, u, 1)
   p.land(1, /leg_/)
  },
@@ -143,10 +144,10 @@ const titan = {
   p.move('heart', back * sin(heading * PI / 180), 0, back * cos(heading * PI / 180))
   p.turn('head', -4 * sway + 3 * rest, 10 * rest)
   p.turn('jaw', -18 * rest)
-  p.turn('arm_1', 10 * sway + 12 * fall - 10 * rest, 0, 14 * fall + 8 * rest)
-  p.turn('arm_-1', 10 * fall - 18 * rest, 0, -6 * fall - 5 * rest)
-  p.turn('hand_-1', -6 * rest, 0, 8 * rest)
-  for (const s of sides) p.turn('leg_' + s, 7 * sway + (s > 0 ? 10 : 4) * rest, 0, s * 5 * rest)
+  p.turn('arm_left', 10 * sway + 12 * fall - 10 * rest, 0, 14 * fall + 8 * rest)
+  p.turn('arm_right', 10 * fall - 18 * rest, 0, -6 * fall - 5 * rest)
+  p.turn('hand_right', -6 * rest, 0, 8 * rest)
+  for (const s of sides) p.turn('leg_' + side(s), 7 * sway + (s > 0 ? 10 : 4) * rest, 0, s * 5 * rest)
   smoke(p, u, 2, 1 - smooth(u / .5))
   p.land()
  }
@@ -154,8 +155,8 @@ const titan = {
 
 function flap(p, u, cycles, reach, base) {
  for (const s of sides) {
-  p.turn('wing_' + s, 0, 0, s * (base + reach * wave(u, 0, cycles)))
-  p.turn('tip_' + s, 0, 0, s * (reach * .75 * wave(u, .17, cycles) - 4))
+  p.turn('wing_' + side(s), 0, 0, s * (base + reach * wave(u, 0, cycles)))
+  p.turn('tip_' + side(s), 0, 0, s * (reach * .75 * wave(u, .17, cycles) - 4))
  }
 }
 const bat = {
@@ -164,7 +165,7 @@ const bat = {
   {key: 'fan', length: 2.4, gesture: true}, hit, death(1.8)
  ],
  feet(p, pitch) {
-  for (const s of sides) p.turn('foot_' + s, pitch)
+  for (const s of sides) p.turn('foot_' + side(s), pitch)
  },
  idle(p, u) {
   p.move('heart', 0, 1 - 1.8 * wave(u, .12, 2))
@@ -186,8 +187,8 @@ const bat = {
   p.turn('head', -8 * k)
   bat.feet(p, 14 * k)
   for (const s of sides) {
-   p.turn('wing_' + s, 0, s * k * (6 + 20 * gust), s * (17 + 5 * k + (1 - k) * 19 * wave(u, 0, 4)))
-   p.turn('tip_' + s, 0, s * k * (10 + 16 * wave(u, .2, 4)), s * ((1 - k) * 14 * wave(u, .17, 4) - 4))
+   p.turn('wing_' + side(s), 0, s * k * (6 + 20 * gust), s * (17 + 5 * k + (1 - k) * 19 * wave(u, 0, 4)))
+   p.turn('tip_' + side(s), 0, s * k * (10 + 16 * wave(u, .2, 4)), s * ((1 - k) * 14 * wave(u, .17, 4) - 4))
   }
  },
  hit(p, u) {
@@ -201,8 +202,8 @@ const bat = {
   const fall = drop(u / .5), fold = smooth((u - .1) / .45), rest = smooth((u - .5) / .3)
   p.turn('heart', 12 * hold(u, 0, .2, .35, .5), 24 * fall)
   for (const s of sides) {
-   p.turn('wing_' + s, -78 * fold, 0, s * (17 + 22 * hold(u, 0, .2, .4, .6) - 38 * rest))
-   p.turn('tip_' + s, 0, 0, s * (-4 - 5 * rest))
+   p.turn('wing_' + side(s), -78 * fold, 0, s * (17 + 22 * hold(u, 0, .2, .4, .6) - 38 * rest))
+   p.turn('tip_' + side(s), 0, 0, s * (-4 - 5 * rest))
   }
   p.turn('head', -3 * rest, 9 * rest)
   bat.feet(p, 30 * hold(u, 0, .2, .4, .55))
@@ -226,7 +227,7 @@ const rotor = {
   p.move('heart', 0, .7 * wave(u, 0, 2))
   p.turn('heart', -14, 0, 3 * wave(u))
   p.turn('rotor', 0, 720 * u)
-  for (const s of sides) p.turn('engine_' + s, 12)
+  for (const s of sides) p.turn('engine_' + side(s), 12)
   puffs(p, embers, u, {cycles: 2, strength: 1, travel: [0, -8, 9]})
  },
  flare(p, u) {
@@ -234,7 +235,7 @@ const rotor = {
   p.move('heart', .4 * burn * wave(u, 0, 16), -3 * dip + 7 * burn)
   p.turn('heart', 0, 360 * smooth((u - .28) / .6))
   p.turn('rotor', 0, 1440 * u)
-  for (const s of sides) p.turn('engine_' + s, 90 * burn)
+  for (const s of sides) p.turn('engine_' + side(s), 90 * burn)
   puffs(p, embers, u, {cycles: 4, strength: 1 + 1.1 * burn, travel: [0, -11 - 4 * burn, 0]})
  },
  hit(p, u) {
@@ -253,7 +254,7 @@ const rotor = {
 }
 
 function kneel(p, bend) {
- for (const s of sides) p.turn('shin_' + s, -90 * bend)
+ for (const s of sides) p.turn('shin_' + side(s), -90 * bend)
 }
 const smith = {
  clips: [
@@ -262,78 +263,78 @@ const smith = {
  ],
  idle(p, u) {
   p.turn('head', 2 * wave(u, .1), 7 * wave(u))
-  p.turn('arm_-1', 3 * wave(u, .2), 0, -2 - 1.5 * breath(u))
-  p.turn('forearm_-1', 4 + 3 * wave(u, .3))
-  p.turn('arm_1', 3 * wave(u, .1))
-  p.turn('forearm_1', -2 * wave(u, .2))
+  p.turn('arm_right', 3 * wave(u, .2), 0, -2 - 1.5 * breath(u))
+  p.turn('forearm_right', 4 + 3 * wave(u, .3))
+  p.turn('arm_left', 3 * wave(u, .1))
+  p.turn('forearm_left', -2 * wave(u, .2))
   p.turn('apron', 1 + wave(u, .3))
  },
  walk(p, u) {
   for (const s of sides) {
    const delay = s > 0 ? 0 : .5
-   p.turn('leg_' + s, 20 * wave(u, delay) + 8 * lift(u, delay))
-   p.turn('shin_' + s, -6 - 28 * lift(u, delay))
+   p.turn('leg_' + side(s), 20 * wave(u, delay) + 8 * lift(u, delay))
+   p.turn('shin_' + side(s), -6 - 28 * lift(u, delay))
   }
   p.turn('apron', 12 + 9 * abs(wave(u, .03)))
   p.turn('heart', -3, 3 * wave(u, 0))
   p.turn('head', 3, -3 * wave(u))
-  p.turn('arm_-1', 18 * wave(u), 0, -3)
-  p.turn('forearm_-1', 14 + 8 * wave(u, .1))
-  p.turn('arm_1', -6 * wave(u))
-  p.turn('forearm_1', 3 * wave(u, .1, 2))
+  p.turn('arm_right', 18 * wave(u), 0, -3)
+  p.turn('forearm_right', 14 + 8 * wave(u, .1))
+  p.turn('arm_left', -6 * wave(u))
+  p.turn('forearm_left', 3 * wave(u, .1, 2))
   p.land(1, /shin_/)
  },
  quench(p, u) {
   const wind = hold(u, 0, .28, .34, .48), dip = hold(u, .36, .5, .74, 1), sizzle = dip * wave(u, 0, 14)
   const lean = 5 * wind - 16 * dip
   p.turn('heart', lean, -8 * wind + 8 * dip)
-  for (const s of sides) p.turn('leg_' + s, -lean + s * 7 * dip)
+  for (const s of sides) p.turn('leg_' + side(s), -lean + s * 7 * dip)
   p.turn('apron', 5 * wind + 14 * dip)
   p.turn('head', -4 * wind - 6 * dip, -8 * dip)
-  p.turn('arm_1', 16 * wind + 46 * dip)
-  p.turn('forearm_1', 8 * wind - 34 * dip + sizzle)
+  p.turn('arm_left', 16 * wind + 46 * dip)
+  p.turn('forearm_left', 8 * wind - 34 * dip + sizzle)
   p.turn('tongs', -24 * wind - 84 * dip)
-  p.turn('arm_-1', -14 * wind - 24 * dip, 0, -10 * dip)
-  p.turn('forearm_-1', 26 * dip + 10 * wind)
+  p.turn('arm_right', -14 * wind - 24 * dip, 0, -10 * dip)
+  p.turn('forearm_right', 26 * dip + 10 * wind)
   p.land(1, /shin_/)
  },
  inspect(p, u) {
   const k = hold(u, .06, .28, .74, .96)
-  p.turn('arm_1', 22 * k)
-  p.turn('forearm_1', -14 * k)
+  p.turn('arm_left', 22 * k)
+  p.turn('forearm_left', -14 * k)
   p.turn('tongs', -8 * k, 40 * k * wave(u, .25, 2) * hold(u, .25, .4, .6, .75))
   p.turn('head', 5 * k, -15 * k, 9 * k * wave(u, .1, 1.5))
-  p.turn('arm_-1', 10 * k, 0, -6 * k - 2)
-  p.turn('forearm_-1', 4 + 50 * k)
+  p.turn('arm_right', 10 * k, 0, -6 * k - 2)
+  p.turn('forearm_right', 4 + 50 * k)
   p.turn('apron', 1)
  },
  hit(p, u) {
   const k = recoil(u)
   p.turn('heart', 9 * k)
-  for (const s of sides) p.turn('leg_' + s, -9 * k)
+  for (const s of sides) p.turn('leg_' + side(s), -9 * k)
   p.turn('apron', 3 * k)
   p.turn('head', 6 * k, 10 * k)
-  p.turn('arm_-1', 20 * k, 0, -14 * k)
-  p.turn('arm_1', 9 * k)
+  p.turn('arm_right', 20 * k, 0, -14 * k)
+  p.turn('arm_left', 9 * k)
   p.land(1, /shin_/)
  },
  death(p, u) {
   const sway = hold(u, 0, .12, .18, .3), knees = drop((u - .18) / .24), bow = smooth((u - .42) / .34)
   const lean = 6 * sway - 20 * bow
   p.turn('heart', lean)
-  for (const s of sides) p.turn('leg_' + s, -lean)
+  for (const s of sides) p.turn('leg_' + side(s), -lean)
   kneel(p, knees)
   p.turn('apron', 4 + 19 * bow)
   p.turn('head', 5 * sway - 19 * bow, 0, 5 * bow)
-  p.turn('arm_-1', 18 * bow, 0, -8 * sway - 5 * bow)
-  p.turn('arm_1', 8 * sway + 20 * bow)
-  p.turn('forearm_1', -12 * knees - 6 * bow)
+  p.turn('arm_right', 18 * bow, 0, -8 * sway - 5 * bow)
+  p.turn('arm_left', 8 * sway + 20 * bow)
+  p.turn('forearm_left', -12 * knees - 6 * bow)
   p.turn('tongs', -74 * bow)
   p.land()
  }
 }
 
-const pairs = sides.flatMap(s => [['front', 1], ['rear', -1]].map(([name, e]) => ({bone: 'leg_' + name + '_' + s, s, e})))
+const pairs = sides.flatMap(s => [['front', 1], ['rear', -1]].map(([name, e]) => ({bone: 'leg_' + name + '_' + side(s), s, e})))
 function trot(p, u, swing, rise, cycles = 1) {
  for (const {bone, s, e} of pairs) {
   const delay = s * e > 0 ? 0 : .5
@@ -376,8 +377,8 @@ const boar = {
   const k = hold(u, .05, .2, .8, .98), puff = k * lift(u, .1, 3)
   p.turn('head', -5 * k + 7 * puff, 4 * k * wave(u, 0, 2))
   p.turn('jaw', -9 * puff)
-  p.turn('leg_front_1', k * (14 * wave(u, 0, 3) - 5))
-  p.move('leg_front_1', 0, k * (1 + 1.2 * lift(u, 0, 3)))
+  p.turn('leg_front_left', k * (14 * wave(u, 0, 3) - 5))
+  p.move('leg_front_left', 0, k * (2.4 + 1.2 * lift(u, 0, 3)))
   p.turn('tail', 8 * k, 18 * k * wave(u, 0, 5))
  },
  hit(p, u) {
@@ -462,10 +463,10 @@ const chick = {
  ],
  lean(p, pitch) {
   p.turn('heart', pitch)
-  for (const s of sides) p.turn('leg_' + s, -pitch)
+  for (const s of sides) p.turn('leg_' + side(s), -pitch)
  },
  wings(p, roll) {
-  for (const s of sides) p.turn('wing_' + s, 0, 0, s * roll)
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * roll)
  },
  idle(p, u) {
   p.turn('head', 0, 12 * hold(u, .12, .2, .4, .48) - 12 * hold(u, .55, .63, .82, .9))
@@ -476,8 +477,8 @@ const chick = {
   p.turn('heart', 0, 4 * wave(u), 6 * wave(u, .25))
   for (const s of sides) {
    const delay = s > 0 ? 0 : .5
-   p.turn('leg_' + s, 24 * wave(u, delay), 0, -6 * wave(u, .25))
-   p.move('leg_' + s, 0, 1.1 * lift(u, delay) - 1.1)
+   p.turn('leg_' + side(s), 24 * wave(u, delay), 0, -6 * wave(u, .25))
+   p.move('leg_' + side(s), 0, 1.1 * lift(u, delay) - 1.1)
   }
   p.move('head', 0, .4, -.8 * wave(u, .1, 2))
   chick.wings(p, 12 + 10 * wave(u, 0, 2))
@@ -503,7 +504,7 @@ const chick = {
   p.turn('heart', 90 * fall - 9 * bounce(u, .55, .09))
   p.turn('head', 0, 8 * rest)
   p.turn('bill', -16 * rest)
-  for (const s of sides) p.turn('leg_' + s, 12 * hop - (s > 0 ? 16 : 30) * rest)
+  for (const s of sides) p.turn('leg_' + side(s), 12 * hop - (s > 0 ? 16 : 30) * rest)
   chick.wings(p, 40 * hop + 46 * rest)
   p.land()
   p.move('heart', 0, 3 * hop)
@@ -516,7 +517,7 @@ const snail = {
   {key: 'simmer', length: 2.4, gesture: true}, hit, death(2)
  ],
  stalks(p, pitch, spread) {
-  for (const s of sides) p.turn('stalk_' + s, pitch, 0, -s * spread)
+  for (const s of sides) p.turn('stalk_' + side(s), pitch, 0, -s * spread)
  },
  ooze(p, u, amount) {
   p.grow('skirt_front', 1 + amount * wave(u), 1, 1 + amount * wave(u, .25))
@@ -543,7 +544,7 @@ const snail = {
   p.move('shell', 0, k * (1.2 + 1.4 * breath(6 * u)))
   p.turn('shell', 0, 0, 4 * k * wave(u, .1, 6))
   p.turn('head', 5 * k, 5 * k * wave(u, 0, 2))
-  for (const s of sides) p.turn('stalk_' + s, 8 * k * wave(u, s * .25, 4), 0, -s * 14 * k)
+  for (const s of sides) p.turn('stalk_' + side(s), 8 * k * wave(u, s * .25, 4), 0, -s * 14 * k)
  },
  hit(p, u) {
   const k = recoil(u)
@@ -559,7 +560,7 @@ const snail = {
   p.turn('head', 7 * gasp - 3 * droop, 4 * droop)
   p.move('shell', 0, 1.2 * gasp)
   p.turn('shell', 0, 0, 3 * gasp)
-  for (const s of sides) p.turn('stalk_' + s, 12 * gasp - 50 * droop, 0, -s * (6 * gasp + 24 * droop))
+  for (const s of sides) p.turn('stalk_' + side(s), 12 * gasp - 50 * droop, 0, -s * (6 * gasp + 24 * droop))
  }
 }
 
@@ -576,7 +577,7 @@ const neutral = {position: 0, rotation: 0, scale: 1}
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate({id, bones}) {
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = false}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame'}) => {
   const count = Math.round(length / .05), tracks = {}
   for (let i = 0; i <= count; i++) {
    const p = poser(bones)

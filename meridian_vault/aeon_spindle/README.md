@@ -30,7 +30,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![aeon_spindle idle](previews/aeon_spindle-idle.gif) | ![aeon_spindle walk](previews/aeon_spindle-walk.gif) |
 
-| [Invert](previews/aeon_spindle-invert.gif) · 1.6 s · once | [Hit](previews/aeon_spindle-hit.gif) · 0.4 s · once |
+| [Invert](previews/aeon_spindle-invert.gif) · 1.6 s · hold | [Hit](previews/aeon_spindle-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![aeon_spindle invert](previews/aeon_spindle-invert.gif) | ![aeon_spindle hit](previews/aeon_spindle-hit.gif) |
 

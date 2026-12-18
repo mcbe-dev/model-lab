@@ -1,7 +1,7 @@
 import {installParticles} from '../particles.mjs'
-import {sprites,paintFx,fxTracks} from '../fx.mjs'
+import {sprites,paintFx,fxTracks,hideInEditor} from '../fx.mjs'
 import {material} from '../material.mjs'
-import {lift} from '../faces.mjs'
+import {lift} from '../spacing.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../_motion/gaits.mjs'
 import {installDust} from './dust.mjs'
@@ -126,6 +126,7 @@ for(const [name,clip] of Object.entries(animations)){
   writers[name](bone,channel,Object.entries(keys).map(([t,v])=>[+t,v]))
 }
 installLight(id,animations)
+hideInEditor(clips.find(c=>c.name.endsWith('.hit')).animators,uuid)
 for(const action of ['death','summon','idle']){
  const put=writers['animation.modelling.'+id+'.'+action]
  layers.forEach(({name},i)=>put(name,'position',frameKeys(i,action,durations[action],id)))
@@ -141,14 +142,14 @@ const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')
 const flinch=ctl+'.flinch'
 json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{
  [ctl]:{initial_state:'summon',states:{
-  summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],blend_transition:.1,transitions:[{death:dead},{attack:test},{idle:'q.all_animations_finished'}]},
+  summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{death:dead},{attack:test},{idle:'q.all_animations_finished'}]},
   ...locomotion(id,{animations:['idle'],on_exit:['v.void_light = 0.0;'],transitions:[{death:dead},{attack:test}]}),
-  attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
+  attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.25,blend_via_shortest_path:true,transitions:[{death:dead},{idle:'!'+test}]},
   death:{animations:['death']}
  }},
  [flinch]:{initial_state:'ready',states:{
   ready:{transitions:[{hit:'q.hurt_time > 0 && !('+dead+')'}]},
-  hit:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.1,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  hit:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}
 }})
 const fx=energy(atlas,bones,id,save)

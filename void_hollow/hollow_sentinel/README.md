@@ -8,17 +8,17 @@ The Sentinel keeps its fists raised until it hears the right knock. Three taps f
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-65 cubes · 15 bones · 128×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
+75 cubes · 20 bones · 256×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 7 clips
+## Animation gallery · 8 clips
 
-### All animations · 13.45 s
+### All animations · 18.75 s
 
 ![hollow_sentinel full animation reel](previews/hollow_sentinel-all.gif)
 
-summon → idle → walk ×2 → run ×3 → attack → hit → death
+summon → idle → walk ×2 → run ×3 → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,13 +34,13 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![hollow_sentinel walk](previews/hollow_sentinel-walk.gif) | ![hollow_sentinel run](previews/hollow_sentinel-run.gif) |
 
-| [Attack](previews/hollow_sentinel-attack.gif) · 1.6 s · once | [Hit](previews/hollow_sentinel-hit.gif) · 0.5 s · once |
+| [Attack](previews/hollow_sentinel-attack.gif) · 2.5 s · once | [Ranged](previews/hollow_sentinel-ranged.gif) · 2.8 s · once |
 |:---:|:---:|
-| ![hollow_sentinel attack](previews/hollow_sentinel-attack.gif) | ![hollow_sentinel hit](previews/hollow_sentinel-hit.gif) |
+| ![hollow_sentinel attack](previews/hollow_sentinel-attack.gif) | ![hollow_sentinel ranged](previews/hollow_sentinel-ranged.gif) |
 
-[Death](previews/hollow_sentinel-death.gif) · 0.95 s · hold
-
-![hollow_sentinel death](previews/hollow_sentinel-death.gif)
+| [Hit](previews/hollow_sentinel-hit.gif) · 0.5 s · once | [Death](previews/hollow_sentinel-death.gif) · 2.4 s · hold |
+|:---:|:---:|
+| ![hollow_sentinel hit](previews/hollow_sentinel-hit.gif) | ![hollow_sentinel death](previews/hollow_sentinel-death.gif) |
 
 <!-- clips:end -->
 
@@ -48,7 +48,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 Both fists rise above the mask and slam into the floor together.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Gravestone lance** · Three rings align and channel a violet beam through the eye.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -63,10 +67,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:hollow_sentinel ~ ~ ~4
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
+/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged
 /damage @e[type=modelling:hollow_sentinel,c=1] 1
+/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

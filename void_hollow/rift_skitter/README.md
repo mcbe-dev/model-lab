@@ -8,17 +8,17 @@ When a Rift Cluster cracks, the skitter is first on the scene. It pries loose th
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-72 cubes · 14 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
+87 cubes · 19 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 8 clips
+## Animation gallery · 9 clips
 
-### All animations · 13.7 s
+### All animations · 19 s
 
 ![rift_skitter full animation reel](previews/rift_skitter-all.gif)
 
-summon → idle → walk ×4 → run ×5 → jump → attack → hit → death
+summon → idle → walk ×4 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,13 +34,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_skitter walk](previews/rift_skitter-walk.gif) | ![rift_skitter run](previews/rift_skitter-run.gif) |
 
-| [Jump](previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](previews/rift_skitter-attack.gif) · 1.6 s · once |
+| [Jump](previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](previews/rift_skitter-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![rift_skitter jump](previews/rift_skitter-jump.gif) | ![rift_skitter attack](previews/rift_skitter-attack.gif) |
 
-| [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once | [Death](previews/rift_skitter-death.gif) · 0.95 s · hold |
+| [Ranged](previews/rift_skitter-ranged.gif) · 2.8 s · once | [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![rift_skitter hit](previews/rift_skitter-hit.gif) | ![rift_skitter death](previews/rift_skitter-death.gif) |
+| ![rift_skitter ranged](previews/rift_skitter-ranged.gif) | ![rift_skitter hit](previews/rift_skitter-hit.gif) |
+
+[Death](previews/rift_skitter-death.gif) · 2.4 s · hold
+
+![rift_skitter death](previews/rift_skitter-death.gif)
 
 <!-- clips:end -->
 
@@ -48,7 +52,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The legs brace and the jaws open before a short forward bite.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Twin fangs** · Paired bolts curve apart and converge in front of the caster.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -63,10 +71,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:rift_skitter ~ ~ ~4
 /event entity @e[type=modelling:rift_skitter,c=1] modelling:attack
+/event entity @e[type=modelling:rift_skitter,c=1] modelling:ranged
 /damage @e[type=modelling:rift_skitter,c=1] 1
+/event entity @e[type=modelling:rift_skitter,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

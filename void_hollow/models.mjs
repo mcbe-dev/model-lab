@@ -1,3 +1,4 @@
+import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
@@ -150,6 +151,7 @@ const sides=[-1,1]
 
 
 addFriends(product,products)
+addBosses(product,products)
 
 // Separate overlapping surfaces without changing the integer UV layout.
 // Only enlarge cubes involved in a conflict. Keep blocks inside one cell.

@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rift_wyrm",
+      "geometry": {
+        "default": "geometry.modelling.rift_wyrm"
+      },
+      "textures": {
+        "default": "textures/entity/rift_wyrm"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.rift_wyrm.idle",
+        "attack": "animation.modelling.rift_wyrm.attack",
+        "hit": "animation.modelling.rift_wyrm.hit",
+        "death": "animation.modelling.rift_wyrm.death",
+        "summon": "animation.modelling.rift_wyrm.summon",
+        "fly": "animation.modelling.rift_wyrm.fly",
+        "ranged": "animation.modelling.rift_wyrm.ranged",
+        "state": "controller.animation.modelling.rift_wyrm",
+        "reaction": "controller.animation.modelling.rift_wyrm.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

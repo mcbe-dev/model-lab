@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:eclipse_engine",
+      "geometry": {
+        "default": "geometry.modelling.eclipse_engine"
+      },
+      "textures": {
+        "default": "textures/entity/eclipse_engine"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.eclipse_engine.idle",
+        "attack": "animation.modelling.eclipse_engine.attack",
+        "hit": "animation.modelling.eclipse_engine.hit",
+        "death": "animation.modelling.eclipse_engine.death",
+        "summon": "animation.modelling.eclipse_engine.summon",
+        "fly": "animation.modelling.eclipse_engine.fly",
+        "ranged": "animation.modelling.eclipse_engine.ranged",
+        "state": "controller.animation.modelling.eclipse_engine",
+        "reaction": "controller.animation.modelling.eclipse_engine.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@
         "summon": "animation.modelling.hollow_sentinel.summon",
         "walk": "animation.modelling.hollow_sentinel.walk",
         "run": "animation.modelling.hollow_sentinel.run",
+        "ranged": "animation.modelling.hollow_sentinel.ranged",
         "state": "controller.animation.modelling.hollow_sentinel",
         "reaction": "controller.animation.modelling.hollow_sentinel.reaction"
       },

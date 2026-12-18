@@ -47,7 +47,7 @@
       "modelling:fade": {
         "minecraft:timer": {
           "looping": false,
-          "time": 1.25,
+          "time": 2.65,
           "time_down_event": {
             "event": "modelling:remove",
             "target": "self"

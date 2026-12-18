@@ -11,6 +11,16 @@
           "type": "bool",
           "default": false,
           "client_sync": true
+        },
+        "modelling:ranged": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
         }
       }
     },
@@ -31,34 +41,106 @@
     "component_groups": {
       "modelling:action": {
         "minecraft:timer": {
-          "time": 1.6,
+          "time": 2.5,
           "looping": false,
           "time_down_event": {
             "event": "modelling:reset",
             "target": "self"
           }
         }
+      },
+      "modelling:cast": {
+        "minecraft:timer": {
+          "time": 2.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:fade": {
+        "minecraft:timer": {
+          "time": 2.65,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
       }
     },
     "events": {
       "modelling:attack": {
+        "remove": {
+          "component_groups": [
+            "modelling:cast"
+          ]
+        },
         "add": {
           "component_groups": [
             "modelling:action"
           ]
         },
         "set_property": {
-          "modelling:attacking": true
+          "modelling:attacking": true,
+          "modelling:ranged": false
         }
       },
-      "modelling:reset": {
+      "modelling:ranged": {
         "remove": {
           "component_groups": [
             "modelling:action"
           ]
         },
+        "add": {
+          "component_groups": [
+            "modelling:cast"
+          ]
+        },
         "set_property": {
-          "modelling:attacking": false
+          "modelling:attacking": false,
+          "modelling:ranged": true
+        }
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:action",
+            "modelling:cast"
+          ]
+        },
+        "set_property": {
+          "modelling:attacking": false,
+          "modelling:ranged": false
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:action",
+            "modelling:cast"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fade"
+          ]
+        },
+        "set_property": {
+          "modelling:attacking": false,
+          "modelling:ranged": false,
+          "modelling:dying": true
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
         }
       }
     }

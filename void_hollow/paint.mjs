@@ -19,8 +19,8 @@ export function paint(model){
   return Math.max(...heights)
  }
  let width=model.mob?128:64,height=pack(width)
- if(height>64){width=128;height=pack(width)}
- height=height<=64?64:128
+ while(height>width&&width<1024){width*=2;height=pack(width)}
+ height=2**Math.ceil(Math.log2(Math.max(64,height)))
  if(unique.some(c=>c.uv[1]+c.size[1]+c.size[2]>height))throw Error('Atlas overflow')
  for(const c of cubes)c.uv=dup.get(key(c)).uv
  const im=new PNG({width,height})

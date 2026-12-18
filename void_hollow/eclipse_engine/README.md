@@ -1,0 +1,93 @@
+# Eclipse Engine
+
+A suspended mechanical sphere built around a shuttered violet lens. Twelve independent teeth form its outer escapement.
+
+The shrine once used twelve counterweights to keep the island afloat. When the star broke, they locked around its darkest fragment. The machine now mistakes every returning spark for a fault to erase.
+
+![Eclipse Engine 3d](previews/eclipse_engine-3d.png)
+
+[Blockbench project](eclipse_engine.bbmodel) · [Individual add-on](eclipse_engine.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+133 cubes · 26 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_engine.png)
+
+<!-- clips:start -->
+
+## Animation gallery · 7 clips
+
+### All animations · 21.7 s
+
+![eclipse_engine full animation reel](previews/eclipse_engine-all.gif)
+
+summon → idle → fly ×2 → attack → ranged → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/eclipse_engine-summon.gif) · 2.4 s · once | [Idle](previews/eclipse_engine-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![eclipse_engine summon](previews/eclipse_engine-summon.gif) | ![eclipse_engine idle](previews/eclipse_engine-idle.gif) |
+
+| [Fly](previews/eclipse_engine-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_engine-attack.gif) · 4 s · once |
+|:---:|:---:|
+| ![eclipse_engine fly](previews/eclipse_engine-fly.gif) | ![eclipse_engine attack](previews/eclipse_engine-attack.gif) |
+
+| [Ranged](previews/eclipse_engine-ranged.gif) · 4 s · once | [Hit](previews/eclipse_engine-hit.gif) · 0.5 s · once |
+|:---:|:---:|
+| ![eclipse_engine ranged](previews/eclipse_engine-ranged.gif) | ![eclipse_engine hit](previews/eclipse_engine-hit.gif) |
+
+[Death](previews/eclipse_engine-death.gif) · 3.2 s · hold
+
+![eclipse_engine death](previews/eclipse_engine-death.gif)
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+**Meridian laser** · The outer teeth separate as the lens focuses. A white-hot beam burns through three violet collars.
+
+Both attacks charge for 2 seconds and recover by 4 seconds.
+
+**Satellite barrage** · The charges circle the eye and spiral forward in sequence.
+
+The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+The inner housing rises before the outer teeth. The governor turns faster during flight.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:eclipse_engine ~ ~ ~14
+/event entity @e[type=modelling:eclipse_engine,c=1] modelling:attack
+/event entity @e[type=modelling:eclipse_engine,c=1] modelling:ranged
+/damage @e[type=modelling:eclipse_engine,c=1] 1
+/event entity @e[type=modelling:eclipse_engine,c=1] modelling:death
+```
+
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Eclipse Engine front](previews/eclipse_engine-front.png) | ![Eclipse Engine back](previews/eclipse_engine-back.png) | ![Eclipse Engine left](previews/eclipse_engine-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Eclipse Engine right](previews/eclipse_engine-right.png) | ![Eclipse Engine top](previews/eclipse_engine-top.png) | ![Eclipse Engine bottom](previews/eclipse_engine-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Eclipse Engine texture](previews/eclipse_engine-texture.png) | ![Eclipse Engine icon](previews/eclipse_engine-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

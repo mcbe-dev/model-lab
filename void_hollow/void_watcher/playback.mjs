@@ -9,7 +9,7 @@ export const clips=Object.fromEntries(Object.entries(aliases).filter(([,id])=>tr
 const names=read('RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0].bones.map(b=>b.name)
 const states=controllers[aliases.state].states
 export const route=[[0,'idle'],[1.2,'attack'],[4,'idle'],[5.6,'death']]
-export const hits=[1.95,4.55],duration=6.8
+export const hits=[1.95,4.55],duration=8.25
 const channels=['position','rotation','scale']
 const pose=fn=>Object.fromEntries(names.map(b=>[b,Object.fromEntries(channels.map(c=>[c,fn(b,c)]))]))
 function sample(track,t,def){

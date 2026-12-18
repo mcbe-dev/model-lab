@@ -5,14 +5,14 @@ import {createRequire} from 'node:module'
 const Molang=createRequire(new URL('../github_octocat/package.json',import.meta.url))('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
-for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet"]){
+for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","rift_wyrm","eclipse_engine"]){
  const read=file=>JSON.parse(fs.readFileSync('../'+productPath(id)+'/'+file))
  const controllers=read('RP/animation_controllers/'+id+'.json').animation_controllers
  const clips=read('RP/animations/'+id+'.animation.json').animations
  const project=read(id+'.bbmodel')
  const mage=id==='moss_mage',cat=id==='github_octocat'
  const {states}=controllers['controller.animation.modelling.'+id+(mage?'.movement':'')]
- const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',void_watcher:'glide'}[id]
+ const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',rift_wyrm:'fly',eclipse_engine:'fly',void_watcher:'glide'}[id]
  const jump=!flight&&!['hollow_sentinel','shardback'].includes(id)
  const moves=flight?[flight]:['walk','run',...(jump?['jump']:[])]
  for(const file of fs.readdirSync('../'+productPath(id)+'/RP/entity')){
@@ -41,8 +41,8 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    }
    const sign=name.includes('_front_')?-1:1
    const z=(bone,t)=>sign*bones[bone].position[t][2]
-   assert(z(flash,'0.20')>z(name,'0.20'))
-   for(const t of ['0.35','0.60','0.95'])assert(z(name,t)>z(flash,t))
+   assert(z(flash,'0.40')>z(name,'0.40'))
+   for(const t of ['0.75','1.20','2.00'])assert(z(name,t)>z(flash,t))
   }
  }
  const primary=controllers['controller.animation.modelling.'+id]
@@ -68,20 +68,21 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.deepEqual(scales[0],[0,0,0])
    assert.deepEqual(scales.at(-1),[0,0,0])
    assert(scales.some(v=>v[0]>1))
-   for(const [bone,data] of Object.entries(clip.bones))if(bone!=='portal')assert(!data.scale)
+   for(const [bone,data] of Object.entries(clip.bones))if(bone.startsWith('bolt_'))assert(Object.values(data.scale).every(v=>v.every(n=>n===0)))
+   else if(bone!=='portal')assert(!data.scale)
   }
-  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|flash_|spent_)/.test(bone)){
+  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|flash_|spent_)/.test(bone)){
    assert.deepEqual(Object.values(data.position).at(-1),[0,0,0])
    assert.deepEqual(Object.values(data.position)[0],Object.values(death.bones[bone].position).at(-1))
   }
  }
  const next=(key,speed,values={})=>{
   const vars={'query.is_alive':1,'query.is_on_ground':1,'query.ground_speed':speed,'query.vertical_speed':0,
-   'query.is_in_water':0,'query.hurt_time':0,'query.is_delayed_attacking':0,attacking:0,dying:0,...values}
+   'query.is_in_water':0,'query.hurt_time':0,'query.is_delayed_attacking':0,attacking:0,ranged:0,dying:0,...values}
   for(const row of states[key].transitions){
    const [[to,test]]=Object.entries(row)
-   const expr=test.replaceAll('q.','query.').replaceAll("query.property('modelling:attacking')",'variable.attacking').replaceAll("query.property('modelling:dying')",'variable.dying')
-   if(parser.parse(expr,{...vars,'variable.attacking':vars.attacking,'variable.dying':vars.dying}))return to
+   const expr=test.replaceAll("q.property('modelling:ranged')",'variable.ranged').replaceAll('q.','query.').replaceAll("query.property('modelling:attacking')",'variable.attacking').replaceAll("query.property('modelling:dying')",'variable.dying')
+   if(parser.parse(expr,{...vars,'variable.ranged':vars.ranged,'variable.attacking':vars.attacking,'variable.dying':vars.dying}))return to
   }
   return key
  }
@@ -89,6 +90,12 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
   assert(states[state].blend_transition>0)
   assert.equal(next(state,5,{'query.is_alive':0,attacking:1}),mage?'stop':'death')
   if(!mage)assert.equal(next(state,5,{attacking:1,'query.is_delayed_attacking':1}),'attack')
+  if(states.ranged){
+   assert.equal(next(state,0,{ranged:1}),'ranged')
+   assert.equal(next('ranged',0,{dying:1,ranged:1}),'death')
+   assert.equal(next('ranged',0),'idle')
+   assert.equal(next('attack',0,{ranged:1}),'ranged')
+  }
   assert.equal(next(state,0),'idle')
   assert.equal(next(state,2),flight||'walk')
   assert.equal(next(state,5),flight||'run')

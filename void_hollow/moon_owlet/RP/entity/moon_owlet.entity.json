@@ -19,6 +19,7 @@
         "death": "animation.modelling.moon_owlet.death",
         "summon": "animation.modelling.moon_owlet.summon",
         "fly": "animation.modelling.moon_owlet.fly",
+        "ranged": "animation.modelling.moon_owlet.ranged",
         "state": "controller.animation.modelling.moon_owlet",
         "reaction": "controller.animation.modelling.moon_owlet.reaction"
       },

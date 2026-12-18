@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Wyrm BP",
+    "description": "Void Hollow • Rift Wyrm",
+    "uuid": "fef3f71d-5ad2-42b2-8cc3-cc2dd6096437",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "521e8cec-abf4-4415-8f1a-568b36fc99fa",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f14a5972-aa1e-41f8-8472-5801d53ad5a4",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

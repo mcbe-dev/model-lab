@@ -10,7 +10,10 @@
           ],
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "attack": "q.property('modelling:attacking')"
@@ -26,7 +29,10 @@
           ],
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "attack": "q.property('modelling:attacking')"
@@ -49,7 +55,10 @@
           ],
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "attack": "q.property('modelling:attacking')"
@@ -72,7 +81,10 @@
           ],
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "attack": "q.property('modelling:attacking')"
@@ -95,7 +107,10 @@
           ],
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "attack": "q.property('modelling:attacking')"
@@ -119,10 +134,30 @@
           "blend_transition": 0.18,
           "transitions": [
             {
-              "death": "!q.is_alive"
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
             },
             {
               "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "ranged": {
+          "animations": [
+            "ranged"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "!q.property('modelling:ranged')"
             }
           ]
         },

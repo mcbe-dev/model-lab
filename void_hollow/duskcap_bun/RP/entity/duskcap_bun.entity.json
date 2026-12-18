@@ -21,6 +21,7 @@
         "walk": "animation.modelling.duskcap_bun.walk",
         "run": "animation.modelling.duskcap_bun.run",
         "jump": "animation.modelling.duskcap_bun.jump",
+        "ranged": "animation.modelling.duskcap_bun.ranged",
         "state": "controller.animation.modelling.duskcap_bun",
         "reaction": "controller.animation.modelling.duskcap_bun.reaction"
       },

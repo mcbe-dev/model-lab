@@ -173,7 +173,7 @@ const sync={type:'bool',default:false,client_sync:true}
 json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{[flag]:sync,[dying]:sync}},
  components:{'minecraft:collision_box':{width:1,height:1.65},'minecraft:physics':{has_gravity:false,has_collision:true},'minecraft:health':{value:20,max:20}},
- component_groups:{'modelling:charge':timer(durations.attack,'modelling:reset'),'modelling:fade':timer(1.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}},
+ component_groups:{'modelling:charge':timer(durations.attack,'modelling:reset'),'modelling:fade':timer(durations.death+.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}},
  events:{
   'modelling:attack':{add:{component_groups:['modelling:charge']},set_property:{[flag]:true}},
   'modelling:reset':{remove:{component_groups:['modelling:charge']},set_property:{[flag]:false}},
@@ -181,7 +181,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,4,0],pack={}
+const version=[1,4,1],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

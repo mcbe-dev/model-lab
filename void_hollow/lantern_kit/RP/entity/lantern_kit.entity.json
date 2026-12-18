@@ -21,6 +21,7 @@
         "walk": "animation.modelling.lantern_kit.walk",
         "run": "animation.modelling.lantern_kit.run",
         "jump": "animation.modelling.lantern_kit.jump",
+        "ranged": "animation.modelling.lantern_kit.ranged",
         "state": "controller.animation.modelling.lantern_kit",
         "reaction": "controller.animation.modelling.lantern_kit.reaction"
       },

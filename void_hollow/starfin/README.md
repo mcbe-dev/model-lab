@@ -8,17 +8,17 @@ Once the shrine wakes, Starfin swims up through the dark with the last spark bal
 
 [Blockbench project](starfin.bbmodel) · [Individual add-on](starfin.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-29 cubes · 7 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
+50 cubes · 13 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 7 clips
 
-### All animations · 10.9 s
+### All animations · 16.2 s
 
 ![starfin full animation reel](previews/starfin-all.gif)
 
-summon → idle → fly ×2 → attack → hit → death
+summon → idle → fly ×2 → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -30,13 +30,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![starfin summon](previews/starfin-summon.gif) | ![starfin idle](previews/starfin-idle.gif) |
 
-| [Fly](previews/starfin-fly.gif) · 1.2 s · loop | [Attack](previews/starfin-attack.gif) · 1.6 s · once |
+| [Fly](previews/starfin-fly.gif) · 1.2 s · loop | [Attack](previews/starfin-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![starfin fly](previews/starfin-fly.gif) | ![starfin attack](previews/starfin-attack.gif) |
 
-| [Hit](previews/starfin-hit.gif) · 0.5 s · once | [Death](previews/starfin-death.gif) · 0.95 s · hold |
+| [Ranged](previews/starfin-ranged.gif) · 2.8 s · once | [Hit](previews/starfin-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![starfin hit](previews/starfin-hit.gif) | ![starfin death](previews/starfin-death.gif) |
+| ![starfin ranged](previews/starfin-ranged.gif) | ![starfin hit](previews/starfin-hit.gif) |
+
+[Death](previews/starfin-death.gif) · 2.4 s · hold
+
+![starfin death](previews/starfin-death.gif)
 
 <!-- clips:end -->
 
@@ -44,7 +48,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The calf rises nose first, then sweeps both flippers back in a plunging ram.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Tidal pulse** · Three pulses follow one another along a rising and falling path.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -59,10 +67,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:starfin ~ ~ ~4
 /event entity @e[type=modelling:starfin,c=1] modelling:attack
+/event entity @e[type=modelling:starfin,c=1] modelling:ranged
 /damage @e[type=modelling:starfin,c=1] 1
+/event entity @e[type=modelling:starfin,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

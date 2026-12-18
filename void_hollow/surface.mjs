@@ -23,6 +23,41 @@ export function surface(style,side,x,y,w,h){
   if(top&&X+Y<2)return light[X+Y<1?5:2]
   if(side<4&&h>=5&&X+Y<2)return light[X+Y<1?5:3]
  }
+ if(style==='iris'&&w===38&&side===1){
+  const r=Math.hypot(X,Y),angle=Math.atan2(Y,X)
+  if(r>18)return rgba(shell(x,y,w,h,side))
+  if(r>15)return Math.min(X,Y)<1||Math.abs(X-Y)<1?horn[3]:stone[lit?5:2]
+  if(r>13)return light[lit?4:1]
+  if(r>11)return stone[0]
+  if(Math.max(X,Y)<5)return stone[0]
+  const tooth=Math.floor(angle*8/Math.PI)%2
+  return light[(lit?4:2)+tooth+(r>9?1:0)+(Math.min(X,Y)<1?1:0)]
+ }
+ if(style==='seal'){
+  const r=Math.hypot(X,Y)
+  if(r>6||r<4.3)return 0
+  return light[Math.min(X,Y)<1?7:r<5?5:2]
+ }
+ if(style==='ember')return light[edge===0?lit?4:2:lit?7:6]
+ if(style==='beam'){
+  const across=side>=4?X:side%2?Math.max(X,Y):Y
+  return light[across<1?7:(x+y)%6<2?5:3]
+ }
+ if(style==='coil')return edge===0?stone[5]:edge===1?light[2]:X+Y<2?light[7]:light[4]
+ if(style==='rib'&&side<4&&y===Math.floor(h/2))return light[X<w*.25?4:1]
+ if(style==='sail'&&side<4&&edge>0){
+  const band=Math.floor(y/5)+Math.floor(X/2)
+  if(y>=h-5)return light[y===h-3?4:1]
+  if(X<2&&Y<3)return light[Y<1?4:2]
+  if(X<3&&Y<6)return light[0]
+  return stone[band%4===0?5:band%4===1?4:2]
+ }
+ if(style==='housing'&&edge>0){
+  if(edge===2)return stone[6]
+  if(edge===3)return stone[0]
+  if(edge===5&&Math.min(X,Y)<4)return light[3]
+  if(Math.max(X,Y)<3)return stone[1]
+ }
  const eyeFace=(style==='eye'||style==='iris')&&side===1||style==='wingeye'&&(side===1||side===3)
  if(eyeFace&&edge>0){
   // Keep a whole, centered pupil on even-width masks with an odd height.
@@ -67,6 +102,7 @@ export function surface(style,side,x,y,w,h){
  if(style==='gills')return light[side>=4?Math.floor(Math.atan2(X,Y)*8)%2?5:3:x%2?6:y===0?3:4]
  if(style==='spark')return light[side%2?6:5]
  if(style==='bone'||style==='ivory'){
+  if(top&&w>=5)return horn[edge===0?3:lit?5:4]
   const shade=top||y===0?1:y===h-1?-1:0
   return horn[Math.min(5,(style==='ivory'?4:3)+shade+(x===0?1:0))]
  }

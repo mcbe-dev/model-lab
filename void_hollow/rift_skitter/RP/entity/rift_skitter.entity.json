@@ -21,6 +21,7 @@
         "walk": "animation.modelling.rift_skitter.walk",
         "run": "animation.modelling.rift_skitter.run",
         "jump": "animation.modelling.rift_skitter.jump",
+        "ranged": "animation.modelling.rift_skitter.ranged",
         "state": "controller.animation.modelling.rift_skitter",
         "reaction": "controller.animation.modelling.rift_skitter.reaction"
       },

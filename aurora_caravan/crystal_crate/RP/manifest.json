@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crystal Crate RP",
+    "description": "Aurora Caravan: Crystal Crate",
+    "uuid": "17520127-3cbc-4fb6-88e0-cda244d93463",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a11aa965-18d7-4232-8579-ddc41f6f18ba",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

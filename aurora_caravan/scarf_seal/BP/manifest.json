@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scarf Seal BP",
+    "description": "Aurora Caravan: Scarf Seal",
+    "uuid": "f04a9b60-b3ef-4134-87ee-7123c66e6f41",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0e2d9340-873d-4e1e-8cd7-70952f50fd92",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "479db5f5-5321-47a1-84d5-729db8009f63",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

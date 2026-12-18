@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trail Ice BP",
+    "description": "Aurora Caravan: Trail Ice",
+    "uuid": "ed8ca3ad-cb39-469b-8b66-0ef03874b585",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c7c71118-1203-490d-8fef-a6f1527fb1ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "85a244a7-2d9f-4668-89ad-0517c620d205",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

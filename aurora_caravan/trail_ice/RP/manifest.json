@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trail Ice RP",
+    "description": "Aurora Caravan: Trail Ice",
+    "uuid": "85a244a7-2d9f-4668-89ad-0517c620d205",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e15b31d2-ea8d-4efa-84bd-9b35956a30f5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

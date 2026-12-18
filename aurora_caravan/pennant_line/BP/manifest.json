@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pennant Line BP",
+    "description": "Aurora Caravan: Pennant Line",
+    "uuid": "7e8cb622-76a2-49a2-845a-bdec652c7d84",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "02e4327f-6379-485e-82d1-927fea0fccff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "808f2228-39a6-44a1-8cc2-0cffff0a503a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

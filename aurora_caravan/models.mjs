@@ -1,0 +1,482 @@
+import {product, sides} from './kit.mjs'
+import {addBlocks} from './blocks.mjs'
+
+export const products = []
+function creature(id, options) {
+ const kit = product(products, id, {mob: true, yaw: .62, pitch: .24, ...options})
+ kit.bone('root', 0, 0, 0, null)
+ return kit
+}
+
+{
+ const {bone, box, beam, curve, locks, lantern} = creature('summit_mammoth', {
+  story: 'The oldest mammoth on the ice carries the whole camp on its back. Its tusks froze solid during the first winter and never thawed.',
+  role: 'Boss', health: 450, collision: {width: 3.4, height: 4.6}, yaw: .72, pitch: .2
+ })
+ bone('heart', 0, 16, 18, 'root')
+ box('hide', 0, 40, 2, 34, 28, 50)
+ box('fur:0', 0, 54, -13, 36, 8, 22)
+ box('fur:1', 0, 52, 12, 38, 8, 32)
+ box('fur:2', 0, 43, -24, 24, 22, 6)
+ for (const s of sides) {
+  locks('fur', 'z', s * 18, -25, 29, 33, [12, 18, 14, 19, 11, 17, 15], {flare: 6})
+  locks('fur', 'z', s * 18.5, -25, 29, 46, [18, 12, 19, 14, 20, 13], {flare: 7})
+  locks('fur', 'z', s * 18, -25, 29, 58, [11, 17, 10, 16, 13], {flare: 8})
+ }
+ locks('fur', 'x', 27.5, -19, 19, 40, [14, 16, 13, 17, 15], {flare: 6})
+ locks('fur', 'x', 28, -19, 19, 56, [17, 14, 19, 16, 18], {flare: 8})
+ locks('fur', 'x', -24, -18, 18, 38, [14, 17, 13, 16, 15], {flare: 5})
+ for (const s of sides) {
+  const strap = (y0, z0, y1, z1) => beam('strap', [s * 23, y0, z0], [s * 23, y1, z1], 1, 4, 2)
+  strap(58, -10, 37, -13)
+  strap(37, -13, 28, -22)
+  strap(37, -13, 29, 2)
+  strap(29, 2, 58, 9)
+  for (const [y, z] of [[37, -13], [29, 2], [47, -11.5]]) box('buckle', s * 23.5, y, z, 2, 7, 7)
+ }
+
+ bone('tail', 0, 45, 29)
+ box('fur:1', 0, 42, 33.5, 6, 10, 5, {pitch: -24})
+ bone('tail_tip', 0, 37.5, 35.5, 'tail')
+ box('fur:2', 0, 32, 37, 8, 12, 6, {pitch: -14})
+ box('fur:0', 0, 25, 38.5, 5, 5, 4, {pitch: -14})
+
+ bone('camp', 0, 58, 5)
+ box('blanket', 0, 58, 5, 42, 4, 44)
+ for (const z of [-14, 5, 24]) box('plank', 0, 61, z, 46, 3, 5)
+ for (const s of sides) box('plank', s * 18, 62.5, 5, 5, 3, 46)
+ box('tent', 0, 69, -2, 26, 12, 24)
+ for (let i = 0; i < 4; i++) box('tent', 0, 76.5 + i * 3, -2, 23 - i * 6, 3, 24)
+ for (const s of sides) {
+  box('roof', s * 8.1, 79.5, -2, 22, 2, 29, {roll: -s * 43})
+  box('hem', s * 8.6, 80.2, -16, 22, 2, 2, {roll: -s * 43})
+  box('hem', s * 8.6, 80.2, 12, 22, 2, 2, {roll: -s * 43})
+  box('strap', s * 8.8, 80.5, 4, 22, 1, 3, {roll: -s * 43})
+  box('hem', s * 13.2, 69, -14, 3, 13, 3)
+  box('buckle', s * 14, 69, 4, 2, 5, 5)
+ }
+ box('hem', 0, 87.6, -2, 4, 3, 31)
+ for (const [i, w] of [11, 9, 7, 5, 3].entries()) box('gloom', 0, 65 + i * 3.4, -14.2, w, 4, 1)
+ for (const s of sides) box('hem', s * 3.8, 72, -14.6, 2, 18, 1, {roll: s * 15})
+ box('crate', -7, 70, 19, 18, 14, 14)
+ box('snow', -7, 77.5, 19, 19, 2, 15)
+ for (const x of [-12, -2]) box('webbing', x, 70, 19, 3, 15, 15)
+ box('roll:z', 16.5, 69, 19, 10, 10, 18)
+ for (const z of [13, 25]) box('webbing', 16.5, 69, z, 11, 11, 3)
+ box('buckle', 22.3, 69, 19, 1, 5, 5)
+ box('pouch', 18.5, 67.5, -3, 8, 8, 11)
+ box('hem', 18.5, 71.5, -3, 9, 2, 12)
+ box('buckle', 22.8, 68, -3, 1, 4, 4)
+ box('roll:z', -18.5, 68, -5, 8, 8, 16)
+ for (const z of [-10, 0]) box('webbing', -18.5, 68, z, 9, 9, 2)
+ box('pole', 0, 95, 8, 3, 20, 3)
+ box('brass', 0, 89.5, 8, 4, 2, 4)
+ box('brass', 0, 101, 8, 4, 2, 4)
+ box('plank', 24, 61, 14, 13, 3, 4)
+ box('plank', -24, 61, 14, 13, 3, 4)
+ for (let i = 0; i < 4; i++) {
+  bone('flag_' + i, 0, 100, 9.5 + i * 6, i ? 'flag_' + (i - 1) : 'camp')
+  box('flag:' + i, 0, 99, 12.5 + i * 6, 0, 12, 6)
+ }
+ lantern('lantern_1', 29, 60, 14, 'camp', 7)
+ lantern('lantern_-1', -29, 60, 14, 'camp', 7)
+
+ bone('head', 0, 46, -25)
+ box('hide', 0, 48, -35.5, 26, 26, 18)
+ box('fur:0', 0, 62, -35.5, 29, 6, 21)
+ box('fur:1', 0, 66, -35, 23, 4, 16)
+ locks('fur', 'x', -45.5, -14.5, 14.5, 64, [10, 13, 9, 14, 11, 12, 8], {flare: 5})
+ locks('fur', 'x', -44.5, -11.5, 11.5, 67.5, [7, 9, 6], {flare: 12})
+ for (const s of sides) {
+  box('eye', s * 10.5, 47.5, -43.5, 6, 8, 4)
+  locks('fur', 'z', s * 13.5, -45, -27, 64, [14, 11, 15, 12], {flare: 5})
+  box('hide', s * 9.5, 39, -44, 8, 9, 7)
+ }
+ for (const s of sides) {
+  bone('ear_' + s, s * 15.5, 60, -32, 'head')
+  box('fur:2', s * 19, 55, -32, 6, 12, 10, {roll: s * 14})
+  locks('fur', 'z', s * 21, -37.5, -26.5, 53, [12, 15, 10], {thick: 4, flare: 8})
+  box('fur:1', s * 20, 47, -32, 3, 12, 9, {roll: s * 6})
+
+  bone('tusk_' + s, s * 10, 38, -45, 'head')
+  box('webbing', s * 10.5, 38, -46.5, 8, 8, 3)
+  curve('ice', [[s * 10, 39, -45], [s * 17, 30, -51], [s * 22, 27, -60], [s * 24, 31, -69], [s * 23, 40, -75], [s * 20, 49, -76], [s * 16, 56, -73]], [7, 7, 6, 6, 5, 4], 2)
+ }
+ bone('jaw', 0, 36, -34, 'head')
+ box('hide', 0, 33, -38, 14, 5, 13)
+ locks('fur', 'x', -43, -6, 6, 32, [6, 8, 5], {width: 4})
+
+ const angles = [72, 74, 70, 58, 34, 8], lengths = [9, 9, 9, 8, 8, 6], girth = [13, 12, 11, 10, 9, 8]
+ let y = 48, z = -48
+ angles.forEach((angle, i) => {
+  const a = angle * Math.PI / 180, d = lengths[i], w = girth[i]
+  const along = (t, out) => [y - Math.sin(a) * t + Math.cos(a) * out, z - Math.cos(a) * t - Math.sin(a) * out]
+  const put = (paint, t, out, W, H, D) => {
+   const [by, bz] = along(t, out)
+   box(paint, 0, by, bz, W, H, D, {pitch: -angle})
+  }
+  bone('trunk_' + i, 0, y, z, i ? 'trunk_' + (i - 1) : 'head')
+  put('hide', d / 2, 0, w, w - 2, d)
+  if (i < 5) put('mane', d / 2, w / 2 - .5, w + 1, 3, d - 2)
+  if (i === 0 || i === 2) put('webbing', d / 2 + 1, .5, w + 2, w + 2, 3)
+  ;[y, z] = along(d, 0)
+ })
+
+ for (const s of sides) for (const [name, at] of [['front', -14], ['rear', 18]]) {
+  bone('leg_' + name + '_' + s, s * 11.5, 16, at, 'root')
+  box('hide', s * 11.5, 13, at, 12, 18, 13)
+  box('hide', s * 11.5, 3, at, 14, 6, 14)
+  for (let i = -1; i < 2; i++) box('tooth', s * 11.5 + i * 4.6, 2.5, at - 7.5, 4, 5, 3)
+ }
+}
+
+{
+ const {bone, box, curve, locks} = creature('trail_calf', {
+  story: 'A mammoth calf on its first crossing. It carries the mail because nobody trusts it with the lunch.',
+  role: 'Juvenile', health: 30, collision: {width: 1.4, height: 1.7}, yaw: .74, pitch: .24
+ })
+ bone('heart', 0, 7, 8, 'root')
+ box('hide', 0, 17, 1, 15, 10, 22)
+ box('fur:0', 0, 23, 0, 17, 5, 22)
+ box('fur:1', 0, 26, -3, 12, 3, 12)
+ for (const s of sides) {
+  locks('fur', 'z', s * 8, -10, 12, 15, [6, 8, 7, 9], {thick: 2, flare: 6})
+  locks('fur', 'z', s * 8, -10, 12, 24.5, [9, 12, 10, 13, 11], {thick: 2, flare: 8})
+ }
+ locks('fur', 'x', 12, -8, 8, 24, [11, 13, 12], {thick: 2, flare: 8})
+ locks('fur', 'x', -10.5, -8, 8, 17, [6, 7], {thick: 2, flare: 4})
+ box('blanket', 0, 27.5, 2, 13, 2, 8)
+ for (const s of sides) {
+  box('blanket', s * 8.5, 25.5, 2, 5, 2, 8, {roll: -s * 38})
+  box('patch', s * 10.7, 19, 2, 1, 12, 8)
+  box('pouch', s * 12.4, 13.5, 2, 4, 7, 7)
+  box('hem', s * 12.4, 17, 2, 5, 2, 8)
+  box('buckle', s * 14.6, 14, 2, 1, 3, 3)
+ }
+ bone('tail', 0, 20, 13)
+ box('fur:2', 0, 17, 16, 3, 8, 3, {pitch: -20})
+
+ bone('head', 0, 19, -11)
+ box('hide', 0, 20, -16.5, 13, 12, 10)
+ box('fur:0', 0, 27, -16.5, 15, 4, 12)
+ box('fur:2', 0, 29.5, -16, 11, 2, 8)
+ locks('fur', 'x', -22.4, -7.5, 7.5, 28, [5, 6, 4, 6], {thick: 2, flare: 10})
+ for (const s of sides) {
+  box('eye', s * 5, 20.5, -21, 3, 4, 2)
+  locks('fur', 'z', s * 7, -21, -12, 27, [8, 6], {thick: 2, flare: 8})
+ }
+ for (const s of sides) {
+  bone('ear_' + s, s * 8, 26, -15, 'head')
+  box('fur:1', s * 10.4, 21.5, -15, 3, 9, 7, {roll: s * 16})
+  bone('tusk_' + s, s * 4.5, 15, -21, 'head')
+  curve('ice', [[s * 4.5, 16, -21], [s * 6.5, 12.5, -24], [s * 8, 12, -28], [s * 7.5, 14.5, -32]], [4, 4, 3], 1)
+ }
+ const angles = [74, 70, 50, 18], lengths = [5, 5, 5, 4], girth = [7, 6, 5, 5]
+ let y = 20, z = -23
+ angles.forEach((angle, i) => {
+  const a = angle * Math.PI / 180, d = lengths[i], w = girth[i]
+  bone('trunk_' + i, 0, y, z, i ? 'trunk_' + (i - 1) : 'head')
+  box('hide', 0, y - Math.sin(a) * d / 2, z - Math.cos(a) * d / 2, w, w - 1, d, {pitch: -angle})
+  y -= Math.sin(a) * d
+  z -= Math.cos(a) * d
+ })
+ for (const s of sides) for (const [name, at] of [['front', -6], ['rear', 8]]) {
+  bone('leg_' + name + '_' + s, s * 4.6, 6.5, at, 'root')
+  box('hide', s * 4.6, 6, at, 6, 8, 7)
+  box('hide', s * 4.6, 1.5, at, 7, 3, 7)
+  for (const i of [-1, 0, 1]) box('tooth', s * 4.6 + i * 2.3, 1, at - 4, 2, 2, 2)
+ }
+}
+
+{
+ const {bone, box} = creature('courier_owl', {
+  story: 'A snowy owl flies ahead of the caravan and reads the weather through two polished lenses.',
+  role: 'Creature', health: 18, collision: {width: 1.1, height: 2.3}, yaw: .4, pitch: .12, floats: true
+ })
+ bone('heart', 0, 15, 0, 'root')
+ box('plume', 0, 15, 0, 13, 14, 11)
+ box('plume', 0, 8.5, 0, 10, 3, 9)
+ box('down', 0, 14, -5.6, 9, 11, 2)
+ box('scarf', 0, 22.5, -.5, 15, 4, 13)
+ box('scarf', 4, 21.5, -7, 5, 5, 3)
+ bone('scarf_0', 4.5, 20, -8.2)
+ box('sash:0', 4.5, 16, -8.2, 5, 8, 0)
+ bone('scarf_1', 4.5, 12, -8.2, 'scarf_0')
+ box('sash:1', 4.5, 8, -8.2, 5, 8, 0)
+
+ bone('head', 0, 24, 0)
+ box('plume', 0, 30, 0, 15, 12, 12)
+ box('down', 0, 28.5, -6.2, 13, 8, 2)
+ for (const s of sides) box('eye', s * 3.9, 29, -7, 4, 5, 2)
+ box('beak', 0, 27, -8, 3, 4, 3)
+ box('beak', 0, 25, -8.4, 2, 2, 2)
+ box('webbing', 0, 35, 0, 16, 3, 13)
+ for (const s of sides) box('goggle', s * 4.1, 35.5, -7.2, 8, 7, 4)
+ box('brass', 0, 35.5, -8, 2, 3, 3)
+
+ for (const s of sides) {
+  bone('wing_' + s, s * 7, 20, 0)
+  box('plume', s * 9, 20, 0, 4, 3, 6)
+  bone('arm_' + s, s * 10, 20, 0, 'wing_' + s)
+  box('plume', s * 15.5, 20.2, -1, 11, 3, 5)
+  box('feather', s * 15.5, 19.8, 4.5, 11, 2, 8)
+  for (let i = 0; i < 4; i++) box('feather', s * (11.4 + i * 2.7), 19.2, 10 + i * .8, 2, 1, 7)
+  bone('mid_' + s, s * 21, 20, 0, 'arm_' + s)
+  box('plume', s * 26, 20.2, -1, 10, 3, 4)
+  box('feather', s * 26, 19.8, 4.5, 10, 2, 8)
+  for (let i = 0; i < 4; i++) box('feather', s * (22.3 + i * 2.5), 19.2, 11 + i * .6, 2, 1, 8)
+  bone('tip_' + s, s * 31, 20, 0, 'mid_' + s)
+  box('plume', s * 33.5, 20.1, 0, 5, 2, 6)
+  for (const [i, angle] of [6, 24, 42, 60].entries()) box('feather', s * (32 + 6 * Math.cos(angle * Math.PI / 180)), 19.7 - i * .35, 1 + i * 1.6 + 6 * Math.sin(angle * Math.PI / 180), 11 - i, 1, 3, {yaw: -s * angle})
+ }
+ bone('fan', 0, 10, 5)
+ for (const x of [-1, 0, 1]) box('feather', x * 3.6, 7.5 - Math.abs(x) * .6, 9.5, 4, 1, 12, {pitch: 28, yaw: x * 12})
+ for (const s of sides) {
+  bone('leg_' + s, s * 3.4, 8, -1)
+  box('plume', s * 3.4, 5.5, -1, 4, 5, 5)
+  box('brass', s * 3.4, 2.5, -1.5, 4, 2, 5)
+  for (const i of [-1, 0, 1]) box('beak', s * 3.4 + i * 1.6, 1.5, -4.5, 1, 3, 2)
+ }
+}
+
+{
+ const {bone, box, beam} = creature('balloon_scout', {
+  story: 'A small survey machine hangs below a striped balloon. It counts crystals and never agrees with the map.',
+  role: 'Creature', health: 30, collision: {width: 1.4, height: 4}, yaw: .5, pitch: .1, floats: true
+ })
+ bone('heart', 0, 22, 0, 'root')
+ box('shell', 0, 17, 0, 16, 12, 11)
+ box('screen', 0, 17, -5.6, 13, 9, 2)
+ box('brass', 0, 23.5, 0, 12, 2, 8)
+ box('brass', 0, 10.5, 0, 12, 2, 8)
+ for (const s of sides) {
+  box('brass', s * 8.2, 17, 0, 3, 6, 6)
+  for (const e of sides) box('brass', s * 6.5, 25, e * 3, 3, 4, 3)
+  for (const y of [12, 22]) box('brass', s * 7.2, y, -5.8, 3, 3, 2)
+ }
+ box('iron', 0, 25, 0, 5, 3, 5)
+ box('ice', 6.8, 28.5, 3, 2, 7, 2, {roll: -16})
+ box('ice', 8.4, 26.5, 3, 2, 4, 2, {roll: -40})
+
+ bone('balloon', 0, 27, 0)
+ box('iron', 0, 29.5, 0, 4, 5, 4)
+ box('brass', 0, 32.5, 0, 6, 2, 6)
+ box('lamp', 0, 34.5, 0, 4, 3, 4)
+ for (const s of sides) for (const e of sides) beam('strap', [s * 6.5, 27.2, e * 3], [s * 11, 46, e * 6], 1, 1)
+ const layers = [[8, 4], [14, 4], [20, 4], [26, 5], [28, 6], [26, 4], [20, 3], [12, 2]]
+ let y = 37
+ layers.forEach(([w, h], i) => {
+  const slim = 2 * Math.round(w * .3), mid = 2 * Math.round(w * .42)
+  for (const [a, b] of [[w, slim], [slim, w], [mid, mid]]) box('gore:' + i, 0, y + h / 2, 0, a, h, b)
+  y += h
+ })
+ box('brass', 0, y + .5, 0, 4, 2, 4)
+
+ for (const s of sides) {
+  bone('arm_' + s, s * 10, 18, 0)
+  box('iron', s * 11.5, 18, 0, 4, 3, 3)
+  box('iron', s * 13, 15.5, 0, 3, 4, 3)
+  box('brass', s * 13.5, 11.5, 0, 6, 5, 6)
+  box('ice', s * 13.5, 7, 0, 3, 5, 3)
+  box('ice', s * 15, 7.6, 1, 2, 3, 2, {roll: -s * 18})
+  bone('leg_' + s, s * 3.8, 10, 0)
+  box('tooth', s * 3.8, 7.5, 0, 5, 4, 5)
+  box('brass', s * 3.8, 4.5, -.5, 4, 3, 5)
+ }
+}
+
+{
+ const {bone, box, curve, lantern} = creature('antler_wisp', {
+  story: 'A spirit in a borrowed hood leads lost sleds home. Four snowballs circle it and fall asleep when it stops.',
+  role: 'Creature', health: 20, collision: {width: 1, height: 2.1}, yaw: .42, pitch: .16, floats: true
+ })
+ bone('heart', 0, 20, 0, 'root')
+ box('coat', 0, 20, .5, 14, 12, 12)
+ box('coat', 0, 26.5, .5, 11, 3, 10)
+ box('coat', 0, 20, 7, 10, 9, 3)
+ box('visage', 0, 20, -6, 10, 10, 2)
+ for (const [x, y, w, h] of [[0, 26, 8, 3], [0, 14, 8, 3], [-6, 20, 3, 8], [6, 20, 3, 8], [-5, 24.5, 4, 4], [5, 24.5, 4, 4], [-5, 15.5, 4, 4], [5, 15.5, 4, 4]]) box('ruff', x, y, -6.5, w, h, 4)
+ box('coat', 0, 12.5, .5, 9, 5, 8)
+ box('brass', 0, 10, .5, 7, 2, 6)
+ bone('wick', 0, 9, .5)
+ box('ruff', 0, 7, .5, 5, 5, 5)
+ box('ruff', 0, 3.5, .5, 3, 4, 3)
+ for (const s of sides) {
+  bone('antler_' + s, s * 4, 27, 1)
+  curve('antler', [[s * 4, 27, 1], [s * 7, 31, 1], [s * 12, 32.5, 1], [s * 14, 37, 1], [s * 13.5, 41, 1]], [3, 3, 3, 2])
+  curve('antler', [[s * 8, 31, 1], [s * 8.5, 36, 1], [s * 7.5, 40, 1]], [2, 2])
+ }
+ bone('arm', 5.5, 13, -2)
+ box('coat', 7.2, 11.5, -3, 4, 6, 4, {roll: 24})
+ box('iron', 8.8, 8.5, -4.5, 2, 3, 4)
+ lantern('lantern', 8.8, 8, -6, 'arm', 5, 'aurora')
+ for (const [i, [x, y]] of [[-14, 25], [14, 25], [14, 14.5], [-14, 14.5]].entries()) {
+  const z = .5
+  bone('puff_' + i, x, y, z, 'root')
+  box('snow', x, y, z, 5, 4, 4)
+  box('snow', x, y, z, 4, 5, 4)
+  box('snow', x, y, z, 4, 4, 5)
+ }
+}
+
+{
+ const {bone, box} = creature('pathfinder_penguin', {
+  story: 'A penguin in an orange parka cuts steps for everyone behind it. It has never been lost, only early.',
+  role: 'Creature', health: 24, collision: {width: 1, height: 2.6}, yaw: -.36, pitch: .16
+ })
+ bone('heart', 0, 7, 0, 'root')
+ box('fluff', 0, 9, 0, 22, 4, 17)
+ box('coat', 0, 14, 0, 21, 8, 16)
+ box('coat', 0, 20.5, 0, 18, 7, 14)
+ box('fluff', 0, 14.5, -8, 4, 15, 2)
+ box('brass', 0, 18, -9, 2, 2, 1)
+ for (const s of sides) {
+  box('pouch', s * 6, 13.5, -8.2, 5, 5, 2)
+  box('hem', s * 6, 16, -8.4, 6, 1, 2)
+  box('strap', s * 6, 20.5, -7.2, 3, 8, 1)
+  box('buckle', s * 6, 20, -7.8, 3, 3, 1)
+  box('fluff', s * 4.6, 22.5, -8, 4, 8, 3, {roll: -s * 32})
+ }
+ box('fluff', 0, 25, 1, 22, 5, 16)
+ box('pelt', 0, 23, -7.2, 6, 5, 1)
+ box('pouch', 0, 17, 10, 14, 13, 6)
+ box('hem', 0, 23.5, 10, 15, 2, 7)
+ box('buckle', 0, 17, 13.2, 4, 4, 1)
+ box('roll:x', 0, 27.3, 11.5, 18, 6, 6)
+ for (const s of sides) box('webbing', s * 5, 27.3, 11.5, 2, 7, 7)
+
+ bone('head', 0, 27, 0)
+ box('down_black', 0, 34, 0, 17, 14, 14)
+ box('down_black', 0, 42, 0, 14, 3, 12)
+ for (const s of sides) box('eye', s * 5, 34, -7, 3, 5, 2)
+ box('bill', 0, 32.5, -8.5, 7, 3, 5)
+ box('bill', 0, 30.5, -8, 5, 2, 4)
+ box('webbing', 0, 40.5, 0, 18, 4, 15)
+ for (const s of sides) box('goggle', s * 4.6, 41, -8.3, 9, 7, 4)
+ box('brass', 0, 41, -9.4, 2, 3, 2)
+
+ for (const s of sides) {
+  bone('arm_' + s, s * 10, 22.5, 0)
+  box('coat', s * 12.4, 18, 0, 5, 11, 8, {roll: s * 14})
+  box('fluff', s * 14, 12, -.5, 6, 3, 9, {roll: s * 14})
+  box('pelt', s * 15.4, 8.5, -2.5, 5, 5, 8)
+  bone('leg_' + s, s * 5, 6, 0, 'root')
+  box('pelt', s * 5, 4.5, .5, 5, 4, 5)
+  box('boot', s * 5, 1.5, -2, 8, 3, 11)
+  for (const i of [-1, 0, 1]) box('tooth', s * 5 + i * 2.6, 1, -8, 2, 2, 3)
+ }
+ bone('pick', -18, 9, -5, 'arm_-1')
+ box('wood', -18, 16.5, -5, 2, 33, 2)
+ box('webbing', -18, 9, -5, 3, 5, 3)
+ box('brass', -18, 1.5, -5, 3, 3, 3)
+ box('brass', -18, 31, -5, 4, 4, 4)
+ box('ice', -18.5, 34, -5, 8, 4, 3)
+ box('ice', -24.5, 32.9, -5, 6, 3, 3, {roll: 22})
+ box('ice', -28, 30.6, -5, 4, 2, 2, {roll: 46})
+ box('ice', -13.4, 33.6, -5, 3, 3, 2, {roll: -14})
+}
+
+{
+ const {bone, box} = creature('pack_husky', {
+  story: 'A husky carries the tea, the stove and every spare sock. It counts the party at each stop and howls when someone is missing.',
+  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.9}, yaw: .74, pitch: .2, runs: true
+ })
+ bone('heart', 0, 9, 8, 'root')
+ box('pelt', 0, 16, 2, 11, 12, 22)
+ box('white', 0, 10.5, 2, 9, 2, 20)
+ box('white', 0, 15.5, -9.5, 12, 12, 6)
+ box('white', 0, 20, -12, 9, 8, 4, {pitch: 18})
+ for (const s of sides) {
+  box('pelt', s * 4.8, 15, 9, 4, 10, 9)
+  box('pelt', s * 7, 10.5, 9, 1, 8, 8)
+  box('white', s * 7, 10.5, -8, 1, 8, 7)
+ }
+ box('pelt', 0, 23, -9, 10, 8, 8, {pitch: -26})
+ box('webbing', 0, 16, -4, 13, 14, 4)
+ box('webbing', 0, 14.5, -11, 13, 3, 5)
+ box('buckle', 0, 14.5, -13.8, 5, 5, 1)
+ for (const s of sides) {
+  box('webbing', s * 6.2, 18, -8, 1, 3, 8, {pitch: 18})
+  box('buckle', s * 6.8, 18, -4, 1, 5, 5)
+  box('pouch', s * 8.8, 15, 4, 5, 9, 10)
+  box('hem', s * 8.8, 19.5, 4, 6, 2, 11)
+  box('buckle', s * 11.6, 15.5, 4, 1, 4, 4)
+ }
+ box('blanket', 0, 22, 4, 13, 2, 12)
+ box('roll:x', 0, 26, 4, 18, 7, 7)
+ for (const s of sides) box('webbing', s * 5, 26, 4, 2, 8, 8)
+
+ bone('head', 0, 26, -12)
+ box('mask', 0, 30, -16, 13, 11, 10)
+ for (const s of sides) {
+  box('white', s * 6.2, 27, -14, 3, 7, 6)
+  box('eye', s * 3.6, 30.5, -21, 3, 3, 1)
+  box('pelt', s * 4.4, 37, -14.5, 5, 4, 3, {roll: -s * 6})
+  box('pelt', s * 4.9, 39.8, -14.5, 3, 3, 2, {roll: -s * 6})
+  box('pelt', s * 5.2, 41.6, -14.5, 1, 2, 2, {roll: -s * 6})
+  box('blush', s * 4.4, 37.2, -16, 3, 3, 1, {roll: -s * 6})
+ }
+ box('white', 0, 28, -24, 6, 4, 7)
+ box('beak', 0, 29.6, -27.4, 4, 2, 2)
+ bone('jaw', 0, 25.8, -20.5, 'head')
+ box('white', 0, 24.8, -23, 5, 2, 6)
+ bone('tongue', 0, 26, -24, 'jaw')
+ box('blush', 0, 25.4, -27.5, 3, 1, 5, {pitch: -24})
+
+ let y = 20, z = 13
+ for (const [i, [pitch, w, d]] of [[42, 5, 6], [72, 6, 6], [108, 7, 6], [148, 6, 5], [186, 4, 4]].entries()) {
+  const a = pitch * Math.PI / 180
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box(i < 2 ? 'pelt' : 'white', 0, y + Math.sin(a) * d / 2, z + Math.cos(a) * d / 2, w, w, d, {pitch: -pitch})
+  y += Math.sin(a) * d
+  z += Math.cos(a) * d
+ }
+ for (const s of sides) for (const [name, at] of [['front', -8], ['rear', 9]]) {
+  bone('leg_' + name + '_' + s, s * 3.6, 7, at, 'root')
+  box('stocking', s * 3.6, 5, at, 5, 6, 5)
+  box('white', s * 3.6, 1.5, at - 1, 6, 3, 7)
+  for (const i of [-1, 0, 1]) box('tooth', s * 3.6 + i * 1.9, 1, at - 5, 1, 2, 1)
+ }
+}
+
+{
+ const {bone, box} = creature('scarf_seal', {
+  story: 'A spotted seal guards the breathing hole beside the camp. Someone knitted it a scarf and it has been proud ever since.',
+  role: 'Creature', health: 20, collision: {width: 1.4, height: 1.6}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 5, 4, 'root')
+ box('seal', 0, 8, -2, 20, 14, 14)
+ box('seal', 0, 7, 9, 18, 12, 10)
+ box('sealskin', 0, 1.5, 3, 16, 3, 22)
+ box('scarf', 0, 15.5, -4, 21, 5, 17)
+ box('scarf', -4, 13.5, -12.5, 8, 6, 3)
+ bone('scarf_0', -4, 11, -14.3)
+ box('sash:2', -4, 6, -14.3, 8, 10, 0)
+
+ bone('rump', 0, 6, 14)
+ box('seal', 0, 5.5, 17.5, 13, 9, 9)
+ box('sealskin', 0, 4, 24, 8, 6, 6)
+ bone('fluke', 0, 3, 27, 'rump')
+ for (const s of sides) {
+  box('sealskin', s * 4.4, 3, 31, 6, 2, 9, {yaw: s * 24})
+  for (const i of [-1, 0, 1]) box('sealskin', s * (6.6 + i * 1.8), 3, 35.8 - i * .8, 1, 1, 3, {yaw: s * 24})
+ }
+
+ bone('head', 0, 18, -5)
+ box('sealskin', 0, 24, -7, 18, 12, 15)
+ box('sealskin', 0, 30.5, -6, 14, 2, 11)
+ for (const s of sides) {
+  box('orb', s * 5.6, 25, -14, 4, 5, 2)
+  box('tooth', s * 2.4, 20.8, -15.6, 5, 5, 4)
+  box('seal', s * 4.8, 29.6, -13.2, 3, 1, 2)
+ }
+ box('beak', 0, 23.6, -17, 4, 2, 2)
+ box('sealskin', 0, 18.6, -13.5, 7, 3, 5)
+ for (const s of sides) {
+  bone('flipper_' + s, s * 10, 4, -5)
+  box('sealskin', s * 13.5, 2.8, -8, 10, 3, 8, {yaw: s * 22, roll: -s * 8})
+  for (const i of [-1, 0, 1]) box('tooth', s * (18.8 + i * .9), 1.6, -10.2 + i * 2.4, 3, 2, 2, {yaw: s * 22})
+ }
+}
+
+addBlocks(products)

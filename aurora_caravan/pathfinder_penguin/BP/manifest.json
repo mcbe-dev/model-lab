@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pathfinder Penguin BP",
+    "description": "Aurora Caravan: Pathfinder Penguin",
+    "uuid": "5cf5470e-22f7-4f00-8955-447a898e39a9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d3bb9295-3f7e-4f19-856d-628be7628132",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6ea32134-132c-4024-8a00-44e920efc546",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

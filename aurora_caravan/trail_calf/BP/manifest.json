@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trail Calf BP",
+    "description": "Aurora Caravan: Trail Calf",
+    "uuid": "72e85431-20cb-46ee-8a9d-3e4d16b93dfb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "47bbd322-8250-44b7-81f9-4dd29fc35ae7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "92fbbb81-1685-4638-8e5e-0c5c1f4af799",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

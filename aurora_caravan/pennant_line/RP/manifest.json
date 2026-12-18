@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pennant Line RP",
+    "description": "Aurora Caravan: Pennant Line",
+    "uuid": "808f2228-39a6-44a1-8cc2-0cffff0a503a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1247b35b-3366-4ae0-8be2-4b7f7c363e9b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

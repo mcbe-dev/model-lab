@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Balloon Scout BP",
+    "description": "Aurora Caravan: Balloon Scout",
+    "uuid": "96e843b2-33de-40f7-84f8-33f4bd919fe7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b895e70b-ce7b-43b2-83b1-cd9edbbc1a99",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ea6f3488-f2ca-43ed-864e-7a9821381480",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

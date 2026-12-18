@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pack_husky",
+      "geometry": {
+        "default": "geometry.modelling.pack_husky"
+      },
+      "textures": {
+        "default": "textures/entity/pack_husky",
+        "dim1": "textures/entity/pack_husky_dim1",
+        "dim2": "textures/entity/pack_husky_dim2",
+        "dim3": "textures/entity/pack_husky_dim3",
+        "dim4": "textures/entity/pack_husky_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pack_husky.idle",
+        "walk": "animation.modelling.pack_husky.walk",
+        "run": "animation.modelling.pack_husky.run",
+        "howl": "animation.modelling.pack_husky.howl",
+        "hit": "animation.modelling.pack_husky.hit",
+        "death": "animation.modelling.pack_husky.death",
+        "state": "controller.animation.modelling.pack_husky"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pack_husky"
+      ],
+      "spawn_egg": {
+        "base_color": "#4e5260",
+        "overlay_color": "#faf4ea"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Fissure BP",
+    "description": "Aurora Caravan: Glacier Fissure",
+    "uuid": "9cf9e5e3-3ad7-488f-815c-7ca85d7eade1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ded46990-9814-4ab6-86ac-6c9ddcbf71bc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9134433c-4734-4e19-8e1a-cb9e4dd23cc9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

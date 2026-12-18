@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Summit Mammoth RP",
+    "description": "Aurora Caravan: Summit Mammoth",
+    "uuid": "5bb0a54f-c994-44ed-8ac1-078bd0579870",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4cab4a08-774a-4f5f-8623-359fef73af33",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

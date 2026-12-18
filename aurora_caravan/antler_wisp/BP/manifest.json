@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Antler Wisp BP",
+    "description": "Aurora Caravan: Antler Wisp",
+    "uuid": "f9ad0a85-4475-4d57-8d05-14011d123cb6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ebf7ef48-1527-47b5-86e2-8c56dade28d1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "11fc20d6-0b8a-48c5-8e62-137cef479b4d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

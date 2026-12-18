@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Post BP",
+    "description": "Aurora Caravan: Camp Post",
+    "uuid": "7655f291-3027-41ca-8aa7-16cc63b6233b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "614f0b59-0783-4da3-86a1-70464289aa3e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9bd0f130-5a78-424d-8d3b-a09d16e96d6b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

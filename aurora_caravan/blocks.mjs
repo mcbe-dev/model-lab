@@ -1,0 +1,79 @@
+import {product, sides} from './kit.mjs'
+
+const cube = {origin: [-8, 0, -8], size: [16, 16, 16]}
+
+export function addBlocks(products) {
+ const block = (id, options) => {
+  const kit = product(products, id, {role: 'Block', yaw: .62, pitch: .36, light: 0, solid: cube, ...options})
+  kit.bone('block', 0, 0, 0, null)
+  return kit
+ }
+ function chest(box, top) {
+  box('crate', 0, top / 2, 0, 14, top, 14)
+  for (const s of sides) for (const e of sides) {
+   box('wood', s * 6.5, top / 2, e * 6.5, 3, top, 3)
+   for (const y of [1.5, top - 1.5]) box('brass', s * 6.6, y, e * 6.6, 3, 3, 3)
+  }
+  box('webbing', 0, top / 2, 0, 4, top, 15)
+  box('buckle', 0, top * .6, -7.8, 5, 5, 1)
+  box('buckle', 0, top * .6, 7.8, 5, 5, 1)
+ }
+
+ {
+  const {box} = block('supply_crate', {story: 'A strapped crate of rope, biscuits and lamp oil. Snow settles on the lid whenever the caravan rests.'})
+  chest(box, 14)
+  box('snow', 0, 15, 0, 16, 2, 16)
+  box('webbing', 0, 15.4, 0, 4, 2, 16)
+  for (const [x, z, w, h] of [[-5, -7.6, 5, 2], [5.5, -7.6, 4, 3], [-6, 7.6, 4, 3], [4.5, 7.6, 6, 2]]) box('snow', x, 14 - h / 2, z, w, h, 1)
+  for (const [x, z, d, h] of [[-7.6, -3, 5, 3], [-7.6, 4, 4, 2], [7.6, -4, 4, 2], [7.6, 3, 6, 3]]) box('snow', x, 14 - h / 2, z, 1, h, d)
+ }
+ {
+  const {box} = block('crystal_crate', {story: 'Crystals cut from the aurora fissure travel in an open crate. They hum louder toward the north.', light: 10, solid: {origin: [-7, 0, -7], size: [14, 16, 14]}})
+  chest(box, 11)
+  box('snow', 0, 11.5, 0, 15, 2, 15)
+  for (const [x, z, w, h, pitch, roll] of [[0, 0, 5, 14, 0, 0], [-4, -2, 4, 9, -10, 18], [4, -1, 4, 10, -6, -18], [1, -4, 3, 7, -22, -6], [-2, 4, 3, 8, 20, 8], [4, 4, 3, 6, 20, -22]]) {
+   const turn = {pitch, roll, pivot: [x, 11, z]}
+   box('crystal', x, 11 + h / 2, z, w, h, w, turn)
+   box('crystal', x, 12 + h, z, w - 2, 2, w - 2, turn)
+  }
+ }
+ {
+  const {box} = block('camp_post', {story: 'A tarred post marks the safe edge of the ice. Two brass rings take the rope.', solid: {origin: [-3, 0, -3], size: [6, 16, 6]}})
+  box('pole', 0, 8, 0, 6, 16, 6)
+  for (const y of [3, 12]) {
+   box('brass', 0, y, 0, 7, 2, 7)
+   box('brass', 0, y + 1, -3.8, 3, 2, 2)
+  }
+ }
+ {
+  const {box, beam} = block('pennant_line', {story: 'Three orange pennants on a rope. A crew hangs one for every night spent on the ice.', solid: false, pick: {origin: [-8, 2, -2], size: [16, 14, 4]}, cutout: true})
+  for (const [a, b] of [[[-8, 14], [-3, 12.4]], [[-3, 12.4], [3, 12.4]], [[3, 12.4], [8, 14]]]) beam('rope', [...a, 0], [...b, 0], 1, 1)
+  for (const [x, y, roll] of [[-5.4, 13, 10], [0, 12.2, 0], [5.4, 13, -10]]) {
+   box('pennant', x, y - 4, 0, 5, 8, 0, {roll, pivot: [x, y, 0]})
+   box('brass', x, y, 0, 2, 2, 2)
+  }
+ }
+ {
+  const {box} = block('glacier_ice', {story: 'Old blue ice under a cap of fresh snow. It lines the rim of the camp.'})
+  box('glacier', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('trail_ice', {story: 'Ice polished by sled runners and wide feet. The wind leaves a little snow in the corners.'})
+  box('polished', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('glacier_fissure', {story: 'Light from below leaks through a crack in the glacier. The caravan steers by it at night.', light: 7})
+  box('fissure', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('camp_lantern', {story: 'An oil lantern with a snow cap. One burns at every tent until the last traveller is back.', light: 14, solid: {origin: [-5, 0, -5], size: [10, 15, 10]}})
+  box('iron', 0, 1, 0, 10, 2, 10)
+  box('lamp', 0, 6, 0, 6, 8, 6)
+  for (const s of sides) for (const e of sides) box('iron', s * 3.5, 6, e * 3.5, 2, 8, 2)
+  box('iron', 0, 11, 0, 10, 2, 10)
+  box('snow', 0, 12.4, 0, 8, 1, 8)
+  box('iron', 0, 13, 0, 5, 2, 5)
+  for (const s of sides) box('brass', s * 2.5, 15, 0, 1, 3, 1)
+  box('brass', 0, 16.8, 0, 6, 1, 1)
+ }
+}

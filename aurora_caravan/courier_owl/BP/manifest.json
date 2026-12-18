@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Owl BP",
+    "description": "Aurora Caravan: Courier Owl",
+    "uuid": "44d794e8-6b5a-4a24-87f4-505b057db4c5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3b837fb1-5f3a-4011-8fb7-27393d3a8e81",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b7e04475-9aee-43bb-8900-7a11c0d9b0c5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

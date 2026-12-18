@@ -1,0 +1,401 @@
+import {PNG} from 'pngjs'
+
+const ramp = hexes => hexes.split(' ')
+export const ramps = {
+ fur: ramp('85766f a08f85 baa99c d0c1b2 e2d5c6 f0e6d8 faf4ea'),
+ hide: ramp('2a2932 35343f 42404c 504d5a 605c69'),
+ cloth: ramp('8c3210 b4460e d65c14 ea7420 f68f38 ffb064'),
+ strap: ramp('171a22 21252f 2d323e 3c424f 505766'),
+ brass: ramp('7c4a16 a86c1e d0942e ecb848 fcdc84'),
+ wood: ramp('2c1f1b 3f2c25 553c30 6c4f3c 866650'),
+ mint: ramp('4c8a82 6aaa9e 8cc6b8 b0dfd0 d2f0e4'),
+ snow: ramp('9cc4cc bcd8de d8e9ec ecf5f6 fbfeff'),
+ ice: ramp('3c9c9e 5ab8b6 7cd0c8 a2e4da c8f5ee ecfdfa'),
+ glacier: ramp('347f86 45959a 58a9ac 70bcbc 8ccfcc'),
+ glow: ramp('14b48c 2edcae 66f2cc a6ffe6 eafff9'),
+ lamp: ramp('d8882a f4b44a fed97a fff0b2 fffde4'),
+ lens: ramp('49b0a4 79d4c4 a9eedd dcfbf3'),
+ black: ramp('11141c 191e29 232a37 313a49 424d5e'),
+ pelt: ramp('2b2d38 3b3e4b 4e5260 646978 7e8493'),
+ blush: ramp('b0566a d4748a ec98a8 f8bcc4'),
+ antler: ramp('a2988f c0b5aa dad0c4 efe8dc fbf8f0'),
+ ruff: ramp('a87a3c cfa054 eac67c f8e2a8 fff4d2')
+}
+const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(n)))
+const tone = (name, n) => ramps[name][clamp(n, ramps[name].length - 1)]
+function noise(x, y, seed = 0) {
+ const n = Math.sin(x * 12.9898 + y * 78.233 + seed * 37.719) * 43758.5453
+ return n - Math.floor(n)
+}
+function cluster({x, y, W, H, side}, seed = 0) {
+ const row = Math.floor((y + seed) / 2)
+ return noise(Math.floor((x + row % 2) / 2), row, W * .37 + H * .19 + side + seed)
+}
+const border = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+
+function solid(name, middle, {contrast = 1, rim = 1} = {}) {
+ return f => {
+  const {x, y, W, H, side} = f, n = cluster(f)
+  let level = middle + (n > .76 ? contrast : n < .24 ? -contrast : 0)
+  if (side < 4 && y === 0 && H > 1) level += rim
+  if (side < 4 && y === H - 1 && H > 2) level -= rim
+  if (side === 4 && W > 3 && (x === 0 || y === H - 1)) level += rim
+  if (side === 5) level -= 1
+  return tone(name, level)
+ }
+}
+function strands(name, middle, seed = 0) {
+ return f => {
+  const {x, y, W, H, side} = f
+  if (side > 3) return tone(name, middle + (side === 4 ? 1 : -2) + (cluster(f, seed) > .6 ? 1 : 0) - (noise(x, y, seed) > .76 ? 1 : 0))
+  const shift = Math.floor(noise(x, side, seed + 3) * 4), streak = noise(x, Math.floor((y + shift) / 4), seed + W)
+  let level = middle + (streak > .66 ? 1 : streak < .26 ? -1 : 0)
+  if (y === 0) level += 1
+  if (H > 5 && y >= H - 1 - shift % 2) level -= 2
+  else if (H > 5 && y > H * .72) level -= 1
+  if (W > 2 && W < 8 && x === W - 1) level -= 1
+  return tone(name, level)
+ }
+}
+const flake = `
+...#.#...
+....#....
+.#..#..#.
+#.#.#.#.#
+...###...
+#.#.#.#.#
+.#..#..#.
+....#....
+...#.#...
+
+..#..
+#.#.#
+.###.
+#.#.#
+..#..
+
+.#.
+###
+.#.
+`.trim().split('\n\n').map(art => art.split('\n'))
+export function snowflake(W, H, margin = 1) {
+ const art = flake.find(rows => rows[0].length % 2 === W % 2 && rows[0].length + 2 * margin <= W && rows.length + 2 * margin <= H) ??
+  flake.find(rows => rows[0].length + 2 * margin <= W && rows.length + 2 * margin <= H)
+ if (!art) return () => false
+ const left = Math.floor((W - art[0].length) / 2), top = Math.floor((H - art.length) / 2)
+ return (x, y) => art[y - top]?.[x - left] === '#'
+}
+
+const orange = solid('cloth', 3)
+const styles = {
+ fur: (f, seed) => strands('fur', 4, Number(seed) * 11)(f),
+ mane(f) {
+  const {x, y, H, side} = f
+  if (side !== 4) return strands('fur', 3)(f)
+  const tip = H - 1 - Math.floor(noise(x, 5) * 3), streak = noise(x, Math.floor(y / 4), 9)
+  return tone('fur', y >= tip ? 1 : (y > H * .6 ? 3 : 4) + (streak > .66 ? 1 : streak < .3 ? -1 : 0))
+ },
+ plume(f) {
+  if (f.side !== 5 && noise(Math.floor(f.x / 2), f.y, 8) > .87) return tone('mint', 2 + f.x % 2)
+  return strands('fur', 5, 2)(f)
+ },
+ feather(f) {
+  const n = cluster(f, 4)
+  if (f.side > 3 && n > .72) return tone('mint', 2 + (f.x + f.y) % 2)
+  if (f.side > 3 && (f.x === 0 || f.y === 0)) return tone('fur', 3)
+  return tone('fur', (f.side > 3 ? 5 : 3) + (n < .3 ? -1 : 0) + (f.y % 4 === 3 ? -1 : 0))
+ },
+ down: strands('fur', 5, 4),
+ fluff: f => tone('fur', (f.side === 5 ? 3 : 5) + (cluster(f, 2) > .55 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 2 : 0) - (noise(f.x, f.y) > .82 ? 1 : 0)),
+ white: strands('fur', 5, 7),
+ hide: solid('hide', 2),
+ tooth: solid('fur', 5),
+ antler: solid('antler', 3),
+ ruff: f => tone('ruff', 3 + (cluster(f, 1) > .6 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 2 : 0) - (f.side === 5 ? 2 : 0) - (noise(f.x, f.y, 4) > .84 ? 1 : 0)),
+ iron: solid('strap', 1),
+ pole: f => tone('strap', 1 + (noise(f.x, Math.floor(f.y / 5), f.side) > .6 ? 1 : 0) + (f.x === 0 ? 1 : 0) - (f.side === 5 ? 1 : 0) + (f.side === 4 && border(f) === 1 ? 1 : 0)),
+ strap(f) {
+  const {x, y, W, H} = f
+  const stitched = Math.min(W, H) > 2 && (W > H ? (y === 0 || y === H - 1) && x % 3 : (x === 0 || x === W - 1) && y % 3)
+  return tone('strap', (stitched ? 3 : 1) + (cluster(f) > .7 ? 1 : 0))
+ },
+ brass(f) {
+  const n = cluster(f)
+  return tone('brass', 2 + (f.side < 4 && f.y === 0 || f.side === 4 ? 1 : 0) + (n > .7 ? 1 : n < .2 ? -1 : 0) - (f.side < 4 && f.y === f.H - 1 || f.side === 5 ? 1 : 0))
+ },
+ buckle(f) {
+  const edge = border(f), small = Math.min(f.W, f.H)
+  if (small < 3) return orange(f)
+  if (edge === 0) return tone('cloth', f.y === 0 || f.x === 0 ? 5 : 2)
+  if (edge === 1 && small > 4) return tone('strap', 1)
+  return tone('mint', f.x + f.y < small - 1 ? 4 : 2)
+ },
+ coat(f) {
+  const n = cluster(f, 3)
+  if (f.side < 4 && f.H > 6 && f.y === Math.floor(f.H / 2) && f.x % 3) return tone('cloth', 2)
+  return n > .93 ? tone('cloth', 5) : orange(f)
+ },
+ hem: solid('cloth', 4),
+ webbing(f) {
+  const {x, y, W, H} = f, [across, span, along] = W > H ? [y, H, x] : [x, W, y]
+  if (span > 3 && (across === 0 || across === span - 1)) return tone('cloth', 1 + (along % 4 === 0 ? 1 : 0))
+  return tone('cloth', 3 + (cluster(f) > .68 ? 1 : 0) - (f.side === 5 || cluster(f, 5) < .2 ? 1 : 0))
+ },
+ pouch(f) {
+  if (f.side < 4 && f.W > 4 && border(f) === 0) return tone('cloth', f.y === 0 ? 3 : 1)
+  return solid('cloth', 2)(f)
+ },
+ tent(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4 && W > 10 && (x === 1 || x === W - 2) && H > 4) return tone('cloth', y % 3 ? 4 : 2)
+  if (side < 4 && y === H - 2 && H > 4 && x % 3) return tone('cloth', 1)
+  return orange(f)
+ },
+ roof(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return orange(f)
+  const chunk = noise(Math.floor(x / 3), Math.floor(y / 3), 6) * .6 + noise(Math.floor(x / 2), Math.floor(y / 2), 2) * .4
+  if (border(f) < 2) return orange(f)
+  return chunk > .56 ? tone(chunk > .72 ? 'snow' : 'mint', 3 + (noise(x, y) > .6 ? 1 : 0)) : tone('cloth', 3 + (chunk > .4 ? 1 : 0) - (y % 8 === 7 ? 1 : 0))
+ },
+ blanket(f) {
+  const edge = border(f)
+  if (edge === 1 && Math.min(f.W, f.H) > 5) return tone('fur', 4 + (f.x + f.y) % 2)
+  return orange(f)
+ },
+ patch(f) {
+  if (f.side < 4 && snowflake(f.W, f.H)(f.x, f.y)) return tone('fur', f.y < f.H / 2 ? 6 : 5)
+  return styles.pouch(f)
+ },
+ scarf(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4 && H > 3 && (y === 0 || y === H - 1)) return tone('cloth', y ? 1 : 5)
+  const cx = x % 6 - 2, cy = y - Math.floor(H / 2)
+  if (side < 4 && W > 6 && Math.abs(cx) + Math.abs(cy) < 2 && x - cx < W - 1) return tone('fur', cx || cy ? 5 : 6)
+  return orange(f)
+ },
+ wood(f) {
+  const n = noise(f.x, Math.floor(f.y / 4), f.side + 5)
+  return tone('wood', 2 + (n > .7 ? 1 : n < .25 ? -1 : 0) + (f.side === 4 ? 1 : 0))
+ },
+ plank(f) {
+  const {x, y, side} = f, n = noise(Math.floor(x / 4), y, side)
+  return tone('wood', 2 + (n > .65 ? 1 : n < .25 ? -1 : 0) + (side === 4 || side < 4 && y === 0 ? 1 : 0) - (x % 9 === 8 ? 1 : 0))
+ },
+ crate(f) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (edge === 0) return tone('wood', side === 4 || y === 0 ? 4 : 1)
+  if (edge === 1) return tone('wood', 3)
+  if ((side > 3 ? x : y) % 4 === 1) return tone('wood', 0)
+  const n = noise(Math.floor(x / 4), y, side + W)
+  return tone('wood', 2 + (n > .6 ? 1 : n < .2 ? -1 : 0))
+ },
+ roll(f, axis) {
+  const {x, y, W, H, side} = f, end = axis === 'z' ? side === 1 || side === 3 : side === 0 || side === 2
+  if (end) {
+   const ring = border(f)
+   return tone('mint', ring % 2 ? 1 : 3 + (x === ring ? 1 : 0))
+  }
+  const n = cluster(f)
+  const across = axis === 'z' && side > 3 || axis === 'x' && side < 4 ? y : x
+  return tone('mint', 2 + (n > .6 ? 1 : 0) + (side === 4 ? 1 : 0) - (across % 5 === 4 ? 1 : 0) - (side === 5 ? 1 : 0))
+ },
+ flag: (f, index) => {
+  if (f.side !== 0 && f.side !== 2) return
+  const along = Number(index) * 6 + (f.side === 2 ? f.x : f.W - 1 - f.x)
+  const half = 6 - along * .24 - (along % 6 === 5 ? .5 : 0)
+  if (Math.abs(f.y + .5 - f.H / 2) > half) return
+  return tone('cloth', 3 + (f.y < f.H / 2 - half + 1 ? 1 : 0) + (noise(Math.floor(along / 2), Math.floor(f.y / 2)) > .7 ? 1 : 0) - (f.y + .5 - f.H / 2 > half - 1.2 ? 1 : 0))
+ },
+ pennant(f) {
+  if (f.side !== 1 && f.side !== 3) return
+  if (Math.abs(f.x + .5 - f.W / 2) > (f.H - f.y) * .34) return
+  return tone('cloth', f.y === 0 ? 5 : 3 + (noise(f.x, f.y) > .6 ? 1 : 0))
+ },
+ sash(f, index) {
+  const {x, y, W, H, side} = f, last = index !== '0'
+  if (side !== 1 && side !== 3) return
+  if (last && y >= H - 2) return x % 2 ? undefined : tone('cloth', 4)
+  if (index === '2' && snowflake(W, H - 2, 0)(x, y)) return tone('fur', 6)
+  if (x === 0 || x === W - 1) return tone('cloth', x ? 1 : 5)
+  if (index !== '2' && (y + 1) % 4 === 0) return tone('fur', 5)
+  return tone('cloth', 3 + (cluster(f) > .6 ? 1 : 0))
+ },
+ rope: f => tone('ruff', 1 + (f.x + f.y) % 2),
+ gloom: solid('black', 1),
+ beak: solid('black', 2),
+ down_black: solid('black', 1),
+ bill: solid('cloth', 4),
+ boot: solid('cloth', 4),
+ blush: solid('blush', 2),
+ pelt: strands('pelt', 2, 3),
+ stocking: f => f.side < 4 && f.y + noise(f.x, f.side) * 2 > f.H * .4 || f.side === 5 ? styles.white({...f, y: 2}) : styles.pelt(f),
+ mask(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return styles.pelt(f)
+  if (side === 5) return styles.white(f)
+  const X = Math.abs(x + .5 - W / 2)
+  const white = side === 1 ? y > 3 && X > 1 || y > 6 || y === 3 && X > 2 && X < 5 : side !== 3 && y > H * .55 + noise(x, 1) * 2
+  return white ? styles.white(f) : styles.pelt(f)
+ },
+ sealskin: f => tone('fur', 5 + (cluster(f) > .74 ? 1 : 0) - (f.side === 5 ? 2 : 0) - (f.side < 4 && f.y === f.H - 1 && f.H > 2 ? 2 : 0) - (f.side < 4 && f.y > f.H * .7 && f.H > 5 ? 1 : 0) - (noise(f.x, f.y, 6) > .88 ? 1 : 0)),
+ seal(f) {
+  const n = cluster(f, 9)
+  if (f.side !== 5 && n > .84) return tone('fur', 1 + (f.x + f.y) % 2)
+  return styles.sealskin(f)
+ },
+ shell(f) {
+  const edge = border(f)
+  if (f.side < 4 && edge === 0) return tone('brass', f.y === 0 ? 4 : 2)
+  return orange(f)
+ },
+ gore(f, layer) {
+  const {side, x, y, W, H, size} = f
+  if (side > 3) return tone(Math.floor(x / 3) % 2 ? 'cloth' : 'fur', side === 4 ? 4 : 2)
+  const reach = side % 2 ? size[2] / 2 : size[0] / 2
+  const angle = Math.atan2(x + .5 - W / 2, reach) * 180 / Math.PI + side * 90 + 360 + 15
+  const index = Math.floor(angle / 30) + (Number(layer) > 3 && Number(layer) < 6 ? 1 : 0)
+  const n = cluster(f)
+  const level = 4 + (n > .7 ? 1 : n < .2 ? -1 : 0) - (y === H - 1 ? 1 : 0) - (Number(layer) < 2 ? 1 : 0)
+  if (Number(layer) === 0) return tone('fur', level)
+  return index % 2 ? tone('cloth', level - 1) : n > .93 ? tone('mint', 3) : tone('fur', level + 1)
+ },
+ snow: f => tone('snow', (f.side === 4 ? 3.6 : 3) - (cluster(f) > .62 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 1 : 0) - (f.side === 5 ? 2 : 0)),
+ ice(f) {
+  const {x, y, W, side} = f, band = (x * 2 + y) % 9
+  return tone('ice', (side === 4 ? 4 : side === 5 ? 1 : 3) + (x === 0 && W > 2 ? 1 : 0) + (band === 0 ? 1 : band > 6 ? -1 : 0) - (x === W - 1 && W > 2 ? 1 : 0))
+ },
+ crystal(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return tone('ice', 4 + (x + y) % 2)
+  return tone('ice', 5 - y * 3 / H - (x === W - 1 ? 1 : 0) + (x === 0 ? .6 : 0) - (noise(x, y) > .8 ? 1 : 0))
+ },
+ glacier(f) {
+  const {x, y, side} = f
+  if (side === 4) return tone('snow', 3 + (cluster(f) > .5 ? 1 : 0) - (cluster(f, 3) > .86 ? 1 : 0))
+  const drip = 3 + Math.floor(noise(Math.floor(x / 3), 0, 4) * 3)
+  if (side < 4 && y < drip) return tone('snow', y === drip - 1 ? 1 : 3 + (cluster(f) > .6 ? 1 : 0))
+  const n = cluster(f, 6)
+  return tone('glacier', 2 + (n > .7 ? 1 : n < .3 ? -1 : 0) - (y > 12 ? 1 : 0))
+ },
+ polished(f) {
+  const {x, y, side} = f, drift = noise(Math.floor(x / 4), Math.floor(y / 4), side + 2) * .7 + noise(Math.floor(x / 2), Math.floor(y / 2), side + 8) * .3
+  if (side === 4 && drift > .72) return tone('snow', 2 + (noise(x, y) > .5 ? 1 : 0))
+  const streak = (x + y * 2 + side * 5) % 13 < 2 && noise(Math.floor((x + y) / 6), side) > .4
+  return tone('glacier', (side === 4 ? 3 : 2) + (streak ? 1 : 0) - (cluster(f, 5) < .3 ? 1 : 0) - (side < 4 && y > 12 ? 1 : 0))
+ },
+ fissure(f) {
+  const {x, y, side} = f, path = [7, 7, 8, 9, 9, 8, 7, 6, 6, 7, 8, 8, 9, 8, 8, 7][y], gap = Math.abs(x - path)
+  const branch = y > 4 && y < 10 && x === path + y - 3
+  if (gap < 2 && side < 5) return tone('glow', gap ? 1 + y % 2 : 3 + (y % 3 === 0 ? 1 : 0))
+  if (branch && side < 5) return tone('glow', 1)
+  if (gap === 2 && side < 5) return tone('glacier', 0)
+  return side === 4 ? styles.polished(f) : styles.glacier(f)
+ },
+ eye(f) {
+  const {x, y, W, H} = f
+  if (f.side > 3 || W < 3) return tone('black', 1 + (x + y) % 2)
+  const rim = y === 0 || W > 3 && (x === 0 || x === W - 1) || H > 5 && y === H - 1
+  if (rim) return tone('black', y === 0 ? 2 : 1)
+  if (y === 1 && x === (W > 3 ? 1 : 0)) return tone('glow', 4)
+  return tone('glow', y < H * .4 ? 3 : y < H * .75 ? 2 : 1)
+ },
+ orb(f) {
+  const {x, y, side} = f
+  if (side > 3) return tone('black', 1 + (x + y) % 2)
+  if (y === 1 && x === 1) return tone('glow', 4)
+  return y > 2 && border(f) > 0 ? tone('glow', 1) : tone('black', 1 + (y === 0 ? 1 : 0))
+ },
+ visage: f => face(f, 1.2, 3.2, 3, 4),
+ screen: f => face(f, 1.4, 3.6, 3, 4),
+ goggle(f) {
+  const {x, y, side} = f, edge = border(f)
+  if (side !== 1 || edge === 0) return tone('cloth', (side === 4 || side < 4 && y === 0 ? 5 : 3) - (cluster(f) < .3 || noise(x, y, 7) > .86 ? 1 : 0))
+  const shine = (x + y) % 7
+  return tone('lens', shine < 2 ? 3 : 2 - (y > 3 ? 1 : 0) - (edge === 1 && y === 1 ? 1 : 0))
+ },
+ lamp: f => glass(f, 'lamp'),
+ aurora: f => glass(f, 'glow')
+}
+function face({side, x, y, W, H}, near, far, top, height) {
+ if (side !== 1) return tone('black', 1 + (x + y) % 2)
+ const X = Math.abs(x + .5 - W / 2)
+ if (X > near && X < far && y >= top && y < top + height) return tone('glow', y === top ? 3 : y === top + height - 1 ? 1 : 2)
+ return tone('black', Math.min(x, y, W - 1 - x, H - 1 - y) ? (x * 3 + y * 5) % 11 === 0 ? 1 : 0 : 2)
+}
+function glass({side, x, y, W, H}, name) {
+ if (side > 3) return tone(name, 1 + (x + y) % 2)
+ const distance = Math.abs(x + .5 - W / 2) * .9 + Math.abs(y + .5 - H * .55) * .7
+ return tone(name, 4.6 - distance)
+}
+
+export function color(paint, f) {
+ const [style, argument] = paint.split(':')
+ return styles[style](f, argument)
+}
+
+function pack(tiles, width) {
+ const sky = Array(width).fill(0)
+ for (const tile of tiles) {
+  const [w, h, d] = tile.size, span = 2 * (w + d)
+  let best = Infinity, left = 0
+  for (let x = 0; x + span <= width; x++) {
+   const top = Math.max(...sky.slice(x, x + span))
+   if (top < best) [best, left] = [top, x]
+  }
+  tile.uv.splice(0, 2, left, best)
+  sky.fill(best + h + d, left, left + span)
+ }
+ return Math.max(...sky)
+}
+
+export function paint({bones}) {
+ const islands = new Map()
+ for (const cube of bones.flatMap(bone => bone.cubes)) {
+  const key = cube.paint + cube.size
+  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: []})
+  cube.uv = islands.get(key).uv
+ }
+ const tiles = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
+ let width = 64, height = Infinity
+ while (height > width) {
+  width *= 2
+  const widest = Math.max(...tiles.map(({size: [w, , d]}) => 2 * (w + d)))
+  height = widest > width ? Infinity : pack(tiles, width)
+ }
+ const image = new PNG({width, height: Math.ceil(height / 16) * 16})
+ for (const {paint, size, uv: [u, v]} of tiles) {
+  const [w, h, d] = size
+  const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
+  faces.forEach(([left, top, W, H], side) => {
+   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const hex = color(paint, {side, x, y, W, H, size})
+    if (!hex && Math.min(w, h, d)) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
+   }
+  })
+ }
+ return image
+}
+
+const lights = {
+ glow: {alpha: 32, rest: [16, 26, 30], share: .9},
+ lamp: {alpha: 48, rest: [44, 34, 32], share: .86},
+ lens: {alpha: 190, rest: [28, 46, 52], share: .72},
+ ice: {alpha: 214, rest: [44, 72, 84], share: .62}
+}
+const luminous = new Map(Object.entries(lights).flatMap(([name, light]) => ramps[name].map(hex => [hex, light])))
+export const emission = new Set(Object.values(lights).map(({alpha}) => alpha))
+// entity_emissive_alpha treats low nonzero alpha as stronger emission.
+export function emissive(image, fade = 0) {
+ const data = Buffer.from(image.data)
+ for (let i = 0; i < data.length; i += 4) {
+  const light = luminous.get(data.toString('hex', i, i + 3))
+  if (!data[i + 3] || !light) continue
+  data[i + 3] = Math.round(255 - (255 - light.alpha) * (1 - fade))
+  light.rest.forEach((v, c) => { data[i + c] = Math.round(data[i + c] + (v - data[i + c]) * light.share * fade) })
+ }
+ return PNG.sync.write({...image, data})
+}
+export const dimSteps = 4, dimInterval = .2
+export const dimStep = time => Math.min(dimSteps, Math.floor(time / dimInterval + 1e-6))

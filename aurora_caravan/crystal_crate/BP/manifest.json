@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crystal Crate BP",
+    "description": "Aurora Caravan: Crystal Crate",
+    "uuid": "14232fc3-7067-476a-8f6d-e9fcbc11fc58",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "af93eba9-0ba1-481d-809f-0e462428e945",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "17520127-3cbc-4fb6-88e0-cda244d93463",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

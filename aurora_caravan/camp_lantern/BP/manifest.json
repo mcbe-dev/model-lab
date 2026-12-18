@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Lantern BP",
+    "description": "Aurora Caravan: Camp Lantern",
+    "uuid": "6916950a-4857-4bd6-8237-6d229a0b0d56",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "86f801be-e16e-4232-84b7-2850f1e3cc70",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "723e5520-74e4-44ef-8740-e1c39a3346bc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

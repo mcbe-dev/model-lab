@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Summit Mammoth BP",
+    "description": "Aurora Caravan: Summit Mammoth",
+    "uuid": "c82cb00c-25f8-4855-87b7-d4ebb3a15f5c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "67c695ea-92c1-446c-8ec2-c8c7a17c1ea4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5bb0a54f-c994-44ed-8ac1-078bd0579870",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:summit_mammoth",
+      "geometry": {
+        "default": "geometry.modelling.summit_mammoth"
+      },
+      "textures": {
+        "default": "textures/entity/summit_mammoth",
+        "dim1": "textures/entity/summit_mammoth_dim1",
+        "dim2": "textures/entity/summit_mammoth_dim2",
+        "dim3": "textures/entity/summit_mammoth_dim3",
+        "dim4": "textures/entity/summit_mammoth_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.summit_mammoth.idle",
+        "walk": "animation.modelling.summit_mammoth.walk",
+        "stomp": "animation.modelling.summit_mammoth.stomp",
+        "gore": "animation.modelling.summit_mammoth.gore",
+        "trumpet": "animation.modelling.summit_mammoth.trumpet",
+        "hit": "animation.modelling.summit_mammoth.hit",
+        "death": "animation.modelling.summit_mammoth.death",
+        "state": "controller.animation.modelling.summit_mammoth"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.summit_mammoth"
+      ],
+      "spawn_egg": {
+        "base_color": "#e2d5c6",
+        "overlay_color": "#42404c"
+      }
+    }
+  }
+}

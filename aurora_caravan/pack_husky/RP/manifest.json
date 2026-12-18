@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pack Husky RP",
+    "description": "Aurora Caravan: Pack Husky",
+    "uuid": "6b220b92-111a-49fb-8b66-4dd8a172bf73",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "334e6762-415f-4bc5-80c4-94f8436f7b61",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

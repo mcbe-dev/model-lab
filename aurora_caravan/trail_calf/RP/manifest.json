@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trail Calf RP",
+    "description": "Aurora Caravan: Trail Calf",
+    "uuid": "92fbbb81-1685-4638-8e5e-0c5c1f4af799",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0b4cdce6-4f80-4f57-8084-7f710c7cc500",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

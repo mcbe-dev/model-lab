@@ -24,6 +24,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.equal(edit.loop,clip.loop===true?'loop':clip.loop?'hold':'once')
    if(key==='jump')assert.equal(edit.loop,'hold')
    if(clip.loop===true)for(const channels of Object.values(clip.bones))for(const track of Object.values(channels)){
+    if(id==='eclipse_engine'&&typeof track['0.00']?.[2]==='string'){assert.match(track['0.00'][2],/^(-1|2) \* v\.phase$/);continue}
     assert.deepEqual(track['0.00'],track[clip.animation_length.toFixed(2)])
    }
   }
@@ -88,14 +89,14 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
  if(portal)assert.equal(primary.initial_state,'summon')
  const death=clips['animation.modelling.'+id+'.death']
  for(const [name,channels] of Object.entries(death.bones)){
-  if(name==='portal'||/^(ward|heal|bolt|branch|main|merge|root_node|fork|stem|tip_node|crate|lid)/.test(name))continue
+  if(name==='portal'||/^(fx_|ward|heal|bolt|branch|main|merge|root_node|fork|stem|tip_node|crate|lid)/.test(name))continue
   for(const scale of Object.values(channels.scale??{}))assert.deepEqual(scale,[1,1,1],id+' '+name)
  }
  if(id==='void_watcher'){
   const summon=clips['animation.modelling.'+id+'.summon'],idle=clips['animation.modelling.'+id+'.idle']
   for(const [bone,data] of Object.entries(summon.bones)){
    for(const [c,track] of Object.entries(data)){
-    if(bone==='portal'&&c==='rotation')continue
+    if(bone.startsWith('fx_')||bone==='portal'&&c==='rotation')continue
     assert.deepEqual(Object.values(track).at(-1),Object.values(idle.bones[bone][c])[0])
    }
   }
@@ -107,9 +108,9 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.deepEqual(scales.at(-1),[0,0,0])
    assert(scales.some(v=>v[0]>1))
    for(const [bone,data] of Object.entries(clip.bones))if(bone.startsWith('bolt_'))assert(Object.values(data.scale).every(v=>v.every(n=>n===0)))
-   else if(bone!=='portal'&&!bone.startsWith('lid_'))assert(!data.scale)
+   else if(bone!=='portal'&&!bone.startsWith('lid_')&&!bone.startsWith('fx_'))assert(!data.scale)
   }
-  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|lid_)/.test(bone)){
+  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|fx_|lid_)/.test(bone)){
    assert.deepEqual(Object.values(data.position).at(-1),[0,0,0])
    assert.deepEqual(Object.values(data.position)[0],Object.values(death.bones[bone].position).at(-1))
   }

@@ -8,7 +8,9 @@ Each new engine starts as a seed with twelve square teeth. It learns to hold its
 
 [Blockbench project](eclipse_seed.bbmodel) · [Individual add-on](eclipse_seed.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-141 cubes · 34 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_seed.png)
+165 cubes · 58 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_seed.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

@@ -8,7 +8,9 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 [Blockbench project](shardback.bbmodel) · [Individual add-on](shardback.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-57 cubes · 24 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
+81 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shardback.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

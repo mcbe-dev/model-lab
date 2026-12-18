@@ -5,7 +5,7 @@ const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),val
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])
 export function animate(p){
  const idle={},attack={},hit={},death={},summon={}
- const rig=p.bones.filter(b=>!/^(portal|bolt_|lid_)/.test(b.name))
+ const rig=p.bones.filter(b=>!/^(portal|bolt_|fx_|lid_)/.test(b.name))
  const depth=Math.max(...rig.flatMap(b=>b.cubes.map(c=>c.origin[1]+c.size[1])))+2
  const moth=p.id==='gloom_moth',bug=p.id==='rift_skitter'
  const wave=f=>{const times=Array.from({length:33},(_,i)=>i/10);return keys(times,times.map(t=>f(t*2*Math.PI/3.2)))}
@@ -168,6 +168,23 @@ export function animate(p){
    clip.bones[name]??={scale:keys([0,clip.animation_length],[zero,zero])}
   }
   if(clip.bones!==hit&&!clip.bones.portal)clip.bones.portal={scale:keys([0,clip.animation_length],[zero,zero])}
+ }
+ if(p.id==='eclipse_engine'){
+  for(const part of ['rotor','dial']){
+   const sign=part==='rotor'?-1:2
+   for(const mode of ['summon','death']){
+    const clip=clips[key(mode)]
+    clip.bones[part].rotation=keys([0,clip.animation_length],[zero,[0,0,90*sign]])
+   }
+   delete hit[part].rotation
+  }
+  for(let i=0;i<12;i++){
+   const name='gear_'+i
+   delete hit[name]
+   summon[name]={position:{'0.00':zero,'2.40':zero}}
+   const gear=death[name].position
+   for(const [t,v] of Object.entries(gear))v[1]=+(v[1]-death.rotor.position[t][1]).toFixed(3)
+  }
  }
  return clips
 }

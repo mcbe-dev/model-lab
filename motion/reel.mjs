@@ -39,7 +39,7 @@ export function renderReel(gifenc,file,clips,sample,draw){
    const prev=entries[index-1]
    pose=mix(sample(prev.key,prev.ticks/20),pose,(local+blend)/blend)
   }
-  const im=header(draw(pose,key,t),entries,i,frames)
+  const im=header(draw(pose,key,t,i),entries,i,frames)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }
  gif.finish()

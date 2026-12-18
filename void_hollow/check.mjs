@@ -1,3 +1,4 @@
+import {ratio,speed} from './rotor.mjs'
 import {editorArt} from './material.mjs'
 import {seam} from './eyes.mjs'
 import fs from 'node:fs'
@@ -32,6 +33,39 @@ assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,
 for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
  const {bones}=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
+ const actions=json(root+'animations/'+id+'.animation.json').animations
+ const planes=bones.filter(b=>b.name.startsWith('fx_'))
+ assert.equal(planes.length,24)
+ for(const [name,clip] of Object.entries(actions)){
+  const action=name.split('.').at(-1)
+  if(action==='hit')continue
+  const expected=['death','summon'].includes(action)?0:action==='ranged'||action==='attack'&&clip.bones.bolt_seal_0?.position||action==='attack'&&id==='void_watcher'?1:-1
+  const active=new Set()
+  for(const plane of planes){
+   const {scale}=clip.bones[plane.name]
+   assert.deepEqual(Object.values(scale)[0],[0,0,0])
+   assert.deepEqual(Object.values(scale).at(-1),[0,0,0])
+   for(const [t,[size]] of Object.entries(scale))if(size>0){
+    assert.equal(Math.floor(Number(plane.name.slice(3))/12),expected,name)
+    assert(!active.has(t),name+' overlapping sprites at '+t)
+    active.add(t)
+   }
+  }
+  if(expected>=0)assert(active.size>=10,name+' missing sprite sequence')
+ }
+ if(id==='eclipse_engine'){
+  const vanes=bones.filter(b=>b.parent==='rotor')
+  assert.equal(vanes.length,12)
+  for(const [i,b] of vanes.entries()){
+   const next=vanes[(i+3)%12]
+   assert.deepEqual(b.cubes.map(c=>[c.size,c.uv]),next.cubes.map(c=>[c.size,c.uv]))
+   for(const [j,c] of b.cubes.entries()){
+    const center=c=>c.origin.map((v,k)=>v+c.size[k]/2)
+    const [x,y,z]=center(c),target=center(next.cubes[j])
+    assert(Math.hypot(y-62-target[0],62-x-target[1],z-target[2])<.003)
+   }
+  }
+ }
  const protectedUV=new Set(),lids=new Set(),effects=new Set()
  assert.deepEqual(client.materials,{default:'entity_emissive_alpha'})
  const controller=json(root+'render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]]
@@ -42,7 +76,7 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  assert.equal(images.length,13)
  PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-night.png'))
  const {width,data}=images[0]
- for(const b of bones.filter(b=>/^(lid_|portal|bolt)/.test(b.name))){
+ for(const b of bones.filter(b=>/^(lid_|portal|bolt|fx_|fx_)/.test(b.name))){
   for(const {size:[w,h,d],uv:[u,v]} of b.cubes){
    for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++){
     const k=4*((v+j)*width+u+i)
@@ -143,7 +177,7 @@ function validateGif(f,duration){
   frames++
  }
 }
-const hollowColors=new Set([...seam,...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
+const hollowColors=new Set(['10091b',...seam,...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
 const countBody=rig=>rig.bones.reduce((n,b)=>n+b.cubes.length,0)
 for(const adult of products.filter(p=>p.adult)){
  const young=products.find(p=>p.family===adult.id)
@@ -221,6 +255,13 @@ for(const {id,mob,friend,boss,young,adult} of products){
     const group=project.outliner.flatMap(g=>[g,...g.children.filter(c=>c.name)]).find(b=>b.name===name)
     const keys=edit.animators[group.uuid].keyframes
     for(const [channel,data] of Object.entries(track)){
+     if(id==='eclipse_engine'&&ratio[name]&&channel==='rotation'){
+      assert.deepEqual(data,{'0.00':[0,0,ratio[name]+' * v.phase']})
+      const angles=keys.filter(k=>k.channel==='rotation')
+      for(const k of angles)assert(Math.abs(+k.data_points[0].z-ratio[name]*speed[type]*k.time)<.001)
+      assert.equal(+angles.at(-1).data_points[0].z%90===0,true)
+      continue
+     }
      const entries=Object.entries(data)
      if(!['death','jump','summon'].includes(type))assert.deepEqual(entries[0][1],entries.at(-1)[1])
      for(const [t,v] of entries){

@@ -8,7 +8,9 @@ The first bun to hear a crystal fall drums three times on the basalt. Its stolen
 
 [Blockbench project](duskcap_bun.bbmodel) · [Individual add-on](duskcap_bun.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-58 cubes · 26 bones · 128×128 atlas · [32×32 gallery icon](duskcap_bun.png)
+82 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](duskcap_bun.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

@@ -1,3 +1,5 @@
+import {drive} from './rotor.mjs'
+import {sprites,paintFx,fxTracks} from './fx.mjs'
 import {material} from './material.mjs'
 import {arm} from './combat.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from './eyes.mjs'
@@ -17,7 +19,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,6,0]:entries[0].adult?[2,2,0]:entries[0].mob?[1,3,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,7,0]:entries[0].adult?[2,3,0]:entries[0].mob?[1,4,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -54,7 +56,9 @@ for(const p of products){
   }
   bones.push({name:'portal',pivot:[0,0,0],cubes})
  }
+ const fx=mob&&sprites(bones)
  const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot)
+ if(mob)paintFx(im,fx)
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
@@ -83,6 +87,7 @@ for(const p of products){
   installLight(id,clips)
   for(const [name,clip] of Object.entries(clips)){
    const action=name.split('.').at(-1)
+   Object.assign(clip.bones,fxTracks(p,action,clip))
    if(['death','summon','idle'].includes(action))layers.forEach(({name},i)=>clip.bones[name]={position:Object.fromEntries(frameKeys(i,action,clip.animation_length,id).map(([t,v])=>[t.toFixed(2),v]))})
    aliases[name.split('.').at(-1)]=name
    const animators={}
@@ -123,6 +128,7 @@ for(const p of products){
    animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead),animate:['state','reaction']},render_controllers:[rc],
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}
+  if(id==='eclipse_engine')drive(clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':sync,'modelling:ranged':sync,'modelling:dying':sync}},
    components:{...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},

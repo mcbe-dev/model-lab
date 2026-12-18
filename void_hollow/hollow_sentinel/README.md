@@ -8,7 +8,9 @@ The Sentinel keeps its fists raised until it hears the right knock. Three taps f
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-77 cubes · 22 bones · 256×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
+101 cubes · 46 bones · 512×256 atlas · [32×32 gallery icon](hollow_sentinel.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

@@ -49,6 +49,14 @@ The material behavior follows [Bedrock Wiki's glowing texture guide](https://wik
 
 Use the shared frame tracks for the face. Never squash the artwork or the body to close the eye. Scale portal and charge effects only where the motion calls for it. Hide the attack bolt on death. On the Watcher, roll the core sideways and drop the satellites in pairs. Use the built-in purple-tinted falling dust events and the external vanilla sprite cache for its preview. Keep any new effects out of the emission mask unless the art direction changes.
 
+## Rotor and effects
+
+The adult Eclipse Engine has twelve vanes at 30 degree intervals. Every third vane carries an ivory crown. Turn the outer rotor by 90 degrees per idle or flight loop and the dial by 180 degrees in the opposite direction. The editor bakes these angles. In Bedrock a shared clock advances through state changes so a cast or hit can interrupt a turn without resetting it. The vane bones move radially in rotor space when charging.
+
+[PixelFX](https://github.com/patch-gg/pixelfx) supplies the arcane portal and spell charge art. The [license](PIXELFX-LICENSE.txt) covers the source effects. The [shared sheet](pixelfx.png) contains two rows of twelve 32-pixel drawings. The first row follows the portal diameter and angle. The second converges around the growing 3D charge and briefly spreads at release. Use the original model projectile for flight. Keep the effect planes out of the iris and inlay masks. Each effect frame has its own scale track and only one drawing per row is visible at a time. Inspect an active animation in Blockbench, since the unanimated rig contains all the drawing planes.
+
+For optional regeneration, check out PixelFX revision 5294518ce7c72e48b6100a744596e0acf57f2826 beside this repository in a folder named pixelfx. Run **node void_hollow/bake-fx.mjs** from the modeling repository before rebuilding. The regular build consumes the checked-in sheet.
+
 ## Build and review
 
 1. Keep the product under `void_hollow/<id>/`. Maintain the generator sources. Use the shared builders for geometry, palette, emission, cues and exports. Include the editable project, BP, RP, standalone add-on, icon and English README. Keep the combined pack in this directory.

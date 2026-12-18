@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.6.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.7.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
 
 ## The night the star fell
 

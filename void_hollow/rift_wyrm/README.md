@@ -8,7 +8,9 @@ The Wyrm nested beneath the island long before the star fell. It swallowed the h
 
 [Blockbench project](rift_wyrm.bbmodel) · [Individual add-on](rift_wyrm.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-566 cubes · 53 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
+590 cubes · 77 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

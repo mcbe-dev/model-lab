@@ -48,15 +48,15 @@ export function cast(p,rig,primary=false){
   const [part,side]=name.split('_'),s=Number(side)||1
   const fixed=['foot','leg'].includes(part)
   const b=bones[name]={position:track(t=>fixed?zero:[0,unit*charge(t),unit*(charge(t)+2*kick(t))])}
-  if(part==='dial')b.rotation=track(t=>[0,0,(primary?105:-105)*charge(t)])
+  if(part==='dial'||part==='rotor')b.rotation=track(t=>[0,0,(part==='dial'?2:-1)*45*t])
   if(part==='gear'){
    const angle=+side*Math.PI/6
    b.position=track(t=>{
-    const a=angle+(p.adult?Math.PI*.55*charge(t):tau*smooth(t/duration))*(primary?1:-1),r=47+10*charge(t)
+    if(p.adult)return [10*charge(t)*Math.sin(angle),10*charge(t)*Math.cos(angle),-12*charge(t)]
+    const a=angle+tau*smooth(t/duration)*(primary?1:-1),r=47+10*charge(t)
     return [r*Math.sin(a)-47*Math.sin(angle),r*Math.cos(a)-47*Math.cos(angle),-12*charge(t)]
    })
   }
-  if(p.adult&&part==='gear')b.rotation=track(t=>[0,0,(primary?-99:99)*charge(t)])
   if(part==='wing'||part==='hand'||part==='ear'||part==='jaw'){
    b.rotation=track(t=>part==='jaw'?(dragon?[-28*charge(t),0,0]:[0,-s*26*charge(t),0]):[0,0,s*(part==='hand'?58:22)*charge(t)])
   }
@@ -122,12 +122,8 @@ export function bossMotion(p,rig,idle,fly){
     b.position=wave(a=>[47*(Math.sin(theta+a)-Math.sin(theta)),47*(Math.cos(theta+a)-Math.cos(theta))+3*Math.sin(a),0])
     b.rotation=wave(a=>[0,0,-24*Math.sin(a)])
    }
-   if(p.adult&&part==='gear'){
-    const theta=s*Math.PI/6,phase=a=>Math.sin(a)*(action===idle?.48:1.12)
-    b.position=wave(a=>[47*(Math.sin(theta+phase(a))-Math.sin(theta)),47*(Math.cos(theta+phase(a))-Math.cos(theta))+3*Math.sin(a),0])
-    b.rotation=wave(a=>[0,0,-phase(a)*360/tau])
-   }
-   if(part==='dial')b.rotation=wave(a=>[0,0,65*Math.sin(a)])
+   if(p.adult&&part==='gear')action[name]={position:wave(()=>zero)}
+   if(part==='rotor'||part==='dial')b.rotation=wave(a=>[0,0,(part==='dial'?180:-90)*a/tau])
    if(!dragon)continue
    if(part==='wing')b.rotation=wave(a=>[0,0,s*(action===idle?10:29)*Math.sin(a)])
    if(p.adult&&part==='wing'){

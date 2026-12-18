@@ -28,7 +28,7 @@ for(const p of products){
  const list=['# '+title,description,lore[id],img('3d'),
   '[Blockbench project]('+id+'.bbmodel) · [Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
   src.elements.length+' cubes · '+(src.outliner.length+src.outliner.flatMap(g=>g.children.filter(c=>c.name)).length)+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
- if(mob)list.push('### Low light',img('night'),'Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.')
+ if(mob)list.push('The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.','### Low light',img('night'),'Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.')
  if(p.adult||p.young){
   const other=products.find(q=>p.young?q.id===p.family:q.family===id)
   const count=q=>q.bones.reduce((n,b)=>n+b.cubes.length,0)
@@ -65,7 +65,7 @@ for(const p of products){
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.6.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
+ '**[Download Void Hollow 1.7.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',

@@ -94,7 +94,7 @@ for(let i=0;i<=9;i++)assert.equal(boltAt(i/20).scale[0],0)
 for(let i=10;i<=39;i++)assert(boltAt(i/20).scale[0]>boltAt((i-1)/20).scale[0])
 assert.equal(boltAt(1.95).scale[0],1.75)
 assert(boltAt(2.05).position[2]<boltAt(1.95).position[2]-5)
-for(const [name,b] of Object.entries(single('death',2.4)))assert.equal(b.scale[0],['portal','bolt'].includes(name)?0:1)
+for(const [name,b] of Object.entries(single('death',2.4)))assert.equal(b.scale[0],['portal','bolt'].includes(name)||name.startsWith('fx_')?0:1)
 assert.equal(single('death',0).portal.scale[0],0)
 assert(single('death',1.6).portal.scale[0]>=3)
 for(let tick=41;tick<=48;tick++){
@@ -108,7 +108,7 @@ for(let tick=41;tick<=48;tick++){
 let boundaries=0,maxStep=0,maxTurn=0
 function compare(a,b,epsilon=false){
  for(const name of Object.keys(a)){
-  if(name==='bolt')continue
+  if(name==='bolt'||name.startsWith('fx_'))continue
   for(const key of ['position','rotation','scale']){
    const delta=Math.hypot(...a[name][key].map((x,i)=>x-b[name][key][i]))
    assert(Number.isFinite(delta))
@@ -145,8 +145,8 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.rotation,[0,0,0])
 }
 assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
-assert.equal(g.bones.length,17)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,26)
+assert.equal(g.bones.length,41)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,50)
 const coreCubes=g.bones.find(b=>b.name==='core').cubes
 assert.equal(coreCubes.length,7)
 assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)

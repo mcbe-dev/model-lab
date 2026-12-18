@@ -6,7 +6,8 @@
       "states": {
         "summon": {
           "on_entry": [
-            "v.void_wake = 0.0;"
+            "v.void_wake = 0.0;",
+            "v.rate = 37.5;"
           ],
           "on_exit": [
             "v.void_wake = 3.0;"
@@ -50,7 +51,10 @@
               "fly": "query.ground_speed > 0.08 || math.abs(query.vertical_speed) > 0.12"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "on_entry": [
+            "v.rate = 28.125;"
+          ]
         },
         "fly": {
           "animations": [
@@ -70,7 +74,10 @@
               "idle": "query.ground_speed < 0.04 && math.abs(query.vertical_speed) < 0.06"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "on_entry": [
+            "v.rate = 56.25;"
+          ]
         },
         "attack": {
           "animations": [
@@ -90,6 +97,9 @@
             {
               "idle": "!q.property('modelling:attacking')"
             }
+          ],
+          "on_entry": [
+            "v.rate = 45;"
           ]
         },
         "ranged": {
@@ -110,11 +120,17 @@
             {
               "idle": "!q.property('modelling:ranged')"
             }
+          ],
+          "on_entry": [
+            "v.rate = 45;"
           ]
         },
         "death": {
           "animations": [
             "death"
+          ],
+          "on_entry": [
+            "v.rate = 28.125;"
           ]
         }
       }

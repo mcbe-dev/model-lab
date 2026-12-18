@@ -8,7 +8,9 @@ Once the shrine wakes, Starfin swims up through the dark with the last spark bal
 
 [Blockbench project](starfin.bbmodel) · [Individual add-on](starfin.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-58 cubes · 21 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
+82 cubes · 45 bones · 256×256 atlas · [32×32 gallery icon](starfin.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

@@ -28,7 +28,7 @@ function sample(track,t,def){
 export function single(type,t){
  const clip=clips[type]
  if(clip?.loop===true)t%=clip.animation_length
- return pose((b,c)=>sample(clip?.bones[b]?.[c],t,c==='scale'&&b!=='portal'?1:0))
+ return pose((b,c)=>sample(clip?.bones[b]?.[c],t,c==='scale'&&b!=='portal'&&!b.startsWith('fx_')?1:0))
 }
 const mix=(a,b,f)=>pose((n,c)=>a[n][c].map((x,i)=>x*(1-f)+b[n][c][i]*f))
 export function composite(t,events=route,impacts=hits){

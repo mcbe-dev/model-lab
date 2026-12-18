@@ -23,7 +23,7 @@ function enlarge(src,n){
  }
  return im
 }
-still('texture',enlarge(editorArt(tex),8));still('icon',enlarge(icon,24))
+still('texture',enlarge(editorArt(tex),4));still('icon',enlarge(icon,24))
 const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])

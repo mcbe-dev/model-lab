@@ -129,7 +129,7 @@ export function addBosses(product,products){
 function engine(product,products){
  const bone=product('eclipse_engine','A mechanical eclipse with a spherical iron shell, a recessed mechanical iris and twelve orbiting vanes. A second ring turns behind the lens.',62,154,'**Meridian laser** · Twelve vanes separate as the focusing collar turns. A white-hot beam burns through three violet rings.')
  const p=products.at(-1)
- Object.assign(p,{adult:true,boss:true,airborne:true,collision:{width:5.2,height:7.2},movement:'The heavy rotor and inner dial turn in opposite directions. The vanes spread away from the shell before discharge.'})
+ Object.assign(p,{adult:true,boss:true,airborne:true,collision:{width:5.2,height:7.2},movement:'The twelve vanes turn continuously. Each quarter turn advances three slots, so the ivory tips line up at the loop boundary. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.'})
  const core=joint(p,bone,'body',0,62,0)
  // Parallel chords on each latitude produce rounded shoulders, even in profile.
  for(let i=-7;i<=7;i++){
@@ -146,6 +146,7 @@ function engine(product,products){
   core(s*42,62,0,4,14,14,'coil')
  }
  const dial=joint(p,bone,'dial',0,62,0)
+ bone('rotor',0,62,0)
  // Radial components have their long side along the tangent.
  function ring(part,n,r,z,w,h,d,paint,offset=0){
   for(let i=0;i<n;i++){
@@ -170,6 +171,7 @@ function engine(product,products){
  for(let i=0;i<12;i++){
   const a=i*30,t=a*rad
   const vane=joint(p,bone,'gear_'+i,47*Math.sin(t),62+47*Math.cos(t),0)
+  p.bones.at(-1).parent='rotor'
   const put=(r,z,w,h,d,style,dx=0,lean=0)=>vane(r*Math.sin(t)+dx*Math.cos(t),62+r*Math.cos(t)-dx*Math.sin(t),z,w,h,d,style,-a+lean)
   put(47,0,15,12,19,'plate')
   for(const s of sides)put(52,-3,5,8,12,'plate',s*6,s*27)

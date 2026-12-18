@@ -7,7 +7,7 @@ const ramp=gem.map(hex=>parseInt(hex+'ff',16))
 export function regions(im,bones){
  const accents=new Map(),iris=new Map(),open=new Map(),excluded=new Set()
  for(const {name,cubes} of bones){
-  const effect=/^(portal|bolt)/.test(name),eye=name.startsWith('lid_')
+  const effect=/^(portal|bolt|fx_)/.test(name),eye=name.startsWith('lid_')
   for(const {uv:[u,v],size:[w,h,d]} of cubes){
    for(let j=0;j<h+d;j++)for(let i=j<d?d:0;i<(j<d?d+2*w:2*(d+w));i++){
     const pos=4*((j+v)*im.width+i+u)

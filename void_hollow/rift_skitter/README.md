@@ -8,7 +8,9 @@ When a Rift Cluster cracks, the skitter is first on the scene. It pries loose th
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-93 cubes · 25 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
+117 cubes · 49 bones · 256×256 atlas · [32×32 gallery icon](rift_skitter.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

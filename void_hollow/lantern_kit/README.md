@@ -8,7 +8,9 @@ A kit dips its brush into a patch of glowing spores before setting out. Young Sh
 
 [Blockbench project](lantern_kit.bbmodel) · [Individual add-on](lantern_kit.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-63 cubes · 26 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
+87 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](lantern_kit.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Summon · 2.4 seconds
 
-The spiral opens on the ground. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair moves out at 1.30 s, the lower pair follows at 1.45 s, and all four settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
+The spiral opens on the ground. Twelve PixelFX frames animate the surface. A second twelve-frame sequence gathers around the bolt and disperses at release. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair moves out at 1.30 s, the lower pair follows at 1.45 s, and all four settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
 
 ## Idle · 4 seconds
 
@@ -132,11 +132,11 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 
 ## Texture and icon
 
-| [128×128 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
+| [256×256 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 17 bones, 16 solid cubes, 10 eye planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 16 solid cubes, 10 eye planes, 24 effect planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 

@@ -8,7 +8,9 @@ Violet crystals trace the veins of its wings. With each visit to a Duskcap it br
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-101 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
+125 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](gloom_moth.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

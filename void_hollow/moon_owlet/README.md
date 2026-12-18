@@ -8,7 +8,9 @@ From the highest basalt column, the owlet listens for the note missing from the 
 
 [Blockbench project](moon_owlet.bbmodel) · [Individual add-on](moon_owlet.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-67 cubes · 22 bones · 128×128 atlas · [32×32 gallery icon](moon_owlet.png)
+91 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](moon_owlet.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 

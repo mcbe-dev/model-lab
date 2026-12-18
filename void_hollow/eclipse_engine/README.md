@@ -8,7 +8,9 @@ The shrine once used twelve counterweights to keep the island afloat. When the s
 
 [Blockbench project](eclipse_engine.bbmodel) · [Individual add-on](eclipse_engine.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-485 cubes · 35 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
+509 cubes · 60 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
+
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
 
 ### Low light
 
@@ -64,7 +66,7 @@ The death clip runs for 3.2 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The heavy rotor and inner dial turn in opposite directions. The vanes spread away from the shell before discharge.
+The twelve vanes turn continuously. Each quarter turn advances three slots, so the ivory tips line up at the loop boundary. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

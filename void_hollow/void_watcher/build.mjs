@@ -1,3 +1,4 @@
+import {sprites,paintFx,fxTracks} from '../fx.mjs'
 import {material} from '../material.mjs'
 import {surface} from '../surface.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
@@ -13,7 +14,7 @@ const id='void_watcher', ns='modelling:'+id, geo='geometry.modelling.'+id
 const uuid=s=>createHash('sha256').update(id+s).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{recursive:true});fs.writeFileSync(file,data)}
 const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
-const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:128,height:128})
+const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:256,height:256})
 function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
 import {rock,shell,gem,eye,ivory} from './palette.mjs'
 function tile(u,v,n,kind){
@@ -113,6 +114,14 @@ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
  const color=surface('portal',4,(x+.5)*1.5-.5,(y+.5)*1.5-.5,24,24)
  for(const u of [16,32])atlas.data.writeUInt32BE(color,4*((96+y)*atlas.width+u+x))
 }
+const planes=sprites(bones)
+paintFx(atlas,planes)
+for(const {name,cubes:[cube]} of planes){
+ const key=uuid('cube'+name)
+ delete cube.paint
+ groups.push({name,origin,uuid:uuid(name),children:[key]})
+ elements.push({...elements[0],name,uuid:key,origin,from:[-16,-16,0],to:[16,16,0],uv_offset:cube.uv})
+}
 const png=PNG.sync.write(atlas)
 const animations={},clips=[],writers={}
 const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
@@ -130,15 +139,20 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
+for(const [name,clip] of Object.entries(animations)){
+ const tracks=fxTracks({id},name.split('.').at(-1),clip)
+ for(const [bone,channels] of Object.entries(tracks))for(const [channel,keys] of Object.entries(channels))
+  writers[name](bone,channel,Object.entries(keys).map(([t,v])=>[+t,v]))
+}
 installLight(id,animations)
 for(const action of ['death','summon','idle']){
  const put=writers['animation.modelling.'+id+'.'+action]
  layers.forEach(({name},i)=>put(name,'position',frameKeys(i,action,durations[action],id)))
 }
 const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
-json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:128,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
+json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:256,texture_height:256,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
-json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:128,height:128},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
+json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:256,height:256},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 
 const ctl='controller.animation.modelling.'+id,flag='modelling:attacking',dying='modelling:dying'
 const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')"
@@ -178,7 +192,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,7,0],pack={}
+const version=[1,8,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

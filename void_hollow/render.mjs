@@ -1,3 +1,4 @@
+import {speed,spin} from './rotor.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
 import {renderReel} from '../motion/reel.mjs'
@@ -32,10 +33,11 @@ for(const p of products){
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
 function pose(p,clip,t){
- return Object.fromEntries(p.bones.map(b=>{
+ const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
-  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'||b.name.startsWith('bolt_')?0:1)}]
+  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'||b.name.startsWith('bolt_')||b.name.startsWith('fx_')?0:1)}]
  }))
+ return p.id==='eclipse_engine'?spin(result,(speed[clip]??0)*t):result
 }
 function enlarge(src,n){
  const im=new PNG({width:src.width*n,height:src.height*n})
@@ -67,8 +69,9 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const {bones}=p,tex=p.energy?p.energy[lighting(p.id,clip,t,p.clips)]:p.tex,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
+   const vane=parent==='rotor'
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
-   const dz=parent?poses[name].position[2]:0
+   const dz=parent&&!vane?poses[name].position[2]:0
    const {position:pos,scale:[s],rotation}=poses[parent??name],rot=rotation.map(x=>x*PI/180)
    if(s<.001)continue
    const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
@@ -86,7 +89,14 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    const center=pivot.map((k,i)=>k+pos[i])
-   const vertex=p=>local?project(world(turn(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i]))).map((v,i)=>v+center[i]))):project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
+   const child=poses[name]
+   const warp=point=>{
+    if(!vane)return point
+    const [x,y,z]=point.map((v,i)=>v+pivot[i]-own[i]),[a,b,c]=child.rotation.map(v=>v*PI/180)
+    const Y=y*cos(a)-z*sin(a),Z=y*sin(a)+z*cos(a),X=x*cos(b)+Z*sin(b)
+    return [X*cos(c)-Y*sin(c),X*sin(c)+Y*cos(c),Z*cos(b)-x*sin(b)].map((v,i)=>v+own[i]-pivot[i]+child.position[i])
+   }
+   const vertex=p=>local?project(world(turn(warp(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i])))).map((v,i)=>v+center[i]))):project(world(turn(warp(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k)))).map((k,i)=>center[i]+k)))
 
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
@@ -180,11 +190,18 @@ function animateGif(file,count,get){
 }
 if(!process.argv.includes('--still')){
  for(const p of products.filter(p=>p.mob&&(!process.env.HOLLOW_RIG||process.env.HOLLOW_RIG.split(',').includes(p.id)))){
+  let phase=0
   renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
-   (reelPose,key,t)=>render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10]))
+   (reelPose,key,t,index)=>{
+    if(index!==undefined&&p.id==='eclipse_engine'){
+     spin(reelPose,phase%90)
+     phase+=speed[key]/20
+    }
+    return render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10])
+   })
   if(reelsOnly)continue
   for(const [action,clip] of Object.entries(p.clips)){
-   if(process.argv.includes('--eyes-only')&&!['idle','summon','death','attack','ranged','hit'].includes(action))continue
+   if(process.argv.includes('--eyes-only')&&!(p.id==='eclipse_engine'&&action==='fly')&&!['idle','summon','death','attack','ranged','hit'].includes(action))continue
    if(process.argv.includes('--death-only')&&action!=='death')continue
    if(process.argv.includes('--casts-only')&&action!=='ranged'&&!(p.boss&&action==='attack'))continue
    if(action==='death'||action==='summon'){

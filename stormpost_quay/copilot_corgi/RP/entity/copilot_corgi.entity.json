@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:copilot_corgi",
+      "geometry": {
+        "default": "geometry.modelling.copilot_corgi"
+      },
+      "textures": {
+        "default": "textures/entity/copilot_corgi",
+        "dim1": "textures/entity/copilot_corgi_dim1",
+        "dim2": "textures/entity/copilot_corgi_dim2",
+        "dim3": "textures/entity/copilot_corgi_dim3",
+        "dim4": "textures/entity/copilot_corgi_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.copilot_corgi.idle",
+        "run": "animation.modelling.copilot_corgi.run",
+        "play": "animation.modelling.copilot_corgi.play",
+        "hit": "animation.modelling.copilot_corgi.hit",
+        "death": "animation.modelling.copilot_corgi.death",
+        "state": "controller.animation.modelling.copilot_corgi"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.copilot_corgi"
+      ],
+      "spawn_egg": {
+        "base_color": "#e48a34",
+        "overlay_color": "#ece0cb"
+      }
+    }
+  }
+}

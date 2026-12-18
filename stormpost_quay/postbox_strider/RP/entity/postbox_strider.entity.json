@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:postbox_strider",
+      "geometry": {
+        "default": "geometry.modelling.postbox_strider"
+      },
+      "textures": {
+        "default": "textures/entity/postbox_strider",
+        "dim1": "textures/entity/postbox_strider_dim1",
+        "dim2": "textures/entity/postbox_strider_dim2",
+        "dim3": "textures/entity/postbox_strider_dim3",
+        "dim4": "textures/entity/postbox_strider_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.postbox_strider.idle",
+        "walk": "animation.modelling.postbox_strider.walk",
+        "deliver": "animation.modelling.postbox_strider.deliver",
+        "hit": "animation.modelling.postbox_strider.hit",
+        "death": "animation.modelling.postbox_strider.death",
+        "state": "controller.animation.modelling.postbox_strider"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.postbox_strider"
+      ],
+      "spawn_egg": {
+        "base_color": "#b82e2e",
+        "overlay_color": "#1f475e"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quay Deck BP",
+    "description": "Stormpost Quay • Quay Deck",
+    "uuid": "31f12289-aade-4db1-8c50-9b931169b566",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8f48f395-9477-484d-8b8c-f7a73fd5f7da",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dd392f2d-ddc1-495c-8428-9b981da9f55d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

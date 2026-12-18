@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quay Railing BP",
+    "description": "Stormpost Quay • Quay Railing",
+    "uuid": "8059dd64-aef9-4cca-82b1-5ac6119abaa6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "98180b3c-a133-4c04-8f0d-f5e3c31e30ca",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "111d21d5-8e96-4179-80ae-ec0167c53bc8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

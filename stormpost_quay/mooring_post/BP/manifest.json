@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mooring Post BP",
+    "description": "Stormpost Quay • Mooring Post",
+    "uuid": "7f158a7c-432d-477b-8b02-c4333cde2c74",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1a9e5b26-bade-49c3-8b88-e46b4ac0ac78",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a770744e-686a-48ce-8caa-5c5734da98a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "mooring_post",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_mooring_post": {
+      "textures": "textures/blocks/mooring_post"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Copilot Corgi BP",
+    "description": "Stormpost Quay • Copilot Corgi",
+    "uuid": "69e5f659-d142-4823-8aab-9dd8d9141a4d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "06532d95-d044-45ea-8fc6-bb24cdc4c79a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8cfa33d7-83ee-4e01-8b84-65529955a653",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

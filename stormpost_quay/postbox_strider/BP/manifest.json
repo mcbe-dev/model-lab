@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Postbox Strider BP",
+    "description": "Stormpost Quay • Postbox Strider",
+    "uuid": "2752b589-7c4d-4fbe-8233-8d4af57cb32a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b78b9a73-abe1-44bb-8a1b-e1384e18f437",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e70777c5-46bb-4135-841c-1fd2a4774750",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

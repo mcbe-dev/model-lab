@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:courier_stork",
+      "geometry": {
+        "default": "geometry.modelling.courier_stork"
+      },
+      "textures": {
+        "default": "textures/entity/courier_stork",
+        "dim1": "textures/entity/courier_stork_dim1",
+        "dim2": "textures/entity/courier_stork_dim2",
+        "dim3": "textures/entity/courier_stork_dim3",
+        "dim4": "textures/entity/courier_stork_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.courier_stork.idle",
+        "walk": "animation.modelling.courier_stork.walk",
+        "clatter": "animation.modelling.courier_stork.clatter",
+        "hit": "animation.modelling.courier_stork.hit",
+        "death": "animation.modelling.courier_stork.death",
+        "state": "controller.animation.modelling.courier_stork"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.courier_stork"
+      ],
+      "spawn_egg": {
+        "base_color": "#ece0cb",
+        "overlay_color": "#29596f"
+      }
+    }
+  }
+}

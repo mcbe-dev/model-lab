@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mooring Post RP",
+    "description": "Stormpost Quay • Mooring Post",
+    "uuid": "a770744e-686a-48ce-8caa-5c5734da98a5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "24b222c8-c788-4215-8c40-2d6248cbd759",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

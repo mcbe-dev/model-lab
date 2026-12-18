@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Letter Wren BP",
+    "description": "Stormpost Quay • Letter Wren",
+    "uuid": "e1d5e3c7-c314-475c-8dc0-8f65e6a8d965",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "560b58d5-5b5d-4c6a-8cc1-450414543227",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "826c4fb5-ca53-48a4-8c8d-d6f0a03155f3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -110,6 +110,23 @@ Products in a collection live under its folder. Each product directory contains 
 | [Lacquer Panel](bamboo_teahouse/lacquer_panel/) | Red lacquer sits in a bamboo frame. |
 | [Jade Panel](bamboo_teahouse/jade_panel/) | Green lacquer sits in a bamboo frame. |
 | [Jade Tile](bamboo_teahouse/jade_tile/) | Glazed green tiles pave the kitchen stage. |
+| [Stormpost Quay](stormpost_quay/) | Eight sky couriers and eight blocks from a landing above the clouds. |
+| [Dirigible Whale](stormpost_quay/dirigible_whale/) | An airship whale carries a parcel gondola between two propellers. |
+| [Courier Stork](stormpost_quay/courier_stork/) | A stork with a red satchel claps its bill at every door. |
+| [Thunder Ram](stormpost_quay/thunder_ram/) | A ram stores lightning in its fleece and charges the quay lamps. |
+| [Copilot Corgi](stormpost_quay/copilot_corgi/) | A corgi in a flight helmet keeps the second seat warm. |
+| [Postbox Strider](stormpost_quay/postbox_strider/) | A walking postbox lowers its flag and hands over a letter. |
+| [Parcel Mouse](stormpost_quay/parcel_mouse/) | A mouse in a postal cap delivers the smallest parcels. |
+| [Letter Wren](stormpost_quay/letter_wren/) | An express letter folded itself into a pair of striped wings. |
+| [Spark Sprite](stormpost_quay/spark_sprite/) | A living spark runs the sorting machine after dark. |
+| [Storm Crate](stormpost_quay/storm_crate/) | A red cargo crate with a lightning mark. |
+| [Airmail Parcel](stormpost_quay/airmail_parcel/) | A striped paper parcel tied with red string. |
+| [Letter Stack](stormpost_quay/letter_stack/) | Three bundles of mail wait for the evening flight. |
+| [Quay Deck](stormpost_quay/quay_deck/) | Weathered planks rest on a cross beam. |
+| [Quay Railing](stormpost_quay/quay_railing/) | Two rails with brass caps line the edge of the landing. |
+| [Mooring Post](stormpost_quay/mooring_post/) | A stackable timber mast with a brass collar. |
+| [Storm Lantern](stormpost_quay/storm_lantern/) | A jar of lightning lights the last flight home. |
+| [Windsock](stormpost_quay/windsock/) | A striped sock shows the couriers which way to lean. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |

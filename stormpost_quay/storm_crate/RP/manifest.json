@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Storm Crate RP",
+    "description": "Stormpost Quay • Storm Crate",
+    "uuid": "228dc6b3-f015-4d65-85f5-40705817eacc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6cb7d63f-6b09-41f8-82b1-c5b445ab13af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

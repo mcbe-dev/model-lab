@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Parcel Mouse RP",
+    "description": "Stormpost Quay • Parcel Mouse",
+    "uuid": "4a7240b0-d382-4b9a-807e-1c1586889722",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "178905ee-d1f3-4f6e-8eae-ca42cc4eb061",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

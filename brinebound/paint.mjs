@@ -39,7 +39,13 @@ export function paint(p){
     if(y===H-1&&H>2)tone--
     if(!x&&W>1)tone++
     if(x===W-1&&W>2)tone--
-    if(mat==='light')tone=2+top+(x&&y&&x<W-1&&y<H-1?2:0)
+    if(mat==='light'){
+     // Narrow helmet strips have no interior pixels. Shade along their length.
+     const length=Math.max(W,H),along=W>H?x:y
+     const edge=Math.min(along,length-1-along)
+     if(Math.min(W,H)===2&&length>=8)tone=2+top+Math.min(2,edge)
+     else tone=2+top+(x&&y&&x<W-1&&y<H-1?2:0)
+    }
     if(mat==='blush'&&W>=3&&H>=3&&x===1&&y===1)tone=0
     im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,tone))],4*(Y*width+X))
    }

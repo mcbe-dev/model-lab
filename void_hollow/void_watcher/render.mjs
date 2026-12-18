@@ -1,4 +1,5 @@
 import {radians} from '../sides.mjs'
+import {wanted} from '../../_build/select.mjs'
 import {particleRenderer} from '../particle-preview.mjs'
 import {shadePixel,editorArt} from '../material.mjs'
 import {stage,levels,lighting} from '../eyes.mjs'
@@ -16,7 +17,7 @@ const tex=png('RP/textures/entity/void_watcher.png'), icon=png('void_watcher.png
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/void_watcher-'+k
 const reelsOnly=process.argv.includes('--reels-only')
-function still(k,im){if(reelsOnly)return;saveChanged(out(k)+'.png',PNG.sync.write(im))}
+function still(k,im){if(reelsOnly||!wanted('stills'))return;saveChanged(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
  const w=n*src.width,h=n*src.height,im=new PNG({width:w,height:h})
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
@@ -93,7 +94,7 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
 still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,dustAt('idle',.25)))
 still('night',render(864,864,frame('idle',.25),.43,.28,45,0,[],0,true))
 // Lock the body pose for a front view of the actual lid tracks and energy stages.
-if(!reelsOnly){
+if(!reelsOnly&&wanted('closure')){
  const gif=gifenc.GIFEncoder()
  for(let f=0;f<26;f++){
   const t=f/20,pose=single(null,0),death=single('death',t)
@@ -107,6 +108,7 @@ if(!reelsOnly){
 }
 renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),lighting('void_watcher',key,t,clips)))
 if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
+ if(!wanted(type))continue
  const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){

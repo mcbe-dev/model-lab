@@ -70,6 +70,6 @@ Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnac
 
 ## Source and checks
 
-Run `npm ci`, `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+Run `npm ci` at the repository root. Run `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 
 The tests compare every export with its archive and check UV islands, emission and the cooling textures. They sample each clip at 20 fps for ground contact, visible bounds and cubes that cut into each other. Live gameplay, material brightness and collision behavior remain unverified.

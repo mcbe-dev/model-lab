@@ -1,3 +1,4 @@
+import {wanted} from '../_build/select.mjs'
 import {spells,emitSpell,shapes} from './spells.mjs'
 import {effects} from './combat.mjs'
 import {hover} from './motion.mjs'
@@ -219,7 +220,7 @@ for(const p of products){
  if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
  if(process.argv.includes('--rotors')&&!rotors[p.id])continue
- if(reelsOnly||process.argv.includes('--scene'))continue
+ if(reelsOnly||!wanted('stills',p.id)||process.argv.includes('--scene'))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  save(p.out+'3d',render(p,720,yaw,pitch,'idle',0))
  const tex=pngFromModel(p)
@@ -233,6 +234,7 @@ function pngFromModel(p){
 }
 fs.mkdirSync('previews',{recursive:true})
 function animateGif(file,count,get){
+ if(!wanted(file+'.gif'))return
  const gif=gifenc.GIFEncoder()
  for(let f=0;f<count;f++){
   const im=get(f/20)
@@ -296,7 +298,7 @@ if(!reelsOnly&&!process.argv.includes('--scene')){
   return enlarge(frame,10)
  })
 }
-if(!reelsOnly){
+if(!reelsOnly&&wanted('scene')){
  const c=camera(1800,1170,0,.28,264,45)
  const cubes=[],hall={bones:[{name:'hall',pivot:[0,0,0],cubes}],clips:{}}
  function stone(paint,x,y,z,w,h,d,angle=0){

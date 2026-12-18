@@ -1,3 +1,4 @@
+import {tracked} from './_build/files.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -7,10 +8,10 @@ import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 
 process.chdir(import.meta.dirname)
-const require=createRequire(new URL('./etc/github_octocat/package.json',import.meta.url))
+const require=createRequire(import.meta.url)
 const {PNG}=require('pngjs')
 const {zipSync,unzipSync}=require('fflate')
-const files=execFileSync('git',['ls-files','-z','--','*.png','*.bbmodel','*.mcaddon'],{encoding:'utf8'}).split('\0').filter(Boolean)
+const files=tracked('*.png','*.bbmodel','*.mcaddon')
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex')
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'model-png-'))
 const unique=new Map(),sources=new Map(),stats={}

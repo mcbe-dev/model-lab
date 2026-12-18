@@ -63,7 +63,7 @@ For Vibrant Visuals or RTX, verify support in the target rendering mode. Place a
 
 ## Lossless PNG compression
 
-After rebuilding assets, run `npm ci --prefix etc/github_octocat` to install the PNG and ZIP libraries. Put oxipng on PATH (tested with 9.1.2) and run `node optimize-png.mjs` from the repository root. Stage new assets first so Git lists them. The script checks decoded RGBA pixels before replacing smaller PNGs, including textures embedded in Blockbench projects and Bedrock add-ons. It skips GIFs. Verify the results with `node check-textures.mjs` and the affected pack tests.
+After rebuilding assets, run `npm ci` to install the PNG and ZIP libraries. Put oxipng on PATH (tested with 9.1.2) and run `node optimize-png.mjs` from the repository root. Stage new assets first so Git lists them. The script checks decoded RGBA pixels before replacing smaller PNGs, including textures embedded in Blockbench projects and Bedrock add-ons. It skips GIFs. Verify the results with `node check-textures.mjs` and the affected pack tests.
 
 ## Sources
 

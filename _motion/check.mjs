@@ -2,7 +2,7 @@ import {productPath} from '../products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-const Molang=createRequire(new URL('../etc/github_octocat/package.json',import.meta.url))('molangjs')
+const Molang=createRequire(import.meta.url)('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
 for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","rift_wyrmling","eclipse_seed","rift_wyrm","eclipse_engine"]){
@@ -24,6 +24,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.equal(edit.loop,clip.loop===true?'loop':clip.loop?'hold':'once')
    if(key==='jump')assert.equal(edit.loop,'hold')
    if(clip.loop===true)for(const channels of Object.values(clip.bones))for(const track of Object.values(channels)){
+    if(Array.isArray(track)){assert.deepEqual(track,[0,0,0]);continue}
     if(id==='eclipse_engine'&&typeof track['0.00']?.[2]==='string'){assert.match(track['0.00'][2],/^(-1|2) \* v\.phase$/);continue}
     assert.deepEqual(track['0.00'],track[clip.animation_length.toFixed(2)])
    }
@@ -114,7 +115,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.deepEqual(scales[0],[0,0,0])
    assert.deepEqual(scales.at(-1),[0,0,0])
    assert(scales.some(v=>v[0]>1))
-   for(const [bone,data] of Object.entries(clip.bones))if(bone.startsWith('bolt_'))assert(Object.values(data.scale).every(v=>v.every(n=>n===0)))
+   for(const [bone,data] of Object.entries(clip.bones))if(bone.startsWith('bolt_'))assert((Array.isArray(data.scale)?[data.scale]:Object.values(data.scale)).every(v=>v.every(n=>n===0)))
    else if(bone!=='portal'&&!bone.startsWith('lid_')&&!bone.startsWith('fx_'))assert(!data.scale)
   }
   for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|fx_|lid_)/.test(bone)){

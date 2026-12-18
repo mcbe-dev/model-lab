@@ -1,3 +1,4 @@
+import {wanted} from '../../_build/select.mjs'
 import {header,inks,schedule} from '../../_motion/header.mjs'
 import {renderReel} from '../../_motion/reel.mjs'
 import {frame,clips,duration,single,route} from './playback.mjs'
@@ -13,7 +14,7 @@ const tex=png('RP/textures/entity/github_octocat.png'), icon=png('github_octocat
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/github_octocat-'+k
 const reelsOnly=process.argv.includes('--reels-only')
-function still(k,im){if(reelsOnly)return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
+function still(k,im){if(reelsOnly||!wanted('stills'))return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
  const w=n*src.width,im=new PNG({width:w,height:n*src.height})
  for(let y=0;y<im.height;y++)for(let x=0;x<w;x++){
@@ -81,6 +82,7 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
 still('3d',render(720,720,frame('idle',.25),.52,.26,34))
 renderReel(gifenc,out('all')+'.gif',clips,frame,pose=>render(384,432,pose,.38,.19,44,1,20))
 if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
+ if(!wanted(type))continue
  const frames=[],gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  const wide=['attack','sequence'].includes(type)
  const palette=gifenc.quantize(render(384,384,single("attack",.35),.52,.26,42).data,150).concat(gifenc.quantize(render(384,384,single("summon",1.75),.38,.19,38).data,95)).concat([[255,215,134],[255,255,218],[255,186,88],[238,145,68]])

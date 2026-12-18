@@ -72,6 +72,6 @@ The story describes the garden. The add-on provides summonable animation studies
 
 [Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.
 
-Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with `npm ci`, then `npm run build` to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
+Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 
 The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.

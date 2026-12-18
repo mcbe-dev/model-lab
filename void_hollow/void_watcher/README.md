@@ -140,7 +140,7 @@ The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 11 solid cu
 
 ## Rebuild and check
 
-With Node.js 22 or later, run `npm ci` in this directory. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Rendering uses the [Blockbench MCP particle resolver](https://github.com/mcbe-dev/blockbench-mcp/commit/e15402573474ed78601e3e27e689521eb8f6b375). Place the MCP checkout beside this repository or set BLOCKBENCH_MCP_DIR to its absolute directory. From the product directory, populate the external cache once and run the offline renderer.
+With Node.js 22 or later, run `npm ci` at the repository root. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Rendering uses the [Blockbench MCP particle resolver](https://github.com/mcbe-dev/blockbench-mcp/commit/e15402573474ed78601e3e27e689521eb8f6b375). Place the MCP checkout beside this repository or set BLOCKBENCH_MCP_DIR to its absolute directory. From the product directory, populate the external cache once and run the offline renderer.
 
 ```powershell
 node ../../../blockbench-mcp/vanilla-particle.mjs v1.21.90.3 minecraft:falling_dust

@@ -1,3 +1,4 @@
+import {hiddenFaces} from '../_build/faces.mjs'
 import {PNG} from 'pngjs'
 import {transforms, cubeSpace, bounds} from './rig.mjs'
 import {luminous} from './paint.mjs'
@@ -51,10 +52,13 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
  function place({bones, texture}, pose, {at = [0, 0, 0], turn = 0, shade = 1, lit = false} = {}) {
   const orient = ([x, y, z]) => [x * cos(turn) + z * sin(turn), y, z * cos(turn) - x * sin(turn)]
   const space = transforms(bones, pose)
+  const hidden = hiddenFaces(bones, texture)
   for (const {name, cubes} of bones) for (const cube of cubes) {
    const local = cubeSpace(cube), [cw, ch, cd] = cube.size, [u, v] = cube.uv
+   const skip = hidden.get(cube)
    const world = p => orient(space[name](local(p))).map((n, i) => n + at[i])
    for (const [normal, horizontal, vertical, column, row] of faces) {
+    if (skip?.has(column + row * 5)) continue
     const facing = orient(space[name](local(normal, true), true))
     if (dot(view, facing) < 1e-6) continue
     const [o, r, d] = [[-1, -1], [1, -1], [-1, 1]].map(([i, j]) => project(world(normal.map((n, k) => n + i * horizontal[k] + j * vertical[k]))))

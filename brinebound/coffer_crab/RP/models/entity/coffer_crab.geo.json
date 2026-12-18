@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.coffer_crab","texture_width":256,"texture_height":128,"visible_bounds_width":8,"visible_bounds_height":7,"visible_bounds_offset":[0,1,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.coffer_crab","texture_width":256,"texture_height":128,"visible_bounds_width":6,"visible_bounds_height":6,"visible_bounds_offset":[0,0.9375,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
 {"name":"body","pivot":[0,15,0],"cubes":[{"origin":[-8.5,4,-6.5],"size":[17,6,13],"inflate":0.0371504749303133,"uv":[134,0]},
 {"origin":[-9.5,9.5,-7],"size":[19,7,14],"inflate":-0.05478905348597124,"uv":[68,0]},
 {"origin":[-10,15,-7.5],"size":[20,2,15],"inflate":0.043651732511703394,"uv":[0,22]},

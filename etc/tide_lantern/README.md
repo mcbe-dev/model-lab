@@ -47,7 +47,7 @@ The held model uses a fixed pose for each camera perspective. The previews are o
 | Held lantern | [Attachable](RP/attachables/tide.json) → [Held geometry](RP/models/entity/tide_held.geo.json) + [Hand poses](RP/animations/tide.animation.json) + [64×64 texture](RP/textures/entity/tide.png) |
 | Display entity | [Server entity](BP/entities/tide.json) ↔ [Client entity](RP/entity/tide.entity.json) → [Base geometry](RP/models/entity/tide.geo.json) + the same texture |
 
-From this directory, run `node check.mjs` with Node.js 22 or later to check pack references and UVs. Install the shared PNG decoder with `npm ci --prefix ../github_octocat` and run `node preview.mjs` to regenerate the previews.
+From this directory, run `node check.mjs` with Node.js 22 or later to check pack references and UVs. Install the shared PNG decoder with `npm ci --prefix ../..` and run `node preview.mjs` to regenerate the previews.
 
 [Modeling guide](../../README.md) · [UV layout and palette](../../TEXTURES.md)
 

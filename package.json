@@ -1,0 +1,29 @@
+{
+  "name": "bedrock-modeling",
+  "private": true,
+  "workspaces": [
+    "aurora_caravan",
+    "bamboo_teahouse",
+    "brinebound",
+    "cinder_foundry",
+    "etc/github_octocat",
+    "etc/moss_mage",
+    "meridian_vault",
+    "moonglaze_court",
+    "stormpost_quay",
+    "void_hollow",
+    "void_hollow/void_watcher"
+  ],
+  "scripts": {
+    "build": "node _build/pipeline.mjs",
+    "test": "node _build/test.mjs",
+    "auditModels": "node _build/audit.mjs"
+  },
+  "dependencies": {
+    "fflate": "0.8.4",
+    "gifenc": "1.0.3",
+    "omggif": "1.0.10",
+    "pngjs": "7.0.0",
+    "molangjs": "1.6.6"
+  }
+}

@@ -29,8 +29,9 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
       images++
     }
   }
-  if (/^[^/.][^/]*\/README\.md$/.test(file)) {
+  if (file.endsWith('/README.md') && !file.startsWith('.')) {
     const folder = path.posix.dirname(file)
+    const id = path.posix.basename(folder)
     const animations = new Set()
     const read = f => JSON.parse(fs.readFileSync(f, 'utf8'))
     for (const f of files.filter(f => f.startsWith(folder + '/RP/animations/') && f.endsWith('.json'))) {
@@ -38,14 +39,15 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
         if (clip.animation_length > 0) animations.add(name)
       }
     }
-    for (const f of files.filter(f => f.startsWith(folder + '/') && f.endsWith('.bbmodel'))) {
+    for (const f of files.filter(f => path.posix.dirname(f) === folder && f.endsWith('.bbmodel'))) {
       for (const clip of read(f).animations ?? []) animations.add(clip.name)
     }
     if (animations.size) {
-      assert(source.includes(clipGallery(folder)), file + ' has a stale animation gallery')
+      assert(gallery.has(folder + '/previews/' + id + '-all.gif'), file + ' missing continuous reel')
+      assert(source.includes(clipGallery(id)), file + ' has a stale animation gallery')
       for (const name of animations) {
         const key = name.split('.').at(-1)
-        const gif = folder + '/previews/' + folder + '-' + key + '.gif'
+        const gif = folder + '/previews/' + id + '-' + key + '.gif'
         assert(gallery.has(gif), file + ' missing clip ' + name)
         clips++
       }
@@ -56,7 +58,7 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
   }
 }
 for (const file of files.filter(f => /^[^/.][^/]*\/.*\.bbmodel$/.test(f))) {
-  const product = file.split('/')[0]
+  const product = path.posix.dirname(file)
   assert(tracked.has(product + '/README.md'), product + ' needs a README')
 }
 console.log({docs, examples, images, links, clips})

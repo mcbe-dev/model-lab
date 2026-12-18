@@ -5,7 +5,7 @@ description: Create and deliver Minecraft Bedrock models, textures, icons, flipb
 
 Write documentation and commit messages in English. Read the repository instructions, product README and existing sources. Identify target version, graphics mode, display contexts and the parts that move.
 
-1. Use the full product name in snake_case at the repository root. Keep the latest editable sources, packs, checks and previews together. Remove obsolete versions and comparison images.
+1. Use the full product name in snake_case. Keep related products inside their collection directory and standalone products at the repository root. Keep the latest editable sources, packs, checks and previews together. Remove obsolete versions and comparison images.
 2. Inspect Blockbench through modelling-blockbench MCP. Distinguish saved files from unsaved tabs. Leave the user's tabs open. Handle MCP development and service management in a separate session.
 3. Check silhouette, pivots and UVs. Compare embedded textures with exports. Verify pack IDs, paths and bone references. The two scripts under tide_lantern are specific to that lantern.
 4. Save a three-quarter render of the textured model and front, back, left, right, top and bottom views in previews/. Enlarge textures and icons using nearest-neighbor sampling. For flipbooks and moving animations, verify GIF frame order, timing and playback.

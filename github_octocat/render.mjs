@@ -1,4 +1,6 @@
-import {frame,clips,duration,single} from './playback.mjs'
+import {header,inks,schedule} from '../motion/header.mjs'
+import {renderReel} from '../motion/reel.mjs'
+import {frame,clips,duration,single,route} from './playback.mjs'
 import fs from 'node:fs'
 import {GifReader} from 'omggif'
 import assert from 'node:assert/strict'
@@ -10,7 +12,8 @@ const bones=read('RP/models/entity/github_octocat.geo.json')['minecraft:geometry
 const tex=png('RP/textures/entity/github_octocat.png'), icon=png('github_octocat.png')
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/github_octocat-'+k
-function still(k,im){fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
+const reelsOnly=process.argv.includes('--reels-only')
+function still(k,im){if(reelsOnly)return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
  const w=n*src.width,im=new PNG({width:w,height:n*src.height})
  for(let y=0;y<im.height;y++)for(let x=0;x<w;x++){
@@ -76,13 +79,18 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
  still(name,render(432,432,single("idle",0),y,p,32))
 }
 still('3d',render(720,720,frame('idle',.25),.52,.26,34))
-for(const type of [...Object.keys(clips),'sequence']){
+renderReel(gifenc,out('all')+'.gif',clips,frame,pose=>render(384,432,pose,.38,.19,44,1,20))
+if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
  const frames=[],gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  const wide=['attack','sequence'].includes(type)
  const palette=gifenc.quantize(render(384,384,single("attack",.35),.52,.26,42).data,150).concat(gifenc.quantize(render(384,384,single("summon",1.75),.38,.19,38).data,95)).concat([[255,215,134],[255,255,218],[255,186,88],[238,145,68]])
  for(let f=0;f<Math.round(seconds*20);f++){
  const pose=frame(type,f/20)
- const im=type==="summon"||type==="sequence"?render(512,560,pose,.38,.19,44,1,20):wide?render(544,416,pose,.60,.35,48,2):render(400,400,pose,.52,.26,38)
+ let im=type==="summon"||type==="sequence"?render(512,560,pose,.38,.19,44,1,20):wide?render(544,416,pose,.60,.35,48,2):render(400,400,pose,.52,.26,38)
+ if(type==='sequence'){
+  if(!f)palette.push(...inks)
+  im=header(im,schedule(route),f,Math.round(seconds*20))
+ }
  const pixels=gifenc.applyPalette(im.data,palette);frames.push(pixels);gif.writeFrame(pixels,im.width,im.height,{palette,delay:50,repeat:0})
  }
  gif.finish()

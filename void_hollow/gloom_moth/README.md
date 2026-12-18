@@ -1,0 +1,81 @@
+# Gloom Moth
+
+A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face.
+
+![Gloom Moth 3d](previews/gloom_moth-3d.png)
+
+[Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+76 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
+
+<!-- clips:start -->
+
+## Animation gallery · 6 clips
+
+### All animations · 9.1 s
+
+![gloom_moth full animation reel](previews/gloom_moth-all.gif)
+
+summon → idle → fly → attack → hit → death
+
+The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · once | [Idle](previews/gloom_moth-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![gloom_moth summon](previews/gloom_moth-summon.gif) | ![gloom_moth idle](previews/gloom_moth-idle.gif) |
+
+| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![gloom_moth fly](previews/gloom_moth-fly.gif) | ![gloom_moth attack](previews/gloom_moth-attack.gif) |
+
+| [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once | [Death](previews/gloom_moth-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![gloom_moth hit](previews/gloom_moth-hit.gif) | ![gloom_moth death](previews/gloom_moth-death.gif) |
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+The wings lift, fold into a narrow dive and flare on recovery.
+
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+The wings beat faster in flight and the tails follow with a delay.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:gloom_moth ~ ~ ~4
+/event entity @e[type=modelling:gloom_moth,c=1] modelling:attack
+/damage @e[type=modelling:gloom_moth,c=1] 1
+```
+
+Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Gloom Moth front](previews/gloom_moth-front.png) | ![Gloom Moth back](previews/gloom_moth-back.png) | ![Gloom Moth left](previews/gloom_moth-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Gloom Moth right](previews/gloom_moth-right.png) | ![Gloom Moth top](previews/gloom_moth-top.png) | ![Gloom Moth bottom](previews/gloom_moth-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Gloom Moth texture](previews/gloom_moth-texture.png) | ![Gloom Moth icon](previews/gloom_moth-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

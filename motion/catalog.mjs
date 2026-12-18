@@ -1,13 +1,15 @@
+import {products,productPath} from '../products.mjs'
+import {playlist,order} from './reel.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=path.resolve(import.meta.dirname,'..')
-const order='summon idle walk run jump fly glide attack defense defense_idle defense_attack defense_end healing hit death'.split(' ')
 export function gallery(id,prefix=''){
- const project=JSON.parse(fs.readFileSync(path.join(root,id,id+'.bbmodel')))
+ const project=JSON.parse(fs.readFileSync(path.join(root,productPath(id),id+'.bbmodel')))
  const clips=project.animations.map(a=>({...a,key:a.name.split('.').pop()}))
  const rank=k=>order.includes(k)?order.indexOf(k):order.indexOf('hit')-.5
  clips.sort((a,b)=>rank(a.key)-rank(b.key))
+ const reel=playlist(Object.fromEntries(clips.map(a=>[a.key,{animation_length:a.length}])))
  const cards=clips.map(({key,length,loop})=>{
   const url=prefix+'previews/'+id+'-'+key+'.gif'
   const label=key.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
@@ -20,13 +22,19 @@ export function gallery(id,prefix=''){
   else rows.push('| '+pair.map(c=>c[0]).join(' | ')+' |\n|:---:|:---:|\n| '+pair.map(c=>c[1]).join(' | ')+' |')
  }
  return ['<!-- clips:start -->','## Animation gallery · '+clips.length+' clips',
+  '### All animations · '+reel.frames/20+' s',
+  '!['+id+' full animation reel]('+prefix+'previews/'+id+'-all.gif)',
+  reel.entries.map(e=>e.key.replaceAll('_',' ')).join(' → '),
+  'The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.',
+  '### Individual clips',
   'Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.',
   ...rows,'<!-- clips:end -->'].join('\n\n')
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
- for(const id of fs.readdirSync(root)){
-  const file=path.join(root,id,'README.md')
-  if(!fs.existsSync(file)||!fs.existsSync(path.join(root,id,'RP/entity')))continue
+ for(const folder of products){
+  const id=path.basename(folder)
+  const file=path.join(root,folder,'README.md')
+  if(!fs.existsSync(file)||!fs.existsSync(path.join(root,folder,'RP/entity')))continue
   const source=fs.readFileSync(file,'utf8')
   if(source.includes('<!-- clips:start -->'))fs.writeFileSync(file,source.replace(/<!-- clips:start -->[\s\S]*?<!-- clips:end -->/,()=>gallery(id)))
  }

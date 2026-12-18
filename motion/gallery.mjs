@@ -1,3 +1,4 @@
+import {productPath} from '../products.mjs'
 import fs from 'node:fs'
 import {createRequire} from 'node:module'
 const require=createRequire(new URL('../github_octocat/package.json',import.meta.url))
@@ -5,7 +6,7 @@ const {PNG}=require('pngjs'),{GifReader}=require('omggif'),gif=require('gifenc')
 process.chdir(import.meta.dirname)
 fs.mkdirSync('previews',{recursive:true})
 const ids=["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher"]
-const source=(id,name)=>fs.readFileSync('../'+id+'/previews/'+id+'-'+name)
+const source=(id,name)=>fs.readFileSync('../'+productPath(id)+'/previews/'+id+'-'+name)
 function grid(images,size){
  const out=new PNG({width:size*2,height:size*3})
  for(const [i,{width:w,height:h,data}] of images.entries()){

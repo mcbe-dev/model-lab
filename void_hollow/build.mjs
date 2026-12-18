@@ -1,20 +1,21 @@
-import {inserts,insertTracks} from '../void_watcher/fracture.mjs'
+import {inserts,insertTracks} from './void_watcher/fracture.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
-import {zipSync} from 'fflate'
+import {execFileSync} from 'node:child_process'
+import {zipSync,unzipSync} from 'fflate'
 import {products,separateFaces} from './models.mjs'
 import {paint} from './paint.mjs'
 import {animate} from './motion.mjs'
 process.chdir(import.meta.dirname)
-const root=id=>id==='void_hollow'?'.':'../'+id
+const root=id=>id==='void_hollow'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
-const version=[1,0,0]
 function bundle(id,title,files,entries){
+ const version=id==='void_hollow'?[1,1,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -126,4 +127,11 @@ for(const p of products){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-bundle('void_hollow','Void Hollow',all,products)
+// Rebuild the standalone rig first. Only the collection owns manifests and language tables.
+execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
+for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/void_watcher.mcaddon')))){
+ if(key.endsWith('/manifest.json')||key.includes('/texts/'))continue
+ if(key in all)throw Error('Duplicate collection path '+key)
+ all[key]=Buffer.from(data)
+}
+bundle('void_hollow','Void Hollow',all,[...products,{id:'void_watcher',title:'Void Watcher',mob:true}])

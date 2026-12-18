@@ -6,9 +6,9 @@ Write all documentation and commit messages in English, including titles and bod
 
 ## Product directories
 
-- Use the full product name in snake_case for each top-level product directory. Keep only current sources, exports and previews. Remove obsolete versions and comparison images.
+- Use the full product name in snake_case. Place members of a pack in subdirectories of the collection, such as `void_hollow/void_watcher/`. Keep independent products at the root. Keep only current sources, exports and previews. Remove obsolete versions and comparison images.
 - Link each product from the root README. Introduce the product in its own README.md and use relative paths to embed the previews.
-- Include a textured 3D render, directional views, an enlarged texture and a separate icon when available. Include a playable GIF for each flipbook or moving animation.
+- Include a textured 3D render, directional views, an enlarged texture and a separate icon when available. Include a playable GIF for each flipbook or moving animation. For every animated entity, also render a continuous full-motion GIF that plays every exported clip, including reactions and alternate states. Embed it above the individual clips in the product README with the playback order. Use the [reel tool](motion/README.md) to reserve a header above the model with the current name on the left, muted next name on the right, elapsed times and progress bars. Keep focused transition studies separate. Static display entities show their fixed poses.
 
 ## Editor access
 

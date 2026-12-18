@@ -1,3 +1,4 @@
+import {products} from './products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
@@ -5,7 +6,7 @@ const {PNG}=createRequire(new URL('./github_octocat/package.json',import.meta.ur
 process.chdir(import.meta.dirname)
 let models=0,faces=0
 const flat=[]
-for(const id of fs.readdirSync('.').filter(f=>fs.existsSync(f+'/RP/models'))){
+for(const id of products){
  for(const file of fs.readdirSync(id).filter(f=>f.endsWith('.bbmodel'))){
   const model=JSON.parse(fs.readFileSync(id+'/'+file))
   const atlas=PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64'))

@@ -1,3 +1,4 @@
+import {productPath} from '../products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
@@ -5,7 +6,7 @@ const Molang=createRequire(new URL('../github_octocat/package.json',import.meta.
 const parser=new Molang()
 process.chdir(import.meta.dirname)
 for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher"]){
- const read=file=>JSON.parse(fs.readFileSync('../'+id+'/'+file))
+ const read=file=>JSON.parse(fs.readFileSync('../'+productPath(id)+'/'+file))
  const controllers=read('RP/animation_controllers/'+id+'.json').animation_controllers
  const clips=read('RP/animations/'+id+'.animation.json').animations
  const project=read(id+'.bbmodel')
@@ -14,7 +15,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
  const flight={gloom_moth:'fly',void_watcher:'glide'}[id]
  const jump=!flight&&id!=='hollow_sentinel'
  const moves=flight?[flight]:['walk','run',...(jump?['jump']:[])]
- for(const file of fs.readdirSync('../'+id+'/RP/entity')){
+ for(const file of fs.readdirSync('../'+productPath(id)+'/RP/entity')){
   const client=read('RP/entity/'+file)['minecraft:client_entity'].description
   assert(client.scripts.animate.includes(mage?'movement':cat?'motion':'state'))
   for(const key of [...moves,'hit','death']){
@@ -52,7 +53,15 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
   if(name==='portal'||/^(ward|heal|bolt|branch|main|merge|root_node|fork|stem|tip_node|crate|lid)/.test(name))continue
   for(const scale of Object.values(channels.scale??{}))assert.deepEqual(scale,[1,1,1],id+' '+name)
  }
- if(portal){
+ if(id==='void_watcher'){
+  const summon=clips['animation.modelling.'+id+'.summon'],idle=clips['animation.modelling.'+id+'.idle']
+  for(const [bone,data] of Object.entries(summon.bones)){
+   for(const [c,track] of Object.entries(data)){
+    if(bone==='portal'&&c==='rotation')continue
+    assert.deepEqual(Object.values(track).at(-1),Object.values(idle.bones[bone][c])[0])
+   }
+  }
+ }else if(portal){
   const summon=clips['animation.modelling.'+id+'.summon']
   for(const clip of [summon,death]){
    const scales=Object.values(clip.bones.portal.scale)

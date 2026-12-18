@@ -1,3 +1,4 @@
+import {gifTicks} from '../_motion/gif-ticks.mjs'
 import {ratio,speed} from './rotor.mjs'
 import {editorArt} from './material.mjs'
 import {seam} from './eyes.mjs'
@@ -206,10 +207,9 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
- assert.equal(gif.numFrames(),Math.round(duration*20))
- for(let i=0;i<gif.numFrames();i++){
-  assert.equal(gif.frameInfo(i).delay,5)
-  gif.decodeAndBlitFrameRGBA(i,rgba)
+ const timeline = gifTicks(gif, Math.round(duration*20))
+ for(let i=0;i<timeline.length;i++){
+  if (timeline[i] !== timeline[i-1]) gif.decodeAndBlitFrameRGBA(timeline[i],rgba)
   frames++
  }
 }

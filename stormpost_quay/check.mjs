@@ -1,3 +1,4 @@
+import {gifTicks} from '../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
@@ -58,11 +59,10 @@ function checkAtlas({bones}, {width, height, data}) {
 }
 function checkGif(id, key, count) {
  const reader = new GifReader(fs.readFileSync(id + '/previews/' + id + '-' + key + '.gif'))
- assert.equal(reader.numFrames(), count, key)
+ const readerTicks = gifTicks(reader, count)
  const pixels = Buffer.alloc(reader.width * reader.height * 4), frames = new Set()
  for (let i = 0; i < count; i++) {
-  assert.equal(reader.frameInfo(i).delay, 5)
-  reader.decodeAndBlitFrameRGBA(i, pixels)
+  if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i], pixels)
   frames.add(pixels.toString('base64'))
  }
  assert(frames.size > 1, key)

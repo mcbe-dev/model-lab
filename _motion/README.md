@@ -54,6 +54,12 @@ For a new rig, put `render.mjs` in its product directory or collection. Call `re
 
 Run `node _motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved Blockbench timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
 
+## Lossless GIF compression
+
+Install Gifsicle (tested with 1.93) on PATH or set `GIFSICLE` to its executable. Run `npm ci --prefix etc/github_octocat` for the shared GIF decoder. After rendering, run `node optimize-gif.mjs` at the repository root for all Git-tracked GIFs, or append individual repository-relative GIF paths. Stage new files first.
+
+Gifsicle can combine consecutive identical frames by adding their delays. The optimizer checks dimensions, loop count and total duration, then compares composited RGBA pixels at every 50 ms tick. Both timelines must use positive delays divisible by 50 ms. It accepts only smaller results and skips transparent starting canvases and disposal modes requiring background or previous-frame restoration. Run `node _motion/reels.mjs --check` after compression.
+
 ## Verification
 
 Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../etc/github_octocat/), run `node _motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.

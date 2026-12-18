@@ -1,3 +1,4 @@
+import {gifTicks} from '../_motion/gif-ticks.mjs'
 import {effects} from './combat.mjs'
 import {rotors,angle,rate} from './rotor.mjs'
 import fs from 'node:fs'
@@ -66,11 +67,10 @@ for(const {id,bones} of products){
  assert.equal(names.size,bones.length+(id==='vigil_cantor'?flames.length*13:0))
  function gif(key,count){
   const reader=new GifReader(fs.readFileSync(id+'/previews/'+id+'-'+key+'.gif'))
-  assert.equal(reader.numFrames(),count)
+  const readerTicks = gifTicks(reader, count)
   const buf=Buffer.alloc(reader.width*reader.height*4),frames=new Set()
   for(let i=0;i<count;i++){
-   assert.equal(reader.frameInfo(i).delay,5)
-   reader.decodeAndBlitFrameRGBA(i,buf)
+   if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i],buf)
    frames.add(buf.toString('base64'))
   }
   assert(frames.size>1)

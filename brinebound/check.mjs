@@ -1,3 +1,4 @@
+import {gifTicks} from '../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
@@ -93,12 +94,11 @@ for(const {id} of products){
    }
   }
   const gif=new omggif.GifReader(fs.readFileSync(id+'/previews/'+id+'-'+name.split('.').pop()+'.gif'))
-  assert.equal(gif.numFrames(),20*anim.length)
+  const timeline = gifTicks(gif, 20*anim.length)
   assert.equal(gif.loopCount(),0)
   const pixels=Buffer.alloc(gif.width*gif.height*4)
-  for(let j=0;j<gif.numFrames();j++){
-   assert.equal(gif.frameInfo(j).delay,5)
-   gif.decodeAndBlitFrameRGBA(j,pixels)
+  for(let j=0;j<timeline.length;j++){
+   if (timeline[j] !== timeline[j-1]) gif.decodeAndBlitFrameRGBA(timeline[j],pixels)
   }
  }
  console.log('PASS',id,i,'cubes',names.size,'bones')

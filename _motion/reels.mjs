@@ -1,3 +1,4 @@
+import {gifTicks} from './gif-ticks.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -52,13 +53,12 @@ for(const {id,dir,owner,model} of targets){
  const file='previews/'+id+'-all.gif'
  assert(fs.readFileSync(dir+'/README.md','utf8').includes(']('+file+')'))
  const reader=new GifReader(fs.readFileSync(dir+'/'+file))
- assert.equal(reader.numFrames(),frames)
+ const readerTicks = gifTicks(reader, frames)
  assert.equal(reader.loopCount(),0)
  const pixels=Buffer.alloc(reader.width*reader.height*4)
  const bodies=new Map()
  for(let i=0;i<frames;i++){
-  assert.equal(reader.frameInfo(i).delay,5)
-  reader.decodeAndBlitFrameRGBA(i,pixels)
+  if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i],pixels)
   const expected=header({width:reader.width,height:0,data:Buffer.alloc(0)},entries,i,frames)
   const entry=entries.findLast(e=>e.start<=i)
   const local=i-entry.start-entry.lead

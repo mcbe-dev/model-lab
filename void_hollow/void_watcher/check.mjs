@@ -144,28 +144,29 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.position,[0,0,0])
   assert.deepEqual(b.rotation,[0,0,0])
 }
-assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
+assert.equal(client.particle_effects.purple_dust,'minecraft:falling_dust')
 assert.equal(g.bones.length,41)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,50)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,45)
 const coreCubes=g.bones.find(b=>b.name==='core').cubes
 assert.equal(coreCubes.length,7)
 assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)
 for(const b of g.bones.filter(b=>b.name.startsWith('satellite_')))assert.equal(b.cubes.length,1)
-assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\//.test(p)))
+assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\/.*dust/.test(p)))
 const core=g.bones.find(b=>b.name==='core')
 const used=new Set()
 let events=0
 for(const animation of m.animations){
  const exported=clips[animation.name].particle_effects
  const keys=animation.animators.effects.keyframes
- assert.equal(keys.length,Object.keys(exported).length)
+ assert.equal(keys.length,Object.values(exported).flat().length)
  for(const {channel,time,data_points:[{locator,effect,file,script}]} of keys){
   assert.equal(channel,'particle')
   assert(!file)
+  if(!core.locators[locator])continue
   assert.equal(effect,'purple_dust')
   assert.equal(script,'variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;')
   assert(time>=0&&time<animation.length)
-  assert.deepEqual(exported[time.toFixed(2)],{locator,effect,pre_effect_script:script})
+  assert([].concat(exported[time.toFixed(2)]).some(e=>e.locator===locator&&e.effect===effect&&e.pre_effect_script===script))
   const loc=m.elements.find(e=>e.name===locator&&e.type==='locator')
   assert(groups.find(b=>b.name==='core').children.includes(loc.uuid))
   const [x,y,z]=core.locators[locator]
@@ -175,4 +176,5 @@ for(const animation of m.animations){
  }
 }
 assert.equal(used.size,Object.keys(core.locators).length)
-console.log('PASS',events,'vanilla falling dust events,',used.size,'locators, no custom particle definitions or textures')
+assert.equal(events,78)
+console.log('PASS',events,'vanilla falling dust events on',used.size,'core locators')

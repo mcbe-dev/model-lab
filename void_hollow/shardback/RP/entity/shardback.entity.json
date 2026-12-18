@@ -3,6 +3,10 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:shardback",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:shardback_ranged_orb_0"
+      },
       "geometry": {
         "default": "geometry.modelling.shardback"
       },

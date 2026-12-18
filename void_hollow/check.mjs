@@ -34,6 +34,42 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
  const {bones}=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
  const actions=json(root+'animations/'+id+'.animation.json').animations
+ const model=json(id+'/'+id+'.bbmodel')
+ const locators=new Set(bones.flatMap(b=>Object.keys(b.locators??{})))
+ assert.deepEqual(new Set(model.elements.filter(e=>e.type==='locator').map(e=>e.name)),locators)
+ if(id==='eclipse_engine'){
+  const horns=model.elements.filter(e=>e.name.startsWith('tusk_'))
+  assert.equal(horns.length,10)
+  const brow=model.outliner.find(g=>g.name==='body')
+  assert(horns.every(e=>brow.children.includes(e.uuid)))
+ }
+ for(const b of bones.filter(b=>/^(portal|bolt($|_))/.test(b.name)&&!b.name.startsWith('bolt_seal_')))assert.equal(b.cubes.length,0,b.name)
+ assert.equal(client.particle_effects.purple_dust,'minecraft:falling_dust')
+ const used=new Set()
+ for(const {name,animators} of model.animations){
+  const events=actions[name].particle_effects??{}
+  const keys=animators.effects?.keyframes??[]
+  assert.equal(keys.length,Object.values(events).flat().length,name)
+  for(const {time,data_points:[{effect,locator,script}]} of keys){
+   assert(locators.has(locator)&&client.particle_effects[effect],name)
+   assert([].concat(events[time.toFixed(2)]).some(e=>e?.effect===effect&&e.locator===locator&&(e.pre_effect_script??'')===(script??'')),name)
+   used.add(effect)
+  }
+ }
+ assert.deepEqual(used,new Set(Object.keys(client.particle_effects)))
+ assert(used.size>=2,id)
+ for(const alias of used){
+  if(alias==='purple_dust')continue
+  const key=client.particle_effects[alias]
+  const fx=json(root+'particles/'+key.split(':')[1]+'.particle.json').particle_effect
+  assert.equal(fx.description.identifier,key)
+  assert(fs.existsSync(root+fx.description.basic_render_parameters.texture+'.png'))
+  assert.equal(fx.components['minecraft:emitter_rate_instant'].num_particles,1)
+  assert.equal(fx.components['minecraft:particle_appearance_billboard'].facing_camera_mode,'lookat_xyz')
+  const {nodes,horizontal_range}=fx.curves['variable.radius']
+  assert(nodes.every(n=>n>=0)&&Math.max(...nodes)>0)
+  assert.equal(nodes.length,Math.round(horizontal_range*20)+1)
+ }
  const planes=bones.filter(b=>b.name.startsWith('fx_'))
  assert.equal(planes.length,24)
  for(const [name,clip] of Object.entries(actions)){
@@ -200,7 +236,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
  assert.deepEqual(editorArt(PNG.sync.read(tex)).data,PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1],'base64')).data)
  assert.deepEqual([width,height],[g.description.texture_width,g.description.texture_height])
  const cubes=g.bones.flatMap(b=>b.cubes)
- assert.equal(cubes.length,project.elements.length)
+ assert.equal(cubes.length,project.elements.filter(e=>e.type==='cube').length)
  const used=new Map()
  for(const [i,c] of cubes.entries()){
   const e=project.elements[i],{origin:[x,y,z],size:[w,h,d],uv:[u,v]}=c

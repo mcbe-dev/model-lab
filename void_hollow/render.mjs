@@ -1,3 +1,4 @@
+import {particleRenderer} from './particle-preview.mjs'
 import {speed,spin} from './rotor.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
@@ -29,6 +30,7 @@ for(const p of products){
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
  if(mob)p.energy=levels.map((_,i)=>i?png(dir+"RP/textures/entity/"+id+(i>5?"_light":"_fade")+i+".png"):p.tex)
  p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
+ if(mob)p.drawParticles=particleRenderer(dir,id,p.bones,p.clips,(a,t)=>pose(p,a,t),p.young)
  p.out=dir+'previews/'+id+'-'
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
@@ -128,6 +130,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
   }
  }
+  if(p.drawParticles&&mode!=='icon')p.drawParticles(clip,t,poses,point=>project(world(point)),scale*factor,im,zbuf)
  }
  return {im,place,shade,project,scale}
 }

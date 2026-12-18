@@ -4,7 +4,8 @@
     "description": {
       "identifier": "modelling:void_watcher",
       "particle_effects": {
-        "purple_dust": "minecraft:falling_dust"
+        "purple_dust": "minecraft:falling_dust",
+        "attack_orb_0": "modelling:void_watcher_attack_orb_0"
       },
       "materials": {
         "default": "entity_emissive_alpha"

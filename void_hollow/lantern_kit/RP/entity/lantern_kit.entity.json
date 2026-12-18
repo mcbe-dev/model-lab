@@ -3,6 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:lantern_kit",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:lantern_kit_ranged_orb_0",
+        "ranged_orb_1": "modelling:lantern_kit_ranged_orb_1",
+        "ranged_orb_2": "modelling:lantern_kit_ranged_orb_2"
+      },
       "geometry": {
         "default": "geometry.modelling.lantern_kit"
       },

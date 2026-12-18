@@ -1,6 +1,6 @@
+import {installParticles} from '../particles.mjs'
 import {sprites,paintFx,fxTracks} from '../fx.mjs'
 import {material} from '../material.mjs'
-import {surface} from '../surface.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../motion/gaits.mjs'
 import {installDust} from './dust.mjs'
@@ -30,12 +30,11 @@ function tile(u,v,n,kind){
    if(kind==='moon'&&f===1&&edge>=1){
     c=edge===1?'10091b':gem[['3553','5764','4653','2332'][y-2][x-2]]
    }
-   if(kind==='orb')c=gem[edge===0?(x+y<5?3:1):x===1&&y===1?7:x+y<5?6:edge===2?5:4]
    pixel(atlas,ox+x,oy+y,c)
   }
  }
 }
-tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon');tile(0,50,5,'orb')
+tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon')
 
 const icon=img(16)
 const rows=['................','..xxx......xxx..','..xPx......xpx..','..xxx######xxx..','...#bbbbbbbb#...','...#bPPppPPb#...','...#bPpvvpPb#...','...#bpvxxvpb#...','...#bpvxxvpb#...','...#bPpvvpPb#...','...#bPPppPPb#...','...#bbbbbbbb#...','..xxx######xxx..','..xpx......xPx..','..xxx......xxx..','................']
@@ -79,21 +78,8 @@ for(const s of [-1,1]){
 }
 const moons=[[-13,10,-5],[13,10,6],[13,-10,-5],[-13,-10,6]]
 moons.forEach(([x,y,z],i)=>cube('satellite_'+i,[x,18+y,z],8,[i%2*32,33]))
-cube('bolt',[0,18,0],5,[0,50])
-// Three perpendicular volumes share one rotating pivot and form a stepped orb.
-for(let axis=0;axis<3;axis++){
- const size=[4,4,4];size[axis]=6
- const origin=size.map((v,k)=>(k===1?18:0)-v/2)
- const uv=[31,50]
- const name='shell_'+axis
- const e={...elements.at(-1),name,uuid:uuid(name),from:origin,to:origin.map((v,i)=>v+size[i]),uv_offset:uv}
- elements.push(e)
- groups.at(-1).children.push(e.uuid)
- bones.at(-1).cubes.push({origin,size,uv})
-}
-for(let y=50;y<60;y++)for(let x=31;x<51;x++){
- pixel(atlas,x,y,gem[y<54?(x<41?6:5)+(y<52?1:0):y<56?5:y<58?4:3])
-}
+bones.push({name:'bolt',pivot:[0,18,0],cubes:[]})
+groups.push({name:'bolt',origin:[0,18,0],uuid:uuid('bolt'),children:[]})
 const layers=paintFrames(atlas,bones,reserve(bones,true))
 for(const {name,pivot,cubes} of layers){
  const origin=[-pivot[0],pivot[1],pivot[2]],children=[]
@@ -105,15 +91,9 @@ for(const {name,pivot,cubes} of layers){
   elements.push({...elements[0],name,uuid:key,origin,from:[-x-w,y,z],to:[-x,y+h,z],uv_offset:cube.uv})
  }
 }
-// The rift uses the same spiral as the other Void Hollow creatures.
-const portalKey=uuid('portal_disk'),origin=[0,0,0],size=[16,1,16],uv=[0,96]
-bones.push({name:'portal',pivot:origin,cubes:[{origin:[-8,0,-8],size,uv}]})
-groups.push({name:'portal',origin,uuid:uuid('portal'),children:[portalKey]})
-elements.push({...elements[0],name:'portal_disk',uuid:portalKey,origin,from:[-8,0,-8],to:[8,1,8],uv_offset:uv})
-for(let y=0;y<16;y++)for(let x=0;x<16;x++){
- const color=surface('portal',4,(x+.5)*1.5-.5,(y+.5)*1.5-.5,24,24)
- for(const u of [16,32])atlas.data.writeUInt32BE(color,4*((96+y)*atlas.width+u+x))
-}
+const origin=[0,0,0]
+bones.push({name:'portal',pivot:origin,cubes:[]})
+groups.push({name:'portal',origin,uuid:uuid('portal'),children:[]})
 const planes=sprites(bones)
 paintFx(atlas,planes)
 for(const {name,cubes:[cube]} of planes){
@@ -149,7 +129,8 @@ for(const action of ['death','summon','idle']){
  const put=writers['animation.modelling.'+id+'.'+action]
  layers.forEach(({name},i)=>put(name,'position',frameKeys(i,action,durations[action],id)))
 }
-const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
+const party={bones,elements,groups,clips,animations,uuid}
+const particle_effects=installParticles({...party,id,save,aliases:installDust(party)})
 json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:256,texture_height:256,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:256,height:256},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
@@ -192,7 +173,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,8,0],pack={}
+const version=[1,9,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

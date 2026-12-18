@@ -1765,6 +1765,88 @@
         "1.92": "v.void_light = 7.0;",
         "2.40": "v.void_light = 6.0;",
         "2.82": "v.void_light = 0.0;"
+      },
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.25": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.45": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.65": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.85": {
+          "effect": "purple_dust",
+          "locator": "aura_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.05": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.25": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.45": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.65": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.85": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.05": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.25": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.45": {
+          "effect": "purple_dust",
+          "locator": "aura_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.65": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.85": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "3.05": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
       }
     },
     "animation.modelling.starfin.attack": {
@@ -2518,6 +2600,93 @@
         "1.70": "v.void_light = 11.0;",
         "1.90": "v.void_light = 10.0;",
         "2.15": "v.void_light = 0.0;"
+      },
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.20": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.35": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.50": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.65": {
+          "effect": "purple_dust",
+          "locator": "aura_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.80": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.95": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.10": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.25": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.40": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.55": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.70": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.85": {
+          "effect": "purple_dust",
+          "locator": "aura_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.00": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.15": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.30": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.45": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
       }
     },
     "animation.modelling.starfin.hit": {
@@ -2736,6 +2905,23 @@
         "0.30": "v.void_hit = 7.0;",
         "0.35": "v.void_hit = 6.0;",
         "0.40": "v.void_hit = 0.0;"
+      },
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.20": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.35": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
       }
     },
     "animation.modelling.starfin.death": {
@@ -4835,7 +5021,64 @@
         }
       },
       "animation_length": 2.4,
-      "loop": "hold_on_last_frame"
+      "loop": "hold_on_last_frame",
+      "particle_effects": {
+        "0.80": {
+          "effect": "purple_dust",
+          "locator": "rim_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.95": {
+          "effect": "purple_dust",
+          "locator": "rim_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.10": {
+          "effect": "purple_dust",
+          "locator": "rim_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.25": {
+          "effect": "purple_dust",
+          "locator": "rim_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.40": {
+          "effect": "purple_dust",
+          "locator": "rim_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.55": {
+          "effect": "purple_dust",
+          "locator": "rim_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.70": {
+          "effect": "purple_dust",
+          "locator": "rim_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.85": {
+          "effect": "purple_dust",
+          "locator": "rim_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.00": {
+          "effect": "purple_dust",
+          "locator": "rim_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.15": {
+          "effect": "purple_dust",
+          "locator": "rim_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.30": {
+          "effect": "purple_dust",
+          "locator": "rim_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
+      }
     },
     "animation.modelling.starfin.summon": {
       "bones": {
@@ -6639,7 +6882,49 @@
         }
       },
       "animation_length": 1.2,
-      "loop": false
+      "loop": false,
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "rim_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.20": {
+          "effect": "purple_dust",
+          "locator": "rim_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.35": {
+          "effect": "purple_dust",
+          "locator": "rim_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.50": {
+          "effect": "purple_dust",
+          "locator": "rim_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.65": {
+          "effect": "purple_dust",
+          "locator": "rim_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.80": {
+          "effect": "purple_dust",
+          "locator": "rim_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.95": {
+          "effect": "purple_dust",
+          "locator": "rim_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.10": {
+          "effect": "purple_dust",
+          "locator": "rim_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
+      }
     },
     "animation.modelling.starfin.fly": {
       "bones": {
@@ -7976,7 +8261,49 @@
         }
       },
       "animation_length": 1.2,
-      "loop": true
+      "loop": true,
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.20": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.35": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.50": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.65": {
+          "effect": "purple_dust",
+          "locator": "aura_4",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.80": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.95": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.10": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        }
+      }
     },
     "animation.modelling.starfin.ranged": {
       "animation_length": 2.8,
@@ -16177,6 +16504,238 @@
         "1.60": "v.void_light = 11.0;",
         "1.80": "v.void_light = 10.0;",
         "2.05": "v.void_light = 0.0;"
+      },
+      "particle_effects": {
+        "0.05": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.20": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.35": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.50": {
+          "effect": "purple_dust",
+          "locator": "aura_1",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.65": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_4",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "ranged_orb_2",
+            "locator": "cast_bolt_2_0"
+          }
+        ],
+        "0.80": {
+          "effect": "purple_dust",
+          "locator": "aura_7",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.95": {
+          "effect": "purple_dust",
+          "locator": "aura_2",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.10": {
+          "effect": "purple_dust",
+          "locator": "aura_5",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.25": {
+          "effect": "purple_dust",
+          "locator": "aura_0",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "1.40": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_3",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "1.55": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_6",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "1.70": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_1",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "1.85": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_4",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "2.00": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_7",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "2.15": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_2",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_0_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "2.30": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_5",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_1_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "2.45": [
+          {
+            "effect": "purple_dust",
+            "locator": "aura_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          },
+          {
+            "effect": "purple_dust",
+            "locator": "cast_bolt_2_0",
+            "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+          }
+        ],
+        "2.60": {
+          "effect": "purple_dust",
+          "locator": "aura_3",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "2.75": {
+          "effect": "purple_dust",
+          "locator": "aura_6",
+          "pre_effect_script": "variable.color.r = 0.72; variable.color.g = 0.14; variable.color.b = 1.0;"
+        },
+        "0.25": {
+          "effect": "ranged_orb_0",
+          "locator": "cast_bolt_0_0"
+        },
+        "0.45": {
+          "effect": "ranged_orb_1",
+          "locator": "cast_bolt_1_0"
+        }
       }
     }
   }

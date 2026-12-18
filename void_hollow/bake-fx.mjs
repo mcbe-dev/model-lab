@@ -31,3 +31,24 @@ for(const [row,id] of ['portal','spell-charge'].entries()){
  }
 }
 fs.writeFileSync('pixelfx.png',PNG.sync.write(sheet))
+
+const orb=new PNG({width:384,height:32})
+execFileSync(process.execPath,['tools/render.mjs','arcane/arcane-orb','--sheet','--opts',JSON.stringify({palette:gem.map(c=>'#'+c)})],{cwd})
+const prefix=cwd+'/records/arcane/arcane-orb/arcane-orb'
+const image=PNG.sync.read(fs.readFileSync(prefix+'.png')),frames=JSON.parse(fs.readFileSync(prefix+'.json')).frames
+for(let f=0;f<12;f++){
+ const {x,y}=frames[f*6].frame
+ for(let j=0;j<32;j++)for(let i=0;i<32;i++){
+  let max=0,mean=0
+  for(let a=0;a<2;a++)for(let b=0;b<2;b++){
+   const k=4*((y+20+j*2+a)*image.width+x+36+i*2+b)
+   const v=(image.data[k]+image.data[k+1]+image.data[k+2])/3*image.data[k+3]/255
+   max=Math.max(max,v);mean+=v/4
+  }
+  const value=.5*(mean+max),r=Math.hypot(i-15.5,j-15.5)
+  if(r>8.5&&value<38)continue
+  const tone=Math.min(7,Math.floor(7.7*Math.pow(value/255,1.5)))
+  orb.data.writeUInt32BE(parseInt(gem[tone]+'ff',16),4*(j*orb.width+32*f+i))
+ }
+}
+fs.writeFileSync('orb.png',PNG.sync.write(orb))

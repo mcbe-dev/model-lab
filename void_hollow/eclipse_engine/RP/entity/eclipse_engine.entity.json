@@ -3,6 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:eclipse_engine",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "attack_orb_0": "modelling:eclipse_engine_attack_orb_0",
+        "attack_ray_1": "modelling:eclipse_engine_attack_ray_1",
+        "ranged_orb_0": "modelling:eclipse_engine_ranged_orb_0"
+      },
       "geometry": {
         "default": "geometry.modelling.eclipse_engine"
       },

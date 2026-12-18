@@ -8,9 +8,9 @@ Each new engine starts as a seed with twelve square teeth. It learns to hold its
 
 [Blockbench project](eclipse_seed.bbmodel) · [Individual add-on](eclipse_seed.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-165 cubes · 58 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_seed.png)
+115 cubes · 58 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_seed.png)
 
-The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. The original projectile trajectory and the three-dimensional core remain visible.
+The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
 ### Low light
 
@@ -82,7 +82,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:eclipse_seed,c=1] modelling:death
 ```
 
-Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The ranged effects use particle billboards. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

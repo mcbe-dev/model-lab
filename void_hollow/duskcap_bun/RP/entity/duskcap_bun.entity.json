@@ -3,6 +3,12 @@
   "minecraft:client_entity": {
     "description": {
       "identifier": "modelling:duskcap_bun",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:duskcap_bun_ranged_orb_0",
+        "ranged_orb_1": "modelling:duskcap_bun_ranged_orb_1",
+        "ranged_orb_2": "modelling:duskcap_bun_ranged_orb_2"
+      },
       "geometry": {
         "default": "geometry.modelling.duskcap_bun"
       },

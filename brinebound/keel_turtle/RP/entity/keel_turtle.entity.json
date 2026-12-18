@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:keel_turtle",
+      "geometry": {
+        "default": "geometry.modelling.keel_turtle"
+      },
+      "textures": {
+        "default": "textures/entity/keel_turtle"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.keel_turtle.idle",
+        "walk": "animation.modelling.keel_turtle.walk",
+        "tuck": "animation.modelling.keel_turtle.tuck",
+        "hit": "animation.modelling.keel_turtle.hit",
+        "state": "controller.animation.modelling.keel_turtle"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.keel_turtle"
+      ],
+      "spawn_egg": {
+        "base_color": "#7c4a33",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

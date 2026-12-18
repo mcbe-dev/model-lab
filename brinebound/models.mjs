@@ -7,10 +7,11 @@ function start(id,action,story,span,center,width,height,color,yaw=.48,pitch=.26,
  joint('root',[0,0,0],null)
  joint('body',[0,center,0])
 }
-function joint(name,pivot,parent='root',wave=[0,0,0],accent=[0,0,0],phase=0){
+function joint(name,pivot,parent='root',wave=[0,0,0],accent=[0,0,0],phase=0,reach){
  b={name,pivot,cubes:[],...(parent?{parent}:{})}
  p.bones.push(b)
- if(parent&&name!=='body')p.joints[name]={wave,accent,phase}
+ // Reach slides a bone along its track during the signature motion.
+ if(parent&&name!=='body')p.joints[name]={wave,accent,phase,...(reach?{reach}:{})}
 }
 function use(name){b=p.bones.find(v=>v.name===name)}
 function box(paint,x,y,z,w,h,d,rz=0,rx=0,ry=0,inflate=0){
@@ -258,3 +259,99 @@ for(let i=0;i<8;i++){
  box('bronze',x*12,16+y*12,0,4,3,4,-a)
  box('gold',x*13.5,16+y*13.5,0,3,1,3,-a)
 }
+start('bellwing_ray','toll','A manta ray glides over the wreck with a ship bell hanging from its tail. Its brass-edged wings beat down in one deep stroke and the bell tolls the hour.',64,16,1.6,.8,'#2f6f73',.5,.3)
+box('reef',0,16,0,12,4,17)
+box('reef',0,18,1,8,2,12)
+box('pearl',0,13.5,1,10,1,14)
+box('bronze',0,16,-4,13,5,2)
+for(const s of sides){
+ box('reef',s*4,15,-11,2,3,6,0,0,-s*10)
+ box('dark',s*6.2,16.5,-8,1,2,3)
+ box('light',s*6.8,16.5,-8.5,1,1,2)
+ joint('wing'+(s<0?'l':'r'),[s*6,16,0],'body',[0,0,s*12],[0,0,-s*34],0)
+ box('reef',s*11,16,1,11,2,14)
+ box('bronze',s*11,16.5,-6,11,2,2)
+ for(const z of [-1,4])box('gold',s*10,17.3,z,2,1,2)
+ joint('tip'+(s<0?'l':'r'),[s*16,16,1],'wing'+(s<0?'l':'r'),[0,0,s*16],[0,0,-s*30],.14)
+ box('reef',s*20,16,2,9,2,9)
+ box('bronze',s*20,16.5,-2.5,9,2,2)
+ box('reef',s*25.5,16,4,3,2,4)
+ use('body')
+}
+joint('tail',[0,16,8],'body',[4,12,0],[18,0,0],.2)
+box('dark',0,16,14,2,2,12)
+box('bronze',0,17.2,10,1,1,3)
+joint('bell',[0,16,20],'tail',[10,0,8],[-36,0,0],.4)
+box('bronze',0,13.5,20,1,5,1)
+box('bronze',0,11,20,3,1,3)
+box('gold',0,8.5,20,5,4,5)
+box('gold',0,6,20,7,2,7)
+box('dark',0,4,20,2,2,2)
+start('keel_turtle','tuck','An old sea turtle wears an overturned dinghy as its shell. A brass keel runs down the spine and lamplit portholes glow on both flanks. When startled it tucks its head and flippers beneath the planks.',46,9,1.4,1.1,'#7c4a33',.62,.3,true)
+box('blush',0,5,0,14,3,18)
+box('bronze',0,7.5,0,20,2,24)
+box('oak',0,11,0,18,5,22)
+box('oak',0,14.5,0,14,3,18)
+box('bronze',0,16.5,0,2,2,24)
+box('bronze',0,13,-12,6,3,2)
+for(const s of sides){
+ for(const z of [-5,4]){
+  box('bronze',s*9.5,11,z,2,4,4)
+  box('light',s*10.4,11,z,1,2,2)
+ }
+ box('pearl',s*5,16.4,s*5,2,1,2)
+ box('pearl',s*7,14,-s*8,2,2,2)
+ joint('flipper'+(s<0?'l':'r')+'0',[s*8,6,-7],'body',[0,s*10,s*12],[0,-s*40,s*8],s*.25)
+ box('reef',s*13,5,-9,10,2,5,0,0,-s*20)
+ box('blush',s*17,5,-11,2,2,2,0,0,-s*20)
+ joint('flipper'+(s<0?'l':'r')+'1',[s*7,6,8],'body',[0,-s*10,s*8],[0,s*40,s*6],.5+s*.25)
+ box('reef',s*10,5,10,6,2,4,0,0,s*25)
+ use('body')
+}
+box('reef',0,6,13,3,2,4)
+joint('head',[0,8,-11],'body',[4,10,0],[-8,0,0],.1,[0,-1,5])
+box('reef',0,8,-12,4,4,4)
+box('reef',0,9,-16,6,5,7)
+box('bronze',0,7.5,-19.5,4,2,1)
+for(const s of sides){
+ box('dark',s*3,10,-17,1,2,2)
+ box('light',s*3.4,10.5,-17.5,1,1,1)
+ box('blush',s*2,11.8,-15,2,1,2)
+}
+start('cannon_eel','lunge','A moray has made its den in a sunken bronze cannon. Its banded head sways from the muzzle, then lunges out with the jaw wide before slipping back inside.',54,10,.9,1.1,'#a8622f',.7,.24,true)
+box('oak',0,4,2,12,3,18)
+for(const s of sides){
+ box('oak',s*5,8,3,2,6,15)
+ for(const z of [-5,8]){
+  box('dark',s*7,4,z,2,7,5)
+  box('dark',s*7,4,z,2,5,7)
+  box('oak',s*7.6,4,z,1,5,1)
+  box('oak',s*7.6,4,z,1,1,5)
+  box('bronze',s*8.2,4,z,1,2,2)
+ }
+}
+box('bronze',0,11,0,8,8,20)
+box('bronze',0,11,0,10,6,20)
+box('bronze',0,11,0,6,10,20)
+box('bronze',0,11,-10.5,12,8,2)
+box('bronze',0,11,-10.5,8,12,2)
+box('bronze',0,11,4,12,8,2)
+box('bronze',0,11,4,8,12,2)
+box('bronze',0,11,11,6,6,2)
+box('gold',0,11,12.5,3,3,2)
+box('reef',2,16.2,-3,4,1,7)
+box('reef',-2,16.2,7,3,1,4)
+box('dark',0,11,-12,6,6,1)
+joint('neck',[0,11,-10],'body',[3,10,0],[-6,0,0],0,[0,0,-6])
+box('reef',0,11,-12,4,4,14)
+box('gold',0,11,-15,5,5,1)
+box('rose',0,13.6,-15,1,2,6)
+joint('head',[0,11,-19],'neck',[4,8,3],[12,0,0],.15)
+box('reef',0,12,-22,5,3,6)
+box('gold',0,12,-20,6,4,1)
+box('reef',0,13.6,-22,3,1,4)
+for(const s of sides)box('light',s*2.8,12.5,-23,1,1,1)
+for(const x of [-1.5,1.5])box('pearl',x,10,-24.4,1,1,1)
+joint('jaw',[0,10.5,-19],'head',[4,0,0],[-34,0,0],.2)
+box('reef',0,9.5,-22,4,2,6)
+for(const x of [-1.5,1.5])box('pearl',x,11,-24,1,1,1)

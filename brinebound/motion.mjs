@@ -35,6 +35,8 @@ export function animate(p){
    act(name,t=>mul([Math.sin(a),Math.cos(a),0],3*drive(t)),'position')
   }else if(name==='lid')act(name,t=>mul(accent,drive(t)))
   else act(name,t=>mul(accent,strike(t)-(p.action==='bite'?0:.18*wave(t-phase)*Math.sin(Math.PI*t))))
+  const {reach}=p.joints[name]
+  if(reach)act(name,t=>mul(reach,drive(t)),'position')
  }
  const hit=add('hit',9)
  hit('body',t=>mul([16,0,-11],Math.sin(Math.PI*t**.6)))

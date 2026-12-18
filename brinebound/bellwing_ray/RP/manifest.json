@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellwing Ray RP",
+    "description": "Brinebound • Bellwing Ray",
+    "uuid": "463e87f4-b87c-43d1-8c91-4c6fb4ae4c9a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "38661a18-b369-4ecb-8b99-13dd1bd03450",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

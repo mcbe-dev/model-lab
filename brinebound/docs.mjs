@@ -16,9 +16,9 @@ ${collectionTable(products)}
 
 ## The last lock
 
-The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
+The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, an old turtle shelters under a dinghy hull and a moray keeps watch from a sunken cannon. A manta ray rings the hour with the bell on its tail, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all seven creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all ten creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -28,7 +28,7 @@ ${play}
 ${products.map(p=>summon(p.id)).join('\n')}
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, lunge, bell, mine and treasure animations are visual only.
 
 ## Rebuild and review
 

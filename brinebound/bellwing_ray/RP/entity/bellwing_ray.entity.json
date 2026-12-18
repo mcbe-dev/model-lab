@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bellwing_ray",
+      "geometry": {
+        "default": "geometry.modelling.bellwing_ray"
+      },
+      "textures": {
+        "default": "textures/entity/bellwing_ray"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bellwing_ray.idle",
+        "walk": "animation.modelling.bellwing_ray.walk",
+        "toll": "animation.modelling.bellwing_ray.toll",
+        "hit": "animation.modelling.bellwing_ray.hit",
+        "state": "controller.animation.modelling.bellwing_ray"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bellwing_ray"
+      ],
+      "spawn_egg": {
+        "base_color": "#2f6f73",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

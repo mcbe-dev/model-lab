@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Keel Turtle BP",
+    "description": "Brinebound • Keel Turtle",
+    "uuid": "379fd4da-1051-4d51-8755-544b6e8e5410",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cbc2f1eb-c808-4eb3-8046-bc931140e9f0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b7047eed-ac3a-436f-8cfe-95805ae1b071",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

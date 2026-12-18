@@ -98,6 +98,9 @@ export function renderScene(camera,products){
  put('coffer_crab',-16,0,-31,-.29,.91,'reveal',.8)
  put('penny_squid',16,0,-35,-.34,.96,'idle',.72)
  put('tide_mine',49,1,-24,.46,1,'arm',.57)
+ put('bellwing_ray',-58,33,0,.22,.6,'toll',.5)
+ put('keel_turtle',-30,0,-50,.5,.66,'idle',.3)
+ put('cannon_eel',31,0,-50,-.55,.7,'lunge',.4)
  if(seen.size!==crew.size)throw Error('Incomplete Brinebound scene')
  // Bloom only the lemon lights actually visible after depth testing.
  const glow=new Float32Array(w*h)

@@ -1,0 +1,61 @@
+# Keel Turtle
+
+An old sea turtle wears an overturned dinghy as its shell. A brass keel runs down the spine and lamplit portholes glow on both flanks. When startled it tucks its head and flippers beneath the planks.
+
+![Keel Turtle 3d](previews/keel_turtle-3d.png)
+
+[Brinebound](../README.md) · [Standalone add-on](keel_turtle.mcaddon) · [Blockbench project](keel_turtle.bbmodel) · [PNG icon](keel_turtle.png)
+
+## In the world
+
+Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and enable both packs in a test world. Use the spawn eggs or enable cheats and run the commands below. Install either the collection or the standalone copies to avoid duplicate identifiers.
+
+```text
+/summon modelling:keel_turtle ~ ~ ~
+```
+
+Give this passive rig room on the seabed. The collision box measures 1.4 blocks across and 1.1 blocks high. The `tuck` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+
+<!-- clips:start -->
+
+## Animation gallery · 4 clips
+
+### All animations · 8.4 s
+
+![keel_turtle full animation reel](previews/keel_turtle-all.gif)
+
+idle → walk ×3 → tuck → hit
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Idle](previews/keel_turtle-idle.gif) · 2.6 s · loop | [Walk](previews/keel_turtle-walk.gif) · 1 s · loop |
+|:---:|:---:|
+| ![keel_turtle idle](previews/keel_turtle-idle.gif) | ![keel_turtle walk](previews/keel_turtle-walk.gif) |
+
+| [Tuck](previews/keel_turtle-tuck.gif) · 1.6 s · hold | [Hit](previews/keel_turtle-hit.gif) · 0.45 s · hold |
+|:---:|:---:|
+| ![keel_turtle tuck](previews/keel_turtle-tuck.gif) | ![keel_turtle hit](previews/keel_turtle-hit.gif) |
+
+<!-- clips:end -->
+
+## Orthographic views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Keel Turtle front](previews/keel_turtle-front.png) | ![Keel Turtle back](previews/keel_turtle-back.png) | ![Keel Turtle left](previews/keel_turtle-left.png) |
+| Right | Top | Bottom |
+| ![Keel Turtle right](previews/keel_turtle-right.png) | ![Keel Turtle top](previews/keel_turtle-top.png) | ![Keel Turtle bottom](previews/keel_turtle-bottom.png) |
+
+## Surface and silhouette
+
+| Box UV · 128 × 128 | Preview icon · 32 × 32 |
+|:---:|:---:|
+| ![Keel Turtle texture](previews/keel_turtle-texture.png) | ![Keel Turtle icon](previews/keel_turtle-icon.png) |
+
+The editable project contains 34 cubes. Inspect the [geometry](RP/models/entity/keel_turtle.geo.json), [texture](RP/textures/entity/keel_turtle.png), [clips](RP/animations/keel_turtle.animation.json), [controller](RP/animation_controllers/keel_turtle.json) and [behavior](BP/entities/keel_turtle.json). The separate icon is for the gallery. Spawn eggs use two colors.
+
+Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

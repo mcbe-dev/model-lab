@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cannon Eel BP",
+    "description": "Brinebound • Cannon Eel",
+    "uuid": "2bf5b41a-308e-4c32-8610-aa3a9c916dbc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ed3c5461-8fa3-401d-8694-4796ca5b0499",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6ed40b55-36b4-47c3-8010-2f4438ada212",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

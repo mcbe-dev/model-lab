@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cannon_eel",
+      "geometry": {
+        "default": "geometry.modelling.cannon_eel"
+      },
+      "textures": {
+        "default": "textures/entity/cannon_eel"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cannon_eel.idle",
+        "walk": "animation.modelling.cannon_eel.walk",
+        "lunge": "animation.modelling.cannon_eel.lunge",
+        "hit": "animation.modelling.cannon_eel.hit",
+        "state": "controller.animation.modelling.cannon_eel"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cannon_eel"
+      ],
+      "spawn_egg": {
+        "base_color": "#a8622f",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

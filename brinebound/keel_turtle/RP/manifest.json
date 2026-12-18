@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Keel Turtle RP",
+    "description": "Brinebound • Keel Turtle",
+    "uuid": "b7047eed-ac3a-436f-8cfe-95805ae1b071",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9a39b2cb-3893-452c-8fbb-0664e962adb4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

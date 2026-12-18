@@ -11,14 +11,17 @@
 | [Coffer Crab](coffer_crab/) | ![Coffer Crab](coffer_crab/previews/coffer_crab-3d.png) | ![Coffer Crab full animation](coffer_crab/previews/coffer_crab-all.gif) |
 | [Penny Squid](penny_squid/) | ![Penny Squid](penny_squid/previews/penny_squid-3d.png) | ![Penny Squid full animation](penny_squid/previews/penny_squid-all.gif) |
 | [Tide Mine](tide_mine/) | ![Tide Mine](tide_mine/previews/tide_mine-3d.png) | ![Tide Mine full animation](tide_mine/previews/tide_mine-all.gif) |
+| [Bellwing Ray](bellwing_ray/) | ![Bellwing Ray](bellwing_ray/previews/bellwing_ray-3d.png) | ![Bellwing Ray full animation](bellwing_ray/previews/bellwing_ray-all.gif) |
+| [Keel Turtle](keel_turtle/) | ![Keel Turtle](keel_turtle/previews/keel_turtle-3d.png) | ![Keel Turtle full animation](keel_turtle/previews/keel_turtle-all.gif) |
+| [Cannon Eel](cannon_eel/) | ![Cannon Eel](cannon_eel/previews/cannon_eel-3d.png) | ![Cannon Eel full animation](cannon_eel/previews/cannon_eel-all.gif) |
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
 ## The last lock
 
-The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
+The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, an old turtle shelters under a dinghy hull and a moray keeps watch from a sunken cannon. A manta ray rings the hour with the bell on its tail, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all seven creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all ten creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -32,9 +35,12 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:coffer_crab ~ ~ ~
 /summon modelling:penny_squid ~ ~ ~
 /summon modelling:tide_mine ~ ~ ~
+/summon modelling:bellwing_ray ~ ~ ~
+/summon modelling:keel_turtle ~ ~ ~
+/summon modelling:cannon_eel ~ ~ ~
 ```
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, lunge, bell, mine and treasure animations are visual only.
 
 ## Rebuild and review
 

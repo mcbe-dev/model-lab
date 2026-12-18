@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellwing Ray BP",
+    "description": "Brinebound • Bellwing Ray",
+    "uuid": "0286a5c6-2a49-428c-80d5-8d63d7267bd7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "40948fe8-6b79-4f7c-81dd-7e5375c7a554",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "463e87f4-b87c-43d1-8c91-4c6fb4ae4c9a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

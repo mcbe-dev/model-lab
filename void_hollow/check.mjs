@@ -1,3 +1,4 @@
+import {seam} from './eyes.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
@@ -26,6 +27,31 @@ for(const [k,b] of Object.entries(watcher)){
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
 assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,13)
+// Compare every texture stage against the atlas used by the client.
+for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
+ const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
+ const {bones}=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
+ const protectedUV=new Set()
+ const images=Object.values(client.textures).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
+ assert.equal(images.length,6)
+ const {width,data}=images[0]
+ for(const b of bones.filter(b=>/^(lid_|portal|bolt)/.test(b.name))){
+  for(const {size:[w,h,d],uv:[u,v]} of b.cubes){
+   for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++)protectedUV.add(4*((v+j)*width+u+i))
+  }
+ }
+ let changed=0
+ for(let k=0;k<data.length;k+=4){
+  const color=data.readUInt32BE(k),off=images.at(-1).data.readUInt32BE(k)
+  if(color===off)continue
+  assert(!protectedUV.has(k),id+' effect or iris at '+k)
+  assert(gem.includes(color.toString(16).padStart(8,'0').slice(0,6)))
+  assert(rock.includes(off.toString(16).padStart(8,'0').slice(0,6)))
+  for(let n=1;n<images.length;n++)assert(images[n].data[k+2]<images[n-1].data[k+2])
+  changed++
+ }
+ assert(changed>0,id)
+}
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
@@ -36,7 +62,7 @@ function validateGif(f,duration){
   frames++
  }
 }
-const hollowColors=new Set([...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
+const hollowColors=new Set([...seam,...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
 const countBody=rig=>rig.bones.reduce((n,b)=>n+b.cubes.length,0)
 for(const adult of products.filter(p=>p.adult)){
  const young=products.find(p=>p.family===adult.id)
@@ -111,7 +137,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
    assert.equal(clip.animation_length,edit.length)
    if(type==='attack')assert.equal(edit.length,bp.component_groups['modelling:action']['minecraft:timer'].time)
    for(const [name,track] of Object.entries(clip.bones)){
-    const group=project.outliner.find(b=>b.name===name)
+    const group=project.outliner.flatMap(g=>[g,...g.children.filter(c=>c.name)]).find(b=>b.name===name)
     const keys=edit.animators[group.uuid].keyframes
     for(const [channel,data] of Object.entries(track)){
      const entries=Object.entries(data)

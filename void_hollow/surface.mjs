@@ -1,9 +1,7 @@
-import {fracturePixel} from './void_watcher/fracture.mjs'
 import {shell,rock,gem,eye,ivory} from './void_watcher/palette.mjs'
 const rgba=hex=>parseInt(hex+'ff',16)
 const stone=rock.map(rgba),light=gem.map(rgba),horn=ivory.map(rgba)
 export function surface(style,side,x,y,w,h){
- if(style==='spent'||style==='flash')return rgba(fracturePixel(style,x,y,w,h))
  const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2)
  const edge=Math.min(x,y,w-1-x,h-1-y),top=side===4
  const lit=x+y<(w+h)/2
@@ -98,7 +96,7 @@ export function surface(style,side,x,y,w,h){
   if(edge===5&&Math.min(X,Y)<4)return light[3]
   if(Math.max(X,Y)<3)return stone[1]
  }
- const eyeFace=(style==='eye'||style==='iris')&&side===1||style==='wingeye'&&(side===1||side===3)
+ const eyeFace=(style==='eye'||style==='iris')&&side===1
  if(eyeFace&&edge>0){
   // Keep a whole, centered pupil on even-width masks with an odd height.
   const mask=style==='iris'
@@ -151,7 +149,11 @@ export function surface(style,side,x,y,w,h){
   const d=X+Y
   if(d<w*.5)return light[d<1.3?7:d<w*.31?lit?5:4:d<w*.39?2:5]
  }
- if(style==='wing'||style==='wingeye'){
+ if(style==='wingmark'&&(side===1||side===3)){
+  const r=X/(w*.43)+Y/(h*.46)
+  if(r<1)return light[r>.77?2:r<.32?7:lit?5:3]
+ }
+ if(style==='wing'||style==='wingmark'){
   if(edge===0)return stone[y===0?5:1]
   const vein=Math.abs(X-Y)
   return vein<.6?light[1]:stone[vein<1.6?4:2]

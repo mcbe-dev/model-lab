@@ -80,3 +80,7 @@ Count frames downward from zero. The six steps take 12 ticks, or 0.6 seconds at 
 For the example, export frames in the stated order at 10 centiseconds per step. Preserve repeated indices as holds. For a blended flipbook, render intermediate blended samples. For bones, render the textured model at each sample time with a fixed camera, crop and lighting. Sample a one-second loop at 20 fps at times 0 through 0.95 seconds. The next frame is the first pose again.
 
 Quantize cumulative time to GIF centiseconds and take successive differences. For example, 24 fps needs a mixture of 4 and 5 centiseconds. Use a consistent palette and check for trails around transparent edges. Decode the GIF and compare duration, event frames and loop seam to the source. Keep one-shot timing explicit in the product README.
+
+## Void Hollow death motion
+
+Parent paired iris strips to the face. Compress them vertically from both corners inward toward one level seam. Use the shared timing in void_hollow/eyes.mjs. Preserve the silhouette of satellites, wing markings, inlays and crystals as three progressively weaker pulses fade into stone. Keep portal and projectile textures independent. Check the death GIF and full reel for each rig.

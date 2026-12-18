@@ -28,22 +28,23 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    }
   }
  }
- const broken=project.outliner.filter(b=>b.name.startsWith('spent_'))
- if(!cat&&!mage)assert(broken.length>0)
- for(const {name} of broken){
-  const normal=name.replace(/^spent_(front|back)_/,'')
-  const flash=name.replace(/^spent_/,'flash_')
-  for(const [clipName,{bones}] of Object.entries(clips)){
-   if(!clipName.endsWith('.death')){
-    assert.deepEqual(bones[name],bones[normal])
-    assert.deepEqual(bones[flash],bones[normal])
-    continue
-   }
-   const sign=name.includes('_front_')?-1:1
-   const z=(bone,t)=>sign*bones[bone].position[t][2]
-   assert(z(flash,'0.40')>z(name,'0.40'))
-   for(const t of ['0.75','1.20','2.00'])assert(z(name,t)>z(flash,t))
+ if(!cat&&!mage){
+  const lids=project.outliner.flatMap(g=>g.children.filter(c=>c.name?.startsWith('lid_')))
+  assert(lids.length>=3)
+  let start=-1
+  for(const lid of lids){
+   const keys=clips['animation.modelling.'+id+'.death'].bones[lid.name].scale
+   assert(+Object.keys(keys)[0]>start)
+   start=+Object.keys(keys)[0]
+   const values=Object.values(keys)
+   assert.deepEqual(values[0],[1,1,1])
+   assert.deepEqual(values.at(-1),[1,0,1])
+   values.forEach(([x,y,z],i)=>assert(x===1&&z===1&&(!i||y<=values[i-1][1])))
   }
+  const rc=read('RP/render_controllers/'+id+'.json').render_controllers['controller.render.modelling.'+id]
+  const expr=rc.textures[0].slice('Array.energy['.length,-1).replaceAll('v.void_fade','variable.void_fade')
+  for(const [t,want] of [[0,0],[.21,2],[.31,1],[.41,3],[.51,2],[.61,4],[.76,3],[.86,4],[1,5],[2.4,5]])
+   assert.equal(parser.parse(expr,{'variable.void_fade':t}),want)
  }
  const primary=controllers['controller.animation.modelling.'+id]
  const portal=project.outliner.some(b=>b.name==='portal')
@@ -69,9 +70,9 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    assert.deepEqual(scales.at(-1),[0,0,0])
    assert(scales.some(v=>v[0]>1))
    for(const [bone,data] of Object.entries(clip.bones))if(bone.startsWith('bolt_'))assert(Object.values(data.scale).every(v=>v.every(n=>n===0)))
-   else if(bone!=='portal')assert(!data.scale)
+   else if(bone!=='portal'&&!bone.startsWith('lid_'))assert(!data.scale)
   }
-  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|flash_|spent_)/.test(bone)){
+  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|bolt_|lid_)/.test(bone)){
    assert.deepEqual(Object.values(data.position).at(-1),[0,0,0])
    assert.deepEqual(Object.values(data.position)[0],Object.values(death.bones[bone].position).at(-1))
   }

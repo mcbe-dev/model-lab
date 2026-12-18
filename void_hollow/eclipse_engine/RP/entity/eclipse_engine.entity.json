@@ -7,7 +7,12 @@
         "default": "geometry.modelling.eclipse_engine"
       },
       "textures": {
-        "default": "textures/entity/eclipse_engine"
+        "default": "textures/entity/eclipse_engine",
+        "fade1": "textures/entity/eclipse_engine_fade1",
+        "fade2": "textures/entity/eclipse_engine_fade2",
+        "fade3": "textures/entity/eclipse_engine_fade3",
+        "fade4": "textures/entity/eclipse_engine_fade4",
+        "fade5": "textures/entity/eclipse_engine_fade5"
       },
       "materials": {
         "default": "entity_alphatest"
@@ -24,13 +29,19 @@
         "reaction": "controller.animation.modelling.eclipse_engine.reaction"
       },
       "scripts": {
+        "initialize": [
+          "v.void_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state",
           "reaction"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.modelling.eclipse_engine"
       ],
       "spawn_egg": {
         "base_color": "#231833",

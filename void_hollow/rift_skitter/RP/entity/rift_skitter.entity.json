@@ -7,7 +7,12 @@
         "default": "geometry.modelling.rift_skitter"
       },
       "textures": {
-        "default": "textures/entity/rift_skitter"
+        "default": "textures/entity/rift_skitter",
+        "fade1": "textures/entity/rift_skitter_fade1",
+        "fade2": "textures/entity/rift_skitter_fade2",
+        "fade3": "textures/entity/rift_skitter_fade3",
+        "fade4": "textures/entity/rift_skitter_fade4",
+        "fade5": "textures/entity/rift_skitter_fade5"
       },
       "materials": {
         "default": "entity_alphatest"
@@ -26,13 +31,19 @@
         "reaction": "controller.animation.modelling.rift_skitter.reaction"
       },
       "scripts": {
+        "initialize": [
+          "v.void_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state",
           "reaction"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.modelling.rift_skitter"
       ],
       "spawn_egg": {
         "base_color": "#231833",

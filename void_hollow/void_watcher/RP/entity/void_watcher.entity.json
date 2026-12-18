@@ -10,7 +10,12 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/void_watcher"
+        "default": "textures/entity/void_watcher",
+        "fade1": "textures/entity/void_watcher_fade1",
+        "fade2": "textures/entity/void_watcher_fade2",
+        "fade3": "textures/entity/void_watcher_fade3",
+        "fade4": "textures/entity/void_watcher_fade4",
+        "fade5": "textures/entity/void_watcher_fade5"
       },
       "geometry": {
         "default": "geometry.modelling.void_watcher"
@@ -26,6 +31,12 @@
         "flinch": "controller.animation.modelling.void_watcher.flinch"
       },
       "scripts": {
+        "initialize": [
+          "v.void_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state",
           "flinch"

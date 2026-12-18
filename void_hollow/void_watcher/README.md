@@ -67,7 +67,11 @@ The shell recoils, the satellites follow 0.05 seconds later and the rig settles 
 
 ## Death · 2.4 seconds
 
-A bright fracture crosses the iris at 0.20 seconds. The satellite eyes follow two ticks later. At 0.60 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and sink through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
+![Fixed front view of the eye and satellite lights](previews/void_watcher-closure.gif)
+
+The front view holds the body still to show the eye closing. The corners begin at 0.04 seconds and the center follows at 0.23 seconds. A straight violet line remains at 0.95 seconds. The four satellites retain their square markings through three successively weaker pulses and go dark at 1 second. The pack and GIFs show the pulses. The editable Blockbench timeline shows the fold alone.
+
+The shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and sink through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
 
 ## Transition review · 8.25 seconds
 
@@ -126,7 +130,7 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 17 bones, 16 solid cubes, 10 eye planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. The [fracture layers](fracture.mjs) sit inside the shell until death. Each moves forward in turn to show a cracked lens and then a dark socket. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 13 bones, 16 solid cubes, 12 eye planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Six pairs of [iris strips](../eyes.mjs) follow the core and compress vertically to uncover the seam. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 
@@ -138,6 +142,6 @@ node render.mjs
 ```
 
 When using a custom MCP directory, replace the CLI path above accordingly. The reader verifies the pinned sample revision and both file hashes. A missing cache stops the render. The original sheet and effect definition stay outside the add-on and repository.
- The [horn clearance test](horns.mjs) checks the oriented boxes of the four satellites against every horn segment at 40 samples per second. The renderer assumes axis-aligned rest geometry, independent bones, uniform scale and linear keyframes.
+ The [horn clearance test](horns.mjs) checks the oriented boxes of the four satellites against every horn segment at 40 samples per second. The renderer assumes axis-aligned rest geometry, parented iris strips, uniform body scale and linear keyframes.
 
 `npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. The live Blockbench viewport and in-game rendering remain unverified.

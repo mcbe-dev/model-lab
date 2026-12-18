@@ -1,3 +1,4 @@
+import {stage,levels} from '../eyes.mjs'
 import {header,inks,schedule} from '../../motion/header.mjs'
 import {renderReel} from '../../motion/reel.mjs'
 import {dustAt,drawDust} from './dust-preview.mjs'
@@ -25,7 +26,9 @@ still('texture',enlarge(tex,12));still('icon',enlarge(icon,24))
 const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
-function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
+const energy=levels.map((_,i)=>i?png('RP/textures/entity/void_watcher_fade'+i+'.png'):tex)
+function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],deathTime=0){
+ const tex=energy[stage(deathTime)]
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
  const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]
@@ -35,8 +38,11 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
   const q=Math.max(0,1-1.7*(((x-w*.48)/w)**2+((y-h*.46)/h)**2)),a=4*(y*w+x)
   buf[a]=66+88*q;buf[a+1]=63+79*q;buf[a+2]=94+99*q;buf[a+3]=255
  }
- for(const {name,pivot,cubes} of bones)for(const cube of cubes){
-  const {position:pos,scale:[s],rotation}=pose[name],rot=rotation.map(x=>x*PI/180)
+ for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
+   const pivot=parent?bones.find(b=>b.name===parent).pivot:own
+   const sy=parent?pose[name].scale[1]:1
+   if(sy<.001)continue
+  const {position:pos,scale:[s],rotation}=pose[parent??name],rot=rotation.map(x=>x*PI/180)
   if(s<.001)continue
   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
   function turn([x,y,z]){
@@ -45,7 +51,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
    return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
   }
   const center=pivot.map((k,i)=>k+pos[i]-(i===1?18:0))
-  const vertex=p=>project(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(k+1)/2))).map((k,i)=>center[i]+k))
+  const vertex=p=>project(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k*(i===1?sy:1))/2))).map((k,i)=>center[i]+k))
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
@@ -80,15 +86,29 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
  still(name,render(576,576,single(null,0),y,p,42))
 }
 still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,dustAt('idle',.25)))
-renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t)))
+// Lock the body pose for a front view of the actual lid tracks and energy stages.
+if(!reelsOnly){
+ const gif=gifenc.GIFEncoder()
+ for(let f=0;f<26;f++){
+  const t=f/20,pose=single(null,0),death=single('death',t)
+  for(const name of Object.keys(pose))if(name.startsWith('lid_'))pose[name]=death[name]
+  pose.bolt.scale=[0,0,0]
+  const im=render(512,512,pose,0,0,36,0,[],t),palette=gifenc.quantize(im.data,240)
+  gif.writeFrame(gifenc.applyPalette(im.data,palette),512,512,{palette,delay:f===25?650:50,repeat:0})
+ }
+ gif.finish()
+ saveChanged(out('closure')+'.gif',gif.bytes())
+}
+renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),key==='death'?t:0))
 if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
  const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){
   const pose=frame(type,f/20),dust=dustAt(type,f/20)
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust)
+  const deathTime=type==='death'?f/20:type==='sequence'?Math.max(0,f/20-5.6):0
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,deathTime):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust,deathTime)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
-  if(!palette||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
+  if(!palette||deathTime>0||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
   if(type==='sequence'&&f===0)palette=palette.concat(inks)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }

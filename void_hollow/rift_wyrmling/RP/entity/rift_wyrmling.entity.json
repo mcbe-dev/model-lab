@@ -7,7 +7,12 @@
         "default": "geometry.modelling.rift_wyrmling"
       },
       "textures": {
-        "default": "textures/entity/rift_wyrmling"
+        "default": "textures/entity/rift_wyrmling",
+        "fade1": "textures/entity/rift_wyrmling_fade1",
+        "fade2": "textures/entity/rift_wyrmling_fade2",
+        "fade3": "textures/entity/rift_wyrmling_fade3",
+        "fade4": "textures/entity/rift_wyrmling_fade4",
+        "fade5": "textures/entity/rift_wyrmling_fade5"
       },
       "materials": {
         "default": "entity_alphatest"
@@ -24,13 +29,19 @@
         "reaction": "controller.animation.modelling.rift_wyrmling.reaction"
       },
       "scripts": {
+        "initialize": [
+          "v.void_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state",
           "reaction"
         ]
       },
       "render_controllers": [
-        "controller.render.default"
+        "controller.render.modelling.rift_wyrmling"
       ],
       "spawn_egg": {
         "base_color": "#231833",

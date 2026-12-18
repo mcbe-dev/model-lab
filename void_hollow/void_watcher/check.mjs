@@ -6,6 +6,7 @@ import {GifReader} from 'omggif'
 import {PNG} from 'pngjs'
 process.chdir(import.meta.dirname)
 const read=f=>JSON.parse(fs.readFileSync(f)),m=read('void_watcher.bbmodel')
+const groups=m.outliner.flatMap(g=>[g,...g.children.filter(c=>c.name)])
 const g=read('RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0]
 const client=read('RP/entity/void_watcher.entity.json')['minecraft:client_entity'].description
 const bp=read('BP/entities/void_watcher.json')['minecraft:entity']
@@ -24,10 +25,10 @@ for(const [file,bytes] of Object.entries(pack)){
 assert.equal(read('BP/manifest.json').dependencies[0].uuid,read('RP/manifest.json').header.uuid)
 assert.equal(g.bones.flatMap(b=>b.cubes).length,m.elements.filter(e=>e.type==="cube").length)
 for(const bone of g.bones)for(const [index,cube] of bone.cubes.entries()){
- const group=m.outliner.find(x=>x.name===bone.name),e=m.elements.find(el=>el.uuid===group.children[index])
+ const group=groups.find(x=>x.name===bone.name),e=m.elements.find(el=>el.uuid===group.children[index])
  const {origin:[x,y,z],size:[w,h,d],uv:[u,v]}=cube
  assert.deepEqual(e.from,[-x-w,y,z])
- assert.deepEqual(e.to,[-x,y+h,z+d])
+ assert.deepEqual(e.to,[-x||0,y+h,z+d])
  assert.deepEqual(e.uv_offset,[u,v])
  assert(u>=0&&v>=0&&u+2*(w+d)<=64&&v+d+h<=g.description.texture_height)
 }
@@ -40,7 +41,7 @@ for(const type of ['idle','attack','hit','death','glide','summon','sequence']){
   assert.equal(clip.loop===true?'loop':clip.loop?'hold':'once',edit.loop)
  }else assert.equal(type,'sequence')
  for(const [name,channels] of Object.entries(clip.bones)){
-  const keys=edit.animators[m.outliner.find(g=>g.name===name).uuid].keyframes
+  const keys=edit.animators[groups.find(g=>g.name===name).uuid].keyframes
   for(const [channel,track] of Object.entries(channels)){
    if(clip.loop===true)assert.deepEqual(Object.values(track)[0],Object.values(track).at(-1))
    for(const [time,v] of Object.entries(track)){
@@ -143,8 +144,8 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.rotation,[0,0,0])
 }
 assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
-assert.equal(g.bones.length,17)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,26)
+assert.equal(g.bones.length,13)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,28)
 const coreCubes=g.bones.find(b=>b.name==='core').cubes
 assert.equal(coreCubes.length,7)
 assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)
@@ -165,7 +166,7 @@ for(const animation of m.animations){
   assert(time>=0&&time<animation.length)
   assert.deepEqual(exported[time.toFixed(2)],{locator,effect,pre_effect_script:script})
   const loc=m.elements.find(e=>e.name===locator&&e.type==='locator')
-  assert(m.outliner.find(b=>b.name==='core').children.includes(loc.uuid))
+  assert(groups.find(b=>b.name==='core').children.includes(loc.uuid))
   const [x,y,z]=core.locators[locator]
   assert.deepEqual(loc.position,[-x||0,y,z])
   used.add(locator)

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:gloom_moth",
+      "geometry": {
+        "default": "geometry.modelling.gloom_moth"
+      },
+      "textures": {
+        "default": "textures/entity/gloom_moth"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.gloom_moth.idle",
+        "attack": "animation.modelling.gloom_moth.attack",
+        "hit": "animation.modelling.gloom_moth.hit",
+        "death": "animation.modelling.gloom_moth.death",
+        "state": "controller.animation.modelling.gloom_moth",
+        "reaction": "controller.animation.modelling.gloom_moth.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

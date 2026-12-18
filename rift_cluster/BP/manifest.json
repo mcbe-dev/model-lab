@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Cluster BP",
+    "description": "Void Hollow • Rift Cluster",
+    "uuid": "5a363778-0d65-4aed-8371-1bdb6fb40823",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f82ba8e1-5f86-4d54-8e70-a7d8d7f7b993",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3d456a4b-482d-4bea-8a3b-768252178dd4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

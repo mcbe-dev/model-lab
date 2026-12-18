@@ -1,0 +1,239 @@
+import fs from 'node:fs'
+import {PNG} from 'pngjs'
+import gifenc from 'gifenc'
+import {products} from './models.mjs'
+process.chdir(import.meta.dirname)
+const {sin,cos,PI}=Math
+const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
+const save=(f,im)=>fs.writeFileSync(f+'.png',PNG.sync.write(im))
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
+const sub=(a,b)=>a.map((v,i)=>v-b[i])
+function sample(track,t,v=0){
+ if(!track)return [v,v,v]
+ const seq=Object.entries(track).sort(([a],[b])=>a-b)
+ let [prev,x]=seq[0]
+ for(const [time,y] of seq){
+  if(+time>=t)return time===prev?x:x.map((a,i)=>a+(y[i]-a)*(t-prev)/(time-prev))
+  prev=time;x=y
+ }
+ return x
+}
+for(const p of products){
+ const {id,mob}=p,k=mob?'entity':'blocks',dir='../'+id+'/'
+ p.dir=dir
+ p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
+ p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
+ p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
+ p.out=dir+'previews/'+id+'-'
+ fs.mkdirSync(dir+'previews',{recursive:true})
+}
+function pose(p,clip,t){
+ return Object.fromEntries(p.bones.map(b=>{
+  const track=p.clips[clip]?.bones[b.name]
+  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
+ }))
+}
+function enlarge(src,n){
+ const im=new PNG({width:src.width*n,height:src.height*n})
+ for(let y=0;y<im.height;y++)for(let x=0;x<im.width;x++){
+  const c=src.data.readUInt32BE(4*(Math.floor(y/n)*src.width+Math.floor(x/n)))
+  im.data.writeUInt32BE((c&255)?c:((x>>4^y>>4)&1?0xaca6caff:0xbcb7d6ff),4*(y*im.width+x))
+ }
+ return im
+}
+function camera(w,h,yaw,pitch,span,cy,mode='hero'){
+ const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
+ const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
+ const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]
+ const scale=w/span
+ const project=p=>[w/2+dot(p,right)*scale,h/2-(dot(p,up)-cy*cos(pitch))*scale,dot(p,view)]
+ if(mode!=='icon')for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  const q=Math.max(0,1-1.55*(((x-w*.48)/w)**2+((y-h*.39)/h)**2)),a=4*(y*w+x)
+  const m=mode==='scene',fade=y/h
+  buf[a]=m?13+fade*73+q*19:60+103*q;buf[a+1]=m?10+fade*26+q*8:61+96*q;buf[a+2]=m?33+fade*80+q*36:94+103*q;buf[a+3]=255
+ }
+ function shade(x,y,rx,ry,strength,tint){
+  for(let j=Math.max(0,Math.floor(y-ry));j<Math.min(h,y+ry);j++)for(let i=Math.max(0,Math.floor(x-rx));i<Math.min(w,x+rx);i++){
+   const v=Math.max(0,1-((i-x)/rx)**2-((j-y)/ry)**2)**2*strength
+   for(let c=0;c<3;c++){const k=(j*w+i)*4+c;buf[k]=Math.round(buf[k]*(1-v)+tint[c]*v)}
+  }
+ }
+ function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0){
+  const {bones,tex}=p,poses=pose(p,clip,t)
+  const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
+  for(const {name,pivot,cubes} of bones)for(const cube of cubes){
+   const {position:pos,scale:[s],rotation}=poses[name],rot=rotation.map(x=>x*PI/180)
+   if(s<.001)continue
+   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
+   function turn([x,y,z]){
+    ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
+    ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
+    return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
+   }
+   const center=pivot.map((k,i)=>k+pos[i])
+   const vertex=p=>project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k)/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
+
+  const faces=[
+   [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
+   [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
+   [[0,1,0],[1,0,0],[0,0,-1],1,0],[[0,-1,0],[1,0,0],[0,0,1],4,0]]
+  for(const [normal,horiz,vert,col,row] of faces){
+   const normalWorld=sub(world(turn(normal)),offset).map(x=>x/factor)
+   if(dot(view,normalWorld)<1e-6)continue
+   const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
+   const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
+   const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1])
+   const lighting=.89+dot(normalWorld,[-.19,.34,-.13])
+   const xmax=Math.min(w,Math.ceil(Math.max(...xs))),ymax=Math.min(h,Math.ceil(Math.max(...ys)))
+   for(let y=Math.max(0,Math.floor(Math.min(...ys)));y<ymax;y++)for(let x=Math.max(0,Math.floor(Math.min(...xs)));x<xmax;x++){
+    const dx=x+.5-o[0],dy=y+.5-o[1],i=(dx*B[1]-dy*B[0])/det,j=(dy*A[0]-dx*A[1])/det
+    if(i<0||i>=1||j<0||j>=1)continue
+    const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
+    if(z<zbuf[idx])continue
+    zbuf[idx]=z
+    const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W,D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
+    const light=tex.data[k]>130&&tex.data[k+2]>150?Math.max(1,lighting):lighting
+    buf[idx*4+3]=255;for(let ch=0;ch<3;ch++)buf[idx*4+ch]=Math.min(255,Math.round(tex.data[k+ch]*light))
+   }
+  }
+ }
+ }
+ return {im,place,shade,project,scale}
+}
+function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1){
+ const c=camera(n,n,yaw,pitch,p.span*extra,p.center,mode)
+ if(pitch>0&&pitch<1&&mode==='hero'){
+  const [x,y]=c.project([0,0,0])
+  c.shade(x,y,n*.41,n*.09,p.id==='gloom_moth'?.23:.5,[31,18,58])
+ }
+ c.place(p,clip,t)
+ return c.im
+}
+function grid(list,w,h,cols=3){
+ const im=new PNG({width:w*cols,height:h*Math.ceil(list.length/cols)})
+ list.forEach((src,i)=>{
+  const dx=(i%cols)*w,dy=Math.floor(i/cols)*h,k=Math.min(w/src.width,h/src.height)
+  for(let y=0;y<src.height*k;y++)for(let x=0;x<src.width*k;x++){
+   const color=src.data.readUInt32BE(4*(Math.floor(y/k)*src.width+Math.floor(x/k)))
+   im.data.writeUInt32BE(color,4*((dy+y+Math.floor((h-src.height*k)/2))*im.width+dx+x+Math.floor((w-src.width*k)/2)))
+  }
+ })
+ return im
+}
+const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
+const heroes=[],icons=[],textures=[]
+for(const p of products){
+ const yaw=p.id==='gloom_moth'?.2:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:.26
+ p.yaw=yaw;p.pitch=pitch
+ for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
+ const hero=render(p,720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:0)
+ save(p.out+'3d',hero);heroes.push(hero)
+ const tex=enlarge(p.tex,p.tex.width===64?12:6)
+ save(p.out+'texture',tex);textures.push(tex)
+ const icon=render(p,32,.16,.14,'',0,'icon',1.03)
+ save(p.dir+p.id,icon)
+ const big=enlarge(icon,12)
+ save(p.out+'icon',big);icons.push(big)
+}
+fs.mkdirSync('previews',{recursive:true})
+save('previews/lineup',grid(heroes,400,400))
+save('previews/atlases',grid(textures,512,512))
+save('previews/icons',grid(icons,256,256))
+
+function animateGif(file,count,get){
+ const gif=gifenc.GIFEncoder()
+ for(let f=0;f<count;f++){
+  const im=get(f/20)
+  const palette=gifenc.quantize(im.data,240)
+  gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
+ }
+ gif.finish();fs.writeFileSync(file+'.gif',gif.bytes())
+}
+if(!process.argv.includes('--still')){
+ for(const p of products.filter(p=>p.mob)){
+  for(const [action,clip] of Object.entries(p.clips)){
+   const extra=action==='idle'?1:action==='hit'?1.09:1.27
+   animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,384,p.yaw,p.pitch,action,t,'hero',extra))
+  }
+ }
+ animateGif('previews/attacks',32,t=>grid(products.slice(0,3).map(p=>render(p,320,p.yaw,p.pitch,'attack',t,'hero',1.26)),320,320))
+}
+
+
+function diorama(){
+ const cam=camera(1440,1080,.19,.38,158,17,'scene')
+ const {im,place,project,shade}=cam
+ const [bug,moth,giant,crystals,cap,altar]=products
+ let seed=73
+ const rnd=()=>((seed=1664525*seed+1013904223>>>0)/4294967296)
+ shade(765,427,1110,490,.59,[86,91,180])
+ shade(1100,344,600,300,.42,[232,75,212])
+ shade(392,396,440,400,.52,[53,158,209])
+ for(let i=0;i<520;i++){
+  const x=Math.floor(rnd()*1440),y=Math.floor(rnd()*1080),size=i%23===0?3:1
+  shade(x,y,5*size,5*size,.3,[190,79,241])
+  for(let j=-size;j<=size;j++){
+   if(x+j>=0&&x+j<1440)im.data.writeUInt32BE(i%7?0x875aa7ff:0xeecaffff,4*(1440*y+x+j))
+   if(y+j>=0&&y+j<1080)im.data.writeUInt32BE(0xab71e6ff,4*(1440*(y+j)+x))
+  }
+ }
+ // Basalt columns reuse the same stone ramps as the creatures.
+ const ground=new PNG({width:128,height:64})
+ const colors=[0x17132aff,0x211932ff,0x2b2141ff,0x342c50ff,0x413860ff,0x63528bff]
+ for(let v=0;v<64;v++)for(let u=0;u<128;u++){
+  const t=v<10,shard=Math.floor(u/10),stripe=(u%10===0||u%10===9)
+  let idx=t?((u%10===0||v===0)?5:(u%10===9||v===9)?2:rnd()>.83?4:3):stripe?0:rnd()>.9?2:1
+  if(!t&&v===10)idx=4
+  if(t&&idx===5)idx=4
+  const color=!t&&v>12&&v<18&&shard%3===1&&u%10===5?0x9c39c5ff:colors[idx]
+  ground.data.writeUInt32BE(color,4*(v*128+u))
+ }
+ const columns=[]
+ for(let x=-6;x<=6;x++)for(let z=-5;z<=5;z++){
+  const r=(x/6.9)**2+(z/5.7)**2
+  if(r>1.02+rnd()*.05)continue
+  let top=r>.79?-Math.floor(rnd()*7):0
+  if(z>=3&&Math.abs(x)>=3)top=Math.floor(5+rnd()*29)
+  if(z>=2&&x===-5)top=15
+  const h=top+Math.floor(8+(1-r)*13+rnd()*5)
+  columns.push({origin:[x*10-5,top-h,z*10-5],size:[10,h,10],uv:[0,0]})
+ }
+ place({bones:[{name:'floor',pivot:[0,0,0],cubes:columns}],clips:{},tex:ground},'',0)
+ const add=(p,x,y,z,size,turn=0,t=0)=>{
+  const [a,b]=project([x,y,z])
+  if(p!==moth)shade(a,b,cam.scale*p.span*size*.45,cam.scale*p.span*size*.14,.65,[16,8,29])
+  place(p,'idle',t,[x,y,z],size,turn)
+ }
+ for(const [x,z,n] of [[-42,27,.67],[30,29,.92],[51,19,.85],[-54,-5,.66],[53,-9,.73],[-29,-30,.72],[30,-31,.79],[0,29,1.12]]){
+  const top=columns.find(q=>q.origin[0]===Math.round(x/10)*10-5&&q.origin[2]===Math.round(z/10)*10-5)
+  add(crystals,x,top?top.origin[1]+top.size[1]:0,z,n,rnd()-.5)
+ }
+ add(crystals,-58,0,3,.68,-.2)
+ add(altar,38,0,1,1.29,.48)
+ add(cap,-38,0,-5,1.22,-.33)
+ add(cap,-46,0,-18,.73,.22)
+ add(cap,20,0,17,.67,-.3)
+ add(cap,44,0,-21,.72,.15)
+ add(cap,17,0,-36,.53,-.4)
+ add(giant,4,0,9,1.14,-.12,.25)
+ add(bug,-4,0,-24,1.12,-.32,.15)
+ add(moth,-38,38,2,.85,-.19,.34)
+ const watcher={
+  bones:read('../void_watcher/RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0].bones,
+  tex:png('../void_watcher/RP/textures/entity/void_watcher.png'),
+  clips:{idle:Object.values(read('../void_watcher/RP/animations/void_watcher.animation.json').animations)[0]}
+ }
+ place(watcher,'idle',.45,[37,42,9],.84,.42)
+ for(let i=0;i<23;i++){
+  const a=rnd()*2*PI,r=137+rnd()*60
+  const [x,y]=project([37,56,9])
+  const u=x+cos(a)*r,v=y+sin(a)*r*.72
+  shade(u,v,14,14,.46,[238,39,252])
+  shade(u,v,4,6,.9,[255,138,252])
+ }
+ for(const [x,y,z] of [[-35,17,-9],[48,13,-11],[0,10,28],[20,9,-36],[-23,8,-30],[35,18,19]]){
+  const [a,b]=project([x,y,z]);shade(a,b,125,105,.14,[246,85,255])
+ }
+ save('previews/void_hollow',im)
+}
+diorama()

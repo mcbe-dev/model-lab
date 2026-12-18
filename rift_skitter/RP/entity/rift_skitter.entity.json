@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rift_skitter",
+      "geometry": {
+        "default": "geometry.modelling.rift_skitter"
+      },
+      "textures": {
+        "default": "textures/entity/rift_skitter"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.rift_skitter.idle",
+        "attack": "animation.modelling.rift_skitter.attack",
+        "hit": "animation.modelling.rift_skitter.hit",
+        "death": "animation.modelling.rift_skitter.death",
+        "state": "controller.animation.modelling.rift_skitter",
+        "reaction": "controller.animation.modelling.rift_skitter.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

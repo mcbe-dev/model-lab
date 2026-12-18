@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Duskcap RP",
+    "description": "Void Hollow • Duskcap",
+    "uuid": "c88f1202-9bc7-43ce-8e9a-48e389d2aa16",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f7df4725-a7ba-4289-88c6-b11fa1148b98",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

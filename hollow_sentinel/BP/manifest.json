@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hollow Sentinel BP",
+    "description": "Void Hollow • Hollow Sentinel",
+    "uuid": "52274d61-9cf0-4f0a-8304-3f66d27a5f9c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b4353d6b-7597-42be-8200-3d8e964ec575",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5131d2f4-de7c-4912-852a-d704f3b760d0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

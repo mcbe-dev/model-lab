@@ -1,0 +1,51 @@
+# Gloom Moth
+
+A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face.
+
+![Gloom Moth 3d](previews/gloom_moth-3d.png)
+
+[Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../void_hollow/)
+
+45 cubes · 5 bones · 64×64 atlas · [32×32 gallery icon](gloom_moth.png)
+
+## Animation gallery
+
+The wings lift, fold into a narrow dive and flare on recovery.
+
+| Idle · 3.2 s | Attack · 1.6 s |
+|:---:|:---:|
+| ![Gloom Moth idle](previews/gloom_moth-idle.gif) | ![Gloom Moth attack](previews/gloom_moth-attack.gif) |
+| **Hit · 0.5 s** | **Death · 0.95 s** |
+| ![Gloom Moth hit](previews/gloom_moth-hit.gif) | ![Gloom Moth death](previews/gloom_moth-death.gif) |
+
+Open the project in Blockbench and select Animate to inspect the four clips. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:gloom_moth ~ ~1 ~4
+/event entity @e[type=modelling:gloom_moth,c=1] modelling:attack
+/damage @e[type=modelling:gloom_moth,c=1] 1
+```
+
+Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Gloom Moth front](previews/gloom_moth-front.png) | ![Gloom Moth back](previews/gloom_moth-back.png) | ![Gloom Moth left](previews/gloom_moth-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Gloom Moth right](previews/gloom_moth-right.png) | ![Gloom Moth top](previews/gloom_moth-top.png) | ![Gloom Moth bottom](previews/gloom_moth-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Gloom Moth texture](previews/gloom_moth-texture.png) | ![Gloom Moth icon](previews/gloom_moth-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../void_hollow/). Preserve manual edits before running the generator.

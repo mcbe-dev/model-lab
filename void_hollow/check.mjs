@@ -1,0 +1,100 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {unzipSync} from 'fflate'
+import {PNG} from 'pngjs'
+import {GifReader} from 'omggif'
+import {products} from './models.mjs'
+process.chdir(import.meta.dirname)
+const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
+const bundle=zip('void_hollow.mcaddon'),ids=new Set()
+function pack(a){
+ const bp=JSON.parse(Buffer.from(a['BP/manifest.json'])),rp=JSON.parse(Buffer.from(a['RP/manifest.json']))
+ assert.deepEqual(bp.dependencies[0],{uuid:rp.header.uuid,version:rp.header.version})
+ for(const id of [bp,rp].flatMap(x=>[x.header.uuid,x.modules[0].uuid])){
+  assert(!ids.has(id));ids.add(id)
+ }
+ for(const [k,b] of Object.entries(a))if(k.endsWith('.json'))JSON.parse(Buffer.from(b))
+}
+pack(bundle)
+let frames=0
+function validateGif(f,duration){
+ const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
+ assert.equal(gif.numFrames(),Math.round(duration*20))
+ for(let i=0;i<gif.numFrames();i++){
+  assert.equal(gif.frameInfo(i).delay,5)
+  gif.decodeAndBlitFrameRGBA(i,rgba)
+  frames++
+ }
+}
+for(const {id,mob} of products){
+ const r='../'+id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
+ pack(a)
+ for(const [k,b] of Object.entries(a)){
+  assert.deepEqual(fs.readFileSync(r+k),Buffer.from(b))
+  if(!k.includes('manifest')&&!k.includes('texts/')&&!k.includes('terrain_texture'))assert.deepEqual(bundle[k],b)
+ }
+ const kind=mob?'entity':'blocks',g=json(r+'RP/models/'+kind+'/'+id+'.geo.json')['minecraft:geometry'][0]
+ const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
+ assert.deepEqual(tex,Buffer.from(project.textures[0].source.split(',')[1],'base64'))
+ assert.deepEqual([width,height],[g.description.texture_width,g.description.texture_height])
+ const cubes=g.bones.flatMap(b=>b.cubes)
+ assert.equal(cubes.length,project.elements.length)
+ const used=new Map()
+ for(const [i,c] of cubes.entries()){
+  const e=project.elements[i],{origin:[x,y,z],size:[w,h,d],uv:[u,v]}=c
+  assert.deepEqual(e.from,[-x-w,y,z]);assert.deepEqual(e.to,[-x||0,y+h,z+d])
+  assert.deepEqual(e.uv_offset,c.uv);assert.equal(e.inflate,c.inflate)
+  assert(u>=0&&v>=0&&u+2*(w+d)<=width&&v+h+d<=height)
+  const key=[u,v,w,h,d].join(',')
+  for(let j=v;j<v+h+d;j++)for(let k=u;k<u+2*(w+d);k++){
+   const addr=j*width+k
+   if(used.has(addr))assert.equal(used.get(addr),key)
+   used.set(addr,key)
+  }
+  if(!mob)for(let axis=0;axis<3;axis++){
+   const lower=axis===1?0:-8
+   assert(c.origin[axis]-(c.inflate||0)>=lower&&c.origin[axis]+c.size[axis]+(c.inflate||0)<=lower+16)
+  }
+ }
+ for(const label of ['3d','front','back','left','right','top','bottom','texture','icon'])PNG.sync.read(fs.readFileSync(r+'previews/'+id+'-'+label+'.png'))
+ if(mob){
+  const client=json(r+'RP/entity/'+id+'.entity.json')['minecraft:client_entity'].description
+  const bp=json(r+'BP/entities/'+id+'.json')['minecraft:entity']
+  assert.equal(client.identifier,bp.description.identifier)
+  assert.equal(client.geometry.default,g.description.identifier)
+  const clips=json(r+'RP/animations/'+id+'.animation.json').animations
+  const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
+  for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
+  assert.equal(project.animations.length,4)
+  for(const edit of project.animations){
+   const clip=clips[edit.name],type=edit.name.split('.').pop()
+   assert.equal(client.animations[type],edit.name)
+   assert.equal(clip.animation_length,edit.length)
+   if(type==='attack')assert.equal(edit.length,bp.component_groups['modelling:action']['minecraft:timer'].time)
+   for(const [name,track] of Object.entries(clip.bones)){
+    const group=project.outliner.find(b=>b.name===name)
+    const keys=edit.animators[group.uuid].keyframes
+    for(const [channel,data] of Object.entries(track)){
+     const entries=Object.entries(data)
+     if(type!=='death')assert.deepEqual(entries[0][1],entries.at(-1)[1])
+     for(const [t,v] of entries){
+      const dp=keys.find(k=>k.time===+t&&k.channel===channel).data_points[0]
+      assert.deepEqual([+dp.x,+dp.y,+dp.z],v)
+     }
+    }
+   }
+   validateGif(r+'previews/'+id+'-'+type+'.gif',edit.length)
+  }
+ }else{
+  const b=json(r+'BP/blocks/'+id+'.json')['minecraft:block']
+  assert.equal(b.components['minecraft:geometry'],g.description.identifier)
+  const key=b.components['minecraft:material_instances']['*'].texture
+  for(const file of [a,bundle]){
+   const atlas=JSON.parse(Buffer.from(file['RP/textures/terrain_texture.json']))
+   assert(file['RP/'+atlas.texture_data[key].textures+'.png'])
+  }
+ }
+ console.log('PASS',id,cubes.length,'cubes')
+}
+validateGif('previews/attacks.gif',1.6)
+console.log('PASS',ids.size,'pack UUIDs,',frames,'decoded GIF frames')

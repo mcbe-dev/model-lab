@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Skitter BP",
+    "description": "Void Hollow • Rift Skitter",
+    "uuid": "d6e252c4-2d85-468b-8939-75f6640bad11",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4086c406-eafb-4a13-84eb-dfa900cf22ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "52632779-a43f-495c-850a-f8506eacab60",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

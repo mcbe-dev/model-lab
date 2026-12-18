@@ -22,7 +22,7 @@
         "light12": "textures/entity/eclipse_engine_light12"
       },
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "animations": {
         "idle": "animation.modelling.eclipse_engine.idle",

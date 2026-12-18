@@ -1,5 +1,6 @@
 export const ivory='543950 815975 a87a92 cfa49f e9cbbb fff1cf'.split(' ')
 export const rock=['090810','100d19','181421','201a2b','272136','342a46','463655']
+export const membrane=['34163f','501f61','69277e']
 export const gem=['401352','662078','872798','a633bd','ca39ec','ec55ff','fc97ff','ffdcff']
 export const eye=[
 '112233332211','134444444431','246654444432','246522222432',

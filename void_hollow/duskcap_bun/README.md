@@ -10,6 +10,12 @@ The first bun to hear a crystal fall drums three times on the basalt. Its stolen
 
 58 cubes · 26 bones · 128×128 atlas · [32×32 gallery icon](duskcap_bun.png)
 
+### Low light
+
+![Duskcap Bun night](previews/duskcap_bun-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 9 clips

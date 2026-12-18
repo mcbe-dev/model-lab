@@ -1,3 +1,4 @@
+import {material} from '../material.mjs'
 import {surface} from '../surface.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../motion/gaits.mjs'
@@ -113,7 +114,6 @@ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
  for(const u of [16,32])atlas.data.writeUInt32BE(color,4*((96+y)*atlas.width+u+x))
 }
 const png=PNG.sync.write(atlas)
-save('RP/textures/entity/'+id+'.png',png)
 const animations={},clips=[],writers={}
 const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
 function clip(type,length,loop){
@@ -161,7 +161,7 @@ json('RP/render_controllers/'+id+'.json',{format_version:'1.8.0',render_controll
  geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller,part_visibility:[{bolt:'!('+dead+')'}]
 }}})
 json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
- identifier:ns,particle_effects,materials:{default:'entity_alphatest'},textures:fx.textures,geometry:{default:geo},
+ identifier:ns,particle_effects,materials:{default:material},textures:fx.textures,geometry:{default:geo},
  animations:{...Object.fromEntries(clips.map(c=>[c.name.split('.').at(-1),c.name])),state:ctl,flinch},
  scripts:{...timerScripts(dead),animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
 }}})
@@ -178,7 +178,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,6,3],pack={}
+const version=[1,7,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

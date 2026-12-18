@@ -1,3 +1,4 @@
+import {shadePixel,editorArt} from '../material.mjs'
 import {stage,levels,lighting} from '../eyes.mjs'
 import {header,inks,schedule} from '../../motion/header.mjs'
 import {renderReel} from '../../motion/reel.mjs'
@@ -22,12 +23,12 @@ function enlarge(src,n){
  }
  return im
 }
-still('texture',enlarge(tex,8));still('icon',enlarge(icon,24))
+still('texture',enlarge(editorArt(tex),8));still('icon',enlarge(icon,24))
 const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
 const energy=levels.map((_,i)=>i?png('RP/textures/entity/void_watcher'+(i>5?'_light':'_fade')+i+'.png'):tex)
-function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0){
+function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=false){
  const tex=energy[light]
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
@@ -36,6 +37,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0){
  const project=p=>[w/2+(dot(p,right)+offset)*scale,h/2-dot(p,up)*scale,dot(p,view)]
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const q=Math.max(0,1-1.7*(((x-w*.48)/w)**2+((y-h*.46)/h)**2)),a=4*(y*w+x)
+  if(night){buf.set([8+q*22,7+q*19,20+q*35,255],a);continue}
   buf[a]=66+88*q;buf[a+1]=63+79*q;buf[a+2]=94+99*q;buf[a+3]=255
  }
  for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
@@ -73,7 +75,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0){
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
-    const light=tex.data[k+2]>75?Math.max(.94,lighting):lighting
+    const light=shadePixel(tex.data[k+3],lighting,night)
     for(let ch=0;ch<3;ch++)buf[idx*4+ch]=Math.min(255,Math.round(tex.data[k+ch]*light))
    }
   }
@@ -85,6 +87,7 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
  still(name,render(576,576,single(null,0),y,p,42))
 }
 still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,dustAt('idle',.25)))
+still('night',render(864,864,frame('idle',.25),.43,.28,45,0,[],0,true))
 // Lock the body pose for a front view of the actual lid tracks and energy stages.
 if(!reelsOnly){
  const gif=gifenc.GIFEncoder()

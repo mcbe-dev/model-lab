@@ -10,6 +10,12 @@ Before the star fell, the wyrmlings kept the ledges warm with short bursts of vi
 
 199 cubes · 43 bones · 512×256 atlas · [32×32 gallery icon](rift_wyrmling.png)
 
+### Low light
+
+![Rift Wyrmling night](previews/rift_wyrmling-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 This juvenile retains the original Rift Wyrm geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../rift_wyrm/).
 
 <!-- clips:start -->

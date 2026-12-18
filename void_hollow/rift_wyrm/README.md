@@ -10,6 +10,12 @@ The Wyrm nested beneath the island long before the star fell. It swallowed the h
 
 566 cubes · 53 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
 
+### Low light
+
+![Rift Wyrm night](previews/rift_wyrm-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 At rest the adult stands about 7.1 blocks tall. Its 498 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
 
 <!-- clips:start -->

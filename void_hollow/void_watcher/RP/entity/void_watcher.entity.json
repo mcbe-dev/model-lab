@@ -7,7 +7,7 @@
         "purple_dust": "minecraft:falling_dust"
       },
       "materials": {
-        "default": "entity_alphatest"
+        "default": "entity_emissive_alpha"
       },
       "textures": {
         "default": "textures/entity/void_watcher",

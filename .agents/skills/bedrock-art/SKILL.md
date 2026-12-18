@@ -12,6 +12,8 @@ Write documentation and commit messages in English. Read the repository instruct
 5. Link the directory from the root README. Lead the product README with name, features, purpose and main image. Use relative paths to embed all previews. Include source files, usage and verification status.
 6. Verify links and embed enlarged textures, textured renders, separate icons and applicable GIFs in chat for mobile readers. Distinguish offline checks from game tests.
 
+For Void Hollow, follow the [collection guide](../../../void_hollow/GUIDE.md) for the shared palette, geometry, emission mask, eye drawings, combat cues and verification.
+
 ## Production skills
 
 Use the relevant procedures below for each stage of the product.

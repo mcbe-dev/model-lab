@@ -1,0 +1,58 @@
+# Void Hollow art and animation guide
+
+Use this guide for the thirteen creatures of the floating basalt garden and for new members of the collection. The [gallery](README.md) pairs each design with its motion reel. Void Watcher is the reference for the shell, eye and energy markings.
+
+## Shape and rig
+
+- Give the creature one readable central eye. Keep the silhouette distinct at inventory size. Build a dark fantasy creature with recognizable animal or mechanical features. Keep the five smaller companions free of grotesque details.
+- Work in Bedrock model units, 16 per block. Use cuboids, stepped profiles and small bevels. Break up long square corners with tapered segments where the anatomy turns. Use a few controlled rotations for wings and limbs. Keep the style readable beside vanilla blocks.
+- Attach short ivory horns to the Watcher core alone. Each rises four units above the shell. Keep its four eight-unit satellites clear of the horns throughout flight, recoil, emergence and collapse.
+- Adult bosses stand roughly three to four player heights. Build articulated necks, wing ribs, vanes, armor tiers and recessed seams at the same pixel density. Check for at least three times the juvenile body cube count, excluding effects and eye drawings. Keep the two juveniles as distinct summonable rigs.
+- Put pivots at joints. Keep the eye drawings under the head or core so they follow every rotation. Separate coincident surfaces. Check UV bounds, intentional island reuse, clipping and readable front, side, top and rear silhouettes.
+
+## Pixel art
+
+Paint at native resolution and inspect both the individual pixels and the assembled model. Use the shared ramps in [palette.mjs](void_watcher/palette.mjs) and the face rules in [surface.mjs](surface.mjs). The numbers below are hexadecimal RGB in shadow-to-highlight order.
+
+| Region | Ramp | Placement |
+| --- | --- | --- |
+| Basalt | `090810 100d19 181421 201a2b 272136 342a46 463655` | Dark sockets, stepped lozenges, recessed plates, a lit upper edge and a shaded underside |
+| Ivory | `543950 815975 a87a92 cfa49f e9cbbb fff1cf` | Short horn tips, tusks, joints and small structural accents |
+| Wing membrane | `34163f 501f61 69277e` | The adult dragon’s violet wing fabric stays dark. Reserve emission for the crystal motifs and two narrow bands. |
+| Energy | `401352 662078 872798 a633bd ca39ec ec55ff fc97ff ffdcff` | Iris bands, faceted satellite inlays, wing crystals and deliberate channels |
+| Closed eye | `51265d 824596 a562bb` | A single horizontal seam, brighter in the middle, with a dark upper edge |
+
+Group values into intentional clusters. Use the direction of a plate, feather, crystal facet or joint to place highlights. Avoid random speckling and large featureless faces. Keep the black pupil distinct from the iris. Reserve pupils and catchlights for the face. A satellite, wing marking or crystal carries energy and keeps its shape throughout every reaction.
+
+## Selective emission
+
+Both builders call [eyes.mjs](eyes.mjs) and [material.mjs](material.mjs). Each entity uses one `entity_emissive_alpha` material. A pixel qualifies by its original palette and its UV region before tinting. Use the energy ramp on a lid for iris pixels or on a body part for energy inlays. Keep projectile and portal UVs separate. The build rejects conflicts between these regions.
+
+- Keep the editable Blockbench bitmap opaque wherever it contains paint. Copy RGB exactly to the base resource pack texture. Leave cutouts transparent black with alpha 0 and ordinary surfaces at 255.
+- Encode selected pixels with inverse alpha. For tone 0 through 7, use `round(255 * (1 - min(0.96, (0.72 + 0.035 * tone) * strength)))`. Strength 1 gives a luminous iris with room to brighten at attack release. A zero strength restores alpha 255. Keep the darkest ink, lid stone, closed seam, ivory, ordinary armor, portal and projectiles outside the mask.
+- The thirteen texture choices share UVs. Index 0 is the resting color, 1–5 fade the accents to stone, 6–9 dim the live iris and accents, and 10–12 brighten both. Death and summon use the iris drawings independently of the accent ramp.
+- The material keeps selected pixels visible in low light. It adds no block light. The standalone gallery icons and the three placeable blocks keep their own materials. The preview renderer reads the exported alpha channel and estimates low light at 23 percent diffuse illumination. Check actual appearance in Bedrock separately.
+
+The material behavior follows [Bedrock Wiki's glowing texture guide](https://wiki.bedrock.dev/visuals/glowing-texture) and [material table](https://wiki.bedrock.dev/visuals/bedrock-modeling.html).
+
+## Motion and timing
+
+| State | Direction and checks |
+| --- | --- |
+| Summon | Rise through a rotating portal at full size. Start with a closed eye and dark inlays. Reverse the eye drawings and restore energy in five steps. Regular arrivals last 1.2 seconds. Bosses, juveniles and the Watcher use 2.4 seconds. |
+| Watcher arrival | Raise the core alone. Open the eye between 0.65 and 1.55 seconds. Release the upper satellites from inside the core at 1.30 seconds and the lower pair at 1.45. Brighten them from 1.40 to 2.20 seconds. |
+| Idle | Hold the eye open. Ease the live colors through strengths 1, 0.95, 0.90, 0.84 and back. Preserve the hover or breathing rhythm and match the first and last poses. |
+| Travel | Choose walk, run and jump where the anatomy supports them. Use flight or glide for airborne rigs. Match footfalls, stagger tails and wings, and return to idle without a snap. |
+| Attack | Preserve physical attacks alongside ranged casts. Allow anticipation, delayed charge, projectile growth, release and recovery. Use distinct boss attacks. Peak at 1.50 seconds for ordinary contact, 1.40 for ordinary casts, 1.95 for the Watcher and 2.00 for boss casts. Raise live colors through 1.20, 1.45 and 1.75. |
+| Hit | Overlay a short recoil and temporarily dim to 0.70. Restore the underlying attack phase by 0.40 seconds. Clear the hit override on exit. |
+| Death | Contract the pupil and replace it with iris pixels. Bring straight upper and lower lids together across the whole width. Use ten rigid pixel drawings followed by the painted seam at 0.95 seconds. Keep the corners level. Fade the inlays through three weaker pulses to stone at 1 second. Sink through the portal at full size. Allow 2.4 seconds, or 3.2 for the bosses and juveniles. |
+
+Use the shared frame tracks for the face. Never squash the artwork or the body to close the eye. Scale portal and charge effects only where the motion calls for it. Hide the attack bolt on death. On the Watcher, roll the core sideways and drop the satellites in pairs. Use the built-in purple-tinted falling dust events and the external vanilla sprite cache for its preview. Keep any new effects out of the emission mask unless the art direction changes.
+
+## Build and review
+
+1. Keep the product under `void_hollow/<id>/`. Maintain the generator sources. Use the shared builders for geometry, palette, emission, cues and exports. Include the editable project, BP, RP, standalone add-on, icon and English README. Keep the combined pack in this directory.
+2. From the repository root install dependencies with `npm ci --prefix void_hollow` and `npm ci --prefix void_hollow/void_watcher`. Prepare the vanilla particle cache as described in the [Watcher README](void_watcher/README.md). Run `npm --prefix void_hollow run build` after saving edits to the sources.
+3. Run `npm --prefix void_hollow test`, `node motion/check.mjs`, `node motion/reels.mjs --check`, `node check-textures.mjs` and `node check-docs.mjs`. Inspect each atlas, the low-light still and normal render, the iris at half closure, charge, hit recovery and the two portal crossings.
+4. Save directional views, a textured render, a low-light render, nearest-neighbor texture enlargement, separate icon, one GIF per clip and a complete reel. Keep current and next clip names above the reel, show elapsed time and use a contrasting countdown for repeated short loops. Reuse the child previews in the collection table. Keep the concept scene as the sole collection image.
+5. In a test world, compare the same pose in sunlight and an enclosed room on a solid floor. Check the shell and horns darken, the pupil stays black, the iris and inlays remain readable, and the closed seam loses emission. Trigger attack, hit during charge and the full timed death event. Inspect transparent edges and the portal at several distances. Record the client build and graphics mode with any in-game result.

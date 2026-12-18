@@ -10,6 +10,12 @@ A kit dips its brush into a patch of glowing spores before setting out. Young Sh
 
 63 cubes · 26 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
 
+### Low light
+
+![Lantern Kit night](previews/lantern_kit-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 9 clips

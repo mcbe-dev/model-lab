@@ -1,10 +1,11 @@
+import {editorArt} from './material.mjs'
 import {seam} from './eyes.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
 import {PNG} from 'pngjs'
 import {GifReader} from 'omggif'
-import {rock,gem,ivory} from './void_watcher/palette.mjs'
+import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
@@ -31,18 +32,64 @@ assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,
 for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
  const {bones}=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
- const protectedUV=new Set()
- const images=Object.values(client.textures).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
+ const protectedUV=new Set(),lids=new Set(),effects=new Set()
+ assert.deepEqual(client.materials,{default:'entity_emissive_alpha'})
+ const controller=json(root+'render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]]
+ assert.deepEqual(controller.materials,[{'*':'Material.default'}])
+ assert.deepEqual(controller.arrays.textures['Array.energy'],Object.keys(client.textures).map(k=>'Texture.'+k))
+ const exports=Object.values(client.textures).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
+ const images=exports.map(editorArt)
  assert.equal(images.length,13)
+ PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-night.png'))
  const {width,data}=images[0]
  for(const b of bones.filter(b=>/^(lid_|portal|bolt)/.test(b.name))){
   for(const {size:[w,h,d],uv:[u,v]} of b.cubes){
-   for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++)protectedUV.add(4*((v+j)*width+u+i))
+   for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++){
+    const k=4*((v+j)*width+u+i)
+    protectedUV.add(k)
+    if(b.name.startsWith('lid_'))lids.add(k)
+    else effects.add(k)
+   }
   }
  }
  // Every visible column must share the same opening. The round lens
  // clips the ends of a row, so ignore pixels outside its silhouette.
  const colors=new Set(gem.map(c=>parseInt(c+'ff',16)))
+ // Independent audit of all 13 exported alpha channels against the source art.
+ const source=PNG.sync.read(Buffer.from(json(id+'/'+id+'.bbmodel').textures[0].source.split(',')[1],'base64'))
+ assert.deepEqual(source.data,data)
+ let irisPixels=0,accentPixels=0
+ for(let k=0;k<data.length;k+=4){
+  const painted=colors.has(source.data.readUInt32BE(k))&&!effects.has(k)
+  const a=n=>exports[n].data[k+3]
+  if(!painted){
+   for(const frame of exports)assert.equal(frame.data[k+3],source.data[k+3],id+' stray glow at '+k)
+   continue
+  }
+  assert(a(0)>0&&a(0)<255)
+  if(lids.has(k)){
+   irisPixels++
+   for(let n=1;n<=5;n++)assert.equal(a(n),a(0))
+  }else{
+   accentPixels++
+   for(let n=1;n<=5;n++)assert(a(n)>a(n-1))
+   assert.equal(a(5),255)
+  }
+  if(!lids.has(k)||a(9)!==a(0)){
+   const order=[9,8,7,6,0,10,11,12].map(a)
+   assert(order.every((v,i)=>v>0&&(!i||v<=order[i-1])))
+  }
+ }
+ assert(irisPixels&&accentPixels)
+ if(id==='rift_wyrm'){
+  const fabric=new Set(membrane.map(c=>parseInt(c+'ff',16)))
+  let area=0
+  for(let k=0;k<data.length;k+=4)if(fabric.has(data.readUInt32BE(k))){
+   area++
+   for(const frame of exports)assert.equal(frame.data.readUInt32BE(k),data.readUInt32BE(k))
+  }
+  assert(area>0)
+ }
  let previous=Infinity
  for(const {name,cubes:[{size:[w,h],uv:[u,v]}]} of bones.filter(b=>/^lid_[1-9]$/.test(b.name))){
   const rows=[]
@@ -112,11 +159,11 @@ for(const {id,mob,friend,boss,young,adult} of products){
  const kind=mob?'entity':'blocks',g=json(r+'RP/models/'+kind+'/'+id+'.geo.json')['minecraft:geometry'][0]
  const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
  if(friend){
-  const {data}=PNG.sync.read(tex)
+  const {data}=editorArt(PNG.sync.read(tex))
   for(let i=0;i<data.length;i+=4)if(data[i+3])assert(hollowColors.has(data.readUInt32BE(i)),id+' outside the Watcher palette')
   assert.equal(project.elements.filter(c=>c.name.startsWith('iris_')).length,1)
  }
- assert.deepEqual(tex,Buffer.from(project.textures[0].source.split(',')[1],'base64'))
+ assert.deepEqual(editorArt(PNG.sync.read(tex)).data,PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1],'base64')).data)
  assert.deepEqual([width,height],[g.description.texture_width,g.description.texture_height])
  const cubes=g.bones.flatMap(b=>b.cubes)
  assert.equal(cubes.length,project.elements.length)

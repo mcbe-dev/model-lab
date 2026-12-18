@@ -10,6 +10,12 @@ From the highest basalt column, the owlet listens for the note missing from the 
 
 67 cubes · 22 bones · 128×128 atlas · [32×32 gallery icon](moon_owlet.png)
 
+### Low light
+
+![Moon Owlet night](previews/moon_owlet-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 7 clips

@@ -10,6 +10,12 @@ The shrine once used twelve counterweights to keep the island afloat. When the s
 
 485 cubes · 35 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
 
+### Low light
+
+![Eclipse Engine night](previews/eclipse_engine-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 At rest the adult stands about 7.35 blocks tall. Its 422 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 78 body cubes.
 
 <!-- clips:start -->

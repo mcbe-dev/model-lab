@@ -28,6 +28,7 @@ for(const p of products){
  const list=['# '+title,description,lore[id],img('3d'),
   '[Blockbench project]('+id+'.bbmodel) · [Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
   src.elements.length+' cubes · '+(src.outliner.length+src.outliner.flatMap(g=>g.children.filter(c=>c.name)).length)+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
+ if(mob)list.push('### Low light',img('night'),'Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.')
  if(p.adult||p.young){
   const other=products.find(q=>p.young?q.id===p.family:q.family===id)
   const count=q=>q.bones.reduce((n,b)=>n+b.cubes.length,0)
@@ -64,7 +65,7 @@ for(const p of products){
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.5.3](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
+ '**[Download Void Hollow 1.6.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
@@ -79,6 +80,7 @@ const text=['# Void Hollow',
  'Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.',
  'The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.',
  '## Rebuild and verification',
+ '[Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.',
  'Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with '+code('npm ci')+', then '+code('npm run build')+' to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
  'The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.']
 fs.writeFileSync('README.md',text.join('\n\n')+'\n')

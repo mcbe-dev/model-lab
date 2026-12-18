@@ -1,5 +1,6 @@
-import {shell,rock,gem,eye,ivory} from './void_watcher/palette.mjs'
+import {shell,rock,gem,eye,ivory,membrane} from './void_watcher/palette.mjs'
 const rgba=hex=>parseInt(hex+'ff',16)
+const web=membrane.map(rgba)
 const stone=rock.map(rgba),light=gem.map(rgba),horn=ivory.map(rgba)
 export function surface(style,side,x,y,w,h){
  const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2)
@@ -17,11 +18,11 @@ export function surface(style,side,x,y,w,h){
    }
    if(v===10||v===11)return light[3]
    if(hem<2)return stone[hem?4:1]
-   if(hem<5)return light[hem===3?4:2]
-   if(hem<9)return light[hem===7?2:1]
-   return light[base+hem>75?0:base+hem>62?1:2]
+   if(hem<5)return hem===3?light[4]:web[2]
+   if(hem<9)return web[hem===7?2:1]
+   return web[base+hem>75?0:base+hem>62?1:2]
   }
-  return light[hem<4?3:y<h*.33?0:y<h*.65?1:2]
+  return web[y<h*.33?0:y<h*.65?1:2]
  }
  if(style==='vein')return light[edge===0?lit?3:1:lit?6:4]
  if(style==='tusk'||style==='quill'){

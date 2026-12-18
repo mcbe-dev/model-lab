@@ -10,6 +10,12 @@ The Sentinel keeps its fists raised until it hears the right knock. Three taps f
 
 77 cubes · 22 bones · 256×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
+### Low light
+
+![Hollow Sentinel night](previews/hollow_sentinel-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 8 clips

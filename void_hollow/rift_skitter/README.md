@@ -10,6 +10,12 @@ When a Rift Cluster cracks, the skitter is first on the scene. It pries loose th
 
 93 cubes · 25 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
 
+### Low light
+
+![Rift Skitter night](previews/rift_skitter-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 9 clips

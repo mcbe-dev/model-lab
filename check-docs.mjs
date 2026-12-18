@@ -1,3 +1,4 @@
+import { gallery as clipGallery } from './motion/catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -6,7 +7,7 @@ import { execFileSync } from 'node:child_process'
 process.chdir(import.meta.dirname)
 const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {encoding:'utf8'}).split('\0').filter(Boolean)
 const tracked = new Set(files)
-let docs = 0, examples = 0, images = 0, links = 0
+let clips = 0, docs = 0, examples = 0, images = 0, links = 0
 for (const file of files.filter(f => f.endsWith('.md'))) {
   docs++
   const source = fs.readFileSync(file, 'utf8')
@@ -30,6 +31,25 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
   }
   if (/^[^/.][^/]*\/README\.md$/.test(file)) {
     const folder = path.posix.dirname(file)
+    const animations = new Set()
+    const read = f => JSON.parse(fs.readFileSync(f, 'utf8'))
+    for (const f of files.filter(f => f.startsWith(folder + '/RP/animations/') && f.endsWith('.json'))) {
+      for (const [name, clip] of Object.entries(read(f).animations)) {
+        if (clip.animation_length > 0) animations.add(name)
+      }
+    }
+    for (const f of files.filter(f => f.startsWith(folder + '/') && f.endsWith('.bbmodel'))) {
+      for (const clip of read(f).animations ?? []) animations.add(clip.name)
+    }
+    if (animations.size) {
+      assert(source.includes(clipGallery(folder)), file + ' has a stale animation gallery')
+      for (const name of animations) {
+        const key = name.split('.').at(-1)
+        const gif = folder + '/previews/' + folder + '-' + key + '.gif'
+        assert(gallery.has(gif), file + ' missing clip ' + name)
+        clips++
+      }
+    }
     for (const preview of files.filter(f => f.startsWith(folder + '/previews/') && /\.(png|gif)$/i.test(f))) {
       assert(gallery.has(preview), 'Missing gallery image ' + preview)
     }
@@ -39,4 +59,4 @@ for (const file of files.filter(f => /^[^/.][^/]*\/.*\.bbmodel$/.test(f))) {
   const product = file.split('/')[0]
   assert(tracked.has(product + '/README.md'), product + ' needs a README')
 }
-console.log({docs, examples, images, links})
+console.log({docs, examples, images, links, clips})

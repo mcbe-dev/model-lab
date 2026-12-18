@@ -123,8 +123,10 @@ for(const b of Object.values(single('hit',.6))){
 }
 assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
 assert.equal(g.bones.length,16)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,27)
-assert.equal(g.bones.find(b=>b.name==='core').cubes.length,9)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,25)
+const coreCubes=g.bones.find(b=>b.name==='core').cubes
+assert.equal(coreCubes.length,7)
+assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)
 for(const b of g.bones.filter(b=>b.name.startsWith('satellite_')))assert.equal(b.cubes.length,1)
 assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\//.test(p)))
 const core=g.bones.find(b=>b.name==='core')

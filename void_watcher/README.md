@@ -6,21 +6,35 @@ A floating, square-eyed monster with an obsidian shell, two stepped ivory horns 
 
 [Blockbench project](void_watcher.bbmodel) · [Bedrock add-on](void_watcher.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/)
 
-## Idle · 4 seconds
+<!-- clips:start -->
 
-![Looping hover](previews/void_watcher-idle.gif)
+## Animation gallery · 5 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Idle](previews/void_watcher-idle.gif) · 4 s · loop | [Glide](previews/void_watcher-glide.gif) · 1.6 s · loop |
+|:---:|:---:|
+| ![void_watcher idle](previews/void_watcher-idle.gif) | ![void_watcher glide](previews/void_watcher-glide.gif) |
+
+| [Attack](previews/void_watcher-attack.gif) · 2.8 s · once | [Hit](previews/void_watcher-hit.gif) · 0.6 s · once |
+|:---:|:---:|
+| ![void_watcher attack](previews/void_watcher-attack.gif) | ![void_watcher hit](previews/void_watcher-hit.gif) |
+
+[Death](previews/void_watcher-death.gif) · 0.95 s · hold
+
+![void_watcher death](previews/void_watcher-death.gif)
+
+<!-- clips:end -->
+
+## Idle · 4 seconds
 
 The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple dust falls from points around the shell.
 
 ## Glide · 1.6 seconds
 
-![Glide](previews/void_watcher-glide.gif)
-
 When moved horizontally or vertically, the eye pitches forward and the satellites stream behind it. It returns to hovering at rest. The demonstration entity has no autonomous flight path.
 
 ## Attack · 2.8 seconds
-
-![Delayed charge, growing orb, launch and recoil](previews/void_watcher-attack.gif)
 
 | Time | Action |
 | --- | --- |
@@ -33,13 +47,9 @@ The projectile is animated geometry. It has no targeting AI, damage or independe
 
 ## Hit · 0.6 seconds
 
-![Impact and damped recovery against a fixed base pose](previews/void_watcher-hit.gif)
-
 The shell recoils, the satellites follow 0.05 seconds later and the rig settles after a small overshoot. This additive layer leaves the base animation clock running. A hit during charging does not restart the attack. The standalone preview uses a fixed idle pose to isolate the response.
 
 ## Death · 0.95 seconds
-
-![Core and satellite landing](previews/void_watcher-death.gif)
 
 A bright fracture crosses the iris at 0.10 seconds. The satellite eyes follow one tick later. At 0.25 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and settle at their original size. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
 
@@ -100,7 +110,7 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 16 bones, 17 solid cubes, 10 eye planes and 16 locators. The central cube is 16 units wide. Eight ivory pieces form the paired horns. The [fracture layers](fracture.mjs) sit inside the shell until death. Each moves forward in turn to show a cracked lens and then a dark socket. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 16 bones, 15 solid cubes, 10 eye planes and 16 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. The [fracture layers](fracture.mjs) sit inside the shell until death. Each moves forward in turn to show a cracked lens and then a dark socket. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 

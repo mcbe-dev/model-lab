@@ -6,8 +6,8 @@ export function fracturePixel(mode,x,y,w,h){
  const seam=a===Math.round(b*.55)+(b<0?1:0)||b===Math.round(-a*.58)+(a>0?1:0)
  const shard=(a===-1&&b===-1)||(a===1&&b===-1)||(a===0&&b===1)
  const rim=Math.min(x,w-x-1,y,h-y-1)
- const n=(x+Math.floor(y/2)*3)%5
- if(mode==='flash')return seam?'080411':gem[shard?7:rim===0?3+n%2:5+n%3]
+ const n=a<0?(b<0?0:1):(b<0?2:3)
+ if(mode==='flash')return seam?'080411':gem[shard?7:rim===0?4:n<2?6:5]
  if(seam)return '05030b'
  if(shard)return '794079'
  if(!rim)return rock[n<2?2:4]

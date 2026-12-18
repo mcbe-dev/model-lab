@@ -25,13 +25,98 @@ The scene uses the six exported models and the existing Void Watcher as a scale 
 
 ![Arrival and return at full size](previews/portals.gif)
 
-The eye cracks at 0.10 seconds and goes dark at 0.25 seconds. Secondary markings fail one tick later. The body sags and sinks through the open rift. The summon clip keeps the eyes intact. The creatures use the [Void Watcher palette](../void_watcher/palette.mjs) for chipped obsidian and violet eyes. The [surface patterns](surface.mjs) give each material a different highlight shape. Spawn on solid ground so it conceals the lower part of the rig as it crosses the portal.
+The eye cracks at 0.10 seconds and goes dark at 0.25 seconds. Secondary markings fail one tick later. The body sags and sinks through the open rift. The summon clip keeps the eyes intact. The creatures use the [Void Watcher palette](../void_watcher/palette.mjs) for beveled obsidian and violet eyes. A stepped diamond repeats on the larger plates, while the smaller joints use a simple rim. The [surface patterns](surface.mjs) give each material a different highlight shape. Spawn on solid ground so it conceals the lower part of the rig as it crosses the portal.
 
 ## Attack studies
 
 ![Bite, dive and twin slam](previews/attacks.gif)
 
 Each creature has summon, idle, attack, hit and death clips plus movement specific to its rig. The individual galleries include every animation, all six views and the editable project. Attacks play on command. The collection does not implement combat AI, damage from attacks or natural world generation.
+
+## Creature animations
+
+<details>
+<summary>Rift Skitter</summary>
+
+<!-- clips:start -->
+
+### Animation gallery · 8 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](../rift_skitter/previews/rift_skitter-summon.gif) · 1.2 s · once | [Idle](../rift_skitter/previews/rift_skitter-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![rift_skitter summon](../rift_skitter/previews/rift_skitter-summon.gif) | ![rift_skitter idle](../rift_skitter/previews/rift_skitter-idle.gif) |
+
+| [Walk](../rift_skitter/previews/rift_skitter-walk.gif) · 0.6 s · loop | [Run](../rift_skitter/previews/rift_skitter-run.gif) · 0.4 s · loop |
+|:---:|:---:|
+| ![rift_skitter walk](../rift_skitter/previews/rift_skitter-walk.gif) | ![rift_skitter run](../rift_skitter/previews/rift_skitter-run.gif) |
+
+| [Jump](../rift_skitter/previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](../rift_skitter/previews/rift_skitter-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![rift_skitter jump](../rift_skitter/previews/rift_skitter-jump.gif) | ![rift_skitter attack](../rift_skitter/previews/rift_skitter-attack.gif) |
+
+| [Hit](../rift_skitter/previews/rift_skitter-hit.gif) · 0.5 s · once | [Death](../rift_skitter/previews/rift_skitter-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![rift_skitter hit](../rift_skitter/previews/rift_skitter-hit.gif) | ![rift_skitter death](../rift_skitter/previews/rift_skitter-death.gif) |
+
+<!-- clips:end -->
+
+</details>
+
+<details>
+<summary>Gloom Moth</summary>
+
+<!-- clips:start -->
+
+### Animation gallery · 6 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](../gloom_moth/previews/gloom_moth-summon.gif) · 1.2 s · once | [Idle](../gloom_moth/previews/gloom_moth-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![gloom_moth summon](../gloom_moth/previews/gloom_moth-summon.gif) | ![gloom_moth idle](../gloom_moth/previews/gloom_moth-idle.gif) |
+
+| [Fly](../gloom_moth/previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](../gloom_moth/previews/gloom_moth-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![gloom_moth fly](../gloom_moth/previews/gloom_moth-fly.gif) | ![gloom_moth attack](../gloom_moth/previews/gloom_moth-attack.gif) |
+
+| [Hit](../gloom_moth/previews/gloom_moth-hit.gif) · 0.5 s · once | [Death](../gloom_moth/previews/gloom_moth-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![gloom_moth hit](../gloom_moth/previews/gloom_moth-hit.gif) | ![gloom_moth death](../gloom_moth/previews/gloom_moth-death.gif) |
+
+<!-- clips:end -->
+
+</details>
+
+<details>
+<summary>Hollow Sentinel</summary>
+
+<!-- clips:start -->
+
+### Animation gallery · 7 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](../hollow_sentinel/previews/hollow_sentinel-summon.gif) · 1.2 s · once | [Idle](../hollow_sentinel/previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![hollow_sentinel summon](../hollow_sentinel/previews/hollow_sentinel-summon.gif) | ![hollow_sentinel idle](../hollow_sentinel/previews/hollow_sentinel-idle.gif) |
+
+| [Walk](../hollow_sentinel/previews/hollow_sentinel-walk.gif) · 1.2 s · loop | [Run](../hollow_sentinel/previews/hollow_sentinel-run.gif) · 0.8 s · loop |
+|:---:|:---:|
+| ![hollow_sentinel walk](../hollow_sentinel/previews/hollow_sentinel-walk.gif) | ![hollow_sentinel run](../hollow_sentinel/previews/hollow_sentinel-run.gif) |
+
+| [Attack](../hollow_sentinel/previews/hollow_sentinel-attack.gif) · 1.6 s · once | [Hit](../hollow_sentinel/previews/hollow_sentinel-hit.gif) · 0.5 s · once |
+|:---:|:---:|
+| ![hollow_sentinel attack](../hollow_sentinel/previews/hollow_sentinel-attack.gif) | ![hollow_sentinel hit](../hollow_sentinel/previews/hollow_sentinel-hit.gif) |
+
+[Death](../hollow_sentinel/previews/hollow_sentinel-death.gif) · 0.95 s · hold
+
+![hollow_sentinel death](../hollow_sentinel/previews/hollow_sentinel-death.gif)
+
+<!-- clips:end -->
+
+</details>
 
 ## Set up a test world
 

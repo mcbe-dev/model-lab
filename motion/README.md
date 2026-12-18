@@ -35,6 +35,10 @@ Octocat and Moss Mage tip over as rigid bodies. The Watcher loses its hovering s
 
 ![Separate icons](previews/icon.png)
 
+## Product galleries
+
+Run `node motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved Blockbench timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
+
 ## Verification
 
 Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../github_octocat/), run `node motion/check.mjs` and `node motion/gallery.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.

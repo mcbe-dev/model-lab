@@ -13,23 +13,19 @@ const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{
 const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
 const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:64,height:96})
 function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
-import {rock,gem,eye,ivory} from './palette.mjs'
-let seed=369
-const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+import {rock,shell,gem,eye,ivory} from './palette.mjs'
 function tile(u,v,n,kind){
  for(let f=0;f<6;f++){
   const ox=u+(f<4?f:f-3)*n,oy=v+(f<4?n:0)
-  const pits=Array.from({length:n===16?8:3},()=>[Math.floor(rnd()*(n-2)),Math.floor(rnd()*(n-2)),1+Math.floor(rnd()*3),1+Math.floor(rnd()*3)])
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-   const edge=Math.min(x,y,n-1-x,n-1-y),k=rnd()
-   let c=rock[edge===0?(y===0?5:x===0?4:1):k<.04?2:k>.935?4:3]
-   for(const [a,b,w,h] of pits)if(x>=a&&x<a+w&&y>=b&&y<=b+h&&edge>0)c=rock[y===b+h?4:y===b?0:1]
+   const edge=Math.min(x,y,n-1-x,n-1-y)
+   let c=shell(x,y,n,n,f)
    if(kind==='body'&&f===1){
     if(edge===1)c=rock[0]
-    if(edge>=2){let z=eye[y-2][x-2];c=z==='.'?'080411':gem[+z+(x<8&&y<8?1:0)]}
+    if(edge>=2){let z=eye[y-2][x-2];c=z==='.'?'080411':gem[+z]}
    }
    if(kind==='moon'&&f===1&&edge>=1){
-    c=edge===1?'10091b':gem[['2464','3575','6423','5312'][y-2][x-2]]
+    c=edge===1?'10091b':gem[['3553','5764','4653','2332'][y-2][x-2]]
    }
    if(kind==='orb')c=gem[edge===0?(x+y<5?3:1):x===1&&y===1?7:x+y<5?6:edge===2?5:4]
    pixel(atlas,ox+x,oy+y,c)
@@ -43,7 +39,7 @@ const rows=['................','..xxx......xxx..','..xPx......xpx..','..xxx#####
 rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')pixel(icon,x,y,({x:'100b1d','#':'0c0914',b:'332742',P:'fb93ff',p:'d443ed',v:'73258c'})[c])}))
 for(const s of [-1,1]){
  const x=s<0?5:10
- pixel(icon,x,3,ivory[2]);pixel(icon,x,2,ivory[4]);pixel(icon,x,1,ivory[5])
+ pixel(icon,x,3,ivory[3]);pixel(icon,x,2,ivory[5])
 }
 save('./void_watcher.png',PNG.sync.write(icon))
 const bones=[],groups=[],elements=[]
@@ -58,10 +54,9 @@ cube('core',[0,18,0],16,[0,0])
 // Each stepped horn belongs to the core. Keep the four orbiters unadorned.
 for(const s of [-1,1]){
  const pieces=[
-  [4,25,0,4,3,4,0,86],
-  [5.5,28,0,3,3,3,16,86],
-  [6,31,.5,2,2,2,28,86],
-  [6.5,33,1,1,1,1,36,86]
+  [4.5,25,0,3,2,3,0,86],
+  [5,27,.5,2,2,2,12,86],
+  [5.5,29,1,1,1,1,20,86]
  ]
  for(const [i,[x,y,z,w,h,d,u,v]] of pieces.entries()){
   const origin=[s*x-w/2,y,z-d/2],size=[w,h,d],uv=[u,v]
@@ -74,8 +69,8 @@ for(const s of [-1,1]){
    if(j<d&&(k<d||k>=d+2*w))continue
    const top=j<d&&k<d+w
    const edge=k%(w+d),shade=edge===0||edge===d?1:0
-   const tone=j<d?top?4:2:j===h+d-1?1:j===d?4:3
-   pixel(atlas,u+k,v+j,ivory[Math.min(5,tone+shade+(i>=2?1:0))])
+   const tone=j<d?top?3+i:2:i===0?2:i===1?(j===d?4:3):5
+   pixel(atlas,u+k,v+j,ivory[Math.min(5,tone+shade)])
   }
  }
 }
@@ -94,7 +89,7 @@ for(let axis=0;axis<3;axis++){
  bones.at(-1).cubes.push({origin,size,uv})
 }
 for(let y=50;y<60;y++)for(let x=31;x<51;x++){
- pixel(atlas,x,y,gem[(x+y)%7===0?7:(y<54||x%5===1?5:4)])
+ pixel(atlas,x,y,gem[y<54?(x<41?6:5)+(y<52?1:0):y<56?5:y<58?4:3])
 }
 const panels=inserts(bones,(b,c)=>b.name==='core'&&c.size[0]===16?{pad:2}:b.name.startsWith('satellite')?{pad:2}:null)
 for(const panel of panels){

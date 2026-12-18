@@ -8,27 +8,35 @@ A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wing
 
 76 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
 
-## Animation gallery
+<!-- clips:start -->
+
+## Animation gallery · 6 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · once | [Idle](previews/gloom_moth-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![gloom_moth summon](previews/gloom_moth-summon.gif) | ![gloom_moth idle](previews/gloom_moth-idle.gif) |
+
+| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![gloom_moth fly](previews/gloom_moth-fly.gif) | ![gloom_moth attack](previews/gloom_moth-attack.gif) |
+
+| [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once | [Death](previews/gloom_moth-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![gloom_moth hit](previews/gloom_moth-hit.gif) | ![gloom_moth death](previews/gloom_moth-death.gif) |
+
+<!-- clips:end -->
+
+## Combat and summoning
 
 The wings lift, fold into a narrow dive and flare on recovery.
-
-| Idle · 3.2 s | Attack · 1.6 s |
-|:---:|:---:|
-| ![Gloom Moth idle](previews/gloom_moth-idle.gif) | ![Gloom Moth attack](previews/gloom_moth-attack.gif) |
-| **Hit · 0.5 s** | **Death · 0.95 s** |
-| ![Gloom Moth hit](previews/gloom_moth-hit.gif) | ![Gloom Moth death](previews/gloom_moth-death.gif) |
-
-### Summon · 1.2 s
-
-![Gloom Moth summon](previews/gloom_moth-summon.gif)
 
 The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
 The wings beat faster in flight and the tails follow with a delay.
-
-![Gloom Moth fly](previews/gloom_moth-fly.gif)
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

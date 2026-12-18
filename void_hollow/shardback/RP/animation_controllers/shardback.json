@@ -33,6 +33,9 @@
           "animations": [
             "idle"
           ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -102,6 +105,9 @@
           "animations": [
             "attack"
           ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
           "blend_transition": 0.18,
           "transitions": [
             {
@@ -118,6 +124,9 @@
         "ranged": {
           "animations": [
             "ranged"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
           ],
           "blend_transition": 0.15,
           "transitions": [
@@ -152,6 +161,9 @@
         "hurt": {
           "animations": [
             "hit"
+          ],
+          "on_exit": [
+            "v.void_hit = 0.0;"
           ],
           "blend_transition": 0.08,
           "transitions": [

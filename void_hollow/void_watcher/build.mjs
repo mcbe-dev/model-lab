@@ -1,5 +1,5 @@
 import {surface} from '../surface.mjs'
-import {reserve,paintFrames,frameKeys,energy,timerScripts} from '../eyes.mjs'
+import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../motion/gaits.mjs'
 import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
@@ -130,6 +130,7 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
+installLight(id,animations)
 for(const action of ['death','summon','idle']){
  const put=writers['animation.modelling.'+id+'.'+action]
  layers.forEach(({name},i)=>put(name,'position',frameKeys(i,action,durations[action],id)))
@@ -145,13 +146,13 @@ const flinch=ctl+'.flinch'
 json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{
  [ctl]:{initial_state:'summon',states:{
   summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],blend_transition:.1,transitions:[{death:dead},{attack:test},{idle:'q.all_animations_finished'}]},
-  ...locomotion(id,{animations:['idle'],transitions:[{death:dead},{attack:test}]}),
-  attack:{animations:['attack'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
+  ...locomotion(id,{animations:['idle'],on_exit:['v.void_light = 0.0;'],transitions:[{death:dead},{attack:test}]}),
+  attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
   death:{animations:['death']}
  }},
  [flinch]:{initial_state:'ready',states:{
   ready:{transitions:[{hit:'q.hurt_time > 0 && !('+dead+')'}]},
-  hit:{animations:['hit'],blend_transition:.1,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  hit:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.1,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}
 }})
 const fx=energy(atlas,bones,id,save)
@@ -177,7 +178,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,6,2],pack={}
+const version=[1,6,3],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

@@ -1,5 +1,5 @@
 import {arm} from './combat.mjs'
-import {reserve,paintFrames,frameKeys,energy,timerScripts} from './eyes.mjs'
+import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from './eyes.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,7 +16,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,5,2]:entries[0].adult?[2,1,2]:entries[0].mob?[1,2,2]:[1,0,0]
+ const version=id==='void_hollow'?[1,5,3]:entries[0].adult?[2,1,3]:entries[0].mob?[1,2,3]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -79,6 +79,7 @@ for(const p of products){
  files['RP/textures/'+kind+'/'+id+'.png']=png
  if(mob){
   const clips=animate(p),aliases={}
+  installLight(id,clips)
   for(const [name,clip] of Object.entries(clips)){
    const action=name.split('.').at(-1)
    if(['death','summon','idle'].includes(action))layers.forEach(({name},i)=>clip.bones[name]={position:Object.fromEntries(frameKeys(i,action,clip.animation_length,id).map(([t,v])=>[t.toFixed(2),v]))})
@@ -104,14 +105,14 @@ for(const p of products){
   files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{
    [ctl]:{initial_state:'summon',states:{
     summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],transitions:[...priority,{idle:'q.all_animations_finished'}]},
-    ...locomotion(id,{animations:['idle'],transitions:[...priority]}),
-    attack:{animations:['attack'],blend_transition:.18,transitions:[{death:dead},{ranged},{idle:'!'+attacking}]},
-    ranged:{animations:['ranged'],blend_transition:.15,transitions:[{death:dead},{attack:attacking},{idle:'!'+ranged}]},
+    ...locomotion(id,{animations:['idle'],on_exit:['v.void_light = 0.0;'],transitions:[...priority]}),
+    attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.18,transitions:[{death:dead},{ranged},{idle:'!'+attacking}]},
+    ranged:{animations:['ranged'],on_exit:['v.void_light = 0.0;'],blend_transition:.15,transitions:[{death:dead},{attack:attacking},{idle:'!'+ranged}]},
     death:{animations:['death']}
    }},
    [ctl+'.reaction']:{initial_state:'ready',states:{
     ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
-    hurt:{animations:['hit'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+    hurt:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
    }}
   }}
   const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)

@@ -60,10 +60,19 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
     const frame=visible[0]??10
     if(frames.at(-1)!==frame)frames.push(frame)
    }
-   assert.deepEqual(frames,action==='idle'?[0,3,7,10,8,5,2,0]:[10,9,8,7,6,5,4,3,2,1,0],id+' '+action)
+   assert.deepEqual(frames,action==='idle'?[0]:[10,9,8,7,6,5,4,3,2,1,0],id+' '+action)
   }
   const rc=read('RP/render_controllers/'+id+'.json').render_controllers['controller.render.modelling.'+id]
   const expr=rc.textures[0].slice('Array.energy['.length,-1).replaceAll('v.void_','variable.void_')
+  for(const [action,expected] of Object.entries({idle:[0,6,7,8,7,6,0],attack:[0,10,11,12,11,10,0],hit:[0,9,8,7,6,0],...(id==='void_watcher'?{}:{ranged:[0,10,11,12,11,10,0]})})){
+   const timeline=clips['animation.modelling.'+id+'.'+action].timeline
+   const series=Object.values(timeline).map(command=>Number(command.split(' = ')[1].slice(0,-1)))
+   assert.deepEqual(series,expected)
+   for(const n of series){
+    const hit=action==='hit'
+    assert.equal(parser.parse(expr,{'variable.void_fade':0,'variable.void_wake':3,'variable.void_light':hit?12:n,'variable.void_hit':hit?n:0}),hit&&!n?12:n)
+   }
+  }
   const ramp=[]
   const duration=clips['animation.modelling.'+id+'.summon'].animation_length
   for(let tick=0;tick<=duration*20;tick++){
@@ -72,7 +81,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
   }
   assert.deepEqual(ramp,[5,4,3,2,1,0])
   for(const [t,want] of [[0,0],[.21,2],[.31,1],[.41,3],[.51,2],[.61,4],[.76,3],[.86,4],[1,5],[2.4,5]])
-   assert.equal(parser.parse(expr,{'variable.void_fade':t,'variable.void_wake':3}),want)
+   assert.equal(parser.parse(expr,{'variable.void_fade':t,'variable.void_wake':3,'variable.void_hit':0,'variable.void_light':0}),want)
  }
  const primary=controllers['controller.animation.modelling.'+id]
  const portal=project.outliner.some(b=>b.name==='portal')

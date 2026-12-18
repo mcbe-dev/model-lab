@@ -12,7 +12,14 @@
         "fade2": "textures/entity/rift_wyrmling_fade2",
         "fade3": "textures/entity/rift_wyrmling_fade3",
         "fade4": "textures/entity/rift_wyrmling_fade4",
-        "fade5": "textures/entity/rift_wyrmling_fade5"
+        "fade5": "textures/entity/rift_wyrmling_fade5",
+        "light6": "textures/entity/rift_wyrmling_light6",
+        "light7": "textures/entity/rift_wyrmling_light7",
+        "light8": "textures/entity/rift_wyrmling_light8",
+        "light9": "textures/entity/rift_wyrmling_light9",
+        "light10": "textures/entity/rift_wyrmling_light10",
+        "light11": "textures/entity/rift_wyrmling_light11",
+        "light12": "textures/entity/rift_wyrmling_light12"
       },
       "materials": {
         "default": "entity_alphatest"
@@ -30,6 +37,8 @@
       },
       "scripts": {
         "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
           "v.void_fade = 0.0;",
           "v.void_wake = 0.0;"
         ],

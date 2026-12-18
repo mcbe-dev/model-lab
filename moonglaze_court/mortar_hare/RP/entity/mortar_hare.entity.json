@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:mortar_hare",
+      "geometry": {
+        "default": "geometry.modelling.mortar_hare"
+      },
+      "textures": {
+        "default": "textures/entity/mortar_hare",
+        "dim1": "textures/entity/mortar_hare_dim1",
+        "dim2": "textures/entity/mortar_hare_dim2",
+        "dim3": "textures/entity/mortar_hare_dim3",
+        "dim4": "textures/entity/mortar_hare_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.mortar_hare.idle",
+        "hop": "animation.modelling.mortar_hare.hop",
+        "pound": "animation.modelling.mortar_hare.pound",
+        "hit": "animation.modelling.mortar_hare.hit",
+        "death": "animation.modelling.mortar_hare.death",
+        "state": "controller.animation.modelling.mortar_hare"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.mortar_hare"
+      ],
+      "spawn_egg": {
+        "base_color": "#fffaf0",
+        "overlay_color": "#4468ee"
+      }
+    }
+  }
+}

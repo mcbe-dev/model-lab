@@ -446,4 +446,114 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  lotus(0, 29, 6)
 }
 
+{
+ const {bone, box, lotus} = creature('gate_lion', {
+  story: 'Two lions once flanked the court gate. One still stands, and it guards every doorway it finds with a lotus on its brow.',
+  role: 'Creature', health: 40, collision: {width: 1.2, height: 2.4}, yaw: .7, pitch: .22
+ })
+ bone('heart', 0, 14, 2, null)
+ box('marble', 0, 15, 4, 14, 11, 22)
+ box('stamp', 0, 14.5, 5, 16, 8, 14)
+ box('glaze', 0, 21, 5, 12, 3, 18)
+ box('marble', 0, 17, -7, 15, 13, 8)
+ box('glaze', 0, 13, -10.5, 11, 4, 2)
+
+ bone('head', 0, 24, -9)
+ box('marble', 0, 26, -15, 12, 11, 9)
+ box('glaze', 0, 32, -14.5, 13, 2, 9)
+ box('muzzle', 0, 23, -21, 9, 6, 3)
+ for (const s of sides) {
+  box('eye', s * 3.4, 27.5, -20, 4, 4, 2)
+  box('marble', s * 6.6, 31.5, -13, 3, 4, 3, {roll: -s * 20})
+  box('ivory', s * 3, 19.5, -22, 1, 3, 1)
+ }
+ box('marble', 0, 33.5, -14.5, 7, 2, 7)
+ lotus(0, 34, -14.5)
+ bone('jaw', 0, 21, -17, 'head')
+ box('marble', 0, 19, -19.5, 9, 3, 7)
+ box('maw', 0, 20.6, -20, 7, 1, 5)
+ bone('mane', 0, 26, -11, 'head')
+ box('crest', 0, 26, -10, 18, 18, 3)
+ for (let i = 0; i < 12; i++) {
+  const angle = i * 30, a = angle * Math.PI / 180
+  box(i % 2 ? 'ivory' : 'glaze', 10.5 * Math.sin(a), 26 + 10.5 * Math.cos(a), -9.5, 5, 7, 4, {roll: -angle})
+ }
+
+ for (const s of sides) for (const [name, z] of [['front', -6], ['rear', 11]]) {
+  bone('leg_' + name + '_' + side(s), s * 5.5, 12, z)
+  if (name === 'rear') {
+   box('marble', s * 6, 11, z, 5, 10, 8)
+   box('marble', s * 5.8, 5, z - 1, 4, 6, 5)
+  } else box('marble', s * 5.6, 8, z, 5, 9, 6)
+  box('cuff', s * 5.8, 4.5, z - 1, 6, 3, 7)
+  box('marble', s * 5.8, 1.5, z - 1.5, 6, 3, 8)
+  for (let i = -1; i < 2; i++) box('ivory', s * 5.8 + i * 2, 1, z - 6.2, 1, 2, 2)
+ }
+ const pitches = [-30, -62, -96]
+ let z = 15, y = 18
+ pitches.forEach((pitch, i) => {
+  const a = pitch * Math.PI / 180, w = [4, 4, 3][i], d = 5
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box('marble', 0, y - Math.sin(a) * d / 2, z + Math.cos(a) * d / 2, w, w, d + 1, {pitch})
+  y -= Math.sin(a) * d
+  z += Math.cos(a) * d
+ })
+ box('glaze', 0, y + 1.5, z - 1, 7, 6, 6, {pitch: 20})
+ box('ivory', 0, y + 5, z - 2.5, 4, 4, 4, {pitch: 20})
+}
+
+{
+ const {bone, box, lotus} = creature('mortar_hare', {
+  story: 'The hare from the moon came down with its mortar. It grinds fallen moonlight into the glaze that keeps the court blue.',
+  role: 'Creature', health: 14, collision: {width: .8, height: 1.4}, yaw: .74, pitch: .22
+ })
+ bone('heart', 0, 10, 2, null)
+ box('marble', 0, 10, 4, 11, 10, 14)
+ box('glaze', 0, 15, 5, 9, 3, 11)
+ box('marble', 0, 12, -3, 9, 9, 6)
+ box('ivory', 0, 7, -2.5, 7, 4, 5)
+ box('marble', 0, 17, 5, 6, 2, 6)
+ lotus(0, 17.5, 5)
+
+ bone('tail', 0, 11, 11)
+ box('ivory', 0, 11, 12.5, 4, 4, 3)
+
+ bone('head', 0, 16, -4)
+ box('marble', 0, 19, -6, 9, 8, 8)
+ box('glaze', 0, 23, -5.5, 8, 2, 6)
+ box('ivory', 0, 16.5, -7.5, 10, 3, 5)
+ box('ivory', 0, 17, -10.5, 5, 3, 3)
+ box('glaze', 0, 18.6, -12.3, 2, 1, 1)
+ for (const s of sides) box('eye', s * 4.3, 20, -8, 3, 3, 3)
+ for (const s of sides) {
+  const roll = -s * 12, base = [s * 2.6, 23, -4]
+  const at = d => [base[0], base[1] + d]
+  bone('ear_' + side(s), ...base, 'head')
+  box('marble', ...at(6), -4, 3, 12, 2, {roll, pivot: base})
+  box('petal:2:10:90', ...at(5.5), -5.2, 1, 8, 1, {roll, pivot: base})
+  box('glaze', ...at(12.5), -4, 3, 3, 2, {roll, pivot: base})
+ }
+
+ for (const s of sides) {
+  bone('arm_' + side(s), s * 3.8, 12, -5)
+  box('marble', s * 4, 9, -7.5, 3, 6, 3)
+  box('ivory', s * 4, 6.5, -9.8, 3, 3, 3)
+  bone('leg_' + side(s), s * 5, 10, 6)
+  box('marble', s * 5.8, 8.5, 6, 4, 9, 9)
+  box('marble', s * 5.8, 3.5, 7.5, 3, 4, 4)
+  box('ivory', s * 5.8, 1, 4, 4, 2, 10)
+ }
+
+ bone('mortar', 0, 8, -12)
+ box('cuff', 0, 6.5, -12, 8, 5, 7)
+ box('marble', 0, 9.5, -12, 10, 2, 9)
+ box('pearl', 0, 10.4, -12, 6, 1, 5)
+ box('marble', 0, 3, -12, 5, 2, 4)
+ const tilt = 22, foot = [-.8, 9, -12.5]
+ const reach = d => [foot[0], foot[1] + d, foot[2]]
+ bone('pestle', ...foot, 'mortar')
+ box('ivory', ...reach(6), 2, 12, 2, {roll: tilt, pivot: foot})
+ box('glaze', ...reach(12.5), 3, 3, 3, {roll: tilt, pivot: foot})
+}
+
 addBlocks(products)

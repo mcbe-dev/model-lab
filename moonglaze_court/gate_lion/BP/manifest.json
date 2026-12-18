@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gate Lion BP",
+    "description": "Moonglaze Court • Gate Lion",
+    "uuid": "4e29efec-8ddd-449f-8828-31a01756f849",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8bd5b053-f8c0-470d-8d3e-18f200daafa1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4e13b6e9-0856-44d7-818a-303aea766a4b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

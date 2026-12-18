@@ -9,15 +9,15 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Moonglaze Court
 
-![Eight porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Ten porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 ${collectionTable(products)}
 
-[Download all fourteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all sixteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
-The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise.
+The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise. The last gate lion guards the terrace steps, and a hare from the moon grinds fallen moonlight into fresh glaze.
 
 ## Playing in Bedrock
 
@@ -28,7 +28,7 @@ ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw and Lotus Oracle are animation studies. They run on command and deal no damage.
+All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

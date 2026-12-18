@@ -1,10 +1,10 @@
 # Moonglaze Court art and animation guide
 
-Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the eight creatures and six blocks that set the style.
+Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the ten creatures and six blocks that set the style.
 
 ## Shape and rig
 
-- Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Six creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings.
+- Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Seven creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. Mortar Hare carries its lotus on its back below its ears. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings.
 - Work in Bedrock units, 16 per block, with whole-number box sizes. Build petals and curves from stepped boxes. [kit.mjs](kit.mjs) supplies `box`, `petal`, `ring`, `lotus` and `tassel`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
@@ -43,7 +43,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Idle | Breathe over 2 to 4 seconds. Delay tassels, ribbons and tail segments behind the body. Match the first and last keys. |
 | Travel | Pair diagonal feet on four-legged rigs. Keep the crane's feet level through the step. Bank the swimmers and fliers. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
-| Command | `bite`, `sweep` and `banish` run from entity events. Each has a windup, a strike and a recovery. |
+| Command | `bite`, `sweep`, `banish` and `pounce` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
 | Death | Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor. |
 

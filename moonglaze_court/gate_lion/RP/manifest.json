@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gate Lion RP",
+    "description": "Moonglaze Court • Gate Lion",
+    "uuid": "4e13b6e9-0856-44d7-818a-303aea766a4b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "30690613-e3af-4f2c-8268-14dba1b3383e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

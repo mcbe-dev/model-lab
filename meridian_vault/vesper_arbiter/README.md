@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vesper_arbiter idle](previews/vesper_arbiter-idle.gif) | ![vesper_arbiter walk](previews/vesper_arbiter-walk.gif) |
 
-| [Weigh](previews/vesper_arbiter-weigh.gif) · 1.6 s · once | [Hit](previews/vesper_arbiter-hit.gif) · 0.4 s · once |
+| [Weigh](previews/vesper_arbiter-weigh.gif) · 1.6 s · hold | [Hit](previews/vesper_arbiter-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![vesper_arbiter weigh](previews/vesper_arbiter-weigh.gif) | ![vesper_arbiter hit](previews/vesper_arbiter-hit.gif) |
 

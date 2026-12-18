@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![solstice_hart idle](previews/solstice_hart-idle.gif) | ![solstice_hart walk](previews/solstice_hart-walk.gif) |
 
-| [Bow](previews/solstice_hart-bow.gif) · 1.6 s · once | [Hit](previews/solstice_hart-hit.gif) · 0.4 s · once |
+| [Bow](previews/solstice_hart-bow.gif) · 1.6 s · hold | [Hit](previews/solstice_hart-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![solstice_hart bow](previews/solstice_hart-bow.gif) | ![solstice_hart hit](previews/solstice_hart-hit.gif) |
 

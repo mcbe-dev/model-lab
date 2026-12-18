@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![bellows_bat idle](previews/bellows_bat-idle.gif) | ![bellows_bat fly](previews/bellows_bat-fly.gif) |
 
-| [Fan](previews/bellows_bat-fan.gif) · 2.4 s · once | [Hit](previews/bellows_bat-hit.gif) · 0.4 s · once |
+| [Fan](previews/bellows_bat-fan.gif) · 2.4 s · hold | [Hit](previews/bellows_bat-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bellows_bat fan](previews/bellows_bat-fan.gif) | ![bellows_bat hit](previews/bellows_bat-hit.gif) |
 

@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![summit_mammoth idle](previews/summit_mammoth-idle.gif) | ![summit_mammoth walk](previews/summit_mammoth-walk.gif) |
 
-| [Stomp](previews/summit_mammoth-stomp.gif) · 2.2 s · once | [Gore](previews/summit_mammoth-gore.gif) · 2 s · once |
+| [Stomp](previews/summit_mammoth-stomp.gif) · 2.2 s · hold | [Gore](previews/summit_mammoth-gore.gif) · 2 s · hold |
 |:---:|:---:|
 | ![summit_mammoth stomp](previews/summit_mammoth-stomp.gif) | ![summit_mammoth gore](previews/summit_mammoth-gore.gif) |
 
-| [Trumpet](previews/summit_mammoth-trumpet.gif) · 3.2 s · once | [Hit](previews/summit_mammoth-hit.gif) · 0.4 s · once |
+| [Trumpet](previews/summit_mammoth-trumpet.gif) · 3.2 s · hold | [Hit](previews/summit_mammoth-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![summit_mammoth trumpet](previews/summit_mammoth-trumpet.gif) | ![summit_mammoth hit](previews/summit_mammoth-hit.gif) |
 

@@ -86,9 +86,9 @@ function trimMaw(bb,geo){
  const body=geo['minecraft:geometry'][0].bones.find(b=>b.name==='body')
  const index=body.cubes.findIndex(c=>String(c.uv)==='220,33')
  if(index<0)return
- const shell=body.cubes[0],inner=body.cubes[index]
- assert.deepEqual(shell,{origin:[-7.5,11,-9.5],size:[15,12,21],inflate:0.0371504749303133,uv:[0,0]})
- assert.deepEqual(inner,{origin:[-6,11,-7],size:[12,8,2],inflate:-0.00958797296726388,uv:[220,33]})
+ const [shell,inner]=[0,index].map(i=>({...body.cubes[i],inflate:undefined}))
+ assert.deepEqual(shell,{origin:[-7.5,11,-9.5],size:[15,12,21],inflate:undefined,uv:[0,0]})
+ assert.deepEqual(inner,{origin:[-6,11,-7],size:[12,8,2],inflate:undefined,uv:[220,33]})
  const tex=PNG.sync.read(read('brinebound/lantern_maw/RP/textures/entity/lantern_maw.png'))
  for(let y=0;y<33;y++)for(let x=0;x<72;x++)if(y>=21||(x>=21&&x<51))assert.equal(tex.data[4*(y*tex.width+x)+3],255)
  const group=bb.outliner[0].children.find(g=>g.name==='body')

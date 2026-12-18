@@ -1,3 +1,4 @@
+// Positive X and Z angles in an animation file turn against the axes of the geometry file.
 // The rear halo turns in the vertical plane. Both brass frames share the same spindle.
 export const rotors={
  aeon_spindle:{bone:'gimbal',axis:2,sign:1},
@@ -9,7 +10,8 @@ export const rotors={
 export const rate=key=>key==='walk'?60:key==='idle'||key==='hit'?37.5:75
 export function angle(rotor,phase){
  const v=[0,0,0]
- v[rotor.axis]=typeof phase==='number'?rotor.sign*phase:rotor.sign+' * '+phase
+ const turn=rotor.axis===1?rotor.sign:-rotor.sign
+ v[rotor.axis]=typeof phase==='number'?turn*phase:turn+' * '+phase
  return v
 }
 
@@ -19,8 +21,8 @@ export function bake(id,clips){
  if(!rotor)return
  for(const [name,clip] of Object.entries(clips)){
   const speed=rate(name.split('.').at(-1)),period=clip.animation_length
-  const count=clip.loop?Math.round(360/(period*speed)):1
-  if(clip.loop&&Math.abs(period*speed*count-360)>1e-6)throw Error('Open rotation loop '+name)
+  const count=clip.loop===true?Math.round(360/(period*speed)):1
+  if(clip.loop===true&&Math.abs(period*speed*count-360)>1e-6)throw Error('Open rotation loop '+name)
   for(const channels of Object.values(clip.bones))for(const track of Object.values(channels)){
    const keys=Object.entries(track)
    for(let pass=1;pass<count;pass++)for(const [time,value] of keys)
@@ -52,6 +54,6 @@ export function drive(id,clips,states,scripts){
   scripts.pre_animation.push('v.flip_time = math.min(1.6, v.flip_time + q.delta_time);',
    'v.flip_angle = v.flip_base + 112.5 * v.flip_time - 28.64788976 * math.sin(225.0 * v.flip_time);')
   for(const clip of Object.values(clips))
-   clip.bones.glass={rotation:{'0.00':['v.flip_angle',0,0]}}
+   clip.bones.glass={rotation:{'0.00':['-v.flip_angle',0,0]}}
  }
 }

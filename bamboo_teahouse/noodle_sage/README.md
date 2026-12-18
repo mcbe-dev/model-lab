@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![noodle_sage idle](previews/noodle_sage-idle.gif) | ![noodle_sage walk](previews/noodle_sage-walk.gif) |
 
-| [Lunge](previews/noodle_sage-lunge.gif) · 1.8 s · once | [Tap](previews/noodle_sage-tap.gif) · 2.6 s · once |
+| [Lunge](previews/noodle_sage-lunge.gif) · 1.8 s · hold | [Tap](previews/noodle_sage-tap.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![noodle_sage lunge](previews/noodle_sage-lunge.gif) | ![noodle_sage tap](previews/noodle_sage-tap.gif) |
 
-| [Hit](previews/noodle_sage-hit.gif) · 0.4 s · once | [Death](previews/noodle_sage-death.gif) · 2.6 s · hold |
+| [Hit](previews/noodle_sage-hit.gif) · 0.4 s · hold | [Death](previews/noodle_sage-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![noodle_sage hit](previews/noodle_sage-hit.gif) | ![noodle_sage death](previews/noodle_sage-death.gif) |
 

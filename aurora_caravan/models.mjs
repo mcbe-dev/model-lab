@@ -1,5 +1,6 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
+import {side} from '../_build/sides.mjs'
 
 export const products = []
 function creature(id, options) {
@@ -78,8 +79,8 @@ function creature(id, options) {
   bone('flag_' + i, 0, 100, 9.5 + i * 6, i ? 'flag_' + (i - 1) : 'camp')
   box('flag:' + i, 0, 99, 12.5 + i * 6, 0, 12, 6)
  }
- lantern('lantern_1', 29, 60, 14, 'camp', 7)
- lantern('lantern_-1', -29, 60, 14, 'camp', 7)
+ lantern('lantern_left', 29, 60, 14, 'camp', 7)
+ lantern('lantern_right', -29, 60, 14, 'camp', 7)
 
  bone('head', 0, 46, -25)
  box('hide', 0, 48, -35.5, 26, 26, 18)
@@ -93,12 +94,12 @@ function creature(id, options) {
   box('hide', s * 9.5, 39, -44, 8, 9, 7)
  }
  for (const s of sides) {
-  bone('ear_' + s, s * 15.5, 60, -32, 'head')
+  bone('ear_' + side(s), s * 15.5, 60, -32, 'head')
   box('fur:2', s * 19, 55, -32, 6, 12, 10, {roll: s * 14})
   locks('fur', 'z', s * 21, -37.5, -26.5, 53, [12, 15, 10], {thick: 4, flare: 8})
   box('fur:1', s * 20, 47, -32, 3, 12, 9, {roll: s * 6})
 
-  bone('tusk_' + s, s * 10, 38, -45, 'head')
+  bone('tusk_' + side(s), s * 10, 38, -45, 'head')
   box('webbing', s * 10.5, 38, -46.5, 8, 8, 3)
   curve('ice', [[s * 10, 39, -45], [s * 17, 30, -51], [s * 22, 27, -60], [s * 24, 31, -69], [s * 23, 40, -75], [s * 20, 49, -76], [s * 16, 56, -73]], [7, 7, 6, 6, 5, 4], 2)
  }
@@ -123,7 +124,7 @@ function creature(id, options) {
  })
 
  for (const s of sides) for (const [name, at] of [['front', -14], ['rear', 18]]) {
-  bone('leg_' + name + '_' + s, s * 11.5, 16, at, 'root')
+  bone('leg_' + name + '_' + side(s), s * 11.5, 16, at, 'root')
   box('hide', s * 11.5, 13, at, 12, 18, 13)
   box('hide', s * 11.5, 3, at, 14, 6, 14)
   for (let i = -1; i < 2; i++) box('tooth', s * 11.5 + i * 4.6, 2.5, at - 7.5, 4, 5, 3)
@@ -166,9 +167,9 @@ function creature(id, options) {
   locks('fur', 'z', s * 7, -21, -12, 27, [8, 6], {thick: 2, flare: 8})
  }
  for (const s of sides) {
-  bone('ear_' + s, s * 8, 26, -15, 'head')
+  bone('ear_' + side(s), s * 8, 26, -15, 'head')
   box('fur:1', s * 10.4, 21.5, -15, 3, 9, 7, {roll: s * 16})
-  bone('tusk_' + s, s * 4.5, 15, -21, 'head')
+  bone('tusk_' + side(s), s * 4.5, 15, -21, 'head')
   curve('ice', [[s * 4.5, 16, -21], [s * 6.5, 12.5, -24], [s * 8, 12, -28], [s * 7.5, 14.5, -32]], [4, 4, 3], 1)
  }
  const angles = [74, 70, 50, 18], lengths = [5, 5, 5, 4], girth = [7, 6, 5, 5]
@@ -181,7 +182,7 @@ function creature(id, options) {
   z -= Math.cos(a) * d
  })
  for (const s of sides) for (const [name, at] of [['front', -6], ['rear', 8]]) {
-  bone('leg_' + name + '_' + s, s * 4.6, 6.5, at, 'root')
+  bone('leg_' + name + '_' + side(s), s * 4.6, 6.5, at, 'root')
   box('hide', s * 4.6, 6, at, 6, 8, 7)
   box('hide', s * 4.6, 1.5, at, 7, 3, 7)
   for (const i of [-1, 0, 1]) box('tooth', s * 4.6 + i * 2.3, 1, at - 4, 2, 2, 2)
@@ -215,24 +216,24 @@ function creature(id, options) {
  box('brass', 0, 35.5, -8, 2, 3, 3)
 
  for (const s of sides) {
-  bone('wing_' + s, s * 7, 20, 0)
+  bone('wing_' + side(s), s * 7, 20, 0)
   box('plume', s * 9, 20, 0, 4, 3, 6)
-  bone('arm_' + s, s * 10, 20, 0, 'wing_' + s)
+  bone('arm_' + side(s), s * 10, 20, 0, 'wing_' + side(s))
   box('plume', s * 15.5, 20.2, -1, 11, 3, 5)
   box('feather', s * 15.5, 19.8, 4.5, 11, 2, 8)
   for (let i = 0; i < 4; i++) box('feather', s * (11.4 + i * 2.7), 19.2, 10 + i * .8, 2, 1, 7)
-  bone('mid_' + s, s * 21, 20, 0, 'arm_' + s)
+  bone('mid_' + side(s), s * 21, 20, 0, 'arm_' + side(s))
   box('plume', s * 26, 20.2, -1, 10, 3, 4)
   box('feather', s * 26, 19.8, 4.5, 10, 2, 8)
   for (let i = 0; i < 4; i++) box('feather', s * (22.3 + i * 2.5), 19.2, 11 + i * .6, 2, 1, 8)
-  bone('tip_' + s, s * 31, 20, 0, 'mid_' + s)
+  bone('tip_' + side(s), s * 31, 20, 0, 'mid_' + side(s))
   box('plume', s * 33.5, 20.1, 0, 5, 2, 6)
   for (const [i, angle] of [6, 24, 42, 60].entries()) box('feather', s * (32 + 6 * Math.cos(angle * Math.PI / 180)), 19.7 - i * .35, 1 + i * 1.6 + 6 * Math.sin(angle * Math.PI / 180), 11 - i, 1, 3, {yaw: -s * angle})
  }
  bone('fan', 0, 10, 5)
  for (const x of [-1, 0, 1]) box('feather', x * 3.6, 7.5 - Math.abs(x) * .6, 9.5, 4, 1, 12, {pitch: 28, yaw: x * 12})
  for (const s of sides) {
-  bone('leg_' + s, s * 3.4, 8, -1)
+  bone('leg_' + side(s), s * 3.4, 8, -1)
   box('plume', s * 3.4, 5.5, -1, 4, 5, 5)
   box('brass', s * 3.4, 2.5, -1.5, 4, 2, 5)
   for (const i of [-1, 0, 1]) box('beak', s * 3.4 + i * 1.6, 1.5, -4.5, 1, 3, 2)
@@ -273,13 +274,13 @@ function creature(id, options) {
  box('brass', 0, y + .5, 0, 4, 2, 4)
 
  for (const s of sides) {
-  bone('arm_' + s, s * 10, 18, 0)
+  bone('arm_' + side(s), s * 10, 18, 0)
   box('iron', s * 11.5, 18, 0, 4, 3, 3)
   box('iron', s * 13, 15.5, 0, 3, 4, 3)
   box('brass', s * 13.5, 11.5, 0, 6, 5, 6)
   box('ice', s * 13.5, 7, 0, 3, 5, 3)
   box('ice', s * 15, 7.6, 1, 2, 3, 2, {roll: -s * 18})
-  bone('leg_' + s, s * 3.8, 10, 0)
+  bone('leg_' + side(s), s * 3.8, 10, 0)
   box('tooth', s * 3.8, 7.5, 0, 5, 4, 5)
   box('brass', s * 3.8, 4.5, -.5, 4, 3, 5)
  }
@@ -302,7 +303,7 @@ function creature(id, options) {
  box('ruff', 0, 7, .5, 5, 5, 5)
  box('ruff', 0, 3.5, .5, 3, 4, 3)
  for (const s of sides) {
-  bone('antler_' + s, s * 4, 27, 1)
+  bone('antler_' + side(s), s * 4, 27, 1)
   curve('antler', [[s * 4, 27, 1], [s * 7, 31, 1], [s * 12, 32.5, 1], [s * 14, 37, 1], [s * 13.5, 41, 1]], [3, 3, 3, 2])
   curve('antler', [[s * 8, 31, 1], [s * 8.5, 36, 1], [s * 7.5, 40, 1]], [2, 2])
  }
@@ -356,16 +357,16 @@ function creature(id, options) {
  box('brass', 0, 41, -9.4, 2, 3, 2)
 
  for (const s of sides) {
-  bone('arm_' + s, s * 10, 22.5, 0)
+  bone('arm_' + side(s), s * 10, 22.5, 0)
   box('coat', s * 12.4, 18, 0, 5, 11, 8, {roll: s * 14})
   box('fluff', s * 14, 12, -.5, 6, 3, 9, {roll: s * 14})
   box('pelt', s * 15.4, 8.5, -2.5, 5, 5, 8)
-  bone('leg_' + s, s * 5, 6, 0, 'root')
+  bone('leg_' + side(s), s * 5, 6, 0, 'root')
   box('pelt', s * 5, 4.5, .5, 5, 4, 5)
   box('boot', s * 5, 1.5, -2, 8, 3, 11)
   for (const i of [-1, 0, 1]) box('tooth', s * 5 + i * 2.6, 1, -8, 2, 2, 3)
  }
- bone('pick', -18, 9, -5, 'arm_-1')
+ bone('pick', -18, 9, -5, 'arm_right')
  box('wood', -18, 16.5, -5, 2, 33, 2)
  box('webbing', -18, 9, -5, 3, 5, 3)
  box('brass', -18, 1.5, -5, 3, 3, 3)
@@ -432,7 +433,7 @@ function creature(id, options) {
   z += Math.cos(a) * d
  }
  for (const s of sides) for (const [name, at] of [['front', -8], ['rear', 9]]) {
-  bone('leg_' + name + '_' + s, s * 3.6, 7, at, 'root')
+  bone('leg_' + name + '_' + side(s), s * 3.6, 7, at, 'root')
   box('stocking', s * 3.6, 5, at, 5, 6, 5)
   box('white', s * 3.6, 1.5, at - 1, 6, 3, 7)
   for (const i of [-1, 0, 1]) box('tooth', s * 3.6 + i * 1.9, 1, at - 5, 1, 2, 1)
@@ -473,7 +474,7 @@ function creature(id, options) {
  box('beak', 0, 23.6, -17, 4, 2, 2)
  box('sealskin', 0, 18.6, -13.5, 7, 3, 5)
  for (const s of sides) {
-  bone('flipper_' + s, s * 10, 4, -5)
+  bone('flipper_' + side(s), s * 10, 4, -5)
   box('sealskin', s * 13.5, 2.8, -8, 10, 3, 8, {yaw: s * 22, roll: -s * 8})
   for (const i of [-1, 0, 1]) box('tooth', s * (18.8 + i * .9), 1.6, -10.2 + i * 2.4, 3, 2, 2, {yaw: s * 22})
  }

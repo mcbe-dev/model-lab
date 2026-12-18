@@ -20,6 +20,13 @@ export function paintFx(im,fx){
   }
  }
 }
+// The hit clip plays over another clip that hides the planes in game. Blockbench plays it alone.
+export function hideInEditor(animators,uuid){
+ for(let n=0;n<24;n++){
+  const name='fx_'+n
+  animators[uuid(name)]={name,type:'bone',keyframes:[{channel:'scale',time:0,uuid:uuid('hit'+name+'scale'),interpolation:'linear',data_points:[{x:'0',y:'0',z:'0'}]}]}
+ }
+}
 function at(track,t){
  if(!track)return zero
  const keys=Object.entries(track)

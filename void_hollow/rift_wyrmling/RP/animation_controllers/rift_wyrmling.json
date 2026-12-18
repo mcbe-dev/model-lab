@@ -50,7 +50,8 @@
               "fly": "query.ground_speed > 0.08 || math.abs(query.vertical_speed) > 0.12"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true
         },
         "fly": {
           "animations": [
@@ -70,7 +71,8 @@
               "idle": "query.ground_speed < 0.04 && math.abs(query.vertical_speed) < 0.06"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true
         },
         "attack": {
           "animations": [
@@ -80,6 +82,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -100,6 +103,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -137,6 +141,7 @@
             "v.void_hit = 0.0;"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"

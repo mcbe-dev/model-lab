@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![tempest_ray idle](previews/tempest_ray-idle.gif) | ![tempest_ray glide](previews/tempest_ray-glide.gif) |
 
-| [Roll](previews/tempest_ray-roll.gif) · 2.6 s · once | [Dive](previews/tempest_ray-dive.gif) · 2 s · once |
+| [Roll](previews/tempest_ray-roll.gif) · 2.6 s · hold | [Dive](previews/tempest_ray-dive.gif) · 2 s · hold |
 |:---:|:---:|
 | ![tempest_ray roll](previews/tempest_ray-roll.gif) | ![tempest_ray dive](previews/tempest_ray-dive.gif) |
 
-| [Hit](previews/tempest_ray-hit.gif) · 0.4 s · once | [Death](previews/tempest_ray-death.gif) · 2.4 s · hold |
+| [Hit](previews/tempest_ray-hit.gif) · 0.4 s · hold | [Death](previews/tempest_ray-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![tempest_ray hit](previews/tempest_ray-hit.gif) | ![tempest_ray death](previews/tempest_ray-death.gif) |
 

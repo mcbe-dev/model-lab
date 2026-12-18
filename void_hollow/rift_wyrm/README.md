@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_wyrm fly](previews/rift_wyrm-fly.gif) | ![rift_wyrm attack](previews/rift_wyrm-attack.gif) |
 
-| [Ranged](previews/rift_wyrm-ranged.gif) · 4 s · hold | [Hit](previews/rift_wyrm-hit.gif) · 0.5 s · once |
+| [Ranged](previews/rift_wyrm-ranged.gif) · 4 s · hold | [Hit](previews/rift_wyrm-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![rift_wyrm ranged](previews/rift_wyrm-ranged.gif) | ![rift_wyrm hit](previews/rift_wyrm-hit.gif) |
 

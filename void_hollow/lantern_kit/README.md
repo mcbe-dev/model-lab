@@ -46,7 +46,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_kit jump](previews/lantern_kit-jump.gif) | ![lantern_kit attack](previews/lantern_kit-attack.gif) |
 
-| [Ranged](previews/lantern_kit-ranged.gif) · 2.8 s · hold | [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once |
+| [Ranged](previews/lantern_kit-ranged.gif) · 2.8 s · hold | [Hit](previews/lantern_kit-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![lantern_kit ranged](previews/lantern_kit-ranged.gif) | ![lantern_kit hit](previews/lantern_kit-hit.gif) |
 

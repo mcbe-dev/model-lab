@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![bao_chick idle](previews/bao_chick-idle.gif) | ![bao_chick walk](previews/bao_chick-walk.gif) |
 
-| [Flutter](previews/bao_chick-flutter.gif) · 2.2 s · once | [Hit](previews/bao_chick-hit.gif) · 0.4 s · once |
+| [Flutter](previews/bao_chick-flutter.gif) · 2.2 s · hold | [Hit](previews/bao_chick-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bao_chick flutter](previews/bao_chick-flutter.gif) | ![bao_chick hit](previews/bao_chick-hit.gif) |
 

@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ziggurat_maw idle](previews/ziggurat_maw-idle.gif) | ![ziggurat_maw walk](previews/ziggurat_maw-walk.gif) |
 
-| [Bite](previews/ziggurat_maw-bite.gif) · 1.4 s · once | [Sweep](previews/ziggurat_maw-sweep.gif) · 2 s · once |
+| [Bite](previews/ziggurat_maw-bite.gif) · 1.4 s · hold | [Sweep](previews/ziggurat_maw-sweep.gif) · 2 s · hold |
 |:---:|:---:|
 | ![ziggurat_maw bite](previews/ziggurat_maw-bite.gif) | ![ziggurat_maw sweep](previews/ziggurat_maw-sweep.gif) |
 
-| [Bloom](previews/ziggurat_maw-bloom.gif) · 3.2 s · once | [Hit](previews/ziggurat_maw-hit.gif) · 0.4 s · once |
+| [Bloom](previews/ziggurat_maw-bloom.gif) · 3.2 s · hold | [Hit](previews/ziggurat_maw-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ziggurat_maw bloom](previews/ziggurat_maw-bloom.gif) | ![ziggurat_maw hit](previews/ziggurat_maw-hit.gif) |
 

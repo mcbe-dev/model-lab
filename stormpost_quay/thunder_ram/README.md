@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![thunder_ram idle](previews/thunder_ram-idle.gif) | ![thunder_ram walk](previews/thunder_ram-walk.gif) |
 
-| [Crackle](previews/thunder_ram-crackle.gif) · 2.4 s · once | [Charge](previews/thunder_ram-charge.gif) · 1.8 s · once |
+| [Crackle](previews/thunder_ram-crackle.gif) · 2.4 s · hold | [Charge](previews/thunder_ram-charge.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![thunder_ram crackle](previews/thunder_ram-crackle.gif) | ![thunder_ram charge](previews/thunder_ram-charge.gif) |
 
-| [Hit](previews/thunder_ram-hit.gif) · 0.4 s · once | [Death](previews/thunder_ram-death.gif) · 2 s · hold |
+| [Hit](previews/thunder_ram-hit.gif) · 0.4 s · hold | [Death](previews/thunder_ram-death.gif) · 2 s · hold |
 |:---:|:---:|
 | ![thunder_ram hit](previews/thunder_ram-hit.gif) | ![thunder_ram death](previews/thunder_ram-death.gif) |
 

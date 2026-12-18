@@ -97,7 +97,7 @@ for(const {id,bones} of products){
    ['v.flip_base = math.mod(v.flip_base + 180.0, 360.0);','v.flip_time = 0.0;'])
   assert(pre_animation[1].includes('math.min(1.6, v.flip_time + q.delta_time)'))
   assert(pre_animation[2].includes('112.5 * v.flip_time'))
-  for(const clip of Object.values(clips))assert.deepEqual(clip.bones.glass.rotation,{'0.00':['v.flip_angle',0,0]})
+  for(const clip of Object.values(clips))assert.deepEqual(clip.bones.glass.rotation,{'0.00':['-v.flip_angle',0,0]})
   const invert=model.animations.find(a=>a.name===client.animations.invert)
   const keys=Object.values(invert.animators).find(a=>a.name==='glass').keyframes
   for(const frame of keys){
@@ -196,11 +196,11 @@ for(const {id,bones} of products){
    const frames=Object.values(project.animators).find(a=>a.name===rotor.bone).keyframes
    let last=-1
    for(const frame of frames){
-    const value=Number(frame.data_points[0]['xyz'[rotor.axis]])*rotor.sign
+    const value=Number(frame.data_points[0]['xyz'[rotor.axis]])*-rotor.sign
     assert(value>last&&Math.abs(value-rate(key)*frame.time)<1e-5)
     last=value
    }
-   if(clip.loop)assert.equal(last,360)
+   if(clip.loop===true)assert.equal(last,360)
    for(let n=0;n<clip.animation_length*20;n++){
     const next=(phase+rate(key)/20)%360
     if(next<phase)wraps++

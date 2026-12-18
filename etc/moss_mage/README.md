@@ -30,19 +30,19 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![moss_mage run](previews/moss_mage-run.gif) | ![moss_mage jump](previews/moss_mage-jump.gif) |
 
-| [Attack](previews/moss_mage-attack.gif) · 2 s · once | [Defense](previews/moss_mage-defense.gif) · 2 s · once |
+| [Attack](previews/moss_mage-attack.gif) · 2 s · hold | [Defense](previews/moss_mage-defense.gif) · 2 s · hold |
 |:---:|:---:|
 | ![moss_mage attack](previews/moss_mage-attack.gif) | ![moss_mage defense](previews/moss_mage-defense.gif) |
 
-| [Defense idle](previews/moss_mage-defense_idle.gif) · 2 s · loop | [Defense attack](previews/moss_mage-defense_attack.gif) · 2 s · once |
+| [Defense idle](previews/moss_mage-defense_idle.gif) · 2 s · loop | [Defense attack](previews/moss_mage-defense_attack.gif) · 2 s · hold |
 |:---:|:---:|
 | ![moss_mage defense_idle](previews/moss_mage-defense_idle.gif) | ![moss_mage defense_attack](previews/moss_mage-defense_attack.gif) |
 
-| [Defense end](previews/moss_mage-defense_end.gif) · 0.8 s · once | [Healing](previews/moss_mage-healing.gif) · 2 s · once |
+| [Defense end](previews/moss_mage-defense_end.gif) · 0.8 s · hold | [Healing](previews/moss_mage-healing.gif) · 2 s · hold |
 |:---:|:---:|
 | ![moss_mage defense_end](previews/moss_mage-defense_end.gif) | ![moss_mage healing](previews/moss_mage-healing.gif) |
 
-| [Hit](previews/moss_mage-hit.gif) · 0.4 s · once | [Death](previews/moss_mage-death.gif) · 0.95 s · hold |
+| [Hit](previews/moss_mage-hit.gif) · 0.4 s · hold | [Death](previews/moss_mage-death.gif) · 0.95 s · hold |
 |:---:|:---:|
 | ![moss_mage hit](previews/moss_mage-hit.gif) | ![moss_mage death](previews/moss_mage-death.gif) |
 

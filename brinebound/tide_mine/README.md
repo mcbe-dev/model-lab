@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![tide_mine idle](previews/tide_mine-idle.gif) | ![tide_mine walk](previews/tide_mine-walk.gif) |
 
-| [Arm](previews/tide_mine-arm.gif) · 1.6 s · once | [Hit](previews/tide_mine-hit.gif) · 0.45 s · once |
+| [Arm](previews/tide_mine-arm.gif) · 1.6 s · hold | [Hit](previews/tide_mine-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![tide_mine arm](previews/tide_mine-arm.gif) | ![tide_mine hit](previews/tide_mine-hit.gif) |
 

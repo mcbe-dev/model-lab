@@ -1,5 +1,6 @@
 process.chdir(import.meta.dirname)
 import fs from 'node:fs'
+import {radians} from '../../_build/sides.mjs'
 import z from 'node:zlib'
 import {createRequire} from 'node:module'
 const {PNG}=createRequire(import.meta.url)('pngjs')
@@ -50,7 +51,7 @@ const grip=held.find(b=>b.name==='grip_root').pivot
 const hold=JSON.parse(fs.readFileSync('RP/animations/tide.animation.json')).animations['animation.modelling.tide.hold'].bones.grip_root
 for(const first of [true,false]){
  const resolve=value=>Number(value.split('?')[1].split(':')[first?0:1])
- const [rx,ry,rz]=hold.rotation.map(v=>-resolve(v)*Math.PI/180)
+ const [rx,ry,rz]=radians(hold.rotation.map(v=>-resolve(v)))
  const {cos,sin}=Math
  function inverse([x,y,z]){
   ;[x,y]=[x*cos(rz)-y*sin(rz),x*sin(rz)+y*cos(rz)]

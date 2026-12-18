@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![wok_panda idle](previews/wok_panda-idle.gif) | ![wok_panda walk](previews/wok_panda-walk.gif) |
 
-| [Slam](previews/wok_panda-slam.gif) · 1.8 s · once | [Fling](previews/wok_panda-fling.gif) · 2.4 s · once |
+| [Slam](previews/wok_panda-slam.gif) · 1.8 s · hold | [Fling](previews/wok_panda-fling.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![wok_panda slam](previews/wok_panda-slam.gif) | ![wok_panda fling](previews/wok_panda-fling.gif) |
 
-| [Toss](previews/wok_panda-toss.gif) · 2.6 s · once | [Hit](previews/wok_panda-hit.gif) · 0.4 s · once |
+| [Toss](previews/wok_panda-toss.gif) · 2.6 s · hold | [Hit](previews/wok_panda-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![wok_panda toss](previews/wok_panda-toss.gif) | ![wok_panda hit](previews/wok_panda-hit.gif) |
 

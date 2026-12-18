@@ -15,6 +15,7 @@
             "summon"
           ],
           "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -45,7 +46,8 @@
               "glide": "query.ground_speed > 0.08 || math.abs(query.vertical_speed) > 0.12"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true
         },
         "glide": {
           "animations": [
@@ -62,7 +64,8 @@
               "idle": "query.ground_speed < 0.04 && math.abs(query.vertical_speed) < 0.06"
             }
           ],
-          "blend_transition": 0.18
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true
         },
         "attack": {
           "animations": [
@@ -72,6 +75,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -106,6 +110,7 @@
             "v.void_hit = 0.0;"
           ],
           "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "ready": "!q.is_alive || q.property('modelling:dying')"

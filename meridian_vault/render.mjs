@@ -1,3 +1,4 @@
+import {radians} from '../_build/sides.mjs'
 import {wanted} from '../_build/select.mjs'
 import {spells,emitSpell,shapes} from './spells.mjs'
 import {effects} from './combat.mjs'
@@ -61,7 +62,7 @@ function pose(p,clip,t){
   const track=p.clips[clip]?.bones[b.name]
   if(b.name==='glass'&&p.id==='aeon_spindle'){
    const a=clip==='invert'?Math.min(t/1.6,1)*2*PI:0
-   return [b.name,{position:[0,0,0],rotation:[180*(a-sin(a))/(2*PI),0,0],scale:[1,1,1]}]
+   return [b.name,{position:[0,0,0],rotation:[180*(sin(a)-a)/(2*PI),0,0],scale:[1,1,1]}]
   }
   if(track?.relative_to)return [b.name,{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}]
   if(b.name==='staff'&&track&&!spells[p.id].some(s=>s.key===clip))
@@ -104,7 +105,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const transforms={}
   for(const {name,pivot,parent,cubes} of bones){
    const {rotation,position,scale:stretch}=poses[name]
-   const rot=rotation.map(x=>x*PI/180)
+   const rot=radians(rotation)
    const [a,b,c]=rot
    function turn([x,y,z]){
     ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
@@ -125,7 +126,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    const vertex=p=>{
-    const v=p.map((k,i)=>k*(cube.size[i]/2+cube.inflate))
+    const v=p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate??0)))
     return project(world(transform((local?orient(v):v).map((n,i)=>n+cube.origin[i]+cube.size[i]/2))))
    }
   const faces=[
@@ -187,14 +188,15 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    const side=scale*factor*size
    const axis=dx===undefined?null:[dx,0,-dz]
    const sx=axis?side*dot(axis,right):side,sy=axis?-side*dot(axis,up):0
-   const rise=axis?height*scale*factor*cos(pitch):side
-   if(Math.abs(sx)<.01)continue
-   const bound=(Math.abs(sy)+rise)/2
+   const rise=axis?height*scale*factor:side,length=Math.hypot(sx,sy)
+   if(length<.01)continue
+   const ux=sx/length,uy=sy/length
+   const reach=(Math.abs(sx)+rise*Math.abs(uy))/2,bound=(Math.abs(sy)+rise*Math.abs(ux))/2
    for(let y=Math.max(0,Math.floor(cy-bound));y<Math.min(h,cy+bound);y++)
-    for(let x=Math.max(0,Math.floor(cx-Math.abs(sx)/2));x<Math.min(w,cx+Math.abs(sx)/2);x++){
-     const a=(x+.5-cx)/sx,b=(y+.5-cy-a*sy)/rise
+    for(let x=Math.max(0,Math.floor(cx-reach));x<Math.min(w,cx+reach);x++){
+     const px=x+.5-cx,py=y+.5-cy,a=(px*ux+py*uy)/length,b=(py*ux-px*uy)/rise
      const u=Math.floor(tile*(.5+a)),v=Math.floor(tile*(.5+b))
-     const depth=axis?z+size*a*dot(axis,view)-height*b*sin(pitch):z
+     const depth=axis?z+size*a*dot(axis,view):z
      if(u<0||v<0||u>=tile||v>=tile||zbuf[y*w+x]>depth)continue
      const pixel=tex.data.readUInt32BE(4*(v*tex.width+tile*frame+u))
      if(pixel&255)buf.writeUInt32BE(pixel,4*(y*w+x))

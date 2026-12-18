@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![dumpling_trio idle](previews/dumpling_trio-idle.gif) | ![dumpling_trio hop](previews/dumpling_trio-hop.gif) |
 
-| [Tower](previews/dumpling_trio-tower.gif) · 4.4 s · once | [Hit](previews/dumpling_trio-hit.gif) · 0.4 s · once |
+| [Tower](previews/dumpling_trio-tower.gif) · 4.4 s · hold | [Hit](previews/dumpling_trio-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![dumpling_trio tower](previews/dumpling_trio-tower.gif) | ![dumpling_trio hit](previews/dumpling_trio-hit.gif) |
 

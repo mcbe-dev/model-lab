@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vellum_hare idle](previews/vellum_hare-idle.gif) | ![vellum_hare walk](previews/vellum_hare-walk.gif) |
 
-| [Present](previews/vellum_hare-present.gif) · 1.6 s · once | [Hit](previews/vellum_hare-hit.gif) · 0.4 s · once |
+| [Present](previews/vellum_hare-present.gif) · 1.6 s · hold | [Hit](previews/vellum_hare-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![vellum_hare present](previews/vellum_hare-present.gif) | ![vellum_hare hit](previews/vellum_hare-hit.gif) |
 

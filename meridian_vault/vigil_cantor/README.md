@@ -57,15 +57,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vigil_cantor idle](previews/vigil_cantor-idle.gif) | ![vigil_cantor walk](previews/vigil_cantor-walk.gif) |
 
-| [Chime](previews/vigil_cantor-chime.gif) · 1.6 s · once | [Echo](previews/vigil_cantor-echo.gif) · 2.3 s · once |
+| [Chime](previews/vigil_cantor-chime.gif) · 1.6 s · hold | [Echo](previews/vigil_cantor-echo.gif) · 2.3 s · hold |
 |:---:|:---:|
 | ![vigil_cantor chime](previews/vigil_cantor-chime.gif) | ![vigil_cantor echo](previews/vigil_cantor-echo.gif) |
 
-| [Stasis](previews/vigil_cantor-stasis.gif) · 3 s · once | [Cross](previews/vigil_cantor-cross.gif) · 2 s · once |
+| [Stasis](previews/vigil_cantor-stasis.gif) · 3 s · hold | [Cross](previews/vigil_cantor-cross.gif) · 2 s · hold |
 |:---:|:---:|
 | ![vigil_cantor stasis](previews/vigil_cantor-stasis.gif) | ![vigil_cantor cross](previews/vigil_cantor-cross.gif) |
 
-[Hit](previews/vigil_cantor-hit.gif) · 0.4 s · once
+[Hit](previews/vigil_cantor-hit.gif) · 0.4 s · hold
 
 ![vigil_cantor hit](previews/vigil_cantor-hit.gif)
 

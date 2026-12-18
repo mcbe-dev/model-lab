@@ -1,4 +1,4 @@
-import {side} from './sides.mjs'
+import {side} from '../_build/sides.mjs'
 // One block is 16 model units. The original rigs are retained at one third scale in Bedrock.
 export function addYoung(product,products){
  const sides=[-1,1]

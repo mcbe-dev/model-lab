@@ -1,6 +1,6 @@
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
-import {radians} from './sides.mjs'
+import {radians} from '../_build/sides.mjs'
 import {vanillaDust} from './void_watcher/vanilla-source.mjs'
 const dust=await vanillaDust()
 const {cos,sin}=Math

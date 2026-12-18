@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![antler_wisp idle](previews/antler_wisp-idle.gif) | ![antler_wisp drift](previews/antler_wisp-drift.gif) |
 
-| [Kindle](previews/antler_wisp-kindle.gif) · 3.2 s · once | [Volley](previews/antler_wisp-volley.gif) · 2.2 s · once |
+| [Kindle](previews/antler_wisp-kindle.gif) · 3.2 s · hold | [Volley](previews/antler_wisp-volley.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![antler_wisp kindle](previews/antler_wisp-kindle.gif) | ![antler_wisp volley](previews/antler_wisp-volley.gif) |
 
-| [Hit](previews/antler_wisp-hit.gif) · 0.4 s · once | [Death](previews/antler_wisp-death.gif) · 2.4 s · hold |
+| [Hit](previews/antler_wisp-hit.gif) · 0.4 s · hold | [Death](previews/antler_wisp-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![antler_wisp hit](previews/antler_wisp-hit.gif) | ![antler_wisp death](previews/antler_wisp-death.gif) |
 

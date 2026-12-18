@@ -1,5 +1,6 @@
 import {fall} from '../../_motion/fall.mjs'
 import {locomotion,cycle} from '../../_motion/gaits.mjs'
+import {separateFaces} from '../../_build/depth.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
@@ -128,6 +129,11 @@ for(let j=0;j<12;j++)paint(atlas,76,49+j,[j===5||j===6?'dddddddddddddddd':['7998
 
 
 paint(icon,0,0,['...22......22...','..2332....2332..','..222222222222..','.12225555552221.','.12555555555521.','.15552555525551.','2215525555255122','.15555522555551.','2214555555554122','..114444444411..','.....12221......','....1222221.....','...2222222222...','..221221122122..','.221.22..22.122.','.....21..12.....'])
+// Scaled props and commit cubes only meet the body while hidden.
+for(const test of [b=>/^(head|body|arm)/.test(b.name),b=>b.pivot[0]>=stage-8]){
+ separateFaces(id,bones.filter(test))
+}
+for(const [i,{inflate}] of bones.flatMap(b=>b.cubes).entries())if(inflate)elements[i].inflate=inflate
 const png=PNG.sync.write(atlas)
 save('RP/textures/entity/'+id+'.png',png)
 save(id+'.png',PNG.sync.write(icon))
@@ -143,9 +149,9 @@ function clip(type,length,loop,fn){
  const a=animators[uuid(bone)]={name:bone,type:'bone',keyframes:[]}
  const track=tracks[bone]={position:{},rotation:{},scale:{}}
  for(const [t,x=0,y=0,z=0,rx=0,ry=0,rz=0,k=1] of keys){
- for(const [channel,v] of Object.entries({position:[x,y,z],rotation:[rx,ry,rz],scale:[k,k,k]})){
+ for(const [channel,v] of Object.entries({position:[x,y,z],rotation:[-rx,ry,-rz],scale:[k,k,k]})){
  track[channel][t.toFixed(2)]=v
- const [X,Y,Z]=channel==='rotation'?[-rx,-ry,rz]:channel==='position'?[-x,y,z]:v
+ const [X,Y,Z]=channel==='rotation'?[rx,-ry,-rz]:channel==='position'?[-x,y,z]:v
  a.keyframes.push({channel,time:t,uuid:uuid(name+bone+channel+t),interpolation:'linear',data_points:[{x:String(X),y:String(Y),z:String(Z)}]})
  }
  }
@@ -175,25 +181,25 @@ motion('idle',2,true,(bone,i)=>Array.from({length:9},(_,j)=>{
  if(bone==='head')return [j/4,0,y,0,2*Math.sin(a),7*Math.sin(a),3*Math.sin(a)]
  return [j/4,0,y,0]
 }))
-motion('summon',summonLength,false,(bone,i)=>{
+motion('summon',summonLength,'hold_on_last_frame',(bone,i)=>{
  const spread=i<0?0:ring[i][0]*8
  return [[0,0,13,0,0,0,0,0],[1.85,0,13,0,0,0,0,0],[2.05,0,13,0,0,0,0,.25],
  [2.2,0,16,-.5,0,0,0,.44],[2.4,0,22,-1,0,0,spread,.6],[2.55,0,23,-2,0,0,spread,.72],
  [2.7,0,21,-2,0,0,spread,1],[2.9,0,11,-1,0,0,spread*.4,1],[3.05,0,-.9,0,0,0,0,1],
  [3.2,0,.7,0,0,0,0,1],[summonLength]]
 })
-motion('attack',1,false,(bone,i)=>{
- const s=i<0?0:ring[i][0]/2, reach=i<0?14:ring[i][1]<0?52:-12
- return [[0],[.2,0,1,1,-9,0,25*s],[.35,0,2,2,-16,0,28*s],[.5,0,1,-4,reach,0,12*s],[.6,0,1,-4,reach,0,12*s],[.8,0,.5,-1,0,0,8*s],[1]]
+motion('attack',1,'hold_on_last_frame',(bone,i)=>{
+ const s=i<0?0:ring[i][0]/2, reach=i<0?-14:ring[i][1]<0?52:-12
+ return [[0],[.2,0,1,1,i<0?9:-9,0,25*s],[.35,0,2,2,i<0?16:-16,0,28*s],[.5,0,1,-4,reach,0,12*s],[.6,0,1,-4,reach,0,12*s],[.8,0,.5,-1,0,0,8*s],[1]]
 })
-motion('hit',.4,false,(bone,i)=>[[0],[.1,0,2,4,-18,0,i>=0?ring[i][0]*9:12],[.25,0,1,1,5,0,-4],[.4]])
+motion('hit',.4,'hold_on_last_frame',(bone,i)=>[[0],[.1,0,2,4,18,0,i>=0?ring[i][0]*9:12],[.25,0,1,1,-5,0,-4],[.4]])
 const topple=fall(bones.filter(b=>/^(arm|body|head)/.test(b.name)),.9)
 motion('death',.9,'hold_on_last_frame',bone=>topple[bone])
 for(const [type,length] of [['walk',.8],['run',.5]]){
  const fast=type==='run'
  motion(type,length,true,(bone,i)=>cycle(length,a=>{
   const bob=(fast?1.25:.55)*(1-Math.cos(2*a))
-  if(i<0)return [0,bob,0,fast?9:2,bone==='head'?4*Math.sin(a):0,3*Math.cos(a)]
+  if(i<0)return [0,bob,0,fast?-9:-2,bone==='head'?4*Math.sin(a):0,3*Math.cos(a)]
   // Wave travels from the front pair to the back, alternating left and right.
   const [x,z]=ring[i],phase=a+(x<0?Math.PI:0)-z*.56
   const swing=Math.cos(phase),lift=Math.max(0,Math.sin(phase))
@@ -212,7 +218,7 @@ const states={}
 for(const [key,transitions] of Object.entries({
  summon:[die,hurt,strike,done],idle:[die,hurt,strike],attack:[die,hurt,{idle:'query.all_animations_finished && !query.is_delayed_attacking'}],
  hit:[die,{idle:'query.all_animations_finished && query.hurt_time <= 0 && !query.is_delayed_attacking'}],death:[]
-}))states[key]={animations:[key],blend_transition:key==='summon'?0:.05,...(transitions.length?{transitions}:{})}
+}))states[key]={animations:[key],blend_transition:key==='summon'?0:.05,blend_via_shortest_path:true,...(transitions.length?{transitions}:{})}
 Object.assign(states,locomotion(id,states.idle))
 save('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{[controller]:{initial_state:'summon',states}}})
 for(const pet of [true,false]){

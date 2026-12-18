@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_maw idle](previews/lantern_maw-idle.gif) | ![lantern_maw walk](previews/lantern_maw-walk.gif) |
 
-| [Bite](previews/lantern_maw-bite.gif) · 1.6 s · once | [Hit](previews/lantern_maw-hit.gif) · 0.45 s · once |
+| [Bite](previews/lantern_maw-bite.gif) · 1.6 s · hold | [Hit](previews/lantern_maw-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![lantern_maw bite](previews/lantern_maw-bite.gif) | ![lantern_maw hit](previews/lantern_maw-hit.gif) |
 

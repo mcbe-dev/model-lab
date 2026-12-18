@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![coal_chick idle](previews/coal_chick-idle.gif) | ![coal_chick walk](previews/coal_chick-walk.gif) |
 
-| [Peck](previews/coal_chick-peck.gif) · 2 s · once | [Hit](previews/coal_chick-hit.gif) · 0.4 s · once |
+| [Peck](previews/coal_chick-peck.gif) · 2 s · hold | [Hit](previews/coal_chick-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![coal_chick peck](previews/coal_chick-peck.gif) | ![coal_chick hit](previews/coal_chick-hit.gif) |
 

@@ -1,4 +1,4 @@
-import {side} from './sides.mjs'
+import {side} from '../_build/sides.mjs'
 import {addYoung} from './young.mjs'
 import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'

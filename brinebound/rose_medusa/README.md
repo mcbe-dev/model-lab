@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rose_medusa idle](previews/rose_medusa-idle.gif) | ![rose_medusa walk](previews/rose_medusa-walk.gif) |
 
-| [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · once | [Hit](previews/rose_medusa-hit.gif) · 0.45 s · once |
+| [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · hold | [Hit](previews/rose_medusa-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![rose_medusa pulse](previews/rose_medusa-pulse.gif) | ![rose_medusa hit](previews/rose_medusa-hit.gif) |
 

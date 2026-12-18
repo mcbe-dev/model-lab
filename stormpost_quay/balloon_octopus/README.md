@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![balloon_octopus idle](previews/balloon_octopus-idle.gif) | ![balloon_octopus float](previews/balloon_octopus-float.gif) |
 
-| [Sort](previews/balloon_octopus-sort.gif) · 3.2 s · once | [Whirl](previews/balloon_octopus-whirl.gif) · 2 s · once |
+| [Sort](previews/balloon_octopus-sort.gif) · 3.2 s · hold | [Whirl](previews/balloon_octopus-whirl.gif) · 2 s · hold |
 |:---:|:---:|
 | ![balloon_octopus sort](previews/balloon_octopus-sort.gif) | ![balloon_octopus whirl](previews/balloon_octopus-whirl.gif) |
 
-| [Hit](previews/balloon_octopus-hit.gif) · 0.4 s · once | [Death](previews/balloon_octopus-death.gif) · 2.4 s · hold |
+| [Hit](previews/balloon_octopus-hit.gif) · 0.4 s · hold | [Death](previews/balloon_octopus-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![balloon_octopus hit](previews/balloon_octopus-hit.gif) | ![balloon_octopus death](previews/balloon_octopus-death.gif) |
 

@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![brass_carillon idle](previews/brass_carillon-idle.gif) | ![brass_carillon walk](previews/brass_carillon-walk.gif) |
 
-| [Toll](previews/brass_carillon-toll.gif) · 1.6 s · once | [Hit](previews/brass_carillon-hit.gif) · 0.4 s · once |
+| [Toll](previews/brass_carillon-toll.gif) · 1.6 s · hold | [Hit](previews/brass_carillon-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![brass_carillon toll](previews/brass_carillon-toll.gif) | ![brass_carillon hit](previews/brass_carillon-hit.gif) |
 

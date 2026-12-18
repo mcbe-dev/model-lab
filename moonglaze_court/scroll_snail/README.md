@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![scroll_snail idle](previews/scroll_snail-idle.gif) | ![scroll_snail crawl](previews/scroll_snail-crawl.gif) |
 
-| [Tuck](previews/scroll_snail-tuck.gif) · 3 s · once | [Hit](previews/scroll_snail-hit.gif) · 0.4 s · once |
+| [Tuck](previews/scroll_snail-tuck.gif) · 3 s · hold | [Hit](previews/scroll_snail-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![scroll_snail tuck](previews/scroll_snail-tuck.gif) | ![scroll_snail hit](previews/scroll_snail-hit.gif) |
 

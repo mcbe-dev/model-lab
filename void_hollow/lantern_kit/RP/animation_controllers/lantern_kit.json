@@ -56,7 +56,8 @@
               "walk": "query.ground_speed > 0.08"
             }
           ],
-          "blend_transition": 0.1
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
         },
         "walk": {
           "animations": [
@@ -82,7 +83,8 @@
               "idle": "query.ground_speed < 0.04"
             }
           ],
-          "blend_transition": 0.1
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
         },
         "run": {
           "animations": [
@@ -108,7 +110,8 @@
               "walk": "query.ground_speed < 3.2"
             }
           ],
-          "blend_transition": 0.1
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
         },
         "jump": {
           "animations": [
@@ -134,7 +137,8 @@
               "walk": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 0.04"
             }
           ],
-          "blend_transition": 0.1
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
         },
         "attack": {
           "animations": [
@@ -144,6 +148,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -164,6 +169,7 @@
             "v.void_light = 0.0;"
           ],
           "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
@@ -201,6 +207,7 @@
             "v.void_hit = 0.0;"
           ],
           "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"

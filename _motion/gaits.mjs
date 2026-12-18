@@ -11,6 +11,7 @@ export function locomotion(id,idle){
  for(const [key,state] of Object.entries(states)){
   const next=state.transitions=[...priority]
   state.blend_transition=flight?.18:.1
+  state.blend_via_shortest_path=true
   if(flight){
    next.push(key==='idle'?{[flight]:speed+' > 0.08 || math.abs(query.vertical_speed) > 0.12'}:
     {idle:speed+' < 0.04 && math.abs(query.vertical_speed) < 0.06'})

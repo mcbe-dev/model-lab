@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![copilot_corgi idle](previews/copilot_corgi-idle.gif) | ![copilot_corgi run](previews/copilot_corgi-run.gif) |
 
-| [Play](previews/copilot_corgi-play.gif) · 2.4 s · once | [Hit](previews/copilot_corgi-hit.gif) · 0.4 s · once |
+| [Play](previews/copilot_corgi-play.gif) · 2.4 s · hold | [Hit](previews/copilot_corgi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![copilot_corgi play](previews/copilot_corgi-play.gif) | ![copilot_corgi hit](previews/copilot_corgi-hit.gif) |
 

@@ -98,10 +98,10 @@ export function addBlocks(products) {
   box('gold', 0, 4, 0, 6, 3, 6)
   box('gold', 0, 14.5, 0, 6, 3, 6)
   box('navy', 3.5, 9, 0, 4, 4, 4)
-  within([5, 9, 0], {roll: -8}, () => {
+  within([4.5, 9, 0], {roll: -8}, () => {
    box('red', 1, 0, 0, 3, 13, 13)
    box('ink+grate:0', .2, 0, 0, 2, 9, 9)
-   for (const [i, size] of [12, 11, 10, 9, 8].entries()) box(i % 2 ? 'red' : 'cream', i < 4 ? 4.5 + i * 4 : 19.5, 0, 0, i < 4 ? 4 : 2, size, size)
+   for (const [i, size] of [12, 11, 10, 9, 8].entries()) box(i % 2 ? 'red' : 'cream', i < 4 ? 4 + i * 3 : 15.5, 0, 0, i < 4 ? 3 : 2, size, size)
   })
  }
 }

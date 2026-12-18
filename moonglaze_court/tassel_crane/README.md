@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![tassel_crane idle](previews/tassel_crane-idle.gif) | ![tassel_crane walk](previews/tassel_crane-walk.gif) |
 
-| [Bow](previews/tassel_crane-bow.gif) · 2.4 s · once | [Hit](previews/tassel_crane-hit.gif) · 0.4 s · once |
+| [Bow](previews/tassel_crane-bow.gif) · 2.4 s · hold | [Hit](previews/tassel_crane-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![tassel_crane bow](previews/tassel_crane-bow.gif) | ![tassel_crane hit](previews/tassel_crane-hit.gif) |
 

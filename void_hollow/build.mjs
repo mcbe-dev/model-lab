@@ -1,6 +1,6 @@
 import {installParticles} from './particles.mjs'
 import {drive} from './rotor.mjs'
-import {sprites,paintFx,fxTracks} from './fx.mjs'
+import {sprites,paintFx,fxTracks,hideInEditor} from './fx.mjs'
 import {material} from './material.mjs'
 import {arm} from './combat.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from './eyes.mjs'
@@ -12,7 +12,8 @@ import {PNG} from 'pngjs'
 import {execFileSync} from 'node:child_process'
 import {zipSync,unzipSync} from 'fflate'
 import {products} from './models.mjs'
-import {lift,separateFaces} from './faces.mjs'
+import {separateFaces} from '../_build/depth.mjs'
+import {clearance,lift} from './spacing.mjs'
 import {paint} from './paint.mjs'
 import {animate} from './motion.mjs'
 process.chdir(import.meta.dirname)
@@ -48,7 +49,7 @@ function bundle(id,title,files,entries){
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
- separateFaces(p)
+ separateFaces(id,bones,{step:clearance(id),block:!mob})
  if(mob){
   arm(p)
   bones.push({name:'portal',pivot:[0,0,0],cubes:[]})
@@ -95,6 +96,7 @@ for(const p of products){
      keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
     }
    }
+   if(action==='hit')hideInEditor(animators,name=>uuid(id+name))
    animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
@@ -110,13 +112,13 @@ for(const p of products){
    [ctl]:{initial_state:'summon',states:{
     summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],transitions:[...priority,{idle:'q.all_animations_finished'}]},
     ...locomotion(id,{animations:['idle'],on_exit:['v.void_light = 0.0;'],transitions:[...priority]}),
-    attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.18,transitions:[{death:dead},{ranged},{idle:'!'+attacking}]},
-    ranged:{animations:['ranged'],on_exit:['v.void_light = 0.0;'],blend_transition:.15,transitions:[{death:dead},{attack:attacking},{idle:'!'+ranged}]},
+    attack:{animations:['attack'],on_exit:['v.void_light = 0.0;'],blend_transition:.18,blend_via_shortest_path:true,transitions:[{death:dead},{ranged},{idle:'!'+attacking}]},
+    ranged:{animations:['ranged'],on_exit:['v.void_light = 0.0;'],blend_transition:.15,blend_via_shortest_path:true,transitions:[{death:dead},{attack:attacking},{idle:'!'+ranged}]},
     death:{animations:['death']}
    }},
    [ctl+'.reaction']:{initial_state:'ready',states:{
     ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
-    hurt:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+    hurt:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
    }}
   }}
   const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)

@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![pathfinder_penguin idle](previews/pathfinder_penguin-idle.gif) | ![pathfinder_penguin walk](previews/pathfinder_penguin-walk.gif) |
 
-| [Chip](previews/pathfinder_penguin-chip.gif) · 2.4 s · once | [Hit](previews/pathfinder_penguin-hit.gif) · 0.4 s · once |
+| [Chip](previews/pathfinder_penguin-chip.gif) · 2.4 s · hold | [Hit](previews/pathfinder_penguin-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![pathfinder_penguin chip](previews/pathfinder_penguin-chip.gif) | ![pathfinder_penguin hit](previews/pathfinder_penguin-hit.gif) |
 

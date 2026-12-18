@@ -9,7 +9,8 @@ import {PNG} from 'pngjs'
 import {GifReader} from 'omggif'
 import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
-import {clearance,conflicts,lift} from './faces.mjs'
+import {conflicts} from '../_build/depth.mjs'
+import {clearance,lift} from './spacing.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()

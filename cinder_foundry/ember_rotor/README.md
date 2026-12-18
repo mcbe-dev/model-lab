@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ember_rotor idle](previews/ember_rotor-idle.gif) | ![ember_rotor fly](previews/ember_rotor-fly.gif) |
 
-| [Flare](previews/ember_rotor-flare.gif) · 2.4 s · once | [Hit](previews/ember_rotor-hit.gif) · 0.4 s · once |
+| [Flare](previews/ember_rotor-flare.gif) · 2.4 s · hold | [Hit](previews/ember_rotor-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ember_rotor flare](previews/ember_rotor-flare.gif) | ![ember_rotor hit](previews/ember_rotor-hit.gif) |
 

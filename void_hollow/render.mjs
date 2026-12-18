@@ -1,6 +1,6 @@
 import {wanted} from '../_build/select.mjs'
 import {particleRenderer} from './particle-preview.mjs'
-import {radians} from './sides.mjs'
+import {radians} from '../_build/sides.mjs'
 import {speed,spin} from './rotor.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'

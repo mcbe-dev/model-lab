@@ -1,5 +1,6 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
+import {side} from '../_build/sides.mjs'
 
 export const products = []
 const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pitch: .22, ...options})
@@ -31,13 +32,13 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 
  for (const s of sides) {
-  bone('stack_' + s, s * 14, 69, 8)
+  bone('stack_' + side(s), s * 14, 69, 8)
   drum('iron', s * 14, 70, 8, 16, 6, 3)
   box('vent', s * 14, 79, 8, 12, 12, 12)
   drum('iron', s * 14, 87, 8, 15, 5, 3)
   box('lava', s * 14, 91, 8, 9, 4, 9)
   for (let i = 0; i < 3; i++) {
-   bone('smoke_' + s + '_' + i, s * 14, 97, 8, 'stack_' + s)
+   bone('smoke_' + side(s) + '_' + i, s * 14, 97, 8, 'stack_' + side(s))
    box('smoke', s * 14, 97, 8, 7 - i, 6 - i, 7 - i)
    box('smoke', s * 14 + 3, 99.5 - i / 2, 9, 4, 4, 4)
   }
@@ -61,23 +62,23 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  for (const s of sides) box('ivory', s * 7.9, 55, -29.5, 3, 9, 3)
 
  for (const s of sides) {
-  bone('arm_' + s, s * 25, 62, 1)
+  bone('arm_' + side(s), s * 25, 62, 1)
   box('iron', s * 29, 60, 1, 14, 14, 16)
   box('guard', s * 32, 64, 1, 18, 14, 20, {roll: -s * 16})
   box('iron', s * 31, 47, 1, 13, 16, 13)
  }
- bone('forearm_1', 31, 41, 1, 'arm_1')
+ bone('forearm_left', 31, 41, 1, 'arm_left')
  box('iron', 32, 35, 0, 15, 13, 15)
  box('hazard', 33, 26, -1, 19, 13, 20)
  box('slate', 33, 13.5, -2, 17, 13, 17)
  for (let i = 0; i < 4; i++) box('ivory', 33 + (i - 1.5) * 4.3, 9.5, -11.5, 4, 6, 4)
 
- bone('forearm_-1', -31, 41, 1, 'arm_-1')
+ bone('forearm_right', -31, 41, 1, 'arm_right')
  box('iron', -31, 40.5, 0, 14, 12, 13)
  box('iron', -31, 39.5, -12, 13, 12, 18)
  box('hazard', -31, 39.5, -16, 18, 17, 10)
  box('iron', -31, 39.5, -24.5, 5, 5, 11)
- bone('hand_-1', -31, 39.5, -30, 'forearm_-1')
+ bone('hand_right', -31, 39.5, -30, 'forearm_right')
  box('slate', -31, 39.5, -30, 15, 13, 12)
  for (let i = 0; i < 4; i++) box('ivory', -30, 39.5 + (i - 1.5) * 3.3, -37, 11, 3, 4)
  const tilt = {roll: 8, pivot: [-31, 39.5, -31]}
@@ -93,7 +94,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 
  for (const s of sides) {
-  bone('leg_' + s, s * 13, 26, 2)
+  bone('leg_' + side(s), s * 13, 26, 2)
   box('iron', s * 14, 18, 2, 14, 16, 15)
   box('hazard', s * 14.5, 9, 1, 17, 8, 18)
   box('slate', s * 14.5, 3, -1, 15, 6, 18)
@@ -124,7 +125,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 
  for (const s of sides) {
-  bone('foot_' + s, s * 3.2, 18.5, 7)
+  bone('foot_' + side(s), s * 3.2, 18.5, 7)
   box('iron', s * 3.2, 15.5, 7, 4, 6, 4)
   for (const e of sides) box('ivory', s * 3.2 + e * 1.3, 12, 5.5, 2, 3, 3)
  }
@@ -134,7 +135,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('web:' + Math.round(s * x - 1.5) + ':' + Math.round(top) + ':' + stripe, s * x, top - h / 2, z, 3, h, 1)
  }
  for (const s of sides) {
-  bone('wing_' + s, s * 6.5, 28, 4)
+  bone('wing_' + side(s), s * 6.5, 28, 4)
   for (let i = 0; i < 6; i++) {
    const x = 8.5 + 3 * i
    web(s, x, 28.5 + (x - 6.5) * .5, 13 + 5 * Math.sin(Math.PI * (i + .5) / 6), 4, 1)
@@ -145,7 +146,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('plate', s * 25, 37.5, 4, 5, 5, 5)
   box('ivory', s * 25, 14, 4.2, 3, 5, 3)
 
-  bone('tip_' + s, s * 25, 37.5, 4, 'wing_' + s)
+  bone('tip_' + side(s), s * 25, 37.5, 4, 'wing_' + side(s))
   for (let i = 0; i < 5; i++) {
    const x = 28 + 3 * i
    web(s, x, 37 - (x - 25) * .5, 15 + i * .6 + 5 * Math.sin(Math.PI * (i + .5) / 5), 5.6, i > 0 ? 1 : 0)
@@ -171,7 +172,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('iron', 0, 27.5, 0, 10, 3, 10)
  box('lava', 0, 30, 0, 4, 3, 4)
  for (const s of sides) {
-  bone('engine_' + s, s * 7.5, 20, 1)
+  bone('engine_' + side(s), s * 7.5, 20, 1)
   box('guard', s * 10, 20, 1, 6, 9, 10)
   box('iron', s * 13.8, 20, 1, 2, 6, 7)
   box('plate', s * 16, 20, 1, 3, 4, 5)
@@ -226,21 +227,21 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 
  for (const s of sides) {
-  bone('arm_' + s, s * 8.6, 41.5, 0)
+  bone('arm_' + side(s), s * 8.6, 41.5, 0)
   box('iron', s * 9.4, 35, 0, 4, 15, 4)
  }
- bone('forearm_-1', -9.4, 29.5, 0, 'arm_-1')
+ bone('forearm_right', -9.4, 29.5, 0, 'arm_right')
  box('slate', -9.4, 28.5, 0, 5, 5, 5)
  box('plate', -9.4, 25.5, 0, 7, 2, 7)
  box('red', -9.4, 20.5, 0, 6, 9, 6)
  box('ivory', -9.4, 16, 0, 7, 2, 7)
  box('slate', -9.4, 12.5, 0, 4, 6, 5)
- bone('forearm_1', 9.4, 29.5, 0, 'arm_1')
+ bone('forearm_left', 9.4, 29.5, 0, 'arm_left')
  box('slate', 9.4, 29.5, -.5, 5, 5, 6)
  box('iron', 9.4, 29.5, -5, 3, 3, 6)
  box('plate', 9.4, 29.5, -6, 7, 7, 2)
  box('red', 9.4, 29.5, -10.5, 6, 6, 8)
- bone('tongs', 9.4, 29.5, -17, 'forearm_1')
+ bone('tongs', 9.4, 29.5, -17, 'forearm_left')
  box('ivory', 9.4, 29.5, -17.3, 5, 5, 5)
  box('red', 9.4, 33, -17, 2, 13, 2)
  box('slate', 9.4, 40.5, -17, 5, 4, 3)
@@ -253,9 +254,9 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('gold', 9.4, 53.5, -17, 8, 1, 10)
 
  for (const s of sides) {
-  bone('leg_' + s, s * 3.6, 28, 0)
+  bone('leg_' + side(s), s * 3.6, 28, 0)
   box('iron', s * 3.6, 21.5, 0, 4, 13, 4)
-  bone('shin_' + s, s * 3.6, 16, 0, 'leg_' + s)
+  bone('shin_' + side(s), s * 3.6, 16, 0, 'leg_' + side(s))
   box('ivory', s * 3.6, 15.8, 0, 5, 4, 5)
   box('iron', s * 3.6, 11.5, 0, 4, 5, 4)
   box('plate', s * 3.6, 9, 0, 6, 2, 6)
@@ -308,7 +309,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('slate', 0, 13.5, -23.5, 10, 3, 14)
 
  for (const s of sides) for (const [name, z] of [['front', -2.5], ['rear', 17]]) {
-  bone('leg_' + name + '_' + s, s * 7.5, 17, z)
+  bone('leg_' + name + '_' + side(s), s * 7.5, 17, z)
   box('iron', s * 8, 12.5, z, 8, 11, 10)
   box('plate', s * 12.4, 12.5, z, 2, 7, 7, {pitch: 45})
   box('red', s * 8, 6, z, 7, 5, 8)
@@ -346,7 +347,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('ivory', s * 4.8, 15.5, -11.8, 3, 7, 2, {roll: -s * 16})
  }
  for (const s of sides) for (const [name, z] of [['front', -5], ['rear', 9]]) {
-  bone('leg_' + name + '_' + s, s * 4, 6.5, z)
+  bone('leg_' + name + '_' + side(s), s * 4, 6.5, z)
   box('red', s * 4, 4.5, z, 4, 5, 5)
   box('iron', s * 4, 1.5, z, 4, 3, 4)
   for (const e of sides) box('ivory', s * 4 + e * 1.1, 1, z - 3, 2, 2, 3)
@@ -378,10 +379,10 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  bone('bill', 0, 15.5, -5.5, 'head')
  box('bill', 0, 15.2, -7.4, 3, 1, 4)
  for (const s of sides) {
-  bone('wing_' + s, s * 5.8, 11.5, 0)
+  bone('wing_' + side(s), s * 5.8, 11.5, 0)
   box('red', s * 7.2, 8.8, .5, 3, 6, 8)
   box('red', s * 7.2, 5.4, 2, 2, 2, 5)
-  bone('leg_' + s, s * 2.8, 4.5, .5)
+  bone('leg_' + side(s), s * 2.8, 4.5, .5)
   box('bill', s * 2.8, 2.6, .5, 2, 4, 2)
   for (const e of [-1, 0, 1]) box('bill', s * 2.8 + e * 1.6, .5, -1.2 - (e ? 0 : 1), 1, 1, 4)
  }
@@ -408,7 +409,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('slag', 0, 10, -12, 13, 13, 8)
  for (const s of sides) box('eye', s * 3.6, 10.5, -16.2, 3, 5, 1)
  for (const s of sides) {
-  bone('stalk_' + s, s * 3.6, 16, -11.5, 'head')
+  bone('stalk_' + side(s), s * 3.6, 16, -11.5, 'head')
   box('lava', s * 3.6, 19, -11.5, 2, 6, 2)
   box('lamp', s * 3.6, 24, -11.5, 5, 5, 5)
  }

@@ -1,4 +1,4 @@
-import {sign} from './sides.mjs'
+import {sign} from '../_build/sides.mjs'
 import {cast,bossMotion} from './combat.mjs'
 import {cycle} from '../_motion/gaits.mjs'
 const zero=[0,0,0]
@@ -89,7 +89,7 @@ export function animate(p){
  death.portal=open([0,.25,.35,.5,.8,.9,.95],[0,0,.45,1,1,.5,0],-135)
  summon.portal=open([0,.1,.25,.8,.95,1.1,1.2],[0,.5,1,1,.8,.2,0],155)
  const clips={}
- for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,'hold_on_last_frame'],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,'hold_on_last_frame']]){
+ for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,'hold_on_last_frame'],['hit',hit,.5,'hold_on_last_frame'],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,'hold_on_last_frame']]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
  const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]

@@ -42,7 +42,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![starfin fly](previews/starfin-fly.gif) | ![starfin attack](previews/starfin-attack.gif) |
 
-| [Ranged](previews/starfin-ranged.gif) · 2.8 s · hold | [Hit](previews/starfin-hit.gif) · 0.5 s · once |
+| [Ranged](previews/starfin-ranged.gif) · 2.8 s · hold | [Hit](previews/starfin-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![starfin ranged](previews/starfin-ranged.gif) | ![starfin hit](previews/starfin-hit.gif) |
 

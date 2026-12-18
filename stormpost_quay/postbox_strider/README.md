@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![postbox_strider idle](previews/postbox_strider-idle.gif) | ![postbox_strider walk](previews/postbox_strider-walk.gif) |
 
-| [Deliver](previews/postbox_strider-deliver.gif) · 3.2 s · once | [Hit](previews/postbox_strider-hit.gif) · 0.4 s · once |
+| [Deliver](previews/postbox_strider-deliver.gif) · 3.2 s · hold | [Hit](previews/postbox_strider-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![postbox_strider deliver](previews/postbox_strider-deliver.gif) | ![postbox_strider hit](previews/postbox_strider-hit.gif) |
 

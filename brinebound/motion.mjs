@@ -4,7 +4,7 @@ const wave=x=>Math.sin(2*Math.PI*x)
 const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)))
 export function animate(p){
  const clips={}
- const add=(name,n,loop=false)=>{
+ const add=(name,n,loop='hold_on_last_frame')=>{
   const bones={}
   clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones}
   return (bone,f,channel='rotation')=>{

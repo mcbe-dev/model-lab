@@ -25,9 +25,9 @@
           "variable.half_span",
           2
         ],
-        "facing_camera_mode": "direction_x",
+        "facing_camera_mode": "lookat_direction",
         "direction": {
-          "mode": "custom_direction",
+          "mode": "custom",
           "custom_direction": [
             "variable.axis_x",
             0,

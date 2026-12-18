@@ -36,7 +36,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![coffer_crab idle](previews/coffer_crab-idle.gif) | ![coffer_crab walk](previews/coffer_crab-walk.gif) |
 
-| [Reveal](previews/coffer_crab-reveal.gif) · 1.6 s · once | [Hit](previews/coffer_crab-hit.gif) · 0.45 s · once |
+| [Reveal](previews/coffer_crab-reveal.gif) · 1.6 s · hold | [Hit](previews/coffer_crab-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![coffer_crab reveal](previews/coffer_crab-reveal.gif) | ![coffer_crab hit](previews/coffer_crab-hit.gif) |
 

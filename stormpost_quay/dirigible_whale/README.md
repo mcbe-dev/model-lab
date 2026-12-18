@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![dirigible_whale idle](previews/dirigible_whale-idle.gif) | ![dirigible_whale fly](previews/dirigible_whale-fly.gif) |
 
-| [Bellow](previews/dirigible_whale-bellow.gif) · 3.2 s · once | [Ram](previews/dirigible_whale-ram.gif) · 2.2 s · once |
+| [Bellow](previews/dirigible_whale-bellow.gif) · 3.2 s · hold | [Ram](previews/dirigible_whale-ram.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![dirigible_whale bellow](previews/dirigible_whale-bellow.gif) | ![dirigible_whale ram](previews/dirigible_whale-ram.gif) |
 
-| [Slap](previews/dirigible_whale-slap.gif) · 2.2 s · once | [Hit](previews/dirigible_whale-hit.gif) · 0.4 s · once |
+| [Slap](previews/dirigible_whale-slap.gif) · 2.2 s · hold | [Hit](previews/dirigible_whale-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![dirigible_whale slap](previews/dirigible_whale-slap.gif) | ![dirigible_whale hit](previews/dirigible_whale-hit.gif) |
 

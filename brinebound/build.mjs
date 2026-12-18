@@ -3,6 +3,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
+import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
@@ -33,6 +34,7 @@ function bundle(id,title,files,entries){
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
+ separateFaces(id,bones)
  const im=paint(p),groups=new Map()
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
@@ -75,9 +77,9 @@ for(const p of products){
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
  const hurt={hit:'q.hurt_time > 0'},done={idle:'q.all_animations_finished'}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],blend_transition:.15,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
-  walk:{animations:['walk'],blend_transition:.15,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
-  ritual:{animations:[p.action],blend_transition:.1,transitions:[hurt,done]},
+  idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
+  walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
+  ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[hurt,done]},
   hit:{animations:['hit'],transitions:[{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}

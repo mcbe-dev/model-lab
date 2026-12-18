@@ -46,7 +46,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![shardback attack](previews/shardback-attack.gif) | ![shardback ranged](previews/shardback-ranged.gif) |
 
-| [Hit](previews/shardback-hit.gif) · 0.5 s · once | [Death](previews/shardback-death.gif) · 2.4 s · hold |
+| [Hit](previews/shardback-hit.gif) · 0.5 s · hold | [Death](previews/shardback-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![shardback hit](previews/shardback-hit.gif) | ![shardback death](previews/shardback-death.gif) |
 

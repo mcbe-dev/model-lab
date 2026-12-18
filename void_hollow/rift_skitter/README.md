@@ -46,7 +46,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_skitter jump](previews/rift_skitter-jump.gif) | ![rift_skitter attack](previews/rift_skitter-attack.gif) |
 
-| [Ranged](previews/rift_skitter-ranged.gif) · 2.8 s · hold | [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once |
+| [Ranged](previews/rift_skitter-ranged.gif) · 2.8 s · hold | [Hit](previews/rift_skitter-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![rift_skitter ranged](previews/rift_skitter-ranged.gif) | ![rift_skitter hit](previews/rift_skitter-hit.gif) |
 

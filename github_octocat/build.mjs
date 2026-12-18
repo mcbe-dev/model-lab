@@ -1,3 +1,4 @@
+import {locomotion,cycle} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
@@ -164,6 +165,21 @@ motion('attack',1,false,(bone,i)=>{
 })
 motion('hit',.4,false,(bone,i)=>[[0],[.1,0,2,4,-18,0,i>=0?ring[i][0]*9:12],[.25,0,1,1,5,0,-4],[.4]])
 motion('death',.9,'hold_on_last_frame',()=>[[0],[.2,0,3,0,-12,0,15],[.5,0,0,0,0,80,55,.62],[.8,0,-5,0,0,170,110,.001],[.9,0,-5,0,0,170,110,.001]])
+for(const [type,length] of [['walk',.8],['run',.5]]){
+ const fast=type==='run'
+ motion(type,length,true,(bone,i)=>cycle(length,a=>{
+  const bob=(fast?1.25:.55)*(1-Math.cos(2*a))
+  if(i<0)return [0,bob,0,fast?9:2,bone==='head'?4*Math.sin(a):0,3*Math.cos(a)]
+  // Wave travels from the front pair to the back, alternating left and right.
+  const [x,z]=ring[i],phase=a+(x<0?Math.PI:0)-z*.56
+  const swing=Math.cos(phase),lift=Math.max(0,Math.sin(phase))
+  return [0,(fast?2.6:1.6)*lift,(fast?1.5:1)*swing,(fast?22:13)*swing,0,x*lift*5]
+ }).map(([t,v])=>[t,...v]))
+}
+motion('jump',.5,'hold_on_last_frame',(bone,i)=>{
+ const [x,z]=ring[i]??[0,0]
+ return [[0],[.1,0,0,0,i<0?-9:8*z,0,-4*x],[.25,0,i<0?.5:2,0,-13*z,0,12*x],[.5,0,i<0?0:1,0,i<0?8:-6*z,0,6*x]]
+})
 save('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 save(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,5,1],resolution:{width:128,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 const controller='controller.animation.modelling.'+id
@@ -173,6 +189,7 @@ for(const [key,transitions] of Object.entries({
  summon:[die,hurt,strike,done],idle:[die,hurt,strike],attack:[die,hurt,{idle:'query.all_animations_finished && !query.is_delayed_attacking'}],
  hit:[die,{idle:'query.all_animations_finished && query.hurt_time <= 0 && !query.is_delayed_attacking'}],death:[]
 }))states[key]={animations:[key],blend_transition:key==='summon'?0:.05,...(transitions.length?{transitions}:{})}
+Object.assign(states,locomotion(id,states.idle))
 save('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{[controller]:{initial_state:'summon',states}}})
 for(const pet of [true,false]){
  const key=id+(pet?'_pet':'_monster'),identifier='modelling:'+key

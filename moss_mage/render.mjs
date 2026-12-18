@@ -80,7 +80,13 @@ for(const [type,clip] of Object.entries({...clips,defense_cycle:{animation_lengt
   const cycle=type==='defense_cycle'
   const phase=cycle?['defense','defense_idle','defense_attack','defense_end'][Math.floor(f/40)]:type
   const pose=single(phase,(cycle?f%40:f)/20)
-  if(type==='walk')for(const name in pose)if(!name.startsWith('paw'))pose[name]=single('idle',f/20)[name]
+  if(['walk','run','jump','hit'].includes(type)){
+   const base=single('idle',f/20)
+   for(const name in pose){
+    for(const channel of ['position','rotation'])pose[name][channel]=pose[name][channel].map((x,i)=>x+base[name][channel][i])
+    pose[name].scale=base[name].scale
+   }
+  }
   frames.push(type.startsWith('defense')?render(448,448,pose,.12,.42,48,-1):type==='attack'?render(480,384,pose,.72,.23,58,4):render(400,400,pose,.38,.24,46,-3))
  }
  const palette=gifenc.quantize(Buffer.concat(frames.filter((_,i)=>i%5===0).map(f=>f.data)),240)

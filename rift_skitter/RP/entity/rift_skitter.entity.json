@@ -17,6 +17,9 @@
         "attack": "animation.modelling.rift_skitter.attack",
         "hit": "animation.modelling.rift_skitter.hit",
         "death": "animation.modelling.rift_skitter.death",
+        "walk": "animation.modelling.rift_skitter.walk",
+        "run": "animation.modelling.rift_skitter.run",
+        "jump": "animation.modelling.rift_skitter.jump",
         "state": "controller.animation.modelling.rift_skitter",
         "reaction": "controller.animation.modelling.rift_skitter.reaction"
       },

@@ -20,6 +20,7 @@
         "attack": "animation.modelling.void_watcher.attack",
         "hit": "animation.modelling.void_watcher.hit",
         "death": "animation.modelling.void_watcher.death",
+        "glide": "animation.modelling.void_watcher.glide",
         "state": "controller.animation.modelling.void_watcher",
         "flinch": "controller.animation.modelling.void_watcher.flinch"
       },

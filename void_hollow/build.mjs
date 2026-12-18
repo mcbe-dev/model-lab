@@ -1,3 +1,4 @@
+import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -75,7 +76,7 @@ for(const p of products){
   const ctl='controller.animation.modelling.'+id,attacking="q.property('modelling:attacking')"
   files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{
    [ctl]:{initial_state:'idle',states:{
-    idle:{animations:['idle'],blend_transition:.15,transitions:[{death:'!q.is_alive'},{attack:attacking}]},
+    ...locomotion(id,{animations:['idle'],transitions:[{death:'!q.is_alive'},{attack:attacking}]}),
     attack:{animations:['attack'],blend_transition:.18,transitions:[{death:'!q.is_alive'},{idle:'!'+attacking}]},
     death:{animations:['death']}
    }},

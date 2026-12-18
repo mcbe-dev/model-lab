@@ -39,6 +39,14 @@ The 8.4-second preview samples the exported controller with simulated inputs at 
 
 Death takes priority over hits and attacks. A hit interrupts the visual attack. The controller waits for the current attack signal to clear before returning to idle. The [delayed attack](https://learn.microsoft.com/en-gb/minecraft/creator/reference/content/entityreference/examples/entitygoals/minecraftbehavior_delayed_attack) schedules damage halfway through the second, at contact. The [client controller](RP/animation_controllers/github_octocat.json) uses [Molang queries](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions) for attack, hurt and life state. A visual interruption does not cancel server damage.
 
+## Movement
+
+The companion and monster share the same rig. A wave travels through alternating arms during each step. The run increases lift and leans the head forward. The tentacles spread in the air and settle into the current gait on landing. Combat and death take priority over movement.
+
+| Walk | Run | Jump |
+| --- | --- | --- |
+| ![Walk](previews/github_octocat-walk.gif) | ![Run](previews/github_octocat-run.gif) | ![Jump](previews/github_octocat-jump.gif) |
+
 ## Views
 
 | Front | Back | Left |

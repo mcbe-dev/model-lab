@@ -1,3 +1,4 @@
+import {locomotion,cycle} from '../motion/gaits.mjs'
 import {animateWard,wardPivotY} from './wards.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -139,13 +140,52 @@ legs.forEach((b,i)=>walk(b,'position',Array.from({length:9},(_,k)=>{
  return [k/10,[0,Math.max(0,Math.sin(a)),1.2*Math.cos(a)]]
 })))
 aliases.walk=clips.at(-1).name
+function extra(key,length,loop){
+ const put=clip(key,length,loop)
+ aliases[key]=clips.at(-1).name
+ return put
+}
+const run=extra('run',.5,true),jump=extra('jump',.5,'hold_on_last_frame')
+legs.forEach((b,i)=>{
+ const sign=i===1||i===2?-1:1,front=i%2===0
+ run(b,'position',cycle(.5,a=>[0,2*Math.max(0,sign*Math.sin(a)),1.45*sign*Math.cos(a)]))
+ jump(b,'position',[[0,zero],[.1,[0,front?1:0,0]],[.25,[0,2,front?-1:1]],[.5,[0,.6,0]]])
+ jump(b,'rotation',[[0,zero],[.25,[front?16:-16,0,0]],[.5,[5,0,0]]])
+})
+const hit=extra('hit',.4,false),death=extra('death',.95,'hold_on_last_frame')
+for(const b of ['hat','mask','coat','orb']){
+ const delay=b==='hat'||b==='orb'?.05:0
+ run(b,'position',cycle(.5,a=>[0,.85*Math.sin(a-delay*6)**2,0]))
+ jump(b,'rotation',[[0,zero],[.15,[-7,0,0]],[.5,[5,0,0]]])
+ hit(b,'position',[[0,zero],[.1+delay,[0,.6,1.5]],[.3,[0,0,-.25]],[.4,zero]])
+ hit(b,'rotation',[[0,zero],[.1+delay,[-8,0,6]],[.4,zero]])
+}
+for(const {name:b,pivot} of bones){
+ const effect=/^(bolt|heal|ward)/.test(b)
+ death(b,'scale',effect?[[0,zero],[.95,zero]]:[[0,uniform(1)],[.35,uniform(.9)],[.85,zero],[.95,zero]])
+ if(effect)continue
+ death(b,'position',[[0,zero],[.15,[0,1,0]],[.85,[0,-pivot[1]*.75,0]]])
+ death(b,'rotation',[[0,zero],[.35,[6,12,-12]],[.85,[20,80,35]]])
+}
+for(const state of Object.values(states))state.transitions.unshift({death:'!q.is_alive'})
+states.death={animations:['death']}
+const movement=locomotion(id,{transitions:[{stop:'!q.is_alive'}]})
+movement.stop={}
+const reaction={
+ ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
+ hurt:{animations:['hit'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+}
 json('RP/models/entity/moss_mage.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:96,visible_bounds_width:6,visible_bounds_height:3,visible_bounds_offset:[0,1,-.75]},bones}]})
 json('RP/animations/moss_mage.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,3,1],resolution:{width:128,height:96},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
-json('RP/animation_controllers/moss_mage.json',{format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states}}})
+json('RP/animation_controllers/moss_mage.json',{format_version:'1.10.0',animation_controllers:{
+ [ctl]:{initial_state:'idle',states},
+ [ctl+'.movement']:{initial_state:'idle',states:movement},
+ [ctl+'.reaction']:{initial_state:'ready',states:reaction}
+}})
 json('RP/entity/moss_mage.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
  identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
- animations:{...aliases,state:ctl},scripts:{animate:['state',{walk:'q.modified_move_speed > 0.01'}]},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#463478',overlay_color:'#fbd43a'}
+ animations:{...aliases,state:ctl,movement:ctl+'.movement',reaction:ctl+'.reaction'},scripts:{animate:['state','movement','reaction']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#463478',overlay_color:'#fbd43a'}
 }}})
 json('BP/entities/moss_mage.json',{format_version:'1.21.90','minecraft:entity':{
  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:spell':{type:'int',range:[0,spells.length-1],default:0,client_sync:true}}},

@@ -11,12 +11,14 @@ Each product directory contains the current source files, behavior and resource 
 | [Rift Cluster](rift_cluster/) | A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds. |
 | [Duskcap](duskcap/) | A lantern fungus with a violet spotted cap, glowing gills and two young fruiting bodies. Its light attracts Gloom Moths in the folklore of the Hollow. |
 | [Eye Reliquary](eye_reliquary/) | A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch. |
-| [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with five animations and a branch-and-merge attack. |
+| [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Void Watcher](void_watcher/) | Floating eye with four satellites, a looping hover, charged shot, hit reaction and death sequence. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |
 
 Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README, including a GIF for flipbooks and moving animations.
+
+See the [movement gallery and controller checks](motion/) for all six animated rigs.
 
 ## Production skills
 

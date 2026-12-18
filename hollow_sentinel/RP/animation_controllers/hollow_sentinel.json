@@ -8,15 +8,61 @@
           "animations": [
             "idle"
           ],
-          "blend_transition": 0.15,
           "transitions": [
             {
               "death": "!q.is_alive"
             },
             {
               "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
             }
-          ]
+          ],
+          "blend_transition": 0.1
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            },
+            {
+              "walk": "query.ground_speed < 3.2"
+            }
+          ],
+          "blend_transition": 0.1
         },
         "attack": {
           "animations": [

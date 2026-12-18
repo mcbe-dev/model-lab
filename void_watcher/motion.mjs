@@ -1,9 +1,15 @@
-export const durations={idle:4,attack:2.8,hit:.6,death:.95}
+import {cycle} from '../motion/gaits.mjs'
+export const durations={idle:4,glide:1.6,attack:2.8,hit:.6,death:.95}
 export function animate(clip,moons){
  const idle=clip('idle',4,true),attack=clip('attack',durations.attack,false)
  const hit=clip('hit',durations.hit,false),death=clip('death',durations.death,'hold_on_last_frame')
  const wave=fn=>Array.from({length:17},(_,i)=>[i/4,fn(Math.PI*i/8)])
  const zero=[0,0,0],scale=(fn,b,keys)=>fn(b,'scale',keys.map(([t,k])=>[t,[k,k,k]]))
+ const glide=clip('glide',durations.glide,true)
+ const stream=fn=>cycle(durations.glide,fn)
+ glide('core','position',stream(t=>[0,.8*Math.sin(t),-1]))
+ glide('core','rotation',stream(t=>[10+3*Math.cos(t),0,4*Math.sin(t)]))
+ scale(glide,'bolt',[[0,0],[durations.glide,0]])
  idle('core','position',wave(t=>[0,1.3*Math.sin(2*t),0]))
  idle('core','rotation',wave(t=>[3*Math.sin(2*t),6*Math.sin(t),2*Math.sin(t*2)]))
  attack('core','position',[[0,zero],[.25,[0,-.6,1]],[.45,[0,-1,2]],[1.3,[0,-1.3,3]],[1.75,[0,-1,3]],[1.9,[0,-.3,1]],[1.95,[0,.6,-2]],[2.05,[0,1,4]],[2.15,[0,.9,3.5]],[2.35,[0,.5,1]],[2.55,[0,-.3,-.5]],[2.8,zero]])
@@ -16,6 +22,8 @@ export function animate(clip,moons){
  scale(death,'core',[[0,1],[.2,1.08],[.4,.72],[.5,.85],[.65,.36],[.8,0]])
  for(const [i,[x,y,z]] of moons.entries()){
   const b='satellite_'+i,s=Math.sign(x),h=Math.sign(y)
+  glide(b,'position',stream(t=>[s*(2+1.4*Math.cos(t+i)),h*1.5+Math.sin(t+i),6-z*.55+2*Math.sin(t+i)]))
+  glide(b,'rotation',stream(t=>[14*Math.sin(t+i),s*23,h*16*Math.cos(t+i)]))
   const drift=wave(t=>{
    const a=.24*Math.sin(t),r=1+.045*Math.sin(2*t+i)
    return [r*(x*Math.cos(a)-y*Math.sin(a))-x,r*(x*Math.sin(a)+y*Math.cos(a))-y+1.25*Math.sin(t*2+i),5*Math.sin(t+i*1.57)]

@@ -125,4 +125,4 @@ for(const [a,b] of [['defense','defense_idle'],['defense_idle','defense_attack']
 }
 for(const name of ['ward0','ward1','ward2'])assert.equal(single('defense_end',.8)[name].scale[0],0)
 if(process.argv.includes('--sample'))fs.writeFileSync('../bridge/mage-wards.png',PNG.sync.write(strip))
-console.log('Validated pack, 9 GIFs, ward spacing, transitions, target loss and spell timing')
+console.log('Validated pack, '+(Object.keys(clips).length+1)+' GIFs, ward spacing, transitions, target loss and spell timing')

@@ -32,7 +32,7 @@ for(const bone of g.bones)for(const [index,cube] of bone.cubes.entries()){
  assert(u>=0&&v>=0&&u+2*(w+d)<=64&&v+d+h<=64)
 }
 const sheet=new PNG({width:960,height:960})
-for(const type of ['idle','attack','hit','death','sequence']){
+for(const type of ['idle','attack','hit','death','glide','sequence']){
  const clip=type==='sequence'?{animation_length:duration,bones:{}}:clips[client.animations[type]],edit=m.animations.find(a=>a.name===client.animations[type])
  if(type!=='sequence'){
   assert(edit)
@@ -72,7 +72,7 @@ console.log('PASS',g.bones.length,'bones, embedded texture, UVs, animation chann
 
 // Check pose continuity from both sides of each controller switch.
 const states=ctl.states
-assert.deepEqual(states.idle.transitions.map(Object.keys),[['death'],['attack']])
+assert.deepEqual(states.idle.transitions.map(Object.keys),[['death'],['attack'],['glide']])
 assert.deepEqual(states.attack.transitions.map(Object.keys),[['death'],['idle']])
 assert(!states.death.transitions)
 assert.equal(clips[client.animations.death].loop,'hold_on_last_frame')

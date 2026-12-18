@@ -38,7 +38,7 @@ export function simulate(ticks,inputs){
  let key=controllers[aliases.motion].initial_state,start=0
  const events=[[0,key]]
  for(let tick=1;tick<ticks;tick++){
- const vars={'query.is_alive':1,'query.is_delayed_attacking':0,'query.hurt_time':0,'query.all_animations_finished':Number(clips[key].loop!==true&&tick-start>=clips[key].animation_length*20),...inputs(tick)}
+ const vars={'query.is_on_ground':1,'query.is_in_water':0,'query.ground_speed':0,'query.is_alive':1,'query.is_delayed_attacking':0,'query.hurt_time':0,'query.all_animations_finished':Number(clips[key].loop!==true&&tick-start>=clips[key].animation_length*20),...inputs(tick)}
  for(const transition of states[key].transitions??[]){
  const [[dest,expr]]=Object.entries(transition)
  if(parser.parse(expr,vars)){

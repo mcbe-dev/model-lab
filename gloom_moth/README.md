@@ -18,7 +18,13 @@ The wings lift, fold into a narrow dive and flare on recovery.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Gloom Moth hit](previews/gloom_moth-hit.gif) | ![Gloom Moth death](previews/gloom_moth-death.gif) |
 
-Open the project in Blockbench and select Animate to inspect the four clips. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+## Movement
+
+The wings beat faster in flight and the tails follow with a delay.
+
+![Gloom Moth fly](previews/gloom_moth-fly.gif)
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

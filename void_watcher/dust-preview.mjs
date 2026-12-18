@@ -14,7 +14,7 @@ function emissions(type){
   for(const [key,fx] of Object.entries(clips[name].particle_effects)){
    const at=start+Number(key)
    if(at>=end)continue
-   const pose=at<0?frame('idle',at+4).core:frame(type,at).core
+   const pose=at<0?frame(name,Number(key)).core:frame(type,at).core
    const [a,b,c]=pose.rotation.map(v=>v*Math.PI/180)
    const {sin,cos}=Math
    let [x,y,z]=locators[fx.locator].map((n,i)=>(n-(i===1?18:0))*pose.scale[0])
@@ -29,7 +29,8 @@ function emissions(type){
   route.forEach(([at,name],i)=>add(name,at,route[i+1]?.[0]))
   hits.forEach(at=>add('hit',at))
  }else add(type,0)
- if(['idle','sequence','attack','hit','death'].includes(type))add('idle',-4,0)
+ if(type==='glide')add(type,-clips[type].animation_length,0)
+ else add('idle',-4,0)
  batches.set(type,events)
  return events
 }

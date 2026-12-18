@@ -38,7 +38,9 @@ for(const {id} of products){
  const ctl=load('animation_controllers').animation_controllers[client.animations.state]
  assert(ctl.states[ctl.initial_state])
  const atlas=PNG.sync.read(Buffer.from(bb.textures[0].source.split(',')[1],'base64'))
- assert(fs.readFileSync(id+'/RP/'+client.textures.default+'.png').equals(emissive(atlas)))
+ const texture=PNG.sync.read(fs.readFileSync(id+'/RP/'+client.textures.default+'.png'))
+ assert.deepEqual([texture.width,texture.height],[atlas.width,atlas.height])
+ assert(texture.data.equals(PNG.sync.read(emissive(atlas)).data))
  assert.equal(atlas.width,geo.description.texture_width)
  assert.equal(atlas.height,geo.description.texture_height)
  const used=new Set(),names=new Set(),groups=new Map()

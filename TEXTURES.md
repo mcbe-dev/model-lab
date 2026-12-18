@@ -61,6 +61,10 @@ The [Blockbench style guide](https://blockbench.net/wiki/guides/minecraft-style-
 
 For Vibrant Visuals or RTX, verify support in the target rendering mode. Place a matching `.texture_set.json` beside the color PNG and specify `color` and the optional maps. Choose either `normal` or `heightmap`. MER stores metalness in red, emission in green and roughness in blue. MERS adds subsurface scattering in alpha for Vibrant Visuals. Use one of MER or MERS at a time. Preserve readability in the default mode and compare emission and gloss across modes. Tide Lantern uses no additional maps.
 
+## Lossless PNG compression
+
+After rebuilding assets, run `npm ci --prefix etc/github_octocat` to install the PNG and ZIP libraries. Put oxipng on PATH (tested with 9.1.2) and run `node optimize-png.mjs` from the repository root. Stage new assets first so Git lists them. The script checks decoded RGBA pixels before replacing smaller PNGs, including textures embedded in Blockbench projects and Bedrock add-ons. It skips GIFs. Verify the results with `node check-textures.mjs` and the affected pack tests.
+
 ## Sources
 
 [Textures, atlases and pixel art](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/textures-and-atlases.mdx), [Material alpha behavior](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/materials-and-shaders.mdx) and [Vibrant Visuals and RTX](https://github.com/mcbe-dev/wiki/blob/main/docs/rendering/vibrant-visuals-and-rtx.mdx).

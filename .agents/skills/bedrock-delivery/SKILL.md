@@ -13,7 +13,7 @@ Use bb_status to check the editor connection and bb_list to inventory saved proj
 
 - Reopen the saved project. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
 - Parse JSON and check manifest dependencies, namespace IDs, geometry identifiers, asset path case, atlas keys, controller aliases, bones and locators. Check the full motion envelope. Look for accidental UV overlaps, inverted lettering, unpainted underside faces and alpha fringes.
-- For Tide Lantern run `node etc/tide_lantern/check.mjs` and `node etc/tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and the sample's PNG encoding. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
+- For Tide Lantern run `node etc/tide_lantern/check.mjs` and `node etc/tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and uses pngjs from etc/github_octocat. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
 
 ## Compose the gallery
 

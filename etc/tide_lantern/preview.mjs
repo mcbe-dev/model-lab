@@ -1,6 +1,8 @@
 process.chdir(import.meta.dirname)
 import fs from 'node:fs'
 import z from 'node:zlib'
+import {createRequire} from 'node:module'
+const {PNG}=createRequire(new URL('../github_octocat/package.json',import.meta.url))('pngjs')
 fs.mkdirSync('previews',{recursive:true})
 const int=n=>{let b=Buffer.alloc(4);b.writeUInt32BE(n);return b}
 function chunk(k,b){let c=Buffer.concat([Buffer.from(k),b]);return Buffer.concat([int(b.length),c,int(z.crc32(c))])}
@@ -13,10 +15,8 @@ function paint(name,w,h,f){
  fs.writeFileSync('previews/'+name+'.png',Buffer.concat([Buffer.from('89504e470d0a1a0a','hex'),chunk('IHDR',Buffer.concat([int(w),int(h),Buffer.from([8,2,0,0,0])])),chunk('IDAT',z.deflateSync(buf)),chunk('IEND',Buffer.alloc(0))]))
 }
 function texture(dir){
- const b=fs.readFileSync('RP/textures/'+dir+'/tide.png'),n=b.readUInt32BE(16)
- const data=z.inflateSync(b.subarray(41,41+b.readUInt32BE(33)))
- for(let j=0;j<n;j++)if(data[j*(4*n+1)])throw Error('Expected unfiltered PNG')
- return (x,y)=>{let i=1+Math.floor(y)*(4*n+1)+4*Math.floor(x);return data[i+3]?[...data.subarray(i,i+3)]:null}
+ const {width,data}=PNG.sync.read(fs.readFileSync('RP/textures/'+dir+'/tide.png'))
+ return (x,y)=>{const i=4*(Math.floor(y)*width+Math.floor(x));return data[i+3]?[...data.subarray(i,i+3)]:null}
 }
 const tex=texture('entity'),icon=texture('items')
 paint('tide-uv',768,456,(x,y)=>tex(x/12,y/12)??((x>>4^y>>4)&1?[43,49,62]:[36,42,54]))

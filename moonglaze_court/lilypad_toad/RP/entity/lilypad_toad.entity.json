@@ -7,7 +7,11 @@
         "default": "geometry.modelling.lilypad_toad"
       },
       "textures": {
-        "default": "textures/entity/lilypad_toad"
+        "default": "textures/entity/lilypad_toad",
+        "dim1": "textures/entity/lilypad_toad_dim1",
+        "dim2": "textures/entity/lilypad_toad_dim2",
+        "dim3": "textures/entity/lilypad_toad_dim3",
+        "dim4": "textures/entity/lilypad_toad_dim4"
       },
       "materials": {
         "default": "entity_emissive_alpha"
@@ -21,6 +25,12 @@
         "state": "controller.animation.modelling.lilypad_toad"
       },
       "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state"
         ]

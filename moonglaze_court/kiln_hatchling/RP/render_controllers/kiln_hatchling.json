@@ -8,8 +8,19 @@
           "*": "Material.default"
         }
       ],
+      "arrays": {
+        "textures": {
+          "Array.glow": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2",
+            "Texture.dim3",
+            "Texture.dim4"
+          ]
+        }
+      },
       "textures": [
-        "Texture.default"
+        "Array.glow[math.min(4.0, math.floor(v.court_fade / 0.2))]"
       ]
     }
   }

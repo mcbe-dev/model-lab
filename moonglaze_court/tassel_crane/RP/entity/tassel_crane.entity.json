@@ -7,7 +7,11 @@
         "default": "geometry.modelling.tassel_crane"
       },
       "textures": {
-        "default": "textures/entity/tassel_crane"
+        "default": "textures/entity/tassel_crane",
+        "dim1": "textures/entity/tassel_crane_dim1",
+        "dim2": "textures/entity/tassel_crane_dim2",
+        "dim3": "textures/entity/tassel_crane_dim3",
+        "dim4": "textures/entity/tassel_crane_dim4"
       },
       "materials": {
         "default": "entity_emissive_alpha"
@@ -21,6 +25,12 @@
         "state": "controller.animation.modelling.tassel_crane"
       },
       "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
         "animate": [
           "state"
         ]

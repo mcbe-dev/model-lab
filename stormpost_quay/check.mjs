@@ -7,6 +7,7 @@ import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {travel} from './motion.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -90,6 +91,15 @@ function checkStates(id, client, server, controller, clips) {
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }
+function checkGait(name, bones, poses) {
+ const feet = bones.filter(b => /^(leg|foot)_/.test(b.name) && !bones.some(c => c.parent === b.name))
+ for (const {name: foot} of feet) {
+  const steps = poses.map(pose => bounds(vertices(bones, pose, b => b.name === foot))).map(({low, high}) => ({height: low[1], z: (low[2] + high[2]) / 2}))
+  const heights = steps.map(s => s.height), middle = (Math.min(...heights) + Math.max(...heights)) / 2
+  const push = steps.slice(1).reduce((sum, {height, z}, i) => (height + steps[i].height) / 2 < middle ? sum + z - steps[i].z : sum, 0)
+  assert(push > 0, name + ' ' + foot + ' slides forward by ' + (-push).toFixed(1))
+ }
+}
 function checkMotion({id, bones}, clips, view) {
  const names = new Set(bones.map(b => b.name))
  const reach = view.visible_bounds_width * 8
@@ -107,6 +117,7 @@ function checkMotion({id, bones}, clips, view) {
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))
+  if (name.endsWith('.' + travel(id))) checkGait(name, bones, Array.from({length: 41}, (_, i) => poseAt(bones, clip, clip.animation_length * i / 40)))
   for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
    assert(growth < 2, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
   }

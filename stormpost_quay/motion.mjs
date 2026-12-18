@@ -268,11 +268,12 @@ const corgi = {
   p.turn('scarf', 3 * wave(u, .2))
  },
  run(p, u) {
-  p.move('heart', 0, 1 + 2 * lift(u, .25))
-  p.turn('heart', 5 * wave(u, .1))
+  p.move('heart', 0, 1 + .8 * lift(u, .25))
+  p.turn('heart', 3 * wave(u, .1))
   for (const {bone, e} of quad) {
-   p.turn(bone, 26 * wave(u, e > 0 ? .05 : .5))
-   p.move(bone, 0, .6)
+   const delay = e > 0 ? .05 : .5
+   p.turn(bone, 26 * wave(u, delay))
+   p.move(bone, 0, .2 + (e > 0 ? 1.1 : 2.4) * lift(u, delay))
   }
   p.turn('head', -5 * wave(u, .15))
   p.turn('jaw', -8)

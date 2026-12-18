@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Escapement Crab BP",
+    "description": "Meridian Vault • Escapement Crab",
+    "uuid": "5327d285-14b8-40d7-84b2-1152234a83bb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "131b3122-0202-4d39-8a4a-9750d5228e4a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a3bd9887-ebfb-4161-81e3-c7dbeda790bd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

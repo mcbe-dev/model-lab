@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Equinox Ray RP",
+    "description": "Meridian Vault • Equinox Ray",
+    "uuid": "7f35a2b0-34cb-4c39-80c1-84c40b45b466",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "98061e5c-72a6-4328-8731-25d340730529",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

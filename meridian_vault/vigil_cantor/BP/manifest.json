@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Vigil Cantor BP",
+    "description": "Meridian Vault • Vigil Cantor",
+    "uuid": "da542309-c756-4329-8ddf-6efff67c3e7b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7f957cdd-e574-4270-8f7f-b707651e25d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "43ff4e9b-1da5-4172-8619-34213f745ff0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

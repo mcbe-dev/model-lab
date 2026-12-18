@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Solstice Hart RP",
+    "description": "Meridian Vault • Solstice Hart",
+    "uuid": "b5617749-3578-42a2-87b0-8f7bc6ab3cc6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "32913bb5-50db-48bf-810f-81c1bd4d1464",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

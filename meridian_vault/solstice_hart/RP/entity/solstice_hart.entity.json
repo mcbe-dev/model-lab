@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:solstice_hart",
+      "geometry": {
+        "default": "geometry.modelling.solstice_hart"
+      },
+      "textures": {
+        "default": "textures/entity/solstice_hart"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.solstice_hart.idle",
+        "walk": "animation.modelling.solstice_hart.walk",
+        "bow": "animation.modelling.solstice_hart.bow",
+        "hit": "animation.modelling.solstice_hart.hit",
+        "state": "controller.animation.modelling.solstice_hart"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.solstice_hart"
+      ],
+      "spawn_egg": {
+        "base_color": "#eadcb9",
+        "overlay_color": "#d35e43"
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:escapement_crab",
+      "geometry": {
+        "default": "geometry.modelling.escapement_crab"
+      },
+      "textures": {
+        "default": "textures/entity/escapement_crab"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.escapement_crab.idle",
+        "walk": "animation.modelling.escapement_crab.walk",
+        "pinch": "animation.modelling.escapement_crab.pinch",
+        "hit": "animation.modelling.escapement_crab.hit",
+        "state": "controller.animation.modelling.escapement_crab"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "initialize": [
+          "v.phase = 0.0;",
+          "v.rate = 37.5;"
+        ],
+        "pre_animation": [
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.escapement_crab"
+      ],
+      "spawn_egg": {
+        "base_color": "#8e5739",
+        "overlay_color": "#ffe494"
+      }
+    }
+  }
+}

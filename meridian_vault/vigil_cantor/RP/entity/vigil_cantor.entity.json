@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:vigil_cantor",
+      "geometry": {
+        "default": "geometry.modelling.vigil_cantor"
+      },
+      "textures": {
+        "default": "textures/entity/vigil_cantor"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.vigil_cantor.idle",
+        "walk": "animation.modelling.vigil_cantor.walk",
+        "chime": "animation.modelling.vigil_cantor.chime",
+        "hit": "animation.modelling.vigil_cantor.hit",
+        "state": "controller.animation.modelling.vigil_cantor",
+        "fire": "controller.animation.modelling.vigil_cantor.fire"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "fire"
+        ],
+        "initialize": [
+          "v.phase = 0.0;",
+          "v.rate = 37.5;"
+        ],
+        "pre_animation": [
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.vigil_cantor"
+      ],
+      "spawn_egg": {
+        "base_color": "#142536",
+        "overlay_color": "#0cbfc7"
+      },
+      "particle_effects": {
+        "vault_wick": "modelling:vault_wick",
+        "vault_ember": "modelling:vault_ember"
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {products} from './products.mjs'
 import { gallery as clipGallery } from './motion/catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -32,6 +33,23 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
   if (file.endsWith('/README.md') && !file.startsWith('.')) {
     const folder = path.posix.dirname(file)
     const id = path.posix.basename(folder)
+    const members = products.filter(dir => path.posix.dirname(dir) === folder)
+    if (members.length) {
+      const heading = '| Name | Static image | Full animation GIF |'
+      const start = source.indexOf(heading)
+      assert(start > 0 && source.slice(0,start).includes('!['), file + ' needs a concept image and product table')
+      const rows = source.slice(start).split('\n\n')[0].split('\n').slice(2)
+      assert.equal(rows.length, members.length, file)
+      for (const dir of members) {
+        const name = path.posix.basename(dir)
+        const row = rows.find(line => line.includes('](' + name + '/)'))
+        assert(row, 'Missing collection member ' + name)
+        const stem = name + '/previews/' + name
+        const still = stem + '-3d.png', reel = stem + '-all.gif'
+        const images = [...row.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1])
+        assert.deepEqual(images, [still, tracked.has(folder + '/' + reel) ? reel : still], name)
+      }
+    }
     const animations = new Set()
     const read = f => JSON.parse(fs.readFileSync(f, 'utf8'))
     for (const f of files.filter(f => f.startsWith(folder + '/RP/animations/') && f.endsWith('.json'))) {

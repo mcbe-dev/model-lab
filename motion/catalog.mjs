@@ -4,6 +4,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=path.resolve(import.meta.dirname,'..')
+export function collectionTable(members){
+ const lines=['| Name | Static image | Full animation GIF |','| --- | :---: | :---: |']
+ for(const {id,title} of members){
+  const dir=productPath(id)
+  const stem=id+'/previews/'+id
+  const still=stem+'-3d.png'
+  const animated=fs.existsSync(path.join(root,dir,'previews',id+'-all.gif'))
+  const motion=animated?stem+'-all.gif':still
+  lines.push('| ['+title+']('+id+'/) | !['+title+']('+still+') | !['+title+(animated?' full animation':'')+']('+motion+') |')
+ }
+ return lines.join('\n')
+}
 export function gallery(id,prefix=''){
  const project=JSON.parse(fs.readFileSync(path.join(root,productPath(id),id+'.bbmodel')))
  const clips=project.animations.map(a=>({...a,key:a.name.split('.').pop()}))
@@ -21,6 +33,7 @@ export function gallery(id,prefix=''){
   if(pair.length===1)rows.push(pair[0].join('\n\n'))
   else rows.push('| '+pair.map(c=>c[0]).join(' | ')+' |\n|:---:|:---:|\n| '+pair.map(c=>c[1]).join(' | ')+' |')
  }
+ if(prefix)return rows.join('\n\n')
  return ['<!-- clips:start -->','## Animation gallery · '+clips.length+' clips',
   '### All animations · '+reel.frames/20+' s',
   '!['+id+' full animation reel]('+prefix+'previews/'+id+'-all.gif)',

@@ -1,4 +1,4 @@
-import {gallery} from '../motion/catalog.mjs'
+import {gallery,collectionTable} from '../motion/catalog.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
 process.chdir(import.meta.dirname)
@@ -34,6 +34,7 @@ const text=['# Void Hollow','A floating basalt garden beneath the Void Watcher. 
  '![The garden with the Void Watcher above the shrine](previews/void_hollow.png)',
  '**[Download the seven-product add-on](void_hollow.mcaddon)** · [Void Watcher](void_watcher/) · [Repository](../README.md)',
  'This add-on contains four creatures and three blocks. Use the collection on its own to avoid duplicate identifiers from standalone packs. The island, stars and accent lighting are gallery scenery.',
+ '## Entities and blocks',collectionTable(members),
  '## Void Watcher arrival','![The core rises before the satellites emerge](void_watcher/previews/void_watcher-summon.gif)',
  '## Field guide','![Three creatures and three decorations](previews/lineup.png)',
  '| Product | Type | Field notes |\n| --- | --- | --- |\n'+links,
@@ -42,7 +43,7 @@ const text=['# Void Hollow','A floating basalt garden beneath the Void Watcher. 
  '## Attack studies','![Bite, dive and twin slam](previews/attacks.gif)',
  'Each creature has summon, idle, attack, hit and death clips plus movement specific to its rig. The individual galleries include every animation, all six views and the editable project. Attacks play on command. The collection does not implement combat AI, damage from attacks or natural world generation.',
  '## Creature animations',
- ...members.filter(p=>p.mob).map(p=>'<details>\n<summary>'+p.title+'</summary>\n\n'+gallery(p.id,p.id+'/').replace('## Animation gallery','### Animation gallery')+'\n\n</details>'),
+ ...members.filter(p=>p.mob).map(p=>'<details>\n<summary>'+p.title+'</summary>\n\n'+gallery(p.id,p.id+'/')+'\n\n</details>'),
  '## Set up a test world',
  'Import the combined add-on and enable its behavior pack and resource pack. Use a separate world for individual packs to avoid duplicate identifiers. Enable commands and run these lines separately in an open area.',
  commands(['/summon modelling:void_watcher ~ ~ ~9','/summon modelling:rift_skitter ~-3 ~ ~5','/summon modelling:gloom_moth ~ ~ ~6','/summon modelling:hollow_sentinel ~3 ~ ~5','/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack',...products.slice(3).map(p=>'/give @s modelling:'+p.id)]),

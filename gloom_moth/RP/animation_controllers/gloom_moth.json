@@ -2,8 +2,24 @@
   "format_version": "1.10.0",
   "animation_controllers": {
     "controller.animation.modelling.gloom_moth": {
-      "initial_state": "idle",
+      "initial_state": "summon",
       "states": {
+        "summon": {
+          "animations": [
+            "summon"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
         "idle": {
           "animations": [
             "idle"

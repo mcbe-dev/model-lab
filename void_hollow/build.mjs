@@ -1,3 +1,4 @@
+import {inserts,insertTracks} from '../void_watcher/fracture.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -41,6 +42,19 @@ const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
  separateFaces(p)
+ if(mob){
+  bones.push(...inserts(bones,(b,c)=>{
+   if(c.paint==='eye')return {}
+   if(c.paint==='wingeye')return {sides:[-1,1]}
+   if(c.paint==='sigil')return {sides:[id==='rift_skitter'?1:-1],pad:0}
+  }))
+  const cubes=[{origin:[-12,0,-12],size:[24,1,24],paint:'portal'}]
+  for(let i=0;i<12;i++){
+   const a=i*Math.PI/6,r=i%2?10:8
+   cubes.push({origin:[Math.cos(a)*r-.5,1+i*7%5,Math.sin(a)*r-.5],size:[1,1,1],paint:'spark'})
+  }
+  bones.push({name:'portal',pivot:[0,0,0],cubes})
+ }
  const im=paint(p),png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
@@ -61,6 +75,7 @@ for(const p of products){
  if(mob){
   const clips=animate(p),aliases={}
   for(const [name,clip] of Object.entries(clips)){
+   insertTracks(bones,name.split('.').at(-1),clip.animation_length,clip.bones)
    aliases[name.split('.').at(-1)]=name
    const animators={}
    for(const [bone,tracks] of Object.entries(clip.bones)){
@@ -75,7 +90,8 @@ for(const p of products){
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
   const ctl='controller.animation.modelling.'+id,attacking="q.property('modelling:attacking')"
   files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{
-   [ctl]:{initial_state:'idle',states:{
+   [ctl]:{initial_state:'summon',states:{
+    summon:{animations:['summon'],transitions:[{death:'!q.is_alive'},{attack:attacking},{idle:'q.all_animations_finished'}]},
     ...locomotion(id,{animations:['idle'],transitions:[{death:'!q.is_alive'},{attack:attacking}]}),
     attack:{animations:['attack'],blend_transition:.18,transitions:[{death:'!q.is_alive'},{idle:'!'+attacking}]},
     death:{animations:['death']}

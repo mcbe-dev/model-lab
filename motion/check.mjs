@@ -27,6 +27,45 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    }
   }
  }
+ const broken=project.outliner.filter(b=>b.name.startsWith('spent_'))
+ if(!cat&&!mage)assert(broken.length>0)
+ for(const {name} of broken){
+  const normal=name.replace(/^spent_(front|back)_/,'')
+  const flash=name.replace(/^spent_/,'flash_')
+  for(const [clipName,{bones}] of Object.entries(clips)){
+   if(!clipName.endsWith('.death')){
+    assert.deepEqual(bones[name],bones[normal])
+    assert.deepEqual(bones[flash],bones[normal])
+    continue
+   }
+   const sign=name.includes('_front_')?-1:1
+   const z=(bone,t)=>sign*bones[bone].position[t][2]
+   assert(z(flash,'0.20')>z(name,'0.20'))
+   for(const t of ['0.35','0.60','0.95'])assert(z(name,t)>z(flash,t))
+  }
+ }
+ const primary=controllers['controller.animation.modelling.'+id]
+ const portal=project.outliner.some(b=>b.name==='portal')
+ if(portal)assert.equal(primary.initial_state,'summon')
+ const death=clips['animation.modelling.'+id+'.death']
+ for(const [name,channels] of Object.entries(death.bones)){
+  if(name==='portal'||/^(ward|heal|bolt|branch|main|merge|root_node|fork|stem|tip_node|crate|lid)/.test(name))continue
+  for(const scale of Object.values(channels.scale??{}))assert.deepEqual(scale,[1,1,1],id+' '+name)
+ }
+ if(portal){
+  const summon=clips['animation.modelling.'+id+'.summon']
+  for(const clip of [summon,death]){
+   const scales=Object.values(clip.bones.portal.scale)
+   assert.deepEqual(scales[0],[0,0,0])
+   assert.deepEqual(scales.at(-1),[0,0,0])
+   assert(scales.some(v=>v[0]>1))
+   for(const [bone,data] of Object.entries(clip.bones))if(bone!=='portal')assert(!data.scale)
+  }
+  for(const [bone,data] of Object.entries(summon.bones))if(!/^(portal|flash_|spent_)/.test(bone)){
+   assert.deepEqual(Object.values(data.position).at(-1),[0,0,0])
+   assert.deepEqual(Object.values(data.position)[0],Object.values(death.bones[bone].position).at(-1))
+  }
+ }
  const next=(key,speed,values={})=>{
   const vars={'query.is_alive':1,'query.is_on_ground':1,'query.ground_speed':speed,'query.vertical_speed':0,
    'query.is_in_water':0,'query.hurt_time':0,'query.is_delayed_attacking':0,attacking:0,dying:0,...values}

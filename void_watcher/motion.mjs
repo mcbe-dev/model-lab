@@ -17,16 +17,15 @@ export function animate(clip,moons){
  // The flinch is additive. The base clip continues to advance under it.
  hit('core','position',[[0,zero],[.05,[.6,.4,2.4]],[.1,[1,.65,3.4]],[.2,[.5,.3,2.1]],[.35,[-.25,-.2,-.55]],[.5,[0,.08,.12]],[.6,zero]])
  hit('core','rotation',[[0,zero],[.1,[-14,9,-12]],[.15,[-12,7,-10]],[.35,[3,-3,4]],[.5,[-1,1,-1]],[.6,zero]])
- death('core','rotation',[[0,zero],[.15,[-8,10,12]],[.3,[10,-12,-15]],[.45,[22,-28,-45]],[.65,[45,-55,-135]],[.85,[80,-90,-240]]])
- death('core','position',[[0,zero],[.2,[0,2,0]],[.4,[0,1,0]],[.65,[0,-3,0]],[.85,[0,-6,0]]])
- scale(death,'core',[[0,1],[.2,1.08],[.4,.72],[.5,.85],[.65,.36],[.8,0]])
+ death('core','rotation',[[0,zero],[.2,[0,0,-8]],[.4,[0,0,22]],[.65,[0,0,90]],[.75,[0,0,84]],[.85,[0,0,90]]])
+ death('core','position',[[0,zero],[.2,[0,1,0]],[.4,[0,-2,0]],[.55,[0,-6,0]],[.65,[0,-10,0]],[.75,[0,-9,0]],[.85,[0,-10,0]]])
  for(const [i,[x,y,z]] of moons.entries()){
   const b='satellite_'+i,s=Math.sign(x),h=Math.sign(y)
   glide(b,'position',stream(t=>[s*(2+1.4*Math.cos(t+i)),h*1.5+Math.sin(t+i),6-z*.55+2*Math.sin(t+i)]))
   glide(b,'rotation',stream(t=>[14*Math.sin(t+i),s*23,h*16*Math.cos(t+i)]))
   const drift=wave(t=>{
    const a=.24*Math.sin(t),r=1+.045*Math.sin(2*t+i)
-   return [r*(x*Math.cos(a)-y*Math.sin(a))-x,r*(x*Math.sin(a)+y*Math.cos(a))-y+1.25*Math.sin(t*2+i),5*Math.sin(t+i*1.57)]
+   return [r*(x*Math.cos(a)-y*Math.sin(a))-x+(h>0?s*2.25*Math.sin(t/2)**2:0),r*(x*Math.sin(a)+y*Math.cos(a))-y+1.25*Math.sin(t*2+i),5*Math.sin(t+i*1.57)]
   })
   const spin=wave(t=>[8*Math.sin(t+i),18*Math.sin(t+i*2),10*Math.sin(t*2+i)])
   idle(b,'position',drift);idle(b,'rotation',spin)
@@ -35,9 +34,12 @@ export function animate(clip,moons){
   attack(b,'rotation',[spin[0],[.5,[0,s*23,h*s*18]],[1.35,zero],[1.9,[0,s*8,s*h*8]],[2.2,[h*24,-s*35,-s*h*25]],[2.6,zero],[2.8,spin[0][1]]])
   hit(b,'position',[[0,zero],[.05,zero],[.15,[s*2,h*1.6,2.5]],[.25,[s*1.4,h*1.2,2]],[.45,[-s*.5,-h*.4,-.4]],[.6,zero]])
   hit(b,'rotation',[[0,zero],[.15,[h*12,s*18,-s*h*17]],[.4,[-h*3,-s*5,s*h*5]],[.6,zero]])
-  death(b,'position',[drift[0],[.2,move(15,12,z)],[.4,move(9,7,z/2)],[.5,move(7,6,0)],[.65,move(17,14,z)],[.85,move(22,17-h*4,z*1.5)],[.95,move(23,17-h*7,z*1.6)]])
-  death(b,'rotation',[spin[0],[.4,[20*h,45*s,40*s*h]],[.65,[80*h,120*s,125*s*h]],[.95,[140*h,210*s,215*s*h]]])
-  scale(death,b,[[0,1],[.2,.94],[.5,.47],[.6,.65],[.8,.28],[.95,0]])
+  // Front and rear pairs lose suspension at different heights.
+  const land=h>0?.75:.55
+  const drop=(X,Y,Z)=>[s*X-x,Y-18-y,Z-z]
+  death(b,'position',[drift[0],[.2,drop(15,19+h*10,z)],[.4,drop(16,h>0?24:8,Math.sign(z)*8)],
+   [land,drop(17,4,Math.sign(z)*10)],[land+.1,drop(18,6,Math.sign(z)*10)],[land+.2,drop(19,4,Math.sign(z)*10)]])
+  death(b,'rotation',[spin[0],[.3,[0,0,s*h*10]],[land,[0,0,s*h*90]]])
  }
  // Hide the bolt while resetting its position. Grow only at the muzzle.
  scale(idle,'bolt',[[0,0],[4,0]])

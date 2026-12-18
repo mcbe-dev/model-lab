@@ -1,3 +1,4 @@
+import {fall} from '../motion/fall.mjs'
 import {locomotion,cycle} from '../motion/gaits.mjs'
 import {animateWard,wardPivotY} from './wards.mjs'
 import fs from 'node:fs'
@@ -160,12 +161,16 @@ for(const b of ['hat','mask','coat','orb']){
  hit(b,'position',[[0,zero],[.1+delay,[0,.6,1.5]],[.3,[0,0,-.25]],[.4,zero]])
  hit(b,'rotation',[[0,zero],[.1+delay,[-8,0,6]],[.4,zero]])
 }
-for(const {name:b,pivot} of bones){
- const effect=/^(bolt|heal|ward)/.test(b)
- death(b,'scale',effect?[[0,zero],[.95,zero]]:[[0,uniform(1)],[.35,uniform(.9)],[.85,zero],[.95,zero]])
- if(effect)continue
- death(b,'position',[[0,zero],[.15,[0,1,0]],[.85,[0,-pivot[1]*.75,0]]])
- death(b,'rotation',[[0,zero],[.35,[6,12,-12]],[.85,[20,80,35]]])
+const topple=fall(bones.filter(b=>/^(paw|mask|hat|coat)/.test(b.name)),.95)
+for(const {name:b} of bones){
+ if(/^(bolt|heal|ward)/.test(b)){
+  death(b,'scale',[[0,zero],[.95,zero]])
+ }else if(b==='orb'){
+  death(b,'position',[[0,zero],[.15,[0,1,0]],[.35,[0,-2,0]],[.55,[0,-10,0]],[.65,[0,-15.5,0]],[.75,[0,-13.5,0]],[.85,[0,-15.5,0]],[.95,[0,-15.5,0]]])
+ }else{
+  death(b,'position',topple[b].map(([t,x,y,z])=>[t,[x,y,z]]))
+  death(b,'rotation',topple[b].map(([t,,,,x,y,z])=>[t,[x,y,z]]))
+ }
 }
 for(const state of Object.values(states))state.transitions.unshift({death:'!q.is_alive'})
 states.death={animations:['death']}

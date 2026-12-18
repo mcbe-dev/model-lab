@@ -11,8 +11,8 @@ fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/void_watcher-'+k
 function still(k,im){fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
- const w=n*src.width,im=new PNG({width:w,height:w})
- for(let y=0;y<w;y++)for(let x=0;x<w;x++){
+ const w=n*src.width,h=n*src.height,im=new PNG({width:w,height:h})
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
  const a=4*(Math.floor(y/n)*src.width+Math.floor(x/n)),i=4*(y*w+x)
  im.data.writeUInt32BE(src.data[a+3]?src.data.readUInt32BE(a):((x>>4^y>>4)&1?0xb9b5cfff:0xccc9dfff),i)
  }
@@ -42,7 +42,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
    return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
   }
   const center=pivot.map((k,i)=>k+pos[i]-(i===1?18:0))
-  const vertex=p=>project(turn(p).map((k,i)=>center[i]+cube.size[i]*s*k/2))
+  const vertex=p=>project(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(k+1)/2))).map((k,i)=>center[i]+k))
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
@@ -52,6 +52,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[]){
    if(dot(view,normalWorld)<1e-6)continue
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
+   if(Math.abs(det)<1e-8)continue
    const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1])
    const lighting=.89+dot(normalWorld,[-.19,.34,-.13])
    const xmax=Math.min(w,Math.ceil(Math.max(...xs))),ymax=Math.min(h,Math.ceil(Math.max(...ys)))

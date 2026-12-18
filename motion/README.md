@@ -21,6 +21,12 @@ Ground movement starts above 0.08 m/s and stops below 0.04 m/s. Running begins a
 
 Flight also responds to absolute vertical speed above 0.12 m/s. It returns to hover when horizontal speed drops below 0.04 m/s and vertical speed below 0.06 m/s. Flight transitions blend for 0.18 seconds. The four Void creatures remain animation studies. Their movement clips respond to displacement and can be played directly in Blockbench. No pathfinding or attack AI was added.
 
+## Death and summoning
+
+![Full-size falls and portal returns](previews/death.gif)
+
+Octocat and Moss Mage tip over as rigid bodies. The Watcher loses its hovering support after the iris cracks. The same fracture sequence extinguishes the markings on the three other creatures. The three Void Hollow creatures pass below a rotating portal. Use a solid floor for the same occlusion as the preview. See [their joint animation](../void_hollow/previews/portals.gif) for the reverse crossing on summon.
+
 ## Review sheets
 
 ![Textured models](previews/3d.png)

@@ -29,7 +29,7 @@ for(const bone of g.bones)for(const [index,cube] of bone.cubes.entries()){
  assert.deepEqual(e.from,[-x-w,y,z])
  assert.deepEqual(e.to,[-x,y+h,z+d])
  assert.deepEqual(e.uv_offset,[u,v])
- assert(u>=0&&v>=0&&u+2*(w+d)<=64&&v+d+h<=64)
+ assert(u>=0&&v>=0&&u+2*(w+d)<=64&&v+d+h<=g.description.texture_height)
 }
 const sheet=new PNG({width:960,height:960})
 for(const type of ['idle','attack','hit','death','glide','sequence']){
@@ -81,7 +81,7 @@ for(let i=0;i<=9;i++)assert.equal(boltAt(i/20).scale[0],0)
 for(let i=10;i<=39;i++)assert(boltAt(i/20).scale[0]>boltAt((i-1)/20).scale[0])
 assert.equal(boltAt(1.95).scale[0],1.75)
 assert(boltAt(2.05).position[2]<boltAt(1.95).position[2]-5)
-for(const b of Object.values(single('death',.95)))assert.equal(b.scale[0],0)
+for(const [name,b] of Object.entries(single('death',.95)))assert.equal(b.scale[0],name==='bolt'?0:1)
 let boundaries=0,maxStep=0,maxTurn=0
 function compare(a,b,epsilon=false){
  for(const name of Object.keys(a)){
@@ -122,8 +122,10 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.rotation,[0,0,0])
 }
 assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
-assert.equal(g.bones.length,6)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,9)
+assert.equal(g.bones.length,16)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,27)
+assert.equal(g.bones.find(b=>b.name==='core').cubes.length,9)
+for(const b of g.bones.filter(b=>b.name.startsWith('satellite_')))assert.equal(b.cubes.length,1)
 assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\//.test(p)))
 const core=g.bones.find(b=>b.name==='core')
 const used=new Set()

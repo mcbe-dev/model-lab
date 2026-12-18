@@ -1,6 +1,6 @@
 # Void Watcher
 
-A floating, square-eyed monster with an obsidian shell and four violet satellites. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
+A floating, square-eyed monster with an obsidian shell, two stepped ivory horns and four violet satellites. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)
 
@@ -39,17 +39,17 @@ The shell recoils, the satellites follow 0.05 seconds later and the rig settles 
 
 ## Death · 0.95 seconds
 
-![Collapse and fragmentation](previews/void_watcher-death.gif)
+![Core and satellite landing](previews/void_watcher-death.gif)
 
-The satellites fold inward, then burst outward as the eye spins and shrinks. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
+A bright fracture crosses the iris at 0.10 seconds. The satellite eyes follow one tick later. At 0.25 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and settle at their original size. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
 
 ## Transition review · 6.8 seconds
 
 ![Continuous view of attack, hits, recovery and death](previews/void_watcher-sequence.gif)
 
-The camera stays fixed. Attack starts at 1.2 s, a hit lands during charging at 1.95 s, the projectile launches at 3.15 s, idle resumes at 4 s, another hit lands at 4.55 s and death begins at 5.6 s. The GIF restarts after a short empty interval.
+The camera stays fixed. Attack starts at 1.2 s, a hit lands during charging at 1.95 s, the projectile launches at 3.15 s, idle resumes at 4 s, another hit lands at 4.55 s and death begins at 5.6 s. The GIF restarts after a short hold on the landing.
 
-The offline sampler freezes the outgoing pose and blends toward the incoming clip over 0.20 s from idle or 0.25 s from attack. It fades an interrupted hit over 0.10 s. The test checks positions, rotations and scales on either side of 141 sampled boundaries, including 16 idle phases and six interrupted attack times. The bolt is excluded from continuity comparisons because death deliberately hides it. Separate tests check the charge delay, growth, release, hit recovery and final scale.
+The offline sampler freezes the outgoing pose and blends toward the incoming clip over 0.18 s from idle or 0.25 s from attack. It fades an interrupted hit over 0.10 s. The test checks positions, rotations and scales on either side of 141 sampled boundaries, including 16 idle phases and six interrupted attack times. The bolt is excluded from continuity comparisons because death deliberately hides it. Separate tests check the charge delay, growth, release, hit recovery and final scale.
 
 ## Vanilla purple dust
 
@@ -96,11 +96,11 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 
 ## Texture and icon
 
-| [64×64 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
+| [64×96 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 6 bones, 9 cubes and 16 locators. The central cube is 16 units wide. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 16 bones, 17 solid cubes, 10 eye planes and 16 locators. The central cube is 16 units wide. Eight ivory pieces form the paired horns. The [fracture layers](fracture.mjs) sit inside the shell until death. Each moves forward in turn to show a cracked lens and then a dark socket. The four satellites are 8 units wide. The three outer volumes of the projectile share a UV island. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 
@@ -112,6 +112,6 @@ node render.mjs
 ```
 
 When using a custom MCP directory, replace the CLI path above accordingly. The reader verifies the pinned sample revision and both file hashes. A missing cache stops the render. The original sheet and effect definition stay outside the add-on and repository.
- The renderer assumes axis-aligned rest geometry, independent bones, uniform scale and linear keyframes.
+ The [horn clearance test](horns.mjs) checks the oriented boxes of the four satellites against every horn segment at 40 samples per second. The renderer assumes axis-aligned rest geometry, independent bones, uniform scale and linear keyframes.
 
 `npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. The live Blockbench viewport and in-game rendering remain unverified.

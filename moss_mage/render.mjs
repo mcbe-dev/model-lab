@@ -87,7 +87,7 @@ for(const [type,clip] of Object.entries({...clips,defense_cycle:{animation_lengt
     pose[name].scale=base[name].scale
    }
   }
-  frames.push(type.startsWith('defense')?render(448,448,pose,.12,.42,48,-1):type==='attack'?render(480,384,pose,.72,.23,58,4):render(400,400,pose,.38,.24,46,-3))
+  frames.push(type.startsWith('defense')?render(448,448,pose,.12,.42,48,-1):type==='attack'?render(480,384,pose,.72,.23,58,4):type==='death'?render(448,448,pose,.38,.24,55,2):render(400,400,pose,.38,.24,46,-3))
  }
  const palette=gifenc.quantize(Buffer.concat(frames.filter((_,i)=>i%5===0).map(f=>f.data)),240)
  for(const im of frames)gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})

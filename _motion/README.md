@@ -4,8 +4,8 @@ Open a model for its movement previews and continuous reel.
 
 | Model | Movement | Design |
 | --- | --- | --- |
-| [GitHub Octocat](../github_octocat/) | Walk, run, jump | Both entity variants share an eight-arm wave. |
-| [Moss Mage](../moss_mage/) | Walk, run, jump | Diagonal paw pairs move independently of spell timing. Hit and death complete the reaction set. |
+| [GitHub Octocat](../etc/github_octocat/) | Walk, run, jump | Both entity variants share an eight-arm wave. |
+| [Moss Mage](../etc/moss_mage/) | Walk, run, jump | Diagonal paw pairs move independently of spell timing. Hit and death complete the reaction set. |
 | [Rift Skitter](../void_hollow/rift_skitter/) | Walk, run, jump | The front and rear legs on one side step with the opposite middle leg. |
 | [Hollow Sentinel](../void_hollow/hollow_sentinel/) | Walk, run | Heavy steps swing opposite the fists. The statue has no jump behavior. |
 | [Gloom Moth](../void_hollow/gloom_moth/) | Fly | Faster wing beats distinguish travel from hovering. |
@@ -20,7 +20,7 @@ Open a model for its movement previews and continuous reel.
 | [Starfin](../void_hollow/starfin/) | Fly | A broad tail drives a slow swimming stroke. |
 | [Moon Owlet](../void_hollow/moon_owlet/) | Fly | Quick wing beats follow the rise and fall of the body. |
 
-[Tide Lantern](../tide_lantern/) remains a stationary display with separate hand poses. Duskcap, Rift Cluster and Eye Reliquary are blocks.
+[Tide Lantern](../etc/tide_lantern/) remains a stationary display with separate hand poses. Duskcap, Rift Cluster and Eye Reliquary are blocks.
 
 ## Playback
 
@@ -40,9 +40,9 @@ The [reel CLI](reels.mjs) renders every animated product with its own camera and
 
 | Command | Result |
 | --- | --- |
-| `node motion/reels.mjs` | Render all full reels and refresh product galleries. |
-| `node motion/reels.mjs void_watcher` | Run only the selected renderer. Products sharing a renderer rebuild together. |
-| `node motion/reels.mjs --check` | Decode each frame and verify names, segment timing, progress bars, repeat mode, clip coverage and README embeds. |
+| `node _motion/reels.mjs` | Render all full reels and refresh product galleries. |
+| `node _motion/reels.mjs void_watcher` | Run only the selected renderer. Products sharing a renderer rebuild together. |
+| `node _motion/reels.mjs --check` | Decode each frame and verify names, segment timing, progress bars, repeat mode, clip coverage and README embeds. |
 
 The [playlist](reel.mjs) plays at 20 fps. Looping clips shorter than two seconds repeat for roughly 2.5 seconds. Divide 2.5 by the clip duration, round to the nearest whole pass and clamp the result to 2–5. A 0.5-second run plays five times and a 0.8-second walk plays three times. Longer loops, one-shot actions and held poses play once. A three-frame pose blend precedes each subsequent action. Repeated passes play back to back without a blend or pause. The final pose holds for six frames before the GIF repeats. These transitions are an offline review sequence. The in-game controllers remain event driven.
 
@@ -52,8 +52,8 @@ For a new rig, put `render.mjs` in its product directory or collection. Call `re
 
 ## Product galleries
 
-Run `node motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved Blockbench timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
+Run `node _motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved Blockbench timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
 
 ## Verification
 
-Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../github_octocat/), run `node motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.
+Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../etc/github_octocat/), run `node _motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.

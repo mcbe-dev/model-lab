@@ -61,5 +61,5 @@ Lids sit inside the head and slide forward to close, so the eyes need no extra t
 
 1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
 2. Run `npm ci`, `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
-3. Run `node check-textures.mjs`, `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. The tests compare the depth of every overlap with the resting pose and fail when two bones sink 1.8 units deeper. Step through each new clip at its widest pose as well.

@@ -59,5 +59,5 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci`, `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
-3. Run `node check-textures.mjs`, `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Step through each clip and look for parts that cross at the widest pose.

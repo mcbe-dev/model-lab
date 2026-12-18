@@ -30,7 +30,7 @@ Read each visible face at native resolution, then check its silhouette and mater
 
 The Void Hollow creatures and blocks share the [Watcher palette](void_hollow/void_watcher/palette.mjs). Their [surface patterns](void_hollow/surface.mjs) keep the stone, ivory and violet highlights consistent. Center a stepped diamond on large obsidian panels and keep small joints to a rim and shadow. Give the eye one connected highlight. Compare the front, back and side renders under the same lighting.
 
-Run `node check-textures.mjs` after installing the dependencies in [GitHub Octocat](github_octocat/). The check flags visible Box UV faces of at least 16 texels painted with a single opaque color. Review the material before editing. Intentional flat surfaces can remain simple. Scattered noise does not establish a material.
+Run `node check-textures.mjs` after installing the dependencies in [GitHub Octocat](etc/github_octocat/). The check flags visible Box UV faces of at least 16 texels painted with a single opaque color. Review the material before editing. Intentional flat surfaces can remain simple. Scattered noise does not establish a material.
 
 ## Painting and export
 

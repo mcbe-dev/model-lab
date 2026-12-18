@@ -13,7 +13,7 @@ Use bb_status to check the editor connection and bb_list to inventory saved proj
 
 - Reopen the saved project. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
 - Parse JSON and check manifest dependencies, namespace IDs, geometry identifiers, asset path case, atlas keys, controller aliases, bones and locators. Check the full motion envelope. Look for accidental UV overlaps, inverted lettering, unpainted underside faces and alpha fringes.
-- For Tide Lantern run `node tide_lantern/check.mjs` and `node tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and the sample's PNG encoding. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
+- For Tide Lantern run `node etc/tide_lantern/check.mjs` and `node etc/tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and the sample's PNG encoding. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.
 
 ## Compose the gallery
 
@@ -21,13 +21,13 @@ Set a neutral background and leave clear space around the extreme pose. Use a th
 
 Save the images in previews/ using a shared stem and descriptive suffixes. Embed the hero first, then a compact grid of six views, a texture and icon row, and the GIF where applicable. Describe the function, dimensions, controls or commands, source path, limitations and verification status. For a texture-only product use the intended surface for the applied preview and label any demonstration fixture.
 
-For a collection, keep the concept image at the top and call `collectionTable(members)` from `motion/catalog.mjs`. Include every entity and block. Link the product name and embed the existing child directory's static render and full animation GIF. Repeat the static render path for products without a reel. Keep all image files in their original product directories. Keep one concept scene and a single table for all members. Do not generate cross-product montages, contact sheets or group animation GIFs.
+For a collection, keep the concept image at the top and call `collectionTable(members)` from `_motion/catalog.mjs`. Include every entity and block. Link the product name and embed the existing child directory's static render and full animation GIF. Repeat the static render path for products without a reel. Keep all image files in their original product directories. Keep one concept scene and a single table for all members. Do not generate cross-product montages, contact sheets or group animation GIFs.
 
 ### Complete motion reel
 
 For every animated entity, render one continuous GIF in addition to the individual clips. Start with the summon clip when available and finish with death. Include every movement, attack, alternate stance, recovery and reaction. Sample the rig with a stable camera and blend poses at transitions. Check the playlist against both the editable project and exported animations, decode the GIF, and verify frame count and timing. Embed the reel and its playback order at the top of the animation gallery. Show fixed poses separately for stationary display products.
 
-Use the [shared reel CLI](../../../motion/README.md) from the repository root. Run `node motion/reels.mjs` to regenerate all reels and refresh the galleries, or append a product name to select one renderer. Run `node motion/reels.mjs --check` and `node check-docs.mjs` before delivery. For new rigs connect the product renderer to `renderReel` in `motion/reel.mjs`. Reserve the space above the model for the current clip name at left, muted next name at right, local and total timers and progress bars. Keep the model in the lower viewport. Verify that short loops repeat without inserted blend frames, the amber pass count drops once per cycle to `x1`, and single-pass clips have no counter. Reuse `motion/header.mjs` for focused multi-clip studies.
+Use the [shared reel CLI](../../../_motion/README.md) from the repository root. Run `node _motion/reels.mjs` to regenerate all reels and refresh the galleries, or append a product name to select one renderer. Run `node _motion/reels.mjs --check` and `node check-docs.mjs` before delivery. For new rigs connect the product renderer to `renderReel` in `_motion/reel.mjs`. Reserve the space above the model for the current clip name at left, muted next name at right, local and total timers and progress bars. Keep the model in the lower viewport. Verify that short loops repeat without inserted blend frames, the amber pass count drops once per cycle to `x1`, and single-pass clips have no counter. Reuse `_motion/header.mjs` for focused multi-clip studies.
 
 ## Test and report
 

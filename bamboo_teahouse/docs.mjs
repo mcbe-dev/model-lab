@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
-import {collectionTable, gallery} from '../motion/catalog.mjs'
+import {collectionTable, gallery} from '../_motion/catalog.mjs'
 
 process.chdir(import.meta.dirname)
 const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
@@ -43,7 +43,7 @@ Stack [Bamboo Stalks](bamboo_stalk/) for living columns and [Bamboo Poles](bambo
 
 ## Source and checks
 
-Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
+Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node _motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
 
 The tests compare every export with its archive and check UV islands and emission. They sample each clip at 20 fps for ground contact, visible bounds and parts that sink into each other. Live gameplay, material brightness, block rotation and collision behavior remain unverified.
 `)

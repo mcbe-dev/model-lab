@@ -1,4 +1,4 @@
-import {products,productPath} from '../products.mjs'
+import {products,productPath,previewStem} from '../products.mjs'
 import {playlist,order} from './reel.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -8,7 +8,7 @@ export function collectionTable(members){
  const lines=['| Name | Static image | Full animation GIF |','| --- | :---: | :---: |']
  for(const {id,title} of members){
   const dir=productPath(id)
-  const stem=id+'/previews/'+id
+  const stem=previewStem(id)
   const still=stem+'-3d.png'
   const animated=fs.existsSync(path.join(root,dir,'previews',id+'-all.gif'))
   const motion=animated?stem+'-all.gif':still

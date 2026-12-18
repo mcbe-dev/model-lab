@@ -1,5 +1,5 @@
-import {products} from './products.mjs'
-import { gallery as clipGallery } from './motion/catalog.mjs'
+import {products,previewStem} from './products.mjs'
+import { gallery as clipGallery } from './_motion/catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -30,6 +30,15 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
       images++
     }
   }
+  if (file === 'README.md') {
+    for (const dir of products) {
+      assert(source.includes('](' + dir + '/)'), 'Missing product link ' + dir)
+      const [theme, id] = dir.split('/')
+      const cover = theme === 'etc' ? theme + '/' + previewStem(id) + '-3d.png'
+        : theme + '/previews/' + theme + '.png'
+      assert(gallery.has(cover), 'Missing cover ' + cover)
+    }
+  }
   if (file.endsWith('/README.md') && !file.startsWith('.')) {
     const folder = path.posix.dirname(file)
     const id = path.posix.basename(folder)
@@ -37,14 +46,14 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
     if (members.length) {
       const heading = '| Name | Static image | Full animation GIF |'
       const start = source.indexOf(heading)
-      assert(start > 0 && source.slice(0,start).includes('!['), file + ' needs a concept image and product table')
+      assert(start > 0 && (folder === 'etc' || source.slice(0,start).includes('![')), file + ' needs a concept image and product table')
       const rows = source.slice(start).split('\n\n')[0].split('\n').slice(2)
       assert.equal(rows.length, members.length, file)
       for (const dir of members) {
         const name = path.posix.basename(dir)
         const row = rows.find(line => line.includes('](' + name + '/)'))
         assert(row, 'Missing collection member ' + name)
-        const stem = name + '/previews/' + name
+        const stem = previewStem(name)
         const still = stem + '-3d.png', reel = stem + '-all.gif'
         const images = [...row.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1])
         assert.deepEqual(images, [still, tracked.has(folder + '/' + reel) ? reel : still], name)

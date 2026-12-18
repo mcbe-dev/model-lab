@@ -3,7 +3,7 @@ import {spells} from './spells.mjs'
 import {rotors} from './rotor.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
-import {collectionTable,gallery} from '../motion/catalog.mjs'
+import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 fs.writeFileSync('README.md',`# Meridian Vault
 
@@ -39,7 +39,7 @@ The [combat baker](bake-combat.mjs) samples transparent PixelFX frames for six i
 
 ## Source and checks
 
-Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
+Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node _motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
 
 Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. The server tests simulate target acquisition, damage timing, cooldowns, dodges and cover. Live gameplay, material brightness and collision behavior remain unverified.
 `)

@@ -1,0 +1,427 @@
+import {product, sides} from './kit.mjs'
+import {addBlocks} from './blocks.mjs'
+
+export const products = []
+const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pitch: .22, ...options})
+
+{
+ const {bone, box, drum} = creature('furnace_titan', {
+  story: 'The foundry built a furnace that could carry its own hammer. It still works the night shift and shakes the coal loose with every step.',
+  role: 'Boss', health: 500, collision: {width: 3.6, height: 5}, yaw: .5, pitch: .2
+ })
+ bone('heart', 0, 28, 2, null)
+ box('iron', 0, 27, 2, 26, 10, 12)
+ box('guard', 0, 25, -8, 13, 8, 3)
+ box('iron', 0, 41, 1, 36, 20, 26)
+ box('iron', 0, 41, -13, 30, 18, 3)
+ box('grate', 0, 40.5, -14.5, 22, 13, 2)
+ box('guard', 0, 50.5, -12.5, 34, 4, 6)
+ box('stripes', 0, 50.5, -16, 16, 4, 1)
+ box('iron', 0, 58, 2, 42, 16, 24)
+ box('iron', 0, 68, 6, 32, 6, 16)
+ box('guard', 0, 58, 15, 30, 13, 3)
+ box('grate', 0, 41, 14.5, 20, 11, 2)
+ for (const s of sides) {
+  box('ivory', s * 9, 29, -8.5, 5, 4, 4)
+  box('plate', s * 15.5, 47.5, -13.5, 7, 7, 5)
+  box('plate', s * 15.5, 33.5, -13, 6, 6, 4)
+  for (const y of [46, 35]) box('iron', s * 10.8, y, -15.3, 4, 4, 2, {roll: 45})
+  box('guard', s * 18.5, 41, 1, 3, 15, 18)
+  box('guard', s * 16, 59, -11, 11, 13, 4)
+ }
+
+ for (const s of sides) {
+  bone('stack_' + s, s * 14, 69, 8)
+  drum('iron', s * 14, 70, 8, 16, 6, 3)
+  box('vent', s * 14, 79, 8, 12, 12, 12)
+  drum('iron', s * 14, 87, 8, 15, 5, 3)
+  box('lava', s * 14, 91, 8, 9, 4, 9)
+  for (let i = 0; i < 3; i++) {
+   bone('smoke_' + s + '_' + i, s * 14, 97, 8, 'stack_' + s)
+   box('smoke', s * 14, 97, 8, 7 - i, 6 - i, 7 - i)
+   box('smoke', s * 14 + 3, 99.5 - i / 2, 9, 4, 4, 4)
+  }
+ }
+
+ bone('head', 0, 60, -9)
+ box('iron', 0, 60, -10, 12, 11, 8)
+ box('iron', 0, 61, -18.5, 20, 16, 14)
+ box('red', 0, 70, -18.5, 22, 4, 16)
+ box('red', 0, 73.5, -17.5, 16, 4, 12)
+ box('stripes', 0, 70.5, -27, 16, 5, 2)
+ box('red', 0, 66.5, -26.5, 18, 3, 4)
+ box('muzzle', 0, 57.5, -28, 12, 8, 6)
+ for (const s of sides) {
+  box('eye', s * 6, 63, -25.7, 5, 4, 1)
+  box('ivory', s * 11, 60, -23.5, 3, 8, 5)
+  box('ivory', s * 11.5, 70, -22.5, 3, 5, 4)
+ }
+ bone('jaw', 0, 54, -16, 'head')
+ box('slate', 0, 51.5, -26, 14, 4, 11)
+ for (const s of sides) box('ivory', s * 7.9, 55, -29.5, 3, 9, 3)
+
+ for (const s of sides) {
+  bone('arm_' + s, s * 25, 62, 1)
+  box('iron', s * 29, 60, 1, 14, 14, 16)
+  box('guard', s * 32, 64, 1, 18, 14, 20, {roll: -s * 16})
+  box('iron', s * 31, 47, 1, 13, 16, 13)
+ }
+ bone('forearm_1', 31, 41, 1, 'arm_1')
+ box('iron', 32, 35, 0, 15, 13, 15)
+ box('hazard', 33, 26, -1, 19, 13, 20)
+ box('slate', 33, 13.5, -2, 17, 13, 17)
+ for (let i = 0; i < 4; i++) box('ivory', 33 + (i - 1.5) * 4.3, 9.5, -11.5, 4, 6, 4)
+
+ bone('forearm_-1', -31, 41, 1, 'arm_-1')
+ box('iron', -31, 40.5, 0, 14, 12, 13)
+ box('iron', -31, 39.5, -12, 13, 12, 18)
+ box('hazard', -31, 39.5, -16, 18, 17, 10)
+ box('iron', -31, 39.5, -24.5, 5, 5, 11)
+ bone('hand_-1', -31, 39.5, -30, 'forearm_-1')
+ box('slate', -31, 39.5, -30, 15, 13, 12)
+ for (let i = 0; i < 4; i++) box('ivory', -30, 39.5 + (i - 1.5) * 3.3, -37, 11, 3, 4)
+ const tilt = {roll: 8, pivot: [-31, 39.5, -31]}
+ box('iron', -31, 43, -31, 5, 48, 5, tilt)
+ box('plate', -31, 18, -31, 8, 6, 8, tilt)
+ box('lava', -31, 24.5, -31, 6, 6, 6, tilt)
+ box('lava', -31, 52, -31, 6, 6, 6, tilt)
+ box('red', -31, 59, -31, 9, 7, 9, tilt)
+ box('vent', -31, 71, -31, 16, 16, 16, tilt)
+ for (const e of sides) {
+  box('plate', -31, 71, -31 + e * 10, 19, 19, 4, tilt)
+  box('slate', -31, 71, -31 + e * 15.5, 17, 17, 7, tilt)
+ }
+
+ for (const s of sides) {
+  bone('leg_' + s, s * 13, 26, 2)
+  box('iron', s * 14, 18, 2, 14, 16, 15)
+  box('hazard', s * 14.5, 9, 1, 17, 8, 18)
+  box('slate', s * 14.5, 3, -1, 15, 6, 18)
+  for (let i = -1; i < 2; i++) box('ivory', s * 14.5 + i * 5, 2.5, -12, 4, 5, 6)
+ }
+}
+
+{
+ const {bone, box} = creature('bellows_bat', {
+  story: 'It roosts under the hottest flue and fans the coals with two riveted wings. The night crew calls it the draft.',
+  role: 'Creature', health: 24, collision: {width: 1.6, height: 2.2}, yaw: .5, pitch: .16
+ })
+ bone('heart', 0, 24, 2, null)
+ box('iron', 0, 23, 4, 11, 11, 12)
+ box('guard', 0, 29, 5, 6, 2, 9)
+ box('grate', 0, 17, 4, 7, 2, 8)
+ box('iron', 0, 22, 12, 5, 5, 6)
+ box('ivory', 0, 21.5, 16, 3, 3, 4)
+
+ bone('head', 0, 27, -2)
+ box('iron', 0, 27, -8, 13, 12, 11)
+ for (let i = 0; i < 4; i++) box('red', 0, 34.2 + i % 2 * .5, -12.6 + i * 3.3, 14, 3, 3)
+ box('mask', 0, 23.5, -15.5, 11, 7, 5)
+ for (const s of sides) {
+  box('eye', s * 4.2, 29, -13.7, 4, 4, 1)
+  box('plate', s * 7, 28, -6, 2, 6, 6)
+  box('ivory', s * 3.5, 19, -15, 2, 3, 2)
+ }
+
+ for (const s of sides) {
+  bone('foot_' + s, s * 3.2, 18.5, 7)
+  box('iron', s * 3.2, 15.5, 7, 4, 6, 4)
+  for (const e of sides) box('ivory', s * 3.2 + e * 1.3, 12, 5.5, 2, 3, 3)
+ }
+
+ const web = (s, x, top, bottom, z, stripe) => {
+  const h = Math.max(3, Math.round(top - bottom))
+  box('web:' + Math.round(s * x - 1.5) + ':' + Math.round(top) + ':' + stripe, s * x, top - h / 2, z, 3, h, 1)
+ }
+ for (const s of sides) {
+  bone('wing_' + s, s * 6.5, 28, 4)
+  for (let i = 0; i < 6; i++) {
+   const x = 8.5 + 3 * i
+   web(s, x, 28.5 + (x - 6.5) * .5, 13 + 5 * Math.sin(Math.PI * (i + .5) / 6), 4, 1)
+  }
+  box('red', s * 15.5, 33, 4, 20, 3, 3, {roll: s * 26})
+  box('plate', s * 6.8, 28.5, 4, 4, 5, 5)
+  box('iron', s * 25, 26, 4.2, 2, 20, 2)
+  box('plate', s * 25, 37.5, 4, 5, 5, 5)
+  box('ivory', s * 25, 14, 4.2, 3, 5, 3)
+
+  bone('tip_' + s, s * 25, 37.5, 4, 'wing_' + s)
+  for (let i = 0; i < 5; i++) {
+   const x = 28 + 3 * i
+   web(s, x, 37 - (x - 25) * .5, 15 + i * .6 + 5 * Math.sin(Math.PI * (i + .5) / 5), 5.6, i > 0 ? 1 : 0)
+  }
+  box('red', s * 34, 33.2, 5.4, 17, 3, 3, {roll: -s * 26})
+  box('iron', s * 42.3, 23, 5.6, 2, 10, 2)
+  box('plate', s * 42, 29, 5.4, 4, 4, 4)
+  box('ivory', s * 42.3, 16.5, 5.6, 3, 5, 3)
+ }
+}
+
+{
+ const {bone, box} = creature('ember_rotor', {
+  story: 'A flying stove inspects the chimneys. It hums when a flue is clear and drops sparks when one is blocked.',
+  role: 'Creature', health: 20, collision: {width: 1.2, height: 2.2}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 20, 0, null)
+ box('iron', 0, 20, 0, 15, 13, 14)
+ box('window', 0, 20, -8, 16, 15, 3)
+ box('guard', 0, 20, 7.8, 12, 10, 2)
+ box('iron', 0, 12.5, 0, 10, 3, 10)
+ box('plate', 0, 10.5, 0, 6, 2, 6)
+ box('iron', 0, 27.5, 0, 10, 3, 10)
+ box('lava', 0, 30, 0, 4, 3, 4)
+ for (const s of sides) {
+  bone('engine_' + s, s * 7.5, 20, 1)
+  box('guard', s * 10, 20, 1, 6, 9, 10)
+  box('iron', s * 13.8, 20, 1, 2, 6, 7)
+  box('plate', s * 16, 20, 1, 3, 4, 5)
+  box('ivory', s * 10, 25, 1, 3, 2, 6)
+ }
+ bone('rotor', 0, 33, 0)
+ box('slate', 0, 32.5, 0, 9, 2, 9)
+ box('guard', 0, 35.5, 0, 6, 3, 6)
+ for (const s of sides) {
+  box('red', s * 8.5, 33.9, 0, 11, 1, 5)
+  box('blade', s * 20, 33.9, 0, 12, 1, 5)
+  box('red', 0, 33.9, s * 8.5, 5, 1, 11)
+  box('blade', 0, 33.9, s * 20, 5, 1, 12)
+ }
+ for (let i = 0; i < 3; i++) {
+  bone('ember_' + i, 0, 8, 0)
+  box('lava', 0, 8, 0, 4 - i, 4 - i, 4 - i)
+ }
+}
+
+{
+ const {bone, box} = creature('tongs_smith', {
+  story: 'A thin automaton in a leather apron. It has held the same ingot since the first pour and checks the color every few minutes.',
+  role: 'Creature', health: 40, collision: {width: 1.2, height: 4}, yaw: -.5, pitch: .18
+ })
+ bone('heart', 0, 29, 0, null)
+ box('iron', 0, 29.5, 0, 10, 4, 6)
+ box('iron', 0, 33, 0, 6, 5, 5)
+ box('iron', 0, 39.5, 0, 12, 9, 7)
+ box('red', 0, 38.5, -4, 8, 9, 1)
+ box('guard', 0, 39, 5, 9, 10, 3)
+ box('grate', 0, 38, 6.8, 5, 5, 1)
+ box('iron', 0, 46, 0, 4, 4, 4)
+ for (const s of sides) {
+  box('red', s * 3, 43.8, -2.8, 2, 2, 4)
+  box('ivory', s * 6.5, 43.8, 0, 5, 3, 9)
+ }
+ bone('apron', 0, 33.5, -4)
+ box('apron', 0, 24.5, -4.6, 12, 18, 1)
+ for (const s of sides) box('ivory', s * 5, 32.5, -4.4, 3, 3, 2)
+
+ bone('head', 0, 47.5, 0)
+ box('iron', 0, 54, 0, 13, 12, 12)
+ box('mask', 0, 53.5, -7, 14, 12, 3)
+ box('red', 0, 60.8, -1, 14, 2, 13)
+ box('ivory', -4, 63.7, 3, 4, 4, 4)
+ box('ivory', 3.5, 64.2, 3, 4, 5, 4)
+ box('ivory', -4, 59, 7.5, 4, 5, 3)
+ for (const s of sides) {
+  box('ivory', s * 7.4, 54, 0, 2, 6, 6)
+  box('plate', s * 8.6, 54, 0, 1, 3, 3)
+ }
+
+ for (const s of sides) {
+  bone('arm_' + s, s * 8.6, 41.5, 0)
+  box('iron', s * 9.4, 35, 0, 4, 15, 4)
+ }
+ bone('forearm_-1', -9.4, 29.5, 0, 'arm_-1')
+ box('slate', -9.4, 28.5, 0, 5, 5, 5)
+ box('plate', -9.4, 25.5, 0, 7, 2, 7)
+ box('red', -9.4, 20.5, 0, 6, 9, 6)
+ box('ivory', -9.4, 16, 0, 7, 2, 7)
+ box('slate', -9.4, 12.5, 0, 4, 6, 5)
+ bone('forearm_1', 9.4, 29.5, 0, 'arm_1')
+ box('slate', 9.4, 29.5, -.5, 5, 5, 6)
+ box('iron', 9.4, 29.5, -5, 3, 3, 6)
+ box('plate', 9.4, 29.5, -6, 7, 7, 2)
+ box('red', 9.4, 29.5, -10.5, 6, 6, 8)
+ bone('tongs', 9.4, 29.5, -17, 'forearm_1')
+ box('ivory', 9.4, 29.5, -17.3, 5, 5, 5)
+ box('red', 9.4, 33, -17, 2, 13, 2)
+ box('slate', 9.4, 40.5, -17, 5, 4, 3)
+ for (const s of sides) {
+  box('slate', 9.4 + s * 3.4, 44.5, -17, 2, 8, 3, {roll: -s * 42})
+  box('slate', 9.4 + s * 6, 50.5, -17, 2, 8, 3)
+  box('slate', 9.4 + s * 5.2, 55, -17, 2, 4, 3, {roll: s * 30})
+ }
+ box('gold', 9.4, 51, -17, 10, 4, 12)
+ box('gold', 9.4, 53.5, -17, 8, 1, 10)
+
+ for (const s of sides) {
+  bone('leg_' + s, s * 3.6, 28, 0)
+  box('iron', s * 3.6, 21.5, 0, 4, 13, 4)
+  bone('shin_' + s, s * 3.6, 16, 0, 'leg_' + s)
+  box('ivory', s * 3.6, 15.8, 0, 5, 4, 5)
+  box('iron', s * 3.6, 11.5, 0, 4, 5, 4)
+  box('plate', s * 3.6, 9, 0, 6, 2, 6)
+  box('vent', s * 3.6, 6, 0, 5, 5, 5)
+  box('slate', s * 3.6, 2, -1, 6, 4, 8)
+  for (const e of sides) box('ivory', s * 3.6 + e * 1.7, 1.5, -6, 3, 3, 3)
+ }
+}
+
+{
+ const {bone, box} = creature('rivet_boar', {
+  story: 'Scrap plates are its winter coat. The tusks never cool, so the smiths light their pipes on them.',
+  role: 'Creature', health: 80, collision: {width: 1.9, height: 2.4}, yaw: .72, pitch: .24
+ })
+ bone('heart', 0, 20, 6, null)
+ box('iron', 0, 21, 6, 20, 17, 32)
+ box('iron', 0, 31, -1, 18, 6, 18)
+ box('plate', 0, 34.5, -3, 21, 4, 15)
+ for (let i = 0; i < 3; i++) box('red', 0, 30.2 - i * .9, 8 + i * 5, 21, 6, 4, {pitch: -12})
+ for (const s of sides) {
+  box('plate', s * 10.4, 29.5, -3, 3, 8, 13)
+  box('plate', s * 10.6, 24.5, 13, 3, 8, 16)
+  box('hazard', s * 10.4, 16.5, 12, 2, 8, 14)
+  box('red', s * 10.2, 20, -3, 2, 11, 8)
+  box('ivory', s * 5.5, 38.5, -5, 4, 7, 4, {pitch: -16})
+  box('ivory', s * 5.5, 37.5, 1.5, 3, 5, 3, {pitch: -20})
+  for (let i = 0; i < 3; i++) box('ivory', s * 5.5, 34.2 - i, 9 + i * 5, 3, 5, 3, {pitch: -26})
+ }
+ bone('tail', 0, 25, 21.5)
+ box('iron', 0, 25, 24.5, 4, 4, 6)
+ box('ivory', 0, 25, 28.5, 5, 5, 4)
+
+ bone('head', 0, 23, -9.5)
+ box('iron', 0, 24.5, -10, 11, 7, 7)
+ box('iron', 0, 22, -18.5, 17, 16, 14)
+ box('plate', 0, 30.5, -19.5, 18, 3, 11)
+ box('red', 0, 31.5, -19.5, 8, 4, 13)
+ box('iron', 0, 25, -26.5, 10, 4, 5)
+ box('snout', 0, 19.5, -29, 12, 8, 9)
+ for (const s of sides) {
+  box('eye', s * 6.4, 25.5, -25.7, 4, 4, 1)
+  box('plate', s * 8, 34.5, -15.5, 4, 7, 3, {roll: -s * 16})
+  box('plate', s * 8.8, 22, -17.5, 2, 7, 7, {pitch: 45})
+  box('tusk:0', s * 8.5, 16.5, -26, 5, 5, 7)
+  box('tusk:1', s * 11, 18, -30.5, 5, 5, 5)
+  box('tusk:2', s * 12, 23, -31.5, 4, 6, 4)
+  box('tusk:3', s * 11.5, 28, -31, 3, 5, 3)
+ }
+ bone('jaw', 0, 15, -15, 'head')
+ box('slate', 0, 13.5, -23.5, 10, 3, 14)
+
+ for (const s of sides) for (const [name, z] of [['front', -2.5], ['rear', 17]]) {
+  bone('leg_' + name + '_' + s, s * 7.5, 17, z)
+  box('iron', s * 8, 12.5, z, 8, 11, 10)
+  box('plate', s * 12.4, 12.5, z, 2, 7, 7, {pitch: 45})
+  box('red', s * 8, 6, z, 7, 5, 8)
+  box('slate', s * 8, 2.5, z, 8, 5, 9)
+  for (const e of sides) box('ivory', s * 8 + e * 2.2, 1.5, z - 5.5, 4, 3, 4)
+ }
+}
+
+{
+ const {bone, box, ingot} = creature('ingot_armadillo', {
+  story: 'It collects fresh ingots and keeps them warm on its back. Counting them is the only way to make it sit still.',
+  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.3}, yaw: .78, pitch: .28
+ })
+ bone('heart', 0, 9, 2, null)
+ box('iron', 0, 9, 2, 12, 8, 23)
+ const widths = [15, 16, 16, 15, 13], tops = [14.4, 15, 15, 14.2, 12.8]
+ widths.forEach((w, i) => {
+  const z = -6.2 + i * 4.4, y = tops[i]
+  bone('band_' + i, 0, 9, z)
+  box('steel', 0, y, z, w, 3, 4)
+  for (const s of sides) {
+   box('rib', s * (w / 2), y - 3.8, z, 2, 6, 4)
+   box('lava', s * (w / 2 - .4), y - 8, z, 2, 3, 3)
+  }
+ })
+ bone('hoard', 0, 16.5, -2)
+ for (const [x, y, z, yaw] of [[0, 17.4, -6, 4], [0, 17.8, -.6, -5], [0, 17.5, 4.8, 3], [.5, 20.6, -3.2, -8]]) ingot(x, y, z, 13, 5, {yaw})
+
+ bone('head', 0, 9.5, -9.5)
+ box('iron', 0, 9.5, -14.5, 10, 8, 10)
+ box('muzzle', 0, 7.5, -21, 6, 4, 5)
+ box('steel', 0, 14, -14, 7, 2, 7)
+ for (const s of sides) {
+  box('eye', s * 3.3, 11, -19.7, 3, 3, 1)
+  box('ivory', s * 4.8, 15.5, -11.8, 3, 7, 2, {roll: -s * 16})
+ }
+ for (const s of sides) for (const [name, z] of [['front', -5], ['rear', 9]]) {
+  bone('leg_' + name + '_' + s, s * 4, 6.5, z)
+  box('red', s * 4, 4.5, z, 4, 5, 5)
+  box('iron', s * 4, 1.5, z, 4, 3, 4)
+  for (const e of sides) box('ivory', s * 4 + e * 1.1, 1, z - 3, 2, 2, 3)
+ }
+ bone('tail_0', 0, 9, 13.5)
+ box('iron', 0, 8.8, 14, 4, 4, 5)
+ box('steel', 0, 8.8, 16.8, 7, 6, 5)
+ bone('tail_1', 0, 8.4, 18.5, 'tail_0')
+ box('steel', 0, 8.2, 20.5, 5, 4, 5)
+ box('ivory', 0, 7.9, 24.5, 3, 3, 4)
+}
+
+{
+ const {bone, box} = creature('coal_chick', {
+  story: 'It hatched in the coal bin and the red comb came in by morning. Every spark on the floor is worth a peck.',
+  role: 'Juvenile', health: 6, collision: {width: .7, height: 1.2}, yaw: .5, pitch: .2
+ })
+ bone('heart', 0, 8, 0, null)
+ box('bib', 0, 8, .5, 11, 9, 10)
+ box('iron', 0, 10.5, 6.5, 7, 4, 3)
+ box('iron', 0, 12, 8.5, 5, 3, 3)
+ bone('head', 0, 12.5, 0)
+ box('iron', 0, 17.8, 0, 13, 10, 12)
+ box('red', 0, 24, -1, 4, 3, 9)
+ box('red', 0, 26.5, .5, 4, 3, 5)
+ box('red', 0, 28.5, 1.5, 3, 2, 3)
+ for (const s of sides) box('eye', s * 4, 19, -6.2, 3, 4, 1)
+ box('bill', 0, 17, -8.2, 4, 2, 5)
+ bone('bill', 0, 15.5, -5.5, 'head')
+ box('bill', 0, 15.2, -7.4, 3, 1, 4)
+ for (const s of sides) {
+  bone('wing_' + s, s * 5.8, 11.5, 0)
+  box('red', s * 7.2, 8.8, .5, 3, 6, 8)
+  box('red', s * 7.2, 5.4, 2, 2, 2, 5)
+  bone('leg_' + s, s * 2.8, 4.5, .5)
+  box('bill', s * 2.8, 2.6, .5, 2, 4, 2)
+  for (const e of [-1, 0, 1]) box('bill', s * 2.8 + e * 1.6, .5, -1.2 - (e ? 0 : 1), 1, 1, 4)
+ }
+}
+
+{
+ const {bone, box} = creature('slag_snail', {
+  story: 'A bead of slag crawled under a discarded boiler lid and stayed. It leaves a warm trail that the chick follows.',
+  role: 'Creature', health: 18, collision: {width: 1.2, height: 1.4}, yaw: .7, pitch: .26
+ })
+ bone('heart', 0, 2, 2, null)
+ box('slag', 0, 4.5, 2, 13, 5, 25)
+ bone('skirt_front', 0, 1, -8)
+ box('lava', 0, 1, -7, 17, 2, 17)
+ box('lava', -3, 1, -16.5, 8, 2, 3)
+ bone('skirt_rear', 0, 1, 8)
+ box('lava', 0, 1, 8, 18, 2, 13)
+ box('lava', 3, 1, 17, 11, 2, 6)
+ bone('tail', 0, 4, 13)
+ box('slag', 0, 5.5, 16, 10, 5, 5)
+ box('slag', 0, 4.2, 20, 7, 3, 4)
+
+ bone('head', 0, 7, -9)
+ box('slag', 0, 10, -12, 13, 13, 8)
+ for (const s of sides) box('eye', s * 3.6, 10.5, -16.2, 3, 5, 1)
+ for (const s of sides) {
+  bone('stalk_' + s, s * 3.6, 16, -11.5, 'head')
+  box('lava', s * 3.6, 19, -11.5, 2, 6, 2)
+  box('lamp', s * 3.6, 24, -11.5, 5, 5, 5)
+ }
+ bone('shell', 0, 7, 4)
+ box('iron', 0, 12.5, 4, 14, 12, 15)
+ box('red', 0, 19.5, 4, 12, 3, 13)
+ box('plate', 0, 21.8, 4, 7, 2, 7)
+ box('guard', 0, 13, -4.2, 12, 11, 2)
+ box('guard', 0, 12.5, 12.2, 12, 11, 2)
+ for (const s of sides) {
+  box('stripes', s * 7.3, 11.5, 4, 2, 7, 11)
+  box('red', s * 6.4, 17.5, 4, 3, 3, 14)
+ }
+}
+
+addBlocks(products)

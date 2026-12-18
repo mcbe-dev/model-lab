@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Furnace Titan RP",
+    "description": "Cinder Foundry • Furnace Titan",
+    "uuid": "c8d8f4f2-3723-46d4-827a-fcfbb24bc616",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b66b3209-f38d-4597-8227-7b1ea781ae63",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

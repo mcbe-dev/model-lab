@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ember_rotor",
+      "geometry": {
+        "default": "geometry.modelling.ember_rotor"
+      },
+      "textures": {
+        "default": "textures/entity/ember_rotor",
+        "dim1": "textures/entity/ember_rotor_dim1",
+        "dim2": "textures/entity/ember_rotor_dim2",
+        "dim3": "textures/entity/ember_rotor_dim3",
+        "dim4": "textures/entity/ember_rotor_dim4",
+        "dim5": "textures/entity/ember_rotor_dim5",
+        "dim6": "textures/entity/ember_rotor_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ember_rotor.idle",
+        "fly": "animation.modelling.ember_rotor.fly",
+        "flare": "animation.modelling.ember_rotor.flare",
+        "hit": "animation.modelling.ember_rotor.hit",
+        "death": "animation.modelling.ember_rotor.death",
+        "state": "controller.animation.modelling.ember_rotor"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ember_rotor"
+      ],
+      "spawn_egg": {
+        "base_color": "#b0adb2",
+        "overlay_color": "#a53e36"
+      }
+    }
+  }
+}

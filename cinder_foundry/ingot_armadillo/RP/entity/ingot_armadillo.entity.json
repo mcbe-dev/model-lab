@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ingot_armadillo",
+      "geometry": {
+        "default": "geometry.modelling.ingot_armadillo"
+      },
+      "textures": {
+        "default": "textures/entity/ingot_armadillo",
+        "dim1": "textures/entity/ingot_armadillo_dim1",
+        "dim2": "textures/entity/ingot_armadillo_dim2",
+        "dim3": "textures/entity/ingot_armadillo_dim3",
+        "dim4": "textures/entity/ingot_armadillo_dim4",
+        "dim5": "textures/entity/ingot_armadillo_dim5",
+        "dim6": "textures/entity/ingot_armadillo_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ingot_armadillo.idle",
+        "walk": "animation.modelling.ingot_armadillo.walk",
+        "rattle": "animation.modelling.ingot_armadillo.rattle",
+        "hit": "animation.modelling.ingot_armadillo.hit",
+        "death": "animation.modelling.ingot_armadillo.death",
+        "state": "controller.animation.modelling.ingot_armadillo"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ingot_armadillo"
+      ],
+      "spawn_egg": {
+        "base_color": "#96939a",
+        "overlay_color": "#fcc844"
+      }
+    }
+  }
+}

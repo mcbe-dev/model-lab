@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rivet_boar",
+      "geometry": {
+        "default": "geometry.modelling.rivet_boar"
+      },
+      "textures": {
+        "default": "textures/entity/rivet_boar",
+        "dim1": "textures/entity/rivet_boar_dim1",
+        "dim2": "textures/entity/rivet_boar_dim2",
+        "dim3": "textures/entity/rivet_boar_dim3",
+        "dim4": "textures/entity/rivet_boar_dim4",
+        "dim5": "textures/entity/rivet_boar_dim5",
+        "dim6": "textures/entity/rivet_boar_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rivet_boar.idle",
+        "walk": "animation.modelling.rivet_boar.walk",
+        "charge": "animation.modelling.rivet_boar.charge",
+        "snort": "animation.modelling.rivet_boar.snort",
+        "hit": "animation.modelling.rivet_boar.hit",
+        "death": "animation.modelling.rivet_boar.death",
+        "state": "controller.animation.modelling.rivet_boar"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rivet_boar"
+      ],
+      "spawn_egg": {
+        "base_color": "#7b7880",
+        "overlay_color": "#a53e36"
+      }
+    }
+  }
+}

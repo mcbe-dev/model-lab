@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quench Barrel RP",
+    "description": "Cinder Foundry • Quench Barrel",
+    "uuid": "8b818d29-36c3-4b19-8134-6607b43aec8f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4aef3c3d-cb3c-4539-8dba-7c0e3aca13fe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

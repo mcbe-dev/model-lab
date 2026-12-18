@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coal Chick BP",
+    "description": "Cinder Foundry • Coal Chick",
+    "uuid": "34d34930-5ef2-42a5-897f-c7c74a07826c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "be356a40-fa89-4479-8f4e-e722f7dd5997",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b067c993-73d3-4289-8664-c8dba4a93cd0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

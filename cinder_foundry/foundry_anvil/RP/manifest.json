@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foundry Anvil RP",
+    "description": "Cinder Foundry • Foundry Anvil",
+    "uuid": "dc53c5b8-ed32-4473-8f8d-bbef0e6cba64",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0678a70d-39d2-4c0a-8f4f-311b3926a4c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

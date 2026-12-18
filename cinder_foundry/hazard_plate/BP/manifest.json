@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hazard Plate BP",
+    "description": "Cinder Foundry • Hazard Plate",
+    "uuid": "bfec89b0-67b8-40ee-89eb-852e353ccc57",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0d19185d-459f-4004-8ef4-775ae540767f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "26a6ac90-0020-45f9-8c00-4e9b5ff2b1e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+# Cinder Foundry
+
+![Eight foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+
+| Name | Static image | Full animation GIF |
+| --- | :---: | :---: |
+| [Furnace Titan](furnace_titan/) | ![Furnace Titan](furnace_titan/previews/furnace_titan-3d.png) | ![Furnace Titan full animation](furnace_titan/previews/furnace_titan-all.gif) |
+| [Bellows Bat](bellows_bat/) | ![Bellows Bat](bellows_bat/previews/bellows_bat-3d.png) | ![Bellows Bat full animation](bellows_bat/previews/bellows_bat-all.gif) |
+| [Ember Rotor](ember_rotor/) | ![Ember Rotor](ember_rotor/previews/ember_rotor-3d.png) | ![Ember Rotor full animation](ember_rotor/previews/ember_rotor-all.gif) |
+| [Tongs Smith](tongs_smith/) | ![Tongs Smith](tongs_smith/previews/tongs_smith-3d.png) | ![Tongs Smith full animation](tongs_smith/previews/tongs_smith-all.gif) |
+| [Rivet Boar](rivet_boar/) | ![Rivet Boar](rivet_boar/previews/rivet_boar-3d.png) | ![Rivet Boar full animation](rivet_boar/previews/rivet_boar-all.gif) |
+| [Ingot Armadillo](ingot_armadillo/) | ![Ingot Armadillo](ingot_armadillo/previews/ingot_armadillo-3d.png) | ![Ingot Armadillo full animation](ingot_armadillo/previews/ingot_armadillo-all.gif) |
+| [Coal Chick](coal_chick/) | ![Coal Chick](coal_chick/previews/coal_chick-3d.png) | ![Coal Chick full animation](coal_chick/previews/coal_chick-all.gif) |
+| [Slag Snail](slag_snail/) | ![Slag Snail](slag_snail/previews/slag_snail-3d.png) | ![Slag Snail full animation](slag_snail/previews/slag_snail-all.gif) |
+| [Foundry Anvil](foundry_anvil/) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) |
+| [Ingot Crate](ingot_crate/) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) |
+| [Quench Barrel](quench_barrel/) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) |
+| [Pouring Furnace](pouring_furnace/) | ![Pouring Furnace](pouring_furnace/previews/pouring_furnace-3d.png) | ![Pouring Furnace](pouring_furnace/previews/pouring_furnace-3d.png) |
+| [Furnace Stack](furnace_stack/) | ![Furnace Stack](furnace_stack/previews/furnace_stack-3d.png) | ![Furnace Stack](furnace_stack/previews/furnace_stack-3d.png) |
+| [Slag Channel](slag_channel/) | ![Slag Channel](slag_channel/previews/slag_channel-3d.png) | ![Slag Channel](slag_channel/previews/slag_channel-3d.png) |
+| [Hazard Plate](hazard_plate/) | ![Hazard Plate](hazard_plate/previews/hazard_plate-3d.png) | ![Hazard Plate](hazard_plate/previews/hazard_plate-3d.png) |
+| [Grate Plate](grate_plate/) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) |
+| [Forge Brick](forge_brick/) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) |
+
+[Download all seventeen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+
+The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
+
+The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. The chick hatched in the coal bin.
+
+## Playing in Bedrock
+
+Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
+
+```text
+/summon modelling:furnace_titan ~ ~ ~
+/summon modelling:bellows_bat ~ ~ ~
+/summon modelling:ember_rotor ~ ~ ~
+/summon modelling:tongs_smith ~ ~ ~
+/summon modelling:rivet_boar ~ ~ ~
+/summon modelling:ingot_armadillo ~ ~ ~
+/summon modelling:coal_chick ~ ~ ~
+/summon modelling:slag_snail ~ ~ ~
+/give @s modelling:foundry_anvil
+/give @s modelling:ingot_crate
+/give @s modelling:quench_barrel
+/give @s modelling:pouring_furnace
+/give @s modelling:furnace_stack
+/give @s modelling:slag_channel
+/give @s modelling:hazard_plate
+/give @s modelling:grate_plate
+/give @s modelling:forge_brick
+```
+
+All eight creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+
+```text
+/event entity @e[type=modelling:furnace_titan,c=1] modelling:slam
+/event entity @e[type=modelling:furnace_titan,c=1] modelling:roar
+/event entity @e[type=modelling:tongs_smith,c=1] modelling:quench
+/event entity @e[type=modelling:rivet_boar,c=1] modelling:charge
+/event entity @e[type=modelling:furnace_titan,c=1] modelling:death
+```
+
+Every creature accepts the `modelling:death` event. It plays the full death clip, cools every glowing part and then removes the entity.
+
+## Building with the blocks
+
+Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+
+## Source and checks
+
+Run `npm ci`, `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node check-textures.mjs`, `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+
+The tests compare every export with its archive and check UV islands, emission and the cooling textures. They sample each clip at 20 fps for ground contact, visible bounds and cubes that cut into each other. Live gameplay, material brightness and collision behavior remain unverified.

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellows Bat RP",
+    "description": "Cinder Foundry • Bellows Bat",
+    "uuid": "0d3531ea-272f-4f9d-8a02-77eddeb6912d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4835f84f-4616-4fa6-854b-4cf6b0e04868",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

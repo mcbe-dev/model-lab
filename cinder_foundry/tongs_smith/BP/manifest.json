@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tongs Smith BP",
+    "description": "Cinder Foundry • Tongs Smith",
+    "uuid": "d89c513f-1497-4c26-8c6c-dc80c053a79c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "37cefd61-da72-499c-8cf7-27e048c88ee2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f4bdeda7-70be-4caa-8708-6125d9f11850",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

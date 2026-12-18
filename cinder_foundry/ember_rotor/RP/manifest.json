@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Rotor RP",
+    "description": "Cinder Foundry • Ember Rotor",
+    "uuid": "4f6f9692-c561-4d89-8e02-c27b01c8ad71",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "21c64df2-d2b3-4d3a-85ee-d31cbd9cf7a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

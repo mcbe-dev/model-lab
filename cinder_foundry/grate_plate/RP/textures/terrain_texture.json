@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "grate_plate",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_grate_plate": {
+      "textures": "textures/blocks/grate_plate"
+    }
+  }
+}

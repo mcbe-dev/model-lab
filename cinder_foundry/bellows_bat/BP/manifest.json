@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellows Bat BP",
+    "description": "Cinder Foundry • Bellows Bat",
+    "uuid": "0f5005f5-4a7e-466c-8404-ad26d4bd3573",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e6effdf6-e3a5-4437-89e8-7fbfabc216cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0d3531ea-272f-4f9d-8a02-77eddeb6912d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

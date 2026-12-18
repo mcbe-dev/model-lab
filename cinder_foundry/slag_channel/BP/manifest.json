@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slag Channel BP",
+    "description": "Cinder Foundry • Slag Channel",
+    "uuid": "6b6b2b7e-6d53-41bc-823e-5abf7b65b20a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b8ee4b93-b795-442e-8efe-752a569a68dc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a59b9e6a-464b-4d63-849f-c17a40b0e7cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

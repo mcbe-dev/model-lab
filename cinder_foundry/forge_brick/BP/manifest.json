@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Forge Brick BP",
+    "description": "Cinder Foundry • Forge Brick",
+    "uuid": "1e031e0c-8fc1-4a39-8cc1-d802b59d2dc7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c865557c-c325-49f6-8d61-15f669a4ec6b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "53142349-47f6-4f47-8fc3-36be496a2a46",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

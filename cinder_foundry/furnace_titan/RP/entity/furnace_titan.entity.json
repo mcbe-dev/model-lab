@@ -1,0 +1,51 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:furnace_titan",
+      "geometry": {
+        "default": "geometry.modelling.furnace_titan"
+      },
+      "textures": {
+        "default": "textures/entity/furnace_titan",
+        "dim1": "textures/entity/furnace_titan_dim1",
+        "dim2": "textures/entity/furnace_titan_dim2",
+        "dim3": "textures/entity/furnace_titan_dim3",
+        "dim4": "textures/entity/furnace_titan_dim4",
+        "dim5": "textures/entity/furnace_titan_dim5",
+        "dim6": "textures/entity/furnace_titan_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.furnace_titan.idle",
+        "walk": "animation.modelling.furnace_titan.walk",
+        "slam": "animation.modelling.furnace_titan.slam",
+        "roar": "animation.modelling.furnace_titan.roar",
+        "stoke": "animation.modelling.furnace_titan.stoke",
+        "hit": "animation.modelling.furnace_titan.hit",
+        "death": "animation.modelling.furnace_titan.death",
+        "state": "controller.animation.modelling.furnace_titan"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.furnace_titan"
+      ],
+      "spawn_egg": {
+        "base_color": "#38313c",
+        "overlay_color": "#fa8e16"
+      }
+    }
+  }
+}

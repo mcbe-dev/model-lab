@@ -2,7 +2,7 @@ process.chdir(import.meta.dirname)
 import fs from 'node:fs'
 import z from 'node:zlib'
 import {createRequire} from 'node:module'
-const {PNG}=createRequire(new URL('../github_octocat/package.json',import.meta.url))('pngjs')
+const {PNG}=createRequire(import.meta.url)('pngjs')
 fs.mkdirSync('previews',{recursive:true})
 const int=n=>{let b=Buffer.alloc(4);b.writeUInt32BE(n);return b}
 function chunk(k,b){let c=Buffer.concat([Buffer.from(k),b]);return Buffer.concat([int(b.length),c,int(z.crc32(c))])}

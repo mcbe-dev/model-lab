@@ -1,16 +1,19 @@
+import {tracked} from './_build/files.mjs'
+import {envelope} from './_build/bounds.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {createHash} from 'node:crypto'
 
 process.chdir(import.meta.dirname)
-const require=createRequire(new URL('./etc/github_octocat/package.json',import.meta.url))
+const require=createRequire(import.meta.url)
 const {zipSync,unzipSync}=require('fflate')
 const {PNG}=require('pngjs')
-const files=execFileSync('git',['ls-files','-z','--','*.bbmodel','*.geo.json','*.animation.json','*.mcaddon'],{encoding:'utf8'}).split('\0').filter(Boolean)
+const files=tracked('*.bbmodel','*.geo.json','*.animation.json','*.mcaddon')
 const read=f=>fs.readFileSync(f)
 const hash=b=>createHash('sha256').update(b).digest('hex')
+let constants=0,boxes=0
+const handled=new Set()
 const pending=new Map(),assets=new Map(),stats={}
 function save(file,bytes,result){
  const type=file.split('/').pop().split('.').slice(1).join('.')
@@ -79,9 +82,7 @@ function reduce(track,animator,channel){
 }
 
 // Preserve the painted atlas slot and stable UUIDs. Only this reviewed shell is eligible.
-function trimMaw(bb){
- const file='brinebound/lantern_maw/RP/models/entity/lantern_maw.geo.json'
- const bytes=read(file),geo=JSON.parse(bytes)
+function trimMaw(bb,geo){
  const body=geo['minecraft:geometry'][0].bones.find(b=>b.name==='body')
  const index=body.cubes.findIndex(c=>String(c.uv)==='220,33')
  if(index<0)return
@@ -99,16 +100,15 @@ function trimMaw(bb){
  group.children.splice(index,1)
  bb.elements.splice(bb.elements.indexOf(element),1)
  body.cubes.splice(index,1)
- save(file,bytes,encode(geo))
+
 }
 for(const file of files.filter(f=>f.endsWith('.bbmodel'))){
  const bytes=read(file),bb=JSON.parse(bytes)
- if(file==='brinebound/lantern_maw/lantern_maw.bbmodel')trimMaw(bb)
  const anim=file.replace(/([^/]+)\.bbmodel$/,'RP/animations/$1.animation.json')
  if(files.includes(anim)){
   const raw=read(anim),data=JSON.parse(raw)
   for(const [name,clip] of Object.entries(data.animations)){
-   const before=removed
+   const before=removed+constants
    clips++
    const source=bb.animations?.find(a=>a.name===name)
    for(const [bone,channels] of Object.entries(clip.bones??{})){
@@ -117,16 +117,39 @@ for(const file of files.filter(f=>f.endsWith('.bbmodel'))){
      if(!['position','rotation','scale'].includes(channel)||typeof track!=='object'||Array.isArray(track))continue
      // The beam emitter contract requires a key on every firing tick.
      const pinned=(file.startsWith('void_hollow/')&&bone.startsWith('bolt_'))||bone==='heart'&&/\.zenith_keeper\.(lance|trident)$/.test(name)
-     reduce(track,pinned?null:animator,channel)
+     // A constant zero scale hides inactive effect planes. Keep the channel
+     // through blends and leave both editable timeline endpoints intact.
+     const vs=Object.values(track)
+     if(file.startsWith('void_hollow/')&&!file.startsWith('void_hollow/void_watcher/')&&
+        /^(fx_|bolt_|portal$)/.test(bone)&&channel==='scale'&&vs.length>=2&&
+        vs.every(v=>numeric(v)&&v.every(x=>x===0))){
+      channels[channel]=[0,0,0]
+      constants++
+     }else reduce(track,pinned?null:animator,channel)
     }
    }
-   if(before!==removed)changedClips++
+   if(before!==removed+constants)changedClips++
+  }
+  if(file.startsWith('brinebound/')){
+   const model=anim.replace('/animations/','/models/entity/').replace('.animation.json','.geo.json')
+   const source=read(model),geo=JSON.parse(source)
+   if(file.endsWith('/lantern_maw.bbmodel'))trimMaw(bb,geo)
+   const {bones,description:d}=geo['minecraft:geometry'][0]
+   const {diameter,center}=envelope(bones,data.animations)
+   if(diameter<d.visible_bounds_width&&diameter<=d.visible_bounds_height){
+    d.visible_bounds_width=d.visible_bounds_height=diameter
+    d.visible_bounds_offset=[0,center,0]
+    bb.visible_box=[diameter,diameter,center]
+    boxes++
+   }
+   handled.add(model)
+   save(model,source,encode(geo))
   }
   save(anim,raw,encode(data))
  }
  save(file,bytes,encode(bb))
 }
-for(const file of files.filter(f=>f.endsWith('.geo.json')&&!pending.has(f))){
+for(const file of files.filter(f=>f.endsWith('.geo.json')&&!handled.has(f))){
  const bytes=read(file)
  save(file,bytes,encode(JSON.parse(bytes)))
 }
@@ -148,7 +171,7 @@ for(const file of files.filter(f=>f.endsWith('.mcaddon'))){
 }
 for(const [name,a] of assets)assert(a.hits,name)
 console.table(stats)
-console.log({clips,changedClips,tracks,keys,removed,samples,maxError})
+console.log({constants,boxes,clips,changedClips,tracks,keys,removed,samples,maxError})
 if(process.argv.includes('--write')){
  for(const [file,{original}] of pending)assert.equal(hash(read(file)),original,file)
  for(const [file,{result}] of pending)fs.writeFileSync(file,result)

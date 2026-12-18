@@ -1,3 +1,4 @@
+import {wanted} from '../_build/select.mjs'
 import {inks,header} from './header.mjs'
 import fs from 'node:fs'
 export const order='summon idle walk run jump fly glide attack defense defense_idle defense_attack defense_end healing hit death'.split(' ')
@@ -25,6 +26,7 @@ function mix(a,b,u){
 }
 // Extra blend frames leave every original clip at its full duration.
 export function renderReel(gifenc,file,clips,sample,draw){
+ if(!wanted(file))return
  const {entries,frames}=playlist(clips)
  const gif=gifenc.GIFEncoder()
  const palette=gifenc.quantize(Buffer.concat(entries.flatMap(({key,ticks})=>

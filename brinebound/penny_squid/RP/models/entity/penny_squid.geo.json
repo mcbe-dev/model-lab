@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.penny_squid","texture_width":128,"texture_height":64,"visible_bounds_width":8,"visible_bounds_height":7,"visible_bounds_offset":[0,1,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.penny_squid","texture_width":128,"texture_height":64,"visible_bounds_width":4,"visible_bounds_height":4,"visible_bounds_offset":[0,0.6875,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
 {"name":"body","pivot":[0,11,0],"cubes":[{"origin":[-6,7.5,-5],"size":[12,11,10],"inflate":0.0371504749303133,"uv":[0,0]},
 {"origin":[-6.5,15,-5.5],"size":[13,2,11],"inflate":-0.05478905348597124,"uv":[44,0]},
 {"origin":[-4.5,17.5,-4],"size":[9,3,8],"inflate":0.043651732511703394,"uv":[92,0]},

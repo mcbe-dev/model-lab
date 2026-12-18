@@ -1,3 +1,4 @@
+import {wanted} from '../_build/select.mjs'
 import {renderReel} from '../_motion/reel.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
@@ -159,11 +160,11 @@ if(audit){
 const sceneOnly=process.argv.includes('--scene')
 const selected=products.filter(p=>!sceneOnly&&(!process.argv.includes('--only')||process.argv.includes(p.id)))
 const reelsOnly=process.argv.includes('--reels-only')
-if(sceneOnly||!reelsOnly&&!process.argv.includes('--only'))
+if(wanted('scene')&&(sceneOnly||!reelsOnly&&!process.argv.includes('--only')))
  save('previews/brinebound',renderScene(camera,products))
 for(const p of selected){
  const {yaw,pitch}=p
- if(reelsOnly)continue
+ if(reelsOnly||!wanted('stills',p.id))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  save(p.out+'3d',render(p,720,yaw,pitch,p.action==='reveal'?'reveal':'idle',p.action==='reveal'?.8:0))
  const tex=pngFromModel(p)
@@ -177,6 +178,7 @@ function pngFromModel(p){
 }
 fs.mkdirSync('previews',{recursive:true})
 function animateGif(file,count,get){
+ if(!wanted(file+'.gif'))return
  const gif=gifenc.GIFEncoder()
  for(let f=0;f<count;f++){
   const im=get(f/20)

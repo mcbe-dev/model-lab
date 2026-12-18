@@ -101,7 +101,7 @@ The movement layer adds diagonal steps or a quicker trot to the current spell. T
 
 ## Rebuild and verify
 
-Run `npm ci`, `npm run build` and `npm test` here with Node.js 22 or later. [build.mjs](build.mjs) regenerates the model, packs and archive. Preserve manual Blockbench changes separately before rebuilding. Each paw has its own moss pattern. Repeated spell pieces share UVs. The small orb uses negative inflation to fit the lettering.
+Run `npm ci` at the repository root. Run `npm run build` and `npm test` here with Node.js 22 or later. [build.mjs](build.mjs) regenerates the model, packs and archive. Preserve manual Blockbench changes separately before rebuilding. Each paw has its own moss pattern. Repeated spell pieces share UVs. The small orb uses negative inflation to fit the lettering.
 
 The saved model passed Blockbench validation. Offline checks cover embedded texture bytes, pack contents, animation references, sampled bounds, GIF decoding and timing, and simulated casts. The previews use an offline renderer. In-game loading, targeting, timing and graphics remain unverified.
 

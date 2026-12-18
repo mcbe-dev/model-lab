@@ -1,1 +1,4 @@
 /bridge/
+
+node_modules/
+/_build/.cache/

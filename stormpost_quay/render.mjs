@@ -1,3 +1,4 @@
+import {wanted} from '../_build/select.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
@@ -69,6 +70,7 @@ function motionFrame(p) {
  return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
+ if (!wanted(file)) return
  const encoder = gifenc.GIFEncoder()
  for (let i = 0; i < count; i++) {
   const {data, width, height} = draw(i / 20)
@@ -92,12 +94,13 @@ function animations(p) {
 
 const chosen = products.filter(p => !picked.length || picked.includes(p.id))
 if (!flags.has('--scene')) for (const entry of chosen) {
+ if (!wanted('*',entry.id)) continue
  const p = load(entry)
  fs.mkdirSync(p.id + '/previews', {recursive: true})
- if (!flags.has('--reels-only')) stills(p)
+ if (wanted('stills',p.id) && !flags.has('--reels-only')) stills(p)
  if (p.mob && !flags.has('--stills')) animations(p)
 }
-if (flags.has('--scene') || !picked.length && !flags.has('--reels-only')) {
+if (wanted('scene') && (flags.has('--scene') || !picked.length && !flags.has('--reels-only'))) {
  fs.mkdirSync('previews', {recursive: true})
  savePng('previews/stormpost_quay.png', renderScene(Object.fromEntries(products.map(p => [p.id, load(p)]))))
 }

@@ -1,3 +1,4 @@
+import {wanted} from '../../_build/select.mjs'
 import {header,inks,schedule} from '../../_motion/header.mjs'
 import {renderReel} from '../../_motion/reel.mjs'
 import {single,clips} from './playback.mjs'
@@ -11,7 +12,7 @@ const tex=png('RP/textures/entity/moss_mage.png'), icon=png('moss_mage.png')
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/moss_mage-'+k
 const reelsOnly=process.argv.includes('--reels-only')
-function still(k,im){if(reelsOnly)return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
+function still(k,im){if(reelsOnly||!wanted('stills'))return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
  const w=n*src.width,im=new PNG({width:w,height:n*src.height})
  for(let y=0;y<n*src.height;y++)for(let x=0;x<w;x++){
@@ -89,6 +90,7 @@ function layered(type,t){
 }
 renderReel(gifenc,out('all')+'.gif',clips,layered,pose=>render(432,384,pose,.52,.32,62,1))
 if(!reelsOnly)for(const [type,clip] of Object.entries({...clips,defense_cycle:{animation_length:6.8}})){
+ if(!wanted(type))continue
  const gif=gifenc.GIFEncoder()
  const frames=[]
  for(let f=0;f<Math.round(clip.animation_length*20);f++){

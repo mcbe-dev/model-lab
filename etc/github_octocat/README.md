@@ -85,7 +85,7 @@ The companion and monster share the same rig. A wave travels through alternating
 
 Open [the Blockbench project](github_octocat.bbmodel) to edit 41 cubes across 20 bones. The ears reach 23 model units above ground. The seven summon bones sit beside the model in Edit mode. The three attack effect bones sit inside the head in Edit mode. Scrub the [animation tracks](RP/animations/github_octocat.animation.json) at 0.35, 0.50 and 0.55 seconds to see the split, contact and merge.
 
-Use Node.js 24 and run `npm ci`, `npm run build` and `npm test` here. [The generator](build.mjs) rewrites the project, packs and archive. Preserve manual edits before rebuilding. [The renderer](render.mjs) checks every decoded GIF frame against the indexed source. [The tests](test.mjs) check package contents, UV bounds, embedded texture, attack timing and [simulated playback](playback.mjs), including interruptions and death priority.
+Use Node.js 24 and run `npm ci` at the repository root. Run `npm run build` and `npm test` here. [The generator](build.mjs) rewrites the project, packs and archive. Preserve manual edits before rebuilding. [The renderer](render.mjs) checks every decoded GIF frame against the indexed source. [The tests](test.mjs) check package contents, UV bounds, embedded texture, attack timing and [simulated playback](playback.mjs), including interruptions and death priority.
 
 Blockbench validated the saved model on disk with no errors or warnings. Offline checks passed. Minecraft gameplay has not been tested. Verify import, taming, owner defense, hit timing, lethal hits during each state and content logs in a clean world. The previews use a software renderer and simulated query values.
 

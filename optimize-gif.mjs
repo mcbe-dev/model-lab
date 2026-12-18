@@ -1,3 +1,4 @@
+import {tracked} from './_build/files.mjs'
 import {gifTicks} from './_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import os from 'node:os'
@@ -7,10 +8,11 @@ import {execFile, execFileSync} from 'node:child_process'
 import {promisify} from 'node:util'
 
 process.chdir(import.meta.dirname)
-const {GifReader} = createRequire(new URL('./etc/github_octocat/package.json', import.meta.url))('omggif')
+const {GifReader} = createRequire(import.meta.url)('omggif')
 const run = promisify(execFile)
-const tool = process.env.GIFSICLE || 'gifsicle'
-const files = execFileSync('git', ['ls-files', '-z', '--', '*.gif'], {encoding:'utf8'}).split('\0').filter(Boolean)
+const local = path.resolve('_build/.cache/gifsicle.exe')
+const tool = process.env.GIFSICLE || (process.platform === 'win32' && fs.existsSync(local) ? local : 'gifsicle')
+const files=tracked('*.gif')
 const requested = new Set(process.argv.slice(2))
 if (requested.size) {
   for (const name of requested) if (!files.includes(name)) throw Error('Unknown tracked GIF: ' + name)

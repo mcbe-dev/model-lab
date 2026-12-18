@@ -41,7 +41,7 @@ These are passive showcase entities. They breathe in water and air and use groun
 Run these commands from this directory with Node.js 24. The build writes the editable Blockbench sources, standalone packs, combined archive, previews and galleries. Save hand edits separately before rebuilding.
 
 ```sh
-npm ci
+npm ci --prefix ..
 npm run build
 npm test
 ```

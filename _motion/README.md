@@ -36,7 +36,7 @@ Octocat and Moss Mage tip over at full size. Each Void Hollow creature uses a se
 
 ![Void Watcher full reel](../void_hollow/void_watcher/previews/void_watcher-all.gif)
 
-The [reel CLI](reels.mjs) renders every animated product with its own camera and pose sampler. Install dependencies with `npm ci` in each renderer directory. The [Watcher](../void_hollow/void_watcher/) also needs its verified offline particle cache. Run these commands from the repository root after rebuilding model exports.
+The [reel CLI](reels.mjs) renders every animated product with its own camera and pose sampler. Install dependencies with `npm ci` at the repository root. The [Watcher](../void_hollow/void_watcher/) also needs its verified offline particle cache. Run these commands from the repository root after rebuilding model exports.
 
 | Command | Result |
 | --- | --- |
@@ -56,16 +56,16 @@ Run `node _motion/catalog.mjs` from the repository root after rebuilding the pre
 
 ## Model and animation optimization
 
-After rebuilding products and before compressing PNGs, run `npm ci --prefix etc/github_octocat` once for the shared dependencies. Run `node optimize-models.mjs` at the repository root to preview changes to tracked files. Add `--write` to apply them. Run the product tests after optimization.
+After rebuilding products and before compressing PNGs, run `npm ci` once for the shared dependencies. Run `node optimize-models.mjs` at the repository root to preview changes to tracked files. Add `--write` to apply them. Run the product tests after optimization.
 
-The optimizer compacts generated JSON, updates matching add-on entries and removes redundant interior keys from matching linear Blockbench and Bedrock tracks. It checks the original key times and interval midpoints within 1e-9 per component. It retains endpoints, expression tracks and designated beam and projectile keys. The only geometry removal is a reviewed cube inside Lantern Maw's opaque body. Keeping its atlas slot during painting preserves texture coordinates and element IDs.
+The optimizer compacts generated JSON, updates matching add-on entries and removes redundant interior keys from matching linear Blockbench and Bedrock tracks. It checks the original key times and interval midpoints within 1e-9 per component. It retains endpoints, expression tracks and designated beam and projectile keys. The optimizer also stores inactive Void Hollow effect scales as constant vectors and tightens six Brinebound visibility boxes using conservative joint radii. The only geometry removal is a reviewed cube inside Lantern Maw's opaque body. Keeping its atlas slot during painting preserves texture coordinates and element IDs.
 
 ## Lossless GIF compression
 
-Install Gifsicle (tested with 1.93) on PATH or set `GIFSICLE` to its executable. Run `npm ci --prefix etc/github_octocat` for the shared GIF decoder. After rendering, run `node optimize-gif.mjs` at the repository root for all Git-tracked GIFs, or append individual repository-relative GIF paths. Stage new files first.
+Install Gifsicle (tested with 1.93) on PATH or set `GIFSICLE` to its executable. Run `npm ci` for the shared GIF decoder. After rendering, run `node optimize-gif.mjs` at the repository root for all Git-tracked GIFs, or append individual repository-relative GIF paths. Stage new files first.
 
 Gifsicle can combine consecutive identical frames by adding their delays. The optimizer checks dimensions, loop count and total duration, then compares composited RGBA pixels at every 50 ms tick. Both timelines must use positive delays divisible by 50 ms. It accepts only smaller results and skips transparent starting canvases and disposal modes requiring background or previous-frame restoration. Run `node _motion/reels.mjs --check` after compression.
 
 ## Verification
 
-Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../etc/github_octocat/), run `node _motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.
+Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After running `npm ci` at the root, run `node _motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.

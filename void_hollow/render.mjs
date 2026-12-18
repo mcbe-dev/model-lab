@@ -1,3 +1,4 @@
+import {wanted} from '../_build/select.mjs'
 import {particleRenderer} from './particle-preview.mjs'
 import {radians} from './sides.mjs'
 import {speed,spin} from './rotor.mjs'
@@ -15,6 +16,7 @@ const save=(f,im)=>saveChanged(f+'.png',PNG.sync.write(im))
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
 function sample(track,t,v=0){
+ if(Array.isArray(track))return track.slice()
  if(!track)return [v,v,v]
  const seq=Object.entries(track).sort(([a],[b])=>a-b)
  let [prev,x]=seq[0]
@@ -149,7 +151,7 @@ const reelsOnly=process.argv.includes('--reels-only')
 for(const p of products){
  const yaw=p.id==='gloom_moth'?.2:p.id==='rift_wyrm'?.64:p.id==='rift_wyrmling'?.72:(p.family??p.id)==='eclipse_engine'?.34:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:p.id==='rift_wyrm'?.12:.26
  p.yaw=yaw;p.pitch=pitch
- if(reelsOnly||process.env.HOLLOW_RIG&&!process.env.HOLLOW_RIG.split(',').includes(p.id))continue
+ if(!wanted('stills',p.id)||reelsOnly||process.env.HOLLOW_RIG&&!process.env.HOLLOW_RIG.split(',').includes(p.id))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  const hero=render(p,p.adult?1080:720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:p.id==='rift_wyrm'?.55:0)
  save(p.out+'3d',hero)
@@ -184,6 +186,7 @@ for(const p of products){
 }
 fs.mkdirSync('previews',{recursive:true})
 function animateGif(file,count,get){
+ if(!wanted(file+'.gif'))return
  const gif=gifenc.GIFEncoder()
  for(let f=0;f<count;f++){
   const im=get(f/20)
@@ -310,7 +313,7 @@ function diorama(){
  place(seedling,'idle',0,[14,80,8],.15,-.24)
  save('previews/void_hollow',im)
 }
-if(!reelsOnly&&!process.env.HOLLOW_RIG)diorama()
+if(wanted('scene')&&!reelsOnly&&!process.env.HOLLOW_RIG)diorama()
 
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

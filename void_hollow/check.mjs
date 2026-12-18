@@ -84,7 +84,8 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
   const expected=['death','summon'].includes(action)?0:action==='ranged'||action==='attack'&&clip.bones.bolt_seal_0?.position||action==='attack'&&id==='void_watcher'?1:-1
   const active=new Set()
   for(const plane of planes){
-   const {scale}=clip.bones[plane.name]
+   const raw=clip.bones[plane.name].scale
+   const scale=Array.isArray(raw)?{'0.00':raw}:raw
    assert.deepEqual(Object.values(scale)[0],[0,0,0])
    assert.deepEqual(Object.values(scale).at(-1),[0,0,0])
    for(const [t,[size]] of Object.entries(scale))if(size>0){
@@ -303,6 +304,19 @@ for(const {id,mob,friend,boss,young,adult} of products){
       const angles=keys.filter(k=>k.channel==='rotation')
       for(const k of angles)assert(Math.abs(+k.data_points[0].z-ratio[name]*speed[type]*k.time)<.001)
       assert.equal(+angles.at(-1).data_points[0].z%90===0,true)
+      continue
+     }
+     if(Array.isArray(data)){
+      assert.equal(channel,'scale')
+      assert.deepEqual(data,[0,0,0])
+      const source=keys.filter(k=>k.channel===channel)
+      assert(source.length>=2)
+      for(const k of source){
+       assert.equal(k.interpolation,'linear')
+       assert.equal(k.data_points.length,1)
+       const {x,y,z}=k.data_points[0]
+       assert.deepEqual([+x,+y,+z],data)
+      }
       continue
      }
      const entries=Object.entries(data)

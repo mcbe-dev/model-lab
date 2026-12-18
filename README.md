@@ -91,6 +91,23 @@ The default render controller uses Geometry.default, Texture.default and Materia
 
 Create bone keyframes in Animate and export to `RP/animations/`. Map each full ID to an alias in `animations` and call it from `scripts.animate`. Use `animation_controllers` for transitions between states such as idle and walking.
 
+## Incremental builds
+
+Use Node.js 24 and run `npm ci` once at the root. The eleven npm workspaces share one lockfile. Install oxipng and Gifsicle on PATH or set `GIFSICLE` to the executable. Void Hollow also uses the [offline vanilla particle cache](void_hollow/void_watcher/README.md).
+
+| Root command | Purpose |
+| --- | --- |
+| `npm test` | Check all products, archives, bounds, textures, motion, reels and galleries. |
+| `npm run build -- --baseline` | Index an already verified checkout before editing. This trusts the current generated files. |
+| `npm run build` | Rebuild changed collections and render affected previews in parallel. |
+| `npm run build -- brinebound` | Limit the build to one collection. Standalone targets use paths such as `etc/moss_mage`. |
+| `npm run build -- --force` | Rebuild everything, including previews. |
+| `npm run auditModels` | Inspect geometry, constant channels, custom emitters and archive parity. |
+
+Save manual edits separately before building. The generators overwrite exports and editable projects. The first build without a baseline regenerates all selected products. Use the root build for automatic model, PNG and lossless GIF optimization. Individual workspace commands still run the original generators.
+
+The pipeline hashes sources and outputs, rebuilds exports per collection, and checks each product's textures, geometry, clips and camera framing. A clip edit also refreshes its reel and any affected studies. A changed shared camera invalidates all clips for that rig. The cache lives in `_build/.cache/`. Set `MODEL_JOBS` to limit parallel processes (default up to four). Use one build at a time. Resolve failing checks before reindexing.
+
 ## Verification
 
 Run `node etc/tide_lantern/check.mjs` from the repository root with Node.js 22 or later to check Tide Lantern’s references and Box UV layout. Inspect the renders separately.

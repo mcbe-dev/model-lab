@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/shardback-summon.gif) · 1.2 s · once | [Idle](previews/shardback-idle.gif) · 3.2 s · loop |
+| [Summon](previews/shardback-summon.gif) · 1.2 s · hold | [Idle](previews/shardback-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![shardback summon](previews/shardback-summon.gif) | ![shardback idle](previews/shardback-idle.gif) |
 
@@ -42,7 +42,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![shardback walk](previews/shardback-walk.gif) | ![shardback run](previews/shardback-run.gif) |
 
-| [Attack](previews/shardback-attack.gif) · 2.5 s · once | [Ranged](previews/shardback-ranged.gif) · 2.8 s · once |
+| [Attack](previews/shardback-attack.gif) · 2.5 s · hold | [Ranged](previews/shardback-ranged.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![shardback attack](previews/shardback-attack.gif) | ![shardback ranged](previews/shardback-ranged.gif) |
 

@@ -1,3 +1,4 @@
+import {sign} from './sides.mjs'
 // Effect bones live inside the rig at rest. Only the active cast exposes them.
 export const spells={
  rift_skitter:['Twin fangs','split',2],
@@ -37,7 +38,7 @@ export function cast(p,rig,primary=false){
  const charge=t=>smooth(t/release)*(1-smooth((t-release)/(duration-release)))
  const kick=t=>Math.sin(Math.PI*clamp((t-release)/.55))
  for(const {name} of rig){
-  const [part,side]=name.split('_'),s=Number(side)||1
+  const [part,side]=name.split('_'),s=sign(side)||1
   const fixed=['foot','leg'].includes(part)
   const b=bones[name]={position:track(t=>fixed?zero:[0,unit*charge(t),unit*(charge(t)+2*kick(t))])}
   if(part==='dial'||part==='rotor')b.rotation=track(t=>[0,0,(part==='dial'?2:-1)*45*t])
@@ -100,14 +101,14 @@ export function cast(p,rig,primary=false){
    })
   }
  }
- return {animation_length:duration,loop:false,bones}
+ return {animation_length:duration,loop:'hold_on_last_frame',bones}
 }
 export function bossMotion(p,rig,idle,fly){
  const dragon=(p.family??p.id)==='rift_wyrm'
  for(const [action,seconds] of [[idle,3.2],[fly,1.6]]){
   const wave=fn=>frames(seconds,t=>fn(t*tau/seconds))
   for(const {name} of rig){
-   const [part,index]=name.split('_'),s=Number(index)
+   const [part,index]=name.split('_'),s=sign(index)
    const b=action[name]={position:wave(a=>[0,3*Math.sin(a),0])}
    if(part==='gear'){
     const theta=s*Math.PI/6
@@ -122,7 +123,7 @@ export function bossMotion(p,rig,idle,fly){
     const tip=name.endsWith('_tip')
     const lift=a=>action===idle?9*Math.sin(a):8*(1-Math.cos(a))+15*Math.sin(a)
     const flex=a=>(action===idle?4:11)*Math.sin(a)*(1-Math.cos(a))
-    b.rotation=wave(a=>[0,0,s*(lift(a)+(tip?flex(a):0))])
+    b.rotation=wave(a=>[0,0,-s*(lift(a)+(tip?flex(a):0))])
     // The bend is at the wrist, even though the editor groups share a shoulder pivot.
     if(tip)b.position=wave(a=>{
      const arc=t=>{

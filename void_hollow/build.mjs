@@ -11,7 +11,8 @@ import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {execFileSync} from 'node:child_process'
 import {zipSync,unzipSync} from 'fflate'
-import {products,separateFaces} from './models.mjs'
+import {products} from './models.mjs'
+import {lift,separateFaces} from './faces.mjs'
 import {paint} from './paint.mjs'
 import {animate} from './motion.mjs'
 process.chdir(import.meta.dirname)
@@ -53,7 +54,7 @@ for(const p of products){
   bones.push({name:'portal',pivot:[0,0,0],cubes:[]})
  }
  const fx=mob&&sprites(bones)
- const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot)
+ const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot,lift(id))
  if(mob)paintFx(im,fx)
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}

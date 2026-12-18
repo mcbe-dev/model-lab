@@ -8,7 +8,7 @@ The Wyrm nested beneath the island long before the star fell. It swallowed the h
 
 [Blockbench project](rift_wyrm.bbmodel) · [Individual add-on](rift_wyrm.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-535 cubes · 77 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
+543 cubes · 77 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -18,7 +18,7 @@ The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the char
 
 Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
 
-At rest the adult stands about 7.1 blocks tall. Its 498 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
+At rest the adult stands about 7.1 blocks tall. Its 506 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
 
 <!-- clips:start -->
 
@@ -36,15 +36,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_wyrm-summon.gif) · 2.4 s · once | [Idle](previews/rift_wyrm-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_wyrm-summon.gif) · 2.4 s · hold | [Idle](previews/rift_wyrm-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![rift_wyrm summon](previews/rift_wyrm-summon.gif) | ![rift_wyrm idle](previews/rift_wyrm-idle.gif) |
 
-| [Fly](previews/rift_wyrm-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrm-attack.gif) · 4 s · once |
+| [Fly](previews/rift_wyrm-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrm-attack.gif) · 4 s · hold |
 |:---:|:---:|
 | ![rift_wyrm fly](previews/rift_wyrm-fly.gif) | ![rift_wyrm attack](previews/rift_wyrm-attack.gif) |
 
-| [Ranged](previews/rift_wyrm-ranged.gif) · 4 s · once | [Hit](previews/rift_wyrm-hit.gif) · 0.5 s · once |
+| [Ranged](previews/rift_wyrm-ranged.gif) · 4 s · hold | [Hit](previews/rift_wyrm-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![rift_wyrm ranged](previews/rift_wyrm-ranged.gif) | ![rift_wyrm hit](previews/rift_wyrm-hit.gif) |
 

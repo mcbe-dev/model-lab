@@ -34,15 +34,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · once | [Idle](previews/gloom_moth-idle.gif) · 3.2 s · loop |
+| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · hold | [Idle](previews/gloom_moth-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![gloom_moth summon](previews/gloom_moth-summon.gif) | ![gloom_moth idle](previews/gloom_moth-idle.gif) |
 
-| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 2.5 s · once |
+| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![gloom_moth fly](previews/gloom_moth-fly.gif) | ![gloom_moth attack](previews/gloom_moth-attack.gif) |
 
-| [Ranged](previews/gloom_moth-ranged.gif) · 2.8 s · once | [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once |
+| [Ranged](previews/gloom_moth-ranged.gif) · 2.8 s · hold | [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![gloom_moth ranged](previews/gloom_moth-ranged.gif) | ![gloom_moth hit](previews/gloom_moth-hit.gif) |
 

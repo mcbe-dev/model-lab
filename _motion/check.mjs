@@ -32,17 +32,24 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
  if(!cat&&!mage){
   const lids=project.outliner.flatMap(g=>g.children.filter(c=>c.name?.startsWith('lid_')))
   assert.equal(lids.length,10)
+  const [open,shut]=lids.map(g=>project.elements.find(e=>e.uuid===g.children[0]).from[2])
+  const rest=i=>i ? (shut-open)/2 : (open-shut)/2
   const tracks=lids.map(({name})=>{
    const channels=clips['animation.modelling.'+id+'.death'].bones[name]
    assert.deepEqual(Object.keys(channels),['position'])
-   for(const [x,y,z] of Object.values(channels.position))assert(x===0&&y===0&&Math.abs(z)<=.08)
+   for(const [x,y,z] of Object.values(channels.position))assert(x===0&&y===0&&Math.abs(z)<=shut-open+1e-6)
    return Object.entries(channels.position)
   })
+  const raised=t=>tracks.some((keys,i)=>{
+   const k=Math.max(1,keys.findIndex(([at])=>+at>=t)),[a,b]=[keys[k-1],keys[k]]
+   return rest(i)+a[1][2]+(b[1][2]-a[1][2])*(t-a[0])/(b[0]-a[0])<0
+  })
+  for(let n=0;n<374;n++)assert(raised(n/400),id+' eye shut at '+n/400)
   for(let tick=0;tick<=25;tick++){
    const visible=[]
    tracks.forEach((keys,i)=>{
     const z=keys.findLast(([t])=>+t<=tick/20)?.[1][2]??0
-    if((i ? .04 : -.04)+z<0)visible.push(i)
+    if(rest(i)+z<0)visible.push(i)
    })
    assert.deepEqual(visible,tick>=19?[]:[Math.floor(tick/2)],id+' frame '+tick)
   }
@@ -55,9 +62,9 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
      const channels=clip.bones[name]
      assert.deepEqual(Object.keys(channels),['position'])
      const z=Object.entries(channels.position).findLast(([t])=>+t<=tick/20)[1][2]
-     if((i ? .04 : -.04)+z<0)visible.push(i)
+     if(rest(i)+z<0)visible.push(i)
     })
-    assert(visible.length<=1,id+' overlapping frames')
+    assert(visible.length<2||visible.length===2&&visible[1]===visible[0]+1,id+' overlapping frames')
     const frame=visible[0]??10
     if(frames.at(-1)!==frame)frames.push(frame)
    }

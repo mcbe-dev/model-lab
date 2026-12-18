@@ -66,7 +66,10 @@ export function fxTracks(p,action,clip){
    const t=f/20
    if(visible[k-1]?.[0]!==f-1)add('scale',t-.01,zero)
    add('scale',t,[scale,scale,scale]);add('position',t,pos);add('rotation',t,rot)
-   if(visible[k+1]?.[0]!==f+1)add('scale',t+.01,zero)
+   if(visible[k+1]?.[0]!==f+1){
+    add('scale',t+.04,[scale,scale,scale]);add('position',t+.04,pos);add('rotation',t+.04,rot)
+    add('scale',t+.05,zero)
+   }
   }
   for(const [channel,track] of Object.entries(tracks)){
    if(channel!=='scale'){

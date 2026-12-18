@@ -36,15 +36,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/eclipse_engine-summon.gif) · 2.4 s · once | [Idle](previews/eclipse_engine-idle.gif) · 3.2 s · loop |
+| [Summon](previews/eclipse_engine-summon.gif) · 2.4 s · hold | [Idle](previews/eclipse_engine-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![eclipse_engine summon](previews/eclipse_engine-summon.gif) | ![eclipse_engine idle](previews/eclipse_engine-idle.gif) |
 
-| [Fly](previews/eclipse_engine-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_engine-attack.gif) · 4 s · once |
+| [Fly](previews/eclipse_engine-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_engine-attack.gif) · 4 s · hold |
 |:---:|:---:|
 | ![eclipse_engine fly](previews/eclipse_engine-fly.gif) | ![eclipse_engine attack](previews/eclipse_engine-attack.gif) |
 
-| [Ranged](previews/eclipse_engine-ranged.gif) · 4 s · once | [Hit](previews/eclipse_engine-hit.gif) · 0.5 s · once |
+| [Ranged](previews/eclipse_engine-ranged.gif) · 4 s · hold | [Hit](previews/eclipse_engine-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![eclipse_engine ranged](previews/eclipse_engine-ranged.gif) | ![eclipse_engine hit](previews/eclipse_engine-hit.gif) |
 

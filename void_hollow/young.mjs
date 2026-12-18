@@ -1,3 +1,4 @@
+import {side} from './sides.mjs'
 // One block is 16 model units. The original rigs are retained at one third scale in Bedrock.
 export function addYoung(product,products){
  const sides=[-1,1]
@@ -26,7 +27,7 @@ export function addYoung(product,products){
    head(s*11,52,-57,3,10,3,'ivory')
    head(s*11,66,-54,3,4,5,'rock')
    for(let i=0;i<3;i++)jaw(s*10,59,-50+i*6,2,4,3,'bone')
-   const wing=bone('wing_'+s,s*15,58,0)
+   const wing=bone('wing_'+side(s),s*15,58,0)
    for(let i=0;i<9;i++){
     const y=i<4?60+i*8:90-(i-4)*6
     const x=(20+i*9)*s,z=i*3
@@ -38,7 +39,7 @@ export function addYoung(product,products){
    }
    wing(56*s,92,12,5,8,5,'bone')
    wing(57*s,99,13,3,4,3,'ivory')
-   const leg=bone('claw_'+s,s*14,43,6)
+   const leg=bone('claw_'+side(s),s*14,43,6)
    for(const [z,y] of [[-12,23],[21,15]]){
     leg(s*15,y+6,z,11,18,12,'armor')
     leg(s*16,y,z-3,10,10,14,'rock')

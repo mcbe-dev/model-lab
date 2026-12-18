@@ -36,15 +36,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/eclipse_seed-summon.gif) · 2.4 s · once | [Idle](previews/eclipse_seed-idle.gif) · 3.2 s · loop |
+| [Summon](previews/eclipse_seed-summon.gif) · 2.4 s · hold | [Idle](previews/eclipse_seed-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![eclipse_seed summon](previews/eclipse_seed-summon.gif) | ![eclipse_seed idle](previews/eclipse_seed-idle.gif) |
 
-| [Fly](previews/eclipse_seed-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_seed-attack.gif) · 4 s · once |
+| [Fly](previews/eclipse_seed-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_seed-attack.gif) · 4 s · hold |
 |:---:|:---:|
 | ![eclipse_seed fly](previews/eclipse_seed-fly.gif) | ![eclipse_seed attack](previews/eclipse_seed-attack.gif) |
 
-| [Ranged](previews/eclipse_seed-ranged.gif) · 4 s · once | [Hit](previews/eclipse_seed-hit.gif) · 0.5 s · once |
+| [Ranged](previews/eclipse_seed-ranged.gif) · 4 s · hold | [Hit](previews/eclipse_seed-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![eclipse_seed ranged](previews/eclipse_seed-ranged.gif) | ![eclipse_seed hit](previews/eclipse_seed-hit.gif) |
 

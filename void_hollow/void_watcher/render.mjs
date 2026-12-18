@@ -1,3 +1,4 @@
+import {radians} from '../sides.mjs'
 import {particleRenderer} from '../particle-preview.mjs'
 import {shadePixel,editorArt} from '../material.mjs'
 import {stage,levels,lighting} from '../eyes.mjs'
@@ -45,7 +46,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=fals
  for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
    const dz=parent?pose[name].position[2]:0
-  const {position:pos,scale:[s],rotation}=pose[parent??name],rot=rotation.map(x=>x*PI/180)
+  const {position:pos,scale:[s],rotation}=pose[parent??name],rot=radians(rotation)
   if(s<.001)continue
   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
   function turn([x,y,z]){

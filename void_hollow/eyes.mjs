@@ -1,5 +1,6 @@
 import {regions,encodeEmission} from './material.mjs'
 import {PNG} from 'pngjs'
+import {lift} from './faces.mjs'
 import {rock,gem} from './void_watcher/palette.mjs'
 
 // One aperture per drawing. Both lids travel in parallel across the full width.
@@ -19,8 +20,9 @@ export function reserve(bones,watch=false){
  bones.push({name:'lid_slot',cubes})
  return {parent,source,round,cubes}
 }
+const recess=1
 const rgba=hex=>parseInt(hex+'ff',16)
-export function paintFrames(im,bones,{parent,source,round,cubes}){
+export function paintFrames(im,bones,{parent,source,round,cubes},gap){
  if(bones.pop().name!=='lid_slot')throw Error('Missing eye UV reservation')
  const {origin:[x,y,z],size:[w,h,d],uv:[u,v]}=source
  const [W,H]=cubes[0].size
@@ -57,7 +59,7 @@ export function paintFrames(im,bones,{parent,source,round,cubes}){
   }
  }
  const layers=cubes.map((cube,i)=>{
-  cube.origin=[x+left,base,front+(i ? .04 : -.04)]
+  cube.origin=[x+left,base,+(front+(i ? recess : -gap)).toFixed(2)]
   return {name:'lid_'+i,parent:parent.name,pivot,cubes:[cube]}
  })
  bones.push(...layers)
@@ -74,13 +76,16 @@ export function frameKeys(i,clip,length,id){
   timeline=[[0,10],...drawings.map((_,n)=>[start+n*step,9-n])]
  }
  if(clip==='idle')timeline=[[0,0]]
- const depth=n=>(i===0 ? .08 : 0)-(n===i ? .08 : 0)
+ const travel=recess+lift(id)
+ const depth=n=>(i===0 ? travel : 0)-(n===i ? travel : 0)
  const key=(t,z)=>[+t.toFixed(2),[0,0,z]]
  let z=depth(timeline[0][1])
  const keys=[key(0,z)]
  for(const [t,n] of timeline.slice(1)){
   if(z===depth(n))continue
-  keys.push(key(t-.01,z),key(t,depth(n)))
+  // Raise the next drawing before the last one sinks, or the closed face shows between them.
+  const at=n===i?t-.01:t
+  keys.push(key(at-.01,z),key(at,depth(n)))
   z=depth(n)
  }
  keys.push(key(length,z))
@@ -95,7 +100,7 @@ export const wakeStage=(id,t)=>wakeTimes(id).filter(at=>at>t+1e-6).length
 const steps=[[0,0],[.2,2],[.3,1],[.4,3],[.5,2],[.6,4],[.75,3],[.85,4],[1,5]]
 export const stage=t=>steps.findLast(([time])=>time<=t+1e-6)[1]
 // Indices 1–5 affect energy only. Live poses also tint the open iris.
-export const levels=[1,.76,.51,.30,.13,0,.95,.90,.84,.70,1.20,1.45,1.75]
+export const levels=[1,.76,.51,.30,.13,0,.98,.96,.94,.70,1.20,1.45,1.75]
 export function cues(id,action,length){
  if(action==='idle')return [[0,0],[.12,6],[.25,7],[.4,8],[.6,7],[.75,6],[.88,0]].map(([f,n])=>[+(f*length).toFixed(2),n])
  if(action==='hit')return [[0,0],[.05,9],[.2,8],[.3,7],[.35,6],[.4,0]]

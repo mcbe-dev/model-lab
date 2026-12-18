@@ -1,4 +1,5 @@
 import {particleRenderer} from './particle-preview.mjs'
+import {radians} from './sides.mjs'
 import {speed,spin} from './rotor.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
@@ -74,7 +75,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    const vane=parent==='rotor'
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
    const dz=parent&&!vane?poses[name].position[2]:0
-   const {position:pos,scale:[s],rotation}=poses[parent??name],rot=rotation.map(x=>x*PI/180)
+   const {position:pos,scale:[s],rotation}=poses[parent??name],rot=radians(rotation)
    if(s<.001)continue
    const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
    function turn([x,y,z]){
@@ -83,7 +84,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    // Cubes turn around their own centers before the animated bone transform.
-   const local=cube.rotation?.map((v,i)=>v*(i===1?1:-1)*PI/180)
+   const local=cube.rotation&&radians(cube.rotation)
    function orient([x,y,z]){
     const [a,b,c]=local
     ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
@@ -94,7 +95,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    const child=poses[name]
    const warp=point=>{
     if(!vane)return point
-    const [x,y,z]=point.map((v,i)=>v+pivot[i]-own[i]),[a,b,c]=child.rotation.map(v=>v*PI/180)
+    const [x,y,z]=point.map((v,i)=>v+pivot[i]-own[i]),[a,b,c]=radians(child.rotation)
     const Y=y*cos(a)-z*sin(a),Z=y*sin(a)+z*cos(a),X=x*cos(b)+Z*sin(b)
     return [X*cos(c)-Y*sin(c),X*sin(c)+Y*cos(c),Z*cos(b)-x*sin(b)].map((v,i)=>v+own[i]-pivot[i]+child.position[i])
    }

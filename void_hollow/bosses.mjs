@@ -1,3 +1,4 @@
+import {side} from './sides.mjs'
 // Angles below use the preview's right-handed model space. Box UVs stay integral.
 const sides=[-1,1]
 const rad=Math.PI/180
@@ -69,15 +70,18 @@ export function addBosses(product,products){
    jaw(s*10,54,-64,4,6,25,'mail',0,4)
    jaw(s*6,50,-74,3,10,4,'quill',s*16,-20)
    // Raised leading edge and four concave bays between the wing fingers.
-   const shoulder=joint(p,bone,'wing_'+s,s*16,60,0)
-   const wrist=joint(p,bone,'wing_'+s+'_tip',s*16,60,0)
+   const shoulder=joint(p,bone,'wing_'+side(s),s*16,60,0)
+   const wrist=joint(p,bone,'wing_'+side(s)+'_tip',s*16,60,0)
    for(let j=0;j<24;j++){
     const wing=j<9?shoulder:wrist
     const x=18+4*j,z=-6+j*.86
     const y=j<=8?64+5*j:104-1.35*(j-8)-.145*(j-8)**2
     const base=[38,43,47,50,51,50,47,42,36,29,41,49,53,54,52,45,36,26,38,42,41,35,29,24][j]
     const h=Math.round(y-base)
-    wing(s*x,base+h/2,z+2,5,h,3,['web',j,s,base].join('_'))
+    const web=['web',j,s,base].join('_')
+    wing(s*x,base+h/2,z+2,5,h,3,web)
+    // A second layer on the wrist covers the wedge that opens as the tip rises.
+    if(j>4&&j<9)wrist(s*x,base+h/2-3,z+5.3,5,h-6,3,web)
     wing(s*x,y,z,6,j<9?8:5,7,'mail',s*(j<8?48:-24))
     if(j%2===0)wing(s*x,y+2,z-3,6,3,3,'scalehide',s*(j<8?48:-24))
     if([0,7,14,20,23].includes(j)){
@@ -97,7 +101,7 @@ export function addBosses(product,products){
    }
    for(let j=0;j<4;j++)shoulder(s*(50+1.5*j),105+3*j,6+j,6-j,6,6-j,'tusk',-s*24,13)
    for(const [k,y,z] of [[0,39,-15],[1,32,22]]){
-    const leg=joint(p,bone,'claw_'+s+'_'+k,s*14,y+6,z)
+    const leg=joint(p,bone,'claw_'+side(s)+'_'+k,s*14,y+6,z)
     leg(s*18,y,z,12,20,15,'scalehide',s*18,-24)
     leg(s*21,y-9,z+3,11,11,13,'mail',s*18)
     leg(s*21,y-15,z-2,8,14,9,'rock',0,34)

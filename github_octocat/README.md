@@ -6,13 +6,13 @@
 
 ## Animation gallery · 8 clips
 
-### All animations · 10.85 s
+### All animations · 14.45 s
 
 ![github_octocat full animation reel](previews/github_octocat-all.gif)
 
-summon → idle → walk → run → jump → attack → hit → death
+summon → idle → walk ×3 → run ×5 → jump → attack → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

@@ -10,13 +10,13 @@ A floating, square-eyed monster with an obsidian shell, two stepped ivory horns 
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.4 s
+### All animations · 15 s
 
 ![void_watcher full animation reel](previews/void_watcher-all.gif)
 
-summon → idle → glide → attack → hit → death
+summon → idle → glide ×2 → attack → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

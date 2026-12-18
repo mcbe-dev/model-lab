@@ -12,13 +12,13 @@ A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibl
 
 ## Animation gallery · 8 clips
 
-### All animations · 10.3 s
+### All animations · 13.7 s
 
 ![rift_skitter full animation reel](previews/rift_skitter-all.gif)
 
-summon → idle → walk → run → jump → attack → hit → death
+summon → idle → walk ×4 → run ×5 → jump → attack → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

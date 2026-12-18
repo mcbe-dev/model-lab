@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.5.2](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.5.3](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -39,7 +39,7 @@ Open a name for its story, editable model, individual clips and test commands. B
 
 ## Set up a test world
 
-Only the central eye closes. The pupil contracts into a violet line as the lids close. On arrival the drawings play in reverse and energy returns in five steps. A brief blink punctuates each idle loop. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.
+Only the central eye closes. The pupil contracts into a violet line as the lids close. On arrival the drawings play in reverse and energy returns in five steps. The eye stays open at rest. The iris and energy markings dim gently and recover, flare at the peak of an attack and darken briefly on impact. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.
 
 Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.
 

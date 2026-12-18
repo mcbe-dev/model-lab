@@ -33,21 +33,55 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const {bones}=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
  const protectedUV=new Set()
  const images=Object.values(client.textures).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
- assert.equal(images.length,6)
+ assert.equal(images.length,13)
  const {width,data}=images[0]
  for(const b of bones.filter(b=>/^(lid_|portal|bolt)/.test(b.name))){
   for(const {size:[w,h,d],uv:[u,v]} of b.cubes){
    for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++)protectedUV.add(4*((v+j)*width+u+i))
   }
  }
+ // Every visible column must share the same opening. The round lens
+ // clips the ends of a row, so ignore pixels outside its silhouette.
+ const colors=new Set(gem.map(c=>parseInt(c+'ff',16)))
+ let previous=Infinity
+ for(const {name,cubes:[{size:[w,h],uv:[u,v]}]} of bones.filter(b=>/^lid_[1-9]$/.test(b.name))){
+  const rows=[]
+  for(let y=0;y<h;y++){
+   const row=Array.from({length:w},(_,x)=>data.readUInt32BE(4*((v+y)*width+u+x))).filter(Boolean)
+   if(row.some(c=>colors.has(c)))rows.push([y,row])
+  }
+  assert(rows.length>0&&rows.length<=previous,id+' '+name)
+  previous=rows.length
+  if(name==='lid_9')assert.deepEqual(rows.map(([y])=>y),[Math.floor(h/2)])
+  else assert.equal(rows[0][0]+rows.at(-1)[0],h-1,id+' '+name)
+  for(const [,row] of [rows[0],rows.at(-1)])
+   assert(row.every(c=>colors.has(c)||c===0x080411ff||c===0x090810ff),id+' uneven lid '+name)
+ }
+ const open=bones.find(b=>b.name==='lid_0').cubes[0]
+ const [ox,oy]=open.uv,[ow,oh]=open.size
+ let livePixels=0
+ for(let k=0;k<data.length;k+=4){
+  const x=k/4%width,y=Math.floor(k/4/width)
+  const eye=x>=ox&&x<ox+2*ow&&y>=oy&&y<oy+oh
+  const active=eye&&colors.has(data.readUInt32BE(k))||images[5].data.readUInt32BE(k)!==data.readUInt32BE(k)
+  if(!active){
+   for(let i=6;i<13;i++)assert.equal(images[i].data.readUInt32BE(k),data.readUInt32BE(k))
+   continue
+  }
+  if(eye)livePixels++
+  const intensity=i=>images[i].data[k]+images[i].data[k+1]+images[i].data[k+2]
+  const order=[9,8,7,6,0,10,11,12].map(intensity)
+  assert(order.every((v,i)=>!i||order[i-1]<=v),id+' live intensity')
+ }
+ assert(livePixels>0)
  let changed=0
  for(let k=0;k<data.length;k+=4){
-  const color=data.readUInt32BE(k),off=images.at(-1).data.readUInt32BE(k)
+  const color=data.readUInt32BE(k),off=images[5].data.readUInt32BE(k)
   if(color===off)continue
   assert(!protectedUV.has(k),id+' effect or iris at '+k)
   assert(gem.includes(color.toString(16).padStart(8,'0').slice(0,6)))
   assert(rock.includes(off.toString(16).padStart(8,'0').slice(0,6)))
-  for(let n=1;n<images.length;n++)assert(images[n].data[k+2]<images[n-1].data[k+2])
+  for(let n=1;n<6;n++)assert(images[n].data[k+2]<images[n-1].data[k+2])
   changed++
  }
  assert(changed>0,id)

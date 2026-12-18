@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Windsock BP",
+    "description": "Stormpost Quay • Windsock",
+    "uuid": "831acdf2-5ac3-4bd6-8942-206b72ad63a9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7ae8d635-c9f7-4550-8359-553fc26ed662",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "92960b61-0c43-42d9-80a8-53b49d31b059",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

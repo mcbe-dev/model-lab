@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dirigible Whale BP",
+    "description": "Stormpost Quay • Dirigible Whale",
+    "uuid": "9c9ac183-9fc3-45bb-8b38-7835db628957",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "69c2f705-6b8e-458d-8a02-2b17ee63d2d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d130acf2-ee26-4fba-8ea6-851c79902e33",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

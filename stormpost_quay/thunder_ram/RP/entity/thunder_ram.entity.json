@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:thunder_ram",
+      "geometry": {
+        "default": "geometry.modelling.thunder_ram"
+      },
+      "textures": {
+        "default": "textures/entity/thunder_ram",
+        "dim1": "textures/entity/thunder_ram_dim1",
+        "dim2": "textures/entity/thunder_ram_dim2",
+        "dim3": "textures/entity/thunder_ram_dim3",
+        "dim4": "textures/entity/thunder_ram_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.thunder_ram.idle",
+        "walk": "animation.modelling.thunder_ram.walk",
+        "crackle": "animation.modelling.thunder_ram.crackle",
+        "charge": "animation.modelling.thunder_ram.charge",
+        "hit": "animation.modelling.thunder_ram.hit",
+        "death": "animation.modelling.thunder_ram.death",
+        "state": "controller.animation.modelling.thunder_ram"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.thunder_ram"
+      ],
+      "spawn_egg": {
+        "base_color": "#cecde0",
+        "overlay_color": "#fcc01c"
+      }
+    }
+  }
+}

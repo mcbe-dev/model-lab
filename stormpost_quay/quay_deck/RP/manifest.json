@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quay Deck RP",
+    "description": "Stormpost Quay • Quay Deck",
+    "uuid": "dd392f2d-ddc1-495c-8428-9b981da9f55d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1aebd20b-5f25-4920-8b0c-82849626b1c3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

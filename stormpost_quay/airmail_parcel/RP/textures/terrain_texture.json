@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "airmail_parcel",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_airmail_parcel": {
+      "textures": "textures/blocks/airmail_parcel"
+    }
+  }
+}

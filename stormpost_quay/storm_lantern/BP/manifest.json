@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Storm Lantern BP",
+    "description": "Stormpost Quay • Storm Lantern",
+    "uuid": "c3f3e4a4-1daa-4a8b-8ca8-10c58730e4ee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5849974e-2de0-4ba3-88b7-1c5264a5962b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6efaea3c-0244-401c-8a2c-e645d8dee769",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

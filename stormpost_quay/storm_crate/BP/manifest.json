@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Storm Crate BP",
+    "description": "Stormpost Quay • Storm Crate",
+    "uuid": "bf82c64b-09cc-4a6b-8f59-bd27bb6d12ab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ece9a441-cd99-40ff-8526-e3230098b69d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "228dc6b3-f015-4d65-85f5-40705817eacc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

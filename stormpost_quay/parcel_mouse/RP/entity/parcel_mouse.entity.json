@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:parcel_mouse",
+      "geometry": {
+        "default": "geometry.modelling.parcel_mouse"
+      },
+      "textures": {
+        "default": "textures/entity/parcel_mouse",
+        "dim1": "textures/entity/parcel_mouse_dim1",
+        "dim2": "textures/entity/parcel_mouse_dim2",
+        "dim3": "textures/entity/parcel_mouse_dim3",
+        "dim4": "textures/entity/parcel_mouse_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.parcel_mouse.idle",
+        "scurry": "animation.modelling.parcel_mouse.scurry",
+        "present": "animation.modelling.parcel_mouse.present",
+        "hit": "animation.modelling.parcel_mouse.hit",
+        "death": "animation.modelling.parcel_mouse.death",
+        "state": "controller.animation.modelling.parcel_mouse"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.parcel_mouse"
+      ],
+      "spawn_egg": {
+        "base_color": "#dad3d1",
+        "overlay_color": "#ee9ca3"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Stork BP",
+    "description": "Stormpost Quay • Courier Stork",
+    "uuid": "5f4de04f-da6f-40fa-8a30-fd9a75bbbee1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d677898f-5b62-479c-84e3-95f16a1af523",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "34c9a637-c680-4651-82a4-d24e45a1828d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

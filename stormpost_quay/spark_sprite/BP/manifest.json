@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spark Sprite BP",
+    "description": "Stormpost Quay • Spark Sprite",
+    "uuid": "fbb41986-ec1f-499f-8f1c-b7344369e424",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c3a0ebdb-be36-419a-8697-be6b35d2e6c2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1b324bb4-8ba2-47c0-8736-dc5e3fb3994f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

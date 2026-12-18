@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quay Railing RP",
+    "description": "Stormpost Quay • Quay Railing",
+    "uuid": "111d21d5-8e96-4179-80ae-ec0167c53bc8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "77f069f4-fa9f-4994-8df9-5efef15bcff6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

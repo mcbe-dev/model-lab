@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Letter Stack BP",
+    "description": "Stormpost Quay • Letter Stack",
+    "uuid": "a0f162c2-b381-44a7-8d01-aba1b315e354",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c8cd082f-d6b8-43a4-8203-41b7930e5850",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4340b2d5-e21a-48ef-8e95-ebea4272f795",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

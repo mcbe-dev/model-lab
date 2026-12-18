@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Parcel BP",
+    "description": "Stormpost Quay • Airmail Parcel",
+    "uuid": "984c733f-3e9b-435b-84c7-7c23fa392547",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b9141b14-cdd5-4a20-8e32-03d7f5d0be8a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b3dc8bbd-6a0d-44e2-88c0-aec8fd4ade2f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

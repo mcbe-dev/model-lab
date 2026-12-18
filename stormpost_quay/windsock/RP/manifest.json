@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Windsock RP",
+    "description": "Stormpost Quay • Windsock",
+    "uuid": "92960b61-0c43-42d9-80a8-53b49d31b059",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1ec0e51c-83e5-4f1c-8045-57b5e8c575aa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

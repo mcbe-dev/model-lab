@@ -1,14 +1,14 @@
 # Stormpost Quay art and animation guide
 
-Use this guide for new members of the sky mail station. The [gallery](README.md) shows the eight couriers and eight blocks that set the style.
+Use this guide for new members of the sky mail station. The [gallery](README.md) shows the eleven couriers and eight blocks that set the style.
 
 ## Shape and rig
 
 - Give every member one piece of postal or flight gear that reads at a distance: goggles, a cap, a satchel, a flag or a striped envelope. Repeat the lightning bolt once or twice on a broad panel.
-- Work in Bedrock units, 16 per block, with whole-number box sizes. [kit.mjs](kit.mjs) supplies `box`, `within`, `hull`, `hoop`, `goggle` and `bolt`.
+- Work in Bedrock units, 16 per block, with whole-number box sizes. [kit.mjs](kit.mjs) supplies `box`, `within`, `hull`, `hoop`, `drum` and `goggle`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Build tilted parts inside `within(at, turn, build)`. Coordinates inside the callback start at `at` and follow the tilt. Frames can nest.
-- Build round bodies from `hull`. It makes an eight-sided section with a red back and a pale belly. Give neighboring sections smaller sizes toward the tail and cover each hinge with a `hoop`.
+- Build round bodies from `hull`. It makes an eight-sided section with a red back and a pale belly. Give neighboring sections smaller sizes toward the tail and cover each hinge with a `hoop`. Build upright round parts from `drum`, an octagonal slab that takes one paint or two alternating ones.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
 - Draw loose cloth as zero-width boxes. The stork's scarf hangs on two hinged planes with a ragged cutout at the end.
 - Keep block models within 30 units on each axis and on a single bone. Set `turns` on a block that needs to face the player.
@@ -27,7 +27,7 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 | Iron | `15111b 1e1826 292132 352b3f 43384d 54485e` | Eye plates, lantern frames and hooves |
 | Fleece | `807f9a 9e9db8 b9b8ce cecde0 e2e2ef f5f5fc` | The ram |
 | Bolt | `e8980c f4ac14 fcc01c ffd02c ffdf48 ffec74` | Lightning marks |
-| Glow | `ecb818 f8cc2c ffdc44 ffea68 fff598 fffcd0` | Eyes, lanterns and the sprite |
+| Glow | `ecb818 f8cc2c ffdc44 ffea68 fff598 fffcd0` | Eyes, lanterns and the beetle's dynamo |
 | Lens | `5078b4 6c96cf 8cb4e6 acd0f6 cfe7fe f4fcff` | Goggles and the glint in a dark eye |
 
 A paint name is a base material followed by optional layers, such as `red+bolt:02`. The digits choose the faces: 0 and 2 are the sides, 1 is the front, 3 is the back, 4 is the top and 5 is the bottom. A second colon passes numbers to the layer, as in `cream+airmail:45:2` for a border two pixels wide.
@@ -38,7 +38,7 @@ Draw the bolt from [motifs.mjs](motifs.mjs). It holds four sizes and picks the l
 
 Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays opaque wherever it has paint. The resource pack copy lowers alpha on the glow, bolt and lens ramps. Blocks keep opaque textures, and Storm Lantern emits light through its block component.
 
-On death the render controller steps through four `dim` textures, one every 0.2 seconds. They darken the three ramps to charcoal and raise their alpha to 255, so eyes, lanterns, bolts and goggles go out. The whole body of the sprite burns out the same way. Check the result in Bedrock, since the previews only approximate it.
+On death the render controller steps through four `dim` textures, one every 0.2 seconds. They darken the three ramps to charcoal and raise their alpha to 255, so eyes, lanterns, bolts and goggles go out. Check the result in Bedrock, since the previews only approximate it.
 
 ## Motion
 
@@ -47,11 +47,11 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Idle | Breathe or hover over 2 to 4 seconds. Delay scarves, lanterns, tails and the gondola behind the body. Match the first and last keys. |
 | Travel | Pair diagonal feet on four-legged rigs. Keep the stork's feet level through the step. Spin propellers in whole turns so the loop closes. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
-| Command | `ram`, `slap`, `charge` and `zap` run from entity events. Each has a windup, a strike and a recovery. |
+| Command | `ram`, `slap`, `charge`, `dive`, `whirl`, `stomp` and `gore` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
 | Death | Settle on the ground and hold while the lights go out. Spread the legs clear of the body before it drops, or tip the whole rig over. |
 
-[clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat for this reason.
+[clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat and the beetle's shell turns about its top front edge for this reason.
 
 [motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion.
 

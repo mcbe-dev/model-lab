@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:balloon_octopus",
+      "geometry": {
+        "default": "geometry.modelling.balloon_octopus"
+      },
+      "textures": {
+        "default": "textures/entity/balloon_octopus",
+        "dim1": "textures/entity/balloon_octopus_dim1",
+        "dim2": "textures/entity/balloon_octopus_dim2",
+        "dim3": "textures/entity/balloon_octopus_dim3",
+        "dim4": "textures/entity/balloon_octopus_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.balloon_octopus.idle",
+        "float": "animation.modelling.balloon_octopus.float",
+        "sort": "animation.modelling.balloon_octopus.sort",
+        "whirl": "animation.modelling.balloon_octopus.whirl",
+        "hit": "animation.modelling.balloon_octopus.hit",
+        "death": "animation.modelling.balloon_octopus.death",
+        "state": "controller.animation.modelling.balloon_octopus"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.balloon_octopus"
+      ],
+      "spawn_egg": {
+        "base_color": "#c93a35",
+        "overlay_color": "#ece0cb"
+      }
+    }
+  }
+}

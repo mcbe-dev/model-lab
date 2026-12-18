@@ -9,15 +9,15 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Stormpost Quay
 
-![Eight couriers on a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Eleven couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 ${collectionTable(products)}
 
-[Download all sixteen members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all nineteen members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
-The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands.
+The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
-The lamps run on lightning. A ram brings it down in its fleece, and a spark that escaped the sorting machine keeps the night shift. The corgi has a pilot's licence. Nobody has asked to see it.
+The lamps run on lightning. A ram brings it down in its fleece, and a beetle with a dynamo under its shell keeps the current steady. On foggy nights a tortoise walks the lighthouse to the edge of the landing. The corgi has a pilot's licence. Nobody has asked to see it.
 
 ## Playing in Bedrock
 
@@ -28,7 +28,7 @@ ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram and Spark Sprite are animation studies. They run on command and deal no damage.
+All eleven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Tortoise BP",
+    "description": "Stormpost Quay • Beacon Tortoise",
+    "uuid": "49200ba0-2669-4856-886c-0dd2b6ced94f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3bf2d43f-d021-4ebf-852d-ad9ecf0bc6c0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f2ec2ed4-ece8-4d9b-86b4-8484cfee602d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

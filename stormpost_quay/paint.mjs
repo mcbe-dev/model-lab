@@ -47,7 +47,6 @@ function surface(tones, f, lift = 0) {
 
 const special = {
  glow: f => ramps.glow[clamp(3.4 + (f.y < 2 ? 1 : 0) - f.y * 2 / f.H + (cluster(f.x, f.y, f.W, f.H) > .6 ? 1 : 0))],
- spark: f => ramps.glow[clamp(2 + cluster(f.x, f.y, f.W, f.H) * 2 + (f.side === 4 || f.y === 0 ? 1 : 0))],
  lens(f) {
   const diagonal = (f.x + f.y) % 9
   if (f.side > 3 || f.H < 3) return ramps.lens[1 + (f.x + f.y) % 2]

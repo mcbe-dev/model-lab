@@ -496,29 +496,288 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
 }
 
 {
- const {bone, box, bolt} = creature('spark_sprite', {
-  story: 'The spark that runs the sorting machine after dark. It leaves scorch marks on overdue mail.',
-  role: 'Creature', health: 14, collision: {width: .9, height: 1.8}, yaw: .5, pitch: .16, floats: true
+ const {bone, box, within, hull, hoop, goggle} = creature('tempest_ray', {
+  story: 'A ray rides the front edge of every storm with the overnight mail on its back. The lamp on its tail warns whoever flies behind.',
+  role: 'Creature', health: 48, collision: {width: 2, height: 1.6}, yaw: .62, pitch: .5, floats: true
  })
- bone('heart', 0, 22, 0, null)
- box('glow+slots:1:3,2,5,3', 0, 22, 0, 12, 11, 10)
- box('spark', 0, 28, 0, 8, 2, 7)
- box('spark', 0, 16, 0, 8, 2, 7)
+ const back = {upper: 'navy', split: 1}
+ bone('heart', 0, 28, 0, null)
+ hull({z: -5, d: 20, y: 28, W: 13, H: 9, c: 3, ...back})
+ hull({z: 11, d: 14, y: 28, W: 11, H: 8, c: 3, ...back})
+ hull({z: 21, d: 8, y: 28, W: 8, H: 6, c: 2, ...back})
+ hoop({z: 6, d: 3, y: 28, W: 14, H: 10, c: 3}, 'leather')
+ box('gold', 0, 38, 6, 5, 2, 5)
+ box('cream+airmail+string:4+bolt:02', 0, 40, -5, 14, 7, 13)
+ box('red', 0, 45, -4, 10, 4, 8)
+ box('leather', 0, 41, -5, 15, 8, 2)
+ within([0, 35, 16], {pitch: 34}, () => {
+  box('red', 0, 4, 0, 3, 8, 9)
+  box('cream', 0, 9, 1, 3, 4, 6)
+ })
+
+ bone('head', 0, 28, -14)
+ hull({z: -19, d: 11, y: 28, W: 12, H: 8, c: 3, ...back})
+ hull({z: -26, d: 5, y: 28, W: 10, H: 6, c: 2, ...back})
+ box('ink', 0, 26.5, -28.4, 15, 3, 1)
  for (const s of sides) {
-  bone('arm_' + s, s * 7, 22, 0)
-  box('spark', s * 9, 21, 0, 5, 2, 2, {roll: s * 18})
-  box('spark', s * 12, 23.5, 0, 2, 6, 2, {roll: -s * 18})
-  box('spark', s * 15, 25.5, 0, 6, 2, 2, {roll: s * 18})
-  box('bolt', s * 18, 28, 0, 2, 4, 2, {roll: -s * 24})
+  box('ink+eyes:02:0,1,4,2', s * 12, 29, -20, 2, 8, 9)
+  goggle([s * 5.6, 37, -22], {pitch: 34, yaw: -s * 8}, 7, 2)
  }
- bone('crest', 1, 30, 0)
- bolt('spark', [4, 36.5, 0], {roll: -8}, 14)
- bone('foot', -1, 14, 0)
- bolt('spark', [-3.5, 8, 0], {roll: -8}, 13)
- for (const [i, [x, y, z, w, h]] of [[-12, 31, 3, 6, 2], [-9, 13, -4, 5, 2], [13, 14, 3, 6, 2], [14, 34, -3, 5, 2]].entries()) {
-  bone('mote_' + i, 0, y, 0)
-  box('bolt', x, y, z, w, h, 2, {roll: 20})
-  box('bolt', x + Math.sign(x) * 3, y + 2, z, 2, 4, 2, {roll: -24 * Math.sign(x)})
+ box('leather', 0, 36, -20, 24, 2, 4)
+ for (const s of sides) {
+  bone('horn_' + s, s * 9, 27, -27, 'head')
+  within([s * 9, 27, -27], {yaw: s * 8, pitch: -8}, () => {
+   box('navy', 0, 0, -4, 5, 4, 9)
+   box('red', 0, 0, -10.5, 4, 3, 5)
+   box('gold', 0, 0, -14, 4, 4, 3)
+  })
+ }
+
+ for (const s of sides) {
+  bone('wing_' + s, s * 11, 28, 0)
+  within([s * 11, 28, 0], {roll: s * 6, yaw: -s * 6}, () => {
+   box('navy+bolt:4', s * 10, 0, 0, 20, 4, 28)
+   box('cream', s * 10, -2, 1, 18, 2, 24)
+   box('gold', s * 10, 0, -15, 20, 5, 3)
+  })
+  const a = [s * (11 + 19 * .989), 30, 2]
+  bone('mid_' + s, ...a, 'wing_' + s)
+  within(a, {roll: s * 12, yaw: -s * 16}, () => {
+   box('red', s * 1, 0, -1, 4, 5, 26)
+   box('fin', s * 9, 0, 0, 14, 3, 22)
+   box('gold', s * 9, 0, -11.5, 14, 4, 3)
+  })
+  const b = [s * (30 + 15), 33, 6]
+  bone('tip_' + s, ...b, 'mid_' + s)
+  within(b, {roll: s * 18, yaw: -s * 28}, () => {
+   box('navy', s * 5, 0, 1, 11, 3, 15)
+   box('navy', s * 13, 0, 3, 7, 2, 10)
+   box('gold', s * 17.5, 0, 4, 4, 3, 6)
+  })
+ }
+
+ const links = [[25, 'navy', 6], [34, 'red', 5], [43, 'cream', 4], [52, 'red', 4]]
+ links.forEach(([z, paint, n], i) => {
+  bone('tail_' + i, 0, 28, z, i ? 'tail_' + (i - 1) : 'heart')
+  box(paint, 0, 28, z + 4.5, n, n, 10)
+  box('gold', 0, 28, z + .5, n + 1, n + 1, 2)
+ })
+ bone('lamp', 0, 27, 60, 'tail_3')
+ box('gold', 0, 28, 61, 5, 5, 3)
+ box('ink', 0, 24, 61, 2, 5, 2)
+ box('ink', 0, 21, 61, 8, 2, 8)
+ box('glow', 0, 17, 61, 6, 6, 6)
+ for (const x of sides) for (const z of sides) box('ink', x * 3.1, 17, 61 + z * 3.1, 1, 6, 1)
+ box('ink', 0, 13, 61, 8, 2, 8)
+}
+
+{
+ const {bone, box, within, drum, goggle} = creature('balloon_octopus', {
+  story: 'The head of the sorting room fills its own head with warm air. Eight arms stamp, weigh, tie and file at the same time.',
+  role: 'Creature', health: 36, collision: {width: 1.7, height: 3.6}, yaw: .5, pitch: .16, floats: true
+ })
+ const gores = ['red', 'cream']
+ bone('heart', 0, 30, 0, null)
+ drum('red', [0, 24.5, 0], 20, 9)
+ drum('navy', [0, 20, 0], 16, 2)
+ box('ink+eyes:1:4,3,5,2', 0, 24.5, -9.6, 15, 8, 2)
+ drum('gold', [0, 30, 0], 23, 3)
+ for (const s of sides) goggle([s * 5.6, 31.5, -12.6], {pitch: 12, yaw: -s * 10}, 7, 2)
+
+ bone('balloon', 0, 31, 0)
+ for (const [y, W, h] of [[33, 24, 4], [37, 29, 4], [44, 32, 10], [51, 29, 4], [55, 24, 4], [58.5, 17, 3]]) drum(gores, [0, y, 0], W, h)
+ drum('navy', [0, 40.5, 0], 33, 2)
+ for (const s of sides) box('navy+bolt:02', s * 16.4, 44.5, 0, 2, 12, 10)
+ drum('navy', [0, 61, 0], 13, 3)
+ drum('gold', [0, 63, 0], 7, 2)
+ box('gold', 0, 65, 0, 3, 3, 3)
+
+ for (let i = 0; i < 8; i++) {
+  const yaw = 22.5 + 45 * i, a = yaw * Math.PI / 180, out = r => [-Math.sin(a) * r, -Math.cos(a) * r]
+  const at = (r, y) => [out(r)[0], y, out(r)[1]]
+  bone('arm_' + i, ...at(6, 20))
+  within(at(6, 20), {yaw, pitch: 40}, () => {
+   box('red', 0, -4, 0, 5, 9, 5)
+   box('cream', 0, -4.5, 2.4, 3, 7, 1)
+  })
+  bone('bend_' + i, ...at(11.5, 13.5), 'arm_' + i)
+  within(at(11.5, 13.5), {yaw, pitch: 14}, () => {
+   box('red', 0, -3.5, 0, 4, 8, 4)
+   box('cream', 0, -3.5, 2, 2, 6, 1)
+  })
+  bone('curl_' + i, ...at(13.4, 6), 'bend_' + i)
+  within(at(13.4, 6), {yaw}, () => {
+   box('red', 0, -.6, -2.2, 3, 3, 7, {pitch: 16})
+   box('gold', 0, 1.4, -6, 3, 4, 2, {pitch: 16})
+   if (i === 0) box('cream+envelope:13', 0, 5, -7.5, 11, 7, 1, {pitch: 8})
+   if (i === 6) {
+    box('wood', 0, 5, -7, 3, 5, 3)
+    box('navy', 0, 2, -7, 7, 2, 7)
+    box('red', 0, .6, -7, 6, 1, 6)
+   }
+   if (i === 2) box('cream+airmail+string:4', 0, 5.5, -7, 8, 7, 8)
+   if (i === 5) {
+    box('ink', 0, 8.5, -7, 6, 1, 6)
+    box('glow', 0, 5.5, -7, 5, 5, 5)
+    box('ink', 0, 2.5, -7, 6, 1, 6)
+   }
+  })
+ }
+}
+
+{
+ const {bone, box, within, drum} = creature('beacon_tortoise', {
+  story: 'The quay lighthouse is a hundred years old and walks to wherever the fog is. Its keeper lives underneath and wears a rain hat.',
+  role: 'Creature', health: 80, collision: {width: 2.2, height: 4.2}, yaw: .62, pitch: .18
+ })
+ const slab = (paint, y, W, h, D, cut) => {
+  box(paint, 0, y, 2, W, h, D - cut)
+  box(paint, 0, y, 2, W - cut, h, D)
+ }
+ bone('heart', 0, 15, 2, null)
+ slab('pleat', 10.5, 28, 5, 34, 8)
+ slab('gold', 14, 38, 3, 44, 10)
+ slab('navy', 18, 36, 6, 42, 10)
+ slab('navy', 23, 31, 5, 36, 10)
+ slab('navy', 27, 25, 4, 29, 9)
+ for (const s of sides) {
+  box('red+bolt:02', s * 17.6, 18.6, 2, 3, 9, 13)
+  for (const z of [-11, 15]) box('navy', s * 16.6, 19, z, 4, 6, 8)
+  box('leather', s * 14.6, 23, -8, 4, 7, 3)
+  box('leather', s * 14.6, 23, 12, 4, 7, 3)
+ }
+ box('navy', 0, 19, 22, 13, 7, 4)
+ box('navy', 0, 23.5, 18.5, 11, 6, 4)
+
+ bone('tower', 0, 28, 3)
+ drum('gold', [0, 30, 3], 20, 3)
+ for (const [i, W] of [18, 17, 16, 15].entries()) drum(i % 2 ? 'cream' : 'red', [0, 34 + i * 5, 3], W, 5)
+ box('ink', 0, 34.5, -6.2, 6, 7, 1)
+ box('timber', 0, 34, -6.6, 4, 6, 1)
+ box('ink', 0, 44.5, -5.2, 4, 5, 1)
+ box('glow', 0, 44.5, -5.6, 2, 3, 1)
+ drum('navy', [0, 52.5, 3], 21, 2)
+ for (let i = 0; i < 8; i++) within([0, 55, 3], {yaw: i * 45}, () => {
+  box('gold', 0, 0, -9.4, 1, 4, 1)
+  box('ink', 0, 1.5, -9.2, 7, 1, 1)
+ })
+ for (let i = 0; i < 4; i++) within([0, 59, 3], {yaw: 45 + i * 90}, () => box('ink', 0, 0, -7.2, 2, 11, 2))
+ drum('red', [0, 65.5, 3], 19, 3)
+ drum('red', [0, 68.5, 3], 14, 3)
+ drum('red', [0, 71, 3], 8, 2)
+ box('gold', 0, 73.5, 3, 3, 4, 3)
+ bone('lamp', 0, 58, 3, 'tower')
+ box('gold', 0, 54.5, 3, 8, 2, 8)
+ box('glow', 0, 59, 3, 8, 8, 8)
+ for (const s of sides) box('gold', s * 4.2, 59, 3, 1, 8, 7)
+
+ bone('neck', 0, 15, -18)
+ box('cream', 0, 15, -22, 10, 9, 10, {pitch: 14})
+ box('knit', 0, 16.4, -23, 13, 5, 8, {pitch: 18})
+ box('knit', 5, 12, -27.5, 4, 8, 2, {roll: 6})
+ bone('head', 0, 19, -26, 'neck')
+ box('cream', 0, 21, -31, 13, 11, 12)
+ box('cream', 0, 19, -38, 11, 7, 4)
+ box('leather', 0, 16.4, -39, 10, 1, 3)
+ for (const s of sides) {
+  box('ink+eyes:02:0,2,3,1', s * 6.4, 22.5, -33.5, 1, 5, 4)
+  box('ink', s * 2.4, 21, -40, 1, 1, 1)
+ }
+ box('gold', 0, 26.5, -30, 19, 2, 20, {pitch: 6})
+ box('gold', 0, 29.5, -29.5, 13, 5, 13)
+ box('gold', 0, 32.4, -29.5, 9, 2, 9)
+ box('red', 0, 27.9, -29.5, 14, 2, 14)
+ box('navy+bolt:1:0', 0, 30.4, -36.2, 6, 7, 1)
+
+ bone('bell', 0, 12, -28, 'neck')
+ box('leather', 0, 11.6, -28, 2, 3, 2)
+ box('gold', 0, 8.8, -28, 6, 5, 6)
+ box('gold', 0, 6, -28, 8, 1, 8)
+
+ for (const s of sides) for (const [name, z] of [['front', -11], ['rear', 15]]) {
+  bone('leg_' + name + '_' + s, s * 13, 12, z)
+  box('cream', s * 14, 7, z, 10, 8, 10)
+  box('ink+toes:1', s * 14, 1.5, z - .6, 11, 3, 12)
+ }
+ bone('tail', 0, 12, 22)
+ box('cream', 0, 11, 25, 5, 5, 7, {pitch: 18})
+}
+
+{
+ const {bone, box, within, hull, hoop, goggle} = creature('dynamo_beetle', {
+  story: 'A beetle swallowed the quay generator and never needed lunch again. Wind the key before long flights.',
+  role: 'Creature', health: 44, collision: {width: 1.9, height: 1.9}, yaw: .9, pitch: .44
+ })
+ bone('heart', 0, 13, 4, null)
+ box('ink', 0, 11, 9, 24, 7, 28)
+ box('leather', 0, 8, 8, 16, 3, 22)
+ box('glow', 0, 17.5, 9, 13, 7, 22)
+ for (const z of [0, 6, 12, 18]) box('gold', 0, 17, z, 16, 8, 2)
+ hull({z: -10, d: 13, y: 15, W: 15, H: 12, sag: 9, c: 4, split: 2, upper: 'navy', lower: 'ink'})
+ hoop({z: -4.5, d: 3, y: 15, W: 16, H: 13, c: 4, drop: 3}, 'gold')
+ box('navy+bolt:4', 0, 27.4, -11, 10, 2, 10)
+
+ for (const s of sides) {
+  bone('wing_' + s, s * 3, 22, 4)
+  box('cream+airmail:45:2', s * 6, 22, 12.5, 11, 1, 19)
+  bone('shell_' + s, s * 3, 28, -3)
+  box('red+bolt:4', s * 6, 26, 10, 12, 4, 26)
+  box('red', s * 12, 24.2, 11.5, 8, 3, 23, {roll: -s * 45})
+  box('red+bolt:02', s * 14.6, 18.5, 11, 3, 10, 24)
+  box('cream+airmail:02', s * 14.9, 13.4, 11, 3, 2, 24)
+  box('red', s * 7, 22, 24.4, 12, 8, 3)
+  box('cream', s * 1.4, 28, 10, 2, 1, 26)
+  box('gold', s * 11, 27, -2, 6, 3, 3)
+ }
+ bone('key', 0, 18, 27)
+ box('gold', 0, 18, 28, 3, 3, 6)
+ for (const s of sides) {
+  box('gold', s * 5, 18, 32.5, 3, 8, 2)
+  for (const e of sides) box('gold', s * 3, 18 + e * 3.6, 32.5, 6, 2, 2)
+ }
+ box('gold', 0, 18, 31.5, 4, 3, 3)
+
+ bone('head', 0, 14, -16)
+ box('ink', 0, 14, -20, 17, 11, 9)
+ box('navy', 0, 19, -19.5, 13, 3, 8)
+ box('ink', 0, 10.5, -25, 11, 4, 3)
+ for (const s of sides) {
+  box('glow', s * 5.4, 14.5, -24.2, 4, 5, 1)
+  goggle([s * 5.2, 22.4, -21], {pitch: 28, yaw: -s * 10}, 6, 2)
+ }
+ within([0, 17.5, -24], {pitch: 8}, () => {
+  box('gold', 0, 0, -4, 6, 6, 11)
+  within([0, 0, -8], {pitch: 26}, () => {
+   box('gold', 0, 0, -4, 5, 5, 11)
+   within([0, 0, -8], {pitch: 26}, () => {
+    box('gold', 0, 0, -3, 4, 4, 8)
+    for (const s of sides) within([0, 0, -6], {yaw: -s * 40}, () => {
+     box('gold', 0, 0, -4, 3, 3, 9)
+     box('gold', 0, 2, -8.5, 3, 6, 3)
+    })
+   })
+  })
+ })
+ for (const s of sides) {
+  bone('feeler_' + s, s * 7, 19, -23, 'head')
+  within([s * 7, 19, -23], {yaw: -s * 46, pitch: 24}, () => {
+   box('ink', 0, 0, -5, 2, 2, 10)
+   box('bolt', 0, 0, -11, 3, 3, 3)
+  })
+  bone('jaw_' + s, s * 5, 9.5, -25, 'head')
+  within([s * 5, 9.5, -25], {yaw: -s * 10}, () => {
+   box('navy', 0, 0, -3, 3, 3, 7)
+   box('navy', -s * 2, 0, -6, 4, 3, 3)
+  })
+  for (const [i, [z, yaw]] of [[-9, 26], [5, -4], [18, -30]].entries()) {
+   bone('leg_' + i + '_' + s, s * 12, 9, z)
+   within([s * 12, 9, z], {yaw: s * yaw}, () => {
+    box('navy', s * 5, 2, 0, 12, 5, 5, {roll: s * 18})
+    box('gold', s * 10.6, 3.6, 0, 4, 5, 6)
+    box('navy', s * 12, -2.4, 0, 4, 9, 4, {roll: s * 14})
+    box('ink', s * 13.6, -7.6, 0, 6, 2, 5)
+   })
+  }
  }
 }
 

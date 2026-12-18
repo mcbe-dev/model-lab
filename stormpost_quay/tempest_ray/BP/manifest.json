@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tempest Ray BP",
+    "description": "Stormpost Quay • Tempest Ray",
+    "uuid": "4e76f542-5e6a-4ae8-8be2-1de663d5904b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5ba1bf07-d922-4276-873e-08465652241d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "007ee2f8-2033-4412-8f6c-98b038fa84a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

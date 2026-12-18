@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tempest_ray",
+      "geometry": {
+        "default": "geometry.modelling.tempest_ray"
+      },
+      "textures": {
+        "default": "textures/entity/tempest_ray",
+        "dim1": "textures/entity/tempest_ray_dim1",
+        "dim2": "textures/entity/tempest_ray_dim2",
+        "dim3": "textures/entity/tempest_ray_dim3",
+        "dim4": "textures/entity/tempest_ray_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tempest_ray.idle",
+        "glide": "animation.modelling.tempest_ray.glide",
+        "roll": "animation.modelling.tempest_ray.roll",
+        "dive": "animation.modelling.tempest_ray.dive",
+        "hit": "animation.modelling.tempest_ray.hit",
+        "death": "animation.modelling.tempest_ray.death",
+        "state": "controller.animation.modelling.tempest_ray"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tempest_ray"
+      ],
+      "spawn_egg": {
+        "base_color": "#29596f",
+        "overlay_color": "#eeb02e"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dynamo Beetle BP",
+    "description": "Stormpost Quay • Dynamo Beetle",
+    "uuid": "537d65d0-7eeb-461a-818f-eea7f3dfcdc7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "35498cb0-9c8c-4e95-80fd-8919884b0552",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "68fed61b-d726-48da-8744-d2155fea2be1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

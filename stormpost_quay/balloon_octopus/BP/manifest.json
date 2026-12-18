@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Balloon Octopus BP",
+    "description": "Stormpost Quay • Balloon Octopus",
+    "uuid": "17e25877-637a-4bd2-8d39-88f4d864f50f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cdc9e6e7-039d-46ec-8800-b9b315e312d5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cd4e69bc-3346-4e2e-8752-a535ef5ebf87",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

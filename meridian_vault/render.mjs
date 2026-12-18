@@ -58,10 +58,14 @@ for(const p of products){
 function pose(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
+  if(b.name==='glass'&&p.id==='aeon_spindle'){
+   const a=clip==='invert'?Math.min(t/1.6,1)*2*PI:0
+   return [b.name,{position:[0,0,0],rotation:[180*(a-sin(a))/(2*PI),0,0],scale:[1,1,1]}]
+  }
   if(track?.relative_to)return [b.name,{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}]
   if(b.name==='staff'&&track&&!spells[p.id].some(s=>s.key===clip))
    return [b.name,{...hover(clip==='idle'?t*3/3.2:t),scale:[1,1,1]}]
-  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
+  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale??p.clips.idle?.bones[b.name]?.scale,t,1)}]
  }))
  if(rotors[p.id]&&clip){
   const rotor=rotors[p.id]
@@ -98,7 +102,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   const transforms={}
   for(const {name,pivot,parent,cubes} of bones){
-   const {rotation,position}=poses[name]
+   const {rotation,position,scale:stretch}=poses[name]
    const rot=rotation.map(x=>x*PI/180)
    const [a,b,c]=rot
    function turn([x,y,z]){
@@ -107,7 +111,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    const transform=transforms[name]=(point,normal=false)=>{
-    const v=normal?turn(point):turn(sub(point,pivot)).map((n,i)=>n+pivot[i]+position[i])
+    const v=normal?turn(point):turn(sub(point,pivot).map((v,i)=>v*stretch[i])).map((n,i)=>n+pivot[i]+position[i])
     return parent?transforms[parent](v,normal):v
    }
    for(const cube of cubes){
@@ -211,6 +215,7 @@ const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top
 const reelsOnly=process.argv.includes('--reels-only')
 for(const p of products){
  const {yaw,pitch}=p
+ if(process.argv.includes('--watch')&&products.indexOf(p)<6)continue
  if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
  if(process.argv.includes('--rotors')&&!rotors[p.id])continue
@@ -237,6 +242,7 @@ function animateGif(file,count,get){
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
 if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(const p of products){
+ if(process.argv.includes('--watch')&&products.indexOf(p)<6)continue
  if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
  if(process.argv.includes('--rotors')&&!rotors[p.id])continue
@@ -256,9 +262,13 @@ if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(cons
   c.place(p,key,t,[0,0,key==='pulse'?0:span*.29])
   return c.im
  }
- let phase=0
+ let phase=0,inverted=false
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
   (reelPose,key,t,index)=>{
+   if(index!==undefined&&p.id==='aeon_spindle'){
+    if(key==='invert')inverted=true
+    else if(inverted)reelPose.glass.rotation=[180,0,0]
+   }
    const rotor=rotors[p.id]
    if(rotor&&index!==undefined){
     reelPose[rotor.bone].rotation=angle(rotor,phase)
@@ -287,27 +297,27 @@ if(!reelsOnly&&!process.argv.includes('--scene')){
  })
 }
 if(!reelsOnly){
- const c=camera(1440,864,0,.28,176,26)
+ const c=camera(1800,1170,0,.28,264,45)
  const cubes=[],hall={bones:[{name:'hall',pivot:[0,0,0],cubes}],clips:{}}
  function stone(paint,x,y,z,w,h,d,angle=0){
   cubes.push({paint,origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],inflate:0,...angle?{pivot:[x,y,z],rotation:[0,0,angle]}:{}})
  }
- for(let i=-6;i<=6;i++)for(let j=-3;j<=3;j++){
-  if(Math.abs(i)+Math.abs(j)>8)continue
+ for(let i=-9;i<=9;i++)for(let j=-3;j<=3;j++){
+  if(Math.abs(i)+Math.abs(j)>11)continue
   stone((i+j)%2?'ink':'robe',15*i,-4,j*15,15,8,15)
-  if(Math.abs(i)===5||Math.abs(j)===3)stone('bronze',15*i,.1,j*15,14,1,14)
+  if(Math.abs(i)===8||Math.abs(j)===3)stone('bronze',15*i,.1,j*15,14,1,14)
  }
  for(let i=-3;i<=3;i++){
   stone('gold',i*15,.1,16,15,1,1)
   stone('teal',i*15,.1,18,15,1,1)
  }
  for(const s of [-1,1]){
-  for(const [x,z] of [[78,19],[61,44],[32,49]]){
+  for(const [x,z] of [[118,19],[92,44],[45,49]]){
    stone('ink',s*x,37,z,11,74,11)
    for(const y of [4,10,51,60])stone('bronze',s*x,y,z,14,3,14)
    stone('teal',s*x,32,z-6,1,35,1)
   }
-  for(const x of [72]){
+  for(const x of [112]){
    stone('bronze',s*x,1,-41,7,3,7)
    stone('wax',s*x,5,-41,4,6,4)
    stone('ink',s*x,9,-41,1,2,1)
@@ -321,7 +331,7 @@ if(!reelsOnly){
  hall.tex=paint(hall)
  for(let k=0;k<hall.tex.data.length;k++)if(k%4!==3)hall.tex.data[k]*=.52
  c.place(hall,'',0)
- const cast=[[0,3,0,15,-.19],[1,-45,0,4,-.65],[2,38,0,-26,.32],[3,-48,42,18,-.55],[4,-17,0,-34,-.48],[5,54,8,19,.3]]
+ const cast=[[0,3,0,15,-.19],[1,-45,0,4,-.65],[2,38,0,-26,.32],[3,-48,42,18,-.55],[4,-17,0,-34,-.48],[5,54,8,19,.3],[6,-88,3,6,-.44],[7,95,10,3,.42],[8,-66,0,-37,-.45],[9,4,54,40,.08],[10,77,0,-38,.49]]
  for(const [i,x,y,z] of cast){
   const [u,v]=c.project([x,0,z])
   c.shade(u,v,i===4?90:165,42,.8,[2,5,12])

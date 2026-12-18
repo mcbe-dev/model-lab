@@ -84,6 +84,45 @@ for(const {id,bones} of products){
   gif(key.split('.').pop(),clip.animation_length*20)
  }
  const walk=clips[client.animations.walk].bones
+ const ritual=controllers[client.animations.state].states.ritual.animations[0]
+ const action=clips[client.animations[ritual]].bones
+ if(id==='vesper_arbiter'){
+  for(const [t,v] of Object.entries(action.balance.rotation))
+   for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)
+ }
+ if(id==='aeon_spindle'){
+  const {initialize,pre_animation}=client.scripts
+  assert.deepEqual(initialize.slice(2),['v.flip_time = 1.6;','v.flip_base = -180.0;'])
+  assert.deepEqual(controllers[client.animations.state].states.ritual.on_entry.slice(1),
+   ['v.flip_base = math.mod(v.flip_base + 180.0, 360.0);','v.flip_time = 0.0;'])
+  assert(pre_animation[1].includes('math.min(1.6, v.flip_time + q.delta_time)'))
+  assert(pre_animation[2].includes('112.5 * v.flip_time'))
+  for(const clip of Object.values(clips))assert.deepEqual(clip.bones.glass.rotation,{'0.00':['v.flip_angle',0,0]})
+  const invert=model.animations.find(a=>a.name===client.animations.invert)
+  const keys=Object.values(invert.animators).find(a=>a.name==='glass').keyframes
+  for(const frame of keys){
+   const t=frame.time
+   assert(Math.abs(Number(frame.data_points[0].x)-(112.5*t-28.64788976*Math.sin(225*t*Math.PI/180)))<.001)
+  }
+ }
+ if(id==='archive_scribe')for(const clip of Object.values(clips))
+  assert.deepEqual(clip.bones.quill.scale['0.00'],[.7,.7,.7])
+ if(id==='seraph_lens'){
+  assert.equal(geo.bones.find(b=>b.name==='pupil').parent,'socket')
+  for(const clip of Object.values(clips))assert(!clip.bones.pupil?.position&&!clip.bones.socket)
+  assert(Object.values(action.pupil.rotation).some(v=>v[2]===78))
+ }
+ if(id==='seraph_lens')assert.equal(Object.keys(action).filter(k=>k.startsWith('shutter')).length,6)
+ if(id==='brass_carillon'){
+  assert.equal(Object.keys(action).filter(k=>k.startsWith('pipe')).length,7)
+  for(const [name,clip] of Object.entries(clips))if(name!==client.animations.toll)
+   assert(!clip.bones.bell&&!clip.bones.mallet1&&!clip.bones.mallet3)
+  const head=geo.bones.find(b=>b.name==='heart')
+  assert.equal(head.cubes.filter(c=>c.size.join()==='2,14,3').length,2)
+  assert.equal(head.cubes.filter(c=>c.size.join()==='13,2,3').length,2)
+  assert(action.mallet1&&action.mallet3&&walk.foot1&&walk.foot3)
+ }
+ if(id==='archive_scribe')assert(action.page1&&action.page3&&action.quill&&action.codex)
  if(id==='solstice_hart'){
   for(const b of geo.bones.filter(b=>b.name.startsWith('leg'))){
    assert(b.cubes.every(c=>c.origin[1]+c.size[1]<=10))
@@ -147,11 +186,11 @@ for(const {id,bones} of products){
  const rotor=rotors[id]
  if(rotor){
   const states=controllers[client.animations.state].states
-  assert.deepEqual(client.scripts.pre_animation,['v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);'])
+  assert.equal(client.scripts.pre_animation[0],'v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);')
   let phase=0,wraps=0
   for(const key of ['idle','walk','ritual','hit','walk','idle']){
    const state=states[key],name=client.animations[state.animations[0]],clip=clips[name]
-   assert.deepEqual(state.on_entry,['v.rate = '+rate(key)+';'])
+   assert.equal(state.on_entry[0],'v.rate = '+rate(key)+';')
    assert.deepEqual(clip.bones[rotor.bone].rotation,{'0.00':angle(rotor,'v.phase')})
    const project=model.animations.find(a=>a.name===name)
    const frames=Object.values(project.animators).find(a=>a.name===rotor.bone).keyframes

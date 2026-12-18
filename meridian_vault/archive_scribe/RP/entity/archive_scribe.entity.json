@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:archive_scribe",
+      "geometry": {
+        "default": "geometry.modelling.archive_scribe"
+      },
+      "textures": {
+        "default": "textures/entity/archive_scribe"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.archive_scribe.idle",
+        "walk": "animation.modelling.archive_scribe.walk",
+        "inscribe": "animation.modelling.archive_scribe.inscribe",
+        "hit": "animation.modelling.archive_scribe.hit",
+        "state": "controller.animation.modelling.archive_scribe"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.archive_scribe"
+      ],
+      "spawn_egg": {
+        "base_color": "#352641",
+        "overlay_color": "#32dfd2"
+      }
+    }
+  }
+}

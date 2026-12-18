@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Archive Scribe BP",
+    "description": "Meridian Vault • Archive Scribe",
+    "uuid": "78b32e7c-cd9a-4b94-86f4-5567cab11a30",
+    "version": [
+      1,
+      1,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "40e162c8-31cc-4097-89cc-489a8acca209",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93b1beaa-9647-46eb-8434-35c4ef9cff66",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

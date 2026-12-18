@@ -1,6 +1,7 @@
+import {secondWatch} from './watch.mjs'
 export const products=[]
-function rig(id,story,span,center,width,height,yaw=.44,pitch=.24){
- const bones=[],p={id,title:id.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),story,span,center,collision:{width,height},bones,mob:true,yaw,pitch}
+function rig(id,story,span,center,width,height,yaw=.44,pitch=.24,action){
+ const bones=[],p={id,action,title:id.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),story,span,center,collision:{width,height},bones,mob:true,yaw,pitch}
  products.push(p)
  let current
  function joint(name,x=0,y=center,z=0,parent='heart'){
@@ -244,9 +245,10 @@ const sides=[-1,1]
   b('gold',s*10,7,0,5,2,5)
  }
 }
+secondWatch(rig)
 for(const p of products){
- p.grounded=/hart|crab|hare/.test(p.id)
- p.action=({zenith_keeper:'calibrate',solstice_hart:'bow',escapement_crab:'pinch',equinox_ray:'bank',vellum_hare:'present',vigil_cantor:'chime'})[p.id]
+ p.grounded=/hart|crab|hare|carillon/.test(p.id)
+ p.action??=({zenith_keeper:'calibrate',solstice_hart:'bow',escapement_crab:'pinch',equinox_ray:'bank',vellum_hare:'present',vigil_cantor:'chime'})[p.id]
  for(const bone of p.bones)for(const c of bone.cubes){
   if(p.id==='solstice_hart'&&c.paint==='robe'&&c.size[0]===14)c.paint='vermillion'
   if(p.id==='vellum_hare'&&bone.name==='parcel'&&c.paint==='robe')c.paint='vermillion'

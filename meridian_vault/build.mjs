@@ -15,7 +15,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='escapement_crab'?[1,0,0]:['meridian_vault','zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
+ const version=id==='meridian_vault'?[1,2,1]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
@@ -88,7 +88,7 @@ for(const p of products){
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
   animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
-  spawn_egg:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7'}[p.action]}
+  spawn_egg:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536',weigh:'#232d40',invert:'#e8d7ab',toll:'#76452a',unseal:'#146564',inscribe:'#352641'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7',weigh:'#f3c66e',invert:'#10cdb8',toll:'#ffe7a2',unseal:'#ffde88',inscribe:'#32dfd2'}[p.action]}
  }}}
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},

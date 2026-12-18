@@ -14,6 +14,7 @@ export function animate(p){
   const skill=skills.find(s=>s.key===key)
   const bones={},moving=key==='walk',act=key===p.action
   clips['animation.modelling.'+p.id+'.'+key]={animation_length:length,loop,bones}
+  if(p.action==='inscribe')bones.quill={scale:{'0.00':[.7,.7,.7]}}
   function track(name,fn,channel='rotation'){
    if(!p.bones.some(b=>b.name===name))return
    const bone=bones[name]??={}
@@ -67,6 +68,41 @@ export function animate(p){
    track('heart',(s,u,a)=>[1.5*s,1.4*Math.sin(a-.5),0],'position')
    for(const [i,name] of ['tail','tail_mid','tail_end'].entries())
     track(name,(s,u,a)=>[6*Math.sin(a-1-i*.65),amplitude*(14+i*5)*Math.sin(a-1.2-i*.75),0])
+  }
+  if(p.action==='weigh'){
+   const tilt=(s,u)=>act?15*s*u*1.5:(moving?5:3)*s
+   track('balance',(s,u)=>[0,0,tilt(s,u)])
+   for(const k of [1,3])track('pan'+k,(s,u)=>[0,0,-tilt(s,u)])
+  }
+  if(p.action==='invert')track('glass',(s,u,a)=>[act?180*(a-Math.sin(a))/(2*Math.PI):0,0,0])
+  if(p.action==='toll'){
+   for(let i=0;i<7;i++)track('pipe'+i,(s,u,a)=>[0,(act?6:1.5)*Math.sin(a-i*.74),0],'position')
+   if(act){
+    // Contact at ticks 8 and 24. The bell swings away after each strike.
+    track('bell',(s,u,a)=>{
+     const t=32*a/(2*Math.PI)
+     const swing=dt=>dt>0&&dt<8?Math.sin(Math.PI*dt/8)*Math.exp(-dt/6):0
+     return [0,0,13*(swing(t-24)-swing(t-8))]
+    })
+    for(const k of [1,3])track('mallet'+k,s=>[0,0,(k-2)*39*Math.max(0,(k-2)*s)**3])
+   }
+  }
+  if(p.action==='unseal'){
+   track('pupil',s=>[0,0,act?78*s:(moving?32:22)*s])
+   for(let i=0;i<6;i++){
+    const t=(60*i+30)*Math.PI/180
+    track('shutter'+i,(s,u,a)=>{
+     const fold=act?35*(1-u):35+(moving?9:4)*Math.sin(a+i*Math.PI/3)
+     return [fold*Math.cos(t),-fold*Math.sin(t),act?18*u:0]
+    })
+   }
+  }
+  if(p.action==='inscribe'){
+   track('mask',(s,u)=>[act?18*u:5,6*s,0])
+   track('codex',(s,u)=>[-18,0,0])
+   for(const k of [1,3])track('page'+k,(s,u)=>[0,0,(k-2)*(act?27*(1-u):24+3*s)])
+   track('quill',(s,u,a)=>[act?5*s:0,0,act?12*Math.sin(3*a)*u:6*s])
+   track('quill',(s,u,a)=>[act?-8*u:s,(act?2+Math.abs(Math.sin(5*a))*1.5-4*u:2+u),act?2*Math.sin(4*a)*u:0],'position')
   }
   track('parcel',(s,u)=>[0,act?u:0,act?-4*u:0],'position')
   for(const side of [1,3]){

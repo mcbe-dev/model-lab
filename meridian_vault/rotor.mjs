@@ -1,5 +1,7 @@
 // The rear halo turns in the vertical plane. Both brass frames share the same spindle.
 export const rotors={
+ aeon_spindle:{bone:'gimbal',axis:2,sign:1},
+ seraph_lens:{bone:'reticle',axis:2,sign:-1},
  zenith_keeper:{bone:'orrery',axis:2,sign:-1},
  vigil_cantor:{bone:'crown',axis:1,sign:1},
  escapement_crab:{bone:'gear',axis:1,sign:-1}
@@ -43,4 +45,13 @@ export function drive(id,clips,states,scripts){
  for(const [state,config] of Object.entries(states))config.on_entry=['v.rate = '+rate(state)+';']
  for(const clip of Object.values(clips))
   clip.bones[rotor.bone].rotation={'0.00':angle(rotor,'v.phase')}
+ if(id==='aeon_spindle'){
+  // Drive the half turn independently of state blending, even across a hit.
+  scripts.initialize.push('v.flip_time = 1.6;','v.flip_base = -180.0;')
+  states.ritual.on_entry.push('v.flip_base = math.mod(v.flip_base + 180.0, 360.0);','v.flip_time = 0.0;')
+  scripts.pre_animation.push('v.flip_time = math.min(1.6, v.flip_time + q.delta_time);',
+   'v.flip_angle = v.flip_base + 112.5 * v.flip_time - 28.64788976 * math.sin(225.0 * v.flip_time);')
+  for(const clip of Object.values(clips))
+   clip.bones.glass={rotation:{'0.00':['v.flip_angle',0,0]}}
+ }
 }

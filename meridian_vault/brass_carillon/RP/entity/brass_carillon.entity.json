@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:brass_carillon",
+      "geometry": {
+        "default": "geometry.modelling.brass_carillon"
+      },
+      "textures": {
+        "default": "textures/entity/brass_carillon"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.brass_carillon.idle",
+        "walk": "animation.modelling.brass_carillon.walk",
+        "toll": "animation.modelling.brass_carillon.toll",
+        "hit": "animation.modelling.brass_carillon.hit",
+        "state": "controller.animation.modelling.brass_carillon"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.brass_carillon"
+      ],
+      "spawn_egg": {
+        "base_color": "#76452a",
+        "overlay_color": "#ffe7a2"
+      }
+    }
+  }
+}

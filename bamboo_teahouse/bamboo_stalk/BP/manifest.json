@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Stalk BP",
+    "description": "Bamboo Teahouse • Bamboo Stalk",
+    "uuid": "fbaf7d95-1e76-4f46-8a63-c341e53a4bfb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a2a09597-c6a0-4433-8348-d86b74506b39",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4f505d2d-dd75-4795-815c-c5387504b542",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

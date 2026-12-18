@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:steamer_boar",
+      "geometry": {
+        "default": "geometry.modelling.steamer_boar"
+      },
+      "textures": {
+        "default": "textures/entity/steamer_boar",
+        "dim1": "textures/entity/steamer_boar_dim1",
+        "dim2": "textures/entity/steamer_boar_dim2",
+        "dim3": "textures/entity/steamer_boar_dim3",
+        "dim4": "textures/entity/steamer_boar_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.steamer_boar.idle",
+        "walk": "animation.modelling.steamer_boar.walk",
+        "charge": "animation.modelling.steamer_boar.charge",
+        "steam": "animation.modelling.steamer_boar.steam",
+        "hit": "animation.modelling.steamer_boar.hit",
+        "death": "animation.modelling.steamer_boar.death",
+        "state": "controller.animation.modelling.steamer_boar"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.steamer_boar"
+      ],
+      "spawn_egg": {
+        "base_color": "#6e403c",
+        "overlay_color": "#daa860"
+      }
+    }
+  }
+}

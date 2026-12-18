@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scallion Pot BP",
+    "description": "Bamboo Teahouse • Scallion Pot",
+    "uuid": "fe68840d-7a21-487d-8ca9-a0f81a49a358",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c7127446-1c9e-4063-8a55-ed3196e81d3a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "06dc759a-d002-4818-8567-77f114c29214",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

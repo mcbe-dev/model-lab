@@ -1,0 +1,375 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "bedrock_block",
+    "box_uv": true
+  },
+  "name": "blossom_banner",
+  "model_identifier": "modelling.blossom_banner",
+  "visible_box": [
+    2,
+    2,
+    1
+  ],
+  "resolution": {
+    "width": 64,
+    "height": 32
+  },
+  "elements": [
+    {
+      "name": "cane_0",
+      "type": "cube",
+      "uuid": "b70f06b3-1f55-44b2-8c0a-d994ae37a2ad",
+      "inflate": 0,
+      "box_uv": true,
+      "uv_offset": [
+        0,
+        13
+      ],
+      "from": [
+        -8,
+        12.5,
+        -1.5
+      ],
+      "to": [
+        8,
+        15.5,
+        1.5
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "gold_1",
+      "type": "cube",
+      "uuid": "e2f61f91-ecb7-41ac-8dfc-f1d0d42740e6",
+      "inflate": 0.0015,
+      "box_uv": true,
+      "uv_offset": [
+        28,
+        0
+      ],
+      "from": [
+        4,
+        12,
+        -2
+      ],
+      "to": [
+        6,
+        16,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "gold_2",
+      "type": "cube",
+      "uuid": "b2e791dd-d296-4791-8853-f4cd5b407014",
+      "inflate": 0.003,
+      "box_uv": true,
+      "uv_offset": [
+        28,
+        0
+      ],
+      "from": [
+        -6,
+        12,
+        -2
+      ],
+      "to": [
+        -4,
+        16,
+        2
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "name": "banner_3",
+      "type": "cube",
+      "uuid": "8454a216-59c0-4f89-8f7d-25c48496fa7d",
+      "inflate": 0,
+      "box_uv": true,
+      "uv_offset": [
+        0,
+        0
+      ],
+      "from": [
+        -7,
+        -0.5,
+        0
+      ],
+      "to": [
+        7,
+        12.5,
+        0
+      ],
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "south": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "east": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "west": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "up": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        "down": {
+          "texture": 0,
+          "uv": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "block",
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "uuid": "838d3472-fda3-4cb3-8876-ddfd5a311bfa",
+      "children": [
+        "b70f06b3-1f55-44b2-8c0a-d994ae37a2ad",
+        "e2f61f91-ecb7-41ac-8dfc-f1d0d42740e6",
+        "b2e791dd-d296-4791-8853-f4cd5b407014",
+        "8454a216-59c0-4f89-8f7d-25c48496fa7d"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "blossom_banner.png",
+      "id": "0",
+      "uuid": "f2ed65f1-e689-48fa-8539-6dc794b3f348",
+      "mode": "bitmap",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAgCAYAAACinX6EAAACzUlEQVR4Ae3BoWtkRxzA8e+GR8RTQ3iEZRjCEJYjKiIsJZSjlIijf8FRUbFURERXHScqTkZXnIqoijpxVJw4yrGUcCwrVkU8whCG4bEM4akRa7b8xIPHklxEm00g7/PpTQ6/W7JGw4uvPVoWl6fLFEqmnyeIo3eTHmuUVXXiPn2Vs+oi1DRsvsltXFrQONSKpyjjCYjOs7Pb5zFk3KKvcvbPXiNmo3MaVZ1o2HyTVS4tOP50jJiNzumrnPtc//M3orCGx5CxZovL0yXfsLg8XdKyufdbjweUseLVhxFiNjpH7J+9RsxG53zLqw8jxPtX7xHHn44Rs9E5bSmUiOg8Yuf7HxEplIjoPOuU9VVOo6oTKZS0pVAiqjpxF5cWpFAibL6JSKGkraoTYgBE5xGFNYgUShqFNTRyPQA+8pAyVoxPxoiXf7xElG+mVHXiPn+OPiN+OTtCjE/G9FXOqug84vqq4vqqYmfX03Z9VSF2dvvgPA8tY80Gv37s8YRkF6FG2HyTRl/llG+miKpO3MalBeJQK/oqR1R1YnwyRri0wKUF4lAr+irnKdrgmdvgmct++v0FhTVE5ymsITpPYQ3ReQprUM5TWEN0nsIaovMU1rDnPIU1ROcprCE6z8AaovMU1rDnPIU1ROcprCE6T2ENHH3lKenRMv/ydlkHT0Npw23q4BFKG9rKyRQRwg1tWm8hQrhBaL2FCOEGsT/cQ7z4+azHmm3wzGWsUNpwH6UNdwnhhjatt2hovUWb1luEcMNscsn+cI/H0Jt/ebvkf1IHj1Da8F9t//CuxxpkdfDcRWmDqINHKG1oq4NHxDBHFHobUQdPI4Y5YjA8QNTB06a0QZSTKY8hi2FOYzA8oJxMacQwZzA8QGlDo5xMEYPhAUob6uAp9DYihjmi0NvEMKetnExZVeht6uCJYU7bYHgA/EWn0+l0Op1Op9PpdB7Iv91/HKG0Ta2hAAAAAElFTkSuQmCC"
+    }
+  ],
+  "animations": []
+}

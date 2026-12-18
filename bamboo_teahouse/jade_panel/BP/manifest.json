@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jade Panel BP",
+    "description": "Bamboo Teahouse • Jade Panel",
+    "uuid": "e184ec0a-90af-41bb-873a-c51a4a72e512",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b70747d8-f2f8-4d21-8aef-bda8f7e5dbd7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "427a70ee-c354-4f51-8a61-6f25d5f4b2d6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

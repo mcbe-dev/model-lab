@@ -1,0 +1,385 @@
+import {PNG} from 'pngjs'
+import {blossom, spiral, stamp, bun} from './motifs.mjs'
+
+const ramp = hexes => hexes.split(' ')
+export const ramps = {
+ bamboo: ramp('6e4220 8c5a2c ac7438 c68e4a daa860 eac27c f6da9c'),
+ wood: ramp('3a2016 50301e 6a4126 85542e a06c3c ba864e'),
+ stalk: ramp('1c4418 285a1e 367426 488e32 62a842 86c45a'),
+ jade: ramp('0c3428 124638 1a5c48 24745a 34906e 58ac88'),
+ slate: ramp('1a322c 223f37 2c4e43 365d50 426e5e'),
+ scarlet: ramp('56101a 741722 941e26 b4282c cc3836 e2524a'),
+ gold: ramp('9a5c24 be7c34 dc9e4c f0be68 fad88c ffecb4'),
+ dough: ramp('b08e6a ccac86 e2c8a2 f0dcbc faecd4 fff8ea'),
+ linen: ramp('9c8a88 bcaba6 d4c6be e8dcd4 f6ede6 fffaf6'),
+ ink: ramp('121016 1c1921 27232e 332e3c 443e4e 5a5366'),
+ iron: ramp('0e0f14 181a20 24262e 31343e 424652'),
+ hide: ramp('301a1a 432524 583230 6e403c 84524a 9c685c'),
+ pink: ramp('8e3e4c b45a66 cf7680 e4949a f4b4b4'),
+ turtle: ramp('28481e 3a6428 4e8034 689c44 88b85a acd07c'),
+ orange: ramp('a44a10 cc6c18 ee8e24 fcae3c ffcc66'),
+ glow: ramp('58e89c 84f8b4 acffd0 d8ffe8'),
+ ember: ramp('f0c43c ffdc64 fff09c fffad0'),
+ lamp: ramp('a81818 cc2420 ec3c28 ff6438 ffb454 ffe890 fffbd8')
+}
+
+function cluster(x, y, W, H, seed = 0, cell = 2) {
+ const row = Math.floor(y / cell)
+ const n = Math.sin(Math.floor((x + row % 2) / cell) * 12.9 + row * 78.2 + W * 3.7 + H * 1.9 + seed) * 43758.5453
+ return n - Math.floor(n)
+}
+const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(n)))
+const rim = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+
+function shade(name, base, f, {lift = 0, grain = .22} = {}) {
+ const {x, y, W, H, side} = f, colors = ramps[name]
+ const n = cluster(x, y, W, H, side * 3, Math.min(W, H) > 9 ? 3 : 2)
+ let tone = base + lift + (n > 1 - grain ? 1 : n < grain ? -1 : 0)
+ if (side < 4) {
+  if (y === 0 && H > 2) tone = base + lift + 1
+  else if (y === H - 1 && H > 3) tone = base + lift - 1 - (n < .4 ? 1 : 0)
+  if ((side === 0 || side === 2) && H > 2) tone -= n > .6 ? 1 : 0
+ } else if (side === 5) tone -= 1
+ else if (x === 0 || y === H - 1) tone = base + lift + 1
+ if (W * H <= 42 && x < 2 && y >= H - 1) tone = side === 5 ? base : base - 1
+ return colors[clamp(tone, colors.length - 1)]
+}
+const solid = (name, base, options) => f => shade(name, base, f, options)
+const gold = solid('gold', 3), scarlet = solid('scarlet', 3), linen = solid('linen', 4), cream = solid('dough', 4)
+const fur = solid('ink', 2), jade = solid('jade', 3), hide = solid('hide', 3), bamboo = solid('bamboo', 4)
+
+function bordered(f, ground, border = gold, width = 1) {
+ return rim(f) < width ? border(f) : ground(f)
+}
+function slats(name, base, gap) {
+ return f => {
+  const along = f.side > 3 ? f.x : f.x
+  return along % gap === gap - 1 ? ramps[name][clamp(base - 1 + cluster(f.x, f.y, f.W, f.H) - .5, 6)] : shade(name, base, f, {grain: .3})
+ }
+}
+function socket(f, x0, x1, y0, y1, flare = 0) {
+ const X = Math.abs(f.x + .5 - f.W / 2)
+ const shift = Math.floor((f.y - y0) * flare)
+ return X > x0 + shift && X < x1 + shift && f.y >= y0 && f.y <= y1
+}
+function planks(f) {
+ const seam = f.side < 4 ? f.y % 5 === 4 : f.x % 5 === 4
+ return seam ? ramps.wood[1 + (f.x + f.y) % 2] : shade('wood', 3, f, {grain: .3})
+}
+
+const styles = {
+ gold, scarlet, linen, cream, fur, jade, hide, robe: solid('jade', 2, {lift: .4}), silk: solid('linen', 4, {grain: .3}),
+ iron: solid('iron', 2), paw: solid('ink', 3), toe: solid('ink', 4), nose: solid('ink', 1), bark: solid('hide', 1),
+ dough: cream, bao: solid('dough', 5, {grain: .12}), ivory: solid('dough', 4, {lift: .4}), crust: solid('dough', 2), noodle: solid('gold', 4, {grain: .3}),
+ carrot: solid('orange', 2, {grain: .3}), yolk: solid('orange', 3), beak: solid('orange', 2), scallion: solid('stalk', 4, {grain: .28}), leafblade: solid('stalk', 4),
+ porcelain: solid('linen', 4), eggwhite: solid('linen', 5), tongue: solid('pink', 1), mane: solid('hide', 1),
+ turtle: solid('turtle', 3, {grain: .28}), belly: solid('gold', 3, {grain: .3}), leather: solid('hide', 1), broth: solid('gold', 2),
+ seam: solid('bamboo', 1), shank: solid('hide', 1), chopstick: solid('bamboo', 5), cane: solid('bamboo', 4, {grain: .3}),
+ bead: f => f.x === f.W - 1 && f.y === 0 ? ramps.ink[4] : ramps.ink[(f.x + f.y) % 3 ? 0 : 1],
+ jacket(f) {
+  const {x, y, side, H} = f
+  if (side === 1) {
+   if (x === 9 || x === 10) return gold(f)
+   if (x === 11) return ramps.ink[y % 3 ? 1 : 2]
+   if (x > 11 && x < 21) {
+    const button = (x === 16 || x === 17) && (y % 7 === 3 || y % 7 === 4)
+    return button ? ramps.wood[y % 7 === 3 ? 4 : 2] : linen(f)
+   }
+   if (x === 21) return ramps.scarlet[1]
+  }
+  if (side === 3 && blossom(x, y - 1, f.W, H, 9)) return gold(f)
+  return side === 4 && rim(f) < 2 ? gold(f) : scarlet(f)
+ },
+ sleeve(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) {
+   if (y >= H - 2) return gold(f)
+   const X = Math.floor(Math.abs(x + .5 - W / 2)), top = y - 3
+   return top >= 0 && top < 5 && (X + top) % 4 < 1 && X < 5 ? gold(f) : scarlet(f)
+  }
+  return rim(f) === 0 ? gold(f) : scarlet(f)
+ },
+ apron(f) {
+  const {x, y, W, side} = f
+  if (side !== 1 && side !== 3) return gold(f)
+  if (y < 2) return scarlet(f)
+  if (Math.min(x, W - 1 - x, f.H - 1 - y) < 2) return gold({...f, y: y + 1})
+  return side === 1 && stamp(bun, x, y, W, 4) ? shade('dough', 4, {...f, y: y + 2}) : scarlet(f)
+ },
+ smock(f) {
+  const {x, y, W, H, side} = f
+  return side === 1 && blossom(x, y - 1, W, H - 1) ? ramps.dough[4] : scarlet(f)
+ },
+ ribbon(f) {
+  if (f.W < 5 && f.H < 5) return shade('jade', 3, f)
+  return f.H > 6 && f.y === f.H - 1 && f.x % 2 ? undefined : shade('jade', 3, f, {grain: .34})
+ },
+ fringe: f => f.y > f.H - 3 && f.x % 2 ? undefined : ramps.scarlet[f.x % 2 ? 2 : 4],
+ wok(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 && W > 6) {
+   if (y === 0) return ramps.iron[4]
+   if (y === H - 1) return x % 5 ? ramps.gold[1] : ramps.gold[2]
+   const turn = Math.floor(x / 7) % 2
+   if (y < 6 && x % 7 < 5 && spiral(x % 7, y - 1, 5, turn)) return ramps.scarlet[y < 3 ? 4 : 3]
+  }
+  return solid('iron', side === 3 ? 1 : 2)(f)
+ },
+ panda(f) {
+  const {side, x, y, W} = f
+  if (side === 1) {
+   const X = Math.abs(x + .5 - W / 2)
+   if (X > 3.4 + (y > 9 ? .8 : 0) && X < 10.6 + (y > 8 ? 1 : 0) && y > 3 && y < 14 && !(y === 4 && X > 8) && !(y === 13 && X < 5.5)) return fur({...f, y: y + 1})
+   if (X < 5 && y > 14 && y < 18) return ramps.pink[0]
+  }
+  return linen(f)
+ },
+ ear(f) {
+  return f.side === 1 && rim(f) > 1 ? ramps.ink[(f.x + f.y) % 4 ? 1 : 0] : shade('ink', 3, f)
+ },
+ hatband(f) {
+  const {x, y, W, side} = f
+  if (side > 3) return linen(f)
+  if (y < 2 || y === 6) return scarlet({...f, y: y + 1})
+  const X = Math.abs(x + .5 - W / 2)
+  return X % 6 > 2 && X % 6 < 5 && y > 2 && y < 5 ? ramps.scarlet[3] : gold({...f, y: 2})
+ },
+ pleat: f => f.side < 4 && f.x % 4 === 3 ? ramps.linen[2 + f.y % 2] : linen(f),
+ boar(f) {
+  const {side, x, y} = f
+  if (side === 1 && socket(f, 5, 9.2, 5, 10)) return ramps.hide[y === 5 ? 1 : 0]
+  return hide(f)
+ },
+ headband(f) {
+  const {x, y, W, side} = f
+  if (side > 3) return scarlet(f)
+  if (y === 0 || y === 4) return ramps.scarlet[y ? 1 : 4]
+  if (side === 1) {
+   const X = x - Math.floor(W / 2)
+   if (X >= -3 && X < 3) return (y === 1 || y === 3 || X === -3 || X === 2) ? ramps.gold[3] : scarlet(f)
+   if (Math.abs(x + .5 - W / 2) > 5 && Math.abs(x + .5 - W / 2) < 8 && y < 4) return ramps.gold[2]
+  } else if (x % 6 > 2 && y === 2) return ramps.gold[2]
+  return scarlet(f)
+ },
+ snout(f) {
+  const {side, x, y, W} = f
+  const X = Math.abs(x + .5 - W / 2)
+  if (side === 1 && X > 1 && X < 3 && y > 2 && y < 7) return ramps.pink[0]
+  return shade('pink', 2, f)
+ },
+ boarear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[f.y < 3 ? 1 : 0] : shade('hide', 2, f),
+ boarleg(f) {
+  const edge = f.H - 4 - Math.floor(cluster(f.x, 0, f.W, 3, f.side) * 2)
+  return f.side < 4 && f.y >= edge ? shade('dough', 3, {...f, H: 99}) : hide({...f, H: f.H + 4})
+ },
+ satchel(f) {
+  if (f.side > 3) return shade('hide', 2, f)
+  return f.y === 5 || f.y === 6 && f.x % 5 === 2 ? ramps.wood[4] : f.x < 2 || f.x > f.W - 3 ? shade('wood', 3, f) : shade('hide', f.y < 5 ? 2 : 1, f)
+ },
+ buckle(f) {
+  if (f.side !== 0 && f.side !== 2) return gold(f)
+  return rim(f) > 1 ? jade(f) : gold(f)
+ },
+ bib(f) {
+  const {x, y, W, H} = f
+  if (y > 2 && y < 10 && x > 2 && x < 10 && spiral(x - 3, y - 3, 7)) return ramps.scarlet[y < 6 ? 4 : 3]
+  return rim(f) ? linen(f) : ramps.linen[2]
+ },
+ steamer(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return styles.weave(f)
+  if (H < 3) return shade('bamboo', 5, f)
+  if (y === 0) return ramps.bamboo[6]
+  if (y === 1 || y === H - 1) return ramps.bamboo[y === 1 ? 5 : 2]
+  if (W > 4 && Math.abs(x + .5 - W / 2) < 2 && y === H >> 1) return ramps.bamboo[0]
+  return x % 4 === 3 ? ramps.bamboo[3] : shade('bamboo', 4, {...f, H: 99}, {grain: .3})
+ },
+ weave(f) {
+  const tile = (Math.floor(f.x / 2) + Math.floor(f.y / 2)) % 2
+  return ramps.bamboo[clamp((tile ? 5 : 3) + (cluster(f.x, f.y, f.W, f.H) > .7 ? 1 : 0), 6)]
+ },
+ stole(f) {
+  const {x, y} = f
+  if (rim(f) === 0) return ramps.linen[y % 4 ? 5 : 4]
+  if (x > 1 && x < 7 && (spiral(x - 2, y - 2) || spiral(x - 2, y - 8, 5, true))) return ramps.scarlet[y < 8 ? 4 : 3]
+  return linen(f)
+ },
+ wide_sleeve(f) {
+  const {x, y, side} = f
+  if ((side === 1 || side === 3) && y > 1 && y < 5 && x > 3 && x < 8 && (y === 2 || x === 7)) return ramps.linen[4]
+  return scarlet(f)
+ },
+ bowl(f) {
+  const {x, y, W, side} = f
+  if ((side === 1 || side === 3) && W === 12 && x > 2 && x < 10 && y > 1 && y < 9 && spiral(x - 3, y - 2, 7)) return ramps.scarlet[y < 5 ? 4 : 3]
+  return linen(f)
+ },
+ visage(f) {
+  return f.side !== 1 || rim(f) === 0 ? ramps.iron[(f.x + f.y) % 3 ? 1 : 2] : ramps.iron[(f.x * 3 + f.y) % 5 ? 0 : 1]
+ },
+ hood: f => f.side === 5 ? shade('linen', 3, f) : shade('iron', 1, f),
+ patchwork(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return ramps.linen[(x + y) % 3 ? 3 : 4]
+  const a = Math.floor(x / 3), b = Math.floor(y / 3), n = cluster(a * 2, b * 2, W, H, 4)
+  if (a === 2 && b === 1) return ramps.scarlet[3 + (x + y) % 2]
+  if (a === 3 && b === 2) return ramps.jade[4 - (x + y) % 2]
+  if (a === 0 && b === 3 && W > 9) return ramps.gold[3 + (x + y) % 2]
+  return ramps.linen[clamp(3 + n * 2.2 - (rim(f) ? 0 : 1), 5)]
+ },
+ chick(f) {
+  const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)
+  if (side === 1 && X > 6 && X < 9 && (y === 7 || y === 8)) return ramps.pink[3]
+  return shade('dough', 5, f, {grain: .12})
+ },
+ folds(f) {
+  if (f.side === 4) {
+   const a = Math.atan2(f.y + .5 - f.H / 2, f.x + .5 - f.W / 2)
+   return ramps.dough[Math.floor((a + Math.PI) / (Math.PI / 8)) % 2 ? 5 : 3]
+  }
+  return f.x % 4 === 3 ? ramps.dough[2] : shade('dough', 5, f)
+ },
+ dozing: f => f.side < 4 && f.y === 1 ? ramps.hide[1 + f.x % 2] : shade('dough', 4, f),
+ chili(f) {
+  if (f.side === 4 && f.W > 8 && f.y % 6 < 2 && Math.abs(f.x + .5 - f.W / 2) < 3) return ramps.orange[2 + f.x % 2]
+  if ((f.side === 0 || f.side === 2) && f.W > 14 && f.x % 6 < 2 && f.y < 3) return ramps.orange[2 + f.y % 2]
+  return shade('scarlet', 4, f, {grain: .3})
+ },
+ pepper: f => f.side < 5 && f.y > f.H - 4 ? shade('orange', 2, f) : shade('scarlet', 4, f, {grain: .3}),
+ slit(f) {
+  const front = f.side === 2 ? f.x : f.W - 1 - f.x
+  if (f.side !== 0 && f.side !== 2 || rim(f) === 0 || front === 1 && f.y > 1) return ramps.ink[(f.x + f.y) % 3 ? 0 : 1]
+  return ramps.ember[f.y === 1 ? 3 : 1]
+ },
+ eye(f) {
+  return ramps.glow[f.x === 0 && f.y < 2 ? 3 : f.y >= f.H - 1 ? 0 : f.y < 2 ? 2 : 1]
+ },
+ ember(f) {
+  return ramps.ember[f.x === 0 && f.y < 2 ? 3 : f.y >= f.H - 1 ? 0 : f.y < 2 ? 2 : 1]
+ },
+ tortoise(f) {
+  const {side, y} = f
+  if (side < 4 && side !== 3 && y > 1 && y < 7) return ramps.iron[(f.x + y) % 4 ? 0 : 1]
+  return shade('turtle', 3, f, {grain: .28})
+ },
+ shell(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return scarlet(f)
+  if (x === 0 || x === W - 1) return gold({...f, H: 99})
+  return blossom(x, y, W, H - 1, 6) ? ramps.gold[y < 5 ? 4 : 3] : scarlet(f)
+ },
+ stalk: f => f.side < 4 && f.x % 4 === 3 ? ramps.stalk[1 + f.y % 5 % 2] : shade('stalk', 2, {...f, H: 99}, {grain: .3}),
+ node: solid('stalk', 4),
+ lantern(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3 || H < 5) return ramps.lamp[(x + y) % 3 ? 0 : 1]
+  if (x === 0 || x === W - 1) return ramps.lamp[y % 3 ? 0 : 1]
+  if (blossom(x, y, W, H)) return ramps.lamp[Math.abs(y - 4) < 2 ? 6 : 5]
+  return ramps.lamp[clamp(3.4 - Math.hypot(x + .5 - W / 2, y + .5 - H / 2) * .5, 3)]
+ },
+ banner(f) {
+  const {x, y, W, H} = f
+  if (y === H - 1) return ramps.gold[2 + x % 2]
+  if (blossom(x, y, W, H, 6)) return ramps.gold[y < 6 ? 4 : 3]
+  return scarlet(f)
+ },
+ plank: planks,
+ door(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return planks(f)
+  const edge = rim(f)
+  if (edge === 0) return ramps.wood[1 + (x + y) % 2]
+  if (edge === 1) return ramps.wood[4 - (y > H / 2 ? 1 : 0)]
+  return blossom(x, y, W, H, 6) ? ramps.gold[y < 6 ? 4 : 3] : scarlet(f)
+ },
+ tile(f) {
+  const {x, y, side} = f
+  const seam = side < 4 ? y % 8 === 7 || x === (y < 8 ? 15 : 7) : y % 8 === 7 || x === (y < 8 ? 15 : 7)
+  return seam ? ramps.slate[(x + y) % 4 ? 0 : 1] : shade('slate', 3, {...f, y: y % 8 + 1, H: 99}, {grain: .28})
+ }
+}
+function frame(f, name) {
+ const {x, y, W, H, side} = f
+ if (side > 3) return planks(f)
+ if (rim(f) < 2) return rim(f) ? ramps.bamboo[2 + (x + y) % 2] : shade('bamboo', 4, f)
+ const corner = (x === 4 || x === 5 || x === W - 5 || x === W - 6) && (y === 4 || y === 5)
+ if (rim(f) === 2) return ramps[name][1]
+ return corner && name === 'scarlet' ? ramps.gold[4 - y % 2] : shade(name, 3, f, {grain: .3})
+}
+function dumpling(f, i) {
+ const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)
+ if (side === 1) {
+  if (X > 5 && y > 5 && y < 8) return ramps.pink[3]
+  if (i !== 0 && X < 2 && y === 6 || X < 1 && y === 7 && i !== 0) return ramps.scarlet[y === 6 ? 3 : 4]
+  if (i === 0 && (y === 6 && X > 1 && X < 2 || y === 7 && X < 1)) return ramps.wood[1]
+ }
+ return cream(f)
+}
+export function color(paint, face) {
+ const [style, option] = paint.split(':')
+ if (style === 'frame') return frame(face, option)
+ if (style === 'dumpling') return dumpling(face, Number(option))
+ return styles[style](face)
+}
+
+function pack(tiles, width) {
+ const sky = Array(width).fill(0)
+ for (const tile of tiles) {
+  const [w, h, d] = tile.size, span = 2 * (w + d)
+  let best = Infinity, left = 0
+  for (let x = 0; x + span <= width; x++) {
+   const top = Math.max(...sky.slice(x, x + span))
+   if (top < best) [best, left] = [top, x]
+  }
+  tile.uv.splice(0, 2, left, best)
+  sky.fill(best + h + d, left, left + span)
+ }
+ return Math.max(...sky)
+}
+const cutouts = new Set(['ribbon', 'fringe'])
+export function paint({bones}) {
+ const islands = new Map()
+ for (const cube of bones.flatMap(bone => bone.cubes)) {
+  const key = cube.paint + cube.size
+  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: []})
+  cube.uv = islands.get(key).uv
+ }
+ const tiles = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
+ let width = 32, height = Infinity
+ while (height > width) {
+  width *= 2
+  const widest = Math.max(...tiles.map(({size: [w, , d]}) => 2 * (w + d)))
+  height = widest > width ? Infinity : pack(tiles, width)
+ }
+ const image = new PNG({width, height: Math.ceil(height / 16) * 16})
+ for (const {paint, size: [w, h, d], uv: [u, v]} of tiles) {
+  const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
+  faces.forEach(([left, top, W, H], side) => {
+   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const hex = color(paint, {side, x, y, W, H})
+    if (!hex && !cutouts.has(paint)) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
+   }
+  })
+ }
+ return image
+}
+
+const luminous = new Map([...ramps.glow, ...ramps.ember].map(hex => [hex, 32]))
+const lit = new Map(ramps.lamp.map((hex, i) => [hex, [.1, .25, .55, .8, .95, 1, 1][i]]))
+export const lampLevel = (data, k) => lit.get(data.toString('hex', k, k + 3)) ?? 0
+export const emission = new Set(luminous.values())
+const ash = [22, 18, 24]
+// entity_emissive_alpha treats low nonzero alpha as stronger emission.
+export function emissive(image, fade = 0) {
+ const data = Buffer.from(image.data)
+ for (let i = 0; i < data.length; i += 4) {
+  const alpha = luminous.get(data.toString('hex', i, i + 3))
+  if (!data[i + 3] || alpha === undefined) continue
+  data[i + 3] = Math.round(255 - (255 - alpha) * (1 - fade))
+  ash.forEach((v, c) => { data[i + c] = Math.round(data[i + c] + (v - data[i + c]) * .86 * fade) })
+ }
+ return PNG.sync.write({...image, data})
+}
+export const dimSteps = 4, dimInterval = .2
+export const dimStep = time => Math.min(dimSteps, Math.floor(time / dimInterval + 1e-6))

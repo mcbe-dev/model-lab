@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Stalk RP",
+    "description": "Bamboo Teahouse • Bamboo Stalk",
+    "uuid": "4f505d2d-dd75-4795-815c-c5387504b542",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ca3bf74b-3b91-4d5f-87bd-656cae583e41",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

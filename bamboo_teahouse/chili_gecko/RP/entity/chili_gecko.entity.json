@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:chili_gecko",
+      "geometry": {
+        "default": "geometry.modelling.chili_gecko"
+      },
+      "textures": {
+        "default": "textures/entity/chili_gecko",
+        "dim1": "textures/entity/chili_gecko_dim1",
+        "dim2": "textures/entity/chili_gecko_dim2",
+        "dim3": "textures/entity/chili_gecko_dim3",
+        "dim4": "textures/entity/chili_gecko_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.chili_gecko.idle",
+        "walk": "animation.modelling.chili_gecko.walk",
+        "spice": "animation.modelling.chili_gecko.spice",
+        "hit": "animation.modelling.chili_gecko.hit",
+        "death": "animation.modelling.chili_gecko.death",
+        "state": "controller.animation.modelling.chili_gecko"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.chili_gecko"
+      ],
+      "spawn_egg": {
+        "base_color": "#cc3836",
+        "overlay_color": "#fcae3c"
+      }
+    }
+  }
+}

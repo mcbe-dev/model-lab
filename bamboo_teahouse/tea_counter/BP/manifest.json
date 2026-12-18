@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Counter BP",
+    "description": "Bamboo Teahouse • Tea Counter",
+    "uuid": "5e0666c7-922c-4c4b-8898-78458512a125",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1498e361-bf26-4303-8d5f-d1338dd39b60",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ad70c9d5-672f-4650-8509-58a5992b8eaf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

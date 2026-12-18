@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:dumpling_trio",
+      "geometry": {
+        "default": "geometry.modelling.dumpling_trio"
+      },
+      "textures": {
+        "default": "textures/entity/dumpling_trio",
+        "dim1": "textures/entity/dumpling_trio_dim1",
+        "dim2": "textures/entity/dumpling_trio_dim2",
+        "dim3": "textures/entity/dumpling_trio_dim3",
+        "dim4": "textures/entity/dumpling_trio_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.dumpling_trio.idle",
+        "hop": "animation.modelling.dumpling_trio.hop",
+        "tower": "animation.modelling.dumpling_trio.tower",
+        "hit": "animation.modelling.dumpling_trio.hit",
+        "death": "animation.modelling.dumpling_trio.death",
+        "state": "controller.animation.modelling.dumpling_trio"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.dumpling_trio"
+      ],
+      "spawn_egg": {
+        "base_color": "#faecd4",
+        "overlay_color": "#62a842"
+      }
+    }
+  }
+}

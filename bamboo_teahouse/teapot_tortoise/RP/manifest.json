@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Teapot Tortoise RP",
+    "description": "Bamboo Teahouse • Teapot Tortoise",
+    "uuid": "4cf4106a-7a92-45ed-8a9e-f83c19ffae4e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d7443d5d-625a-4801-8edd-59507409b312",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

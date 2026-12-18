@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blossom Banner RP",
+    "description": "Bamboo Teahouse • Blossom Banner",
+    "uuid": "a6e8a400-c53a-4367-8a83-8e91280f4625",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7e72b136-8113-473d-859b-6f771ca074f6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

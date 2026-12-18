@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lacquer Panel RP",
+    "description": "Bamboo Teahouse • Lacquer Panel",
+    "uuid": "21e0bb52-ce65-443f-8afe-4dde68067e0f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3922faec-d59f-4b24-8ead-3c6b0ce3fbad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

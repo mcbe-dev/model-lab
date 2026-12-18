@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:noodle_sage",
+      "geometry": {
+        "default": "geometry.modelling.noodle_sage"
+      },
+      "textures": {
+        "default": "textures/entity/noodle_sage",
+        "dim1": "textures/entity/noodle_sage_dim1",
+        "dim2": "textures/entity/noodle_sage_dim2",
+        "dim3": "textures/entity/noodle_sage_dim3",
+        "dim4": "textures/entity/noodle_sage_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.noodle_sage.idle",
+        "walk": "animation.modelling.noodle_sage.walk",
+        "lunge": "animation.modelling.noodle_sage.lunge",
+        "tap": "animation.modelling.noodle_sage.tap",
+        "hit": "animation.modelling.noodle_sage.hit",
+        "death": "animation.modelling.noodle_sage.death",
+        "state": "controller.animation.modelling.noodle_sage"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.noodle_sage"
+      ],
+      "spawn_egg": {
+        "base_color": "#f6ede6",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

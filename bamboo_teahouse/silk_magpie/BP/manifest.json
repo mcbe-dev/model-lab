@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Silk Magpie BP",
+    "description": "Bamboo Teahouse • Silk Magpie",
+    "uuid": "c85b7f1f-ba59-4beb-8840-94a981ea164b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b0628ec2-c975-4da9-8ab2-6429726f1661",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0df0cfd2-57f1-4222-822a-348a7b6541a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

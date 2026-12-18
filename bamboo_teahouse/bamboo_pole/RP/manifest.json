@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Pole RP",
+    "description": "Bamboo Teahouse • Bamboo Pole",
+    "uuid": "401a3cc1-e6ef-4f83-8f98-ca8536da377d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aefabffc-6fae-42e2-87dc-2cbee21b8595",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

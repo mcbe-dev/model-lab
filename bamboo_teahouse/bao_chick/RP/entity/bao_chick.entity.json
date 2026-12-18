@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bao_chick",
+      "geometry": {
+        "default": "geometry.modelling.bao_chick"
+      },
+      "textures": {
+        "default": "textures/entity/bao_chick",
+        "dim1": "textures/entity/bao_chick_dim1",
+        "dim2": "textures/entity/bao_chick_dim2",
+        "dim3": "textures/entity/bao_chick_dim3",
+        "dim4": "textures/entity/bao_chick_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bao_chick.idle",
+        "walk": "animation.modelling.bao_chick.walk",
+        "flutter": "animation.modelling.bao_chick.flutter",
+        "hit": "animation.modelling.bao_chick.hit",
+        "death": "animation.modelling.bao_chick.death",
+        "state": "controller.animation.modelling.bao_chick"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bao_chick"
+      ],
+      "spawn_egg": {
+        "base_color": "#fff8ea",
+        "overlay_color": "#ee8e24"
+      }
+    }
+  }
+}

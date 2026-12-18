@@ -1,3 +1,4 @@
+import {gifTicks} from '../../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
@@ -75,11 +76,10 @@ for(const t of [1,21,43,69,75,81,112]){
 }
 for(const [name,clip] of Object.entries({...clips,sequence:{animation_length:duration}})){
  const gif=new GifReader(fs.readFileSync('previews/'+id+'-'+name+'.gif'))
- assert.equal(gif.numFrames(),clip.animation_length*20)
+ const timeline = gifTicks(gif, clip.animation_length*20)
  const pixels=Buffer.alloc(gif.width*gif.height*4)
- for(let i=0;i<gif.numFrames();i++){
- assert.equal(gif.frameInfo(i).delay,5)
- gif.decodeAndBlitFrameRGBA(i,pixels)
+ for(let i=0;i<timeline.length;i++){
+ if (timeline[i] !== timeline[i-1]) gif.decodeAndBlitFrameRGBA(timeline[i],pixels)
  }
  for(const [bone,tracks] of Object.entries(clip.bones??{})){
  assert(geo.bones.some(b=>b.name===bone))

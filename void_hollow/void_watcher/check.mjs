@@ -1,3 +1,4 @@
+import {gifTicks} from '../../_motion/gif-ticks.mjs'
 import {editorArt} from '../material.mjs'
 import {composite,single,route,hits,duration} from './playback.mjs'
 import fs from 'node:fs'
@@ -52,11 +53,10 @@ for(const type of ['idle','attack','hit','death','glide','summon','sequence']){
   }
  }
  const gif=new GifReader(fs.readFileSync('previews/void_watcher-'+type+'.gif'))
- assert.equal(gif.numFrames(),20*clip.animation_length)
+ const timeline = gifTicks(gif, 20*clip.animation_length)
  const data=Buffer.alloc(gif.width*gif.height*4)
- for(let i=0;i<gif.numFrames();i++){
-  assert.equal(gif.frameInfo(i).delay,5)
-  gif.decodeAndBlitFrameRGBA(i,data)
+ for(let i=0;i<timeline.length;i++){
+  if (timeline[i] !== timeline[i-1]) gif.decodeAndBlitFrameRGBA(timeline[i],data)
   const frames={attack:[9,19,29,39,42,46],hit:[0,2,7],death:[3,8,11,13,15,17],sequence:[23,24,25,40,79,80,81,111,112]}
   const j=Object.values(frames).flatMap((list,k)=>list.map(n=>Object.keys(frames)[k]+'-'+n)).indexOf(type+'-'+i)
   if(process.argv.includes('--sheet')&&j>=0)for(let y=0;y<160;y++)for(let x=0;x<240;x++){
@@ -67,7 +67,7 @@ for(const type of ['idle','attack','hit','death','glide','summon','sequence']){
    sheet.data.writeUInt32BE(data.readUInt32BE(src),dst)
   }
  }
- console.log(type,gif.numFrames(),'frames',clip.animation_length,'seconds')
+ console.log(type,timeline.length,'ticks',clip.animation_length,'seconds')
 }
 if(process.argv.includes('--sheet'))fs.writeFileSync('review.png',PNG.sync.write(sheet))
 console.log('PASS',g.bones.length,'bones, embedded texture, UVs, animation channels, pack files and decoded GIFs')

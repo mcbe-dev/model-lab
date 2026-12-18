@@ -1,3 +1,4 @@
+import {gifTicks} from '../../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import vm from 'node:vm'
@@ -33,12 +34,11 @@ const gallery=new PNG({width:640,height:160})
 for(const [key,clip] of Object.entries(clips)){
  for(const bone in clip.bones)assert(geo.bones.some(b=>b.name===bone))
  const gif=new GifReader(read('previews/moss_mage-'+key+'.gif'))
- assert.equal(gif.numFrames(),clip.animation_length*20)
+ const timeline = gifTicks(gif, clip.animation_length*20)
  assert.equal(gif.loopCount(),0)
  const pixels=Buffer.alloc(gif.width*gif.height*4)
- for(let i=0;i<gif.numFrames();i++){
-  assert.equal(gif.frameInfo(i).delay,5)
-  gif.decodeAndBlitFrameRGBA(i,pixels)
+ for(let i=0;i<timeline.length;i++){
+  if (timeline[i] !== timeline[i-1]) gif.decodeAndBlitFrameRGBA(timeline[i],pixels)
   const pose=single(key,i/20)
   for(const b of geo.bones)for(const c of b.cubes){
    const r=Math.hypot(...c.size.map((w,j)=>Math.abs(c.origin[j]+w/2-b.pivot[j])+w/2+(c.inflate||0)))*pose[b.name].scale[0]
@@ -99,14 +99,13 @@ for(const name of ['ward0','ward1','ward2']){
  }
 }
 const cycle=new GifReader(read('previews/moss_mage-defense_cycle.gif'))
-assert.equal(cycle.numFrames(),136)
+const cycleTicks = gifTicks(cycle, 136)
 assert.equal(cycle.loopCount(),0)
 const canvas=Buffer.alloc(4*cycle.width*cycle.height)
 const strip=new PNG({width:800,height:400})
 const samples=[8,14,20,45,95,124,129,134]
 for(let f=0;f<136;f++){
- assert.equal(cycle.frameInfo(f).delay,5)
- cycle.decodeAndBlitFrameRGBA(f,canvas)
+ if (cycleTicks[f] !== cycleTicks[f-1]) cycle.decodeAndBlitFrameRGBA(cycleTicks[f],canvas)
  const idx=samples.indexOf(f)
  if(idx>=0)for(let y=0;y<200;y++)for(let x=0;x<200;x++){
   const k=Math.floor(y*cycle.height/200)*cycle.width+Math.floor(x*cycle.width/200)

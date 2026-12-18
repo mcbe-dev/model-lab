@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:courier_owl",
+      "geometry": {
+        "default": "geometry.modelling.courier_owl"
+      },
+      "textures": {
+        "default": "textures/entity/courier_owl",
+        "dim1": "textures/entity/courier_owl_dim1",
+        "dim2": "textures/entity/courier_owl_dim2",
+        "dim3": "textures/entity/courier_owl_dim3",
+        "dim4": "textures/entity/courier_owl_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.courier_owl.idle",
+        "fly": "animation.modelling.courier_owl.fly",
+        "scout": "animation.modelling.courier_owl.scout",
+        "dive": "animation.modelling.courier_owl.dive",
+        "hit": "animation.modelling.courier_owl.hit",
+        "death": "animation.modelling.courier_owl.death",
+        "state": "controller.animation.modelling.courier_owl"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.courier_owl"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0e6d8",
+        "overlay_color": "#8cc6b8"
+      }
+    }
+  }
+}

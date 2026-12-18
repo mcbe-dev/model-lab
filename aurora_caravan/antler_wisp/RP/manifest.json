@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Antler Wisp RP",
+    "description": "Aurora Caravan: Antler Wisp",
+    "uuid": "11fc20d6-0b8a-48c5-8e62-137cef479b4d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b5080082-2baf-4fa1-8c97-e500014831b8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

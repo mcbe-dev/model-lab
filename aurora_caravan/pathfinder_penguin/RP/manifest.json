@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pathfinder Penguin RP",
+    "description": "Aurora Caravan: Pathfinder Penguin",
+    "uuid": "6ea32134-132c-4024-8a00-44e920efc546",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c03fe15a-8d8e-45ca-800f-919727f17b94",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

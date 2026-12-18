@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Ice BP",
+    "description": "Aurora Caravan: Glacier Ice",
+    "uuid": "40e4eabb-9aac-46ac-8d85-98562ef86a0e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ebabcb01-db72-470e-8e88-1ffd5a3f734f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7ec7fe99-9dfd-4f31-879f-ff57633c4b1d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Fissure RP",
+    "description": "Aurora Caravan: Glacier Fissure",
+    "uuid": "9134433c-4734-4e19-8e1a-cb9e4dd23cc9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "846a7f6c-eb9a-4837-8662-ae16ee0805d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

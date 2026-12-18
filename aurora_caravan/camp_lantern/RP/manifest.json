@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Lantern RP",
+    "description": "Aurora Caravan: Camp Lantern",
+    "uuid": "723e5520-74e4-44ef-8740-e1c39a3346bc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "084ff5dc-b56f-4f6c-8b19-1f4805a66e71",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

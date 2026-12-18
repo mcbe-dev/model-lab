@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pack Husky BP",
+    "description": "Aurora Caravan: Pack Husky",
+    "uuid": "a2d7769c-cba1-46b4-81c4-9a8e90dd9afb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "db40a318-a2ad-42f3-8221-5db2f176e299",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6b220b92-111a-49fb-8b66-4dd8a172bf73",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

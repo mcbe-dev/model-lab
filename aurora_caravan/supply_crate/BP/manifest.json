@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Supply Crate BP",
+    "description": "Aurora Caravan: Supply Crate",
+    "uuid": "340cda3b-5bb5-4288-80a0-f6630f95e0f7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "850c22c8-d340-4bcf-8910-198f7b8aca19",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "79fc3961-10e0-4c6e-85ab-53a60016ef28",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

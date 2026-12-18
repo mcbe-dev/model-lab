@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:antler_wisp",
+      "geometry": {
+        "default": "geometry.modelling.antler_wisp"
+      },
+      "textures": {
+        "default": "textures/entity/antler_wisp",
+        "dim1": "textures/entity/antler_wisp_dim1",
+        "dim2": "textures/entity/antler_wisp_dim2",
+        "dim3": "textures/entity/antler_wisp_dim3",
+        "dim4": "textures/entity/antler_wisp_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.antler_wisp.idle",
+        "drift": "animation.modelling.antler_wisp.drift",
+        "kindle": "animation.modelling.antler_wisp.kindle",
+        "volley": "animation.modelling.antler_wisp.volley",
+        "hit": "animation.modelling.antler_wisp.hit",
+        "death": "animation.modelling.antler_wisp.death",
+        "state": "controller.animation.modelling.antler_wisp"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.antler_wisp"
+      ],
+      "spawn_egg": {
+        "base_color": "#d65c14",
+        "overlay_color": "#f8e2a8"
+      }
+    }
+  }
+}

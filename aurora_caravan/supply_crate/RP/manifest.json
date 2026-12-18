@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Supply Crate RP",
+    "description": "Aurora Caravan: Supply Crate",
+    "uuid": "79fc3961-10e0-4c6e-85ab-53a60016ef28",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "26747406-99ed-4c72-8ebe-9df36e77785b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

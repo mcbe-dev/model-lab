@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scarf Seal RP",
+    "description": "Aurora Caravan: Scarf Seal",
+    "uuid": "479db5f5-5321-47a1-84d5-729db8009f63",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e8c14e71-7075-449e-8336-4b9fca2879e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

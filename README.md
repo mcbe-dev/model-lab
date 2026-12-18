@@ -69,6 +69,23 @@ Products in a collection live under its folder. Each product directory contains 
 | [Hazard Plate](cinder_foundry/hazard_plate/) | A riveted block with a painted warning. |
 | [Grate Plate](cinder_foundry/grate_plate/) | Fire shows through a slotted iron block. |
 | [Forge Brick](cinder_foundry/forge_brick/) | Red firebrick laid in short courses. |
+| [Aurora Caravan](aurora_caravan/) | Eight polar travellers and eight blocks from an expedition camp on the glacier. |
+| [Summit Mammoth](aurora_caravan/summit_mammoth/) | An old mammoth carries the camp tent, its cargo and two lanterns. |
+| [Trail Calf](aurora_caravan/trail_calf/) | A mammoth calf carries the mail under an orange blanket. |
+| [Courier Owl](aurora_caravan/courier_owl/) | A snowy owl in goggles scouts the weather ahead. |
+| [Balloon Scout](aurora_caravan/balloon_scout/) | A survey machine hangs below a striped balloon. |
+| [Antler Wisp](aurora_caravan/antler_wisp/) | A hooded spirit leads lost sleds home with a green lantern. |
+| [Pathfinder Penguin](aurora_caravan/pathfinder_penguin/) | A penguin in a parka cuts steps with an ice pick. |
+| [Pack Husky](aurora_caravan/pack_husky/) | A husky carries the bedroll and howls when someone is missing. |
+| [Scarf Seal](aurora_caravan/scarf_seal/) | A spotted seal in a knitted scarf guards the breathing hole. |
+| [Supply Crate](aurora_caravan/supply_crate/) | A strapped wooden crate holds the stores under a lid of snow. |
+| [Crystal Crate](aurora_caravan/crystal_crate/) | An open crate carries glowing crystals. |
+| [Camp Post](aurora_caravan/camp_post/) | A tarred post with brass rings marks the safe edge. |
+| [Pennant Line](aurora_caravan/pennant_line/) | Three orange pennants hang from a rope. |
+| [Glacier Ice](aurora_caravan/glacier_ice/) | Blue ice lies under a cap of fresh snow. |
+| [Trail Ice](aurora_caravan/trail_ice/) | Polished ice paves the camp floor. |
+| [Glacier Fissure](aurora_caravan/glacier_fissure/) | Green light leaks through a crack in the ice. |
+| [Camp Lantern](aurora_caravan/camp_lantern/) | An oil lantern burns under a cap of snow. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |

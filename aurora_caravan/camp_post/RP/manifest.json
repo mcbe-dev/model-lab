@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Post RP",
+    "description": "Aurora Caravan: Camp Post",
+    "uuid": "9bd0f130-5a78-424d-8d3b-a09d16e96d6b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "85c8ed99-b165-44f7-8a64-14d8b5c4f15a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

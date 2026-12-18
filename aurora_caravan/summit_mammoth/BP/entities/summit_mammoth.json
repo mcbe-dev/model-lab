@@ -1,0 +1,170 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:summit_mammoth",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:action": {
+          "type": "int",
+          "range": [
+            0,
+            2
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:stomp": {
+        "minecraft:timer": {
+          "time": 2.2,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:gore": {
+        "minecraft:timer": {
+          "time": 2,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 3.5,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 450,
+        "max": 450
+      },
+      "minecraft:collision_box": {
+        "width": 3.4,
+        "height": 4.6
+      },
+      "minecraft:movement": {
+        "value": 0.14
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.random_stroll": {
+        "priority": 3,
+        "speed_multiplier": 1
+      },
+      "minecraft:behavior.random_look_around": {
+        "priority": 5
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      }
+    },
+    "events": {
+      "modelling:stomp": {
+        "remove": {
+          "component_groups": [
+            "modelling:gore"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:stomp"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 1
+        }
+      },
+      "modelling:gore": {
+        "remove": {
+          "component_groups": [
+            "modelling:stomp"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:gore"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 2
+        }
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:stomp",
+            "modelling:gore"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 0
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:stomp",
+            "modelling:gore"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        }
+      }
+    }
+  }
+}

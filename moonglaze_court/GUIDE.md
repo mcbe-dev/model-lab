@@ -1,0 +1,52 @@
+# Moonglaze Court art and animation guide
+
+Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the eight creatures and six blocks that set the style.
+
+## Shape and rig
+
+- Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Six creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings.
+- Work in Bedrock units, 16 per block, with whole-number box sizes. Build petals and curves from stepped boxes. [kit.mjs](kit.mjs) supplies `box`, `petal`, `ring`, `lotus` and `tassel`.
+- Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
+- Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
+- Keep block models within 30 units on each axis and on a single bone.
+
+## Pixel art
+
+[paint.mjs](paint.mjs) paints each face at native resolution. The table lists hexadecimal RGB from shadow to highlight.
+
+| Region | Ramp | Placement |
+| --- | --- | --- |
+| Marble | `6c5f74 8d7f8c a99a9f c2b3b3 d6c8c2 e6d8cc f3e7da fffaf0` | Bodies, stone and ivory. Light the top edge and shade the underside. |
+| Cobalt | `101a54 18246c 222e84 2a3a9c 3649b6 4a62d8` | Glaze caps, panel grounds and bands |
+| Petal | `14225e 1c3688 2c4cc0 4468ee 6c90fc 94b4fe b4d4fe d0ecff ecfcff` | Lotus petals from the dark base to the pale tip, wings and ribbons |
+| Glow | `1aa4e8 3cccf8 74ecfe a8f8ff dcfeff ffffff` | Eyes, tassel lamps and the pearl in each flower |
+| Leaf | `1c3a2e 2a5436 3f7040 5c8e4a 80ac58 a4c870` | Lily pads |
+| Vine | `12306c 1d4892 2c66bc 4a8ce0` | Glass vines and stems |
+| Flame | `c8805c eeb684 fcdca8 fff2cc ffffff` | The lantern window |
+| Maw | `0a1038 121a4c 1c2660` | Open mouths and the oracle's face |
+
+Draw the lotus emblem from [motifs.mjs](motifs.mjs). It holds separate drawings for small and large panels, and for odd and even widths, so the center petal always lands on whole pixels. Use `crest` for a framed emblem, `stamp` for cobalt on bare marble and `cuff` for a repeated band. Reserve the glow ramp for eyes, lamps and pearls. Use leaf green on the lily pads alone and warm flame color inside the lantern alone.
+
+## Emission
+
+Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays opaque wherever it has paint. The resource pack copy lowers alpha on the lamp colors and the upper petal tones. Blocks keep opaque textures and emit light through their block component. Check the result in Bedrock, since the previews only approximate it.
+
+## Motion
+
+| State | Direction |
+| --- | --- |
+| Idle | Breathe over 2 to 4 seconds. Delay tassels, ribbons and tail segments behind the body. Match the first and last keys. |
+| Travel | Pair diagonal feet on four-legged rigs. Keep the crane's feet level through the step. Bank the swimmers and fliers. |
+| Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
+| Command | `bite`, `sweep` and `banish` run from entity events. Each has a windup, a strike and a recovery. |
+| Hit | Recoil for 0.4 seconds. |
+| Death | Settle on the ground and hold. Keep the lowest point within 1.5 units of the floor. |
+
+[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
+
+## Build and review
+
+1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+2. Run `npm ci`, `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
+3. Run `node check-textures.mjs`, `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+4. Read the emblem at icon size. Step through each clip and look for parts that cross at the widest pose.

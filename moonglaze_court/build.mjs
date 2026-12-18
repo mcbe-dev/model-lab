@@ -1,0 +1,209 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {createHash} from 'node:crypto'
+import {PNG} from 'pngjs'
+import {zipSync} from 'fflate'
+import {products} from './models.mjs'
+import {paint, emissive} from './paint.mjs'
+import {animate, travel, gesture, triggers} from './motion.mjs'
+import {vertices, bounds, poseAt} from './rig.mjs'
+
+process.chdir(import.meta.dirname)
+const collection = 'moonglaze_court', collectionTitle = 'Moonglaze Court', version = [1, 0, 0]
+const uuid = seed => createHash('sha256').update('modelling.moonglaze.' + seed).digest('hex').slice(0, 32)
+ .replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/, '$1-$2-4$3-8$4-$5')
+const encode = data => Buffer.isBuffer(data) ? data : Buffer.from((typeof data === 'string' ? data : JSON.stringify(data, null, 2)) + '\n')
+function write(file, bytes) {
+ fs.mkdirSync(path.dirname(file), {recursive: true})
+ if (!fs.existsSync(file) || !fs.readFileSync(file).equals(bytes)) fs.writeFileSync(file, bytes)
+}
+
+function bundle(id, title, files, members) {
+ const names = members.flatMap(p => p.mob
+  ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
+  : ['tile.modelling:' + p.id + '.name=' + p.title])
+ const blocks = members.filter(p => !p.mob)
+ if (blocks.length) files['RP/textures/terrain_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
+  texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
+ }
+ for (const side of ['BP', 'RP']) {
+  files[side + '/manifest.json'] = {
+   format_version: 2,
+   header: {name: title + ' ' + side, description: collectionTitle + ' • ' + title, uuid: uuid(id + side), version, min_engine_version: [1, 21, 90]},
+   modules: [{type: side === 'RP' ? 'resources' : 'data', uuid: uuid(id + side + 'module'), version}],
+   ...(side === 'BP' ? {dependencies: [{uuid: uuid(id + 'RP'), version}]} : {})
+  }
+  files[side + '/texts/languages.json'] = ['en_US']
+  files[side + '/texts/en_US.lang'] = names.join('\n')
+ }
+ const folder = id === collection ? '.' : id
+ const pack = Object.fromEntries(Object.entries(files).map(([key, data]) => [key, encode(data)]))
+ if (id !== collection) for (const [key, bytes] of Object.entries(pack)) write(folder + '/' + key, bytes)
+ write(folder + '/' + id + '.mcaddon', zipSync(pack, {mtime: new Date(2026, 0, 1)}))
+}
+
+function editorTree({id, bones}) {
+ const elements = [], outliner = [], groups = {}
+ for (const {name, pivot: [x, y, z], parent, cubes} of bones) {
+  const group = groups[name] = {name, origin: [-x, y, z], uuid: uuid(id + name), children: []}
+  ;(parent ? groups[parent].children : outliner).push(group)
+  for (const {paint, inflate, origin: [a, b, c], size: [w, h, d], uv, rotation, pivot} of cubes) {
+   const key = uuid(id + 'cube' + elements.length)
+   group.children.push(key)
+   elements.push({
+    name: paint.replace(/\W/g, '_') + '_' + elements.length, type: 'cube', uuid: key, inflate, box_uv: true, uv_offset: uv,
+    from: [-a - w, b, c], to: [-a, b + h, c + d],
+    origin: pivot ? [-pivot[0], pivot[1], pivot[2]] : group.origin,
+    ...(rotation ? {rotation: [-rotation[0], -rotation[1], rotation[2]]} : {}),
+    faces: Object.fromEntries(['north', 'south', 'east', 'west', 'up', 'down'].map(k => [k, {texture: 0, uv: [0, 0, 1, 1]}]))
+   })
+  }
+ }
+ return {elements, outliner}
+}
+function editorClips(id, clips) {
+ return Object.entries(clips).map(([name, clip]) => ({
+  name, uuid: uuid(name), length: clip.animation_length, snapping: 20,
+  loop: clip.loop === true ? 'loop' : clip.loop ? 'hold' : 'once',
+  animators: Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
+   name: bone, type: 'bone',
+   keyframes: Object.entries(channels).flatMap(([channel, track]) => Object.entries(track).map(([time, [x, y, z]]) => ({
+    channel, time: Number(time), uuid: uuid(name + bone + channel + time), interpolation: 'linear',
+    data_points: [{x: String(x), y: String(y), z: String(z)}]
+   })))
+  }]))
+ }))
+}
+
+function visibleBounds(bones, clips) {
+ const points = vertices(bones)
+ for (const clip of Object.values(clips)) for (let i = 0; i <= 20; i++) {
+  const {low, high} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length * i / 20)))
+  points.push(low, high)
+ }
+ const {low, high} = bounds(points)
+ const reach = Math.max(...[0, 2].flatMap(i => [-low[i], high[i]]))
+ return {
+  visible_bounds_width: Math.ceil(reach / 8) + 1,
+  visible_bounds_height: Math.ceil((high[1] - low[1]) / 16) + 1,
+  visible_bounds_offset: [0, +((high[1] + low[1]) / 32).toFixed(2), 0]
+ }
+}
+
+const eggs = {
+ ziggurat_maw: ['#e6d8cc', '#222e84'], tassel_crane: ['#f3e7da', '#3649b6'], ribbon_koi: ['#2a3a9c', '#b4d4fe'],
+ glaze_darter: ['#6c90fc', '#101a54'], lotus_oracle: ['#18246c', '#74ecfe'], lilypad_toad: ['#e6d8cc', '#5c8e4a'],
+ kiln_hatchling: ['#d6c8c2', '#4a62d8'], scroll_snail: ['#2a3a9c', '#f3e7da']
+}
+function entityFiles(p, clips, files) {
+ const {id, health, collision} = p, type = 'modelling:' + id
+ const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
+ const move = travel(id), idleAction = gesture(id), commands = triggers(id)
+ const action = "q.property('modelling:action')"
+ const urgent = [
+  {death: "!q.is_alive || q.property('modelling:dying')"},
+  ...commands.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))
+ ]
+ const hurt = {hit: 'q.hurt_time > 0'}
+ files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
+  initial_state: 'idle',
+  states: {
+   idle: {animations: ['idle'], blend_transition: .2, transitions: [...urgent, hurt, {[move]: 'q.ground_speed > 0.08'}, {[idleAction]: 'math.mod(q.life_time, 12) > 11.8'}]},
+   [move]: {animations: [move], blend_transition: .15, transitions: [...urgent, hurt, {idle: 'q.ground_speed < 0.03'}]},
+   [idleAction]: {animations: [idleAction], blend_transition: .15, transitions: [...urgent, hurt, {idle: 'q.all_animations_finished'}]},
+   ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
+   hit: {animations: ['hit'], blend_transition: .1, transitions: [...urgent, {idle: 'q.all_animations_finished && q.hurt_time <= 0'}]},
+   death: {animations: ['death']}
+  }
+ }}}
+ files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
+  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}], textures: ['Texture.default']
+ }}}
+ files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
+  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures: {default: 'textures/entity/' + id},
+  materials: {default: 'entity_emissive_alpha'},
+  animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
+  scripts: {animate: ['state']}, render_controllers: [render],
+  spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
+ }}}
+ const timer = (key, time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
+ const length = key => clips['animation.modelling.' + id + '.' + key].animation_length
+ const groups = commands.map(key => 'modelling:' + key)
+ files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
+  description: {
+   identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
+   properties: {
+    'modelling:dying': {type: 'bool', default: false, client_sync: true},
+    ...(commands.length ? {'modelling:action': {type: 'int', range: [0, commands.length], default: 0, client_sync: true}} : {})
+   }
+  },
+  component_groups: {
+   ...Object.fromEntries(commands.map(key => ['modelling:' + key, {...timer(key, length(key), 'modelling:reset'), 'minecraft:movement': {value: 0}}])),
+   'modelling:fading': {...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0}},
+   'modelling:gone': {'minecraft:instant_despawn': {}}
+  },
+  components: {
+   'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:movement': {value: p.role === 'Boss' ? .14 : .17}, 'minecraft:movement.basic': {},
+   'minecraft:navigation.walk': {avoid_water: true}, 'minecraft:jump.static': {},
+   'minecraft:behavior.random_stroll': {priority: 3, speed_multiplier: 1},
+   'minecraft:behavior.random_look_around': {priority: 5},
+   'minecraft:pushable': {is_pushable: p.role !== 'Boss', is_pushable_by_piston: p.role !== 'Boss'},
+   ...(p.role === 'Boss' ? {'minecraft:knockback_resistance': {value: 1}} : {})
+  },
+  events: {
+   ...Object.fromEntries(commands.map((key, i) => ['modelling:' + key, {
+    remove: {component_groups: groups.filter(g => g !== 'modelling:' + key)},
+    add: {component_groups: ['modelling:' + key]}, set_property: {'modelling:action': i + 1}
+   }])),
+   ...(commands.length ? {'modelling:reset': {remove: {component_groups: groups}, set_property: {'modelling:action': 0}}} : {}),
+   'modelling:death': {remove: {component_groups: groups}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true}},
+   'modelling:remove': {add: {component_groups: ['modelling:gone']}}
+  }
+ }}
+}
+function blockFiles({id, light, solid, pick}, files) {
+ files['BP/blocks/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:block': {
+  description: {identifier: 'modelling:' + id, menu_category: {category: id === 'moon_lotus' ? 'nature' : 'construction'}},
+  components: {
+   'minecraft:geometry': 'geometry.modelling.' + id,
+   'minecraft:material_instances': {'*': {texture: 'modelling_' + id, render_method: 'opaque'}},
+   'minecraft:light_emission': light, 'minecraft:light_dampening': 0,
+   'minecraft:selection_box': pick ?? solid, 'minecraft:collision_box': solid,
+   'minecraft:destructible_by_mining': {seconds_to_destroy: 1}
+  }
+ }}
+}
+
+const combined = {}
+for (const p of products) {
+ const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
+ const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
+ const tree = editorTree(p)
+ for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
+ const clips = mob ? animate(id) : {}
+ const known = new Set(bones.map(b => b.name))
+ for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
+ const view = mob ? visibleBounds(bones, clips) : {}
+ files['RP/models/' + kind + '/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
+  description: {identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height, ...view}, bones
+ }]}
+ files['RP/textures/' + kind + '/' + id + '.png'] = mob ? emissive(image) : png
+ if (mob) {
+  files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
+  entityFiles(p, clips, files)
+ } else blockFiles(p, files)
+ write(id + '/' + id + '.bbmodel', encode({
+  meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},
+  name: id, model_identifier: 'modelling.' + id,
+  visible_box: mob ? [view.visible_bounds_width, view.visible_bounds_height, view.visible_bounds_offset[1]] : [2, 2, 1],
+  resolution: {width, height}, ...tree,
+  textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
+  animations: editorClips(id, clips)
+ }))
+ Object.assign(combined, files)
+ bundle(id, title, files, [p])
+ console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
+}
+bundle(collection, collectionTitle, combined, products)

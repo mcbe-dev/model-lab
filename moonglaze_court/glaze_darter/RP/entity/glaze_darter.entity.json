@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glaze_darter",
+      "geometry": {
+        "default": "geometry.modelling.glaze_darter"
+      },
+      "textures": {
+        "default": "textures/entity/glaze_darter"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glaze_darter.idle",
+        "fly": "animation.modelling.glaze_darter.fly",
+        "dart": "animation.modelling.glaze_darter.dart",
+        "hit": "animation.modelling.glaze_darter.hit",
+        "death": "animation.modelling.glaze_darter.death",
+        "state": "controller.animation.modelling.glaze_darter"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glaze_darter"
+      ],
+      "spawn_egg": {
+        "base_color": "#6c90fc",
+        "overlay_color": "#101a54"
+      }
+    }
+  }
+}

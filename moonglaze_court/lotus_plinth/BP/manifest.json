@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Plinth BP",
+    "description": "Moonglaze Court • Lotus Plinth",
+    "uuid": "6376e7e1-bd33-4d65-8a52-fa53d9e74670",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bf5c3211-e99d-48e5-8200-6c53716a6988",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "af7dd960-be9e-4653-8a6f-39a72705494c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

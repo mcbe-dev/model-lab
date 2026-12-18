@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Broken Capital BP",
+    "description": "Moonglaze Court • Broken Capital",
+    "uuid": "73b24aad-a3d2-4a22-8b72-fc7bf0dfa099",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2222e511-7803-47f8-8a51-f958d6d8dac7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "71d7d0ae-1a7e-4db4-897c-1e16a38cd8ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

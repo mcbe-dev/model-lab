@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Broken Capital RP",
+    "description": "Moonglaze Court • Broken Capital",
+    "uuid": "71d7d0ae-1a7e-4db4-897c-1e16a38cd8ce",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b78e24d8-b905-4f2a-85e1-743953267a71",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

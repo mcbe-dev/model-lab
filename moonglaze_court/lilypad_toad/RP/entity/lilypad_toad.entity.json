@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lilypad_toad",
+      "geometry": {
+        "default": "geometry.modelling.lilypad_toad"
+      },
+      "textures": {
+        "default": "textures/entity/lilypad_toad"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lilypad_toad.idle",
+        "hop": "animation.modelling.lilypad_toad.hop",
+        "croak": "animation.modelling.lilypad_toad.croak",
+        "hit": "animation.modelling.lilypad_toad.hit",
+        "death": "animation.modelling.lilypad_toad.death",
+        "state": "controller.animation.modelling.lilypad_toad"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lilypad_toad"
+      ],
+      "spawn_egg": {
+        "base_color": "#e6d8cc",
+        "overlay_color": "#5c8e4a"
+      }
+    }
+  }
+}

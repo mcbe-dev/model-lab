@@ -1,0 +1,158 @@
+import fs from 'node:fs'
+import assert from 'node:assert/strict'
+import {PNG} from 'pngjs'
+import {unzipSync} from 'fflate'
+import {GifReader} from 'omggif'
+import {products} from './models.mjs'
+import {emission} from './paint.mjs'
+import {vertices, bounds, poseAt} from './rig.mjs'
+
+process.chdir(import.meta.dirname)
+const json = bytes => JSON.parse(Buffer.from(bytes))
+const near = (a, b, limit, label) => a.forEach((v, i) => assert(Math.abs(v - b[i]) < limit, label))
+const uuids = new Set()
+
+function openPack(file) {
+ const zip = unzipSync(fs.readFileSync(file))
+ const [bp, rp] = ['BP', 'RP'].map(side => json(zip[side + '/manifest.json']))
+ for (const {uuid} of [bp, rp].flatMap(m => [m.header, ...m.modules])) {
+  assert.match(uuid, /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-8[0-9a-f]{3}-[0-9a-f]{12}$/)
+  assert(!uuids.has(uuid), uuid)
+  uuids.add(uuid)
+ }
+ assert.deepEqual(bp.dependencies, [{uuid: rp.header.uuid, version: rp.header.version}])
+ return zip
+}
+function checkAtlas({bones}, {width, height, data}) {
+ const owner = new Map()
+ for (const {size: [w, h, d], uv: [u, v]} of bones.flatMap(b => b.cubes)) {
+  assert([w, h, d].every(Number.isInteger))
+  assert(u >= 0 && v >= 0 && u + 2 * (w + d) <= width && v + h + d <= height)
+  const island = [w, h, d, u, v].join()
+  for (const [a, b, W, H] of [[d, 0, 2 * w, d], [0, d, 2 * (w + d), h]]) {
+   for (let y = v + b; y < v + b + H; y++) for (let x = u + a; x < u + a + W; x++) {
+    const pixel = y * width + x
+    assert.equal(owner.get(pixel) ?? island, island)
+    assert(data[pixel * 4 + 3])
+    owner.set(pixel, island)
+   }
+  }
+ }
+}
+function checkGif(id, key, count) {
+ const reader = new GifReader(fs.readFileSync(id + '/previews/' + id + '-' + key + '.gif'))
+ assert.equal(reader.numFrames(), count, key)
+ const pixels = Buffer.alloc(reader.width * reader.height * 4), frames = new Set()
+ for (let i = 0; i < count; i++) {
+  assert.equal(reader.frameInfo(i).delay, 5)
+  reader.decodeAndBlitFrameRGBA(i, pixels)
+  frames.add(pixels.toString('base64'))
+ }
+ assert(frames.size > 1, key)
+}
+function checkStates(id, client, server, controller, clips) {
+ const {states, initial_state} = controller
+ assert(states[initial_state])
+ const played = new Set()
+ for (const state of Object.values(states)) {
+  for (const key of state.animations) {
+   assert(clips[client.animations[key]], key)
+   played.add(key)
+  }
+  for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
+ }
+ assert.equal(played.size, Object.keys(clips).length)
+ const {events, component_groups} = server
+ for (const event of Object.values(events)) {
+  for (const name of [event.add, event.remove].flatMap(e => e?.component_groups ?? [])) assert(component_groups[name], name)
+  for (const name of Object.keys(event.set_property ?? {})) assert(server.description.properties[name], name)
+ }
+ for (const group of Object.values(component_groups)) {
+  const timer = group['minecraft:timer']
+  if (timer) assert(events[timer.time_down_event.event])
+ }
+ const fade = component_groups['modelling:fading']['minecraft:timer'].time
+ assert(fade > clips[client.animations.death].animation_length, id)
+}
+function checkMotion({id, bones}, clips, view) {
+ const names = new Set(bones.map(b => b.name))
+ const reach = view.visible_bounds_width * 8
+ const floor = (view.visible_bounds_offset[1] - view.visible_bounds_height / 2) * 16
+ const roof = floor + view.visible_bounds_height * 16
+ for (const [name, clip] of Object.entries(clips)) {
+  for (const [bone, channels] of Object.entries(clip.bones)) {
+   assert(names.has(bone), bone)
+   for (const track of Object.values(channels)) {
+    const keys = Object.keys(track).map(Number)
+    assert(keys.every((t, i) => !i || t > keys[i - 1]))
+    assert.equal(keys.at(-1), clip.animation_length)
+    if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1), .01, name + ' ' + bone + ' loop seam')
+   }
+  }
+  for (let i = 0; i <= clip.animation_length * 20; i++) {
+   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20)))
+   assert(low[1] > -1.5, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
+   assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
+   for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')
+  }
+ }
+}
+
+const combined = openPack('moonglaze_court.mcaddon')
+for (const {id, mob} of products) {
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|terrain_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const kind = mob ? 'entity' : 'blocks'
+ const geometry = json(zip['RP/models/' + kind + '/' + id + '.geo.json'])['minecraft:geometry'][0]
+ const project = json(fs.readFileSync(id + '/' + id + '.bbmodel'))
+ const atlas = PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64'))
+ const texture = PNG.sync.read(Buffer.from(zip['RP/textures/' + kind + '/' + id + '.png']))
+ const {bones, description} = geometry
+ assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
+ assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ for (let i = 3; i < texture.data.length; i += 4) if (mob && emission.has(texture.data[i])) texture.data[i] = 255
+ assert(texture.data.equals(atlas.data))
+ const seen = new Set()
+ for (const {name, parent} of bones) {
+  assert(!seen.has(name) && (!parent || seen.has(parent)), name)
+  seen.add(name)
+ }
+ checkAtlas(geometry, atlas)
+
+ const icon = PNG.sync.read(fs.readFileSync(id + '/' + id + '.png'))
+ assert.deepEqual([icon.width, icon.height], [32, 32])
+
+ if (mob) {
+  const client = json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description
+  const server = json(zip['BP/entities/' + id + '.json'])['minecraft:entity']
+  const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+  const controllers = json(zip['RP/animation_controllers/' + id + '.json']).animation_controllers
+  assert.equal(client.identifier, 'modelling:' + id)
+  assert.equal(server.description.identifier, client.identifier)
+  assert.equal(client.geometry.default, description.identifier)
+  assert.equal(client.textures.default, 'textures/entity/' + id)
+  assert(json(zip['RP/render_controllers/' + id + '.json']).render_controllers[client.render_controllers[0]])
+  assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
+  checkStates(id, client, server, controllers[client.animations.state], clips)
+  checkMotion({id, bones}, clips, description)
+  for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
+ } else {
+  const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']
+  const {components} = block
+  assert.equal(block.description.identifier, 'modelling:' + id)
+  assert.equal(components['minecraft:geometry'], description.identifier)
+  const {texture: key} = components['minecraft:material_instances']['*']
+  for (const pack of [zip, combined]) {
+   const {textures} = json(pack['RP/textures/terrain_texture.json']).texture_data[key]
+   assert(pack['RP/' + textures + '.png'])
+  }
+  // Custom block geometry is limited to 30 units per axis.
+  // https://learn.microsoft.com/minecraft/creator/reference/content/blockreference/examples/blockcomponents/minecraftblock_geometry
+  const {low, high} = bounds(vertices(bones))
+  for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
+ }
+ console.log('PASS', id, bones.length, 'bones')
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ziggurat_maw",
+      "geometry": {
+        "default": "geometry.modelling.ziggurat_maw"
+      },
+      "textures": {
+        "default": "textures/entity/ziggurat_maw"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ziggurat_maw.idle",
+        "walk": "animation.modelling.ziggurat_maw.walk",
+        "bite": "animation.modelling.ziggurat_maw.bite",
+        "sweep": "animation.modelling.ziggurat_maw.sweep",
+        "bloom": "animation.modelling.ziggurat_maw.bloom",
+        "hit": "animation.modelling.ziggurat_maw.hit",
+        "death": "animation.modelling.ziggurat_maw.death",
+        "state": "controller.animation.modelling.ziggurat_maw"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ziggurat_maw"
+      ],
+      "spawn_egg": {
+        "base_color": "#e6d8cc",
+        "overlay_color": "#222e84"
+      }
+    }
+  }
+}

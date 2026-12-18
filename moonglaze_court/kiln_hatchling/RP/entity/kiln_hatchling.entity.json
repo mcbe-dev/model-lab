@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:kiln_hatchling",
+      "geometry": {
+        "default": "geometry.modelling.kiln_hatchling"
+      },
+      "textures": {
+        "default": "textures/entity/kiln_hatchling"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.kiln_hatchling.idle",
+        "walk": "animation.modelling.kiln_hatchling.walk",
+        "roar": "animation.modelling.kiln_hatchling.roar",
+        "hit": "animation.modelling.kiln_hatchling.hit",
+        "death": "animation.modelling.kiln_hatchling.death",
+        "state": "controller.animation.modelling.kiln_hatchling"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.kiln_hatchling"
+      ],
+      "spawn_egg": {
+        "base_color": "#d6c8c2",
+        "overlay_color": "#4a62d8"
+      }
+    }
+  }
+}

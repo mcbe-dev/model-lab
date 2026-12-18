@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tassel Crane BP",
+    "description": "Moonglaze Court • Tassel Crane",
+    "uuid": "b1cf52ef-fe06-4d86-8a49-a6e7b1a79619",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "eb633b76-1544-46c0-8192-2bf3b01ec340",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9440cbc3-d241-4bff-8e23-f1948208c918",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

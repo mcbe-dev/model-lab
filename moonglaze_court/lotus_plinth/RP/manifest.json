@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Plinth RP",
+    "description": "Moonglaze Court • Lotus Plinth",
+    "uuid": "af7dd960-be9e-4653-8a6f-39a72705494c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "bef7177b-23a1-4174-8dca-c25378c9ada1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

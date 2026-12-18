@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ziggurat Maw RP",
+    "description": "Moonglaze Court • Ziggurat Maw",
+    "uuid": "a2e005e9-6e3a-408f-8257-46d9d1ff00e7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "305660d7-6805-4d2d-8a83-151ed8ec2d05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kiln Hatchling BP",
+    "description": "Moonglaze Court • Kiln Hatchling",
+    "uuid": "41c62acd-d02f-4c3f-8d89-8e3a5a35d6f2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5697df38-4ed8-47c4-8350-46165dcddb49",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8de3d0db-81c9-4a66-869a-28c5bd2a3d53",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

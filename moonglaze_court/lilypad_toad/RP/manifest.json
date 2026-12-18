@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lilypad Toad RP",
+    "description": "Moonglaze Court • Lilypad Toad",
+    "uuid": "4ef1e6b2-8123-408d-8c5e-669ec694fc84",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2a283fa3-2a26-41da-85ef-91697a511181",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

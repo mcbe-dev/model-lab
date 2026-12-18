@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ribbon Koi BP",
+    "description": "Moonglaze Court • Ribbon Koi",
+    "uuid": "d1966e1e-6c51-453e-828e-783ace5d029a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "75718234-b334-4246-8b82-3e62ef33bcb3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f87670aa-0cce-40ba-8627-584ccc2e5c4f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

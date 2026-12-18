@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_oracle",
+      "geometry": {
+        "default": "geometry.modelling.lotus_oracle"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_oracle"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_oracle.idle",
+        "glide": "animation.modelling.lotus_oracle.glide",
+        "bless": "animation.modelling.lotus_oracle.bless",
+        "banish": "animation.modelling.lotus_oracle.banish",
+        "hit": "animation.modelling.lotus_oracle.hit",
+        "death": "animation.modelling.lotus_oracle.death",
+        "state": "controller.animation.modelling.lotus_oracle"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_oracle"
+      ],
+      "spawn_egg": {
+        "base_color": "#18246c",
+        "overlay_color": "#74ecfe"
+      }
+    }
+  }
+}

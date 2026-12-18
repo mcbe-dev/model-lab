@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:scroll_snail",
+      "geometry": {
+        "default": "geometry.modelling.scroll_snail"
+      },
+      "textures": {
+        "default": "textures/entity/scroll_snail"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.scroll_snail.idle",
+        "crawl": "animation.modelling.scroll_snail.crawl",
+        "tuck": "animation.modelling.scroll_snail.tuck",
+        "hit": "animation.modelling.scroll_snail.hit",
+        "death": "animation.modelling.scroll_snail.death",
+        "state": "controller.animation.modelling.scroll_snail"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.scroll_snail"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a3a9c",
+        "overlay_color": "#f3e7da"
+      }
+    }
+  }
+}

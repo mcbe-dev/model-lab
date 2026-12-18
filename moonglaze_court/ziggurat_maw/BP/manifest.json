@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ziggurat Maw BP",
+    "description": "Moonglaze Court • Ziggurat Maw",
+    "uuid": "6608c1a7-af05-40c4-85ef-188a025a5ea3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6f1b5558-d562-4063-8f97-1e01ef5c4aa0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a2e005e9-6e3a-408f-8257-46d9d1ff00e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

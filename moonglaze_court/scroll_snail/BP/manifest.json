@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scroll Snail BP",
+    "description": "Moonglaze Court • Scroll Snail",
+    "uuid": "5dc7b8a3-831c-4c54-87d0-37b706c6b1dd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "000368ca-6b99-41c3-8f51-f3239415a899",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9146450d-6d27-4159-8139-5e881fc74be4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Darter RP",
+    "description": "Moonglaze Court • Glaze Darter",
+    "uuid": "23256aa5-aa19-4fb0-8c25-fb7175238ae2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9bc8c375-61c7-4fff-8f3e-c7771fa908f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

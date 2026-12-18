@@ -1,0 +1,83 @@
+import fs from 'node:fs'
+import {products} from './models.mjs'
+import {gesture, triggers} from './motion.mjs'
+import {collectionTable, gallery} from '../motion/catalog.mjs'
+
+process.chdir(import.meta.dirname)
+const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
+const list = rows => rows.join('\n')
+
+fs.writeFileSync('README.md', `# Moonglaze Court
+
+![Eight porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+
+${collectionTable(products)}
+
+[Download all fourteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+
+The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
+
+The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise.
+
+## Playing in Bedrock
+
+Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
+
+\`\`\`text
+${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
+${list(blocks.map(p => '/give @s modelling:' + p.id))}
+\`\`\`
+
+All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw and Lotus Oracle are animation studies. They run on command and deal no damage.
+
+\`\`\`text
+${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
+/event entity @e[type=modelling:tassel_crane,c=1] modelling:death
+\`\`\`
+
+Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity.
+
+## Building with the blocks
+
+Stack a [Broken Capital](broken_capital/) on two or more [Fluted Shafts](fluted_shaft/) and a [Lotus Plinth](lotus_plinth/) to make a column. Run [Lotus Frieze](lotus_frieze/) along a terrace rim. Float [Moon Lotus](moon_lotus/) over the pool and mark the path with [Lotus Lanterns](lotus_lantern/). The paving and water in the concept scene are preview scenery.
+
+## Source and checks
+
+Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
+
+The tests compare every export with its archive, check UV islands and emission, and sample each clip at 20 fps for ground contact and visible bounds. Live gameplay, material brightness and collision behavior remain unverified.
+`)
+
+for (const p of products) {
+ const {id, title, story, role, mob, bones, health, light, solid} = p
+ const image = key => '![' + title + ' ' + key + '](previews/' + id + '-' + key + '.png)'
+ const row = (...keys) => '| ' + keys.map(image).join(' | ') + ' |'
+ const cubes = bones.flatMap(b => b.cubes).length
+ const commands = mob ? triggers(id) : []
+ const usage = mob
+  ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
+  : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has ${solid ? 'a solid collision box' : 'no collision'}.`
+ const links = mob
+  ? [['Geometry', 'RP/models/entity/' + id + '.geo.json'], ['Animation', 'RP/animations/' + id + '.animation.json'], ['Emissive texture', 'RP/textures/entity/' + id + '.png'], ['Behavior', 'BP/entities/' + id + '.json']]
+  : [['Geometry', 'RP/models/blocks/' + id + '.geo.json'], ['Texture', 'RP/textures/blocks/' + id + '.png'], ['Behavior', 'BP/blocks/' + id + '.json']]
+ const sections = [
+  '# ' + title,
+  story,
+  image('3d'),
+  `[Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Moonglaze Court](../)`,
+  usage,
+  ...commands.length ? [
+   '## Commanded clips',
+   'These clips run from entity events and deal no damage.',
+   '```text\n' + list(commands.map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`)) + '\n```'
+  ] : [],
+  ...mob ? [gallery(id)] : [],
+  '## Orthographic views',
+  list(['| Front | Back | Left |', '| --- | --- | --- |', row('front', 'back', 'left'), '| Right | Top | Bottom |', row('right', 'top', 'bottom')]),
+  '## Artwork',
+  list(['| Editor texture | [32 px icon](' + id + '.png) |', '| --- | --- |', row('texture', 'icon')]),
+  links.map(([label, file]) => `[${label}](${file})`).join(' · '),
+  'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
+ ]
+ fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}

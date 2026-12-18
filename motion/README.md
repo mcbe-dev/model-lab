@@ -26,7 +26,7 @@ Flight also responds to absolute vertical speed above 0.12 m/s. It returns to ho
 
 ## Death and summoning
 
-Octocat and Moss Mage tip over at full size. The single eyes of the Hollow guardians fracture and fade. The smaller animals close their eyes before sinking through a portal. Use a solid floor to hide the part of the body below the surface. See the [Void Hollow gallery](../void_hollow/) for each crossing.
+Octocat and Moss Mage tip over at full size. Each Void Hollow creature has a single eye that fractures and fades before the body sinks through a portal. Use a solid floor to hide the part of the body below the surface. See the [Void Hollow gallery](../void_hollow/) for each crossing.
 
 ## Continuous animation reels
 

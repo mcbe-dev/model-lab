@@ -1,6 +1,6 @@
 # Aurora Caravan art and animation guide
 
-Use this guide for new members of the caravan. The [gallery](README.md) shows the eight creatures and eight blocks that set the style.
+Use this guide for new members of the caravan. The [gallery](README.md) shows the ten creatures and eight blocks that set the style.
 
 ## Shape and rig
 
@@ -50,7 +50,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Idle | Breathe over 2 to 4 seconds. Delay the flag, scarf, lanterns and tail behind the body. Match the first and last keys. |
 | Travel | Pair diagonal feet on four-legged rigs. `legs` in [motion.mjs](motion.mjs) lowers each leg by the arc of its foot so the sole stays on the ice. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
-| Command | `stomp`, `gore`, `dive`, `ascend` and `volley` run from entity events. Each has a windup, an action and a recovery. |
+| Command | `stomp`, `gore`, `dive`, `ascend`, `volley` and `lunge` run from entity events. Each has a windup, an action and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
 | Death | Settle on the ground and hold while the lights go out. Return a weight from the clip to have the builder rest the lowest point on the floor. |
 

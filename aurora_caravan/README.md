@@ -1,6 +1,6 @@
 # Aurora Caravan
 
-![Eight polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Ten polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -12,6 +12,8 @@
 | [Pathfinder Penguin](pathfinder_penguin/) | ![Pathfinder Penguin](pathfinder_penguin/previews/pathfinder_penguin-3d.png) | ![Pathfinder Penguin full animation](pathfinder_penguin/previews/pathfinder_penguin-all.gif) |
 | [Pack Husky](pack_husky/) | ![Pack Husky](pack_husky/previews/pack_husky-3d.png) | ![Pack Husky full animation](pack_husky/previews/pack_husky-all.gif) |
 | [Scarf Seal](scarf_seal/) | ![Scarf Seal](scarf_seal/previews/scarf_seal-3d.png) | ![Scarf Seal full animation](scarf_seal/previews/scarf_seal-all.gif) |
+| [Marker Hare](marker_hare/) | ![Marker Hare](marker_hare/previews/marker_hare-3d.png) | ![Marker Hare full animation](marker_hare/previews/marker_hare-all.gif) |
+| [Drift Narwhal](drift_narwhal/) | ![Drift Narwhal](drift_narwhal/previews/drift_narwhal-3d.png) | ![Drift Narwhal full animation](drift_narwhal/previews/drift_narwhal-all.gif) |
 | [Supply Crate](supply_crate/) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) |
 | [Crystal Crate](crystal_crate/) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) |
 | [Camp Post](camp_post/) | ![Camp Post](camp_post/previews/camp_post-3d.png) | ![Camp Post](camp_post/previews/camp_post-3d.png) |
@@ -21,11 +23,11 @@
 | [Glacier Fissure](glacier_fissure/) | ![Glacier Fissure](glacier_fissure/previews/glacier_fissure-3d.png) | ![Glacier Fissure](glacier_fissure/previews/glacier_fissure-3d.png) |
 | [Camp Lantern](camp_lantern/) | ![Camp Lantern](camp_lantern/previews/camp_lantern-3d.png) | ![Camp Lantern](camp_lantern/previews/camp_lantern-3d.png) |
 
-[Download all sixteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all eighteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
-On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole.
+On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole. A hare runs ahead with the trail markers, and a narwhal swims through the aurora overhead with the spare bedrolls.
 
 ## Playing in Bedrock
 
@@ -40,6 +42,8 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:pathfinder_penguin ~ ~ ~
 /summon modelling:pack_husky ~ ~ ~
 /summon modelling:scarf_seal ~ ~ ~
+/summon modelling:marker_hare ~ ~ ~
+/summon modelling:drift_narwhal ~ ~ ~
 /give @s modelling:supply_crate
 /give @s modelling:crystal_crate
 /give @s modelling:camp_post
@@ -50,7 +54,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:camp_lantern
 ```
 
-All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 ```text
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:stomp
@@ -58,6 +62,7 @@ All eight creatures are passive. The floating creatures move with ground navigat
 /event entity @e[type=modelling:courier_owl,c=1] modelling:dive
 /event entity @e[type=modelling:balloon_scout,c=1] modelling:ascend
 /event entity @e[type=modelling:antler_wisp,c=1] modelling:volley
+/event entity @e[type=modelling:drift_narwhal,c=1] modelling:lunge
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:death
 ```
 

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Drift Narwhal BP",
+    "description": "Aurora Caravan: Drift Narwhal",
+    "uuid": "8a6f366b-460c-45e4-834b-0cc3e5f99fdd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "474facf9-4a95-430e-81f0-7f8653636dbc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "253d9339-3704-431c-83b1-eb3f03013586",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

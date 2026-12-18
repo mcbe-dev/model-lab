@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Marker Hare RP",
+    "description": "Aurora Caravan: Marker Hare",
+    "uuid": "3dcdc918-ab34-46f5-887d-2bca1777b36b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "dbc6bba2-6fc0-4df2-855e-cb093506c3e3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

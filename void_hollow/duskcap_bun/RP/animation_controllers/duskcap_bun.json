@@ -1,0 +1,160 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.duskcap_bun": {
+      "initial_state": "summon",
+      "states": {
+        "summon": {
+          "animations": [
+            "summon"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            },
+            {
+              "walk": "query.ground_speed < 3.2"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "jump": {
+          "animations": [
+            "jump"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "run": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed < 0.04"
+            },
+            {
+              "walk": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 0.04"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.18,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.duskcap_bun.reaction": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "hurt": "q.hurt_time > 0 && q.is_alive"
+            }
+          ]
+        },
+        "hurt": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

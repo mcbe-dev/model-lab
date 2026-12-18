@@ -1,5 +1,7 @@
 # Void Watcher
 
+The night the star broke, the Watcher sent one satellite to each edge of the garden. Three came back with the sound of crystal. The fourth still listens for the note that will wake the Eye Reliquary.
+
 A floating, square-eyed monster with an obsidian shell, two stepped ivory horns and four violet satellites. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. The projectile is a model part. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)

@@ -4,7 +4,13 @@ Products in a collection live under its folder. Each product directory contains 
 
 | Product | Description |
 | --- | --- |
-| [Void Hollow](void_hollow/) | Four creatures and three blocks with a combined add-on and a floating garden diorama. |
+| [Void Hollow](void_hollow/) | Nine creatures and three blocks in a floating garden where a fallen star broke into singing crystals. |
+| [Void Watcher](void_hollow/void_watcher/) | A horned eye sends four satellites to search for a missing note. |
+| [Duskcap Bun](void_hollow/duskcap_bun/) | A rabbit in a mushroom hat signals discoveries by tapping the basalt. |
+| [Lantern Kit](void_hollow/lantern_kit/) | A fox lights the path to the shrine with its violet brush. |
+| [Shardback](void_hollow/shardback/) | A tortoise carries a crystal garden on its shell. |
+| [Starfin](void_hollow/starfin/) | A flying whale calf carries a spark back into the sky. |
+| [Moon Owlet](void_hollow/moon_owlet/) | A masked owl listens for the missing note. |
 | [Rift Skitter](void_hollow/rift_skitter/) | A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibles frame a single square pupil. |
 | [Gloom Moth](void_hollow/gloom_moth/) | A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face. |
 | [Hollow Sentinel](void_hollow/hollow_sentinel/) | A towering guardian assembled from the same stone as the Eye Reliquary. Its paired fists float free of the shoulder plates. |
@@ -13,12 +19,11 @@ Products in a collection live under its folder. Each product directory contains 
 | [Eye Reliquary](void_hollow/eye_reliquary/) | A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
-| [Void Watcher](void_hollow/void_watcher/) | Floating eye with four satellites, a looping hover, charged shot, hit reaction and death sequence. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |
 
 Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README. Include individual GIFs and a [continuous animation reel](motion/README.md) for every moving entity.
 
-See the [movement gallery and controller checks](motion/) for all six animated rigs.
+See the [movement gallery and controller checks](motion/) for all eleven animated rigs.
 
 ## Production skills
 

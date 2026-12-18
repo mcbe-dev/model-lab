@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:starfin",
+      "geometry": {
+        "default": "geometry.modelling.starfin"
+      },
+      "textures": {
+        "default": "textures/entity/starfin"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.starfin.idle",
+        "attack": "animation.modelling.starfin.attack",
+        "hit": "animation.modelling.starfin.hit",
+        "death": "animation.modelling.starfin.death",
+        "summon": "animation.modelling.starfin.summon",
+        "fly": "animation.modelling.starfin.fly",
+        "state": "controller.animation.modelling.starfin",
+        "reaction": "controller.animation.modelling.starfin.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

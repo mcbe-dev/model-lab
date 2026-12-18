@@ -1,8 +1,6 @@
 # Entity movement
 
-![Walk and flight loops](previews/movement.gif)
-
-Read each row from left to right. The GIF covers 4.8 seconds at 20 frames per second. Open each gallery for individual runs, jumps, combat clips and side views.
+Open a model for its movement previews and continuous reel.
 
 | Model | Movement | Design |
 | --- | --- | --- |
@@ -12,6 +10,11 @@ Read each row from left to right. The GIF covers 4.8 seconds at 20 frames per se
 | [Hollow Sentinel](../void_hollow/hollow_sentinel/) | Walk, run | Heavy steps swing opposite the fists. The statue has no jump behavior. |
 | [Gloom Moth](../void_hollow/gloom_moth/) | Fly | Faster wing beats distinguish travel from hovering. |
 | [Void Watcher](../void_hollow/void_watcher/) | Glide | The core leads its four satellites. |
+| [Duskcap Bun](../void_hollow/duskcap_bun/) | Walk, run, jump | Paired paws bound beneath a pair of twitching ears. |
+| [Lantern Kit](../void_hollow/lantern_kit/) | Walk, run, jump | A swinging brush balances a pouncing gallop. |
+| [Shardback](../void_hollow/shardback/) | Walk, run | Short diagonal steps support a heavy shell. |
+| [Starfin](../void_hollow/starfin/) | Fly | A broad tail drives a slow swimming stroke. |
+| [Moon Owlet](../void_hollow/moon_owlet/) | Fly | Quick wing beats follow the rise and fall of the body. |
 
 [Tide Lantern](../tide_lantern/) remains a stationary display with separate hand poses. Duskcap, Rift Cluster and Eye Reliquary are blocks.
 
@@ -19,21 +22,11 @@ Read each row from left to right. The GIF covers 4.8 seconds at 20 frames per se
 
 Ground movement starts above 0.08 m/s and stops below 0.04 m/s. Running begins at 3.8 m/s and returns to walking below 3.2 m/s. The separate thresholds keep small speed changes from repeatedly switching clips. A ground transition blends for 0.1 seconds. Airborne rigs hold their last tuck until landing or entering water. Physics supplies the height of a jump. The GIFs show the local poses on repeat.
 
-Flight also responds to absolute vertical speed above 0.12 m/s. It returns to hover when horizontal speed drops below 0.04 m/s and vertical speed below 0.06 m/s. Flight transitions blend for 0.18 seconds. The four Void creatures remain animation studies. Their movement clips respond to displacement and can be played directly in Blockbench. No pathfinding or attack AI was added.
+Flight also responds to absolute vertical speed above 0.12 m/s. It returns to hover when horizontal speed drops below 0.04 m/s and vertical speed below 0.06 m/s. Flight transitions blend for 0.18 seconds. The nine Void Hollow creatures remain animation studies. Their movement clips respond to displacement and can be played directly in Blockbench. No pathfinding or attack AI was added.
 
 ## Death and summoning
 
-![Full-size falls and portal returns](previews/death.gif)
-
-Octocat and Moss Mage tip over as rigid bodies. The Watcher loses its hovering support after the iris cracks. The same fracture sequence extinguishes the markings on the three other creatures. The three Void Hollow creatures pass below a rotating portal. Use a solid floor for the same occlusion as the preview. See [their joint animation](../void_hollow/previews/portals.gif) for the reverse crossing on summon.
-
-## Review sheets
-
-![Textured models](previews/3d.png)
-
-![Enlarged pixel atlases](previews/texture.png)
-
-![Separate icons](previews/icon.png)
+Octocat and Moss Mage tip over at full size. The single eyes of the Hollow guardians fracture and fade. The smaller animals close their eyes before sinking through a portal. Use a solid floor to hide the part of the body below the surface. See the [Void Hollow gallery](../void_hollow/) for each crossing.
 
 ## Continuous animation reels
 
@@ -59,4 +52,4 @@ Run `node motion/catalog.mjs` from the repository root after rebuilding the prev
 
 ## Verification
 
-Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../github_octocat/), run `node motion/check.mjs` and `node motion/gallery.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.
+Keep [gaits.mjs](gaits.mjs) beside the product directories when rebuilding from source. The exported add-ons and Blockbench files are self-contained. After installing the dependencies in [GitHub Octocat](../github_octocat/), run `node motion/check.mjs` from the repository root. The checks evaluate exported movement transitions with simulated queries, compare clip metadata and verify loop endpoints. They do not emulate Bedrock physics. Run each product's own tests for pack and preview checks.

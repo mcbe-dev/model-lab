@@ -2,6 +2,8 @@
 
 A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch.
 
+At the center of the garden, crystal notes ring together in this stone eye. When the last note sounds, its pupil opens and releases a spark.
+
 ![Eye Reliquary 3d](previews/eye_reliquary-3d.png)
 
 [Blockbench project](eye_reliquary.bbmodel) · [Individual add-on](eye_reliquary.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

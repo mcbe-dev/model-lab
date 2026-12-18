@@ -1,10 +1,10 @@
 // Enter and leave each speed band at different thresholds to prevent chatter.
 export function locomotion(id,idle){
- const flight={void_watcher:'glide',gloom_moth:'fly'}[id]
+ const flight={void_watcher:'glide',gloom_moth:'fly',starfin:'fly',moon_owlet:'fly'}[id]
  const speed='query.ground_speed'
  const priority=idle.transitions??[]
  const states={idle}
- const jump=!flight&&id!=='hollow_sentinel'
+ const jump=!flight&&!['hollow_sentinel','shardback'].includes(id)
  const airborne='!query.is_on_ground && !query.is_in_water'
  const actions=flight?[flight]:['walk','run',...(jump?['jump']:[])]
  for(const key of actions)states[key]={animations:[key]}

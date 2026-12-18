@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Kit RP",
+    "description": "Void Hollow • Lantern Kit",
+    "uuid": "7ccb642e-72c8-4bb2-80e0-c68b3d67f552",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "279bfcf6-0f5c-46b0-8dd3-6eee3884531a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

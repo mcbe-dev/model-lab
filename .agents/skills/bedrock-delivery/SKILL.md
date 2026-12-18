@@ -21,7 +21,7 @@ Set a neutral background and leave clear space around the extreme pose. Use a th
 
 Save the images in previews/ using a shared stem and descriptive suffixes. Embed the hero first, then a compact grid of six views, a texture and icon row, and the GIF where applicable. Describe the function, dimensions, controls or commands, source path, limitations and verification status. For a texture-only product use the intended surface for the applied preview and label any demonstration fixture.
 
-For a collection, keep the concept image at the top and call `collectionTable(members)` from `motion/catalog.mjs`. Include every entity and block. Link the product name and embed the existing child directory's static render and full animation GIF. Repeat the static render path for products without a reel. Keep all image files in their original product directories.
+For a collection, keep the concept image at the top and call `collectionTable(members)` from `motion/catalog.mjs`. Include every entity and block. Link the product name and embed the existing child directory's static render and full animation GIF. Repeat the static render path for products without a reel. Keep all image files in their original product directories. Keep one concept scene and a single table for all members. Do not generate cross-product montages, contact sheets or group animation GIFs.
 
 ### Complete motion reel
 

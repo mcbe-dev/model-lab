@@ -1,0 +1,87 @@
+# Lantern Kit
+
+A little fox with a ruff of pale fur and a brush tipped in violet fire.
+
+A kit dips its brush into a patch of glowing spores before setting out. Young Shardbacks follow that violet tip all the way to the shrine.
+
+![Lantern Kit 3d](previews/lantern_kit-3d.png)
+
+[Blockbench project](lantern_kit.bbmodel) · [Individual add-on](lantern_kit.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+34 cubes · 12 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
+
+<!-- clips:start -->
+
+## Animation gallery · 8 clips
+
+### All animations · 14.2 s
+
+![lantern_kit full animation reel](previews/lantern_kit-all.gif)
+
+summon → idle → walk ×3 → run ×5 → jump → attack → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/lantern_kit-summon.gif) · 1.2 s · once | [Idle](previews/lantern_kit-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![lantern_kit summon](previews/lantern_kit-summon.gif) | ![lantern_kit idle](previews/lantern_kit-idle.gif) |
+
+| [Walk](previews/lantern_kit-walk.gif) · 0.8 s · loop | [Run](previews/lantern_kit-run.gif) · 0.5 s · loop |
+|:---:|:---:|
+| ![lantern_kit walk](previews/lantern_kit-walk.gif) | ![lantern_kit run](previews/lantern_kit-run.gif) |
+
+| [Jump](previews/lantern_kit-jump.gif) · 0.5 s · hold | [Attack](previews/lantern_kit-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![lantern_kit jump](previews/lantern_kit-jump.gif) | ![lantern_kit attack](previews/lantern_kit-attack.gif) |
+
+| [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once | [Death](previews/lantern_kit-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![lantern_kit hit](previews/lantern_kit-hit.gif) | ![lantern_kit death](previews/lantern_kit-death.gif) |
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+The kit leans back, lashes its brush and pounces with both front paws.
+
+The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+Diagonal steps turn into a gallop. The tail swings wide to balance the landing.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:lantern_kit ~ ~ ~4
+/event entity @e[type=modelling:lantern_kit,c=1] modelling:attack
+/damage @e[type=modelling:lantern_kit,c=1] 1
+```
+
+Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Lantern Kit front](previews/lantern_kit-front.png) | ![Lantern Kit back](previews/lantern_kit-back.png) | ![Lantern Kit left](previews/lantern_kit-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Lantern Kit right](previews/lantern_kit-right.png) | ![Lantern Kit top](previews/lantern_kit-top.png) | ![Lantern Kit bottom](previews/lantern_kit-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Lantern Kit texture](previews/lantern_kit-texture.png) | ![Lantern Kit icon](previews/lantern_kit-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

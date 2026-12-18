@@ -19,7 +19,25 @@ export function animate(p){
   if(hand)idle[name].rotation=wave(t=>[6*delta(t),0,4*s*delta(t)])
   if(part==='head')idle[name].rotation=wave(t=>[0,12*Math.sin(t),0])
   const a=attack[name]={}
-  if(bug){
+  if(p.friend){
+   const shell=p.id==='shardback',fox=p.id==='lantern_kit',ear=part==='ear',owl=p.id==='moon_owlet'
+   idle[name]={position:wave(t=>[0,foot?0:(p.airborne?1.2:shell?.2:.42)*delta(t),0])}
+   if(wing)idle[name].rotation=wave(t=>[0,0,s*(owl?25:12)*Math.sin(t*(owl?6:2))])
+   if(ear)idle[name].rotation=wave(t=>[5*delta(t),0,s*16*Math.max(0,Math.sin(t*s))**12])
+   if(tail)idle[name].rotation=wave(t=>[p.airborne?13*delta(t):0,fox?19*Math.sin(t):8*delta(t),0])
+   if(owl&&part==='head')idle[name].rotation=wave(t=>[0,14*Math.sin(t),8*Math.sin(2*t)])
+   const crouch=foot?0:-1
+   if(p.airborne)a.position=line([0,2,2],[0,4,3],[0,-1,-6],[0,-3,-8],[0,-1,-2])
+   else if(shell){
+    const h=part==='head'?1:0
+    a.position=line([0,0,1+4*h],[0,0,2+6*h],[0,0,-6+5*h],[0,0,-7+4*h],[0,0,-2+h])
+   }else a.position=line([0,crouch,1],[0,crouch,2],[0,fox?3:5,-5],[0,1,-7],[0,crouch,-2])
+   if(ear)a.rotation=line([18,0,s*8],[38,0,s*18],[12,0,s*6],[-12,0,0],[7,0,0])
+   if(tail)a.rotation=line([-10,0,0],[-20,fox?34:0,0],[14,0,0],[20,fox?-22:0,0],[-6,0,0])
+   if(wing)a.rotation=line([0,0,s*23],[0,0,s*50],[0,-s*32,0],[0,-s*44,-s*20],[0,0,s*12])
+   if(foot&&!shell)a.rotation=line(zero,[12,0,0],[idx==='0'?36:-26,0,0],[5,0,0],zero)
+   if(p.airborne&&!wing&&!tail)a.rotation=line([6,0,0],[12,0,0],[owl?8:-14,0,0],[owl?12:-10,0,0],zero)
+  }else if(bug){
    a.position=line([0,leg?0:-1,2],[0,leg?0:-1,3],[0,2,-6],[0,leg?0:-.8,-5],[0,leg?0:.4,-1])
    if(part==='jaw')a.rotation=line([0,-s*22,0],[0,-s*38,0],[0,-s*27,0],[0,s*14,0],[0,s*6,0])
    if(leg)a.rotation=line([0,0,0],[0,s*(+idx-1)*14,0],[0,s*(+idx-1)*-14,s*7],zero,zero)
@@ -38,9 +56,9 @@ export function animate(p){
   hit[name]={position:keys([0,.1,.2,.35,.5],[zero,[0,push*.35,push],[0,0,push*.6],[0,0,-push*.2],zero])}
   if(!foot&&!leg)hit[name].rotation=keys([0,.1,.35,.5],[zero,[9,5,hand?s*15:-7],[-2,-1,2],zero])
   // Preserve the silhouette all the way through the surface.
-  const folded=wing||tail?[0,s*40,-s*22]:hand?[0,0,12*s]:leg?[0,s*(idx-1)*12,-s*19]:
+  const folded=p.friend?(wing?[0,0,-s*54]:part==='ear'?[45,0,s*16]:tail?[28,0,0]:part==='head'?[-10,0,4]:zero):wing||tail?[0,s*40,-s*22]:hand?[0,0,12*s]:leg?[0,s*(idx-1)*12,-s*19]:
    part==='head'?[-22,0,10]:part==='jaw'?[0,-s*18,0]:part==='body'?[-9,0,5]:zero
-  const sag=hand?6:part==='head'?3:bug&&!leg?2:moth?3:0
+  const sag=p.friend?(p.airborne?3:foot?0:1):hand?6:part==='head'?3:bug&&!leg?2:moth?3:0
   death[name]={
    position:keys([0,.1,.2,.3,.4,.5,.65,.8,.95],[zero,[0,1.4,0],[0,.2,0],[0,-sag*.6,0],[0,-sag,0],[0,-.10*depth-sag,0],[0,-.58*depth,0],[0,-depth,0],[0,-depth,0]]),
    rotation:keys([0,.15,.3,.5,.8,.95],[zero,zero,folded,folded,zero,zero])
@@ -50,7 +68,7 @@ export function animate(p){
    rotation:keys([0,.45,.85,1.2],[zero,folded,zero,zero])
   }
  }
- const size=bug?1.7:moth?2.45:2.15
+ const size=p.friend?p.span*.042:bug?1.7:moth?2.45:2.15
  const open=(times,values,angle)=>({
   scale:keys(times,values.map(n=>[n*size,n*size,n*size])),
   rotation:keys([0,times.at(-1)],[zero,[0,angle,0]])
@@ -61,14 +79,31 @@ export function animate(p){
  for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,false],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,false]]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
- const actions=moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
+ const actions=p.airborne?[['fly',p.id==='starfin'?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
  for(const [action,length] of actions){
   const bones={},fast=action==='run',jump=action==='jump'
   for(const {name} of rig){
    const [part,side,index]=name.split('_'),s=Number(side)||1
    const track=bones[name]={}
    const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
-   if(moth){
+   if(p.friend){
+    const owl=p.id==='moon_owlet',bun=p.id==='duskcap_bun',shell=p.id==='shardback'
+    const front=index==='0'?1:-1,foot=part==='foot',ear=part==='ear',tail=part==='tail'
+    if(p.airborne){
+     set('position',a=>[0,1.1*Math.sin(a),0])
+     if(part==='wing')set('rotation',a=>[0,-s*12,s*(owl?48*Math.sin(a+.32*Math.sin(a)):19*Math.cos(a))])
+     if(tail)set('rotation',a=>[22*Math.cos(a),0,0])
+    }else if(jump){
+     track.position=keys([0,.1,.25,.5],[zero,[0,foot?1:.4,0],[0,foot?2:0,0],zero])
+     track.rotation=keys([0,.1,.25,.5],[zero,[ear?24:0,0,0],[foot?front*32:ear?36:tail?-16:0,0,0],[ear?-8:0,0,0]])
+    }else if(foot){
+     const phase=front*(bun||fast&&!shell?1:s)
+     set('position',a=>[0,(fast?1.9:1.2)*Math.max(0,phase*Math.sin(a)),(fast?2:1.3)*phase*Math.cos(a)])
+    }else{
+     set('position',a=>[0,(shell?.26:fast?1.4:.6)*Math.sin(a)**2,0])
+     if(ear||tail)set('rotation',a=>[ear?8+12*Math.sin(a):8*Math.cos(a),tail?16*Math.sin(a):0,0])
+    }
+   }else if(moth){
     const tail=part==='tail'
     set('position',a=>[0,1.1*Math.sin(a),0])
     if(part==='wing'||tail)set('rotation',a=>[12,s*(22+(tail?25:48)*Math.sin(a-(tail?.85:0))),s*8*Math.cos(a)])

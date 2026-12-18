@@ -2,6 +2,8 @@
 
 A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds.
 
+The garden began where a fallen star split the basalt. Each new crystal carries a single note of the song that once held the island aloft.
+
 ![Rift Cluster 3d](previews/rift_cluster-3d.png)
 
 [Blockbench project](rift_cluster.bbmodel) · [Individual add-on](rift_cluster.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

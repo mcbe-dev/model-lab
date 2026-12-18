@@ -44,7 +44,7 @@ for(const p of products){
    helix:'The charges circle the eye and spiral forward in sequence.',
    beam:'Three rings align and channel a violet beam through the eye.'
   })[spells[p.family??id][1]],
-  (p.boss?'The death clip runs for 3.2 seconds. ':'The death clip runs for 2.4 seconds. ')+'The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
+  (p.boss?'The death clip runs for 3.2 seconds. ':'The death clip runs for 2.4 seconds. ')+'A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
   '## Movement',
   p.movement?p.movement:id==='gloom_moth'?'The wings beat faster in flight and the tails follow with a delay.':id==='rift_skitter'?'The skitter alternates two tripods and folds its legs in the air.':'The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.',
   'Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.')
@@ -64,7 +64,7 @@ for(const p of products){
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.5.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
+ '**[Download Void Hollow 1.5.1](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
@@ -73,7 +73,7 @@ const text=['# Void Hollow',
  '## Inhabitants and landmarks',collectionTable(members),
  'Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.',
  '## Set up a test world',
- 'Only the central eye closes. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.',
+ 'Only the central eye closes. Each drawing keeps the pupil and reflection in place while the lids cover them. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.',
  'Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.',
  commands([...members.filter(p=>p.mob&&!p.boss).map((p,i)=>'/summon modelling:'+p.id+' ~'+(i%3*4-4||'')+' ~ ~'+(4+4*Math.floor(i/3))),'/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack','/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged','/summon modelling:rift_wyrmling ~-5 ~ ~16','/summon modelling:eclipse_seed ~5 ~ ~16','/summon modelling:rift_wyrm ~-10 ~ ~24','/summon modelling:eclipse_engine ~10 ~ ~24',...members.filter(p=>!p.mob).map(p=>'/give @s modelling:'+p.id)]),
  'Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.',

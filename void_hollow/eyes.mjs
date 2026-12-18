@@ -1,50 +1,78 @@
 import {PNG} from 'pngjs'
 import {rock,gem} from './void_watcher/palette.mjs'
 
-// Reserve one box UV island, then divide it into paired vertical strips.
+// Half-width contours on a 12 px grid. Each digit is the number of rows
+// covered from the top or bottom. Mirror the corners around the pupil.
+const drawings=[
+ [0,   '000000','000000'],
+ [.10, '210000','100000'],
+ [.20, '321000','210000'],
+ [.30, '432111','321111'],
+ [.40, '543222','432111'],
+ [.50, '654333','543222'],
+ [.60, '665444','554333'],
+ [.70, '666555','555444'],
+ [.80, '666665','555554'],
+ [.90, '666666','555555']
+]
+export const seam=['51265d','824596','a562bb']
 export function reserve(bones,watch=false){
  const face=c=>watch?c.size[0]===16:['eye','iris'].includes(c.paint)
  const parent=bones.find(b=>b.cubes.some(face)),source=parent.cubes.find(face)
  const [w,h]=source.size,round=w===38
- const height=watch?12:round?22:h-2-(source.paint==='iris'?h%2:0)
- const width=watch?12:round?22:Math.min(w-2,height+(widthParity(w,height)))
- const island={size:[width,height,0],uv:[0,64],paint:'lid'}
- bones.push({name:'lid_slot',cubes:[island]})
- return {island,parent,source,round}
+ const H=watch?12:round?22:h-2-(source.paint==='iris'?h%2:0)
+ const W=watch?12:round?22:Math.min(w-2,H+((w-H)&1))
+ const cubes=drawings.map((_,i)=>({size:[W,H,0],uv:[64+i%2*24,Math.floor(i/2)*12],paint:'lid_'+i}))
+ bones.push({name:'lid_slot',cubes})
+ return {parent,source,round,cubes}
 }
-function widthParity(w,h){return (w-h)&1}
-export const seam=['51265d','824596','a562bb']
-export function splitEye(im,bones,{island,parent,source,round}){
+const rgba=hex=>parseInt(hex+'ff',16)
+export function paintFrames(im,bones,{parent,source,round,cubes}){
  if(bones.pop().name!=='lid_slot')throw Error('Missing eye UV reservation')
  const {origin:[x,y,z],size:[w,h,d],uv:[u,v]}=source
- const {size:[W,H],uv:[U,V]}=island
- const left=(w-W)/2,top=Math.floor((h-H)/2),front=z-(source.inflate||0)-.016
- const base=y+h-top-H,pivot=[x+w/2,base+H/2,front],layers=[]
+ const [W,H]=cubes[0].size
+ const left=(w-W)/2,top=Math.floor((h-H)/2),front=z-(source.inflate||0)
+ const base=y+h-top-H,pivot=[x+w/2,base+H/2,front],mid=Math.floor(H/2)
  const addr=(a,b)=>4*(b*im.width+a)
  for(let i=0;i<W;i++){
-  const edge=Math.min(i,W-1-i)
-  const layer=layers[edge]??={name:'lid_'+edge,parent:parent.name,pivot,cubes:[]}
-  layer.cubes.push({origin:[x+left+i,base,front],size:[1,H,0],uv:[U+2*i,V],paint:'lid'})
+  const edge=Math.min(i,W-1-i),col=Math.min(5,Math.floor(edge*12/W))
+  const line=rgba(seam[col===0?0:col<3?1:2])
   for(let j=0;j<H;j++){
    const src=addr(u+d+left+i,v+d+top+j)
    const outside=round&&Math.hypot(i+.5-W/2,j+.5-H/2)>11
-   const color=outside?0:im.data.readUInt32BE(src)
-   for(let k=0;k<2;k++)im.data.writeUInt32BE(color,addr(U+2*i+k,V+j))
-   if(outside)continue
-   const closed=j===Math.floor(H/2)?seam[edge===0?0:edge<W/4?1:2]:
-    rock[Math.min(edge,j,H-1-j)===0?1:j<H/2?3:2]
-   im.data.writeUInt32BE(parseInt(closed+'ff',16),src)
+   const iris=im.data.readUInt32BE(src)
+   const bevel=Math.min(edge,j,H-1-j)
+   const stone=rgba(rock[bevel===0?1:j<mid?3:2])
+   const closed=j===mid?line:j===mid-1?rgba(rock[0]):stone
+   for(const [n,[,upper,lower]] of drawings.entries()){
+    const a=Math.round(upper[col]*mid/6),b=H-1-Math.round(lower[col]*(H-mid-1)/5)
+    // Sample the open eye at its original coordinates. The rim shades the
+    // exposed iris and a thin violet edge catches light on the lower lid.
+    let color=iris
+    if(a===b)color=j===mid&&n===9&&col>=4?rgba(gem[3]):closed
+    else if(j<a||j>b)color=j===a-1?rgba(rock[0]):j===b+1?rgba(rock[4]):stone
+    else if(n&&j===a&&a>0)color=iris===rgba('080411')||iris===rgba(rock[0])?iris:rgba(gem[col<2?0:1])
+    else if(n&&j===b&&b<H-1&&iris!==rgba('080411')&&iris!==rgba(rock[0]))color=rgba(gem[col<2?2:4])
+    const [U,V]=cubes[n].uv
+    for(const k of [i,2*W-1-i])im.data.writeUInt32BE(outside?0:color,addr(U+k,V+j))
+   }
+   if(!outside)im.data.writeUInt32BE(closed,src)
   }
  }
+ const layers=cubes.map((cube,i)=>{
+  cube.origin=[x+left,base,front+(i ? .04 : -.04)]
+  return {name:'lid_'+i,parent:parent.name,pivot,cubes:[cube]}
+ })
  bones.push(...layers)
  return layers
 }
-export function foldKeys(i,count){
- const start=.04+.19*i/(count-1)
- return Array.from({length:19},(_,k)=>{
-  const p=k/18
-  return [+(start+.72*p).toFixed(2),[1,+(1-p*p*(3-2*p)).toFixed(4),1]]
- })
+
+// Swap rigid drawings across the opaque face. No scaling or UV deformation.
+export function frameKeys(i){
+ const start=drawings[i][0],end=drawings[i+1]?.[0]??.95
+ const key=(t,z)=>[+t.toFixed(2),[0,0,z]]
+ return [...(i?[key(start-.01,0),key(start,-.08)]:[key(0,0)]),
+  key(end-.01,i?-.08:0),key(end,i?0:.08)]
 }
 
 // Recovery peaks decrease. Keep the stone relief even after the last pulse.

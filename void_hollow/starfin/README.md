@@ -8,7 +8,7 @@ Once the shrine wakes, Starfin swims up through the dark with the last spark bal
 
 [Blockbench project](starfin.bbmodel) · [Individual add-on](starfin.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-58 cubes · 16 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
+58 cubes · 21 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
 
 <!-- clips:start -->
 
@@ -52,7 +52,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Tidal pulse** · Three pulses follow one another along a rising and falling path.
 
-The death clip runs for 2.4 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

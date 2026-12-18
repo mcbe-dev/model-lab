@@ -30,7 +30,7 @@ for(const bone of g.bones)for(const [index,cube] of bone.cubes.entries()){
  assert.deepEqual(e.from,[-x-w,y,z])
  assert.deepEqual(e.to,[-x||0,y+h,z+d])
  assert.deepEqual(e.uv_offset,[u,v])
- assert(u>=0&&v>=0&&u+2*(w+d)<=64&&v+d+h<=g.description.texture_height)
+ assert(u>=0&&v>=0&&u+2*(w+d)<=g.description.texture_width&&v+d+h<=g.description.texture_height)
 }
 const sheet=new PNG({width:960,height:960})
 for(const type of ['idle','attack','hit','death','glide','summon','sequence']){
@@ -144,8 +144,8 @@ for(const b of Object.values(single('hit',.6))){
   assert.deepEqual(b.rotation,[0,0,0])
 }
 assert.deepEqual(client.particle_effects,{purple_dust:'minecraft:falling_dust'})
-assert.equal(g.bones.length,13)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,28)
+assert.equal(g.bones.length,17)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,26)
 const coreCubes=g.bones.find(b=>b.name==='core').cubes
 assert.equal(coreCubes.length,7)
 assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)

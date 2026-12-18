@@ -1,6 +1,6 @@
 # Moonglaze Court
 
-![Eight porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Ten porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -12,6 +12,8 @@
 | [Lilypad Toad](lilypad_toad/) | ![Lilypad Toad](lilypad_toad/previews/lilypad_toad-3d.png) | ![Lilypad Toad full animation](lilypad_toad/previews/lilypad_toad-all.gif) |
 | [Kiln Hatchling](kiln_hatchling/) | ![Kiln Hatchling](kiln_hatchling/previews/kiln_hatchling-3d.png) | ![Kiln Hatchling full animation](kiln_hatchling/previews/kiln_hatchling-all.gif) |
 | [Scroll Snail](scroll_snail/) | ![Scroll Snail](scroll_snail/previews/scroll_snail-3d.png) | ![Scroll Snail full animation](scroll_snail/previews/scroll_snail-all.gif) |
+| [Gate Lion](gate_lion/) | ![Gate Lion](gate_lion/previews/gate_lion-3d.png) | ![Gate Lion full animation](gate_lion/previews/gate_lion-all.gif) |
+| [Mortar Hare](mortar_hare/) | ![Mortar Hare](mortar_hare/previews/mortar_hare-3d.png) | ![Mortar Hare full animation](mortar_hare/previews/mortar_hare-all.gif) |
 | [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
 | [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
 | [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
@@ -19,11 +21,11 @@
 | [Fluted Shaft](fluted_shaft/) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) |
 | [Broken Capital](broken_capital/) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) |
 
-[Download all fourteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all sixteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
-The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise.
+The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise. The last gate lion guards the terrace steps, and a hare from the moon grinds fallen moonlight into fresh glaze.
 
 ## Playing in Bedrock
 
@@ -38,6 +40,8 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:lilypad_toad ~ ~ ~
 /summon modelling:kiln_hatchling ~ ~ ~
 /summon modelling:scroll_snail ~ ~ ~
+/summon modelling:gate_lion ~ ~ ~
+/summon modelling:mortar_hare ~ ~ ~
 /give @s modelling:lotus_lantern
 /give @s modelling:moon_lotus
 /give @s modelling:lotus_frieze
@@ -46,12 +50,13 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:broken_capital
 ```
 
-All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw and Lotus Oracle are animation studies. They run on command and deal no damage.
+All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:sweep
 /event entity @e[type=modelling:lotus_oracle,c=1] modelling:banish
+/event entity @e[type=modelling:gate_lion,c=1] modelling:pounce
 /event entity @e[type=modelling:tassel_crane,c=1] modelling:death
 ```
 

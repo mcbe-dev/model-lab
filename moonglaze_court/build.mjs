@@ -95,7 +95,8 @@ function visibleBounds(bones, clips) {
 const eggs = {
  ziggurat_maw: ['#e6d8cc', '#222e84'], tassel_crane: ['#f3e7da', '#3649b6'], ribbon_koi: ['#2a3a9c', '#b4d4fe'],
  glaze_darter: ['#6c90fc', '#101a54'], lotus_oracle: ['#18246c', '#74ecfe'], lilypad_toad: ['#e6d8cc', '#5c8e4a'],
- kiln_hatchling: ['#d6c8c2', '#4a62d8'], scroll_snail: ['#2a3a9c', '#f3e7da']
+ kiln_hatchling: ['#d6c8c2', '#4a62d8'], scroll_snail: ['#2a3a9c', '#f3e7da'],
+ gate_lion: ['#e6d8cc', '#3cccf8'], mortar_hare: ['#fffaf0', '#4468ee']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

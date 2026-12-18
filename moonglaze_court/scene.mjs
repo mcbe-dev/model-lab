@@ -40,9 +40,10 @@ export function renderScene(models) {
  }
  const shade = (x, z, rx, rz, strength = .5) => view.shadow([x, 0, z], rx, rz, strength)
  const cast = [
-  ['ziggurat_maw', 6, 0, 34, .86, .9, 62, 22], ['tassel_crane', -88, 0, 18, -.6, .4, 18, 8],
+  ['ziggurat_maw', 6, 0, 34, .86, .9, 62, 22], ['tassel_crane', -76, 0, 24, -.6, .4, 18, 8],
   ['lotus_oracle', 92, 18, 20, .22, 1.2, 18, 8], ['lilypad_toad', -56, 0, -72, -.42, .5, 22, 9],
-  ['kiln_hatchling', 8, 0, -72, .8, .4, 20, 7], ['scroll_snail', 62, 0, -70, .62, .8, 22, 9]
+  ['kiln_hatchling', 8, 0, -72, .8, .4, 20, 7], ['scroll_snail', 62, 0, -70, .62, .8, 22, 9],
+  ['gate_lion', -116, 0, -8, -.75, .6, 18, 9], ['mortar_hare', 100, 0, -12, .5, .9, 12, 6]
  ]
  for (const [, x, , z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (const s of sides) {

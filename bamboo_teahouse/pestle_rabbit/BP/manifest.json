@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pestle Rabbit BP",
+    "description": "Bamboo Teahouse • Pestle Rabbit",
+    "uuid": "305e61aa-4a4c-4fb1-8cb1-4f60b1d19cb9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6ed72d18-e66d-499d-8466-4bb07c814836",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b50507ba-6a7b-4908-8872-75a8f688575d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

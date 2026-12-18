@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_frog",
+      "geometry": {
+        "default": "geometry.modelling.lotus_frog"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_frog",
+        "dim1": "textures/entity/lotus_frog_dim1",
+        "dim2": "textures/entity/lotus_frog_dim2",
+        "dim3": "textures/entity/lotus_frog_dim3",
+        "dim4": "textures/entity/lotus_frog_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_frog.idle",
+        "walk": "animation.modelling.lotus_frog.walk",
+        "catch": "animation.modelling.lotus_frog.catch",
+        "hit": "animation.modelling.lotus_frog.hit",
+        "death": "animation.modelling.lotus_frog.death",
+        "state": "controller.animation.modelling.lotus_frog"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_frog"
+      ],
+      "spawn_egg": {
+        "base_color": "#488e32",
+        "overlay_color": "#e4949a"
+      }
+    }
+  }
+}

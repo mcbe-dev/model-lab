@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Frog RP",
+    "description": "Bamboo Teahouse • Lotus Frog",
+    "uuid": "ed36052d-eb53-4ff0-8bb3-c444f85384fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1fb99267-9ee0-45e9-84ec-f4bbf6c5550a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Bamboo Teahouse
 
-![A panda chef, seven kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -12,6 +12,8 @@
 | [Bao Chick](bao_chick/) | ![Bao Chick](bao_chick/previews/bao_chick-3d.png) | ![Bao Chick full animation](bao_chick/previews/bao_chick-all.gif) |
 | [Chili Gecko](chili_gecko/) | ![Chili Gecko](chili_gecko/previews/chili_gecko-3d.png) | ![Chili Gecko full animation](chili_gecko/previews/chili_gecko-all.gif) |
 | [Teapot Tortoise](teapot_tortoise/) | ![Teapot Tortoise](teapot_tortoise/previews/teapot_tortoise-3d.png) | ![Teapot Tortoise full animation](teapot_tortoise/previews/teapot_tortoise-all.gif) |
+| [Pestle Rabbit](pestle_rabbit/) | ![Pestle Rabbit](pestle_rabbit/previews/pestle_rabbit-3d.png) | ![Pestle Rabbit full animation](pestle_rabbit/previews/pestle_rabbit-all.gif) |
+| [Lotus Frog](lotus_frog/) | ![Lotus Frog](lotus_frog/previews/lotus_frog-3d.png) | ![Lotus Frog full animation](lotus_frog/previews/lotus_frog-all.gif) |
 | [Steamer Stack](steamer_stack/) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) |
 | [Scallion Pot](scallion_pot/) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) |
 | [Bamboo Stalk](bamboo_stalk/) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) |
@@ -23,11 +25,11 @@
 | [Jade Panel](jade_panel/) | ![Jade Panel](jade_panel/previews/jade_panel-3d.png) | ![Jade Panel](jade_panel/previews/jade_panel-3d.png) |
 | [Jade Tile](jade_tile/) | ![Jade Tile](jade_tile/previews/jade_tile-3d.png) | ![Jade Tile](jade_tile/previews/jade_tile-3d.png) |
 
-[Download all eighteen members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
-Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea.
+Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea. A rabbit grinds the leaves in a stone mortar, and a frog from the lotus pond brings sticky rice wrapped in leaves.
 
 ## Playing in Bedrock
 
@@ -42,6 +44,8 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:bao_chick ~ ~ ~
 /summon modelling:chili_gecko ~ ~ ~
 /summon modelling:teapot_tortoise ~ ~ ~
+/summon modelling:pestle_rabbit ~ ~ ~
+/summon modelling:lotus_frog ~ ~ ~
 /give @s modelling:steamer_stack
 /give @s modelling:scallion_pot
 /give @s modelling:bamboo_stalk
@@ -54,7 +58,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:jade_tile
 ```
 
-All eight creatures are passive. Silk Magpie moves with ground navigation while its model hovers. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
+All ten creatures are passive. Silk Magpie moves with ground navigation while its model hovers. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:wok_panda,c=1] modelling:slam

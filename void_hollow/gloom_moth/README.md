@@ -12,13 +12,13 @@ A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wing
 
 ## Animation gallery · 6 clips
 
-### All animations · 9.1 s
+### All animations · 10.9 s
 
 ![gloom_moth full animation reel](previews/gloom_moth-all.gif)
 
-summon → idle → fly → attack → hit → death
+summon → idle → fly ×4 → attack → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

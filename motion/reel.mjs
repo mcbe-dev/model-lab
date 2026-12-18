@@ -9,8 +9,11 @@ export function playlist(clips){
   const ticks=Math.round(20*clips[key].animation_length)
   if(!ticks)throw Error('Missing duration for '+key)
   const start=frames
-  frames+=ticks+(i?blend:0)
-  return {key,ticks,start}
+  // Aim for 2.5 seconds of uninterrupted motion, with a single lead-in.
+  const repeats=clips[key].loop===true&&ticks<40?Math.min(5,Math.max(2,Math.round(50/ticks))):1
+  const lead=i?blend:0
+  frames+=ticks*repeats+lead
+  return {key,ticks,start,lead,repeats}
  })
  return {entries,frames:frames+hold}
 }
@@ -25,12 +28,12 @@ export function renderReel(gifenc,file,clips,sample,draw){
  const {entries,frames}=playlist(clips)
  const gif=gifenc.GIFEncoder()
  const palette=gifenc.quantize(Buffer.concat(entries.flatMap(({key,ticks})=>
-  [.25,.65].map(f=>draw(sample(key,ticks*f/20),key,ticks*f/20).data))),250).concat(inks)
+  [.25,.65].map(f=>draw(sample(key,ticks*f/20),key,ticks*f/20).data))),256-inks.length).concat(inks)
  for(let i=0;i<frames;i++){
   const index=entries.findLastIndex(e=>i>=e.start)
-  const {start,key,ticks}=entries[index]
-  const local=i-start-(index?blend:0)
-  const t=Math.max(0,Math.min(ticks,local))/20
+  const {start,key,ticks,lead,repeats}=entries[index]
+  const local=i-start-lead
+  const t=local>=ticks*repeats?ticks/20:Math.max(0,local)%ticks/20
   let pose=sample(key,t)
   if(local<0){
    const prev=entries[index-1]

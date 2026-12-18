@@ -10,13 +10,13 @@ A four-footed woodland monster casts spells through a floating yellow TNT orb. T
 
 ## Animation gallery · 12 clips
 
-### All animations · 17.9 s
+### All animations · 21.5 s
 
 ![moss_mage full animation reel](previews/moss_mage-all.gif)
 
-idle → walk → run → jump → attack → defense → defense idle → defense attack → defense end → healing → hit → death
+idle → walk ×3 → run ×5 → jump → attack → defense → defense idle → defense attack → defense end → healing → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

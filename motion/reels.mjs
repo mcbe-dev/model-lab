@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {products} from '../products.mjs'
 import {playlist} from './reel.mjs'
-import {header} from './header.mjs'
+import {header,remaining} from './header.mjs'
 
 process.chdir(path.join(import.meta.dirname,'..'))
 const args=process.argv.slice(2),check=args.includes('--check')
@@ -38,16 +38,36 @@ for(const {id,dir,owner,model} of targets){
  const byKey=Object.fromEntries(Object.entries(clips).map(([name,c])=>[name.split('.').pop(),c]))
  const {entries,frames}=playlist(byKey)
  assert.equal(entries.length,model.animations.length)
+ for(const entry of entries){
+  const {key,ticks,start,lead,repeats}=entry
+  const looping=byKey[key].loop===true&&ticks<40
+  assert(looping?repeats>=2&&repeats<=5:repeats===1,key+' repeat policy')
+  for(let pass=0;pass<repeats;pass++){
+   const first=start+lead+pass*ticks
+   const count=looping?repeats-pass:0
+   assert.equal(remaining(entry,first),count)
+   assert.equal(remaining(entry,first+ticks-1),count)
+  }
+ }
  const file='previews/'+id+'-all.gif'
  assert(fs.readFileSync(dir+'/README.md','utf8').includes(']('+file+')'))
  const reader=new GifReader(fs.readFileSync(dir+'/'+file))
  assert.equal(reader.numFrames(),frames)
  assert.equal(reader.loopCount(),0)
  const pixels=Buffer.alloc(reader.width*reader.height*4)
+ const bodies=new Map()
  for(let i=0;i<frames;i++){
   assert.equal(reader.frameInfo(i).delay,5)
   reader.decodeAndBlitFrameRGBA(i,pixels)
   const expected=header({width:reader.width,height:0,data:Buffer.alloc(0)},entries,i,frames)
+  const entry=entries.findLast(e=>e.start<=i)
+  const local=i-entry.start-entry.lead
+  if(entry.repeats>1&&local>=0&&local<entry.ticks*entry.repeats){
+   const frame=entry.key+' '+local%entry.ticks
+   const body=pixels.subarray(expected.data.length)
+   if(local<entry.ticks)bodies.set(frame,Buffer.from(body))
+   else assert(body.equals(bodies.get(frame)),id+' repeated frame mismatch '+frame)
+  }
   assert(pixels.subarray(0,expected.data.length).equals(expected.data),id+' header at '+i)
  }
  console.log('PASS',id,entries.length,'clips',frames,'timed frames')

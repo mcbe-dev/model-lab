@@ -21,7 +21,7 @@ export function gallery(id,prefix=''){
  const clips=project.animations.map(a=>({...a,key:a.name.split('.').pop()}))
  const rank=k=>order.includes(k)?order.indexOf(k):order.indexOf('hit')-.5
  clips.sort((a,b)=>rank(a.key)-rank(b.key))
- const reel=playlist(Object.fromEntries(clips.map(a=>[a.key,{animation_length:a.length}])))
+ const reel=playlist(Object.fromEntries(clips.map(a=>[a.key,{animation_length:a.length,loop:a.loop==='loop'}])))
  const cards=clips.map(({key,length,loop})=>{
   const url=prefix+'previews/'+id+'-'+key+'.gif'
   const label=key.replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
@@ -37,8 +37,8 @@ export function gallery(id,prefix=''){
  return ['<!-- clips:start -->','## Animation gallery · '+clips.length+' clips',
   '### All animations · '+reel.frames/20+' s',
   '!['+id+' full animation reel]('+prefix+'previews/'+id+'-all.gif)',
-  reel.entries.map(e=>e.key.replaceAll('_',' ')).join(' → '),
-  'The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.',
+  reel.entries.map(e=>e.key.replaceAll('_',' ')+(e.repeats>1?' ×'+e.repeats:'')).join(' → '),
+  'The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.',
   '### Individual clips',
   'Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.',
   ...rows,'<!-- clips:end -->'].join('\n\n')

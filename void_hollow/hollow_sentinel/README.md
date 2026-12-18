@@ -12,13 +12,13 @@ A towering guardian assembled from the same stone as the Eye Reliquary. Its pair
 
 ## Animation gallery · 7 clips
 
-### All animations · 10.65 s
+### All animations · 13.45 s
 
 ![hollow_sentinel full animation reel](previews/hollow_sentinel-all.gif)
 
-summon → idle → walk → run → attack → hit → death
+summon → idle → walk ×2 → run ×3 → attack → hit → death
 
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
 ### Individual clips
 

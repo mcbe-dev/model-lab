@@ -8,6 +8,18 @@ A floating basalt garden beneath the Void Watcher. Ivory horns, violet eyes and 
 
 This add-on contains four creatures and three blocks. Use the collection on its own to avoid duplicate identifiers from standalone packs. The island, stars and accent lighting are gallery scenery.
 
+## Entities and blocks
+
+| Name | Static image | Full animation GIF |
+| --- | :---: | :---: |
+| [Void Watcher](void_watcher/) | ![Void Watcher](void_watcher/previews/void_watcher-3d.png) | ![Void Watcher full animation](void_watcher/previews/void_watcher-all.gif) |
+| [Rift Skitter](rift_skitter/) | ![Rift Skitter](rift_skitter/previews/rift_skitter-3d.png) | ![Rift Skitter full animation](rift_skitter/previews/rift_skitter-all.gif) |
+| [Gloom Moth](gloom_moth/) | ![Gloom Moth](gloom_moth/previews/gloom_moth-3d.png) | ![Gloom Moth full animation](gloom_moth/previews/gloom_moth-all.gif) |
+| [Hollow Sentinel](hollow_sentinel/) | ![Hollow Sentinel](hollow_sentinel/previews/hollow_sentinel-3d.png) | ![Hollow Sentinel full animation](hollow_sentinel/previews/hollow_sentinel-all.gif) |
+| [Rift Cluster](rift_cluster/) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) |
+| [Duskcap](duskcap/) | ![Duskcap](duskcap/previews/duskcap-3d.png) | ![Duskcap](duskcap/previews/duskcap-3d.png) |
+| [Eye Reliquary](eye_reliquary/) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) |
+
 ## Void Watcher arrival
 
 ![The core rises before the satellites emerge](void_watcher/previews/void_watcher-summon.gif)
@@ -43,22 +55,6 @@ Each creature has summon, idle, attack, hit and death clips plus movement specif
 <details>
 <summary>Void Watcher</summary>
 
-<!-- clips:start -->
-
-### Animation gallery · 6 clips
-
-### All animations · 13.4 s
-
-![void_watcher full animation reel](void_watcher/previews/void_watcher-all.gif)
-
-summon → idle → glide → attack → hit → death
-
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
-
-### Individual clips
-
-Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
-
 | [Summon](void_watcher/previews/void_watcher-summon.gif) · 2.4 s · once | [Idle](void_watcher/previews/void_watcher-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![void_watcher summon](void_watcher/previews/void_watcher-summon.gif) | ![void_watcher idle](void_watcher/previews/void_watcher-idle.gif) |
@@ -71,28 +67,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![void_watcher hit](void_watcher/previews/void_watcher-hit.gif) | ![void_watcher death](void_watcher/previews/void_watcher-death.gif) |
 
-<!-- clips:end -->
-
 </details>
 
 <details>
 <summary>Rift Skitter</summary>
-
-<!-- clips:start -->
-
-### Animation gallery · 8 clips
-
-### All animations · 10.3 s
-
-![rift_skitter full animation reel](rift_skitter/previews/rift_skitter-all.gif)
-
-summon → idle → walk → run → jump → attack → hit → death
-
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
-
-### Individual clips
-
-Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
 | [Summon](rift_skitter/previews/rift_skitter-summon.gif) · 1.2 s · once | [Idle](rift_skitter/previews/rift_skitter-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
@@ -110,28 +88,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_skitter hit](rift_skitter/previews/rift_skitter-hit.gif) | ![rift_skitter death](rift_skitter/previews/rift_skitter-death.gif) |
 
-<!-- clips:end -->
-
 </details>
 
 <details>
 <summary>Gloom Moth</summary>
-
-<!-- clips:start -->
-
-### Animation gallery · 6 clips
-
-### All animations · 9.1 s
-
-![gloom_moth full animation reel](gloom_moth/previews/gloom_moth-all.gif)
-
-summon → idle → fly → attack → hit → death
-
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
-
-### Individual clips
-
-Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
 | [Summon](gloom_moth/previews/gloom_moth-summon.gif) · 1.2 s · once | [Idle](gloom_moth/previews/gloom_moth-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
@@ -145,28 +105,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![gloom_moth hit](gloom_moth/previews/gloom_moth-hit.gif) | ![gloom_moth death](gloom_moth/previews/gloom_moth-death.gif) |
 
-<!-- clips:end -->
-
 </details>
 
 <details>
 <summary>Hollow Sentinel</summary>
-
-<!-- clips:start -->
-
-### Animation gallery · 7 clips
-
-### All animations · 10.65 s
-
-![hollow_sentinel full animation reel](hollow_sentinel/previews/hollow_sentinel-all.gif)
-
-summon → idle → walk → run → attack → hit → death
-
-The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
-
-### Individual clips
-
-Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
 | [Summon](hollow_sentinel/previews/hollow_sentinel-summon.gif) · 1.2 s · once | [Idle](hollow_sentinel/previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
@@ -183,8 +125,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 [Death](hollow_sentinel/previews/hollow_sentinel-death.gif) · 0.95 s · hold
 
 ![hollow_sentinel death](hollow_sentinel/previews/hollow_sentinel-death.gif)
-
-<!-- clips:end -->
 
 </details>
 

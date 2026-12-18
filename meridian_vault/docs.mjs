@@ -7,13 +7,15 @@ import {collectionTable,gallery} from '../motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 fs.writeFileSync('README.md',`# Meridian Vault
 
-![The six custodians beneath the brass meridian arch](previews/meridian_vault.png)
+![The eleven custodians beneath the brass meridian arch](previews/meridian_vault.png)
 
 ${collectionTable(products)}
 
-[Download all six entities](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all eleven entities](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
+
+During that minute the second watch awakens. The lens finds the lost star, the arbiter weighs its light, and the spindle turns the hourglass. The scribe adds a line to the ledger before the carillon rings the vault back into time.
 
 ## Playing in Bedrock
 
@@ -23,7 +25,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 ${products.map(p=>'/summon modelling:'+p.id+' ~ ~ ~').join('\n')}
 \`\`\`
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other four entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Combat
 
@@ -46,7 +48,12 @@ for(const {id,title,story,bones} of products){
  const grid=(...keys)=>'| '+keys.map(img).join(' | ')+' |'
  fs.writeFileSync(id+'/README.md',`# ${title}
 
-${story}
+${story}${({
+ aeon_spindle:' The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward.',
+ brass_carillon:' Both pillars and the roof stay fixed to the body. Only the toll gesture moves the mallets and swings the bell.',
+ seraph_lens:' The vertical pupil twists inside a stationary diamond socket.',
+ archive_scribe:' Every clip scales the quill to 70% around its nib.'
+})[id]??''}
 
 ${img('3d')}
 

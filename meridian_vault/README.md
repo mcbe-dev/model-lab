@@ -1,6 +1,6 @@
 # Meridian Vault
 
-![The six custodians beneath the brass meridian arch](previews/meridian_vault.png)
+![The eleven custodians beneath the brass meridian arch](previews/meridian_vault.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -10,10 +10,17 @@
 | [Equinox Ray](equinox_ray/) | ![Equinox Ray](equinox_ray/previews/equinox_ray-3d.png) | ![Equinox Ray full animation](equinox_ray/previews/equinox_ray-all.gif) |
 | [Vellum Hare](vellum_hare/) | ![Vellum Hare](vellum_hare/previews/vellum_hare-3d.png) | ![Vellum Hare full animation](vellum_hare/previews/vellum_hare-all.gif) |
 | [Vigil Cantor](vigil_cantor/) | ![Vigil Cantor](vigil_cantor/previews/vigil_cantor-3d.png) | ![Vigil Cantor full animation](vigil_cantor/previews/vigil_cantor-all.gif) |
+| [Vesper Arbiter](vesper_arbiter/) | ![Vesper Arbiter](vesper_arbiter/previews/vesper_arbiter-3d.png) | ![Vesper Arbiter full animation](vesper_arbiter/previews/vesper_arbiter-all.gif) |
+| [Aeon Spindle](aeon_spindle/) | ![Aeon Spindle](aeon_spindle/previews/aeon_spindle-3d.png) | ![Aeon Spindle full animation](aeon_spindle/previews/aeon_spindle-all.gif) |
+| [Brass Carillon](brass_carillon/) | ![Brass Carillon](brass_carillon/previews/brass_carillon-3d.png) | ![Brass Carillon full animation](brass_carillon/previews/brass_carillon-all.gif) |
+| [Seraph Lens](seraph_lens/) | ![Seraph Lens](seraph_lens/previews/seraph_lens-3d.png) | ![Seraph Lens full animation](seraph_lens/previews/seraph_lens-all.gif) |
+| [Archive Scribe](archive_scribe/) | ![Archive Scribe](archive_scribe/previews/archive_scribe-3d.png) | ![Archive Scribe full animation](archive_scribe/previews/archive_scribe-all.gif) |
 
-[Download all six entities](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all eleven entities](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
+
+During that minute the second watch awakens. The lens finds the lost star, the arbiter weighs its light, and the spindle turns the hourglass. The scribe adds a line to the ledger before the carillon rings the vault back into time.
 
 ## Playing in Bedrock
 
@@ -26,9 +33,14 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:equinox_ray ~ ~ ~
 /summon modelling:vellum_hare ~ ~ ~
 /summon modelling:vigil_cantor ~ ~ ~
+/summon modelling:vesper_arbiter ~ ~ ~
+/summon modelling:aeon_spindle ~ ~ ~
+/summon modelling:brass_carillon ~ ~ ~
+/summon modelling:seraph_lens ~ ~ ~
+/summon modelling:archive_scribe ~ ~ ~
 ```
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other four entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Combat
 

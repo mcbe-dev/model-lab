@@ -1,0 +1,36 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:vesper_arbiter",
+      "geometry": {
+        "default": "geometry.modelling.vesper_arbiter"
+      },
+      "textures": {
+        "default": "textures/entity/vesper_arbiter"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.vesper_arbiter.idle",
+        "walk": "animation.modelling.vesper_arbiter.walk",
+        "weigh": "animation.modelling.vesper_arbiter.weigh",
+        "hit": "animation.modelling.vesper_arbiter.hit",
+        "state": "controller.animation.modelling.vesper_arbiter"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.vesper_arbiter"
+      ],
+      "spawn_egg": {
+        "base_color": "#232d40",
+        "overlay_color": "#f3c66e"
+      }
+    }
+  }
+}

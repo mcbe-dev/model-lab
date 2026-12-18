@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Vesper Arbiter RP",
+    "description": "Meridian Vault • Vesper Arbiter",
+    "uuid": "66a5a522-7eb2-4d48-887e-fe9262343189",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1c6c6135-fe97-491c-818f-6b309878d173",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

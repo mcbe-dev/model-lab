@@ -1,0 +1,77 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.seraph_lens": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "walk": "q.ground_speed > 0.08"
+            },
+            {
+              "ritual": "math.mod(q.life_time, 8) > 6.6"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 37.5;"
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 60;"
+          ]
+        },
+        "ritual": {
+          "animations": [
+            "unseal"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "transitions": [
+            {
+              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 37.5;"
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Seraph Lens RP",
+    "description": "Meridian Vault • Seraph Lens",
+    "uuid": "1ece0108-1a59-413a-8d01-e90d013bdd4b",
+    "version": [
+      1,
+      1,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7c291c35-fe08-4705-8807-cbe47614d366",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -12,13 +12,18 @@ Products in a collection live under its folder. Each product directory contains 
 | [Coffer Crab](brinebound/coffer_crab/) | A six-legged crab carries a lockbox on its back. The lid swings open to reveal a fixed bed of coins and a coral ruby inside. |
 | [Penny Squid](brinebound/penny_squid/) | The smallest courier wears a patinated thimble for a helmet. Its striped arms fan out and tuck under the visor for a jet hop. |
 | [Tide Mine](brinebound/tide_mine/) | A drifting mine watches the channel through a barred lens. Eight copper plungers extend as the central wheel winds up. |
-| [Meridian Vault](meridian_vault/) | Six clockwork custodians guard a celestial archive lit by blue fire. |
+| [Meridian Vault](meridian_vault/) | Eleven clockwork custodians guard a celestial archive lit by blue fire. |
 | [Zenith Keeper](meridian_vault/zenith_keeper/) | An independent astrolabe floats beside the keeper and channels its attacks. |
 | [Solstice Hart](meridian_vault/solstice_hart/) | This stag carries the two branches of the solar calendar. Its antlers dip to trace the shortest day. |
 | [Escapement Crab](meridian_vault/escapement_crab/) | A six-legged mechanic tests worn gear teeth with two hinged pincers. |
 | [Equinox Ray](meridian_vault/equinox_ray/) | A sky ray sweeps dust from the star charts with articulated porcelain fins. Its tail marks true north. |
 | [Vellum Hare](meridian_vault/vellum_hare/) | A walking courier listens for a chime with two long ears and presents a sealed almanac. |
 | [Vigil Cantor](meridian_vault/vigil_cantor/) | A choir of blue flames keeps time in the unlit stacks. The cantor swings two censers beneath a double brass crown. |
+| [Vesper Arbiter](meridian_vault/vesper_arbiter/) | The arbiter weighs a stolen minute against a sunstone. Its suspended pans stay level as the beam tips. |
+| [Aeon Spindle](meridian_vault/aeon_spindle/) | The spindle inverts an ivory hourglass inside a revolving brass gimbal to reclaim the missing minute. |
+| [Brass Carillon](meridian_vault/brass_carillon/) | A walking pipe organ strikes its temple bell with alternating mallets. The ivory pipes rise in a travelling chord. |
+| [Seraph Lens](meridian_vault/seraph_lens/) | Six enamel shutters unfold around a survey lens. Its rotating reticle measures the distance between stars. |
+| [Archive Scribe](meridian_vault/archive_scribe/) | A masked scribe unfolds a brass-bound codex and writes the recovered minute with a floating quill. |
 | [Void Hollow](void_hollow/) | Nine creatures, two juveniles, two bosses and three blocks in a floating garden where a fallen star broke into singing crystals. |
 | [Rift Wyrm](void_hollow/rift_wyrm/) | A horned dragon breathes violet fire and scatters meteors. |
 | [Eclipse Engine](void_hollow/eclipse_engine/) | A mechanical sphere focuses a laser and fires six spiraling charges. |

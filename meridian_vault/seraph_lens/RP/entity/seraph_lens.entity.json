@@ -1,0 +1,43 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:seraph_lens",
+      "geometry": {
+        "default": "geometry.modelling.seraph_lens"
+      },
+      "textures": {
+        "default": "textures/entity/seraph_lens"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.seraph_lens.idle",
+        "walk": "animation.modelling.seraph_lens.walk",
+        "unseal": "animation.modelling.seraph_lens.unseal",
+        "hit": "animation.modelling.seraph_lens.hit",
+        "state": "controller.animation.modelling.seraph_lens"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "initialize": [
+          "v.phase = 0.0;",
+          "v.rate = 37.5;"
+        ],
+        "pre_animation": [
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.seraph_lens"
+      ],
+      "spawn_egg": {
+        "base_color": "#146564",
+        "overlay_color": "#ffde88"
+      }
+    }
+  }
+}

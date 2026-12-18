@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:aeon_spindle",
+      "geometry": {
+        "default": "geometry.modelling.aeon_spindle"
+      },
+      "textures": {
+        "default": "textures/entity/aeon_spindle"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.aeon_spindle.idle",
+        "walk": "animation.modelling.aeon_spindle.walk",
+        "invert": "animation.modelling.aeon_spindle.invert",
+        "hit": "animation.modelling.aeon_spindle.hit",
+        "state": "controller.animation.modelling.aeon_spindle"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "initialize": [
+          "v.phase = 0.0;",
+          "v.rate = 37.5;",
+          "v.flip_time = 1.6;",
+          "v.flip_base = -180.0;"
+        ],
+        "pre_animation": [
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);",
+          "v.flip_time = math.min(1.6, v.flip_time + q.delta_time);",
+          "v.flip_angle = v.flip_base + 112.5 * v.flip_time - 28.64788976 * math.sin(225.0 * v.flip_time);"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.aeon_spindle"
+      ],
+      "spawn_egg": {
+        "base_color": "#e8d7ab",
+        "overlay_color": "#10cdb8"
+      }
+    }
+  }
+}

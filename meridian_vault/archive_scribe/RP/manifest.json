@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Archive Scribe RP",
+    "description": "Meridian Vault • Archive Scribe",
+    "uuid": "93b1beaa-9647-46eb-8434-35c4ef9cff66",
+    "version": [
+      1,
+      1,
+      1
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "56a421fe-0453-44f9-8d47-d392b30757c0",
+      "version": [
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -45,7 +45,7 @@ export function paint(p){
      if(H>4&&y>=H-1-(x*7+Math.floor(x/2)*5)%3)t-=1
      if(m==='wax'&&y<2+(x*3)%5)t=4
     }
-    let pal=symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
+    let pal=m==='script'?'wax':symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
     if(m==='prism'){
      const top=b===0&&a===d
      t=(top?[5,4,4,3]:[3,2,1,0])[y*W+x]
@@ -71,6 +71,11 @@ export function paint(p){
     }
     let hex=ramps[pal][Math.max(0,Math.min(5,t))]
     const bevel=Y<0||x<W/2
+    if(m==='script'&&H===11&&W===9){
+     if(i===0||j===0)hex='b89562'
+     else if(y===2&&i>=2)hex='b74932'
+     else if(y%2===0&&i>=2&&x!==y-1)hex='644835'
+    }
     if(m==='azure'&&W>=7&&H>=7){
      const radius=Math.floor(X)+Math.abs(Y)
      if(i===0||j===0)hex=ramps.ivory[bevel?3:1]

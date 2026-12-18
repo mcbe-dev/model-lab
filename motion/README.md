@@ -8,10 +8,10 @@ Read each row from left to right. The GIF covers 4.8 seconds at 20 frames per se
 | --- | --- | --- |
 | [GitHub Octocat](../github_octocat/) | Walk, run, jump | Both entity variants share an eight-arm wave. |
 | [Moss Mage](../moss_mage/) | Walk, run, jump | Diagonal paw pairs move independently of spell timing. Hit and death complete the reaction set. |
-| [Rift Skitter](../rift_skitter/) | Walk, run, jump | The front and rear legs on one side step with the opposite middle leg. |
-| [Hollow Sentinel](../hollow_sentinel/) | Walk, run | Heavy steps swing opposite the fists. The statue has no jump behavior. |
-| [Gloom Moth](../gloom_moth/) | Fly | Faster wing beats distinguish travel from hovering. |
-| [Void Watcher](../void_watcher/) | Glide | The core leads its four satellites. |
+| [Rift Skitter](../void_hollow/rift_skitter/) | Walk, run, jump | The front and rear legs on one side step with the opposite middle leg. |
+| [Hollow Sentinel](../void_hollow/hollow_sentinel/) | Walk, run | Heavy steps swing opposite the fists. The statue has no jump behavior. |
+| [Gloom Moth](../void_hollow/gloom_moth/) | Fly | Faster wing beats distinguish travel from hovering. |
+| [Void Watcher](../void_hollow/void_watcher/) | Glide | The core leads its four satellites. |
 
 [Tide Lantern](../tide_lantern/) remains a stationary display with separate hand poses. Duskcap, Rift Cluster and Eye Reliquary are blocks.
 
@@ -34,6 +34,24 @@ Octocat and Moss Mage tip over as rigid bodies. The Watcher loses its hovering s
 ![Enlarged pixel atlases](previews/texture.png)
 
 ![Separate icons](previews/icon.png)
+
+## Continuous animation reels
+
+![Void Watcher full reel](../void_hollow/void_watcher/previews/void_watcher-all.gif)
+
+The [reel CLI](reels.mjs) renders every animated product with its own camera and pose sampler. Install dependencies with `npm ci` in each renderer directory. The [Watcher](../void_hollow/void_watcher/) also needs its verified offline particle cache. Run these commands from the repository root after rebuilding model exports.
+
+| Command | Result |
+| --- | --- |
+| `node motion/reels.mjs` | Render all full reels and refresh product galleries. |
+| `node motion/reels.mjs void_watcher` | Run only the selected renderer. Products sharing a renderer rebuild together. |
+| `node motion/reels.mjs --check` | Decode each frame and verify names, segment timing, progress bars, repeat mode, clip coverage and README embeds. |
+
+The [playlist](reel.mjs) takes one full pass through each exported clip at 20 fps. A three-frame pose blend precedes each subsequent action. The final pose holds for six frames before the GIF repeats. These transitions are an offline review sequence. The in-game controllers remain event driven.
+
+The [header](header.mjs) adds space above the camera. The bright name at left identifies the current clip. The muted name at right shows the next clip, wrapping to the first on the last segment. The mint timer and bar include the current segment's blend or hold. The second timer and segmented violet bar show the entire reel. Times are in seconds.
+
+For a new rig, put `render.mjs` in its product directory or collection. Call `renderReel(gifenc, file, clips, sample, draw)` with the output path `previews/<id>-all.gif`, exported clips keyed by short name, a fresh pose for each `sample(key, seconds)` and an RGBA image from `draw(pose, key, seconds)`. Keep camera framing fixed and allow space for projectiles. Support the `--reels-only` renderer flag to skip unrelated stills and individual GIFs. For a focused multi-clip study, use `schedule` with the controller timeline and apply `header` to each frame before encoding.
 
 ## Product galleries
 

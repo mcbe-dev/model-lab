@@ -28,7 +28,7 @@ The top-left corner is (0, 0). For an axis-aligned box of width W, height H and 
 
 Read each visible face at native resolution, then check its silhouette and material at the size of the in-game model. Group highlights along the light-facing edge. Place a dark recess above a short reflected edge on chipped stone. Break long cloth bands with folds and staggered shadows. Keep bone tips light and shade the root where it meets the shell. Preserve quiet areas around eyes and lettering.
 
-The Void Hollow creatures and blocks share the [Watcher palette](void_watcher/palette.mjs). Their [surface patterns](void_hollow/surface.mjs) keep the stone, ivory and violet highlights consistent. Center a stepped diamond on large obsidian panels and keep small joints to a rim and shadow. Give the eye one connected highlight. Compare the front, back and side renders under the same lighting.
+The Void Hollow creatures and blocks share the [Watcher palette](void_hollow/void_watcher/palette.mjs). Their [surface patterns](void_hollow/surface.mjs) keep the stone, ivory and violet highlights consistent. Center a stepped diamond on large obsidian panels and keep small joints to a rim and shadow. Give the eye one connected highlight. Compare the front, back and side renders under the same lighting.
 
 Run `node check-textures.mjs` after installing the dependencies in [GitHub Octocat](github_octocat/). The check flags visible Box UV faces of at least 16 texels painted with a single opaque color. Review the material before editing. Intentional flat surfaces can remain simple. Scattered noise does not establish a material.
 

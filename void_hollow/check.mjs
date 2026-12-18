@@ -16,6 +16,15 @@ function pack(a){
  for(const [k,b] of Object.entries(a))if(k.endsWith('.json'))JSON.parse(Buffer.from(b))
 }
 pack(bundle)
+const watcher=zip('void_watcher/void_watcher.mcaddon')
+pack(watcher)
+for(const [k,b] of Object.entries(watcher)){
+ if(k.includes('manifest')||k.includes('texts/'))continue
+ assert.deepEqual(bundle[k],b,k)
+ assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
+}
+for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,4)
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
@@ -27,7 +36,7 @@ function validateGif(f,duration){
  }
 }
 for(const {id,mob} of products){
- const r='../'+id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
+ const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  pack(a)
  for(const [k,b] of Object.entries(a)){
   assert.deepEqual(fs.readFileSync(r+k),Buffer.from(b))

@@ -21,6 +21,12 @@ Set a neutral background and leave clear space around the extreme pose. Use a th
 
 Save the images in previews/ using a shared stem and descriptive suffixes. Embed the hero first, then a compact grid of six views, a texture and icon row, and the GIF where applicable. Describe the function, dimensions, controls or commands, source path, limitations and verification status. For a texture-only product use the intended surface for the applied preview and label any demonstration fixture.
 
+### Complete motion reel
+
+For every animated entity, render one continuous GIF in addition to the individual clips. Start with the summon clip when available and finish with death. Include every movement, attack, alternate stance, recovery and reaction. Sample the rig with a stable camera and blend poses at transitions. Check the playlist against both the editable project and exported animations, decode the GIF, and verify frame count and timing. Embed the reel and its playback order at the top of the animation gallery. Show fixed poses separately for stationary display products.
+
+Use the [shared reel CLI](../../../motion/README.md) from the repository root. Run `node motion/reels.mjs` to regenerate all reels and refresh the galleries, or append a product name to select one renderer. Run `node motion/reels.mjs --check` and `node check-docs.mjs` before delivery. For new rigs connect the product renderer to `renderReel` in `motion/reel.mjs`. Reserve the space above the model for the current clip name at left, muted next name at right, local and total timers and progress bars. Keep the model in the lower viewport. Reuse `motion/header.mjs` for focused multi-clip studies.
+
 ## Test and report
 
 1. Load both packs in a clean test world. Record game build, platform, graphics mode, experiments and pack order. Check the first content log error after a fresh reload.

@@ -5,6 +5,8 @@ description: Author Bedrock skeletal animation, MoLang expressions, state contro
 
 # Motion and effects
 
+Deliver a full-motion GIF for each animated rig using the [shared reel workflow](../../../motion/README.md). Supply a pose sampler and fixed-camera renderer to `renderReel`. Verify every clip is included with `node motion/reels.mjs --check`. Render the current and next names and both clocks above the viewport. Keep the current model visible below the header throughout the sequence.
+
 Choose a bone when the silhouette moves, a terrain flipbook for a repeating block surface, a render-controller texture array for entity frames, or a particle emitter for independent sparks. A fixed hand pose selected by camera does not need a motion GIF.
 
 ## Animate a joint

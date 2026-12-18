@@ -1,3 +1,5 @@
+import {header,inks,schedule} from '../motion/header.mjs'
+import {renderReel} from '../motion/reel.mjs'
 import {single,clips} from './playback.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
@@ -8,7 +10,8 @@ const bones=read('RP/models/entity/moss_mage.geo.json')['minecraft:geometry'][0]
 const tex=png('RP/textures/entity/moss_mage.png'), icon=png('moss_mage.png')
 fs.mkdirSync('previews',{recursive:true})
 const out=k=>'previews/moss_mage-'+k
-function still(k,im){fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
+const reelsOnly=process.argv.includes('--reels-only')
+function still(k,im){if(reelsOnly)return;fs.writeFileSync(out(k)+'.png',PNG.sync.write(im))}
 function enlarge(src,n){
  const w=n*src.width,im=new PNG({width:w,height:n*src.height})
  for(let y=0;y<n*src.height;y++)for(let x=0;x<w;x++){
@@ -73,23 +76,33 @@ for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',P
 }
 
 still('3d',render(768,768,single('idle',0),.38,.27,44,-3))
-for(const [type,clip] of Object.entries({...clips,defense_cycle:{animation_length:6.8}})){
+function layered(type,t){
+ const pose=single(type,t)
+ if(['walk','run','jump','hit'].includes(type)){
+  const base=single('idle',t)
+  for(const name in pose){
+   for(const channel of ['position','rotation'])pose[name][channel]=pose[name][channel].map((x,i)=>x+base[name][channel][i])
+   pose[name].scale=base[name].scale
+  }
+ }
+ return pose
+}
+renderReel(gifenc,out('all')+'.gif',clips,layered,pose=>render(432,384,pose,.52,.32,62,1))
+if(!reelsOnly)for(const [type,clip] of Object.entries({...clips,defense_cycle:{animation_length:6.8}})){
  const gif=gifenc.GIFEncoder()
  const frames=[]
  for(let f=0;f<Math.round(clip.animation_length*20);f++){
   const cycle=type==='defense_cycle'
   const phase=cycle?['defense','defense_idle','defense_attack','defense_end'][Math.floor(f/40)]:type
-  const pose=single(phase,(cycle?f%40:f)/20)
-  if(['walk','run','jump','hit'].includes(type)){
-   const base=single('idle',f/20)
-   for(const name in pose){
-    for(const channel of ['position','rotation'])pose[name][channel]=pose[name][channel].map((x,i)=>x+base[name][channel][i])
-    pose[name].scale=base[name].scale
-   }
-  }
+  const pose=layered(phase,(cycle?f%40:f)/20)
   frames.push(type.startsWith('defense')?render(448,448,pose,.12,.42,48,-1):type==='attack'?render(480,384,pose,.72,.23,58,4):type==='death'?render(448,448,pose,.38,.24,55,2):render(400,400,pose,.38,.24,46,-3))
  }
+ if(type==='defense_cycle'){
+  const entries=schedule([[0,'defense'],[2,'defense_idle'],[4,'defense_attack'],[6,'defense_end']])
+  frames.forEach((im,f)=>frames[f]=header(im,entries,f,frames.length))
+ }
  const palette=gifenc.quantize(Buffer.concat(frames.filter((_,i)=>i%5===0).map(f=>f.data)),240)
+ if(type==='defense_cycle')palette.push(...inks)
  for(const im of frames)gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  gif.finish()
  fs.writeFileSync(out(type)+'.gif',gif.bytes())

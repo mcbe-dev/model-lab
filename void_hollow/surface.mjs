@@ -1,5 +1,5 @@
-import {fracturePixel} from '../void_watcher/fracture.mjs'
-import {shell,rock,gem,eye,ivory} from '../void_watcher/palette.mjs'
+import {fracturePixel} from './void_watcher/fracture.mjs'
+import {shell,rock,gem,eye,ivory} from './void_watcher/palette.mjs'
 const rgba=hex=>parseInt(hex+'ff',16)
 const stone=rock.map(rgba),light=gem.map(rgba),horn=ivory.map(rgba)
 export function surface(style,side,x,y,w,h){

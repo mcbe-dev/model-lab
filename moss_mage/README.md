@@ -10,6 +10,16 @@ A four-footed woodland monster casts spells through a floating yellow TNT orb. T
 
 ## Animation gallery · 12 clips
 
+### All animations · 17.9 s
+
+![moss_mage full animation reel](previews/moss_mage-all.gif)
+
+idle → walk → run → jump → attack → defense → defense idle → defense attack → defense end → healing → hit → death
+
+The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
 | [Idle](previews/moss_mage-idle.gif) · 2 s · loop | [Walk](previews/moss_mage-walk.gif) · 0.8 s · loop |

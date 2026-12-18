@@ -6,6 +6,16 @@
 
 ## Animation gallery · 8 clips
 
+### All animations · 10.85 s
+
+![github_octocat full animation reel](previews/github_octocat-all.gif)
+
+summon → idle → walk → run → jump → attack → hit → death
+
+The left timer and mint bar follow the current segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
 | [Summon](previews/github_octocat-summon.gif) · 3.4 s · once | [Idle](previews/github_octocat-idle.gif) · 2 s · loop |

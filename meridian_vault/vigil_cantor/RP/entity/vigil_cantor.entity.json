@@ -16,14 +16,15 @@
         "idle": "animation.modelling.vigil_cantor.idle",
         "walk": "animation.modelling.vigil_cantor.walk",
         "chime": "animation.modelling.vigil_cantor.chime",
+        "echo": "animation.modelling.vigil_cantor.echo",
+        "stasis": "animation.modelling.vigil_cantor.stasis",
+        "cross": "animation.modelling.vigil_cantor.cross",
         "hit": "animation.modelling.vigil_cantor.hit",
-        "state": "controller.animation.modelling.vigil_cantor",
-        "fire": "controller.animation.modelling.vigil_cantor.fire"
+        "state": "controller.animation.modelling.vigil_cantor"
       },
       "scripts": {
         "animate": [
-          "state",
-          "fire"
+          "state"
         ],
         "initialize": [
           "v.phase = 0.0;",
@@ -41,8 +42,12 @@
         "overlay_color": "#0cbfc7"
       },
       "particle_effects": {
-        "vault_wick": "modelling:vault_wick",
-        "vault_ember": "modelling:vault_ember"
+        "echo_charge": "modelling:vigil_cantor_echo_charge",
+        "echo_cast": "modelling:vigil_cantor_echo_cast",
+        "stasis_charge": "modelling:vigil_cantor_stasis_charge",
+        "stasis_cast": "modelling:vigil_cantor_stasis_cast",
+        "cross_charge": "modelling:vigil_cantor_cross_charge",
+        "cross_cast": "modelling:vigil_cantor_cross_cast"
       }
     }
   }

@@ -6,8 +6,8 @@
     "uuid": "e0fe797a-1add-4d8f-8152-1d9ed2ec91ea",
     "version": [
       1,
-      0,
-      0
+      1,
+      1
     ],
     "min_engine_version": [
       1,
@@ -21,8 +21,19 @@
       "uuid": "879b8df7-1a4a-4895-8b6f-d585807aecfc",
       "version": [
         1,
-        0,
-        0
+        1,
+        1
+      ]
+    },
+    {
+      "uuid": "9bb98ce8-11ab-4ee2-86dc-ba3a677b4690",
+      "type": "script",
+      "language": "javascript",
+      "entry": "scripts/main.js",
+      "version": [
+        1,
+        1,
+        1
       ]
     }
   ],
@@ -31,9 +42,13 @@
       "uuid": "912f19c0-7eda-4d3d-8379-1677dd42a8b1",
       "version": [
         1,
-        0,
-        0
+        1,
+        1
       ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
     }
   ]
 }

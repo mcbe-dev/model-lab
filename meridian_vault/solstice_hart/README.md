@@ -6,7 +6,7 @@ This stag carries the two branches of the solar calendar. Its antlers dip to tra
 
 [Standalone add-on](solstice_hart.mcaddon) · [Blockbench project](solstice_hart.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:solstice_hart ~ ~ ~`. This passive rig has 7 bones and 59 cubes.
+Enable both packs and run `/summon modelling:solstice_hart ~ ~ ~`. This rig has 7 bones and 59 cubes.
 
 <!-- clips:start -->
 

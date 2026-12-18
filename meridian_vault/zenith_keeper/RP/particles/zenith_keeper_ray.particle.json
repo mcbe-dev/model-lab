@@ -1,0 +1,61 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "modelling:zenith_keeper_ray",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/zenith_keeper_ray"
+      }
+    },
+    "components": {
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 0.45
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 0.45
+      },
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.half_span",
+          2
+        ],
+        "facing_camera_mode": "direction_x",
+        "direction": {
+          "mode": "custom_direction",
+          "custom_direction": [
+            "variable.axis_x",
+            0,
+            "variable.axis_z"
+          ]
+        },
+        "uv": {
+          "texture_width": 864,
+          "texture_height": 96,
+          "flipbook": {
+            "base_UV": [
+              0,
+              0
+            ],
+            "size_UV": [
+              96,
+              96
+            ],
+            "step_UV": [
+              96,
+              0
+            ],
+            "frames_per_second": 20,
+            "max_frame": 9,
+            "loop": false
+          }
+        }
+      }
+    }
+  }
+}

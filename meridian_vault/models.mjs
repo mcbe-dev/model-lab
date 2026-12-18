@@ -23,7 +23,7 @@ function rig(id,story,span,center,width,height,yaw=.44,pitch=.24){
 }
 const sides=[-1,1]
 {
- const [j,b,d]=rig('zenith_keeper','The keeper raises a forked astrolabe to reset the vault clock.',70,27,1.5,3)
+ const [j,b,d]=rig('zenith_keeper','An independent astrolabe floats beside the keeper and channels its attacks.',78,27,1.5,3)
  b('ink',0,26,0,15,16,9)
  b('gold',0,20,0,17,3,10)
  b('bronze',0,30,0,19,5,11)
@@ -61,12 +61,11 @@ const sides=[-1,1]
   d(s*15,16,-6,4)
   for(let i=-1;i<=1;i++)b('ivory',s*15+i*2.4,10+Math.abs(i)*.8,-4,2,5,4,0,15)
  }
- j('staff',15,15,-6,'arm3')
- b('gold',20,15,-4,7,3,3)
- b('bronze',23,22,-4,2,43,2)
- for(const y of [3,12,19,37])b('gold',23,y,-4,4,3,4)
- for(const s of sides)b('ivory',23+s*4,42,-4,3,12,3,-s*24)
- d(23,45,-4,5)
+ j('staff',27,25,-4,null)
+ b('bronze',27,25,-4,2,43,2)
+ for(const y of [3,12,19,37])b('gold',27,y+3,-4,4,3,4)
+ for(const s of sides)b('ivory',27+s*4,45,-4,3,12,3,-s*24)
+ d(27,48,-4,5)
 }
 {
  const [j,b,d]=rig('solstice_hart','This stag carries the two branches of the solar calendar. Its antlers dip to trace the shortest day.',61,22,1.2,1.85,.66,.15)
@@ -76,6 +75,10 @@ const sides=[-1,1]
  b('gold',0,13,2,15,1,10)
  b('bronze',0,21,-10,8,14,8,0,-23)
  b('ivory',0,22,-13,7,13,5,0,-23)
+ for(const s of sides)for(const a of sides){
+  b('ivory',s*5,14,a*8.3,5,8,6)
+  b('gold',s*5,10,a*8.3,4,2,4)
+ }
  j('tail',0,19,10);b('ivory',0,18,13,5,5,7,0,28)
  j('mask',0,26,-12)
  b('ink',0,28,-14,9,8,10)
@@ -100,10 +103,8 @@ const sides=[-1,1]
  }
  for(const s of sides)for(const a of sides){
   const x=s*5,z=a*8.3
-  j('leg'+(s+2)+(a+2),x,16,z)
-  b('ivory',x,14,z,5,8,6)
-  b('bronze',x,7,z,3,8,3)
-  b('gold',x,9,z,4,2,4)
+  j('leg'+(s+2)+(a+2),x,9.5,z)
+  b('bronze',x,6.5,z,3,7,3)
   b('ink',x,2,z-.5,4,4,5)
   b('jade',x,3,z-3,3,1,1)
  }
@@ -140,7 +141,8 @@ const sides=[-1,1]
  const [j,b,d]=rig('equinox_ray','A sky ray sweeps dust from the star charts with articulated porcelain fins. Its tail marks true north.',76,16,1.4,1.3,.57,.52)
  b('ink',0,16,0,14,8,25)
  b('ivory',0,19,-2,16,5,19)
- b('robe',0,22,-1,8,3,16)
+ b('bronze',0,21,-1,10,2,18)
+ b('ivory',0,22,-1,8,2,16)
  b('gold',0,23,0,8,2,8,0,0,45)
  b('jade',0,24,0,5,2,5,0,0,45)
  b('face',0,16,-13,11,7,2)
@@ -149,44 +151,52 @@ const sides=[-1,1]
   b('jade',s*8.5,17,-19,2,2,3)
  }
  for(const s of sides){
-  j('fin'+(s+2),s*7,17,0)
+  // Overlapping chords carry the travelling wave from nose to trailing edge.
   for(let i=0;i<4;i++){
-   const x=s*(10+4*i)
-   b('robe',x,17,i*2,4,3,24-4*i)
-   b('ivory',x,19,i*3-7,4,3,8)
-   b('gold',x,19,i*3-11,4,3,2)
-   b('jade',x,18,10,3,2,2)
+   const x=s*(10+4*i),front=-12+i*3,back=12-i,depth=back-front
+   j('fin'+(s+2)+'_'+i,s*(8+4*i),17,(front+back)/2,i?'fin'+(s+2)+'_'+(i-1):'heart')
+   b('ink',x,16,(front+back)/2,4,3,depth)
+   b('ivory',x,18,(front+back)/2,4,2,depth)
+   b('gold',x,18,front,4,3,2)
+   b(i%2?'gold':'bronze',x,18.8,back-2,4,1,2)
+   b('jade',x,19,front+4,2,1,2,0,0,45)
   }
-  j('tip'+(s+2),s*24,17,5,'fin'+(s+2))
+  j('tip'+(s+2),s*24,17,5,'fin'+(s+2)+'_3')
   b('bronze',s*27,17,6,8,3,6,0,0,-s*22)
-  b('jade',s*31,17,8,5,2,3,0,0,-s*22)
+  b('ivory',s*27,18.5,6,7,1,5,0,0,-s*22)
+  b('gold',s*31,17,8,4,2,3,0,0,-s*22)
  }
  j('tail',0,16,11)
- b('gold',0,16,17,4,4,11)
- b('ink',0,16,25,2,2,10)
+ b('gold',0,16,15,4,4,8)
+ j('tail_mid',0,16,18,'tail')
+ b('bronze',0,16,21,3,3,7)
+ j('tail_end',0,16,24,'tail_mid')
+ b('gold',0,16,27,2,2,7)
  b('jade',0,16,30,5,2,5,0,0,45)
 }
 {
- const [j,b,d]=rig('vellum_hare','A hovering courier listens for a chime with two long ears and presents a sealed almanac.',41,16,1,1.6,.53,.21)
+ const [j,b,d]=rig('vellum_hare','A walking courier listens for a chime with two long ears and presents a sealed almanac.',41,16,1,1.6,.53,.21)
  b('robe',0,10,0,10,10,8)
  b('gold',0,7,0,11,2,9)
  b('ivory',0,11,5,13,6,5)
  for(const s of sides){
   b('bronze',s*6,11,5,2,7,6)
-  b('ink',s*3,4,0,4,5,4)
-  b('gold',s*3,2,-1.2,4,2,6)
+ }
+ for(const s of sides){
+  j('foot'+(s+2),s*3,6,0)
+  b('ink',s*3,4,0,4,6,4)
+  b('gold',s*3,1,-1,4,2,6)
  }
  j('mask',0,15,0)
  b('ivory',0,19,0,15,11,12)
  b('bronze',0,18,-6,13,9,2)
  b('face',0,18,-7,11,7,2)
  b('gold',0,23,-6,13,2,3)
- d(0,24,-7,3)
+ b('jade',0,24,-7.6,2,2,1,45)
  for(const s of sides){
   j('ear'+(s+2),s*4,23,0,'mask')
   b('ivory',s*6,28,0,4,11,4,-s*20)
   b('robe',s*6,28,-2,2,8,1,-s*20)
-  b('jade',s*7,31,-2.5,2,2,1,45)
  }
  j('parcel',0,12,0)
  for(const s of sides)b('bronze',s*6,10,-4,3,4,8),b('ivory',s*6,10,-8.3,3,4,3)
@@ -235,11 +245,10 @@ const sides=[-1,1]
  }
 }
 for(const p of products){
- p.grounded=/hart|crab/.test(p.id)
+ p.grounded=/hart|crab|hare/.test(p.id)
  p.action=({zenith_keeper:'calibrate',solstice_hart:'bow',escapement_crab:'pinch',equinox_ray:'bank',vellum_hare:'present',vigil_cantor:'chime'})[p.id]
  for(const bone of p.bones)for(const c of bone.cubes){
   if(p.id==='solstice_hart'&&c.paint==='robe'&&c.size[0]===14)c.paint='vermillion'
-  if(p.id==='equinox_ray'&&c.paint==='ivory')c.paint=c.origin[0]<0?'azure':'ochre'
   if(p.id==='vellum_hare'&&bone.name==='parcel'&&c.paint==='robe')c.paint='vermillion'
   if(p.id==='zenith_keeper'&&c.paint==='ivory'&&c.size[0]===9)c.paint='azure'
  }

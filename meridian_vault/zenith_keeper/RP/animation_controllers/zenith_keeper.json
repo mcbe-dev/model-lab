@@ -11,6 +11,15 @@
           "blend_transition": 0.15,
           "transitions": [
             {
+              "lance": "q.property('modelling:cast') == 1"
+            },
+            {
+              "pulse": "q.property('modelling:cast') == 2"
+            },
+            {
+              "trident": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -31,6 +40,15 @@
           "blend_transition": 0.15,
           "transitions": [
             {
+              "lance": "q.property('modelling:cast') == 1"
+            },
+            {
+              "pulse": "q.property('modelling:cast') == 2"
+            },
+            {
+              "trident": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -48,6 +66,15 @@
           "blend_transition": 0.1,
           "transitions": [
             {
+              "lance": "q.property('modelling:cast') == 1"
+            },
+            {
+              "pulse": "q.property('modelling:cast') == 2"
+            },
+            {
+              "trident": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -64,11 +91,62 @@
           ],
           "transitions": [
             {
+              "lance": "q.property('modelling:cast') == 1"
+            },
+            {
+              "pulse": "q.property('modelling:cast') == 2"
+            },
+            {
+              "trident": "q.property('modelling:cast') == 3"
+            },
+            {
               "idle": "q.all_animations_finished && q.hurt_time <= 0"
             }
           ],
           "on_entry": [
             "v.rate = 37.5;"
+          ]
+        },
+        "lance": {
+          "animations": [
+            "lance"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('modelling:cast') == 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
+          ]
+        },
+        "pulse": {
+          "animations": [
+            "pulse"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('modelling:cast') == 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
+          ]
+        },
+        "trident": {
+          "animations": [
+            "trident"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('modelling:cast') == 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
           ]
         }
       }

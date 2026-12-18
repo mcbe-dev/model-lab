@@ -1,24 +1,51 @@
 # Zenith Keeper
 
-The keeper raises a forked astrolabe to reset the vault clock.
+An independent astrolabe floats beside the keeper and channels its attacks.
 
 ![Zenith Keeper 3d](previews/zenith_keeper-3d.png)
 
 [Standalone add-on](zenith_keeper.mcaddon) · [Blockbench project](zenith_keeper.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:zenith_keeper ~ ~ ~`. This passive rig has 6 bones and 97 cubes.
+Enable both packs and run `/summon modelling:zenith_keeper ~ ~ ~`. This rig has 6 bones and 96 cubes.
 
 The **orrery** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
 
+## Attacks
+
+The astrolabe floats independently of both arms. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.
+
+| Skill | Impact times | Damage per hit | Pattern |
+| --- | --- | --- | --- |
+| lance | 1.1 s | 7 | A straight beam strikes a lane up to ten blocks away. |
+| pulse | 0.9 s | 5 | A staff slam hits a three-block circle around the keeper. |
+| trident | 1.2 s | 5 | Three rays diverge at 28 degrees. Overlapping lanes hit once. |
+
+[Server logic](BP/scripts/runtime.js) · [Attack areas](BP/scripts/spells.js)
+
+Individual attack GIFs use a wider view with a sample target four blocks ahead. The full reel keeps a close view of the caster. A single animated ribbon follows each beam. The keeper fires from its chest gem. The ground stays clear during the windup.
+
+## PixelFX attack textures
+
+The previews below play at 20 fps. Each charge stretches to match its attack windup.
+
+| Sheet | Animation |
+| --- | --- |
+| [ray](RP/textures/particle/zenith_keeper_ray.png) | ![ray](previews/zenith_keeper-fx-ray.gif) |
+| [fork](RP/textures/particle/zenith_keeper_fork.png) | ![fork](previews/zenith_keeper-fx-fork.gif) |
+| [lance](RP/textures/particle/zenith_keeper_lance.png) | ![lance](previews/zenith_keeper-fx-lance.gif) |
+| [focus](RP/textures/particle/zenith_keeper_focus.png) | ![focus](previews/zenith_keeper-fx-focus.gif) |
+| [pulse](RP/textures/particle/zenith_keeper_pulse.png) | ![pulse](previews/zenith_keeper-fx-pulse.gif) |
+| [trident](RP/textures/particle/zenith_keeper_trident.png) | ![trident](previews/zenith_keeper-fx-trident.gif) |
+
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 7 clips
 
-### All animations · 18.35 s
+### All animations · 24.4 s
 
 ![zenith_keeper full animation reel](previews/zenith_keeper-all.gif)
 
-idle → walk → calibrate → hit
+idle → walk → calibrate → lance → pulse → trident → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -30,9 +57,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![zenith_keeper idle](previews/zenith_keeper-idle.gif) | ![zenith_keeper walk](previews/zenith_keeper-walk.gif) |
 
-| [Calibrate](previews/zenith_keeper-calibrate.gif) · 1.6 s · once | [Hit](previews/zenith_keeper-hit.gif) · 0.4 s · once |
+| [Calibrate](previews/zenith_keeper-calibrate.gif) · 1.6 s · once | [Lance](previews/zenith_keeper-lance.gif) · 1.9 s · once |
 |:---:|:---:|
-| ![zenith_keeper calibrate](previews/zenith_keeper-calibrate.gif) | ![zenith_keeper hit](previews/zenith_keeper-hit.gif) |
+| ![zenith_keeper calibrate](previews/zenith_keeper-calibrate.gif) | ![zenith_keeper lance](previews/zenith_keeper-lance.gif) |
+
+| [Pulse](previews/zenith_keeper-pulse.gif) · 1.7 s · once | [Trident](previews/zenith_keeper-trident.gif) · 2 s · once |
+|:---:|:---:|
+| ![zenith_keeper pulse](previews/zenith_keeper-pulse.gif) | ![zenith_keeper trident](previews/zenith_keeper-trident.gif) |
+
+[Hit](previews/zenith_keeper-hit.gif) · 0.4 s · once
+
+![zenith_keeper hit](previews/zenith_keeper-hit.gif)
 
 <!-- clips:end -->
 

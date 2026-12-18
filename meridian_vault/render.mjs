@@ -1,3 +1,6 @@
+import {spells,emitSpell,shapes} from './spells.mjs'
+import {effects} from './combat.mjs'
+import {hover} from './motion.mjs'
 import {rotors,angle,rate} from './rotor.mjs'
 import {flames} from './fire.mjs'
 import {paint} from './paint.mjs'
@@ -28,13 +31,36 @@ for(const p of products){
  p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
  p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
- if(id==='vigil_cantor')p.fire=['wick','ember'].map(k=>png(dir+'RP/textures/particle/vault_'+k+'.png'))
+ if(spells[id]){
+  p.fx={};p.sheets={}
+  for(const [alias,{art}] of Object.entries(effects(id))){
+   const fx=read(dir+'RP/particles/'+id+'_'+alias+'.particle.json').particle_effect
+   const tex=p.sheets[art]??=png(dir+'RP/'+fx.description.basic_render_parameters.texture+'.png')
+   const {size,uv}=fx.components['minecraft:particle_appearance_billboard']
+   p.fx[alias]={tex,size:32*size[0],height:32*size[1],fps:uv.flipbook.frames_per_second}
+  }
+ }
+ if(id==='vigil_cantor'){
+  const atlas=pngFromModel(p)
+  p.fire=flames.slice(0,2).map(({alias})=>{
+   const im=new PNG({width:288,height:24})
+   for(let i=0;i<12;i++){
+    const {uv:[u,v],uv_size:[,dy]}=p.bones.find(b=>b.name===alias+'_frame_'+i).cubes[0].uv.north
+    for(let y=0;y<24;y++)PNG.bitblt(atlas,im,u,dy<0?v-y-1:v+y,24,1,i*24,y)
+   }
+   return im
+  })
+  p.bones=p.bones.filter(b=>!b.name.includes('_frame_'))
+ }
  p.out=dir+'previews/'+id+'-'
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
 function pose(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
+  if(track?.relative_to)return [b.name,{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}]
+  if(b.name==='staff'&&track&&!spells[p.id].some(s=>s.key===clip))
+   return [b.name,{...hover(clip==='idle'?t*3/3.2:t),scale:[1,1,1]}]
   return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
  }))
  if(rotors[p.id]&&clip){
@@ -124,16 +150,48 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   }
  }
   }
-  if(p.fire)for(const {bone,alias,size} of flames){
-   const point=bones.find(b=>b.name===bone).locators[alias]
-   const [cx,cy,z]=project(world(transforms[bone](point)))
-   const side=scale*factor*size,tex=p.fire[alias==='wick'?0:1]
-   const frame=Math.floor(t*10+1e-6)%12
-   for(let y=Math.max(0,Math.floor(cy-side/2));y<Math.min(h,cy+side/2);y++)
-    for(let x=Math.max(0,Math.floor(cx-side/2));x<Math.min(w,cx+side/2);x++){
-     const u=Math.floor(12+24*(x+.5-cx)/side),v=Math.floor(12+24*(y+.5-cy)/side)
-     if(u<0||v<0||u>=24||v>=24||zbuf[y*w+x]>z)continue
-     const pixel=tex.data.readUInt32BE(4*(v*tex.width+24*frame+u))
+  const sprites=p.fire?flames.map((f,i)=>({...f,point:transforms[f.bone](bones.find(b=>b.name===f.alias).pivot),lift:f.point[1]-bones.find(b=>b.name===f.alias).pivot[1],tex:p.fire[i?1:0],frame:Math.floor(t*10+1e-6)%12})):[]
+  const spell=spells[p.id]?.find(s=>s.key===clip)
+  if(spell){
+   function add(effect,age,origin){
+    const {tex,size,height,fps}=p.fx[effect]
+    const frame=Math.floor(age*fps+1e-6)
+    if(frame>=0&&frame<tex.width/tex.height){
+     const sprite={frame,tex,size,height,...origin}
+     if(!Number.isFinite(sprite.size))throw Error('Missing span for '+effect)
+     sprites.push(sprite)
+    }
+   }
+   for(const [time,events] of Object.entries(p.clips[clip].particle_effects)){
+    for(const {effect,locator} of events){
+     const bone=bones.find(b=>b.locators?.[locator]).name
+     add(effect,t-Number(time),{bone,alias:locator})
+    }
+   }
+   const zones=shapes(clip,4)
+   for(let tick=0;tick<=Math.round(t*20);tick++)
+    emitSpell(spell,zones,tick,(effect,x,z,y,dx,dz,half)=>add(effect,t-tick/20,{dx,dz,...half?{size:32*half}:{},point:[16*x,16*y,-16*z]}))
+  }
+  for(const sprite of sprites){
+   const {bone,alias,point}=sprite
+   sprite.center=project(world(point??transforms[bone](bones.find(b=>b.name===bone).locators[alias])))
+   if(sprite.lift)sprite.center[1]-=sprite.lift*factor*scale
+  }
+  for(const {center:[cx,cy,z],size,tex,frame,dx,dz,height} of sprites.sort((a,b)=>a.center[2]-b.center[2])){
+   const tile=tex.height
+   const side=scale*factor*size
+   const axis=dx===undefined?null:[dx,0,-dz]
+   const sx=axis?side*dot(axis,right):side,sy=axis?-side*dot(axis,up):0
+   const rise=axis?height*scale*factor*cos(pitch):side
+   if(Math.abs(sx)<.01)continue
+   const bound=(Math.abs(sy)+rise)/2
+   for(let y=Math.max(0,Math.floor(cy-bound));y<Math.min(h,cy+bound);y++)
+    for(let x=Math.max(0,Math.floor(cx-Math.abs(sx)/2));x<Math.min(w,cx+Math.abs(sx)/2);x++){
+     const a=(x+.5-cx)/sx,b=(y+.5-cy-a*sy)/rise
+     const u=Math.floor(tile*(.5+a)),v=Math.floor(tile*(.5+b))
+     const depth=axis?z+size*a*dot(axis,view)-height*b*sin(pitch):z
+     if(u<0||v<0||u>=tile||v>=tile||zbuf[y*w+x]>depth)continue
+     const pixel=tex.data.readUInt32BE(4*(v*tex.width+tile*frame+u))
      if(pixel&255)buf.writeUInt32BE(pixel,4*(y*w+x))
     }
   }
@@ -153,6 +211,7 @@ const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top
 const reelsOnly=process.argv.includes('--reels-only')
 for(const p of products){
  const {yaw,pitch}=p
+ if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
  if(process.argv.includes('--rotors')&&!rotors[p.id])continue
  if(reelsOnly||process.argv.includes('--scene'))continue
@@ -178,9 +237,25 @@ function animateGif(file,count,get){
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
 if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(const p of products){
+ if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
  if(process.argv.includes('--rotors')&&!rotors[p.id])continue
+ if(!reelsOnly&&p.fx)for(const [art,tex] of Object.entries(p.sheets)){
+  const n=tex.height
+  animateGif(p.out+'fx-'+art,tex.width/n,t=>{
+   const frame=new PNG({width:n,height:n})
+   PNG.bitblt(tex,frame,n*Math.round(t*20),0,n,n,0,0)
+   return enlarge(frame,Math.floor(192/n))
+  })
+ }
  const draw=(key,t,rig)=>render(rig,352,p.yaw,p.pitch,key,t,'hero',1.13)
+ function focused(key,t){
+  if(!spells[p.id]?.some(s=>s.key===key))return draw(key,t,p)
+  const span={pulse:118,lance:155,trident:253,cross:185,stasis:122,echo:105}[key]
+  const c=camera(432,432,key==='trident'?.69:.48,.52,span,14)
+  c.place(p,key,t,[0,0,key==='pulse'?0:span*.29])
+  return c.im
+ }
  let phase=0
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
   (reelPose,key,t,index)=>{
@@ -189,10 +264,16 @@ if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(cons
     reelPose[rotor.bone].rotation=angle(rotor,phase)
     phase=(phase+rate(key)/20)%360
    }
+   if(index!==undefined&&reelPose.staff&&!spells[p.id].some(s=>s.key===key)){
+    const weight=key==='hit'?Math.min(1,t/.15):1
+    const h=hover(index/20)
+    for(const channel of ['position','rotation'])
+     reelPose.staff[channel]=h[channel].map((v,i)=>v*weight+reelPose.staff[channel][i]*(1-weight))
+   }
    return draw(key,t,{...p,reelPose})
   })
  if(!reelsOnly)for(const [key,clip] of Object.entries(p.clips))
-  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>draw(key,t,p))
+  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>focused(key,t))
 }
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

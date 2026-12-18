@@ -2,10 +2,10 @@
   "format_version": "1.10.0",
   "particle_effect": {
     "description": {
-      "identifier": "modelling:vault_wick",
+      "identifier": "modelling:vigil_cantor_cross_charge",
       "basic_render_parameters": {
         "material": "particles_alpha",
-        "texture": "textures/particle/vault_wick"
+        "texture": "textures/particle/vigil_cantor_orbit"
       }
     },
     "components": {
@@ -13,7 +13,7 @@
         "position": true,
         "rotation": true
       },
-      "minecraft:emitter_lifetime_looping": {
+      "minecraft:emitter_lifetime_once": {
         "active_time": 1.2
       },
       "minecraft:emitter_rate_instant": {
@@ -26,29 +26,29 @@
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          0.46875,
-          0.46875
+          0.51,
+          0.51
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 288,
-          "texture_height": 24,
+          "texture_width": 576,
+          "texture_height": 48,
           "flipbook": {
             "base_UV": [
               0,
               0
             ],
             "size_UV": [
-              24,
-              24
+              48,
+              48
             ],
             "step_UV": [
-              24,
+              48,
               0
             ],
             "frames_per_second": 10,
             "max_frame": 12,
-            "loop": true
+            "loop": false
           }
         }
       }

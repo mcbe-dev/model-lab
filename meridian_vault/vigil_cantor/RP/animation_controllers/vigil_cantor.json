@@ -11,6 +11,15 @@
           "blend_transition": 0.15,
           "transitions": [
             {
+              "echo": "q.property('modelling:cast') == 1"
+            },
+            {
+              "stasis": "q.property('modelling:cast') == 2"
+            },
+            {
+              "cross": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -31,6 +40,15 @@
           "blend_transition": 0.15,
           "transitions": [
             {
+              "echo": "q.property('modelling:cast') == 1"
+            },
+            {
+              "stasis": "q.property('modelling:cast') == 2"
+            },
+            {
+              "cross": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -48,6 +66,15 @@
           "blend_transition": 0.1,
           "transitions": [
             {
+              "echo": "q.property('modelling:cast') == 1"
+            },
+            {
+              "stasis": "q.property('modelling:cast') == 2"
+            },
+            {
+              "cross": "q.property('modelling:cast') == 3"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -64,35 +91,62 @@
           ],
           "transitions": [
             {
+              "echo": "q.property('modelling:cast') == 1"
+            },
+            {
+              "stasis": "q.property('modelling:cast') == 2"
+            },
+            {
+              "cross": "q.property('modelling:cast') == 3"
+            },
+            {
               "idle": "q.all_animations_finished && q.hurt_time <= 0"
             }
           ],
           "on_entry": [
             "v.rate = 37.5;"
           ]
-        }
-      }
-    },
-    "controller.animation.modelling.vigil_cantor.fire": {
-      "initial_state": "burning",
-      "states": {
-        "burning": {
-          "particle_effects": [
+        },
+        "echo": {
+          "animations": [
+            "echo"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
             {
-              "effect": "vault_wick",
-              "locator": "wick",
-              "bind_to_actor": true
-            },
-            {
-              "effect": "vault_ember",
-              "locator": "left_ember",
-              "bind_to_actor": true
-            },
-            {
-              "effect": "vault_ember",
-              "locator": "right_ember",
-              "bind_to_actor": true
+              "idle": "q.property('modelling:cast') == 0"
             }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
+          ]
+        },
+        "stasis": {
+          "animations": [
+            "stasis"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('modelling:cast') == 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
+          ]
+        },
+        "cross": {
+          "animations": [
+            "cross"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "idle": "q.property('modelling:cast') == 0"
+            }
+          ],
+          "on_entry": [
+            "v.rate = 75;"
           ]
         }
       }

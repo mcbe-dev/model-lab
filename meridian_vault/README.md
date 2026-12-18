@@ -28,14 +28,20 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:vigil_cantor ~ ~ ~
 ```
 
-These are passive wandering entities. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other four entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+
+## Combat
+
+Both guardians require the bundled behavior script using @minecraft/server 2.0.0. Watch the staff or censers charge before each strike. Move outside the attack area or break line of sight before impact. The casters lock their aim during a spell and wait at least two seconds after recovery. They do not damage blocks.
 
 ## Particle artwork
 
-[PixelFX](https://github.com/patch-gg/pixelfx) revision 5294518ce7c72e48b6100a744596e0acf57f2826 provides fire/spirit-flame under the [MIT license](PIXELFX-LICENSE.txt). The [optional baker](bake-fire.mjs) samples 12 of 90 frames, crops 72 pixels square at (4, 26), and reduces the art to a turquoise 24 px flipbook at 10 fps. The embers use the same frames upside down. Run it with a sibling PixelFX checkout. Normal builds read the [baked sheet](spirit_flame.png).
+[PixelFX](https://github.com/patch-gg/pixelfx) revision 5294518ce7c72e48b6100a744596e0acf57f2826 provides fire/spirit-flame under the [MIT license](PIXELFX-LICENSE.txt). The [optional baker](bake-fire.mjs) samples 12 of 90 frames, crops 72 pixels square at (4, 26), and reduces the art to a turquoise 24 px flipbook at 10 fps. The embers use the same frames upside down. Normal builds read the [baked sheet](spirit_flame.png).
+
+The [combat baker](bake-combat.mjs) samples transparent PixelFX frames for six impacts, two charges and two directional beams. Run `node bake-combat.mjs` with a sibling PixelFX checkout before rebuilding to regenerate the checked-in sheets. The staff gathers light and the censers draw runes until the first impact. Each hit plays a brief flare at the casting sockets. The clock at the target persists across all three pulses.
 
 ## Source and checks
 
 Run `npm ci`, `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 
-Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. Live gameplay, material brightness and collision behavior remain unverified.
+Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. The server tests simulate target acquisition, damage timing, cooldowns, dodges and cover. Live gameplay, material brightness and collision behavior remain unverified.

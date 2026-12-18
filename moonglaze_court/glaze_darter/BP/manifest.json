@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Darter BP",
+    "description": "Moonglaze Court • Glaze Darter",
+    "uuid": "6dff21b7-3ef8-46d0-83b5-a9d6f4276531",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b6bff2fd-d511-4aee-801c-f0571ae75e73",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "23256aa5-aa19-4fb0-8c25-fb7175238ae2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

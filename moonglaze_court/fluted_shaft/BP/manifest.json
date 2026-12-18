@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fluted Shaft BP",
+    "description": "Moonglaze Court • Fluted Shaft",
+    "uuid": "3b579815-5b20-4f45-834b-1ae5d67ae82c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f5e2ccc2-7529-4157-8c7b-50336b12ba6f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "edb8ac77-80f4-467b-87f4-bf446d968e3d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

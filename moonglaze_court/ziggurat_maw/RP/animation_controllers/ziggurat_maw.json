@@ -1,0 +1,135 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.ziggurat_maw": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "bite": "q.property('modelling:action') == 1"
+            },
+            {
+              "sweep": "q.property('modelling:action') == 2"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "walk": "q.ground_speed > 0.08"
+            },
+            {
+              "bloom": "math.mod(q.life_time, 12) > 11.8"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "bite": "q.property('modelling:action') == 1"
+            },
+            {
+              "sweep": "q.property('modelling:action') == 2"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "bloom": {
+          "animations": [
+            "bloom"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "bite": "q.property('modelling:action') == 1"
+            },
+            {
+              "sweep": "q.property('modelling:action') == 2"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "bite": {
+          "animations": [
+            "bite"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "sweep": {
+          "animations": [
+            "sweep"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "bite": "q.property('modelling:action') == 1"
+            },
+            {
+              "sweep": "q.property('modelling:action') == 2"
+            },
+            {
+              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

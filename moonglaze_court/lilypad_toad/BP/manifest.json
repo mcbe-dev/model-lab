@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lilypad Toad BP",
+    "description": "Moonglaze Court • Lilypad Toad",
+    "uuid": "9749cc9b-f85c-4241-8985-47c0b4a45ea7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e205dccb-148a-4556-8279-f2a69ad92654",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4ef1e6b2-8123-408d-8c5e-669ec694fc84",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

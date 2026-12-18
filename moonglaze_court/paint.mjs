@@ -1,0 +1,278 @@
+import {PNG} from 'pngjs'
+import {flower, emblem} from './motifs.mjs'
+
+const ramp = hexes => hexes.split(' ')
+export const ramps = {
+ marble: ramp('6c5f74 8d7f8c a99a9f c2b3b3 d6c8c2 e6d8cc f3e7da fffaf0'),
+ cobalt: ramp('101a54 18246c 222e84 2a3a9c 3649b6 4a62d8'),
+ petal: ramp('14225e 1c3688 2c4cc0 4468ee 6c90fc 94b4fe b4d4fe d0ecff ecfcff'),
+ glow: ramp('1aa4e8 3cccf8 74ecfe a8f8ff dcfeff ffffff'),
+ leaf: ramp('1c3a2e 2a5436 3f7040 5c8e4a 80ac58 a4c870'),
+ vine: ramp('12306c 1d4892 2c66bc 4a8ce0'),
+ flame: ramp('c8805c eeb684 fcdca8 fff2cc ffffff'),
+ pool: ramp('163a78 1e4c90 2c66a8 5a9cd0'),
+ maw: ramp('0a1038 121a4c 1c2660')
+}
+
+const motif = (x, y, W, H, margin) => flower(W, H, margin)(x, y)
+const porcelain = height => ramps.marble[height > .6 ? 7 : height > .3 ? 6 : 5]
+
+function cluster(x, y, W, H, seed = 0) {
+ const row = Math.floor((y + seed) / 2)
+ const n = Math.sin((Math.floor((x + row % 2) / 2) * 12.9 + row * 78.2 + W * 3.7 + H * 1.9 + seed)) * 43758.5453
+ return n - Math.floor(n)
+}
+const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(n)))
+
+function stone(f, lift = 0) {
+ const {x, y, W, H, side} = f
+ const n = cluster(x, y, W, H, side)
+ let tone = 5 + lift + (n > .78 ? 1 : n < .22 ? -1 : 0)
+ if (side < 4) {
+  if (y === 0) tone = 6 + lift + (n > .5 ? 1 : 0)
+  else if (y === H - 1 && H > 2) tone = 3 + lift
+  else if (H > 8 && y > H * .7) tone -= n > .45 ? 1 : 0
+  if ((x === 0 || x === W - 1) && W > 3 && y > 0) tone -= 1
+ }
+ if (side === 5) tone -= 2
+ if (side === 4 && (x === 0 || y === H - 1) && W > 3) tone = 7
+ return ramps.marble[clamp(tone, 7)]
+}
+function glaze(f) {
+ const {x, y, W, H, side} = f
+ const n = cluster(x, y, W, H, side + 5)
+ let tone = 2 + (n > .72 ? 1 : n < .25 ? -1 : 0)
+ if (side < 4 && y === 0 || side === 4 && (y === H - 1 || x === 0)) tone = n > .4 ? 5 : 4
+ else if (side < 4 && y === H - 1 && H > 2) tone = 0
+ if (side === 5) tone = n > .5 ? 1 : 0
+ return ramps.cobalt[clamp(tone, 5)]
+}
+const broad = ({W, H}) => W >= 7 && H >= 6
+function panel(f, border) {
+ const {x, y, W, H} = f
+ const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
+ if (edge < border) return stone(f, 1)
+ const height = motif(x, y, W, H, border + 1)
+ if (height) return porcelain(height)
+ if (edge === border) return ramps.cobalt[0]
+ return glaze({...f, side: 1, y: Math.max(1, Math.min(H - 2, y))})
+}
+
+const styles = {
+ marble: f => stone(f),
+ ivory: f => stone(f, 1),
+ glaze,
+ maw: f => ramps.maw[clamp(cluster(f.x, f.y, f.W, f.H) * 2, 2)],
+ vine: f => ramps.vine[clamp((f.side === 4 || f.y === 0 ? 3 : 1) + cluster(f.x, f.y, f.W, f.H) * 1.4 - .4, 3)],
+ crest: f => broad(f) ? panel(f, f.W >= 17 && f.H >= 17 ? 2 : 1) : stone(f, 1),
+ cuff(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return glaze(f)
+  if (H < 5) return y === 0 ? stone(f, 1) : glaze(f)
+  if (y === 1 || y === H - 1) return ramps.marble[x % 5 === 2 ? 5 : 6]
+  const height = motif(x, y - 1, W, H - 1, 1)
+  return height ? porcelain(height) : glaze(f)
+ },
+ stamp(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4 && motif(x, y, W, H, 1)) return ramps.cobalt[y < H / 2 ? 3 : 2]
+  return stone(f)
+ },
+ drape(f) {
+  const {x, y, W, H, side} = f
+  if (W < 5 || H < 5) return side < 4 ? stone(f, 1) : glaze(f)
+  if (side > 3) return x % 6 === 2 || y % 6 === 2 ? ramps.marble[6] : glaze(f)
+  const edge = Math.min(x, W - 1 - x)
+  if (edge === 1 || y === 1 || y === H - 2 || y === 4) return ramps.marble[edge === 1 && y % 4 === 0 ? 5 : 6]
+  const height = y > 5 && motif(x, y - 6, W, H - 9, 2)
+  if (height) return porcelain(height)
+  if (y === 2 || y === 3) return (x + y) % 4 < 2 ? ramps.cobalt[4] : ramps.cobalt[1]
+  return glaze(f)
+ },
+ stole(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return glaze(f)
+  const edge = Math.min(x, W - 1 - x)
+  if (edge === 0) return ramps.marble[y % 5 === 4 ? 5 : 6]
+  if (y === H - 1 || y === H - 3) return ramps.marble[6]
+  for (const top of [3, 10, 16]) if (emblem[y - top]?.[x - 1] === '#') return ramps.marble[y - top < 2 ? 7 : 6]
+  if (edge === 3 && [1, 8, 14].includes(y)) return ramps.cobalt[5]
+  return glaze(f)
+ },
+ step(f) {
+  const {x, y, W, side} = f
+  if (side > 3) return stone(f, side === 4 ? 0 : -1)
+  if (y === 0) return stone(f, 1)
+  const key = (Math.abs(x + .5 - W / 2) + 2) % 8
+  if (y < 3 && key < 2) return ramps.marble[y === 1 ? 7 : 5]
+  return glaze(f)
+ },
+ banded: f => f.side > 3 || f.y % 6 < 3 ? stone(f, 1) : glaze({...f, y: f.y % 6 - 2}),
+ fin(f) {
+  const {x, y, W, H, side} = f
+  if (W < 4 || H < 4) return stone(f, 1)
+  if (Math.min(x, y, W - 1 - x, H - 1 - y) === 0) return stone(f, 1)
+  return (x + y + side) % 4 === 0 ? ramps.petal[4] : glaze(f)
+ },
+ pane(f) {
+  const {x, y, W, H} = f
+  if (W === 1 || H === 1) return ramps.petal[5 + (x + y) % 2]
+  if (Math.min(x, y, W - 1 - x, H - 1 - y) === 0) return ramps.petal[(x + y) % 3 ? 7 : 6]
+  if (Math.floor(H / 2) === y) return ramps.petal[3]
+  return ramps.petal[(Math.floor(x / 2) + y) % 2 ? 4 : cluster(x, y, W, H) > .5 ? 8 : 6]
+ },
+ helm(f) {
+  if (f.side > 3) return stone(f)
+  return Math.abs(f.x + .5 - f.W / 2) % 5 < 2 ? glaze(f) : stone(f)
+ },
+ visage(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return ramps.maw[(x + y) % 2]
+  const eye = Math.abs(x + .5 - W / 2)
+  if (eye > 1 && eye < 3 && y >= 3 && y <= 6) return ramps.glow[y === 3 ? 2 : y === 6 ? 1 : eye < 2 ? 4 : 3]
+  return ramps.maw[y === 0 || y === H - 1 || x === 0 || x === W - 1 ? 2 : (x * 3 + y) % 5 === 0 ? 1 : 0]
+ },
+ eye(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3 || W < 3 || H < 3) return glaze(f)
+  const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
+  if (edge === 0) return ramps.cobalt[y === 0 ? 2 : 0]
+  if (x + y <= 3 && (W < 5 || x + y <= 2)) return ramps.glow[5]
+  return ramps.glow[y >= H - 2 ? 1 : 3]
+ },
+ lamp(f) {
+  if (f.side > 3) return ramps.glow[f.side === 4 ? 1 : 3 + (f.x + f.y) % 2]
+  const tone = 1 + Math.floor(f.y * 4 / f.H)
+  return ramps.glow[tone + (f.x === 1 ? 1 : 0)]
+ },
+ pearl: f => ramps.glow[f.side > 3 ? 4 + (f.x + f.y) % 2 : clamp(5 - f.y * 4 / f.H - (f.x === 0 ? 1 : 0), 5)],
+ flame(f) {
+  if (f.side > 3) return ramps.flame[3 + (f.x + f.y) % 2]
+  const distance = Math.abs(f.x + .5 - f.W / 2) + Math.abs(f.y + .5 - f.H * .6) * .8
+  return ramps.flame[clamp(4.6 - distance, 4)]
+ },
+ leaf(f) {
+  const {x, y, W, H, side} = f
+  const n = cluster(x, y, W, H)
+  if (side < 4) return ramps.leaf[y === 0 && n > .3 ? 3 : 1]
+  const vein = Math.abs(x + .5 - W / 2) < 1 || (x + y) % 5 === 0
+  const rim = y === 0 || x === 0 || x === W - 1
+  return ramps.leaf[clamp((side === 4 ? 3 : 1) + (vein ? 1 : 0) + (n > .75 ? 1 : 0) - (rim ? 1 : 0), 5)]
+ },
+ flute(f) {
+  if (f.side > 3) return stone(f)
+  const groove = f.x % 4
+  const n = cluster(f.x, f.y, f.W, f.H, 3)
+  const tone = [6, 5, 3, 2][groove] + (n > .8 ? 1 : n < .12 ? -1 : 0)
+  return ramps.marble[clamp(tone, 7)]
+ },
+ muzzle(f) {
+  const {x, y, W, side} = f
+  if (side !== 1) return stone(f)
+  const X = Math.abs(x + .5 - W / 2)
+  if (X < 4 && y > 0 && !(X < 2 && y > 2)) return glaze({...f, y: 2})
+  return stone(f)
+ },
+ paver: f => f.y === 0 || f.side === 4 && f.x === 0 ? ramps.marble[3] : stone({...f, x: f.x + 20, W: f.W + 40}, -1),
+ pool(f) {
+  const n = cluster(f.x + Math.floor(f.y / 3) * 3, f.y * 2, f.W, f.H)
+  return f.side === 4 ? ramps.pool[n > .9 ? 3 : n > .6 ? 2 : n > .25 ? 1 : 0] : ramps.pool[0]
+ },
+ scroll(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 0 && side !== 2) return stone(f, 1)
+  const X = side === 0 ? W - 1 - x : x
+  return spiral.has(X + ',' + y) ? stone({...f, y: 2}, 1) : glaze({...f, y: 2, side: 1})
+ }
+}
+
+function traceSpiral() {
+ const corners = [[0, 0], [16, 0], [16, 16], [0, 16], [0, 4], [12, 4], [12, 12], [4, 12], [4, 8], [8, 8]]
+ const cells = new Set()
+ corners.slice(1).forEach(([x1, y1], i) => {
+  const [x0, y0] = corners[i]
+  for (let x = Math.min(x0, x1); x <= Math.max(x0, x1) + 1; x++)
+   for (let y = Math.min(y0, y1); y <= Math.max(y0, y1) + 1; y++) cells.add(x + ',' + y)
+ })
+ return cells
+}
+const spiral = traceSpiral()
+
+function petalColor(f, tone, from, to) {
+ const {x, y, W, H, side} = f
+ const along = side > 3 ? (side === 4 ? 1 : 0) : 1 - (y + .5) / H
+ const reach = from + along * (to - from)
+ const rim = W > 2 && (x === 0 || x === W - 1) ? .9 : 0
+ return ramps.petal[clamp(tone + reach * 4.6 - rim + (cluster(x, y, W, H) > .8 ? .7 : 0), 8)]
+}
+function ribbonColor(f, odd) {
+ const {x, y, W, H, side} = f
+ const band = Math.floor(((side > 3 ? y : x) + 3 * odd) / 3) % 3
+ if (side > 3 && W > 3 && (x === 0 || x === W - 1)) return ramps.petal[band === 1 ? 6 : 3]
+ return band === 0 ? glaze(f) : ramps.petal[(band === 1 ? 5 : 4) + (cluster(x, y, W, H) > .6 ? 1 : 0)]
+}
+
+export function color(paint, face) {
+ const [style, a, b, c] = paint.split(':')
+ if (style === 'petal') return petalColor(face, Number(a), Number(b) / 100, Number(c) / 100)
+ if (style === 'ribbon') return ribbonColor(face, Number(a))
+ return styles[style](face)
+}
+
+function pack(tiles, width) {
+ const sky = Array(width).fill(0)
+ for (const tile of tiles) {
+  const [w, h, d] = tile.size, span = 2 * (w + d)
+  let best = Infinity, left = 0
+  for (let x = 0; x + span <= width; x++) {
+   const top = Math.max(...sky.slice(x, x + span))
+   if (top < best) [best, left] = [top, x]
+  }
+  tile.uv.splice(0, 2, left, best)
+  sky.fill(best + h + d, left, left + span)
+ }
+ return Math.max(...sky)
+}
+
+export function paint({bones}) {
+ const islands = new Map()
+ for (const cube of bones.flatMap(bone => bone.cubes)) {
+  const key = cube.paint + cube.size
+  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: []})
+  cube.uv = islands.get(key).uv
+ }
+ const tiles = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
+ let width = 64, height = Infinity
+ while (height > width) {
+  width *= 2
+  const widest = Math.max(...tiles.map(({size: [w, , d]}) => 2 * (w + d)))
+  height = widest > width ? Infinity : pack(tiles, width)
+ }
+ const image = new PNG({width, height: Math.ceil(height / 16) * 16})
+ for (const {paint, size: [w, h, d], uv: [u, v]} of tiles) {
+  const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
+  faces.forEach(([left, top, W, H], side) => {
+   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const hex = color(paint, {side, x, y, W, H})
+    if (!hex) throw Error('No color for ' + [paint, side, x, y, W, H])
+    image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
+   }
+  })
+ }
+ return image
+}
+
+const luminous = new Map([
+ ...ramps.glow.map(hex => [hex, 32]),
+ ...ramps.petal.slice(5).map((hex, i) => [hex, 150 - i * 30])
+])
+export const emission = new Set(luminous.values())
+// entity_emissive_alpha treats low nonzero alpha as stronger emission.
+export function emissive(image) {
+ const data = Buffer.from(image.data)
+ for (let i = 0; i < data.length; i += 4) {
+  const alpha = luminous.get(data.toString('hex', i, i + 3))
+  if (alpha && data[i + 3]) data[i + 3] = alpha
+ }
+ return PNG.sync.write({...image, data})
+}

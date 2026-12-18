@@ -28,6 +28,21 @@ Products in a collection live under its folder. Each product directory contains 
 | [Rift Cluster](void_hollow/rift_cluster/) | A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds. |
 | [Duskcap](void_hollow/duskcap/) | A lantern fungus with a violet spotted cap, glowing gills and two young fruiting bodies. Its light attracts Gloom Moths in the folklore of the Hollow. |
 | [Eye Reliquary](void_hollow/eye_reliquary/) | A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch. |
+| [Moonglaze Court](moonglaze_court/) | Eight porcelain creatures and six blocks from a moonlit lotus garden. |
+| [Ziggurat Maw](moonglaze_court/ziggurat_maw/) | A crocodile carries the court temple and its great lotus on its back. |
+| [Tassel Crane](moonglaze_court/tassel_crane/) | A crane with two glass lanterns on its crown bows to the moon. |
+| [Ribbon Koi](moonglaze_court/ribbon_koi/) | A koi swims through the air and trails two long ribbons. |
+| [Glaze Darter](moonglaze_court/glaze_darter/) | A dragonfly patrols the lanterns on four painted panes. |
+| [Lotus Oracle](moonglaze_court/lotus_oracle/) | A hooded spirit folds four painted petals around its visitors. |
+| [Lilypad Toad](moonglaze_court/lilypad_toad/) | A toad wears a lily pad and a lotus for a hat. |
+| [Kiln Hatchling](moonglaze_court/kiln_hatchling/) | A young maw practices its roar beneath a single flower. |
+| [Scroll Snail](moonglaze_court/scroll_snail/) | A snail keeps the court records in a square spiral shell. |
+| [Lotus Lantern](moonglaze_court/lotus_lantern/) | A flame burns under a glass lotus and lights the path. |
+| [Moon Lotus](moonglaze_court/moon_lotus/) | A glowing water lily floats on seven leaves. |
+| [Lotus Frieze](moonglaze_court/lotus_frieze/) | A glazed lotus panel lines the rim of a terrace. |
+| [Lotus Plinth](moonglaze_court/lotus_plinth/) | A painted drum on marble slabs forms the foot of a column. |
+| [Fluted Shaft](moonglaze_court/fluted_shaft/) | A grooved column drum carries a blue glass vine. |
+| [Broken Capital](moonglaze_court/broken_capital/) | A split marble crown ends a ruined column. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |

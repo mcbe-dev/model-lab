@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scroll Snail RP",
+    "description": "Moonglaze Court • Scroll Snail",
+    "uuid": "9146450d-6d27-4159-8139-5e881fc74be4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "57e7393c-02a7-4847-8611-ee537e43771b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

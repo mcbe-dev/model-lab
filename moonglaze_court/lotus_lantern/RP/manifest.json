@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Lantern RP",
+    "description": "Moonglaze Court • Lotus Lantern",
+    "uuid": "d115fa27-d00c-4d65-8388-3fc09946d130",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "820e71ed-ebc0-4c37-8c2f-b72c0cf7f170",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

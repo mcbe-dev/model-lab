@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ribbon_koi",
+      "geometry": {
+        "default": "geometry.modelling.ribbon_koi"
+      },
+      "textures": {
+        "default": "textures/entity/ribbon_koi"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ribbon_koi.idle",
+        "swim": "animation.modelling.ribbon_koi.swim",
+        "leap": "animation.modelling.ribbon_koi.leap",
+        "hit": "animation.modelling.ribbon_koi.hit",
+        "death": "animation.modelling.ribbon_koi.death",
+        "state": "controller.animation.modelling.ribbon_koi"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ribbon_koi"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a3a9c",
+        "overlay_color": "#b4d4fe"
+      }
+    }
+  }
+}

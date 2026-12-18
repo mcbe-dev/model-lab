@@ -1,0 +1,17 @@
+{
+  "name": "moonglaze_court",
+  "version": "1.0.0",
+  "description": "Moonglaze Court porcelain garden",
+  "scripts": {
+    "test": "node check.mjs",
+    "build": "node build.mjs && node render.mjs && node docs.mjs"
+  },
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gifenc": "^1.0.3",
+    "omggif": "^1.0.10",
+    "pngjs": "^7.0.0"
+  }
+}

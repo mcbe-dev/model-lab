@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Lantern BP",
+    "description": "Moonglaze Court • Lotus Lantern",
+    "uuid": "4371df14-dc3a-4550-8baa-d9dc7d8db3a3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fa67a4a1-bddd-477e-8a17-6de68918555d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d115fa27-d00c-4d65-8388-3fc09946d130",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Frieze BP",
+    "description": "Moonglaze Court • Lotus Frieze",
+    "uuid": "7f91524d-e09d-46c8-89f7-9a8794cf1da0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6eb7f813-b4e1-4442-8e10-d5db88424c44",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c859a172-908d-4c60-8fd9-a3b5b1006250",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

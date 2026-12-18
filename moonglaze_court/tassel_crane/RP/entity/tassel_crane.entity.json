@@ -1,0 +1,37 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tassel_crane",
+      "geometry": {
+        "default": "geometry.modelling.tassel_crane"
+      },
+      "textures": {
+        "default": "textures/entity/tassel_crane"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tassel_crane.idle",
+        "walk": "animation.modelling.tassel_crane.walk",
+        "bow": "animation.modelling.tassel_crane.bow",
+        "hit": "animation.modelling.tassel_crane.hit",
+        "death": "animation.modelling.tassel_crane.death",
+        "state": "controller.animation.modelling.tassel_crane"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tassel_crane"
+      ],
+      "spawn_egg": {
+        "base_color": "#f3e7da",
+        "overlay_color": "#3649b6"
+      }
+    }
+  }
+}

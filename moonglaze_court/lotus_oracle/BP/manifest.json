@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Oracle BP",
+    "description": "Moonglaze Court • Lotus Oracle",
+    "uuid": "78759a17-21ad-4ff6-81b7-f2503945afc7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f6ab2290-0614-4d4a-8b39-90abc6d32934",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ff8816a6-cb7b-49c3-8cfc-18711f05b334",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

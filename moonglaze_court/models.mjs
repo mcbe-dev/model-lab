@@ -1,0 +1,453 @@
+import {product, sides} from './kit.mjs'
+import {addBlocks} from './blocks.mjs'
+
+export const products = []
+const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pitch: .24, ...options})
+
+{
+ const {bone, box, petal, ring, lotus, tassel} = creature('ziggurat_maw', {
+  story: 'A crocodile carries the court temple on its back. The great lotus opens above four lantern towers whenever the moon reaches the pool.',
+  role: 'Boss', health: 400, collision: {width: 3.2, height: 3.4}, yaw: .78, pitch: .26
+ })
+ bone('heart', 0, 24, 0, null)
+ box('marble', 0, 20, 2, 30, 16, 46)
+ box('marble', 0, 29, 3, 36, 10, 42)
+ box('glaze', 0, 35, 4, 33, 4, 40)
+ box('glaze', 0, 25, -23, 25, 17, 10)
+ box('marble', 0, 30, -21, 29, 11, 6)
+ for (const s of sides) {
+  box('marble', s * 17, 21, 3, 4, 8, 18)
+  box('drape', s * 19, 27, 4, 2, 20, 14)
+  box('drape', s * 16.5, 37.6, 4, 7, 2, 14, {roll: -s * 12})
+ }
+
+ bone('temple', 0, 37, 4)
+ box('step', 0, 39, 4, 34, 4, 34)
+ box('step', 0, 43, 4, 28, 4, 28)
+ box('step', 0, 47, 4, 22, 4, 22)
+ box('marble', 0, 50, 4, 18, 2, 18)
+ box('cuff', 0, 55, 4, 10, 9, 10)
+ box('marble', 0, 60.5, 4, 19, 3, 19)
+ box('glaze', 0, 62.5, 4, 15, 2, 15)
+ for (const s of sides) for (const e of sides) {
+  const x = s * 10, z = 4 + e * 10
+  box('marble', x, 50, z, 5, 3, 5)
+  box('banded', x, 55, z, 3, 8, 3)
+  box('marble', x, 60.5, z, 5, 4, 5)
+  box('ivory', x, 63.5, z, 3, 3, 3)
+ }
+ for (const s of sides) for (const e of sides) {
+  const x = s * 15, z = 4 + e * 15
+  box('glaze', x, 41.5, z, 8, 3, 8)
+  box('marble', x, 44, z, 6, 2, 6)
+  box('banded', x, 49, z, 4, 8, 4)
+  box('marble', x, 54.5, z, 7, 3, 7)
+  if (e < 0) lotus(x, 56, z)
+  else box('ivory', x, 57, z, 4, 3, 4)
+ }
+ ring(0, 63, 4, 5, 8, 22.5, 66, 8, 11, 0)
+ ring(0, 63, 4, 2.4, 5, 36, 16, 6, 15, 3)
+ box('pearl', 0, 70, 4, 3, 14, 3, {yaw: 45})
+ for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4
+  bone('petal_' + i, -4.2 * Math.sin(a), 63, 4 - 4.2 * Math.cos(a), 'temple')
+  petal(0, 63, 4, 4.2, i * 45, 40, 7, 14, 1)
+ }
+
+ bone('head', 0, 28, -27)
+ box('marble', 0, 29, -34, 24, 14, 15)
+ box('glaze', 0, 35, -33, 26, 4, 12)
+ box('crest', 0, 39, -34, 15, 2, 13, {pitch: -14})
+ box('marble', 0, 28.5, -51, 18, 8, 22)
+ box('ivory', 0, 33, -47, 11, 2, 15)
+ box('glaze', 0, 34, -42, 7, 2, 4)
+ for (const s of sides) {
+  box('marble', s * 10, 40, -29, 5, 8, 6, {pitch: 18, roll: -s * 10})
+  box('ivory', s * 10.6, 45.5, -27, 3, 6, 4, {pitch: 18, roll: -s * 10})
+  box('eye', s * 10.8, 32, -40.5, 4, 5, 4)
+  box('marble', s * 10, 35.5, -40, 7, 2, 7, {roll: s * 14})
+  box('ivory', s * 5, 33.5, -59, 5, 3, 5)
+  box('marble', s * 10.5, 25, -38, 4, 8, 8)
+  for (const z of [-60, -54, -47]) box('ivory', s * 8, 23, z, 2, 5, 2)
+  box('ivory', s * 3.5, 23, -61, 2, 4, 2)
+ }
+ bone('jaw', 0, 21, -31, 'head')
+ box('marble', 0, 17, -46, 19, 5, 30)
+ box('maw', 0, 20, -45, 14, 1, 26)
+ for (const s of sides) {
+  for (const z of [-57, -50.5, -43]) box('ivory', s * 8.3, 21, z, 2, 4, 2)
+  box('glaze', s * 9, 17.5, -35, 3, 5, 8)
+ }
+
+ for (const s of sides) {
+  bone('leg_front_' + s, s * 17, 24, -13)
+  box('marble', s * 18, 18, -13, 10, 14, 12)
+  box('crest', s * 21.5, 27, -13, 4, 19, 19, {roll: s * 5})
+  box('cuff', s * 18.5, 10, -14, 12, 9, 12)
+  box('marble', s * 18.5, 3.5, -15, 13, 7, 13)
+  for (let i = 0; i < 4; i++) box('ivory', s * 18.5 + (i - 1.5) * 3.4, 2, -22.5, 3, 4, 5)
+
+  bone('leg_rear_' + s, s * 17, 24, 19)
+  box('marble', s * 18, 23, 19, 11, 15, 16)
+  box('glaze', s * 18.3, 29, 19, 12, 3, 17)
+  box('cuff', s * 18.5, 11, 19, 11, 9, 11)
+  box('marble', s * 18.5, 3.5, 18, 13, 7, 13)
+  for (let i = 0; i < 4; i++) box('ivory', s * 18.5 + (i - 1.5) * 3.4, 2, 10.5, 3, 4, 5)
+  for (const [i, z] of [-1, 4, 9].entries()) tassel('tassel_' + s + '_' + i, s * 20, 17 + (i === 1 ? -1 : 0), z)
+ }
+
+ const tail = [[24, 17, 12], [20, 14, 12], [15, 11, 12], [11, 8, 12], [7, 6, 11], [4, 4, 8]]
+ let z = 23, y = 24
+ tail.forEach(([w, h, d], i) => {
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box('marble', 0, y, z + d / 2, w, h, d + 2, {pitch: 9})
+  box('glaze', 0, y + h / 2, z + d / 2, Math.max(2, w - 6), 3, d - 2, {pitch: 9})
+  if (i < 5) for (const s of sides) {
+   box('ivory', s * (w / 2 - 2), y + h / 2 + 1.5, z + d / 2, 3, 4, 5, {pitch: 9})
+   box('glaze', s * (w / 2), y, z + d / 2, 2, Math.max(3, h - 5), 4, {pitch: 9})
+  }
+  z += d
+  y -= 3.2
+ })
+}
+
+{
+ const {bone, box, lotus, tassel} = creature('tassel_crane', {
+  story: 'A crane keeps the hours of the court. Two glass tassels hang from its crown and ring when it bows to the moon.',
+  role: 'Creature', health: 24, collision: {width: 1, height: 3.2}, yaw: .86, pitch: .2
+ })
+ bone('heart', 0, 28, 4, null)
+ box('marble', 0, 28, 4, 11, 12, 20, {pitch: 24})
+ box('marble', 0, 33, -5, 8, 9, 8, {pitch: 24})
+ box('glaze', 0, 34.5, 6, 9, 3, 16, {pitch: 24})
+ box('glaze', 0, 23, 2, 8, 3, 14, {pitch: 24})
+ box('marble', 0, 21.5, 17, 7, 4, 12, {pitch: 46})
+ box('glaze', 0, 18, 20, 5, 3, 12, {pitch: 54})
+
+ for (const s of sides) {
+  bone('wing_' + s, s * 5.5, 35, -2)
+  box('crest', s * 6.8, 30, 4, 3, 14, 17, {pitch: 24})
+  box('marble', s * 6.9, 22.5, 12, 2, 6, 14, {pitch: 48})
+  box('glaze', s * 6.5, 20, 14, 2, 4, 14, {pitch: 54})
+  box('marble', s * 6.2, 16.5, 16, 2, 4, 14, {pitch: 60})
+ }
+
+ bone('neck', 0, 37, -7)
+ box('glaze', 0, 37.5, -7.5, 7, 3, 7, {pitch: 18})
+ box('marble', 0, 40, -7.2, 5, 4, 5, {pitch: 18})
+ box('marble', 0, 44, -5.5, 4, 7, 4, {pitch: 26})
+ bone('throat', 0, 47, -4.5, 'neck')
+ box('marble', 0, 50.5, -5.2, 4, 9, 4, {pitch: -14})
+ bone('head', 0, 55, -7, 'throat')
+ box('marble', 0, 57, -9, 7, 7, 9)
+ box('glaze', 0, 58.5, -9, 8, 3, 7)
+ for (const s of sides) box('eye', s * 2.9, 57, -11, 3, 4, 4)
+ box('ivory', 0, 56.6, -15.5, 5, 4, 6, {pitch: -5})
+ box('ivory', 0, 55.6, -21, 3, 3, 8, {pitch: -9})
+ box('ivory', 0, 54.2, -27.5, 1, 2, 8, {pitch: -12})
+ box('marble', 0, 61.5, -10, 9, 2, 9)
+ box('glaze', 0, 63.5, -10, 5, 2, 5)
+ lotus(0, 64, -10)
+ for (const s of sides) {
+  box('ivory', s * 4, 63.5, -13.5, 2, 3, 2)
+  box('ivory', s * 4, 63.5, -6.5, 2, 3, 2)
+  box('ivory', s * 4, 60.5, -2.5, 1, 1, 9, {pitch: -16, yaw: s * 14})
+  box('ivory', s * 2.5, 57.5, -2, 1, 1, 8, {pitch: 10, yaw: s * 20})
+ }
+ for (const s of sides) tassel('tassel_' + s, s * 5, 61.5, 1.5, 'head')
+
+ for (const s of sides) {
+  bone('leg_' + s, s * 3.5, 22, 3)
+  box('marble', s * 3.5, 20, 3, 5, 8, 6)
+  box('glaze', s * 3.5, 15.5, 3, 4, 2, 4)
+  bone('shin_' + s, s * 3.5, 14, 3, 'leg_' + s)
+  box('banded', s * 3.5, 8, 3, 2, 14, 2)
+  bone('foot_' + s, s * 3.5, 1, 3, 'shin_' + s)
+  box('ivory', s * 3.5, 1, 2, 3, 2, 4)
+  for (const a of [-26, 0, 26]) box('ivory', s * 3.5 - Math.sin(a * Math.PI / 180) * 4, .6, 1 - Math.cos(a * Math.PI / 180) * 4, 2, 1, 6, {yaw: a})
+  box('ivory', s * 3.5, .6, 6, 1, 1, 4)
+ }
+}
+
+{
+ const {bone, box} = creature('ribbon_koi', {
+  story: 'A koi swims through moonlight as if it were water. Its two ribbons write the names of visitors above the pool.',
+  role: 'Creature', health: 18, collision: {width: 1.1, height: 1.4}, yaw: .98, pitch: .2, floats: true
+ })
+ bone('heart', 0, 22, 0, null)
+ box('stamp', 0, 22, 1, 12, 14, 21)
+ box('glaze', 0, 29, 1, 8, 2, 18)
+ box('marble', 0, 15, 0, 8, 2, 16)
+ box('marble', 0, 22, 14, 9, 10, 8)
+ box('glaze', 0, 22, 12, 10, 11, 2)
+
+ bone('head', 0, 22, -9)
+ box('marble', 0, 21.5, -13, 11, 12, 9)
+ box('ivory', 0, 20, -19, 9, 8, 5)
+ box('glaze', 0, 27.5, -12, 9, 2, 9, {pitch: -8})
+ box('glaze', 0, 24.6, -19, 5, 2, 6, {pitch: -16})
+ for (const s of sides) {
+  box('eye', s * 4.6, 23, -14.5, 3, 4, 4)
+  box('glaze', s * 5.2, 20, -8.5, 2, 8, 2)
+  box('ivory', s * 4, 17, -22, 1, 1, 5, {pitch: -20, yaw: -s * 24})
+ }
+
+ bone('dorsal', 0, 29, -3)
+ box('fin', 0, 32.5, 1, 2, 9, 14, {pitch: 26})
+ box('fin', 0, 38.5, 5.5, 2, 9, 11, {pitch: 38})
+ box('marble', 0, 44, 8, 2, 7, 4, {pitch: 40})
+ box('marble', 0, 41, 12.5, 2, 6, 4, {pitch: 52})
+ for (const s of sides) {
+  bone('fin_' + s, s * 5.5, 18, -4)
+  box('fin', s * 9, 15.5, -2, 9, 2, 9, {roll: -s * 38, yaw: -s * 16})
+  box('marble', s * 14.5, 10.8, 1, 8, 2, 6, {roll: -s * 46, yaw: -s * 16})
+  bone('pelvic_' + s, s * 4, 16, 8)
+  box('fin', s * 6, 14, 9, 7, 2, 6, {roll: -s * 40, yaw: -s * 24})
+ }
+
+ bone('tail', 0, 22, 17)
+ box('glaze', 0, 22, 19, 6, 8, 4)
+ for (const s of sides) {
+  const bend = s > 0 ? [-40, -24, -4, 12, 8, -18, -38] : [18, 34, 22, 2, -18, -28, -12]
+  let x = s * 2, y = 22 + s * 2, z = 20, parent = 'tail'
+  bend.forEach((pitch, i) => {
+   const a = pitch * Math.PI / 180, d = 9, name = 'ribbon_' + s + '_' + i
+   bone(name, x, y, z, parent)
+   box('ribbon:' + (i % 2), x, y - Math.sin(a) * d / 2, z + Math.cos(a) * d / 2, i > 4 ? 4 : 6, 2, d + 1, {pitch})
+   if (i === 6) box('ivory', x, y - Math.sin(a) * 11, z + Math.cos(a) * 11, 2, 2, 5, {pitch})
+   y -= Math.sin(a) * d
+   z += Math.cos(a) * d
+   x += s * .8
+   parent = name
+  })
+ }
+}
+
+{
+ const {bone, box} = creature('glaze_darter', {
+  story: 'A dragonfly patrols the lantern row on four painted panes. It stops in midair to check each flame.',
+  role: 'Creature', health: 10, collision: {width: .8, height: .9}, yaw: .72, pitch: .42, floats: true
+ })
+ bone('heart', 0, 20, 0, null)
+ box('marble', 0, 20, 0, 8, 8, 10)
+ box('glaze', 0, 24, 0, 6, 2, 9)
+ box('glaze', 0, 20, -4, 9, 5, 2)
+ box('marble', 0, 20, 6.5, 6, 6, 4)
+
+ bone('head', 0, 20, -5)
+ box('marble', 0, 20, -8, 8, 7, 5)
+ box('ivory', 0, 17, -10, 4, 3, 3)
+ for (const s of sides) {
+  box('glaze', s * 4, 21.5, -8.5, 5, 6, 5)
+  box('eye', s * 4.3, 21.5, -10, 4, 5, 4)
+  box('ivory', s * 2, 25.5, -10, 1, 4, 1, {pitch: -24, roll: -s * 16})
+ }
+
+ for (const s of sides) for (const [name, z, sweep, lift] of [['fore', -2, 14, 26], ['hind', 3, -24, 12]]) {
+  bone('wing_' + name + '_' + s, s * 3, 24, z)
+  const turn = {yaw: s * sweep, roll: s * lift, pivot: [s * 3, 24, z]}
+  box('glaze', s * 5.5, 24, z, 5, 2, 3, turn)
+  box('pane', s * 13.5, 24, z, 12, 1, 6, turn)
+  box('pane', s * 24.5, 24, z + .5, 10, 1, 8, turn)
+  box('pane', s * 31, 24, z + .5, 3, 1, 5, turn)
+ }
+ for (const s of sides) for (let i = 0; i < 3; i++) {
+  bone('leg_' + s + '_' + i, s * 3, 17, i * 3 - 3)
+  box('ivory', s * 4.5, 15.5, i * 3 - 3, 4, 1, 1, {roll: -s * 38})
+  box('ivory', s * 6, 12.6, i * 3 - 3, 1, 4, 1)
+ }
+ let z = 8, y = 20
+ for (let i = 0; i < 5; i++) {
+  const w = [5, 4, 4, 3, 3][i]
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box('marble', 0, y, z + 2, w, w, 4)
+  box('glaze', 0, y, z + 5, w + 1, w + 1, 3)
+  if (i === 4) box('lamp', 0, y, z + 8, 2, 2, 4)
+  z += 6
+ }
+}
+
+{
+ const {bone, box, lotus, tassel} = creature('lotus_oracle', {
+  story: 'A spirit wakes inside the oldest lotus. It folds four painted petals around anyone who tells the pool a secret.',
+  role: 'Creature', health: 60, collision: {width: 1.1, height: 3}, yaw: .42, pitch: .16, floats: true
+ })
+ bone('heart', 0, 32, 0, null)
+ box('glaze', 0, 33, 0, 11, 15, 8)
+ box('stole', 0, 27, -5.5, 7, 25, 1)
+ for (const s of sides) {
+  box('marble', s * 5.5, 31, -4.3, 4, 18, 2, {roll: s * 3})
+  box('marble', s * 7, 38.5, 0, 8, 5, 9, {roll: -s * 18})
+  box('glaze', s * 6.5, 38.5, -5.6, 8, 3, 2, {roll: s * 30})
+ }
+ box('marble', 0, 41.5, 0, 14, 3, 12)
+ box('crest', 0, 33, 4.6, 12, 14, 2)
+
+ bone('robe', 0, 26, 0)
+ box('glaze', 0, 21, .5, 10, 13, 7)
+ for (const s of sides) {
+  box('marble', s * 6, 18.5, 0, 4, 18, 8, {roll: s * 9})
+  box('marble', s * 3.6, 16.5, 4, 5, 17, 2, {roll: s * 4})
+  box('glaze', s * 4.5, 12, 0, 3, 9, 6, {roll: s * 4})
+ }
+ box('marble', 0, 11, 1, 5, 8, 5)
+ box('cuff', 0, 6, 1, 4, 5, 4)
+ box('ivory', 0, 2, 1, 2, 5, 2)
+
+ bone('head', 0, 43, 0)
+ box('helm', 0, 49, 0, 11, 13, 10)
+ box('visage', 0, 48.5, -5.1, 8, 10, 1)
+ for (const s of sides) box('marble', s * 5, 48.5, -4.5, 2, 12, 3)
+ box('marble', 0, 43.6, -4.6, 13, 3, 3)
+ box('marble', 0, 56.5, 0, 14, 3, 13)
+ box('glaze', 0, 59, 0, 8, 2, 8)
+ for (const s of sides) for (const e of sides) box('ivory', s * 5.8, 59, e * 5.3, 3, 3, 3)
+ lotus(0, 59.5, 0)
+
+ for (const s of sides) {
+  bone('petal_low_' + s, s * 6, 40, 3)
+  box('crest', s * 17, 41.5, 2, 19, 11, 2, {roll: s * 12, yaw: s * 12})
+  box('marble', s * 27, 43.6, 4.2, 4, 7, 2, {roll: s * 12, yaw: s * 12})
+  bone('petal_high_' + s, s * 5, 45, 5)
+  box('crest', s * 14, 52, 6, 17, 11, 2, {roll: s * 40, yaw: s * 8})
+  box('marble', s * 21, 58, 7, 4, 7, 2, {roll: s * 40, yaw: s * 8})
+
+  bone('arm_' + s, s * 7, 38, 0)
+  box('marble', s * 11, 33, 0, 6, 10, 7, {roll: s * 34})
+  box('glaze', s * 14, 29.5, -1, 7, 4, 6, {roll: s * 22})
+  box('marble', s * 12.5, 25, 1, 3, 8, 5, {roll: s * 12})
+  bone('hand_' + s, s * 17, 30, -2, 'arm_' + s)
+  box('ivory', s * 18, 31, -3, 6, 2, 5)
+  for (let i = 0; i < 3; i++) box('ivory', s * 20.5, 33, -4.8 + i * 1.8, 1, 4, 1, {roll: -s * 12})
+  box('ivory', s * 16, 32.8, -5, 1, 3, 1, {roll: s * 14})
+  tassel('tassel_' + s, s * 16, 29, -2, 'arm_' + s)
+ }
+}
+
+{
+ const {bone, box, lotus} = creature('lilypad_toad', {
+  story: 'A toad wears a lily pad for a hat and calls it an umbrella. It croaks once before rain and twice before guests.',
+  role: 'Creature', health: 16, collision: {width: 1.3, height: 1.4}, yaw: .5, pitch: .24
+ })
+ bone('heart', 0, 8, 2, null)
+ box('marble', 0, 8, 3, 22, 12, 18)
+ box('glaze', 0, 13, 6, 20, 4, 13)
+ box('marble', 0, 5, -3, 18, 7, 12)
+ box('glaze', 0, 8, 10.5, 16, 8, 5)
+
+ bone('throat', 0, 8, -6)
+ box('stamp', 0, 7.5, -7.5, 19, 10, 5)
+
+ bone('head', 0, 13, -1)
+ box('marble', 0, 14.5, -3, 22, 5, 15)
+ box('glaze', 0, 17, 0, 14, 3, 11)
+ for (const s of sides) {
+  box('marble', s * 7.5, 19, -5, 8, 7, 8)
+  box('eye', s * 7.5, 19, -8, 5, 5, 4)
+  box('glaze', s * 11, 18.5, -3.5, 2, 5, 5)
+ }
+
+ bone('pad', 0, 21, 4, 'head')
+ box('vine', 0, 21, 5, 3, 6, 3)
+ for (let i = 0; i < 8; i++) {
+  const angle = i * 45, a = angle * Math.PI / 180
+  const reach = i % 2 ? 8.4 : 7.6
+  box('leaf', -reach * Math.sin(a), 24.2 + i % 2 * .3, 5 - reach * Math.cos(a), 9, 1, 12, {yaw: angle, pitch: -5 - i % 3 * 2})
+ }
+ box('leaf', 0, 25, 5, 10, 1, 10)
+ for (const [x, z] of [[-11, 1], [4, 18], [12, 9]]) box('leaf', x, 22, z, 3, 3, 1, {yaw: x * 8})
+ box('glaze', 0, 25.5, 5, 5, 1, 5)
+ lotus(0, 25.5, 5)
+
+ for (const s of sides) {
+  bone('leg_front_' + s, s * 9, 8, -5)
+  box('marble', s * 11, 5.5, -6, 6, 9, 7, {roll: s * 8})
+  box('glaze', s * 11.4, 8, -6, 7, 3, 8, {roll: s * 8})
+  for (let i = -1; i < 2; i++) box('ivory', s * 12 + i * 2.6, 1, -11, 2, 2, 6, {yaw: -i * 14})
+  bone('leg_rear_' + s, s * 10, 8, 8)
+  box('marble', s * 13, 6.5, 8, 7, 9, 12)
+  box('glaze', s * 13, 10, 8, 8, 3, 10)
+  box('marble', s * 13.5, 1.5, 4, 6, 3, 12)
+  for (let i = -1; i < 2; i++) box('ivory', s * 13.5 + i * 2.4, 1, -3, 2, 2, 5, {yaw: -i * 14})
+ }
+}
+
+{
+ const {bone, box, lotus} = creature('kiln_hatchling', {
+  story: 'A young maw, still warm from the kiln. It practices its roar on the snails and has never frightened one.',
+  role: 'Juvenile', health: 20, collision: {width: 1, height: .9}, yaw: .82, pitch: .28
+ })
+ bone('heart', 0, 9, 0, null)
+ box('marble', 0, 9, 1, 13, 9, 18)
+ box('stamp', 0, 10, 1, 15, 8, 12)
+ box('glaze', 0, 14.5, 1, 13, 3, 16)
+ box('marble', 0, 16, 1, 9, 2, 9)
+ lotus(0, 16.5, 1)
+
+ bone('head', 0, 10, -8)
+ box('marble', 0, 11, -12, 13, 9, 9)
+ box('glaze', 0, 15, -11, 11, 2, 7)
+ box('marble', 0, 10.5, -20, 10, 5, 9)
+ for (const s of sides) {
+  box('eye', s * 5, 12.5, -15, 4, 4, 4)
+  box('marble', s * 5, 15.6, -13.5, 5, 2, 6, {roll: s * 10})
+  box('ivory', s * 3, 13.5, -22.5, 3, 2, 3)
+  box('ivory', s * 4.3, 7, -23, 1, 3, 1)
+  box('ivory', s * 4.3, 7, -18, 1, 3, 1)
+ }
+ bone('jaw', 0, 7, -10, 'head')
+ box('marble', 0, 5.5, -17, 9, 3, 13)
+ box('maw', 0, 7.2, -17, 7, 1, 11)
+ for (const s of sides) box('ivory', s * 3.7, 7.8, -21, 1, 3, 1)
+
+ for (const s of sides) for (const [name, z] of [['front', -5], ['rear', 8]]) {
+  bone('leg_' + name + '_' + s, s * 6.5, 8, z)
+  box('marble', s * 8, 5.5, z, 5, 8, 6)
+  box('glaze', s * 8, 5, z, 6, 2, 7)
+  box('marble', s * 8, 1.5, z - 1, 6, 3, 7)
+  for (let i = -1; i < 2; i++) box('ivory', s * 8 + i * 2, 1, z - 5.3, 1, 2, 3)
+ }
+ const pitches = [2, -16, -30, -42, -50]
+ let z = 9, y = 10
+ pitches.forEach((pitch, i) => {
+  const a = pitch * Math.PI / 180, w = [10, 8, 7, 5, 4][i], h = [8, 7, 6, 5, 4][i], d = 5
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box('marble', 0, y - Math.sin(a) * d / 2, z + Math.cos(a) * d / 2, w, h, d + 1, {pitch})
+  box('glaze', 0, y - Math.sin(a) * d / 2 + Math.cos(a) * h / 2, z + Math.cos(a) * d / 2 + Math.sin(a) * h / 2, Math.max(2, w - 2), 2, 3, {pitch})
+  y -= Math.sin(a) * d
+  z += Math.cos(a) * d
+ })
+}
+
+{
+ const {bone, box, lotus} = creature('scroll_snail', {
+  story: 'A snail carries the court records in its shell. Each turn of the spiral holds one year.',
+  role: 'Creature', health: 22, collision: {width: 1.1, height: 1.6}, yaw: .78, pitch: .24
+ })
+ bone('heart', 0, 4, 2, null)
+ box('marble', 0, 3, 3, 14, 6, 28)
+ box('ivory', 0, 1, 19, 10, 2, 9)
+ box('marble', 0, 7, 3, 11, 3, 18)
+
+ bone('head', 0, 5, -9)
+ box('marble', 0, 5.5, -13, 13, 9, 11)
+ box('marble', 0, 8, -10, 11, 6, 12, {pitch: -14})
+ box('muzzle', 0, 4.5, -18.5, 10, 6, 2)
+ for (const s of sides) {
+  bone('stalk_' + s, s * 4, 11, -14, 'head')
+  box('ivory', s * 4.3, 15, -14, 3, 9, 3, {roll: -s * 5})
+  box('marble', s * 5, 21, -14, 6, 6, 5)
+  box('eye', s * 5, 21, -16, 4, 4, 3)
+ }
+
+ bone('shell', 0, 8, 5)
+ box('glaze', 0, 18, 6, 12, 20, 20)
+ box('scroll', 0, 18, 6, 16, 18, 18)
+ box('glaze', 0, 18, 6, 14, 20, 16)
+ box('crest', 0, 17, -4.4, 11, 13, 2)
+ box('crest', 0, 17, 16.4, 11, 13, 2)
+ box('marble', 0, 28.3, 6, 10, 2, 10)
+ lotus(0, 29, 6)
+}
+
+addBlocks(products)

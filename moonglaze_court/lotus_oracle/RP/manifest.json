@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Oracle RP",
+    "description": "Moonglaze Court • Lotus Oracle",
+    "uuid": "ff8816a6-cb7b-49c3-8cfc-18711f05b334",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ee0f4fd1-4695-41a0-81a5-82bf09f8f155",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

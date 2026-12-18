@@ -1,0 +1,68 @@
+# Moonglaze Court
+
+![Eight porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+
+| Name | Static image | Full animation GIF |
+| --- | :---: | :---: |
+| [Ziggurat Maw](ziggurat_maw/) | ![Ziggurat Maw](ziggurat_maw/previews/ziggurat_maw-3d.png) | ![Ziggurat Maw full animation](ziggurat_maw/previews/ziggurat_maw-all.gif) |
+| [Tassel Crane](tassel_crane/) | ![Tassel Crane](tassel_crane/previews/tassel_crane-3d.png) | ![Tassel Crane full animation](tassel_crane/previews/tassel_crane-all.gif) |
+| [Ribbon Koi](ribbon_koi/) | ![Ribbon Koi](ribbon_koi/previews/ribbon_koi-3d.png) | ![Ribbon Koi full animation](ribbon_koi/previews/ribbon_koi-all.gif) |
+| [Glaze Darter](glaze_darter/) | ![Glaze Darter](glaze_darter/previews/glaze_darter-3d.png) | ![Glaze Darter full animation](glaze_darter/previews/glaze_darter-all.gif) |
+| [Lotus Oracle](lotus_oracle/) | ![Lotus Oracle](lotus_oracle/previews/lotus_oracle-3d.png) | ![Lotus Oracle full animation](lotus_oracle/previews/lotus_oracle-all.gif) |
+| [Lilypad Toad](lilypad_toad/) | ![Lilypad Toad](lilypad_toad/previews/lilypad_toad-3d.png) | ![Lilypad Toad full animation](lilypad_toad/previews/lilypad_toad-all.gif) |
+| [Kiln Hatchling](kiln_hatchling/) | ![Kiln Hatchling](kiln_hatchling/previews/kiln_hatchling-3d.png) | ![Kiln Hatchling full animation](kiln_hatchling/previews/kiln_hatchling-all.gif) |
+| [Scroll Snail](scroll_snail/) | ![Scroll Snail](scroll_snail/previews/scroll_snail-3d.png) | ![Scroll Snail full animation](scroll_snail/previews/scroll_snail-all.gif) |
+| [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
+| [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
+| [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
+| [Lotus Plinth](lotus_plinth/) | ![Lotus Plinth](lotus_plinth/previews/lotus_plinth-3d.png) | ![Lotus Plinth](lotus_plinth/previews/lotus_plinth-3d.png) |
+| [Fluted Shaft](fluted_shaft/) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) |
+| [Broken Capital](broken_capital/) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) |
+
+[Download all fourteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+
+The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
+
+The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise.
+
+## Playing in Bedrock
+
+Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
+
+```text
+/summon modelling:ziggurat_maw ~ ~ ~
+/summon modelling:tassel_crane ~ ~ ~
+/summon modelling:ribbon_koi ~ ~ ~
+/summon modelling:glaze_darter ~ ~ ~
+/summon modelling:lotus_oracle ~ ~ ~
+/summon modelling:lilypad_toad ~ ~ ~
+/summon modelling:kiln_hatchling ~ ~ ~
+/summon modelling:scroll_snail ~ ~ ~
+/give @s modelling:lotus_lantern
+/give @s modelling:moon_lotus
+/give @s modelling:lotus_frieze
+/give @s modelling:lotus_plinth
+/give @s modelling:fluted_shaft
+/give @s modelling:broken_capital
+```
+
+All eight creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw and Lotus Oracle are animation studies. They run on command and deal no damage.
+
+```text
+/event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite
+/event entity @e[type=modelling:ziggurat_maw,c=1] modelling:sweep
+/event entity @e[type=modelling:lotus_oracle,c=1] modelling:banish
+/event entity @e[type=modelling:tassel_crane,c=1] modelling:death
+```
+
+Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity.
+
+## Building with the blocks
+
+Stack a [Broken Capital](broken_capital/) on two or more [Fluted Shafts](fluted_shaft/) and a [Lotus Plinth](lotus_plinth/) to make a column. Run [Lotus Frieze](lotus_frieze/) along a terrace rim. Float [Moon Lotus](moon_lotus/) over the pool and mark the path with [Lotus Lanterns](lotus_lantern/). The paving and water in the concept scene are preview scenery.
+
+## Source and checks
+
+Run `npm ci`, `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node check-textures.mjs`, `node motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
+
+The tests compare every export with its archive, check UV islands and emission, and sample each clip at 20 fps for ground contact and visible bounds. Live gameplay, material brightness and collision behavior remain unverified.

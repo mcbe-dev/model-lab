@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fluted Shaft RP",
+    "description": "Moonglaze Court • Fluted Shaft",
+    "uuid": "edb8ac77-80f4-467b-87f4-bf446d968e3d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "300bb8b5-8a6a-486e-8277-570075634bed",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

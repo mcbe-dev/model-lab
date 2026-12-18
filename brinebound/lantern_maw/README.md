@@ -56,6 +56,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Lantern Maw texture](previews/lantern_maw-texture.png) | ![Lantern Maw icon](previews/lantern_maw-icon.png) |
 
-The editable project contains 58 cubes. Inspect the [geometry](RP/models/entity/lantern_maw.geo.json), [texture](RP/textures/entity/lantern_maw.png), [clips](RP/animations/lantern_maw.animation.json), [controller](RP/animation_controllers/lantern_maw.json) and [behavior](BP/entities/lantern_maw.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 57 cubes. Inspect the [geometry](RP/models/entity/lantern_maw.geo.json), [texture](RP/textures/entity/lantern_maw.png), [clips](RP/animations/lantern_maw.animation.json), [controller](RP/animation_controllers/lantern_maw.json) and [behavior](BP/entities/lantern_maw.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

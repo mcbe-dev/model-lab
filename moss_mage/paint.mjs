@@ -10,11 +10,14 @@ export const ramps={
 }
 export const ink=(c,i)=>ramps[c].split(' ')[i]
 const row=(rows,x,y)=>rows[y%rows.length][x%rows[y%rows.length].length]
-const moss=['232243342334','445324354532','356434563354','523566354425','344533425643','564235554334','435543246543','323343453342']
-const felt=['233344333223','334455443233','434443344334','343332233444','233434333543','333444434433']
-const cloak=['1111111111','2221212222','3232323323','4343234433','5453345443']
-const metal=['345544334554','234433223443','122332122332']
-const scarf=['344355443234','223334323122']
+// Overlapping leaf fans and broad woven folds keep the small faces readable.
+const moss=[
+ '333222333222','344323344323','455434455434','344333344333',
+ '222333222333','323344323344','434455434455','333344333344']
+const felt=['333444433322','334444333222','344443332223','444433322233','444333222334','443332223344']
+const cloak=['1111111111','1222222221','2333223332','3443223443','3443223443']
+const metal=['344555544333','233444433222','122333322111']
+const scarf=['334455443322','223344332211']
 const mask=['000000000000','000111110000','001211112100','012222222210','011122221110','001111111100','000211112000']
 const stamp=['111010010111','010011010010','010010110010','010010010010']
 const shield=['4556654','5233325','5315135','6346436','5214125','4123214','3411134']
@@ -26,7 +29,7 @@ export function paint(part,x,y,f,w,h,uv){
  const green=+row(moss,u+(part==='boot'?Math.floor(uv/8):0),y+(part==='boot'?Math.floor(uv/16):0))
  switch(part){
  case 'brim':{
-  if(side)return +row(['233443332333443322'],u,0)
+  if(side)return +row(['233444333222333442'],u,0)
   const d=Math.min(e,y,15-y)
   if(f===5)return d===0?2:Math.max(1,cloth-2)
   if(d===0)return cloth+1
@@ -59,18 +62,18 @@ export function paint(part,x,y,f,w,h,uv){
   if(f===1&&a<1.5+(y>5?1:0))return ink('m',Math.max(1,green-(y<3?2:0)))
   if(f===1&&a===(y>5?2.5:1.5))return jade(y<2?2:4)
   if(y===8)return e===0?1:2
-  if(y===7)return gold(+row(['2334323342'],u,0))
+  if(y===7)return gold(+row(['2334433222'],u,0))
   if(f===3&&(a===.5&&[1,5].includes(y)||a===1.5&&[2,4].includes(y)||a===2.5&&y===3))return gold(y===2?5:3)
   if(f===3&&a===.5&&y===3)return jade(5)
   if(e===1&&y===6)return gold(3)
-  return +row(cloak,x,Math.min(y,4))-(y>=4&&cloth<=3?1:0)
+  return +row(cloak,x,Math.min(y,4))-(y===6?1:0)
  case 'scarf':return side?+row(scarf,u,y):Math.max(1,+row(scarf,u,y)-(f===4?0:2))
  case 'clasp':return x===1&&y===1?jade(5):gold(+row(['564','423','231'],x,y))
  case 'boot':
   if(!side)return f===5?+row(['1111','1221','1121','0110'],x,y):Math.max(1,green-2)
   if(y===0)return Math.max(1,green-2)
   if(y===5)return e===0?0:1
-  if(y===4)return f===1?+row(['1413'],x,0):green-2
+  if(y===4)return f===1?+row(['1331'],x,0):green-2
   return green
  case 'charge':{
   if(!side){

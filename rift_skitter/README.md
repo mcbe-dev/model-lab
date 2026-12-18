@@ -8,31 +8,39 @@ A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibl
 
 72 cubes · 14 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
 
-## Animation gallery
+<!-- clips:start -->
+
+## Animation gallery · 8 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/rift_skitter-summon.gif) · 1.2 s · once | [Idle](previews/rift_skitter-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![rift_skitter summon](previews/rift_skitter-summon.gif) | ![rift_skitter idle](previews/rift_skitter-idle.gif) |
+
+| [Walk](previews/rift_skitter-walk.gif) · 0.6 s · loop | [Run](previews/rift_skitter-run.gif) · 0.4 s · loop |
+|:---:|:---:|
+| ![rift_skitter walk](previews/rift_skitter-walk.gif) | ![rift_skitter run](previews/rift_skitter-run.gif) |
+
+| [Jump](previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](previews/rift_skitter-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![rift_skitter jump](previews/rift_skitter-jump.gif) | ![rift_skitter attack](previews/rift_skitter-attack.gif) |
+
+| [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once | [Death](previews/rift_skitter-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![rift_skitter hit](previews/rift_skitter-hit.gif) | ![rift_skitter death](previews/rift_skitter-death.gif) |
+
+<!-- clips:end -->
+
+## Combat and summoning
 
 The legs brace and the jaws open before a short forward bite.
-
-| Idle · 3.2 s | Attack · 1.6 s |
-|:---:|:---:|
-| ![Rift Skitter idle](previews/rift_skitter-idle.gif) | ![Rift Skitter attack](previews/rift_skitter-attack.gif) |
-| **Hit · 0.5 s** | **Death · 0.95 s** |
-| ![Rift Skitter hit](previews/rift_skitter-hit.gif) | ![Rift Skitter death](previews/rift_skitter-death.gif) |
-
-### Summon · 1.2 s
-
-![Rift Skitter summon](previews/rift_skitter-summon.gif)
 
 The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
 The skitter alternates two tripods and folds its legs in the air.
-
-![Rift Skitter walk](previews/rift_skitter-walk.gif)
-
-![Rift Skitter run](previews/rift_skitter-run.gif)
-
-![Rift Skitter jump](previews/rift_skitter-jump.gif)
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

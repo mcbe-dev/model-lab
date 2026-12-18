@@ -8,29 +8,39 @@ A towering guardian assembled from the same stone as the Eye Reliquary. Its pair
 
 65 cubes · 15 bones · 128×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
-## Animation gallery
+<!-- clips:start -->
+
+## Animation gallery · 7 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/hollow_sentinel-summon.gif) · 1.2 s · once | [Idle](previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![hollow_sentinel summon](previews/hollow_sentinel-summon.gif) | ![hollow_sentinel idle](previews/hollow_sentinel-idle.gif) |
+
+| [Walk](previews/hollow_sentinel-walk.gif) · 1.2 s · loop | [Run](previews/hollow_sentinel-run.gif) · 0.8 s · loop |
+|:---:|:---:|
+| ![hollow_sentinel walk](previews/hollow_sentinel-walk.gif) | ![hollow_sentinel run](previews/hollow_sentinel-run.gif) |
+
+| [Attack](previews/hollow_sentinel-attack.gif) · 1.6 s · once | [Hit](previews/hollow_sentinel-hit.gif) · 0.5 s · once |
+|:---:|:---:|
+| ![hollow_sentinel attack](previews/hollow_sentinel-attack.gif) | ![hollow_sentinel hit](previews/hollow_sentinel-hit.gif) |
+
+[Death](previews/hollow_sentinel-death.gif) · 0.95 s · hold
+
+![hollow_sentinel death](previews/hollow_sentinel-death.gif)
+
+<!-- clips:end -->
+
+## Combat and summoning
 
 Both fists rise above the mask and slam into the floor together.
-
-| Idle · 3.2 s | Attack · 1.6 s |
-|:---:|:---:|
-| ![Hollow Sentinel idle](previews/hollow_sentinel-idle.gif) | ![Hollow Sentinel attack](previews/hollow_sentinel-attack.gif) |
-| **Hit · 0.5 s** | **Death · 0.95 s** |
-| ![Hollow Sentinel hit](previews/hollow_sentinel-hit.gif) | ![Hollow Sentinel death](previews/hollow_sentinel-death.gif) |
-
-### Summon · 1.2 s
-
-![Hollow Sentinel summon](previews/hollow_sentinel-summon.gif)
 
 The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
 The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.
-
-![Hollow Sentinel walk](previews/hollow_sentinel-walk.gif)
-
-![Hollow Sentinel run](previews/hollow_sentinel-run.gif)
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

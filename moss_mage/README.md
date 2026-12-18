@@ -6,6 +6,38 @@ A four-footed woodland monster casts spells through a floating yellow TNT orb. T
 
 [Bedrock add-on](moss_mage.mcaddon) · [Editable Blockbench model](moss_mage.bbmodel) · [Resource pack](RP/) · [Behavior pack](BP/)
 
+<!-- clips:start -->
+
+## Animation gallery · 12 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Idle](previews/moss_mage-idle.gif) · 2 s · loop | [Walk](previews/moss_mage-walk.gif) · 0.8 s · loop |
+|:---:|:---:|
+| ![moss_mage idle](previews/moss_mage-idle.gif) | ![moss_mage walk](previews/moss_mage-walk.gif) |
+
+| [Run](previews/moss_mage-run.gif) · 0.5 s · loop | [Jump](previews/moss_mage-jump.gif) · 0.5 s · hold |
+|:---:|:---:|
+| ![moss_mage run](previews/moss_mage-run.gif) | ![moss_mage jump](previews/moss_mage-jump.gif) |
+
+| [Attack](previews/moss_mage-attack.gif) · 2 s · once | [Defense](previews/moss_mage-defense.gif) · 2 s · once |
+|:---:|:---:|
+| ![moss_mage attack](previews/moss_mage-attack.gif) | ![moss_mage defense](previews/moss_mage-defense.gif) |
+
+| [Defense idle](previews/moss_mage-defense_idle.gif) · 2 s · loop | [Defense attack](previews/moss_mage-defense_attack.gif) · 2 s · once |
+|:---:|:---:|
+| ![moss_mage defense_idle](previews/moss_mage-defense_idle.gif) | ![moss_mage defense_attack](previews/moss_mage-defense_attack.gif) |
+
+| [Defense end](previews/moss_mage-defense_end.gif) · 0.8 s · once | [Healing](previews/moss_mage-healing.gif) · 2 s · once |
+|:---:|:---:|
+| ![moss_mage defense_end](previews/moss_mage-defense_end.gif) | ![moss_mage healing](previews/moss_mage-healing.gif) |
+
+| [Hit](previews/moss_mage-hit.gif) · 0.4 s · once | [Death](previews/moss_mage-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![moss_mage hit](previews/moss_mage-hit.gif) | ![moss_mage death](previews/moss_mage-death.gif) |
+
+<!-- clips:end -->
+
 ## Try it
 
 Import the add-on, enable both packs in a test world and summon the mage with commands enabled. The manifests target Bedrock 1.21.90 with @minecraft/server 2.0.0.
@@ -18,10 +50,7 @@ Use Survival or Adventure within 12 blocks. The mage starts with 28 health and c
 
 ## Spells
 
-| Attack | Defense | Healing |
-| --- | --- | --- |
-| ![Fire bolt](previews/moss_mage-attack.gif) | ![Three-way summon](previews/moss_mage-defense.gif) | ![Rising crosses](previews/moss_mage-healing.gif) |
-| 5 points of magic damage | Resistance II for 5 seconds | Restore up to 6 health |
+The fire bolt deals 5 points of magic damage. Defense grants Resistance II for 5 seconds. Healing restores up to 6 health.
 
 Attack and healing take effect at tick 16. The bolt shows the casting direction. The [server script](BP/scripts/main.js) checks the target and line of sight independently of the animated bolt.
 
@@ -38,25 +67,11 @@ The front shield and two rear shields face outward at 120° intervals. Resistanc
 | 4–6 s | `defense_attack` | The formation expands as the bolt fires. Without a visible target, guarded idle continues. |
 | 6–6.8 s | `defense_end` | Resistance ends. All three shields shrink to their centers together. |
 
-| Guarded idle | Guarded attack | Release |
-| --- | --- | --- |
-| ![Guarded idle](previews/moss_mage-defense_idle.gif) | ![Guarded attack](previews/moss_mage-defense_attack.gif) | ![Shield release](previews/moss_mage-defense_end.gif) |
-
 [Ward keyframes](wards.mjs) use a common resting pose at clip boundaries. The GIFs repeat for review. Only guarded idle loops during the defense sequence in game.
 
 ## Movement and reactions
 
 The movement layer adds diagonal steps or a quicker trot to the current spell. The mage tucks its paws when airborne. Hits rock the hat and orb slightly later than the coat. Death stops locomotion, hides the spell pieces and tips the caster onto its side at full size. The orb drops and bounces once. In Blockbench, play the movement or hit clip over idle to reproduce these previews.
-
-| Idle | Walking |
-| --- | --- |
-| ![Orb bob](previews/moss_mage-idle.gif) | ![Diagonal steps](previews/moss_mage-walk.gif) |
-
-| Run | Jump |
-| --- | --- |
-| ![Trot](previews/moss_mage-run.gif) | ![Airborne tuck](previews/moss_mage-jump.gif) |
-| **Hit** | **Death** |
-| ![Recoil](previews/moss_mage-hit.gif) | ![Collapse](previews/moss_mage-death.gif) |
 
 ## Views
 
@@ -72,7 +87,7 @@ The movement layer adds diagonal steps or a quicker trot to the current spell. T
 
 ## Pixel art
 
-[paint.mjs](paint.mjs) holds the material palettes, pixel patterns and separate icon. The hat casts a shadow over the moss, the scarf shades the robe and short highlights pick out the gold fittings. The orb keeps a finer grid so the TNT lettering stays legible. The [Mojang samples](https://github.com/Mojang/bedrock-samples/tree/main/resource_pack/textures) supplied color references for cloth, moss and paper. The pack contains original artwork.
+[paint.mjs](paint.mjs) holds the material palettes, pixel patterns and separate icon. The moss forms overlapping fans. Broad diagonal folds follow the hat, the scarf shades the robe and short highlights pick out the gold fittings. The orb keeps a finer grid so the TNT lettering stays legible. The [Mojang samples](https://github.com/Mojang/bedrock-samples/tree/main/resource_pack/textures) supplied color references for cloth, moss and paper. The pack contains original artwork.
 
 ## Rebuild and verify
 

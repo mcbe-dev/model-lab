@@ -6,6 +6,14 @@ A brass frame and a dark teal cap surround a bright mint lens. Hold the lantern 
 
 **8 wide × 15 high × 8 deep** · 11 cubes · [Blockbench source](tide.bbmodel) · [Behavior pack](BP/) · [Resource pack](RP/)
 
+## Hand poses
+
+The display entity is stationary. The attachable uses one fixed `hold` pose per perspective. Both previews center the lantern to show its local rotation before the player arm transform.
+
+| First person | Third person |
+|:---:|:---:|
+| ![First-person grip](previews/tide-hold-first.png) | ![Third-person grip](previews/tide-hold-third.png) |
+
 ## Six views
 
 | Front | Back | Left |

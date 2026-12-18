@@ -1,8 +1,30 @@
 # GitHub Octocat
 
-A Bedrock companion and hostile mob based on the supplied [Octocat GIF](https://media.tenor.com/Tl4Tfe9LC40AAAAj/octopussy-octocat.gif). Eight short octopus arms spread from the underside and move in a wave. Two colored commits split apart, strike together and become one gold commit.
-
 ![Textured Octocat](previews/github_octocat-3d.png)
+
+<!-- clips:start -->
+
+## Animation gallery · 8 clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/github_octocat-summon.gif) · 3.4 s · once | [Idle](previews/github_octocat-idle.gif) · 2 s · loop |
+|:---:|:---:|
+| ![github_octocat summon](previews/github_octocat-summon.gif) | ![github_octocat idle](previews/github_octocat-idle.gif) |
+
+| [Walk](previews/github_octocat-walk.gif) · 0.8 s · loop | [Run](previews/github_octocat-run.gif) · 0.5 s · loop |
+|:---:|:---:|
+| ![github_octocat walk](previews/github_octocat-walk.gif) | ![github_octocat run](previews/github_octocat-run.gif) |
+
+| [Jump](previews/github_octocat-jump.gif) · 0.5 s · hold | [Attack](previews/github_octocat-attack.gif) · 1 s · once |
+|:---:|:---:|
+| ![github_octocat jump](previews/github_octocat-jump.gif) | ![github_octocat attack](previews/github_octocat-attack.gif) |
+
+| [Hit](previews/github_octocat-hit.gif) · 0.4 s · once | [Death](previews/github_octocat-death.gif) · 0.9 s · hold |
+|:---:|:---:|
+| ![github_octocat hit](previews/github_octocat-hit.gif) | ![github_octocat death](previews/github_octocat-death.gif) |
+
+<!-- clips:end -->
 
 ## Play
 
@@ -29,23 +51,11 @@ A two-tone Git branch grows from the ground. A chest sprouts on the upper node, 
 
 The 8.4-second preview samples the exported controller with simulated inputs at 20 Hz. Summon starts at 0 s, idle at 3.4 s, attack at 4.8 s, idle at 5.8 s, hit at 6.3 s, idle at 6.7 s and death at 7.5 s. GIFs repeat for review. Idle, walk and run loop. The body tips onto its side at full size and holds the landing until removal.
 
-| Summon · 3.4 s | Idle · 2 s | Hit · 0.4 s |
-| --- | --- | --- |
-| ![Summon](previews/github_octocat-summon.gif) | ![Idle](previews/github_octocat-idle.gif) | ![Hit](previews/github_octocat-hit.gif) |
-
-| Attack · 1 s | Death · 0.9 s |
-| --- | --- |
-| ![Attack](previews/github_octocat-attack.gif) | ![Death](previews/github_octocat-death.gif) |
-
 Death takes priority over hits and attacks. A hit interrupts the visual attack. The controller waits for the current attack signal to clear before returning to idle. The [delayed attack](https://learn.microsoft.com/en-gb/minecraft/creator/reference/content/entityreference/examples/entitygoals/minecraftbehavior_delayed_attack) schedules damage halfway through the second, at contact. The [client controller](RP/animation_controllers/github_octocat.json) uses [Molang queries](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions) for attack, hurt and life state. A visual interruption does not cancel server damage.
 
 ## Movement
 
 The companion and monster share the same rig. A wave travels through alternating arms during each step. The run increases lift and leans the head forward. The tentacles spread in the air and settle into the current gait on landing. Combat and death take priority over movement.
-
-| Walk | Run | Jump |
-| --- | --- | --- |
-| ![Walk](previews/github_octocat-walk.gif) | ![Run](previews/github_octocat-run.gif) | ![Jump](previews/github_octocat-jump.gif) |
 
 ## Views
 

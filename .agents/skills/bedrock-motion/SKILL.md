@@ -83,4 +83,4 @@ Quantize cumulative time to GIF centiseconds and take successive differences. Fo
 
 ## Void Hollow death motion
 
-Parent paired iris strips to the face. Compress them vertically from both corners inward toward one level seam. Use the shared timing in void_hollow/eyes.mjs. Preserve the silhouette of satellites, wing markings, inlays and crystals as three progressively weaker pulses fade into stone. Keep portal and projectile textures independent. Check the death GIF and full reel for each rig.
+Paint each eyelid pose at native resolution. Keep the pupil and catchlight stationary as the lids close from both corners toward one level seam. Parent the drawings to the face and swap them without scaling. Use the shared timing in void_hollow/eyes.mjs. Preserve the silhouette of satellites, wing markings, inlays and crystals as three progressively weaker pulses fade into stone. Keep portal and projectile textures independent. Check the death GIF and full reel for each rig.

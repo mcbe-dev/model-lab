@@ -22,7 +22,7 @@ function enlarge(src,n){
  }
  return im
 }
-still('texture',enlarge(tex,12));still('icon',enlarge(icon,24))
+still('texture',enlarge(tex,8));still('icon',enlarge(icon,24))
 const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
@@ -40,8 +40,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],deathTime=0){
  }
  for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
-   const sy=parent?pose[name].scale[1]:1
-   if(sy<.001)continue
+   const dz=parent?pose[name].position[2]:0
   const {position:pos,scale:[s],rotation}=pose[parent??name],rot=rotation.map(x=>x*PI/180)
   if(s<.001)continue
   const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
@@ -51,7 +50,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],deathTime=0){
    return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
   }
   const center=pivot.map((k,i)=>k+pos[i]-(i===1?18:0))
-  const vertex=p=>project(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k*(i===1?sy:1))/2))).map((k,i)=>center[i]+k))
+  const vertex=p=>project(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2))).map((k,i)=>center[i]+k))
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
@@ -71,7 +70,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],deathTime=0){
     const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
     if(z<zbuf[idx])continue
     if(name!=='portal'&&(pose.portal.scale[0]>0||pose.core.position[1]<-18)&&18+(h/2-y-.5)*cos(pitch)/scale+z*sin(pitch)<0)continue
-    const k=4*((v+D*row+Math.floor(j*(row?H:D)))*64+u+[0,D,D+W,2*D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
+    const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
     const light=tex.data[k+2]>75?Math.max(.94,lighting):lighting
@@ -108,7 +107,7 @@ if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
   const deathTime=type==='death'?f/20:type==='sequence'?Math.max(0,f/20-5.6):0
   let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,deathTime):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust,deathTime)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
-  if(!palette||deathTime>0||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
+  if(!palette||deathTime>0||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*tex.width+31+j%6),4*((50+Math.floor(j/6))*tex.width+31+j%6)+3))))
   if(type==='sequence'&&f===0)palette=palette.concat(inks)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }

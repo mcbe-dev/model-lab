@@ -1,5 +1,5 @@
 import {arm} from './combat.mjs'
-import {reserve,splitEye,foldKeys,energy,timerScripts} from './eyes.mjs'
+import {reserve,paintFrames,frameKeys,energy,timerScripts} from './eyes.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -12,11 +12,11 @@ import {paint} from './paint.mjs'
 import {animate} from './motion.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='void_hollow'?'.':id
-const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
+const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,5,0]:entries[0].adult?[2,1,0]:entries[0].mob?[1,2,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,5,1]:entries[0].adult?[2,1,1]:entries[0].mob?[1,2,1]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -53,7 +53,7 @@ for(const p of products){
   }
   bones.push({name:'portal',pivot:[0,0,0],cubes})
  }
- const slot=mob&&reserve(bones),im=paint(p),layers=mob&&splitEye(im,bones,slot)
+ const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot)
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
@@ -80,7 +80,7 @@ for(const p of products){
  if(mob){
   const clips=animate(p),aliases={}
   for(const [name,clip] of Object.entries(clips)){
-   if(name.endsWith('.death'))layers.forEach(({name},i)=>clip.bones[name]={scale:Object.fromEntries(foldKeys(i,layers.length).map(([t,v])=>[t.toFixed(2),v]))})
+   if(name.endsWith('.death'))layers.forEach(({name},i)=>clip.bones[name]={position:Object.fromEntries(frameKeys(i).map(([t,v])=>[t.toFixed(2),v]))})
    aliases[name.split('.').at(-1)]=name
    const animators={}
    for(const [bone,tracks] of Object.entries(clip.bones)){

@@ -8,7 +8,7 @@ Violet crystals trace the veins of its wings. With each visit to a Duskcap it br
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-98 cubes · 18 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
+101 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
 
 <!-- clips:start -->
 
@@ -52,7 +52,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Moth dust** · Rift shards form a fan before spreading out in flight.
 
-The death clip runs for 2.4 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

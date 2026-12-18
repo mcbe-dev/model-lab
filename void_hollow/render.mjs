@@ -66,8 +66,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
-   const sy=parent?poses[name].scale[1]:1
-   if(sy<.001)continue
+   const dz=parent?poses[name].position[2]:0
    const {position:pos,scale:[s],rotation}=poses[parent??name],rot=rotation.map(x=>x*PI/180)
    if(s<.001)continue
    const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
@@ -85,7 +84,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
    const center=pivot.map((k,i)=>k+pos[i])
-   const vertex=p=>local?project(world(turn(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i]))).map((v,i)=>v+center[i]))):project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k*(i===1?sy:1))/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
+   const vertex=p=>local?project(world(turn(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i]))).map((v,i)=>v+center[i]))):project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
 
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],

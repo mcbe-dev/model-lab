@@ -8,7 +8,7 @@ Before the star fell, the wyrmlings kept the ledges warm with short bursts of vi
 
 [Blockbench project](rift_wyrmling.bbmodel) · [Individual add-on](rift_wyrmling.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-207 cubes · 42 bones · 512×256 atlas · [32×32 gallery icon](rift_wyrmling.png)
+199 cubes · 43 bones · 512×256 atlas · [32×32 gallery icon](rift_wyrmling.png)
 
 This juvenile retains the original Rift Wyrm geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../rift_wyrm/).
 
@@ -54,7 +54,7 @@ Both attacks charge for 2 seconds and recover by 4 seconds.
 
 **Meteor clutch** · The charges rise in staggered arcs and descend together across a broad front.
 
-The death clip runs for 3.2 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 3.2 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

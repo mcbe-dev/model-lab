@@ -30,16 +30,20 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
  }
  if(!cat&&!mage){
   const lids=project.outliner.flatMap(g=>g.children.filter(c=>c.name?.startsWith('lid_')))
-  assert(lids.length>=3)
-  let start=-1
-  for(const lid of lids){
-   const keys=clips['animation.modelling.'+id+'.death'].bones[lid.name].scale
-   assert(+Object.keys(keys)[0]>start)
-   start=+Object.keys(keys)[0]
-   const values=Object.values(keys)
-   assert.deepEqual(values[0],[1,1,1])
-   assert.deepEqual(values.at(-1),[1,0,1])
-   values.forEach(([x,y,z],i)=>assert(x===1&&z===1&&(!i||y<=values[i-1][1])))
+  assert.equal(lids.length,10)
+  const tracks=lids.map(({name})=>{
+   const channels=clips['animation.modelling.'+id+'.death'].bones[name]
+   assert.deepEqual(Object.keys(channels),['position'])
+   for(const [x,y,z] of Object.values(channels.position))assert(x===0&&y===0&&Math.abs(z)<=.08)
+   return Object.entries(channels.position)
+  })
+  for(let tick=0;tick<=25;tick++){
+   const visible=[]
+   tracks.forEach((keys,i)=>{
+    const z=keys.findLast(([t])=>+t<=tick/20)?.[1][2]??0
+    if((i ? .04 : -.04)+z<0)visible.push(i)
+   })
+   assert.deepEqual(visible,tick>=19?[]:[Math.floor(tick/2)],id+' frame '+tick)
   }
   const rc=read('RP/render_controllers/'+id+'.json').render_controllers['controller.render.modelling.'+id]
   const expr=rc.textures[0].slice('Array.energy['.length,-1).replaceAll('v.void_fade','variable.void_fade')

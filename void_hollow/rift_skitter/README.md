@@ -8,7 +8,7 @@ When a Rift Cluster cracks, the skitter is first on the scene. It pries loose th
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-89 cubes · 18 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
+93 cubes · 25 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
 
 <!-- clips:start -->
 
@@ -56,7 +56,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Twin fangs** · Paired bolts curve apart and converge in front of the caster.
 
-The death clip runs for 2.4 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

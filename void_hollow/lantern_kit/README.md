@@ -8,7 +8,7 @@ A kit dips its brush into a patch of glowing spores before setting out. Young Sh
 
 [Blockbench project](lantern_kit.bbmodel) · [Individual add-on](lantern_kit.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-61 cubes · 20 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
+63 cubes · 26 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
 
 <!-- clips:start -->
 
@@ -56,7 +56,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Foxfire** · The charges circle the eye and spiral forward in sequence.
 
-The death clip runs for 2.4 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

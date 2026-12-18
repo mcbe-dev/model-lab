@@ -110,7 +110,7 @@ Products in a collection live under its folder. Each product directory contains 
 | [Lacquer Panel](bamboo_teahouse/lacquer_panel/) | Red lacquer sits in a bamboo frame. |
 | [Jade Panel](bamboo_teahouse/jade_panel/) | Green lacquer sits in a bamboo frame. |
 | [Jade Tile](bamboo_teahouse/jade_tile/) | Glazed green tiles pave the kitchen stage. |
-| [Stormpost Quay](stormpost_quay/) | Eight sky couriers and eight blocks from a landing above the clouds. |
+| [Stormpost Quay](stormpost_quay/) | Eleven sky couriers and eight blocks from a landing above the clouds. |
 | [Dirigible Whale](stormpost_quay/dirigible_whale/) | An airship whale carries a parcel gondola between two propellers. |
 | [Courier Stork](stormpost_quay/courier_stork/) | A stork with a red satchel claps its bill at every door. |
 | [Thunder Ram](stormpost_quay/thunder_ram/) | A ram stores lightning in its fleece and charges the quay lamps. |
@@ -118,7 +118,10 @@ Products in a collection live under its folder. Each product directory contains 
 | [Postbox Strider](stormpost_quay/postbox_strider/) | A walking postbox lowers its flag and hands over a letter. |
 | [Parcel Mouse](stormpost_quay/parcel_mouse/) | A mouse in a postal cap delivers the smallest parcels. |
 | [Letter Wren](stormpost_quay/letter_wren/) | An express letter folded itself into a pair of striped wings. |
-| [Spark Sprite](stormpost_quay/spark_sprite/) | A living spark runs the sorting machine after dark. |
+| [Tempest Ray](stormpost_quay/tempest_ray/) | A goggled ray carries the overnight mail and a lamp on its tail. |
+| [Balloon Octopus](stormpost_quay/balloon_octopus/) | A striped balloon lifts an octopus that sorts with eight arms. |
+| [Beacon Tortoise](stormpost_quay/beacon_tortoise/) | A tortoise in a rain hat carries a working lighthouse. |
+| [Dynamo Beetle](stormpost_quay/dynamo_beetle/) | A wind-up beetle opens its shell over a glowing dynamo. |
 | [Storm Crate](stormpost_quay/storm_crate/) | A red cargo crate with a lightning mark. |
 | [Airmail Parcel](stormpost_quay/airmail_parcel/) | A striped paper parcel tied with red string. |
 | [Letter Stack](stormpost_quay/letter_stack/) | Three bundles of mail wait for the evening flight. |

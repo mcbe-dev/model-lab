@@ -1,0 +1,109 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.dynamo_beetle": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.2,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "gore": "q.property('modelling:action') == 1"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "scuttle": "q.ground_speed > 0.08"
+            },
+            {
+              "overcharge": "math.mod(q.life_time, 12) > 11.8"
+            }
+          ]
+        },
+        "scuttle": {
+          "animations": [
+            "scuttle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "gore": "q.property('modelling:action') == 1"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "overcharge": {
+          "animations": [
+            "overcharge"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "gore": "q.property('modelling:action') == 1"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "gore": {
+          "animations": [
+            "gore"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "gore": "q.property('modelling:action') == 1"
+            },
+            {
+              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

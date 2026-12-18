@@ -83,13 +83,9 @@ export function product(list, id, options) {
    }
   })
  }
- function bolt(paint, at, turn, n) {
-  within(at, turn, () => {
-   const w = Math.max(2, Math.round(n * .3)), h = Math.round(n * .5)
-   box(paint, n * .12, n * .27, 0, w, h, 2, {roll: -24})
-   box(paint, 0, 0, 0, Math.round(n * .56), w, 2, {roll: 16})
-   box(paint, -n * .12, -n * .27, 0, w, h, 2, {roll: -24})
-  })
+ function drum(paint, [x, y, z], W, h) {
+  const paints = [paint].flat()
+  for (let i = 0; i < 4; i++) box(paints[i % paints.length], x, y, z, W, h, Math.round(W * .414), {yaw: 45 * i})
  }
- return {bone, box, within, hull, hoop, goggle, bolt}
+ return {bone, box, within, hull, hoop, goggle, drum}
 }

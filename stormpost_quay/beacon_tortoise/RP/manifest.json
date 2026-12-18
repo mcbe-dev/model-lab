@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Tortoise RP",
+    "description": "Stormpost Quay • Beacon Tortoise",
+    "uuid": "f2ec2ed4-ece8-4d9b-86b4-8484cfee602d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b0b8d9ec-d83d-42c1-80ac-9fe7faff5ae6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

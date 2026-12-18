@@ -1,3 +1,4 @@
+import {editorArt} from '../material.mjs'
 import {composite,single,route,hits,duration} from './playback.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -16,7 +17,7 @@ assert.equal(client.identifier,bp.description.identifier)
 assert.equal(client.geometry.default,g.description.identifier)
 assert.equal(ctl.initial_state,'summon')
 assert.equal(bp.component_groups['modelling:charge']['minecraft:timer'].time,clips[client.animations.attack].animation_length)
-assert.deepEqual(Buffer.from(m.textures[0].source.split(',')[1],'base64'),fs.readFileSync('RP/'+client.textures.default+'.png'))
+assert.deepEqual(PNG.sync.read(Buffer.from(m.textures[0].source.split(',')[1],'base64')).data,editorArt(PNG.sync.read(fs.readFileSync('RP/'+client.textures.default+'.png'))).data)
 const pack=unzipSync(fs.readFileSync('void_watcher.mcaddon'))
 for(const [file,bytes] of Object.entries(pack)){
  assert.deepEqual(Buffer.from(bytes),fs.readFileSync(file))

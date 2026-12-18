@@ -10,6 +10,12 @@ Violet crystals trace the veins of its wings. With each visit to a Duskcap it br
 
 101 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
 
+### Low light
+
+![Gloom Moth night](previews/gloom_moth-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 7 clips

@@ -1,3 +1,4 @@
+import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
 import {renderReel} from '../motion/reel.mjs'
 import fs from 'node:fs'
@@ -52,6 +53,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  const project=p=>[w/2+dot(p,right)*scale,h/2-(dot(p,up)-cy*cos(pitch))*scale,dot(p,view)]
  if(mode!=='icon')for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const q=Math.max(0,1-1.55*(((x-w*.48)/w)**2+((y-h*.39)/h)**2)),a=4*(y*w+x)
+  if(mode==='night'){buf.set([8+q*22,7+q*19,20+q*35,255],a);continue}
   const m=mode==='scene',fade=y/h
   buf[a]=m?13+fade*73+q*19:60+103*q;buf[a+1]=m?10+fade*26+q*8:61+96*q;buf[a+2]=m?33+fade*80+q*36:94+103*q;buf[a+3]=255
  }
@@ -110,7 +112,8 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W,D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
-    const light=tex.data[k]>130&&tex.data[k+2]>150?Math.max(1,lighting):lighting
+    const light=p.mob?shadePixel(tex.data[k+3],lighting,mode==='night'):
+     tex.data[k]>130&&tex.data[k+2]>150?Math.max(1,lighting):lighting
     buf[idx*4+3]=255;for(let ch=0;ch<3;ch++)buf[idx*4+ch]=Math.min(255,Math.round(tex.data[k+ch]*light))
    }
   }
@@ -136,7 +139,8 @@ for(const p of products){
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  const hero=render(p,p.adult?1080:720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:p.id==='rift_wyrm'?.55:0)
  save(p.out+'3d',hero)
- const tex=enlarge(p.tex,p.boss?2:Math.max(1,768/p.tex.width|0))
+ if(p.mob)save(p.out+'night',render(p,p.adult?1080:720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:p.id==='rift_wyrm'?.55:0,'night'))
+ const tex=enlarge(editorArt(p.tex),p.boss?2:Math.max(1,768/p.tex.width|0))
  save(p.out+'texture',tex)
  const iconView={
   rift_wyrm:[60,0,0,240],eclipse_engine:[62,0,0,132],
@@ -261,7 +265,7 @@ function diorama(){
  add(shell,42,0,-27,.73,.3)
  place(whale,'idle',.3,[0,55,4],.92,.57)
  place(owl,'idle',.1,[-57,21,-6],.76,-.32)
- const watcher={
+ const watcher={mob:true,
   bones:read('./void_watcher/RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0].bones,
   tex:png('./void_watcher/RP/textures/entity/void_watcher.png'),
   clips:{idle:Object.values(read('./void_watcher/RP/animations/void_watcher.animation.json').animations)[0]}

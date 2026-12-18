@@ -10,6 +10,12 @@ Each new engine starts as a seed with twelve square teeth. It learns to hold its
 
 141 cubes · 34 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_seed.png)
 
+### Low light
+
+![Eclipse Seed night](previews/eclipse_seed-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 This juvenile retains the original Eclipse Engine geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../eclipse_engine/).
 
 <!-- clips:start -->

@@ -10,6 +10,12 @@ Once the shrine wakes, Starfin swims up through the dark with the last spark bal
 
 58 cubes · 21 bones · 128×128 atlas · [32×32 gallery icon](starfin.png)
 
+### Low light
+
+![Starfin night](previews/starfin-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 7 clips

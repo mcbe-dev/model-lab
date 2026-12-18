@@ -1,3 +1,4 @@
+import {regions,encodeEmission} from './material.mjs'
 import {PNG} from 'pngjs'
 import {rock,gem} from './void_watcher/palette.mjs'
 
@@ -118,29 +119,12 @@ export function lighting(id,action,t,clips){
 }
 
 export function energy(im,bones,id,save){
- const mask=new Map(),colors=gem.map(c=>parseInt(c+'ff',16))
- for(const {name,cubes} of bones){
-  if(/^(portal|bolt|lid_)/.test(name))continue
-  for(const {uv:[u,v],size:[w,h,d]} of cubes){
-   for(let j=0;j<h+d;j++)for(let i=j<d?d:0;i<(j<d?d+2*w:2*(d+w));i++){
-    const pos=4*((j+v)*im.width+i+u),tone=colors.indexOf(im.data.readUInt32BE(pos))
-    if(tone>=0)mask.set(pos,tone)
-   }
-  }
- }
- if(!mask.size)throw Error('Missing energy mask '+id)
- const live=new Map(mask)
- const [{uv:[u,v],size:[w,h]}]=bones.find(b=>b.name==='lid_0').cubes
- for(let y=v;y<v+h;y++)for(let x=u;x<u+2*w;x++){
-  const pos=4*(y*im.width+x),tone=colors.indexOf(im.data.readUInt32BE(pos))
-  if(tone>=0)live.set(pos,tone)
- }
+ const selected=regions(im,bones),{accents:mask,live}=selected
  const textures={},array=[]
  levels.forEach((amount,n)=>{
   const key=n>5?'light'+n:n?'fade'+n:'default',path='textures/entity/'+id+(n?'_'+key:'')
   textures[key]=path
   array.push('Texture.'+key)
-  if(!n)return
   const data=Buffer.from(im.data)
   for(const [pos,tone] of n>5?live:mask){
    const dark=rock[1+Math.floor(tone/3)]
@@ -150,6 +134,7 @@ export function energy(im,bones,id,save){
     data[pos+k]=Math.round(amount>1?base+(255-base)*(amount-1)*(.34+.07*tone):end+(base-end)*amount)
    }
   }
+  encodeEmission(data,selected,amount,n>0&&n<=5)
   save('RP/'+path+'.png',PNG.sync.write({...im,data}))
  })
  const awake=wakeTimes(id).reduce((expr,t,i)=>'(v.void_wake >= '+t.toFixed(2)+' ? '+(4-i)+' : '+expr+')','5')

@@ -6,6 +6,10 @@ A floating, square-eyed monster with an obsidian shell, two stepped ivory horns 
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)
 
+![Low-light rendering of the Watcher](previews/void_watcher-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). Only the iris and the four satellite inlays emit. Blockbench uses opaque editor colors.
+
 [Void Hollow collection](../) · [Blockbench project](void_watcher.bbmodel) · [Bedrock add-on](void_watcher.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/)
 
 <!-- clips:start -->

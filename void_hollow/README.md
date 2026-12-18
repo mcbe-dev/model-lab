@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.5.3](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.6.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -69,6 +69,8 @@ Use an open area with at least 16 blocks of overhead clearance. The dragon spans
 The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
 
 ## Rebuild and verification
+
+[Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.
 
 Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with `npm ci`, then `npm run build` to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 

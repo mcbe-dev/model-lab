@@ -1,3 +1,4 @@
+import {material} from './material.mjs'
 import {arm} from './combat.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from './eyes.mjs'
 import {locomotion} from '../motion/gaits.mjs'
@@ -16,7 +17,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,5,3]:entries[0].adult?[2,1,3]:entries[0].mob?[1,2,3]:[1,0,0]
+ const version=id==='void_hollow'?[1,6,0]:entries[0].adult?[2,2,0]:entries[0].mob?[1,3,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -76,7 +77,7 @@ for(const p of products){
  const description={identifier:geo,texture_width:width,texture_height:height}
  if(mob)Object.assign(description,{visible_bounds_width:p.boss?36:12,visible_bounds_height:p.boss?18:6,visible_bounds_offset:[0,1,0]})
  files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
- files['RP/textures/'+kind+'/'+id+'.png']=png
+ if(!mob)files['RP/textures/'+kind+'/'+id+'.png']=png
  if(mob){
   const clips=animate(p),aliases={}
   installLight(id,clips)
@@ -118,7 +119,7 @@ for(const p of products){
   const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)
   files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller}}}
   files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
-   identifier:ns,geometry:{default:geo},textures:fx.textures,materials:{default:'entity_alphatest'},
+   identifier:ns,geometry:{default:geo},textures:fx.textures,materials:{default:material},
    animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead),animate:['state','reaction']},render_controllers:[rc],
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}

@@ -10,6 +10,12 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 57 cubes · 24 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
 
+### Low light
+
+![Shardback night](previews/shardback-night.png)
+
+Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
+
 <!-- clips:start -->
 
 ## Animation gallery · 8 clips

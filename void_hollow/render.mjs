@@ -1,4 +1,3 @@
-import {header,inks,schedule} from '../motion/header.mjs'
 import {renderReel} from '../motion/reel.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
@@ -116,49 +115,28 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1){
  c.place(p,clip,t)
  return c.im
 }
-function grid(list,w,h,cols=3){
- const im=new PNG({width:w*cols,height:h*Math.ceil(list.length/cols)})
- list.forEach((src,i)=>{
-  const dx=(i%cols)*w,dy=Math.floor(i/cols)*h,k=Math.min(w/src.width,h/src.height)
-  for(let y=0;y<src.height*k;y++)for(let x=0;x<src.width*k;x++){
-   const color=src.data.readUInt32BE(4*(Math.floor(y/k)*src.width+Math.floor(x/k)))
-   im.data.writeUInt32BE(color,4*((dy+y+Math.floor((h-src.height*k)/2))*im.width+dx+x+Math.floor((w-src.width*k)/2)))
-  }
- })
- return im
-}
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
 const reelsOnly=process.argv.includes('--reels-only')
-const heroes=[],icons=[],textures=[]
 for(const p of products){
  const yaw=p.id==='gloom_moth'?.2:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:.26
  p.yaw=yaw;p.pitch=pitch
  if(reelsOnly)continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  const hero=render(p,720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:0)
- save(p.out+'3d',hero);heroes.push(hero)
+ save(p.out+'3d',hero)
  const tex=enlarge(p.tex,p.tex.width===64?12:6)
- save(p.out+'texture',tex);textures.push(tex)
- const icon=render(p,32,.16,.14,'',0,'icon',1.03)
+ save(p.out+'texture',tex)
+ const icon=p.friend?render(p,32,0,0,'',0,'icon',(p.id==='starfin'?34:32)/p.span):render(p,32,.16,.14,'',0,'icon',1.03)
  save(p.dir+p.id,icon)
  const big=enlarge(icon,12)
- save(p.out+'icon',big);icons.push(big)
+ save(p.out+'icon',big)
 }
 fs.mkdirSync('previews',{recursive:true})
-if(!reelsOnly){
-save('previews/lineup',grid(heroes,400,400))
-save('previews/atlases',grid(textures,512,512))
-save('previews/icons',grid(icons,256,256))
-
-}
 function animateGif(file,count,get){
  const gif=gifenc.GIFEncoder()
  for(let f=0;f<count;f++){
-  let im=get(f/20)
-  const portals=file==='previews/portals'
-  if(portals)im=header(im,schedule([[0,'summon'],[1.2,'idle'],[1.9,'death']]),f,count)
+  const im=get(f/20)
   const palette=gifenc.quantize(im.data,240)
-  if(portals)palette.push(...inks)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }
  gif.finish();saveChanged(file+'.gif',gif.bytes())
@@ -177,16 +155,10 @@ if(!process.argv.includes('--still')){
    animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,384,p.yaw,p.pitch,action,t,'hero',extra))
   }
  }
- if(!reelsOnly)animateGif('previews/portals',62,t=>grid(products.slice(0,3).map(p=>{
-  const action=t<1.2?'summon':t<1.9?'idle':'death'
-  return render(p,320,p.yaw,.42,action,t-(action==='summon'?0:action==='idle'?1.2:1.9),'hero',1.35)
- }),320,320))
- if(!reelsOnly)animateGif('previews/attacks',32,t=>grid(products.slice(0,3).map(p=>render(p,320,p.yaw,p.pitch,'attack',t,'hero',1.26)),320,320))
 }
 
-
 function diorama(){
- const cam=camera(1440,1080,.19,.38,158,17,'scene')
+ const cam=camera(1440,1080,.19,.38,166,23,'scene')
  const {im,place,project,shade}=cam
  const [bug,moth,giant,crystals,cap,altar]=products
  let seed=73
@@ -229,7 +201,7 @@ function diorama(){
   if(p!==moth)shade(a,b,cam.scale*p.span*size*.45,cam.scale*p.span*size*.14,.65,[16,8,29])
   place(p,'idle',t,[x,y,z],size,turn)
  }
- for(const [x,z,n] of [[-42,27,.67],[30,29,.92],[51,19,.85],[-54,-5,.66],[53,-9,.73],[-29,-30,.72],[30,-31,.79],[0,29,1.12]]){
+ for(const [x,z,n] of [[-42,27,.67],[30,29,.92],[51,19,.85],[-54,-5,.66],[53,-9,.73],[-50,-26,.55],[51,-20,.56],[0,29,1.12]]){
   const top=columns.find(q=>q.origin[0]===Math.round(x/10)*10-5&&q.origin[2]===Math.round(z/10)*10-5)
   add(crystals,x,top?top.origin[1]+top.size[1]:0,z,n,rnd()-.5)
  }
@@ -239,10 +211,16 @@ function diorama(){
  add(cap,-46,0,-18,.73,.22)
  add(cap,20,0,17,.67,-.3)
  add(cap,44,0,-21,.72,.15)
- add(cap,17,0,-36,.53,-.4)
+ add(cap,-33,0,-37,.42,-.4)
  add(giant,4,0,9,1.14,-.12,.25)
- add(bug,-4,0,-24,1.12,-.32,.15)
+ add(bug,4,0,-29,.88,-.32,.15)
  add(moth,-38,38,2,.85,-.19,.34)
+ const [bun,kit,shell,whale,owl]=products.slice(6)
+ add(bun,-22,0,-32,.79,-.28)
+ add(kit,24,0,-34,.84,.12)
+ add(shell,42,0,-27,.73,.3)
+ place(whale,'idle',.3,[0,55,4],.92,.57)
+ place(owl,'idle',.1,[-57,21,-6],.76,-.32)
  const watcher={
   bones:read('./void_watcher/RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0].bones,
   tex:png('./void_watcher/RP/textures/entity/void_watcher.png'),

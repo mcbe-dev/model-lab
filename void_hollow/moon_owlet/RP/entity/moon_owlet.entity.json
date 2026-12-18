@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:moon_owlet",
+      "geometry": {
+        "default": "geometry.modelling.moon_owlet"
+      },
+      "textures": {
+        "default": "textures/entity/moon_owlet"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.moon_owlet.idle",
+        "attack": "animation.modelling.moon_owlet.attack",
+        "hit": "animation.modelling.moon_owlet.hit",
+        "death": "animation.modelling.moon_owlet.death",
+        "summon": "animation.modelling.moon_owlet.summon",
+        "fly": "animation.modelling.moon_owlet.fly",
+        "state": "controller.animation.modelling.moon_owlet",
+        "reaction": "controller.animation.modelling.moon_owlet.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

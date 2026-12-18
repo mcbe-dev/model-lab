@@ -1,0 +1,87 @@
+# Duskcap Bun
+
+A round rabbit with velvet ears poking through a spotted mushroom brim.
+
+The first bun to hear a crystal fall drums three times on the basalt. Its stolen mushroom cap muffles the echo, so a Sentinel can tell which tunnel to open.
+
+![Duskcap Bun 3d](previews/duskcap_bun-3d.png)
+
+[Blockbench project](duskcap_bun.bbmodel) · [Individual add-on](duskcap_bun.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+29 cubes · 12 bones · 128×128 atlas · [32×32 gallery icon](duskcap_bun.png)
+
+<!-- clips:start -->
+
+## Animation gallery · 8 clips
+
+### All animations · 14.2 s
+
+![duskcap_bun full animation reel](previews/duskcap_bun-all.gif)
+
+summon → idle → walk ×3 → run ×5 → jump → attack → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/duskcap_bun-summon.gif) · 1.2 s · once | [Idle](previews/duskcap_bun-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![duskcap_bun summon](previews/duskcap_bun-summon.gif) | ![duskcap_bun idle](previews/duskcap_bun-idle.gif) |
+
+| [Walk](previews/duskcap_bun-walk.gif) · 0.8 s · loop | [Run](previews/duskcap_bun-run.gif) · 0.5 s · loop |
+|:---:|:---:|
+| ![duskcap_bun walk](previews/duskcap_bun-walk.gif) | ![duskcap_bun run](previews/duskcap_bun-run.gif) |
+
+| [Jump](previews/duskcap_bun-jump.gif) · 0.5 s · hold | [Attack](previews/duskcap_bun-attack.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![duskcap_bun jump](previews/duskcap_bun-jump.gif) | ![duskcap_bun attack](previews/duskcap_bun-attack.gif) |
+
+| [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once | [Death](previews/duskcap_bun-death.gif) · 0.95 s · hold |
+|:---:|:---:|
+| ![duskcap_bun hit](previews/duskcap_bun-hit.gif) | ![duskcap_bun death](previews/duskcap_bun-death.gif) |
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+The ears fold back as the bun crouches, then spring upright on a bounding headbutt.
+
+The eyes flare and close as the creature goes limp. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+The front paws land together. The hind paws follow a half beat later, and the ears trail the jump.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:duskcap_bun ~ ~ ~4
+/event entity @e[type=modelling:duskcap_bun,c=1] modelling:attack
+/damage @e[type=modelling:duskcap_bun,c=1] 1
+```
+
+Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Duskcap Bun front](previews/duskcap_bun-front.png) | ![Duskcap Bun back](previews/duskcap_bun-back.png) | ![Duskcap Bun left](previews/duskcap_bun-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Duskcap Bun right](previews/duskcap_bun-right.png) | ![Duskcap Bun top](previews/duskcap_bun-top.png) | ![Duskcap Bun bottom](previews/duskcap_bun-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Duskcap Bun texture](previews/duskcap_bun-texture.png) | ![Duskcap Bun icon](previews/duskcap_bun-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

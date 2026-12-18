@@ -2,6 +2,8 @@
 
 A towering guardian assembled from the same stone as the Eye Reliquary. Its paired fists float free of the shoulder plates.
 
+The Sentinel keeps its fists raised until it hears the right knock. Three taps from a Duskcap Bun are enough to let a crystal caravan past.
+
 ![Hollow Sentinel 3d](previews/hollow_sentinel-3d.png)
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

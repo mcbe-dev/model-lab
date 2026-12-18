@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:shardback",
+      "geometry": {
+        "default": "geometry.modelling.shardback"
+      },
+      "textures": {
+        "default": "textures/entity/shardback"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.shardback.idle",
+        "attack": "animation.modelling.shardback.attack",
+        "hit": "animation.modelling.shardback.hit",
+        "death": "animation.modelling.shardback.death",
+        "summon": "animation.modelling.shardback.summon",
+        "walk": "animation.modelling.shardback.walk",
+        "run": "animation.modelling.shardback.run",
+        "state": "controller.animation.modelling.shardback",
+        "reaction": "controller.animation.modelling.shardback.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

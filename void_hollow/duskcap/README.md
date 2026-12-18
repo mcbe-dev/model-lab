@@ -2,6 +2,8 @@
 
 A lantern fungus with a violet spotted cap, glowing gills and two young fruiting bodies. Its light attracts Gloom Moths in the folklore of the Hollow.
 
+At dusk the gills open and the spores catch in passing fur. Kits leave with bright tails. Buns sometimes leave with the entire cap.
+
 ![Duskcap 3d](previews/duskcap-3d.png)
 
 [Blockbench project](duskcap.bbmodel) · [Individual add-on](duskcap.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

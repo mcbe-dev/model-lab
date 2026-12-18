@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_kit",
+      "geometry": {
+        "default": "geometry.modelling.lantern_kit"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_kit"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_kit.idle",
+        "attack": "animation.modelling.lantern_kit.attack",
+        "hit": "animation.modelling.lantern_kit.hit",
+        "death": "animation.modelling.lantern_kit.death",
+        "summon": "animation.modelling.lantern_kit.summon",
+        "walk": "animation.modelling.lantern_kit.walk",
+        "run": "animation.modelling.lantern_kit.run",
+        "jump": "animation.modelling.lantern_kit.jump",
+        "state": "controller.animation.modelling.lantern_kit",
+        "reaction": "controller.animation.modelling.lantern_kit.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

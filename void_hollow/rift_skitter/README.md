@@ -2,6 +2,8 @@
 
 A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibles frame a single square pupil.
 
+When a Rift Cluster cracks, the skitter is first on the scene. It pries loose the glowing chips with its tusks and hides them under a shelf. Shardbacks know to look there first.
+
 ![Rift Skitter 3d](previews/rift_skitter-3d.png)
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

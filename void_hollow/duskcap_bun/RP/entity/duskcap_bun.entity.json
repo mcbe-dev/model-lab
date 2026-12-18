@@ -1,0 +1,42 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:duskcap_bun",
+      "geometry": {
+        "default": "geometry.modelling.duskcap_bun"
+      },
+      "textures": {
+        "default": "textures/entity/duskcap_bun"
+      },
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "animations": {
+        "idle": "animation.modelling.duskcap_bun.idle",
+        "attack": "animation.modelling.duskcap_bun.attack",
+        "hit": "animation.modelling.duskcap_bun.hit",
+        "death": "animation.modelling.duskcap_bun.death",
+        "summon": "animation.modelling.duskcap_bun.summon",
+        "walk": "animation.modelling.duskcap_bun.walk",
+        "run": "animation.modelling.duskcap_bun.run",
+        "jump": "animation.modelling.duskcap_bun.jump",
+        "state": "controller.animation.modelling.duskcap_bun",
+        "reaction": "controller.animation.modelling.duskcap_bun.reaction"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

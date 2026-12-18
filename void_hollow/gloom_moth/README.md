@@ -2,6 +2,8 @@
 
 A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face.
 
+Its wing spots mimic the eyes of the Watcher. With each visit to a Duskcap it brushes violet pollen onto the next, lighting a path through the garden.
+
 ![Gloom Moth 3d](previews/gloom_moth-3d.png)
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)

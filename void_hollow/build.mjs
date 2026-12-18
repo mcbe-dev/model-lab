@@ -15,7 +15,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileS
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,1,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,2,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -45,10 +45,15 @@ for(const p of products){
  separateFaces(p)
  if(mob){
   bones.push(...inserts(bones,(b,c)=>{
+   if(c.paint.endsWith('Face'))return {pad:0}
    if(c.paint==='eye')return {}
    if(c.paint==='wingeye')return {sides:[-1,1]}
    if(c.paint==='sigil')return {sides:[id==='rift_skitter'?1:-1],pad:0}
   }))
+  if(p.friend){
+   const face=bones.find(b=>b.name==='head').cubes[0].paint
+   for(const b of bones)if(/^(spent|flash)_/.test(b.name))b.cubes[0].paint=face+'_'+b.cubes[0].paint
+  }
   const cubes=[{origin:[-12,0,-12],size:[24,1,24],paint:'portal'}]
   for(let i=0;i<12;i++){
    const a=i*Math.PI/6,r=i%2?10:8
@@ -109,7 +114,7 @@ for(const p of products){
   }}}
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':{type:'bool',default:false,client_sync:true}}},
-   components:{'minecraft:physics':{has_gravity:id!=='gloom_moth',has_collision:true},'minecraft:health':{value:20,max:20},'minecraft:collision_box':{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
+   components:{'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:20,max:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
    component_groups:{'modelling:action':{'minecraft:timer':{time:1.6,looping:false,time_down_event:{event:'modelling:reset',target:'self'}}}},
    events:{'modelling:attack':{add:{component_groups:['modelling:action']},set_property:{'modelling:attacking':true}},'modelling:reset':{remove:{component_groups:['modelling:action']},set_property:{'modelling:attacking':false}}}
   }}

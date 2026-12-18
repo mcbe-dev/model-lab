@@ -24,7 +24,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,4)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,9)
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
@@ -74,7 +74,7 @@ for(const {id,mob} of products){
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:8,hollow_sentinel:7,gloom_moth:6}[id])
+  assert.equal(project.animations.length,{rift_skitter:8,hollow_sentinel:7,gloom_moth:6,duskcap_bun:8,lantern_kit:8,shardback:7,starfin:6,moon_owlet:6}[id])
   for(const edit of project.animations){
    const clip=clips[edit.name],type=edit.name.split('.').pop()
    assert.equal(client.animations[type],edit.name)
@@ -105,6 +105,5 @@ for(const {id,mob} of products){
  }
  console.log('PASS',id,cubes.length,'cubes')
 }
-validateGif('previews/attacks.gif',1.6)
-validateGif('previews/portals.gif',3.1)
+for(const file of fs.readdirSync('previews'))assert.equal(file,'void_hollow.png')
 console.log('PASS',ids.size,'pack UUIDs,',frames,'decoded GIF frames')

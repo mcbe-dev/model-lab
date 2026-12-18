@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Skitter RP",
+    "description": "Void Hollow • Rift Skitter",
+    "uuid": "52632779-a43f-495c-850a-f8506eacab60",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "67e61c35-e0dc-497c-81c6-82802c3fc909",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

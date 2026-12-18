@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "eye_reliquary",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_eye_reliquary": {
+      "textures": "textures/blocks/eye_reliquary"
+    }
+  }
+}

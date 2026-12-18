@@ -1,0 +1,66 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.gloom_moth": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.18,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.gloom_moth.reaction": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "hurt": "q.hurt_time > 0 && q.is_alive"
+            }
+          ]
+        },
+        "hurt": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.08,
+          "transitions": [
+            {
+              "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

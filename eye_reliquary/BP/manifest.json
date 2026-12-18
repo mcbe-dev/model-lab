@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Eye Reliquary BP",
+    "description": "Void Hollow • Eye Reliquary",
+    "uuid": "ba2f6f6c-db42-44cc-8415-53c2cc11ba66",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e8e0e550-c7ab-4ba0-8df5-99cb0bfac8e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "be09e165-f7fa-42fc-8f25-bb1b66fb81dc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

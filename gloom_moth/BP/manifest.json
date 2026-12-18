@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gloom Moth BP",
+    "description": "Void Hollow • Gloom Moth",
+    "uuid": "9553533e-1ec6-4a1d-89a4-00e8347654b9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "acaff613-d48b-4fa4-8efb-da1900f33508",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c53baa7b-d0ec-4dd1-8228-6408b1eb7ef2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

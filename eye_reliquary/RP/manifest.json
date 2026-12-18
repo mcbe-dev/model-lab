@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Eye Reliquary RP",
+    "description": "Void Hollow • Eye Reliquary",
+    "uuid": "be09e165-f7fa-42fc-8f25-bb1b66fb81dc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c6cae16e-1d69-4e9b-8c5b-91a34e2bd919",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

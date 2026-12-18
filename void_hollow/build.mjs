@@ -1,0 +1,112 @@
+import fs from 'node:fs'
+import path from 'node:path'
+import {createHash} from 'node:crypto'
+import {PNG} from 'pngjs'
+import {zipSync} from 'fflate'
+import {products,separateFaces} from './models.mjs'
+import {paint} from './paint.mjs'
+import {animate} from './motion.mjs'
+process.chdir(import.meta.dirname)
+const root=id=>id==='void_hollow'?'.':'../'+id
+const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,b)}
+const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
+const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
+const version=[1,0,0]
+function bundle(id,title,files,entries){
+ const atlas={},lang=[]
+ for(const p of entries){
+  const ns='modelling:'+p.id
+  if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+  else{
+   lang.push('tile.'+ns+'.name='+p.title)
+   atlas['modelling_'+p.id]={textures:'textures/blocks/'+p.id}
+  }
+ }
+ if(Object.keys(atlas).length)files['RP/textures/terrain_texture.json']={resource_pack_name:id,texture_name:'atlas.terrain',padding:8,num_mip_levels:4,texture_data:atlas}
+ for(const side of ['BP','RP']){
+  const rp=side==='RP'
+  files[side+'/manifest.json']={format_version:2,header:{name:title+' '+side,description:'Void Hollow • '+title,uuid:uuid(id+side),version,min_engine_version:[1,21,90]},modules:[{type:rp?'resources':'data',uuid:uuid(id+side+'module'),version}],...rp?{}:{dependencies:[{uuid:uuid(id+'RP'),version}]}}
+  files[side+'/texts/languages.json']=['en_US']
+  files[side+'/texts/en_US.lang']=lang.join('\n')
+ }
+ const pack={}
+ for(const [key,data] of Object.entries(files)){
+  pack[key]=encode(data)
+  if(id!=='void_hollow')write(root(id)+'/'+key,pack[key])
+ }
+ write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
+}
+const all={}
+for(const p of products){
+ const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
+ separateFaces(p)
+ const im=paint(p),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[],animations=[],files={}
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
+  outliner.push({name:bone.name,origin,uuid:uuid(id+bone.name),children})
+  for(const cube of bone.cubes){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
+   const key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   delete cube.paint
+  }
+ }
+ const description={identifier:geo,texture_width:width,texture_height:height}
+ if(mob)Object.assign(description,{visible_bounds_width:6,visible_bounds_height:5,visible_bounds_offset:[0,1,0]})
+ files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
+ files['RP/textures/'+kind+'/'+id+'.png']=png
+ if(mob){
+  const clips=animate(p),aliases={}
+  for(const [name,clip] of Object.entries(clips)){
+   aliases[name.split('.').at(-1)]=name
+   const animators={}
+   for(const [bone,tracks] of Object.entries(clip.bones)){
+    const keyframes=[]
+    animators[uuid(id+bone)]={name:bone,type:'bone',keyframes}
+    for(const [channel,track] of Object.entries(tracks))for(const [time,v] of Object.entries(track)){
+     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+    }
+   }
+   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
+  }
+  files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
+  const ctl='controller.animation.modelling.'+id,attacking="q.property('modelling:attacking')"
+  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{
+   [ctl]:{initial_state:'idle',states:{
+    idle:{animations:['idle'],blend_transition:.15,transitions:[{death:'!q.is_alive'},{attack:attacking}]},
+    attack:{animations:['attack'],blend_transition:.18,transitions:[{death:'!q.is_alive'},{idle:'!'+attacking}]},
+    death:{animations:['death']}
+   }},
+   [ctl+'.reaction']:{initial_state:'ready',states:{
+    ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
+    hurt:{animations:['hit'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+   }}
+  }}
+  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
+   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_alphatest'},
+   animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{animate:['state','reaction']},render_controllers:['controller.render.default'],
+   spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
+  }}}
+  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
+   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':{type:'bool',default:false,client_sync:true}}},
+   components:{'minecraft:physics':{has_gravity:id!=='gloom_moth',has_collision:true},'minecraft:health':{value:20,max:20},'minecraft:collision_box':{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
+   component_groups:{'modelling:action':{'minecraft:timer':{time:1.6,looping:false,time_down_event:{event:'modelling:reset',target:'self'}}}},
+   events:{'modelling:attack':{add:{component_groups:['modelling:action']},set_property:{'modelling:attacking':true}},'modelling:reset':{remove:{component_groups:['modelling:action']},set_property:{'modelling:attacking':false}}}
+  }}
+ }else{
+  files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{description:{identifier:ns,menu_category:{category:'nature'}},components:{
+   'minecraft:geometry':geo,'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
+   'minecraft:light_emission':p.light,'minecraft:light_dampening':0,
+   'minecraft:selection_box':{origin:[-7,0,-7],size:[14,16,14]},
+   'minecraft:collision_box':id==='eye_reliquary'?{origin:[-7,0,-6],size:[14,15,12]}:false,
+   'minecraft:destructible_by_mining':{seconds_to_destroy:1}
+  }}}
+ }
+ write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,5,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+bundle('void_hollow','Void Hollow',all,products)

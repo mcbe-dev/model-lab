@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gloom Moth RP",
+    "description": "Void Hollow • Gloom Moth",
+    "uuid": "c53baa7b-d0ec-4dd1-8228-6408b1eb7ef2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8b37f1b4-e8b0-4306-8282-407d97113bb5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

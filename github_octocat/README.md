@@ -27,7 +27,7 @@ In Survival, approach the hostile mob to trigger its delayed melee attack. It ha
 
 A two-tone Git branch grows from the ground. A chest sprouts on the upper node, opens at 1.85 s and releases Octocat. The branch and chest retract together as Octocat jumps clear. Movement, targeting and taming activate after the 3.4-second landing sequence.
 
-The 8.4-second preview samples the exported controller with simulated inputs at 20 Hz. Summon starts at 0 s, idle at 3.4 s, attack at 4.8 s, idle at 5.8 s, hit at 6.3 s, idle at 6.7 s and death at 7.5 s. GIFs repeat for review. Only idle loops in the controller.
+The 8.4-second preview samples the exported controller with simulated inputs at 20 Hz. Summon starts at 0 s, idle at 3.4 s, attack at 4.8 s, idle at 5.8 s, hit at 6.3 s, idle at 6.7 s and death at 7.5 s. GIFs repeat for review. Idle, walk and run loop. The body tips onto its side at full size and holds the landing until removal.
 
 | Summon · 3.4 s | Idle · 2 s | Hit · 0.4 s |
 | --- | --- | --- |

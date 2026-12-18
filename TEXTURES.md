@@ -24,6 +24,14 @@ The top-left corner is (0, 0). For an axis-aligned box of width W, height H and 
 | Four posts | (34,15), (39,15), (44,15), (49,15) | 4×8 each |
 | Handle arms / crossbar | (0,31), (6,31) / (12,31) | Two 4×3 arms / 10×2 bar |
 
+## Material review
+
+Read each visible face at native resolution, then check its silhouette and material at the size of the in-game model. Group highlights along the light-facing edge. Place a dark recess above a short reflected edge on chipped stone. Break long cloth bands with folds and staggered shadows. Keep bone tips light and shade the root where it meets the shell. Preserve quiet areas around eyes and lettering.
+
+The Void Hollow creatures and blocks share the [Watcher palette](void_watcher/palette.mjs). Their [surface patterns](void_hollow/surface.mjs) keep the stone, ivory and violet highlights consistent. Compare the front, back and side renders under the same lighting.
+
+Run `node check-textures.mjs` after installing the dependencies in [GitHub Octocat](github_octocat/). The check flags visible Box UV faces of at least 16 texels painted with a single opaque color. Review the material before editing. Intentional flat surfaces can remain simple. Scattered noise does not establish a material.
+
 ## Painting and export
 
 - Use a 1 px pencil in Paint mode. Start with large color shapes, then add contact shadows, edge highlights and scattered scratches. Bright centers make faces look rounded. Use short highlights for metal and reserve the bright core for the lens.

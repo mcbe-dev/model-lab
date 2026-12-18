@@ -3,10 +3,12 @@ const zero=[0,0,0]
 const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),values[i].map(v=>+v.toFixed(3))]))
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])
 export function animate(p){
- const idle={},attack={},hit={},death={}
+ const idle={},attack={},hit={},death={},summon={}
+ const rig=p.bones.filter(b=>!/^(portal|spent_|flash_)/.test(b.name))
+ const depth=Math.max(...rig.flatMap(b=>b.cubes.map(c=>c.origin[1]+c.size[1])))+2
  const moth=p.id==='gloom_moth',bug=p.id==='rift_skitter'
  const wave=f=>{const times=Array.from({length:33},(_,i)=>i/10);return keys(times,times.map(t=>f(t*2*Math.PI/3.2)))}
- for(const {name,pivot} of p.bones){
+ for(const {name,pivot} of rig){
   const [part,side,idx]=name.split('_'),s=+side||1
   const foot=part==='foot',leg=part==='leg',hand=part==='hand',wing=part==='wing',tail=part==='tail'
   const delta=t=>Math.sin(t*2)
@@ -35,21 +37,34 @@ export function animate(p){
   const push=foot?0:leg?1:hand?3:2
   hit[name]={position:keys([0,.1,.2,.35,.5],[zero,[0,push*.35,push],[0,0,push*.6],[0,0,-push*.2],zero])}
   if(!foot&&!leg)hit[name].rotation=keys([0,.1,.35,.5],[zero,[9,5,hand?s*15:-7],[-2,-1,2],zero])
-  const fall=foot?0:Math.min(pivot[1]*.6,bug?4:11)
+  // Preserve the silhouette all the way through the surface.
+  const folded=wing||tail?[0,s*40,-s*22]:hand?[0,0,12*s]:leg?[0,s*(idx-1)*12,-s*19]:
+   part==='head'?[-22,0,10]:part==='jaw'?[0,-s*18,0]:part==='body'?[-9,0,5]:zero
+  const sag=hand?6:part==='head'?3:bug&&!leg?2:moth?3:0
   death[name]={
-   position:keys([0,.2,.45,.7,.95],[zero,[0,foot?0:1,0],[0,-fall*.35,0],[pivot[0]*.26,-fall*.65,1],[pivot[0]*.52,-fall,2]]),
-   rotation:keys([0,.35,.65,.95],[zero,[0,0,-s*13],[25,s*22,s*36],[45,s*45,s*90]]),
-   scale:keys([0,.25,.5,.75,.95],[1,1.03,.78,.32,0].map(a=>[a,a,a]))
+   position:keys([0,.1,.2,.3,.4,.5,.65,.8,.95],[zero,[0,1.4,0],[0,.2,0],[0,-sag*.6,0],[0,-sag,0],[0,-.10*depth-sag,0],[0,-.58*depth,0],[0,-depth,0],[0,-depth,0]]),
+   rotation:keys([0,.15,.3,.5,.8,.95],[zero,zero,folded,folded,zero,zero])
+  }
+  summon[name]={
+   position:keys([0,.25,.45,.7,.9,1.05,1.2],[[0,-depth,0],[0,-depth,0],[0,-.78*depth,0],[0,-.15*depth,0],[0,2,0],[0,.3,0],zero]),
+   rotation:keys([0,.45,.85,1.2],[zero,folded,zero,zero])
   }
  }
+ const size=bug?1.7:moth?2.45:2.15
+ const open=(times,values,angle)=>({
+  scale:keys(times,values.map(n=>[n*size,n*size,n*size])),
+  rotation:keys([0,times.at(-1)],[zero,[0,angle,0]])
+ })
+ death.portal=open([0,.25,.35,.5,.8,.9,.95],[0,0,.45,1,1,.5,0],-135)
+ summon.portal=open([0,.1,.25,.8,.95,1.1,1.2],[0,.5,1,1,.8,.2,0],155)
  const clips={}
- for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,false],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame']]){
+ for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,false],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,false]]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
  const actions=moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
  for(const [action,length] of actions){
   const bones={},fast=action==='run',jump=action==='jump'
-  for(const {name} of p.bones){
+  for(const {name} of rig){
    const [part,side,index]=name.split('_'),s=Number(side)||1
    const track=bones[name]={}
    const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
@@ -83,6 +98,9 @@ export function animate(p){
    }
   }
   clips['animation.modelling.'+p.id+'.'+action]={bones,animation_length:length,loop:jump?'hold_on_last_frame':true}
+ }
+ for(const clip of Object.values(clips)){
+  if(clip.bones!==hit&&!clip.bones.portal)clip.bones.portal={scale:keys([0,clip.animation_length],[zero,zero])}
  }
  return clips
 }

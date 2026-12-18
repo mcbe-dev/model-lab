@@ -1,3 +1,4 @@
+import {inserts,insertTracks,fracturePixel} from './fracture.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
@@ -10,14 +11,9 @@ const id='void_watcher', ns='modelling:'+id, geo='geometry.modelling.'+id
 const uuid=s=>createHash('sha256').update(id+s).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{recursive:true});fs.writeFileSync(file,data)}
 const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
-const img=n=>new PNG({width:n,height:n}), atlas=img(64)
+const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:64,height:96})
 function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
-const rock=['090810','100d19','181421','201a2b','272136','342a46','463655']
-const gem=['401352','662078','872798','a633bd','ca39ec','ec55ff','fc97ff','ffdcff']
-const eye=[
-'122334443322','234454345432','245322123542','343105501343',
-'3520....0253','4315....5134','4414....4144','3520....0253',
-'343104401343','245321123542','234454345432','122334443322']
+import {rock,gem,eye,ivory} from './palette.mjs'
 let seed=369
 const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
 function tile(u,v,n,kind){
@@ -45,6 +41,10 @@ tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon');tile(0,50,5,'orb')
 const icon=img(16)
 const rows=['................','..xxx......xxx..','..xPx......xpx..','..xxx######xxx..','...#bbbbbbbb#...','...#bPPppPPb#...','...#bPpvvpPb#...','...#bpvxxvpb#...','...#bpvxxvpb#...','...#bPpvvpPb#...','...#bPPppPPb#...','...#bbbbbbbb#...','..xxx######xxx..','..xpx......xPx..','..xxx......xxx..','................']
 rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')pixel(icon,x,y,({x:'100b1d','#':'0c0914',b:'332742',P:'fb93ff',p:'d443ed',v:'73258c'})[c])}))
+for(const s of [-1,1]){
+ const x=s<0?5:10
+ pixel(icon,x,3,ivory[2]);pixel(icon,x,2,ivory[4]);pixel(icon,x,1,ivory[5])
+}
 save('./void_watcher.png',PNG.sync.write(icon))
 const bones=[],groups=[],elements=[]
 function cube(name,center,n,uv){
@@ -55,6 +55,30 @@ function cube(name,center,n,uv){
  groups.push({name,origin:pivot,uuid:uuid(name),children:[uuid('cube'+name)]})
 }
 cube('core',[0,18,0],16,[0,0])
+// Each stepped horn belongs to the core. Keep the four orbiters unadorned.
+for(const s of [-1,1]){
+ const pieces=[
+  [4,25,0,4,3,4,0,86],
+  [5.5,28,0,3,3,3,16,86],
+  [6,31,.5,2,2,2,28,86],
+  [6.5,33,1,1,1,1,36,86]
+ ]
+ for(const [i,[x,y,z,w,h,d,u,v]] of pieces.entries()){
+  const origin=[s*x-w/2,y,z-d/2],size=[w,h,d],uv=[u,v]
+  const name='ivory_'+s+'_'+i,key=uuid(name)
+  const from=[-origin[0]-w,y,origin[2]]
+  bones[0].cubes.push({origin,size,uv})
+  groups[0].children.push(key)
+  elements.push({...elements[0],name,uuid:key,from,to:from.map((n,k)=>n+size[k]),uv_offset:uv})
+  for(let j=0;j<h+d;j++)for(let k=0;k<2*(w+d);k++){
+   if(j<d&&(k<d||k>=d+2*w))continue
+   const top=j<d&&k<d+w
+   const edge=k%(w+d),shade=edge===0||edge===d?1:0
+   const tone=j<d?top?4:2:j===h+d-1?1:j===d?4:3
+   pixel(atlas,u+k,v+j,ivory[Math.min(5,tone+shade+(i>=2?1:0))])
+  }
+ }
+}
 const moons=[[-13,10,-5],[13,10,6],[13,-10,-5],[-13,-10,6]]
 moons.forEach(([x,y,z],i)=>cube('satellite_'+i,[x,18+y,z],8,[i%2*32,33]))
 cube('bolt',[0,18,0],5,[0,50])
@@ -72,15 +96,28 @@ for(let axis=0;axis<3;axis++){
 for(let y=50;y<60;y++)for(let x=31;x<51;x++){
  pixel(atlas,x,y,gem[(x+y)%7===0?7:(y<54||x%5===1?5:4)])
 }
+const panels=inserts(bones,(b,c)=>b.name==='core'&&c.size[0]===16?{pad:2}:b.name.startsWith('satellite')?{pad:2}:null)
+for(const panel of panels){
+ const {name,pivot,cubes:[cube]}=panel
+ const {origin:[x,y,z],size:[w,h],paint}=cube
+ const u=paint==='flash'?0:28,v=w===12?64:80
+ cube.uv=[u,v]
+ for(let j=0;j<h;j++)for(let i=0;i<w*2;i++)pixel(atlas,u+i,v+j,fracturePixel(paint,i%w,j,w,h))
+ delete cube.paint
+ const origin=[-pivot[0],pivot[1],pivot[2]],key=uuid('cube'+name)
+ groups.push({name,origin,uuid:uuid(name),children:[key]})
+ elements.push({...elements[0],name,uuid:key,origin,from:[-x-w,y,z],to:[-x,y+h,z],uv_offset:cube.uv})
+ bones.push(panel)
+}
 const png=PNG.sync.write(atlas)
 save('RP/textures/entity/'+id+'.png',png)
-const animations={},clips=[]
+const animations={},clips=[],writers={}
 const round=v=>v.map(x=>+x.toFixed(4)),uniform=x=>[x,x,x]
 function clip(type,length,loop){
  const name='animation.modelling.'+id+'.'+type, tracks={},animators={}
  animations[name]={loop,animation_length:length,bones:tracks}
  clips.push({name,uuid:uuid(type),loop:loop===true?'loop':loop?'hold':'once',length,snapping:20,animators})
- return (bone,channel,keys)=>{
+ return writers[name]=(bone,channel,keys)=>{
   const a=animators[uuid(bone)]??={name:bone,type:'bone',keyframes:[]}
   const values=(tracks[bone]??={})[channel]={}
   for(const [t,raw] of keys){
@@ -90,10 +127,17 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
+for(const [name,clip] of Object.entries(animations)){
+ const extra={...clip.bones}
+ insertTracks(panels,name.split('.').at(-1),clip.animation_length,extra)
+ for(const panel of panels)for(const [channel,track] of Object.entries(extra[panel.name]??{})){
+  writers[name](panel.name,channel,Object.entries(track).map(([t,v])=>[+t,v]))
+ }
+}
 const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
-json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:64,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
+json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:96,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
-json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:64,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
+json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,4,1.125],resolution:{width:64,height:96},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 
 const ctl='controller.animation.modelling.'+id,flag='modelling:attacking',dying='modelling:dying'
 const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')"

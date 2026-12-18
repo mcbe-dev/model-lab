@@ -30,7 +30,7 @@ for(const p of products){
 function pose(p,clip,t){
  return Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
-  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
+  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'?0:1)}]
  }))
 }
 function enlarge(src,n){
@@ -82,6 +82,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    if(dot(view,normalWorld)<1e-6)continue
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
+   if(Math.abs(det)<1e-8)continue
    const xs=corners.map(p=>p[0]),ys=corners.map(p=>p[1])
    const lighting=.89+dot(normalWorld,[-.19,.34,-.13])
    const xmax=Math.min(w,Math.ceil(Math.max(...xs))),ymax=Math.min(h,Math.ceil(Math.max(...ys)))
@@ -90,8 +91,12 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     if(i<0||i>=1||j<0||j>=1)continue
     const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
     if(z<zbuf[idx])continue
-    zbuf[idx]=z
+    // Reconstruct world height for an opaque floor at the summoning point.
+    if((clip==='death'||clip==='summon')&&name!=='portal'&&
+     ((h/2-y-.5)/scale+cy*cos(pitch))*cos(pitch)+z*sin(pitch)<0)continue
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W,D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
+    if(!tex.data[k+3])continue
+    zbuf[idx]=z
     const light=tex.data[k]>130&&tex.data[k+2]>150?Math.max(1,lighting):lighting
     buf[idx*4+3]=255;for(let ch=0;ch<3;ch++)buf[idx*4+ch]=Math.min(255,Math.round(tex.data[k+ch]*light))
    }
@@ -152,10 +157,18 @@ function animateGif(file,count,get){
 if(!process.argv.includes('--still')){
  for(const p of products.filter(p=>p.mob)){
   for(const [action,clip] of Object.entries(p.clips)){
+   if(action==='death'||action==='summon'){
+    animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,448,p.yaw,.42,action,t,'hero',1.35))
+    continue
+   }
    const extra=action==='idle'?1:action==='hit'?1.09:1.27
    animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,384,p.yaw,p.pitch,action,t,'hero',extra))
   }
  }
+ animateGif('previews/portals',62,t=>grid(products.slice(0,3).map(p=>{
+  const action=t<1.2?'summon':t<1.9?'idle':'death'
+  return render(p,320,p.yaw,.42,action,t-(action==='summon'?0:action==='idle'?1.2:1.9),'hero',1.35)
+ }),320,320))
  animateGif('previews/attacks',32,t=>grid(products.slice(0,3).map(p=>render(p,320,p.yaw,p.pitch,'attack',t,'hero',1.26)),320,320))
 }
 

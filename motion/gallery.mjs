@@ -22,17 +22,19 @@ for(const [type,size] of [['3d',384],['texture',516],['icon',196]]){
  const im=grid(ids.map(id=>PNG.sync.read(source(id,type+'.png'))),size)
  fs.writeFileSync('previews/'+type+'.png',PNG.sync.write(im))
 }
-const readers=ids.map((id,i)=>new GifReader(source(id,(['fly','glide'][i-4]??'walk')+'.gif')))
+for(const mode of ['movement','death']){
+const readers=ids.map((id,i)=>new GifReader(source(id,mode==='death'?'death.gif':(['fly','glide'][i-4]??'walk')+'.gif')))
 const encoder=gif.GIFEncoder()
 let palette
-for(let t=0;t<96;t++){
+for(let t=0;t<(mode==='death'?26:96);t++){
  const im=grid(readers.map(r=>{
   const {width,height}=r,data=Buffer.alloc(width*height*4)
-  r.decodeAndBlitFrameRGBA(t%r.numFrames(),data)
+  r.decodeAndBlitFrameRGBA(mode==='death'?Math.min(t,r.numFrames()-1):t%r.numFrames(),data)
   return {width,height,data}
  }),288)
- palette??=gif.quantize(im.data,256)
+ if(!palette||mode==='death')palette=gif.quantize(im.data,256)
  encoder.writeFrame(gif.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
 }
 encoder.finish()
-fs.writeFileSync('previews/movement.gif',encoder.bytes())
+fs.writeFileSync('previews/'+mode+'.gif',encoder.bytes())
+}

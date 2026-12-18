@@ -28,18 +28,18 @@ export function paint(part,x,y,f,w,h,uv){
  case 'brim':{
   if(side)return +row(['233443332333443322'],u,0)
   const d=Math.min(e,y,15-y)
-  if(f===5)return d===0?2:1
+  if(f===5)return d===0?2:Math.max(1,cloth-2)
   if(d===0)return cloth+1
   if(d>=2)return Math.max(1,cloth-2)
   return cloth
  }
  case 'crown':
-  if(!side)return f===4?cloth:1
+  if(!side)return f===4?cloth:Math.max(1,cloth-2)
   if(y===0)return Math.max(1,cloth-1)
   if(e===0)return gold(y===1?3:1)
   return gold(+row(metal,u,y-1))
  case 'fold':case 'bend':case 'tip':case 'hook':
-  if(!side)return f===4?cloth+1:1
+  if(!side)return f===4?cloth+1:Math.max(1,cloth-2)
   if(part==='fold'&&f===1&&x===2&&y===1)return gold(4)
   return Math.min(5,Math.max(1,cloth+(y===h-1?-1:0)+(e===0?-1:0)+(x===w-2&&y===0?1:0)))
  case 'bell':return y?x?1:3:x?4:6
@@ -52,10 +52,10 @@ export function paint(part,x,y,f,w,h,uv){
    if(a===2.5&&y>=2&&y<=4||y===3&&a>=1.5&&a<=3.5)return gold(y===3&&a===2.5?6:y===4?3:4)
    return ink('p',+row(mask,x,y))
   }
-  if(!side)return f===5?1:green
+  if(!side)return f===5?Math.max(1,green-3):green
   return Math.max(1,green-(y===0?2:y===1||y===7?1:0))
  case 'cloak':
-  if(!side)return 1
+  if(!side)return Math.max(1,cloth-2)
   if(f===1&&a<1.5+(y>5?1:0))return ink('m',Math.max(1,green-(y<3?2:0)))
   if(f===1&&a===(y>5?2.5:1.5))return jade(y<2?2:4)
   if(y===8)return e===0?1:2
@@ -63,11 +63,11 @@ export function paint(part,x,y,f,w,h,uv){
   if(f===3&&(a===.5&&[1,5].includes(y)||a===1.5&&[2,4].includes(y)||a===2.5&&y===3))return gold(y===2?5:3)
   if(f===3&&a===.5&&y===3)return jade(5)
   if(e===1&&y===6)return gold(3)
-  return +row(cloak,x,Math.min(y,4))
- case 'scarf':return side?+row(scarf,u,y):f===4?3:1
+  return +row(cloak,x,Math.min(y,4))-(y>=4&&cloth<=3?1:0)
+ case 'scarf':return side?+row(scarf,u,y):Math.max(1,+row(scarf,u,y)-(f===4?0:2))
  case 'clasp':return x===1&&y===1?jade(5):gold(+row(['564','423','231'],x,y))
  case 'boot':
-  if(!side)return f===5?1:2
+  if(!side)return f===5?+row(['1111','1221','1121','0110'],x,y):Math.max(1,green-2)
   if(y===0)return Math.max(1,green-2)
   if(y===5)return e===0?0:1
   if(y===4)return f===1?+row(['1413'],x,0):green-2

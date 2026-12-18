@@ -65,7 +65,7 @@ for(const {id,mob} of products){
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:7,hollow_sentinel:6,gloom_moth:5}[id])
+  assert.equal(project.animations.length,{rift_skitter:8,hollow_sentinel:7,gloom_moth:6}[id])
   for(const edit of project.animations){
    const clip=clips[edit.name],type=edit.name.split('.').pop()
    assert.equal(client.animations[type],edit.name)
@@ -76,7 +76,7 @@ for(const {id,mob} of products){
     const keys=edit.animators[group.uuid].keyframes
     for(const [channel,data] of Object.entries(track)){
      const entries=Object.entries(data)
-     if(type!=='death'&&type!=='jump')assert.deepEqual(entries[0][1],entries.at(-1)[1])
+     if(!['death','jump','summon'].includes(type))assert.deepEqual(entries[0][1],entries.at(-1)[1])
      for(const [t,v] of entries){
       const dp=keys.find(k=>k.time===+t&&k.channel===channel).data_points[0]
       assert.deepEqual([+dp.x,+dp.y,+dp.z],v)
@@ -97,4 +97,5 @@ for(const {id,mob} of products){
  console.log('PASS',id,cubes.length,'cubes')
 }
 validateGif('previews/attacks.gif',1.6)
+validateGif('previews/portals.gif',3.1)
 console.log('PASS',ids.size,'pack UUIDs,',frames,'decoded GIF frames')

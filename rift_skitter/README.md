@@ -6,7 +6,7 @@ A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibl
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../void_hollow/)
 
-55 cubes · 9 bones · 64×64 atlas · [32×32 gallery icon](rift_skitter.png)
+72 cubes · 14 bones · 128×64 atlas · [32×32 gallery icon](rift_skitter.png)
 
 ## Animation gallery
 
@@ -18,6 +18,12 @@ The legs brace and the jaws open before a short forward bite.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Rift Skitter hit](previews/rift_skitter-hit.gif) | ![Rift Skitter death](previews/rift_skitter-death.gif) |
 
+### Summon · 1.2 s
+
+![Rift Skitter summon](previews/rift_skitter-summon.gif)
+
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
 ## Movement
 
 The skitter alternates two tripods and folds its legs in the air.
@@ -28,14 +34,14 @@ The skitter alternates two tripods and folds its legs in the air.
 
 ![Rift Skitter jump](previews/rift_skitter-jump.gif)
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 
 Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
 ```mcfunction
-/summon modelling:rift_skitter ~ ~1 ~4
+/summon modelling:rift_skitter ~ ~ ~4
 /event entity @e[type=modelling:rift_skitter,c=1] modelling:attack
 /damage @e[type=modelling:rift_skitter,c=1] 1
 ```

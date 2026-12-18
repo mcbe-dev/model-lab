@@ -6,7 +6,7 @@ A towering guardian assembled from the same stone as the Eye Reliquary. Its pair
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../void_hollow/)
 
-44 cubes · 6 bones · 128×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
+65 cubes · 15 bones · 128×128 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
 ## Animation gallery
 
@@ -18,6 +18,12 @@ Both fists rise above the mask and slam into the floor together.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Hollow Sentinel hit](previews/hollow_sentinel-hit.gif) | ![Hollow Sentinel death](previews/hollow_sentinel-death.gif) |
 
+### Summon · 1.2 s
+
+![Hollow Sentinel summon](previews/hollow_sentinel-summon.gif)
+
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
 ## Movement
 
 The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.
@@ -26,14 +32,14 @@ The sentinel counterbalances each heavy step with the opposite fist. Its feet st
 
 ![Hollow Sentinel run](previews/hollow_sentinel-run.gif)
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 
 Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
 ```mcfunction
-/summon modelling:hollow_sentinel ~ ~1 ~4
+/summon modelling:hollow_sentinel ~ ~ ~4
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
 /damage @e[type=modelling:hollow_sentinel,c=1] 1
 ```

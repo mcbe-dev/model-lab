@@ -6,7 +6,7 @@ A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wing
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../void_hollow/)
 
-45 cubes · 5 bones · 64×64 atlas · [32×32 gallery icon](gloom_moth.png)
+76 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
 
 ## Animation gallery
 
@@ -18,20 +18,26 @@ The wings lift, fold into a narrow dive and flare on recovery.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Gloom Moth hit](previews/gloom_moth-hit.gif) | ![Gloom Moth death](previews/gloom_moth-death.gif) |
 
+### Summon · 1.2 s
+
+![Gloom Moth summon](previews/gloom_moth-summon.gif)
+
+The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
 ## Movement
 
 The wings beat faster in flight and the tails follow with a delay.
 
 ![Gloom Moth fly](previews/gloom_moth-fly.gif)
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 
 Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
 ```mcfunction
-/summon modelling:gloom_moth ~ ~1 ~4
+/summon modelling:gloom_moth ~ ~ ~4
 /event entity @e[type=modelling:gloom_moth,c=1] modelling:attack
 /damage @e[type=modelling:gloom_moth,c=1] 1
 ```

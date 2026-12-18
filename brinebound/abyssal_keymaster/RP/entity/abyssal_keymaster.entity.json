@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:abyssal_keymaster",
+      "geometry": {
+        "default": "geometry.modelling.abyssal_keymaster"
+      },
+      "textures": {
+        "default": "textures/entity/abyssal_keymaster"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.abyssal_keymaster.summon",
+        "idle": "animation.modelling.abyssal_keymaster.idle",
+        "walk": "animation.modelling.abyssal_keymaster.walk",
+        "unlock": "animation.modelling.abyssal_keymaster.unlock",
+        "hit": "animation.modelling.abyssal_keymaster.hit",
+        "death": "animation.modelling.abyssal_keymaster.death",
+        "state": "controller.animation.modelling.abyssal_keymaster"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.abyssal_keymaster"
+      ],
+      "spawn_egg": {
+        "base_color": "#cb3253",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tide Mine BP",
+    "description": "Brinebound • Tide Mine",
+    "uuid": "e2253316-ae27-4a41-8d97-59bfddd1231a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dedb97da-18c6-4eb1-82bd-c2fd78cf1c1e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2d1508d8-b734-4d43-8471-875d75da5f64",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

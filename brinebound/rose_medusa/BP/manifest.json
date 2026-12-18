@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rose Medusa BP",
+    "description": "Brinebound • Rose Medusa",
+    "uuid": "bb2f99e5-488d-4f8f-856c-33a2e5e15fcb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f4b8edca-bd57-47a4-8a35-60617e60b80e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ae5d415f-e1c1-4bc3-8ea4-a96161f6fe7a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

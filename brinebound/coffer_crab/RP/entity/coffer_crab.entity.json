@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:coffer_crab",
+      "geometry": {
+        "default": "geometry.modelling.coffer_crab"
+      },
+      "textures": {
+        "default": "textures/entity/coffer_crab"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.coffer_crab.summon",
+        "idle": "animation.modelling.coffer_crab.idle",
+        "walk": "animation.modelling.coffer_crab.walk",
+        "reveal": "animation.modelling.coffer_crab.reveal",
+        "hit": "animation.modelling.coffer_crab.hit",
+        "death": "animation.modelling.coffer_crab.death",
+        "state": "controller.animation.modelling.coffer_crab"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.coffer_crab"
+      ],
+      "spawn_egg": {
+        "base_color": "#de513c",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

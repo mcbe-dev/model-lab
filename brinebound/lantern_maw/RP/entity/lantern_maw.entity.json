@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_maw",
+      "geometry": {
+        "default": "geometry.modelling.lantern_maw"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_maw"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.lantern_maw.summon",
+        "idle": "animation.modelling.lantern_maw.idle",
+        "walk": "animation.modelling.lantern_maw.walk",
+        "bite": "animation.modelling.lantern_maw.bite",
+        "hit": "animation.modelling.lantern_maw.hit",
+        "death": "animation.modelling.lantern_maw.death",
+        "state": "controller.animation.modelling.lantern_maw"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_maw"
+      ],
+      "spawn_egg": {
+        "base_color": "#346d62",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

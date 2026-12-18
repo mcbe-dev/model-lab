@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Penny Squid BP",
+    "description": "Brinebound • Penny Squid",
+    "uuid": "d9324c79-2f46-497d-808e-1d209bf1c596",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b4ed9215-1b71-4be1-8cdb-36c4f9466841",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c46bbe22-2bb0-473e-8ee6-07f1134d3496",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

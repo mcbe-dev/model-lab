@@ -4,6 +4,14 @@ Products in a collection live under its folder. Each product directory contains 
 
 | Product | Description |
 | --- | --- |
+| [Brinebound](brinebound/) | Seven copper-clad sea creatures and salvagers at a drowned gate. |
+| [Abyssal Keymaster](brinebound/abyssal_keymaster/) | Eight arms guard the floodgate. The port arm hoists an anchor while the starboard arm turns the gate key. |
+| [Lantern Maw](brinebound/lantern_maw/) | A wreck fish lures salvagers with a hanging lamp. The lower jaw snaps shut beneath two rows of ivory teeth. |
+| [Rose Medusa](brinebound/rose_medusa/) | The rosy bell folds over a lemon lantern. Eight trailing filaments sweep inward in a delayed wave. |
+| [Wreck Lamplighter](brinebound/wreck_lamplighter/) | A brass-helmeted diver lifts a caged lamp to signal the crew. A diagonal rope and torn red sash mark the old salvage guild. |
+| [Coffer Crab](brinebound/coffer_crab/) | A six-legged crab carries a lockbox on its back. The lid swings open to reveal coins and a coral ruby between its pincers. |
+| [Penny Squid](brinebound/penny_squid/) | The smallest courier wears a patinated thimble for a helmet. Its striped arms fan out and tuck under the visor for a jet hop. |
+| [Tide Mine](brinebound/tide_mine/) | A drifting mine watches the channel through a barred lens. Eight copper plungers extend as the central wheel winds up. |
 | [Meridian Vault](meridian_vault/) | Six clockwork custodians guard a celestial archive lit by blue fire. |
 | [Zenith Keeper](meridian_vault/zenith_keeper/) | An independent astrolabe floats beside the keeper and channels its attacks. |
 | [Solstice Hart](meridian_vault/solstice_hart/) | This stag carries the two branches of the solar calendar. Its antlers dip to trace the shortest day. |

@@ -1,0 +1,56 @@
+import {PNG} from 'pngjs'
+const colors={
+ bronze:'542932 884134 b85a30 e78039 ffb652 ffe195',
+ reef:'17343e 205052 31746b 509b7d 83c697 b5e1a5',
+ rose:'741d40 a72449 d83356 f95266 ff8076 ffc497',
+ blush:'a7364e cd5258 ee786b ffab80 ffd298 fff8d3',
+ gold:'9e5122 c78120 e9ad25 ffdb37 fff374 ffffc5',
+ light:'a1ae1b cada22 f7fa37 ffff72 ffffaa fffff0',
+ dark:'0d121f 121d27 192937 283943 384856 536364',
+ oak:'291e2c 422535 673937 96533c be7342 eb9e5c',
+ cloth:'181929 252638 393543 514756 796369 a88879',
+ pearl:'8a5051 b37952 d7a871 f4d69c fff1c6 fffff3',
+ pink:'8a2053 bd2664 ee3972 ff5d8e ff94a2 ffcbaf'
+}
+for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))
+export function paint(p){
+ const boxes=p.bones.flatMap(b=>b.cubes).sort((a,b)=>b.size[1]+b.size[2]-a.size[1]-a.size[2])
+ let width=64,height
+ do{
+  width*=2
+  let x=0,y=0,line=0
+  for(const c of boxes){
+   const [w,h,d]=c.size
+   if(x+2*(w+d)>width){x=0;y+=line;line=0}
+   c.uv=[x,y];x+=2*(w+d);line=Math.max(line,h+d)
+  }
+  height=2**Math.ceil(Math.log2(y+line))
+ }while(height>width)
+ const im=new PNG({width,height})
+ for(const {uv:[u,v],size:[w,h,d],paint} of boxes){
+  function face(a,b,W,H,top=0){
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const X=x+a+u,Y=y+b+v
+    const wave=Math.sin(X*.89+Math.floor(Y/2)*1.2)+Math.cos(Y*1.7+Math.floor(X/3))
+    let mat=paint,tone=2+top+(wave>.78?1:wave<-.98?-1:0)
+    if(paint==='reef'&&wave< -1.36)mat='bronze'
+    if(paint==='oak'&&x%4===0)tone--
+    if(!y&&H>1)tone+=mat==='bronze'?2:1
+    if(y===H-1&&H>2)tone--
+    if(!x&&W>1)tone++
+    if(x===W-1&&W>2)tone--
+    if(mat==='light')tone=2+top+(x&&y&&x<W-1&&y<H-1?2:0)
+    if(mat==='blush'&&W>=3&&H>=3&&x===1&&y===1)tone=0
+    im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,tone))],4*(Y*width+X))
+   }
+  }
+  face(d,0,w,d,1);face(d+w,0,w,d,-1)
+  face(0,d,d,h);face(d,d,w,h);face(d+w,d,d,h);face(w+2*d,d,w,h)
+ }
+ return im
+}
+export function emissive(im){
+ const data=Buffer.from(im.data)
+ for(let i=0;i<data.length;i+=4)if(colors.light.includes(data.readUInt32BE(i)))data[i+3]=32
+ return PNG.sync.write({...im,data})
+}

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tide_mine",
+      "geometry": {
+        "default": "geometry.modelling.tide_mine"
+      },
+      "textures": {
+        "default": "textures/entity/tide_mine"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.tide_mine.summon",
+        "idle": "animation.modelling.tide_mine.idle",
+        "walk": "animation.modelling.tide_mine.walk",
+        "arm": "animation.modelling.tide_mine.arm",
+        "hit": "animation.modelling.tide_mine.hit",
+        "death": "animation.modelling.tide_mine.death",
+        "state": "controller.animation.modelling.tide_mine"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tide_mine"
+      ],
+      "spawn_egg": {
+        "base_color": "#287977",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

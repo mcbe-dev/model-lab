@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rose_medusa",
+      "geometry": {
+        "default": "geometry.modelling.rose_medusa"
+      },
+      "textures": {
+        "default": "textures/entity/rose_medusa"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.rose_medusa.summon",
+        "idle": "animation.modelling.rose_medusa.idle",
+        "walk": "animation.modelling.rose_medusa.walk",
+        "pulse": "animation.modelling.rose_medusa.pulse",
+        "hit": "animation.modelling.rose_medusa.hit",
+        "death": "animation.modelling.rose_medusa.death",
+        "state": "controller.animation.modelling.rose_medusa"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rose_medusa"
+      ],
+      "spawn_egg": {
+        "base_color": "#ff5084",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

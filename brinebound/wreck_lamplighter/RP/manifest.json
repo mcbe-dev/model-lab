@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Wreck Lamplighter RP",
+    "description": "Brinebound • Wreck Lamplighter",
+    "uuid": "5f1126bb-b52a-493b-81f2-1ea721a198ce",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6f08f682-e0e4-4677-8650-778ab6dab90c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

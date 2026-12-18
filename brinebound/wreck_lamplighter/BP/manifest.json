@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Wreck Lamplighter BP",
+    "description": "Brinebound • Wreck Lamplighter",
+    "uuid": "b6baeac0-c4a5-4f24-82cd-bb41024ae518",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a189c366-3804-4612-8207-33bc449bc48f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5f1126bb-b52a-493b-81f2-1ea721a198ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

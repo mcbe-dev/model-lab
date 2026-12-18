@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rose Medusa RP",
+    "description": "Brinebound • Rose Medusa",
+    "uuid": "ae5d415f-e1c1-4bc3-8ea4-a96161f6fe7a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c3362d2b-51d0-4ad3-8e63-f60e2eb39b1a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

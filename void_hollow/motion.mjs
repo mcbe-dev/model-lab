@@ -5,7 +5,7 @@ const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),val
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])
 export function animate(p){
  const idle={},attack={},hit={},death={},summon={}
- const rig=p.bones.filter(b=>!/^(portal|bolt_|spent_|flash_)/.test(b.name))
+ const rig=p.bones.filter(b=>!/^(portal|bolt_|lid_)/.test(b.name))
  const depth=Math.max(...rig.flatMap(b=>b.cubes.map(c=>c.origin[1]+c.size[1])))+2
  const moth=p.id==='gloom_moth',bug=p.id==='rift_skitter'
  const wave=f=>{const times=Array.from({length:33},(_,i)=>i/10);return keys(times,times.map(t=>f(t*2*Math.PI/3.2)))}

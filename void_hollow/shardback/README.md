@@ -8,7 +8,7 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 [Blockbench project](shardback.bbmodel) · [Individual add-on](shardback.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-49 cubes · 16 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
+53 cubes · 17 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
 
 <!-- clips:start -->
 
@@ -52,7 +52,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Crystal volley** · Rift shards form a fan before spreading out in flight.
 
-The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

@@ -1,5 +1,5 @@
 import {arm} from './combat.mjs'
-import {inserts,insertTracks} from './void_watcher/fracture.mjs'
+import {reserve,splitEye,foldKeys,energy,timerScripts} from './eyes.mjs'
 import {locomotion} from '../motion/gaits.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -16,7 +16,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileS
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,4,0]:entries[0].adult?[2,0,0]:entries[0].mob?[1,1,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,5,0]:entries[0].adult?[2,1,0]:entries[0].mob?[1,2,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -46,11 +46,6 @@ for(const p of products){
  separateFaces(p)
  if(mob){
   arm(p)
-  bones.push(...inserts(bones,(b,c)=>{
-   if(c.paint==='eye'||c.paint==='iris')return {}
-   if(c.paint==='wingeye')return {sides:[-1,1]}
-   if(c.paint==='sigil')return {sides:[id==='rift_skitter'?1:-1],pad:0}
-  }))
   const cubes=[{origin:[-12,0,-12],size:[24,1,24],paint:'portal'}]
   for(let i=0;i<12;i++){
    const a=i*Math.PI/6,r=i%2?10:8
@@ -58,11 +53,14 @@ for(const p of products){
   }
   bones.push({name:'portal',pivot:[0,0,0],cubes})
  }
- const im=paint(p),png=PNG.sync.write(im),{width,height}=im
+ const slot=mob&&reserve(bones),im=paint(p),layers=mob&&splitEye(im,bones,slot)
+ const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
   const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
-  outliner.push({name:bone.name,origin,uuid:uuid(id+bone.name),children})
+  const group={name:bone.name,origin,uuid:uuid(id+bone.name),children}
+  if(bone.parent)outliner.find(b=>b.name===bone.parent).children.push(group)
+  else outliner.push(group)
   for(const cube of bone.cubes){
    const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
    const key=uuid(id+'cube'+elements.length)
@@ -82,7 +80,7 @@ for(const p of products){
  if(mob){
   const clips=animate(p),aliases={}
   for(const [name,clip] of Object.entries(clips)){
-   insertTracks(bones,name.split('.').at(-1),clip.animation_length,clip.bones)
+   if(name.endsWith('.death'))layers.forEach(({name},i)=>clip.bones[name]={scale:Object.fromEntries(foldKeys(i,layers.length).map(([t,v])=>[t.toFixed(2),v]))})
    aliases[name.split('.').at(-1)]=name
    const animators={}
    for(const [bone,tracks] of Object.entries(clip.bones)){
@@ -115,9 +113,11 @@ for(const p of products){
     hurt:{animations:['hit'],blend_transition:.08,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
    }}
   }}
+  const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)
+  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller}}}
   files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
-   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_alphatest'},
-   animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{animate:['state','reaction']},render_controllers:['controller.render.default'],
+   identifier:ns,geometry:{default:geo},textures:fx.textures,materials:{default:'entity_alphatest'},
+   animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead),animate:['state','reaction']},render_controllers:[rc],
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{

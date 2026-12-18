@@ -1,5 +1,5 @@
 import {surface} from '../surface.mjs'
-import {inserts,insertTracks,fracturePixel} from './fracture.mjs'
+import {reserve,splitEye,foldKeys,energy,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../motion/gaits.mjs'
 import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
@@ -92,18 +92,16 @@ for(let axis=0;axis<3;axis++){
 for(let y=50;y<60;y++)for(let x=31;x<51;x++){
  pixel(atlas,x,y,gem[y<54?(x<41?6:5)+(y<52?1:0):y<56?5:y<58?4:3])
 }
-const panels=inserts(bones,(b,c)=>b.name==='core'&&c.size[0]===16?{pad:2}:b.name.startsWith('satellite')?{pad:2}:null)
-for(const panel of panels){
- const {name,pivot,cubes:[cube]}=panel
- const {origin:[x,y,z],size:[w,h],paint}=cube
- const u=paint==='flash'?0:28,v=w===12?64:80
- cube.uv=[u,v]
- for(let j=0;j<h;j++)for(let i=0;i<w*2;i++)pixel(atlas,u+i,v+j,fracturePixel(paint,i%w,j,w,h))
- delete cube.paint
- const origin=[-pivot[0],pivot[1],pivot[2]],key=uuid('cube'+name)
- groups.push({name,origin,uuid:uuid(name),children:[key]})
- elements.push({...elements[0],name,uuid:key,origin,from:[-x-w,y,z],to:[-x,y+h,z],uv_offset:cube.uv})
- bones.push(panel)
+const layers=splitEye(atlas,bones,reserve(bones,true))
+for(const {name,pivot,cubes} of layers){
+ const origin=[-pivot[0],pivot[1],pivot[2]],children=[]
+ groups[0].children.push({name,origin,uuid:uuid(name),children})
+ for(const cube of cubes){
+  const {origin:[x,y,z],size:[w,h]}=cube,key=uuid('cube'+name+children.length)
+  delete cube.paint
+  children.push(key)
+  elements.push({...elements[0],name,uuid:key,origin,from:[-x-w,y,z],to:[-x,y+h,z],uv_offset:cube.uv})
+ }
 }
 // The rift uses the same spiral as the other Void Hollow creatures.
 const portalKey=uuid('portal_disk'),origin=[0,0,0],size=[16,1,16],uv=[0,96]
@@ -132,13 +130,7 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
-for(const [name,clip] of Object.entries(animations)){
- const extra={...clip.bones}
- insertTracks(panels,name.split('.').at(-1),clip.animation_length,extra)
- for(const panel of panels)for(const [channel,track] of Object.entries(extra[panel.name]??{})){
-  writers[name](panel.name,channel,Object.entries(track).map(([t,v])=>[+t,v]))
- }
-}
+layers.forEach(({name},i)=>writers['animation.modelling.'+id+'.death'](name,'scale',foldKeys(i,layers.length)))
 const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
 json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:64,texture_height:128,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
@@ -159,14 +151,15 @@ json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_c
   hit:{animations:['hit'],blend_transition:.1,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}
 }})
+const fx=energy(atlas,bones,id,save)
 const rc='controller.render.modelling.'+id
 json('RP/render_controllers/'+id+'.json',{format_version:'1.8.0',render_controllers:{[rc]:{
- geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default'],part_visibility:[{bolt:'!('+dead+')'}]
+ geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller,part_visibility:[{bolt:'!('+dead+')'}]
 }}})
 json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
- identifier:ns,particle_effects,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
+ identifier:ns,particle_effects,materials:{default:'entity_alphatest'},textures:fx.textures,geometry:{default:geo},
  animations:{...Object.fromEntries(clips.map(c=>[c.name.split('.').at(-1),c.name])),state:ctl,flinch},
- scripts:{animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
+ scripts:{...timerScripts(dead),animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
 }}})
 const timer=(time,event)=>({'minecraft:timer':{looping:false,time,time_down_event:{event,target:'self'}}})
 const sync={type:'bool',default:false,client_sync:true}
@@ -181,7 +174,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,5,0],pack={}
+const version=[1,6,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

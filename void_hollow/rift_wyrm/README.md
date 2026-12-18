@@ -8,7 +8,7 @@ The Wyrm nested beneath the island long before the star fell. It swallowed the h
 
 [Blockbench project](rift_wyrm.bbmodel) · [Individual add-on](rift_wyrm.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-558 cubes · 45 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
+572 cubes · 51 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
 
 At rest the adult stands about 7.1 blocks tall. Its 498 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
 
@@ -54,7 +54,7 @@ Both attacks charge for 2 seconds and recover by 4 seconds.
 
 **Meteor clutch** · The charges rise in staggered arcs and descend together across a broad front.
 
-The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 3.2 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

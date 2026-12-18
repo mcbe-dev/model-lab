@@ -2,11 +2,11 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.4.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.5.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
 
 ## The night the star fell
 
-A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four eyes out to search for the missing notes.
+A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.
 
 Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.
 
@@ -38,6 +38,8 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.
 
 ## Set up a test world
+
+Only the central eye closes. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.
 
 Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.
 

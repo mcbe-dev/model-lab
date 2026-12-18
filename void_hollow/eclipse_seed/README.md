@@ -8,7 +8,7 @@ Each new engine starts as a seed with twelve square teeth. It learns to hold its
 
 [Blockbench project](eclipse_seed.bbmodel) · [Individual add-on](eclipse_seed.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-133 cubes · 26 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_seed.png)
+153 cubes · 35 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_seed.png)
 
 This juvenile retains the original Eclipse Engine geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../eclipse_engine/).
 
@@ -54,7 +54,7 @@ Both attacks charge for 2 seconds and recover by 4 seconds.
 
 **Satellite barrage** · The charges circle the eye and spiral forward in sequence.
 
-The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 3.2 seconds. The eye closes from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

@@ -1,6 +1,6 @@
 # Cinder Foundry
 
-![Eight foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Ten foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -12,6 +12,8 @@
 | [Ingot Armadillo](ingot_armadillo/) | ![Ingot Armadillo](ingot_armadillo/previews/ingot_armadillo-3d.png) | ![Ingot Armadillo full animation](ingot_armadillo/previews/ingot_armadillo-all.gif) |
 | [Coal Chick](coal_chick/) | ![Coal Chick](coal_chick/previews/coal_chick-3d.png) | ![Coal Chick full animation](coal_chick/previews/coal_chick-all.gif) |
 | [Slag Snail](slag_snail/) | ![Slag Snail](slag_snail/previews/slag_snail-3d.png) | ![Slag Snail full animation](slag_snail/previews/slag_snail-all.gif) |
+| [Crucible Crab](crucible_crab/) | ![Crucible Crab](crucible_crab/previews/crucible_crab-3d.png) | ![Crucible Crab full animation](crucible_crab/previews/crucible_crab-all.gif) |
+| [Hammer Heron](hammer_heron/) | ![Hammer Heron](hammer_heron/previews/hammer_heron-3d.png) | ![Hammer Heron full animation](hammer_heron/previews/hammer_heron-all.gif) |
 | [Foundry Anvil](foundry_anvil/) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) |
 | [Ingot Crate](ingot_crate/) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) |
 | [Quench Barrel](quench_barrel/) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) |
@@ -22,11 +24,11 @@
 | [Grate Plate](grate_plate/) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) |
 | [Forge Brick](forge_brick/) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) |
 
-[Download all seventeen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all nineteen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
-The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. The chick hatched in the coal bin.
+The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. A crab carries a cracked crucible, and a heron with a hammer for a beak wades in the quench trough. The chick hatched in the coal bin.
 
 ## Playing in Bedrock
 
@@ -41,6 +43,8 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:ingot_armadillo ~ ~ ~
 /summon modelling:coal_chick ~ ~ ~
 /summon modelling:slag_snail ~ ~ ~
+/summon modelling:crucible_crab ~ ~ ~
+/summon modelling:hammer_heron ~ ~ ~
 /give @s modelling:foundry_anvil
 /give @s modelling:ingot_crate
 /give @s modelling:quench_barrel
@@ -52,7 +56,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:forge_brick
 ```
 
-All eight creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 ```text
 /event entity @e[type=modelling:furnace_titan,c=1] modelling:slam

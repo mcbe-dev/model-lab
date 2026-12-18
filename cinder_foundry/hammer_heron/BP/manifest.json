@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hammer Heron BP",
+    "description": "Cinder Foundry • Hammer Heron",
+    "uuid": "679dbb55-07d2-4073-8749-b830e9778a77",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "54a41725-0cae-4a6e-80b7-6055f2fcee06",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "95ffb6c4-ca58-4fab-8c82-59baf98ea8a4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

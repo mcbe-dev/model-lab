@@ -1,0 +1,29 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.modelling.crucible_crab": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.glow": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2",
+            "Texture.dim3",
+            "Texture.dim4",
+            "Texture.dim5",
+            "Texture.dim6"
+          ]
+        }
+      },
+      "textures": [
+        "Array.glow[math.min(6.0, math.floor(v.cinder_fade / 0.2))]"
+      ]
+    }
+  }
+}

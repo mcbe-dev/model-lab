@@ -64,14 +64,14 @@ export function animate(p){
    position:keys([0,.1,.2,.3,.4,.5,.65,.8,.95],[zero,[0,1.4,0],[0,.2,0],[0,-sag*.6,0],[0,-sag,0],[0,-.10*depth-sag,0],[0,-.58*depth,0],[0,-depth,0],[0,-depth,0]]),
    rotation:keys([0,.15,.3,.5,.8,.95],[zero,zero,folded,folded,zero,zero])
   }
-  if(p.id==='eclipse_engine'&&part==='gear'){
+  if((p.family??p.id)==='eclipse_engine'&&part==='gear'){
    const a=Number(side)*Math.PI/6
    const offset=(r,fall)=>[r*Math.sin(a),r*Math.cos(a)-fall,0]
    death[name].position=keys([0,.1,.2,.3,.4,.5,.65,.8,.95],
     [zero,offset(1,-1),offset(6,1),offset(9,5),offset(6,10),offset(0,20),offset(-7,.62*depth),offset(-8,depth),offset(0,depth)])
    death[name].rotation=keys([0,.2,.5,.8,.95],[zero,zero,[15,0,Number(side)%2?32:-32],zero,zero])
   }
-  if(p.id==='rift_wyrm'&&part==='jaw'){
+  if((p.family??p.id)==='rift_wyrm'&&part==='jaw'){
    death[name].position=death.head.position
    death[name].rotation=keys([0,.15,.3,.5,.8,.95],[zero,zero,[-13,0,6],[-17,0,7],zero,zero])
   }

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Eclipse Seed RP",
+    "description": "Void Hollow • Eclipse Seed",
+    "uuid": "01b12cbc-8c72-4dda-8612-9a65541274e2",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ef5c3ee0-ed70-41ec-825e-50aec1d6a31a",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

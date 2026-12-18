@@ -34,8 +34,8 @@
         "max": 400
       },
       "minecraft:collision_box": {
-        "width": 5,
-        "height": 6.7
+        "width": 5.2,
+        "height": 7.2
       }
     },
     "component_groups": {

@@ -86,9 +86,9 @@ if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){
   const pose=frame(type,f/20),dust=dustAt(type,f/20)
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust):render(512,512,pose,.43,.28,type==='death'?58:type==='summon'?53:48,0,dust)
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
-  if(!palette||type==='summon')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
+  if(!palette||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*64+31+j%6),4*((50+Math.floor(j/6))*64+31+j%6)+3))))
   if(type==='sequence'&&f===0)palette=palette.concat(inks)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }

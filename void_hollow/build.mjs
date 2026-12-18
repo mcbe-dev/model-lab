@@ -16,7 +16,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileS
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,3,0]:entries[0].mob?[1,1,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,4,0]:entries[0].adult?[2,0,0]:entries[0].mob?[1,1,0]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -68,6 +68,10 @@ for(const p of products){
    const key=uuid(id+'cube'+elements.length)
    children.push(key)
    elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
    delete cube.paint
   }
  }
@@ -118,7 +122,7 @@ for(const p of products){
   }}}
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':sync,'modelling:ranged':sync,'modelling:dying':sync}},
-   components:{'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.boss?400:20,max:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
+   components:{...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
    component_groups:{
     'modelling:action':timer(duration('attack')),'modelling:cast':timer(duration('ranged')),
     'modelling:fade':timer(duration('death')+.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}

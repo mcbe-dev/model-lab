@@ -71,15 +71,23 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
     return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
    }
+   // Cubes turn around their own centers before the animated bone transform.
+   const local=cube.rotation?.map((v,i)=>v*(i===1?1:-1)*PI/180)
+   function orient([x,y,z]){
+    const [a,b,c]=local
+    ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
+    ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
+    return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
+   }
    const center=pivot.map((k,i)=>k+pos[i])
-   const vertex=p=>project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k)/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
+   const vertex=p=>local?project(world(turn(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i]))).map((v,i)=>v+center[i]))):project(world(turn(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+cube.size[i]*(1+k)/2+(cube.inflate||0)*k))).map((k,i)=>center[i]+k)))
 
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
    [[0,1,0],[1,0,0],[0,0,-1],1,0],[[0,-1,0],[1,0,0],[0,0,1],4,0]]
   for(const [normal,horiz,vert,col,row] of faces){
-   const normalWorld=sub(world(turn(normal)),offset).map(x=>x/factor)
+   const normalWorld=sub(world(turn(local?orient(normal):normal)),offset).map(x=>x/factor)
    if(dot(view,normalWorld)<1e-6)continue
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
@@ -118,20 +126,36 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
 const reelsOnly=process.argv.includes('--reels-only')
 for(const p of products){
- const yaw=p.id==='gloom_moth'?.2:p.id==='rift_wyrm'?.72:p.id==='eclipse_engine'?.34:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:.26
+ const yaw=p.id==='gloom_moth'?.2:p.id==='rift_wyrm'?.64:p.id==='rift_wyrmling'?.72:(p.family??p.id)==='eclipse_engine'?.34:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:p.id==='rift_wyrm'?.12:.26
  p.yaw=yaw;p.pitch=pitch
  if(reelsOnly||process.env.HOLLOW_RIG&&!process.env.HOLLOW_RIG.split(',').includes(p.id))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
- const hero=render(p,720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:0)
+ const hero=render(p,p.adult?1080:720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:p.id==='rift_wyrm'?.55:0)
  save(p.out+'3d',hero)
  const tex=enlarge(p.tex,p.boss?2:Math.max(1,768/p.tex.width|0))
  save(p.out+'texture',tex)
  const iconView={
+  rift_wyrm:[60,0,0,240],eclipse_engine:[62,0,0,132],
   duskcap_bun:[15,0,0,32],lantern_kit:[11,.42,.18,34],
   shardback:[10,.36,.24,32],starfin:[14,.67,.22,46],moon_owlet:[15,0,0,34]
  }[p.id]
  const [center,turn,tilt,span]=iconView??[p.center,.16,.14,p.span*1.03]
  const icon=render({...p,center},32,turn,tilt,'',0,'icon',span/p.span)
+ if(p.adult){
+  // Preserve thin horn tips and emissive inlays at inventory resolution.
+  const large=render({...p,center},160,turn,tilt,'',0,'icon',span/p.span)
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){
+   const pixels=[]
+   for(let dy=0;dy<5;dy++)for(let dx=0;dx<5;dx++){
+    const i=4*((5*y+dy)*160+5*x+dx)
+    if(large.data[i+3])pixels.push(large.data.readUInt32BE(i))
+   }
+   if(pixels.length>=5){
+    pixels.sort((a,b)=>a-b)
+    icon.data.writeUInt32BE(pixels[Math.floor(pixels.length*.74)],4*(32*y+x))
+   }
+  }
+ }
  save(p.dir+p.id,icon)
  const big=enlarge(icon,12)
  save(p.out+'icon',big)
@@ -249,8 +273,11 @@ function diorama(){
   const [a,b]=project([x,y,z]);shade(a,b,125,105,.14,[246,85,255])
  }
  const [wyrm,engine]=products.slice(-2)
- place(wyrm,'idle',.3,[-37,83,10],.46,.48)
- place(engine,'idle',0,[42,77,16],.47,-.41)
+ place(wyrm,'idle',.36,[-39,88,10],.39,.43)
+ place(engine,'idle',0,[42,82,16],.44,-.41)
+ const [wyrmling,seedling]=products.slice(-4,-2)
+ place(wyrmling,'idle',.3,[-18,73,4],.13,.34)
+ place(seedling,'idle',0,[14,80,8],.15,-.24)
  save('previews/void_hollow',im)
 }
 if(!reelsOnly&&!process.env.HOLLOW_RIG)diorama()

@@ -18,10 +18,10 @@ const clamp=x=>Math.min(1,Math.max(0,x))
 const smooth=x=>clamp(x)**2*(3-2*clamp(x))
 const tau=2*Math.PI
 export function arm(p){
- const [title,kind,count]=spells[p.id]
+ const [title,kind,count]=spells[p.family??p.id]
  const source=p.bones.flatMap(b=>b.cubes).find(c=>['eye','iris'].includes(c.paint))
  const [x,y,z]=source.origin
- p.cast={title,kind,count,y:p.id==='rift_wyrm'?59:y+source.size[1]/2,z:p.id==='rift_wyrm'?-62:z}
+ p.cast={title,kind,count,y:p.muzzle?.[0]??((p.family??p.id)==='rift_wyrm'?59:y+source.size[1]/2),z:p.muzzle?.[1]??((p.family??p.id)==='rift_wyrm'?-62:z)}
  const effect=(name,size,paint)=>{
   const [w,h,d]=size
   p.bones.push({name:'bolt_'+name,pivot:[0,p.center,0],cubes:[{origin:[-w/2,p.center-h/2,paint==='beam'?-d:-d/2],size,paint}]})
@@ -32,14 +32,14 @@ export function arm(p){
   for(const [w,h,d] of [[5,3,3],[3,5,3],[3,3,5]])pieces.push({origin:[-w/2,p.center-h/2,-d/2],size:[w,h,d],paint:'ember'})
   for(const side of [-1,1])pieces.push({origin:[side*1.5-.5,p.center-.5,2],size:[1,1,side===1?3:2],paint:'amethyst'})
  }
- if(p.id==='rift_wyrm')for(let i=0;i<12;i++)effect('fire_'+i,[4,4,6],'ember')
+ if((p.family??p.id)==='rift_wyrm')for(let i=0;i<12;i++)effect('fire_'+i,[4,4,6],'ember')
  for(let i=0;i<3;i++)effect('seal_'+i,[12,12,0],'seal')
- if(p.id==='eclipse_engine'||kind==='beam')effect('ray',[4,4,32],'beam')
+ if((p.family??p.id)==='eclipse_engine'||kind==='beam')effect('ray',[4,4,32],'beam')
 }
 export function cast(p,rig,primary=false){
  const {y,z,count}=p.cast,kind=primary?'beam':p.cast.kind
  const duration=p.boss?4:2.8,release=p.boss?2:1.4,span=p.span
- const unit=span/45,beam=kind==='beam',dragon=p.id==='rift_wyrm'
+ const unit=span/45,beam=kind==='beam',dragon=(p.family??p.id)==='rift_wyrm'
  const bones={},track=fn=>frames(duration,fn)
  const at=(x,dy,d)=>[x,y-p.center+dy,z-d]
  const charge=t=>smooth(t/release)*(1-smooth((t-release)/(duration-release)))
@@ -48,13 +48,15 @@ export function cast(p,rig,primary=false){
   const [part,side]=name.split('_'),s=Number(side)||1
   const fixed=['foot','leg'].includes(part)
   const b=bones[name]={position:track(t=>fixed?zero:[0,unit*charge(t),unit*(charge(t)+2*kick(t))])}
+  if(part==='dial')b.rotation=track(t=>[0,0,(primary?105:-105)*charge(t)])
   if(part==='gear'){
    const angle=+side*Math.PI/6
    b.position=track(t=>{
-    const a=angle+tau*smooth(t/duration)*(primary?1:-1),r=47+10*charge(t)
+    const a=angle+(p.adult?Math.PI*.55*charge(t):tau*smooth(t/duration))*(primary?1:-1),r=47+10*charge(t)
     return [r*Math.sin(a)-47*Math.sin(angle),r*Math.cos(a)-47*Math.cos(angle),-12*charge(t)]
    })
   }
+  if(p.adult&&part==='gear')b.rotation=track(t=>[0,0,(primary?-99:99)*charge(t)])
   if(part==='wing'||part==='hand'||part==='ear'||part==='jaw'){
    b.rotation=track(t=>part==='jaw'?(dragon?[-28*charge(t),0,0]:[0,-s*26*charge(t),0]):[0,0,s*(part==='hand'?58:22)*charge(t)])
   }
@@ -109,7 +111,7 @@ export function cast(p,rig,primary=false){
  return {animation_length:duration,loop:false,bones}
 }
 export function bossMotion(p,rig,idle,fly){
- const dragon=p.id==='rift_wyrm'
+ const dragon=(p.family??p.id)==='rift_wyrm'
  for(const [action,seconds] of [[idle,3.2],[fly,1.6]]){
   const wave=fn=>frames(seconds,t=>fn(t*tau/seconds))
   for(const {name} of rig){
@@ -120,10 +122,33 @@ export function bossMotion(p,rig,idle,fly){
     b.position=wave(a=>[47*(Math.sin(theta+a)-Math.sin(theta)),47*(Math.cos(theta+a)-Math.cos(theta))+3*Math.sin(a),0])
     b.rotation=wave(a=>[0,0,-24*Math.sin(a)])
    }
+   if(p.adult&&part==='gear'){
+    const theta=s*Math.PI/6,phase=a=>Math.sin(a)*(action===idle?.48:1.12)
+    b.position=wave(a=>[47*(Math.sin(theta+phase(a))-Math.sin(theta)),47*(Math.cos(theta+phase(a))-Math.cos(theta))+3*Math.sin(a),0])
+    b.rotation=wave(a=>[0,0,-phase(a)*360/tau])
+   }
+   if(part==='dial')b.rotation=wave(a=>[0,0,65*Math.sin(a)])
    if(!dragon)continue
    if(part==='wing')b.rotation=wave(a=>[0,0,s*(action===idle?10:29)*Math.sin(a)])
+   if(p.adult&&part==='wing'){
+    const tip=name.endsWith('_tip')
+    const lift=a=>action===idle?9*Math.sin(a):8*(1-Math.cos(a))+15*Math.sin(a)
+    const flex=a=>(action===idle?4:11)*Math.sin(a)*(1-Math.cos(a))
+    b.rotation=wave(a=>[0,0,s*(lift(a)+(tip?flex(a):0))])
+    // The bend is at the wrist, even though the editor groups share a shoulder pivot.
+    if(tip)b.position=wave(a=>{
+     const arc=t=>{
+      const r=t*Math.PI/180
+      return [s*(34*Math.cos(r)-44*Math.sin(r)),34*Math.sin(r)+44*Math.cos(r)]
+     }
+     const root=arc(lift(a)),end=arc(lift(a)+flex(a))
+     return [root[0]-end[0],root[1]-end[1]+3*Math.sin(a),0]
+    })
+   }
    if(part==='head')b.rotation=wave(a=>[3*Math.sin(a),6*Math.sin(a),0])
    if(part==='spine')b.position=wave(a=>[(s+1)*2*Math.sin(a-s*.35),3*Math.sin(a)+s*Math.cos(a-s*.3),0])
+   if(p.adult&&part==='spine')b.position=wave(a=>[s*.85*Math.sin(a-s*.22),3*Math.sin(a)+s*.75*Math.cos(a-s*.18),0])
+   if(p.adult&&part==='jaw')b.rotation=wave(a=>[3*Math.sin(a)-2,6*Math.sin(a),0])
    if(part==='claw')b.rotation=wave(a=>[-9*Math.sin(a),0,0])
   }
  }

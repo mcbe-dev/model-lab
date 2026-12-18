@@ -1,0 +1,95 @@
+# Eclipse Seed
+
+A suspended mechanical sphere built around a shuttered violet lens. Twelve independent teeth form its outer escapement.
+
+Each new engine starts as a seed with twelve square teeth. It learns to hold its orbit by following the larger machine around the shrine.
+
+![Eclipse Seed 3d](previews/eclipse_seed-3d.png)
+
+[Blockbench project](eclipse_seed.bbmodel) · [Individual add-on](eclipse_seed.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+133 cubes · 26 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_seed.png)
+
+This juvenile retains the original Eclipse Engine geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../eclipse_engine/).
+
+<!-- clips:start -->
+
+## Animation gallery · 7 clips
+
+### All animations · 21.7 s
+
+![eclipse_seed full animation reel](previews/eclipse_seed-all.gif)
+
+summon → idle → fly ×2 → attack → ranged → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/eclipse_seed-summon.gif) · 2.4 s · once | [Idle](previews/eclipse_seed-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![eclipse_seed summon](previews/eclipse_seed-summon.gif) | ![eclipse_seed idle](previews/eclipse_seed-idle.gif) |
+
+| [Fly](previews/eclipse_seed-fly.gif) · 1.6 s · loop | [Attack](previews/eclipse_seed-attack.gif) · 4 s · once |
+|:---:|:---:|
+| ![eclipse_seed fly](previews/eclipse_seed-fly.gif) | ![eclipse_seed attack](previews/eclipse_seed-attack.gif) |
+
+| [Ranged](previews/eclipse_seed-ranged.gif) · 4 s · once | [Hit](previews/eclipse_seed-hit.gif) · 0.5 s · once |
+|:---:|:---:|
+| ![eclipse_seed ranged](previews/eclipse_seed-ranged.gif) | ![eclipse_seed hit](previews/eclipse_seed-hit.gif) |
+
+[Death](previews/eclipse_seed-death.gif) · 3.2 s · hold
+
+![eclipse_seed death](previews/eclipse_seed-death.gif)
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+**Meridian laser** · The outer teeth separate as the lens focuses. A white-hot beam burns through three violet collars.
+
+Both attacks charge for 2 seconds and recover by 4 seconds.
+
+**Satellite barrage** · The charges circle the eye and spiral forward in sequence.
+
+The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+The inner housing rises before the outer teeth. The governor turns faster during flight.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:eclipse_seed ~ ~ ~14
+/event entity @e[type=modelling:eclipse_seed,c=1] modelling:attack
+/event entity @e[type=modelling:eclipse_seed,c=1] modelling:ranged
+/damage @e[type=modelling:eclipse_seed,c=1] 1
+/event entity @e[type=modelling:eclipse_seed,c=1] modelling:death
+```
+
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Eclipse Seed front](previews/eclipse_seed-front.png) | ![Eclipse Seed back](previews/eclipse_seed-back.png) | ![Eclipse Seed left](previews/eclipse_seed-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Eclipse Seed right](previews/eclipse_seed-right.png) | ![Eclipse Seed top](previews/eclipse_seed-top.png) | ![Eclipse Seed bottom](previews/eclipse_seed-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Eclipse Seed texture](previews/eclipse_seed-texture.png) | ![Eclipse Seed icon](previews/eclipse_seed-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

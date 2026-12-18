@@ -4,9 +4,11 @@ Products in a collection live under its folder. Each product directory contains 
 
 | Product | Description |
 | --- | --- |
-| [Void Hollow](void_hollow/) | Nine creatures, two bosses and three blocks in a floating garden where a fallen star broke into singing crystals. |
+| [Void Hollow](void_hollow/) | Nine creatures, two juveniles, two bosses and three blocks in a floating garden where a fallen star broke into singing crystals. |
 | [Rift Wyrm](void_hollow/rift_wyrm/) | A horned dragon breathes violet fire and scatters meteors. |
 | [Eclipse Engine](void_hollow/eclipse_engine/) | A mechanical sphere focuses a laser and fires six spiraling charges. |
+| [Rift Wyrmling](void_hollow/rift_wyrmling/) | A young dragon with budding wing spurs. |
+| [Eclipse Seed](void_hollow/eclipse_seed/) | A small mechanical core with twelve orbiting teeth. |
 | [Void Watcher](void_hollow/void_watcher/) | A horned eye sends four satellites to search for a missing note. |
 | [Duskcap Bun](void_hollow/duskcap_bun/) | A rabbit in a mushroom hat signals discoveries by tapping the basalt. |
 | [Lantern Kit](void_hollow/lantern_kit/) | A fox lights the path to the shrine with its violet brush. |
@@ -25,7 +27,7 @@ Products in a collection live under its folder. Each product directory contains 
 
 Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README. Include individual GIFs and a [continuous animation reel](motion/README.md) for every moving entity.
 
-See the [movement gallery and controller checks](motion/) for all thirteen animated rigs.
+See the [movement gallery and controller checks](motion/) for all fifteen animated rigs.
 
 ## Production skills
 

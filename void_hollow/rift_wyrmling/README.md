@@ -1,0 +1,95 @@
+# Rift Wyrmling
+
+A horned dragon with a segmented tail, swept obsidian wings and a furnace behind its lower jaw.
+
+Before the star fell, the wyrmlings kept the ledges warm with short bursts of violet fire. The pale buds on their wings will grow into long hooked spars.
+
+![Rift Wyrmling 3d](previews/rift_wyrmling-3d.png)
+
+[Blockbench project](rift_wyrmling.bbmodel) · [Individual add-on](rift_wyrmling.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+191 cubes · 35 bones · 512×256 atlas · [32×32 gallery icon](rift_wyrmling.png)
+
+This juvenile retains the original Rift Wyrm geometry and texture. Bedrock displays it at one third scale. The gallery camera frames it independently. See the [adult form](../rift_wyrm/).
+
+<!-- clips:start -->
+
+## Animation gallery · 7 clips
+
+### All animations · 21.7 s
+
+![rift_wyrmling full animation reel](previews/rift_wyrmling-all.gif)
+
+summon → idle → fly ×2 → attack → ranged → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/rift_wyrmling-summon.gif) · 2.4 s · once | [Idle](previews/rift_wyrmling-idle.gif) · 3.2 s · loop |
+|:---:|:---:|
+| ![rift_wyrmling summon](previews/rift_wyrmling-summon.gif) | ![rift_wyrmling idle](previews/rift_wyrmling-idle.gif) |
+
+| [Fly](previews/rift_wyrmling-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrmling-attack.gif) · 4 s · once |
+|:---:|:---:|
+| ![rift_wyrmling fly](previews/rift_wyrmling-fly.gif) | ![rift_wyrmling attack](previews/rift_wyrmling-attack.gif) |
+
+| [Ranged](previews/rift_wyrmling-ranged.gif) · 4 s · once | [Hit](previews/rift_wyrmling-hit.gif) · 0.5 s · once |
+|:---:|:---:|
+| ![rift_wyrmling ranged](previews/rift_wyrmling-ranged.gif) | ![rift_wyrmling hit](previews/rift_wyrmling-hit.gif) |
+
+[Death](previews/rift_wyrmling-death.gif) · 3.2 s · hold
+
+![rift_wyrmling death](previews/rift_wyrmling-death.gif)
+
+<!-- clips:end -->
+
+## Combat and summoning
+
+**Nightfall breath** · The jaw drops and a charged lance of violet fire pours down the throat of the rift.
+
+Both attacks charge for 2 seconds and recover by 4 seconds.
+
+**Meteor clutch** · The charges rise in staggered arcs and descend together across a broad front.
+
+The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+
+## Movement
+
+The wing spars rise together. The crest follows the chest and the tail flexes from base to tip.
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:rift_wyrmling ~ ~ ~14
+/event entity @e[type=modelling:rift_wyrmling,c=1] modelling:attack
+/event entity @e[type=modelling:rift_wyrmling,c=1] modelling:ranged
+/damage @e[type=modelling:rift_wyrmling,c=1] 1
+/event entity @e[type=modelling:rift_wyrmling,c=1] modelling:death
+```
+
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Rift Wyrmling front](previews/rift_wyrmling-front.png) | ![Rift Wyrmling back](previews/rift_wyrmling-back.png) | ![Rift Wyrmling left](previews/rift_wyrmling-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Rift Wyrmling right](previews/rift_wyrmling-right.png) | ![Rift Wyrmling top](previews/rift_wyrmling-top.png) | ![Rift Wyrmling bottom](previews/rift_wyrmling-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Rift Wyrmling texture](previews/rift_wyrmling-texture.png) | ![Rift Wyrmling icon](previews/rift_wyrmling-icon.png) |
+
+Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

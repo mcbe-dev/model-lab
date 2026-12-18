@@ -93,6 +93,16 @@ for(let i=10;i<=39;i++)assert(boltAt(i/20).scale[0]>boltAt((i-1)/20).scale[0])
 assert.equal(boltAt(1.95).scale[0],1.75)
 assert(boltAt(2.05).position[2]<boltAt(1.95).position[2]-5)
 for(const [name,b] of Object.entries(single('death',2.4)))assert.equal(b.scale[0],['portal','bolt'].includes(name)?0:1)
+assert.equal(single('death',0).portal.scale[0],0)
+assert(single('death',1.6).portal.scale[0]>=3)
+for(let tick=41;tick<=48;tick++){
+ const pose=single('death',tick/20)
+ for(const {name,pivot} of g.bones.slice(0,5)){
+  const b=pose[name]
+  assert(pivot[1]+b.position[1]+(name==='core'?12:4)<0,name+' must clear the closing portal')
+  assert.deepEqual(b.scale,[1,1,1])
+ }
+}
 let boundaries=0,maxStep=0,maxTurn=0
 function compare(a,b,epsilon=false){
  for(const name of Object.keys(a)){

@@ -16,7 +16,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,5,1]:entries[0].adult?[2,1,1]:entries[0].mob?[1,2,1]:[1,0,0]
+ const version=id==='void_hollow'?[1,5,2]:entries[0].adult?[2,1,2]:entries[0].mob?[1,2,2]:[1,0,0]
  const atlas={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -80,7 +80,8 @@ for(const p of products){
  if(mob){
   const clips=animate(p),aliases={}
   for(const [name,clip] of Object.entries(clips)){
-   if(name.endsWith('.death'))layers.forEach(({name},i)=>clip.bones[name]={position:Object.fromEntries(frameKeys(i).map(([t,v])=>[t.toFixed(2),v]))})
+   const action=name.split('.').at(-1)
+   if(['death','summon','idle'].includes(action))layers.forEach(({name},i)=>clip.bones[name]={position:Object.fromEntries(frameKeys(i,action,clip.animation_length,id).map(([t,v])=>[t.toFixed(2),v]))})
    aliases[name.split('.').at(-1)]=name
    const animators={}
    for(const [bone,tracks] of Object.entries(clip.bones)){
@@ -102,7 +103,7 @@ for(const p of products){
   const reset={'modelling:attacking':false,'modelling:ranged':false}
   files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{
    [ctl]:{initial_state:'summon',states:{
-    summon:{animations:['summon'],transitions:[...priority,{idle:'q.all_animations_finished'}]},
+    summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],transitions:[...priority,{idle:'q.all_animations_finished'}]},
     ...locomotion(id,{animations:['idle'],transitions:[...priority]}),
     attack:{animations:['attack'],blend_transition:.18,transitions:[{death:dead},{ranged},{idle:'!'+attacking}]},
     ranged:{animations:['ranged'],blend_transition:.15,transitions:[{death:dead},{attack:attacking},{idle:'!'+ranged}]},

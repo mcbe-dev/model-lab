@@ -45,10 +45,34 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    })
    assert.deepEqual(visible,tick>=19?[]:[Math.floor(tick/2)],id+' frame '+tick)
   }
+  for(const action of ['summon','idle']){
+   const clip=clips['animation.modelling.'+id+'.'+action]
+   const frames=[]
+   for(let tick=0;tick<=Math.round(clip.animation_length*20);tick++){
+    const visible=[]
+    lids.forEach(({name},i)=>{
+     const channels=clip.bones[name]
+     assert.deepEqual(Object.keys(channels),['position'])
+     const z=Object.entries(channels.position).findLast(([t])=>+t<=tick/20)[1][2]
+     if((i ? .04 : -.04)+z<0)visible.push(i)
+    })
+    assert(visible.length<=1,id+' overlapping frames')
+    const frame=visible[0]??10
+    if(frames.at(-1)!==frame)frames.push(frame)
+   }
+   assert.deepEqual(frames,action==='idle'?[0,3,7,10,8,5,2,0]:[10,9,8,7,6,5,4,3,2,1,0],id+' '+action)
+  }
   const rc=read('RP/render_controllers/'+id+'.json').render_controllers['controller.render.modelling.'+id]
-  const expr=rc.textures[0].slice('Array.energy['.length,-1).replaceAll('v.void_fade','variable.void_fade')
+  const expr=rc.textures[0].slice('Array.energy['.length,-1).replaceAll('v.void_','variable.void_')
+  const ramp=[]
+  const duration=clips['animation.modelling.'+id+'.summon'].animation_length
+  for(let tick=0;tick<=duration*20;tick++){
+   const index=parser.parse(expr,{'variable.void_fade':0,'variable.void_wake':tick/20})
+   if(index!==ramp.at(-1))ramp.push(index)
+  }
+  assert.deepEqual(ramp,[5,4,3,2,1,0])
   for(const [t,want] of [[0,0],[.21,2],[.31,1],[.41,3],[.51,2],[.61,4],[.76,3],[.86,4],[1,5],[2.4,5]])
-   assert.equal(parser.parse(expr,{'variable.void_fade':t}),want)
+   assert.equal(parser.parse(expr,{'variable.void_fade':t,'variable.void_wake':3}),want)
  }
  const primary=controllers['controller.animation.modelling.'+id]
  const portal=project.outliner.some(b=>b.name==='portal')

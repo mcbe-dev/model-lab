@@ -1,4 +1,4 @@
-import {stage,levels} from '../eyes.mjs'
+import {stage,levels,wakeStage} from '../eyes.mjs'
 import {header,inks,schedule} from '../../motion/header.mjs'
 import {renderReel} from '../../motion/reel.mjs'
 import {dustAt,drawDust} from './dust-preview.mjs'
@@ -27,8 +27,8 @@ const {sin,cos,PI}=Math
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
 const energy=levels.map((_,i)=>i?png('RP/textures/entity/void_watcher_fade'+i+'.png'):tex)
-function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],deathTime=0){
- const tex=energy[stage(deathTime)]
+function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0){
+ const tex=energy[light]
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
  const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]
@@ -92,20 +92,21 @@ if(!reelsOnly){
   const t=f/20,pose=single(null,0),death=single('death',t)
   for(const name of Object.keys(pose))if(name.startsWith('lid_'))pose[name]=death[name]
   pose.bolt.scale=[0,0,0]
-  const im=render(512,512,pose,0,0,36,0,[],t),palette=gifenc.quantize(im.data,240)
+  const im=render(512,512,pose,0,0,36,0,[],stage(t)),palette=gifenc.quantize(im.data,240)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),512,512,{palette,delay:f===25?650:50,repeat:0})
  }
  gif.finish()
  saveChanged(out('closure')+'.gif',gif.bytes())
 }
-renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),key==='death'?t:0))
+renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),key==='summon'?wakeStage('void_watcher',t):key==='death'?stage(t):0))
 if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
  const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){
   const pose=frame(type,f/20),dust=dustAt(type,f/20)
   const deathTime=type==='death'?f/20:type==='sequence'?Math.max(0,f/20-5.6):0
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,deathTime):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust,deathTime)
+  const light=type==='summon'?wakeStage('void_watcher',f/20):stage(deathTime)
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust,light)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
   if(!palette||deathTime>0||type==='summon'||type==='death')palette=gifenc.quantize(im.data,210).concat(Array.from({length:36},(_,j)=>Array.from(tex.data.subarray(4*((50+Math.floor(j/6))*tex.width+31+j%6),4*((50+Math.floor(j/6))*tex.width+31+j%6)+3))))
   if(type==='sequence'&&f===0)palette=palette.concat(inks)

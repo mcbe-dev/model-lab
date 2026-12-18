@@ -130,7 +130,10 @@ function clip(type,length,loop){
  }
 }
 animate(clip,moons)
-layers.forEach(({name},i)=>writers['animation.modelling.'+id+'.death'](name,'position',frameKeys(i)))
+for(const action of ['death','summon','idle']){
+ const put=writers['animation.modelling.'+id+'.'+action]
+ layers.forEach(({name},i)=>put(name,'position',frameKeys(i,action,durations[action],id)))
+}
 const particle_effects=installDust({bones,elements,groups,clips,animations,uuid})
 json('RP/models/entity/'+id+'.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:128,visible_bounds_width:8,visible_bounds_height:4,visible_bounds_offset:[0,1.125,-1]},bones}]})
 json('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
@@ -141,7 +144,7 @@ const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')
 const flinch=ctl+'.flinch'
 json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{
  [ctl]:{initial_state:'summon',states:{
-  summon:{animations:['summon'],blend_transition:.1,transitions:[{death:dead},{attack:test},{idle:'q.all_animations_finished'}]},
+  summon:{on_entry:['v.void_wake = 0.0;'],on_exit:['v.void_wake = 3.0;'],animations:['summon'],blend_transition:.1,transitions:[{death:dead},{attack:test},{idle:'q.all_animations_finished'}]},
   ...locomotion(id,{animations:['idle'],transitions:[{death:dead},{attack:test}]}),
   attack:{animations:['attack'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
   death:{animations:['death']}
@@ -174,7 +177,7 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  }
 }})
-const version=[1,6,1],pack={}
+const version=[1,6,2],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

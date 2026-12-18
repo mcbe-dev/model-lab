@@ -52,7 +52,7 @@ The physical attack holds its wind-up for 1.3 seconds before the strike. The sep
 
 **Crystal volley** · Rift shards form a fan before spreading out in flight.
 
-The death clip runs for 2.4 seconds. A sequence of pixel drawings covers the pupil from both corners toward the center, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The death clip runs for 2.4 seconds. The pupil contracts as the eyelids close from both corners, leaving a horizontal violet line at 0.95 seconds. The energy markings keep their shape and flicker three times, growing dimmer until they go dark at 1 second. A rotating rift opens under the creature. The creature rises with its eye closed. The pupil expands as the eye opens and energy returns in five steps. A quick blink breaks each idle loop. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 

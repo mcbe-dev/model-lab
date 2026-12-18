@@ -5,6 +5,12 @@
       "initial_state": "summon",
       "states": {
         "summon": {
+          "on_entry": [
+            "v.void_wake = 0.0;"
+          ],
+          "on_exit": [
+            "v.void_wake = 3.0;"
+          ],
           "animations": [
             "summon"
           ],

@@ -40,9 +40,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Summon · 2.4 seconds
 
-The spiral opens on the ground. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair moves out at 1.30 s, the lower pair follows at 1.45 s, and all four settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
+The spiral opens on the ground. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair moves out at 1.30 s, the lower pair follows at 1.45 s, and all four settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
 
 ## Idle · 4 seconds
+
+The Watcher blinks once per hover cycle. The lids close quickly, meet for two ticks and reopen more slowly. The satellite lights stay on.
 
 The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple dust falls from points around the shell.
 
@@ -69,7 +71,7 @@ The shell recoils, the satellites follow 0.05 seconds later and the rig settles 
 
 ![Fixed front view of the eye and satellite lights](previews/void_watcher-closure.gif)
 
-The front view holds the body still to show the eye closing. Ten pixel drawings show the lids moving inward from the corners. The pupil and catchlight stay in place as the lids cover them. A straight violet line remains at 0.95 seconds. The four satellites retain their square markings through three successively weaker pulses and go dark at 1 second. The pack and GIFs show the pulses. The editable Blockbench timeline shows the eye drawings alone.
+The front view holds the body still to show the eye closing. Ten pixel drawings show the lids moving inward from the corners. The pupil narrows from the top as violet iris pixels fill the space around it. A straight violet line remains at 0.95 seconds. The four satellites retain their square markings through three successively weaker pulses and go dark at 1 second. The pack and GIFs show the pulses. The editable Blockbench timeline shows the eye drawings alone.
 
 The shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and sink through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
 

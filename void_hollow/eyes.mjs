@@ -46,13 +46,17 @@ export function paintFrames(im,bones,{parent,source,round,cubes}){
    const closed=j===mid?line:j===mid-1?rgba(rock[0]):stone
    for(const [n,[,upper,lower]] of drawings.entries()){
     const a=Math.round(upper[col]*mid/6),b=H-1-Math.round(lower[col]*(H-mid-1)/5)
-    // Sample the open eye at its original coordinates. The rim shades the
-    // exposed iris and a thin violet edge catches light on the lower lid.
-    let color=iris
+    // Redraw the pupil in successively smaller pixel clusters. Pull its
+    // upper edge down first, then restore the violet iris behind it.
+    const pupil=iris===rgba('080411')||round&&iris===rgba(rock[0])&&Math.max(Math.abs(i+.5-W/2),Math.abs(j+.5-H/2))<5
+    const rx=(round?5:W/6)*[1,1,1,.95,.82,.66,.52,.28,0,0][n]
+    const ry=(round?5:H/6)*[1,1,.95,.76,.62,.48,.32,0,0,0][n]
+    const ink=pupil&&(n<2||Math.abs(i+.5-W/2)<=rx&&Math.abs(j+.5-H/2-(n>=3 ? .4 : 0))<=ry)
+    let color=pupil&&!ink?rgba(gem[j<mid?2:3]):iris
     if(a===b)color=j===mid&&n===9&&col>=4?rgba(gem[3]):closed
     else if(j<a||j>b)color=j===a-1?rgba(rock[0]):j===b+1?rgba(rock[4]):stone
-    else if(n&&j===a&&a>0)color=iris===rgba('080411')||iris===rgba(rock[0])?iris:rgba(gem[col<2?0:1])
-    else if(n&&j===b&&b<H-1&&iris!==rgba('080411')&&iris!==rgba(rock[0]))color=rgba(gem[col<2?2:4])
+    else if(n&&!ink&&j===a&&a>0)color=rgba(gem[col<2?0:1])
+    else if(n&&!ink&&j===b&&b<H-1)color=rgba(gem[col<2?2:4])
     const [U,V]=cubes[n].uv
     for(const k of [i,2*W-1-i])im.data.writeUInt32BE(outside?0:color,addr(U+k,V+j))
    }
@@ -68,12 +72,35 @@ export function paintFrames(im,bones,{parent,source,round,cubes}){
 }
 
 // Swap rigid drawings across the opaque face. No scaling or UV deformation.
-export function frameKeys(i){
- const start=drawings[i][0],end=drawings[i+1]?.[0]??.95
+export function frameKeys(i,clip,length,id){
+ let timeline
+ if(clip==='death')timeline=[...drawings.map(([t],n)=>[t,n]),[.95,10]]
+ if(clip==='summon'){
+  const start=id==='void_watcher' ? .65 : length*.50
+  const step=id==='void_watcher' ? .10 : length/20
+  timeline=[[0,10],...drawings.map((_,n)=>[start+n*step,9-n])]
+ }
+ if(clip==='idle'){
+  // Stagger the blink between species. Reopening takes longer than closing.
+  const start=Math.round(length*20*(.42+[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%23/100))/20
+  timeline=[[0,0],...[3,7,10,10,8,5,2,0].map((n,k)=>[start+.05*k,n])]
+ }
+ const depth=n=>(i===0 ? .08 : 0)-(n===i ? .08 : 0)
  const key=(t,z)=>[+t.toFixed(2),[0,0,z]]
- return [...(i?[key(start-.01,0),key(start,-.08)]:[key(0,0)]),
-  key(end-.01,i?-.08:0),key(end,i?0:.08)]
+ let z=depth(timeline[0][1])
+ const keys=[key(0,z)]
+ for(const [t,n] of timeline.slice(1)){
+  if(z===depth(n))continue
+  keys.push(key(t-.01,z),key(t,depth(n)))
+  z=depth(n)
+ }
+ keys.push(key(length,z))
+ return keys
 }
+
+const wakeTimes=id=>id==='void_watcher'?[1.40,1.60,1.80,2,2.20]:
+ [.60,.73,.86,1,1.14].map(t=>['rift_wyrm','rift_wyrmling','eclipse_engine','eclipse_seed'].includes(id)?2*t:t)
+export const wakeStage=(id,t)=>wakeTimes(id).filter(at=>at>t+1e-6).length
 
 // Recovery peaks decrease. Keep the stone relief even after the last pulse.
 const steps=[[0,0],[.2,2],[.3,1],[.4,3],[.5,2],[.6,4],[.75,3],[.85,4],[1,5]]
@@ -107,8 +134,9 @@ export function energy(im,bones,id,save){
   }
   save('RP/'+path+'.png',PNG.sync.write({...im,data}))
  })
+ const awake=wakeTimes(id).reduce((expr,t,i)=>'(v.void_wake >= '+t.toFixed(2)+' ? '+(4-i)+' : '+expr+')','5')
  const index=steps.slice(1).reduce((expr,[t,n])=>'(v.void_fade >= '+t.toFixed(2)+' ? '+n+' : '+expr+')','0')
- return {textures,controller:{arrays:{textures:{'Array.energy':array}},textures:['Array.energy['+index+']']}}
+ return {textures,controller:{arrays:{textures:{'Array.energy':array}},textures:['Array.energy[(v.void_fade > 0 ? '+index+' : '+awake+')]']}}
 }
-export const timerScripts=dead=>({initialize:['v.void_fade = 0.0;'],
- pre_animation:['v.void_fade = ('+dead+') ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;']})
+export const timerScripts=dead=>({initialize:['v.void_fade = 0.0;','v.void_wake = 0.0;'],
+ pre_animation:['v.void_wake = math.min(3.0, v.void_wake + q.delta_time);','v.void_fade = ('+dead+') ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;']})

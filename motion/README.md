@@ -30,7 +30,7 @@ Flight also responds to absolute vertical speed above 0.12 m/s. It returns to ho
 
 ## Death and summoning
 
-Octocat and Moss Mage tip over at full size. Each Void Hollow creature uses a sequence of pixel drawings to close its central eye from both corners toward a horizontal line. Its energy markings flicker three times and fade before it sinks through a portal. The Watcher rolls onto its side before the core and four satellites drop below the surface. Use the modelling:death event to allow the full 2.4 seconds for regular creatures and 3.2 seconds for bosses and their young. Use a solid floor to hide the part of the body below the surface. See the [Void Hollow gallery](../void_hollow/) for each crossing.
+Octocat and Moss Mage tip over at full size. Each Void Hollow creature uses a sequence of pixel drawings to close its central eye from both corners toward a horizontal line. The pupil contracts during closure and expands on arrival. The markings brighten during summon and stay lit through a brief idle blink. On death the markings flicker three times and fade before it sinks through a portal. The Watcher rolls onto its side before the core and four satellites drop below the surface. Use the modelling:death event to allow the full 2.4 seconds for regular creatures and 3.2 seconds for bosses and their young. Use a solid floor to hide the part of the body below the surface. See the [Void Hollow gallery](../void_hollow/) for each crossing.
 
 ## Continuous animation reels
 

@@ -1,4 +1,4 @@
-import {stage,levels} from './eyes.mjs'
+import {stage,levels,wakeStage} from './eyes.mjs'
 import {renderReel} from '../motion/reel.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
@@ -62,7 +62,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   }
  }
  function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0){
-  const {bones}=p,tex=clip==='death'?p.energy[stage(t)]:p.tex,poses=p.reelPose??pose(p,clip,t)
+  const {bones}=p,tex=clip==='death'?p.energy[stage(t)]:clip==='summon'?p.energy[wakeStage(p.id,t)]:p.tex,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
@@ -180,6 +180,7 @@ if(!process.argv.includes('--still')){
    (reelPose,key,t)=>render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10]))
   if(reelsOnly)continue
   for(const [action,clip] of Object.entries(p.clips)){
+   if(process.argv.includes('--eyes-only')&&!['idle','summon','death'].includes(action))continue
    if(process.argv.includes('--death-only')&&action!=='death')continue
    if(process.argv.includes('--casts-only')&&action!=='ranged'&&!(p.boss&&action==='attack'))continue
    if(action==='death'||action==='summon'){

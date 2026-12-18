@@ -21,7 +21,7 @@
         }
       },
       "textures": [
-        "Array.energy[(v.void_fade >= 1.00 ? 5 : (v.void_fade >= 0.85 ? 4 : (v.void_fade >= 0.75 ? 3 : (v.void_fade >= 0.60 ? 4 : (v.void_fade >= 0.50 ? 2 : (v.void_fade >= 0.40 ? 3 : (v.void_fade >= 0.30 ? 1 : (v.void_fade >= 0.20 ? 2 : 0))))))))]"
+        "Array.energy[(v.void_fade > 0 ? (v.void_fade >= 1.00 ? 5 : (v.void_fade >= 0.85 ? 4 : (v.void_fade >= 0.75 ? 3 : (v.void_fade >= 0.60 ? 4 : (v.void_fade >= 0.50 ? 2 : (v.void_fade >= 0.40 ? 3 : (v.void_fade >= 0.30 ? 1 : (v.void_fade >= 0.20 ? 2 : 0)))))))) : (v.void_wake >= 2.28 ? 0 : (v.void_wake >= 2.00 ? 1 : (v.void_wake >= 1.72 ? 2 : (v.void_wake >= 1.46 ? 3 : (v.void_wake >= 1.20 ? 4 : 5))))))]"
       ]
     }
   }

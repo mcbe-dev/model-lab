@@ -1,13 +1,14 @@
 import {cycle} from '../../motion/gaits.mjs'
-export const durations={summon:2.4,idle:4,glide:1.6,attack:2.8,hit:.6,death:.95}
+export const durations={summon:2.4,idle:4,glide:1.6,attack:2.8,hit:.6,death:2.4}
 export function animate(clip,moons){
  const idle=clip('idle',4,true),attack=clip('attack',durations.attack,false)
- const hit=clip('hit',durations.hit,false),death=clip('death',durations.death,'hold_on_last_frame')
+ const hit=clip('hit',durations.hit,false),fall=clip('death',durations.death,'hold_on_last_frame')
+ const death=(bone,channel,keys)=>fall(bone,channel,keys.map(([t,v])=>[Math.round(t*50)/20,v]))
  const wave=fn=>Array.from({length:17},(_,i)=>[i/4,fn(Math.PI*i/8)])
  const zero=[0,0,0],scale=(fn,b,keys)=>fn(b,'scale',keys.map(([t,k])=>[t,[k,k,k]]))
  const glide=clip('glide',durations.glide,true)
  const summon=clip('summon',durations.summon,false)
- for(const [put,end] of [[idle,4],[attack,durations.attack],[death,durations.death],[glide,durations.glide]])scale(put,'portal',[[0,0],[end,0]])
+ for(const [put,end] of [[idle,4],[attack,durations.attack],[fall,durations.death],[glide,durations.glide]])scale(put,'portal',[[0,0],[end,0]])
  scale(summon,'portal',[[0,0],[.1,.65],[.3,2.1],[.75,2.1],[.95,1.6],[1.15,0],[2.4,0]])
  summon('portal','rotation',[[0,zero],[1.15,[0,165,0]],[2.4,[0,165,0]]])
  scale(summon,'bolt',[[0,0],[2.4,0]])

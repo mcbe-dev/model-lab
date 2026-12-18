@@ -8,17 +8,17 @@ From the highest basalt column, the owlet listens for the note missing from the 
 
 [Blockbench project](moon_owlet.bbmodel) · [Individual add-on](moon_owlet.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-32 cubes · 7 bones · 128×128 atlas · [32×32 gallery icon](moon_owlet.png)
+59 cubes · 14 bones · 128×128 atlas · [32×32 gallery icon](moon_owlet.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 7 clips
 
-### All animations · 10.9 s
+### All animations · 16.2 s
 
 ![moon_owlet full animation reel](previews/moon_owlet-all.gif)
 
-summon → idle → fly ×4 → attack → hit → death
+summon → idle → fly ×4 → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -30,13 +30,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![moon_owlet summon](previews/moon_owlet-summon.gif) | ![moon_owlet idle](previews/moon_owlet-idle.gif) |
 
-| [Fly](previews/moon_owlet-fly.gif) · 0.6 s · loop | [Attack](previews/moon_owlet-attack.gif) · 1.6 s · once |
+| [Fly](previews/moon_owlet-fly.gif) · 0.6 s · loop | [Attack](previews/moon_owlet-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![moon_owlet fly](previews/moon_owlet-fly.gif) | ![moon_owlet attack](previews/moon_owlet-attack.gif) |
 
-| [Hit](previews/moon_owlet-hit.gif) · 0.5 s · once | [Death](previews/moon_owlet-death.gif) · 0.95 s · hold |
+| [Ranged](previews/moon_owlet-ranged.gif) · 2.8 s · once | [Hit](previews/moon_owlet-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![moon_owlet hit](previews/moon_owlet-hit.gif) | ![moon_owlet death](previews/moon_owlet-death.gif) |
+| ![moon_owlet ranged](previews/moon_owlet-ranged.gif) | ![moon_owlet hit](previews/moon_owlet-hit.gif) |
+
+[Death](previews/moon_owlet-death.gif) · 2.4 s · hold
+
+![moon_owlet death](previews/moon_owlet-death.gif)
 
 <!-- clips:end -->
 
@@ -44,7 +48,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The owlet lifts its wings, extends its talons and dives feet first.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Moon needles** · Paired bolts curve apart and converge in front of the caster.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -59,10 +67,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:moon_owlet ~ ~ ~4
 /event entity @e[type=modelling:moon_owlet,c=1] modelling:attack
+/event entity @e[type=modelling:moon_owlet,c=1] modelling:ranged
 /damage @e[type=modelling:moon_owlet,c=1] 1
+/event entity @e[type=modelling:moon_owlet,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

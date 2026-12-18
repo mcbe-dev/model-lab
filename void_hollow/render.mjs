@@ -31,7 +31,7 @@ for(const p of products){
 function pose(p,clip,t){
  return Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
-  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'?0:1)}]
+  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'||b.name.startsWith('bolt_')?0:1)}]
  }))
 }
 function enlarge(src,n){
@@ -106,25 +106,25 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  }
  return {im,place,shade,project,scale}
 }
-function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1){
+function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
  const c=camera(n,n,yaw,pitch,p.span*extra,p.center,mode)
  if(pitch>0&&pitch<1&&mode==='hero'){
-  const [x,y]=c.project([0,0,0])
+  const [x,y]=c.project(offset??[0,0,0])
   c.shade(x,y,n*.41,n*.09,p.id==='gloom_moth'?.23:.5,[31,18,58])
  }
- c.place(p,clip,t)
+ c.place(p,clip,t,offset)
  return c.im
 }
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
 const reelsOnly=process.argv.includes('--reels-only')
 for(const p of products){
- const yaw=p.id==='gloom_moth'?.2:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:.26
+ const yaw=p.id==='gloom_moth'?.2:p.id==='rift_wyrm'?.72:p.id==='eclipse_engine'?.34:.46,pitch=p.id==='rift_skitter'?.39:p.id==='gloom_moth'?.12:.26
  p.yaw=yaw;p.pitch=pitch
- if(reelsOnly)continue
+ if(reelsOnly||process.env.HOLLOW_RIG&&!process.env.HOLLOW_RIG.split(',').includes(p.id))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  const hero=render(p,720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:0)
  save(p.out+'3d',hero)
- const tex=enlarge(p.tex,p.tex.width===64?12:6)
+ const tex=enlarge(p.tex,p.boss?2:Math.max(1,768/p.tex.width|0))
  save(p.out+'texture',tex)
  const iconView={
   duskcap_bun:[15,0,0,32],lantern_kit:[11,.42,.18,34],
@@ -147,13 +147,19 @@ function animateGif(file,count,get){
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
 if(!process.argv.includes('--still')){
- for(const p of products.filter(p=>p.mob)){
+ for(const p of products.filter(p=>p.mob&&(!process.env.HOLLOW_RIG||process.env.HOLLOW_RIG.split(',').includes(p.id)))){
   renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
-   (reelPose,key,t)=>render({...p,reelPose},384,p.yaw,.42,key,t,'hero',1.35))
+   (reelPose,key,t)=>render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10]))
   if(reelsOnly)continue
   for(const [action,clip] of Object.entries(p.clips)){
+   if(process.argv.includes('--death-only')&&action!=='death')continue
+   if(process.argv.includes('--casts-only')&&action!=='ranged'&&!(p.boss&&action==='attack'))continue
    if(action==='death'||action==='summon'){
     animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,448,p.yaw,.42,action,t,'hero',1.35))
+    continue
+   }
+   if(action==='ranged'||p.boss&&action==='attack'){
+    animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,512,.86,.26,action,t,'hero',1.72,[0,0,p.span*.36]))
     continue
    }
    const extra=action==='idle'?1:action==='hit'?1.09:1.27
@@ -163,7 +169,7 @@ if(!process.argv.includes('--still')){
 }
 
 function diorama(){
- const cam=camera(1440,1080,.19,.38,166,23,'scene')
+ const cam=camera(1440,1580,.19,.38,166,54,'scene')
  const {im,place,project,shade}=cam
  const [bug,moth,giant,crystals,cap,altar]=products
  let seed=73
@@ -242,9 +248,12 @@ function diorama(){
  for(const [x,y,z] of [[-35,17,-9],[48,13,-11],[0,10,28],[20,9,-36],[-23,8,-30],[35,18,19]]){
   const [a,b]=project([x,y,z]);shade(a,b,125,105,.14,[246,85,255])
  }
+ const [wyrm,engine]=products.slice(-2)
+ place(wyrm,'idle',.3,[-37,83,10],.46,.48)
+ place(engine,'idle',0,[42,77,16],.47,-.41)
  save('previews/void_hollow',im)
 }
-if(!reelsOnly)diorama()
+if(!reelsOnly&&!process.env.HOLLOW_RIG)diorama()
 
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

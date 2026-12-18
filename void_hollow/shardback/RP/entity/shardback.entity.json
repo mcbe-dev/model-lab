@@ -20,6 +20,7 @@
         "summon": "animation.modelling.shardback.summon",
         "walk": "animation.modelling.shardback.walk",
         "run": "animation.modelling.shardback.run",
+        "ranged": "animation.modelling.shardback.ranged",
         "state": "controller.animation.modelling.shardback",
         "reaction": "controller.animation.modelling.shardback.reaction"
       },

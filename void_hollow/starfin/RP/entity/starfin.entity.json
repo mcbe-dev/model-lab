@@ -19,6 +19,7 @@
         "death": "animation.modelling.starfin.death",
         "summon": "animation.modelling.starfin.summon",
         "fly": "animation.modelling.starfin.fly",
+        "ranged": "animation.modelling.starfin.ranged",
         "state": "controller.animation.modelling.starfin",
         "reaction": "controller.animation.modelling.starfin.reaction"
       },

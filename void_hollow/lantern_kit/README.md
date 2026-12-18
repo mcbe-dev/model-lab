@@ -8,17 +8,17 @@ A kit dips its brush into a patch of glowing spores before setting out. Young Sh
 
 [Blockbench project](lantern_kit.bbmodel) · [Individual add-on](lantern_kit.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-34 cubes · 12 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
+55 cubes · 18 bones · 128×128 atlas · [32×32 gallery icon](lantern_kit.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 8 clips
+## Animation gallery · 9 clips
 
-### All animations · 14.2 s
+### All animations · 19.5 s
 
 ![lantern_kit full animation reel](previews/lantern_kit-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → hit → death
+summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,13 +34,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_kit walk](previews/lantern_kit-walk.gif) | ![lantern_kit run](previews/lantern_kit-run.gif) |
 
-| [Jump](previews/lantern_kit-jump.gif) · 0.5 s · hold | [Attack](previews/lantern_kit-attack.gif) · 1.6 s · once |
+| [Jump](previews/lantern_kit-jump.gif) · 0.5 s · hold | [Attack](previews/lantern_kit-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![lantern_kit jump](previews/lantern_kit-jump.gif) | ![lantern_kit attack](previews/lantern_kit-attack.gif) |
 
-| [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once | [Death](previews/lantern_kit-death.gif) · 0.95 s · hold |
+| [Ranged](previews/lantern_kit-ranged.gif) · 2.8 s · once | [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![lantern_kit hit](previews/lantern_kit-hit.gif) | ![lantern_kit death](previews/lantern_kit-death.gif) |
+| ![lantern_kit ranged](previews/lantern_kit-ranged.gif) | ![lantern_kit hit](previews/lantern_kit-hit.gif) |
+
+[Death](previews/lantern_kit-death.gif) · 2.4 s · hold
+
+![lantern_kit death](previews/lantern_kit-death.gif)
 
 <!-- clips:end -->
 
@@ -48,7 +52,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The kit leans back, lashes its brush and pounces with both front paws.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Foxfire** · The charges circle the eye and spiral forward in sequence.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -63,10 +71,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:lantern_kit ~ ~ ~4
 /event entity @e[type=modelling:lantern_kit,c=1] modelling:attack
+/event entity @e[type=modelling:lantern_kit,c=1] modelling:ranged
 /damage @e[type=modelling:lantern_kit,c=1] 1
+/event entity @e[type=modelling:lantern_kit,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

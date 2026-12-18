@@ -8,17 +8,17 @@ The first bun to hear a crystal fall drums three times on the basalt. Its stolen
 
 [Blockbench project](duskcap_bun.bbmodel) · [Individual add-on](duskcap_bun.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-29 cubes · 12 bones · 128×128 atlas · [32×32 gallery icon](duskcap_bun.png)
+50 cubes · 18 bones · 128×128 atlas · [32×32 gallery icon](duskcap_bun.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 8 clips
+## Animation gallery · 9 clips
 
-### All animations · 14.2 s
+### All animations · 19.5 s
 
 ![duskcap_bun full animation reel](previews/duskcap_bun-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → hit → death
+summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,13 +34,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![duskcap_bun walk](previews/duskcap_bun-walk.gif) | ![duskcap_bun run](previews/duskcap_bun-run.gif) |
 
-| [Jump](previews/duskcap_bun-jump.gif) · 0.5 s · hold | [Attack](previews/duskcap_bun-attack.gif) · 1.6 s · once |
+| [Jump](previews/duskcap_bun-jump.gif) · 0.5 s · hold | [Attack](previews/duskcap_bun-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![duskcap_bun jump](previews/duskcap_bun-jump.gif) | ![duskcap_bun attack](previews/duskcap_bun-attack.gif) |
 
-| [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once | [Death](previews/duskcap_bun-death.gif) · 0.95 s · hold |
+| [Ranged](previews/duskcap_bun-ranged.gif) · 2.8 s · once | [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![duskcap_bun hit](previews/duskcap_bun-hit.gif) | ![duskcap_bun death](previews/duskcap_bun-death.gif) |
+| ![duskcap_bun ranged](previews/duskcap_bun-ranged.gif) | ![duskcap_bun hit](previews/duskcap_bun-hit.gif) |
+
+[Death](previews/duskcap_bun-death.gif) · 2.4 s · hold
+
+![duskcap_bun death](previews/duskcap_bun-death.gif)
 
 <!-- clips:end -->
 
@@ -48,7 +52,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The ears fold back as the bun crouches, then spring upright on a bounding headbutt.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Spore bells** · The charges rise in staggered arcs and descend together across a broad front.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -63,10 +71,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:duskcap_bun ~ ~ ~4
 /event entity @e[type=modelling:duskcap_bun,c=1] modelling:attack
+/event entity @e[type=modelling:duskcap_bun,c=1] modelling:ranged
 /damage @e[type=modelling:duskcap_bun,c=1] 1
+/event entity @e[type=modelling:duskcap_bun,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

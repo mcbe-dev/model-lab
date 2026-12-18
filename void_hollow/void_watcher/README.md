@@ -12,7 +12,7 @@ A floating, square-eyed monster with an obsidian shell, two stepped ivory horns 
 
 ## Animation gallery · 6 clips
 
-### All animations · 15 s
+### All animations · 16.45 s
 
 ![void_watcher full animation reel](previews/void_watcher-all.gif)
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![void_watcher glide](previews/void_watcher-glide.gif) | ![void_watcher attack](previews/void_watcher-attack.gif) |
 
-| [Hit](previews/void_watcher-hit.gif) · 0.6 s · once | [Death](previews/void_watcher-death.gif) · 0.95 s · hold |
+| [Hit](previews/void_watcher-hit.gif) · 0.6 s · once | [Death](previews/void_watcher-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![void_watcher hit](previews/void_watcher-hit.gif) | ![void_watcher death](previews/void_watcher-death.gif) |
 
@@ -65,11 +65,11 @@ The projectile is animated geometry. It has no targeting AI, damage or independe
 
 The shell recoils, the satellites follow 0.05 seconds later and the rig settles after a small overshoot. This additive layer leaves the base animation clock running. A hit during charging does not restart the attack. The standalone preview uses a fixed idle pose to isolate the response.
 
-## Death · 0.95 seconds
+## Death · 2.4 seconds
 
-A bright fracture crosses the iris at 0.10 seconds. The satellite eyes follow one tick later. At 0.25 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and settle at their original size. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
+A bright fracture crosses the iris at 0.20 seconds. The satellite eyes follow two ticks later. At 0.60 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and settle at their original size. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
 
-## Transition review · 6.8 seconds
+## Transition review · 8.25 seconds
 
 ![Continuous view of attack, hits, recovery and death](previews/void_watcher-sequence.gif)
 
@@ -101,7 +101,7 @@ The tint channels and motion are based on Mojang's [Bedrock 1.21.90 sample](http
 
 Open the saved project in Blockbench and select **Animate**. Play the six clips individually or layer hit over idle or attack. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
-Run each command separately. Use the damage command while the orb grows to test a hit during attack. The last command plays the death sequence and removes the nearest watcher after 1.25 seconds.
+Run each command separately. Use the damage command while the orb grows to test a hit during attack. The last command plays the death sequence and removes the nearest watcher after 2.65 seconds.
 
 ```mcfunction
 /summon modelling:void_watcher ~ ~ ~4

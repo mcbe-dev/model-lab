@@ -92,7 +92,7 @@ for(let i=0;i<=9;i++)assert.equal(boltAt(i/20).scale[0],0)
 for(let i=10;i<=39;i++)assert(boltAt(i/20).scale[0]>boltAt((i-1)/20).scale[0])
 assert.equal(boltAt(1.95).scale[0],1.75)
 assert(boltAt(2.05).position[2]<boltAt(1.95).position[2]-5)
-for(const [name,b] of Object.entries(single('death',.95)))assert.equal(b.scale[0],['portal','bolt'].includes(name)?0:1)
+for(const [name,b] of Object.entries(single('death',2.4)))assert.equal(b.scale[0],['portal','bolt'].includes(name)?0:1)
 let boundaries=0,maxStep=0,maxTurn=0
 function compare(a,b,epsilon=false){
  for(const name of Object.keys(a)){

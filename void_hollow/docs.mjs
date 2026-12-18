@@ -1,3 +1,4 @@
+import {spells} from './combat.mjs'
 import {gallery,collectionTable} from '../motion/catalog.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
@@ -5,6 +6,8 @@ process.chdir(import.meta.dirname)
 const code=s=>'\x60'+s+'\x60'
 const commands=lines=>'\x60\x60\x60mcfunction\n'+lines.join('\n')+'\n\x60\x60\x60'
 const lore={
+ rift_wyrm:'The Wyrm nested beneath the island long before the star fell. It swallowed the hottest fragment. Each breath now opens another fissure, and its wings scatter molten shards over the garden.',
+ eclipse_engine:'The shrine once used twelve counterweights to keep the island afloat. When the star broke, they locked around its darkest fragment. The machine now mistakes every returning spark for a fault to erase.',
  rift_skitter:'When a Rift Cluster cracks, the skitter is first on the scene. It pries loose the glowing chips with its tusks and hides them under a shelf. Shardbacks know to look there first.',
  gloom_moth:'Its wing spots mimic the eyes of the Watcher. With each visit to a Duskcap it brushes violet pollen onto the next, lighting a path through the garden.',
  hollow_sentinel:'The Sentinel keeps its fists raised until it hears the right knock. Three taps from a Duskcap Bun are enough to let a crystal caravan past.',
@@ -24,15 +27,24 @@ for(const p of products){
   '[Blockbench project]('+id+'.bbmodel) · [Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
   src.elements.length+' cubes · '+src.outliner.length+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
  if(mob)list.push(gallery(id),'## Combat and summoning',attack,
-  'The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
+  p.boss?'Both attacks charge for 2 seconds and recover by 4 seconds.':'The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.',
+  '**'+spells[id][0]+'** · '+({
+   fan:'Rift shards form a fan before spreading out in flight.',
+   split:'Paired bolts curve apart and converge in front of the caster.',
+   pulse:'Three pulses follow one another along a rising and falling path.',
+   arc:'The charges rise in staggered arcs and descend together across a broad front.',
+   helix:'The charges circle the eye and spiral forward in sequence.',
+   beam:'Three rings align and channel a violet beam through the eye.'
+  })[spells[id][1]],
+  (p.boss?'The death clip runs for 3.2 seconds. ':'The death clip runs for 2.4 seconds. ')+'The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.',
   '## Movement',
   p.movement?p.movement:id==='gloom_moth'?'The wings beat faster in flight and the tails follow with a delay.':id==='rift_skitter'?'The skitter alternates two tripods and folds its legs in the air.':'The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.',
   'Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.')
  list.push('## Test in Bedrock','Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.')
  if(mob){
   const target='@e[type=modelling:'+id+',c=1]'
-  list.push(commands(['/summon modelling:'+id+' ~ ~ ~4','/event entity '+target+' modelling:attack','/damage '+target+' 1']),
-  'Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.')
+  list.push(commands(['/summon modelling:'+id+' ~ ~ ~'+(p.boss?14:4),'/event entity '+target+' modelling:attack','/event entity '+target+' modelling:ranged','/damage '+target+' 1','/event entity '+target+' modelling:death']),
+  'Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.')
  }else list.push(commands(['/give @s modelling:'+id,'/setblock ~ ~ ~3 modelling:'+id+' keep']),
  'This single-cell decoration has light level '+light+'. '+(id==='eye_reliquary'?'A solid collision box covers the pedestal.':'Players can walk through it.')+' It can be placed manually and does not generate in terrain.')
  list.push('## Six views at rest','| Front | Back | Left |\n|:---:|:---:|:---:|\n| '+img('front')+' | '+img('back')+' | '+img('left')+' |\n| **Right** | **Top** | **Bottom** |\n| '+img('right')+' | '+img('top')+' | '+img('bottom')+' |','## Texture and gallery icon',
@@ -43,18 +55,20 @@ for(const p of products){
 }
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
- '![Nine creatures tend a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.2.1](void_hollow.mcaddon)** · Nine creatures and three blocks · [Repository](../README.md)',
+ '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
+ '**[Download Void Hollow 1.3.0](void_hollow.mcaddon)** · Nine creatures, two bosses and three blocks · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four eyes out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
+ 'Two sentries stand between the garden and the sky. Rift Wyrm carries a burning fragment in its throat. Eclipse Engine has trapped a second shard inside its lens. Every time the dragon exhales, the machine fires at the light.',
  '## Inhabitants and landmarks',collectionTable(members),
  'Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.',
  '## Set up a test world',
  'Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.',
- commands([...members.filter(p=>p.mob).map((p,i)=>'/summon modelling:'+p.id+' ~'+(i%3*4-4||'')+' ~ ~'+(4+4*Math.floor(i/3))),'/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack',...members.filter(p=>!p.mob).map(p=>'/give @s modelling:'+p.id)]),
+ commands([...members.filter(p=>p.mob&&!p.boss).map((p,i)=>'/summon modelling:'+p.id+' ~'+(i%3*4-4||'')+' ~ ~'+(4+4*Math.floor(i/3))),'/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack','/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged','/summon modelling:rift_wyrm ~-10 ~ ~24','/summon modelling:eclipse_engine ~10 ~ ~24',...members.filter(p=>!p.mob).map(p=>'/give @s modelling:'+p.id)]),
+ 'Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 12 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.',
  'The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.',
  '## Rebuild and verification',
- 'Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with '+code('npm ci')+', then '+code('npm run build')+' to regenerate all twelve product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
+ 'Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with '+code('npm ci')+', then '+code('npm run build')+' to regenerate all fourteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
  'The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.']
 fs.writeFileSync('README.md',text.join('\n\n')+'\n')

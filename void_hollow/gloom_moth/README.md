@@ -8,17 +8,17 @@ Its wing spots mimic the eyes of the Watcher. With each visit to a Duskcap it br
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-76 cubes · 24 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
+109 cubes · 32 bones · 128×64 atlas · [32×32 gallery icon](gloom_moth.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 7 clips
 
-### All animations · 10.9 s
+### All animations · 16.2 s
 
 ![gloom_moth full animation reel](previews/gloom_moth-all.gif)
 
-summon → idle → fly ×4 → attack → hit → death
+summon → idle → fly ×4 → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -30,13 +30,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![gloom_moth summon](previews/gloom_moth-summon.gif) | ![gloom_moth idle](previews/gloom_moth-idle.gif) |
 
-| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 1.6 s · once |
+| [Fly](previews/gloom_moth-fly.gif) · 0.6 s · loop | [Attack](previews/gloom_moth-attack.gif) · 2.5 s · once |
 |:---:|:---:|
 | ![gloom_moth fly](previews/gloom_moth-fly.gif) | ![gloom_moth attack](previews/gloom_moth-attack.gif) |
 
-| [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once | [Death](previews/gloom_moth-death.gif) · 0.95 s · hold |
+| [Ranged](previews/gloom_moth-ranged.gif) · 2.8 s · once | [Hit](previews/gloom_moth-hit.gif) · 0.5 s · once |
 |:---:|:---:|
-| ![gloom_moth hit](previews/gloom_moth-hit.gif) | ![gloom_moth death](previews/gloom_moth-death.gif) |
+| ![gloom_moth ranged](previews/gloom_moth-ranged.gif) | ![gloom_moth hit](previews/gloom_moth-hit.gif) |
+
+[Death](previews/gloom_moth-death.gif) · 2.4 s · hold
+
+![gloom_moth death](previews/gloom_moth-death.gif)
 
 <!-- clips:end -->
 
@@ -44,7 +48,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The wings lift, fold into a narrow dive and flare on recovery.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Moth dust** · Rift shards form a fan before spreading out in flight.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -59,10 +67,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:gloom_moth ~ ~ ~4
 /event entity @e[type=modelling:gloom_moth,c=1] modelling:attack
+/event entity @e[type=modelling:gloom_moth,c=1] modelling:ranged
 /damage @e[type=modelling:gloom_moth,c=1] 1
+/event entity @e[type=modelling:gloom_moth,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

@@ -8,17 +8,17 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 [Blockbench project](shardback.bbmodel) · [Individual add-on](shardback.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-28 cubes · 10 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
+49 cubes · 16 bones · 128×128 atlas · [32×32 gallery icon](shardback.png)
 
 <!-- clips:start -->
 
-## Animation gallery · 7 clips
+## Animation gallery · 8 clips
 
-### All animations · 13.45 s
+### All animations · 18.75 s
 
 ![shardback full animation reel](previews/shardback-all.gif)
 
-summon → idle → walk ×2 → run ×3 → attack → hit → death
+summon → idle → walk ×2 → run ×3 → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,13 +34,13 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![shardback walk](previews/shardback-walk.gif) | ![shardback run](previews/shardback-run.gif) |
 
-| [Attack](previews/shardback-attack.gif) · 1.6 s · once | [Hit](previews/shardback-hit.gif) · 0.5 s · once |
+| [Attack](previews/shardback-attack.gif) · 2.5 s · once | [Ranged](previews/shardback-ranged.gif) · 2.8 s · once |
 |:---:|:---:|
-| ![shardback attack](previews/shardback-attack.gif) | ![shardback hit](previews/shardback-hit.gif) |
+| ![shardback attack](previews/shardback-attack.gif) | ![shardback ranged](previews/shardback-ranged.gif) |
 
-[Death](previews/shardback-death.gif) · 0.95 s · hold
-
-![shardback death](previews/shardback-death.gif)
+| [Hit](previews/shardback-hit.gif) · 0.5 s · once | [Death](previews/shardback-death.gif) · 2.4 s · hold |
+|:---:|:---:|
+| ![shardback hit](previews/shardback-hit.gif) | ![shardback death](previews/shardback-death.gif) |
 
 <!-- clips:end -->
 
@@ -48,7 +48,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 The head tucks inside the shell before a low shoulder charge.
 
-The dying eye flashes, cracks and loses its light before the body gives way. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
+The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
+
+**Crystal volley** · Rift shards form a fan before spreading out in flight.
+
+The death clip runs for 2.4 seconds. The lens splits at 0.2 seconds and goes dark at 0.6 seconds. A rotating rift opens under the creature. It rises through the surface at full size and sinks back into the rift on death. Only the portal expands. Summon on a solid floor. The previews assume opaque ground at the entity origin. Midair and ledge views can reveal the part below the portal.
 
 ## Movement
 
@@ -63,10 +67,12 @@ Import either the standalone add-on or the combined collection. Enable both pack
 ```mcfunction
 /summon modelling:shardback ~ ~ ~4
 /event entity @e[type=modelling:shardback,c=1] modelling:attack
+/event entity @e[type=modelling:shardback,c=1] modelling:ranged
 /damage @e[type=modelling:shardback,c=1] 1
+/event entity @e[type=modelling:shardback,c=1] modelling:death
 ```
 
-Run one command at a time. The attack plays on request. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
+Wait for each animation to finish before starting another. The bolts and beams are animated model parts. The final command plays the full death sequence before despawning. Natural removal can cut it short. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.
 
 ## Six views at rest
 

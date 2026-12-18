@@ -2,16 +2,44 @@ import {rock,gem} from './palette.mjs'
 // Two wafer-thin inserts sit inside each eye. They cross the shell in sequence.
 // The second covers the first, so no live iris can reappear during despawn.
 export function fracturePixel(mode,x,y,w,h){
- const a=x-(w>>1),b=y-(h>>1)
- const seam=a===Math.round(b*.55)+(b<0?1:0)||b===Math.round(-a*.58)+(a>0?1:0)
- const shard=(a===-1&&b===-1)||(a===1&&b===-1)||(a===0&&b===1)
- const rim=Math.min(x,w-x-1,y,h-y-1)
- const n=a<0?(b<0?0:1):(b<0?2:3)
- if(mode==='flash')return seam?'080411':gem[shard?7:rim===0?4:n<2?6:5]
- if(seam)return '05030b'
- if(shard)return '794079'
- if(!rim)return rock[n<2?2:4]
- return Math.abs(a)+Math.abs(b)<=2?'0a0611':rock[n<3?1:3]
+ // The upper and lower eyelids meet around a single, broken horizontal slit.
+ const n=Math.min(w,h),u=x-Math.floor((w-n)/2),v=y-Math.floor((h-n)/2)
+ if(u<0||u>=n||v<0||v>=n)return rock[1]
+ const rim=Math.min(u,v,n-1-u,n-1-v)
+ const mid=Math.floor(n/2),step=Math.max(1,Math.floor(n/9))
+ // Preserve the aperture and its metal rim after the large lenses go dark.
+ if(n>=16){
+  const round=n===36,X=u+.5-mid,Y=v+.5-mid
+  const r=(round?Math.hypot(X,Y):Math.max(Math.abs(X),Math.abs(Y)))/mid
+  const lit=X+Y<0
+  if(r>.97)return rock[2]
+  if(r>.84)return rock[lit?6:3]
+  if(r>.73)return rock[1]
+  const seam=Math.floor(X/step)*-1+(X>0?step:0)
+  const gap=Math.abs(v-mid-seam)
+  if(gap<=Math.ceil(step/3))return rock[0]
+  if(gap===Math.ceil(step/3)+1)return gem[mode==='flash'?7:1]
+  if(mode==='flash')return gem[r<.35?7:lit?6:4]
+  if(r<.33)return rock[0]
+  if(r<.46)return rock[lit?5:3]
+  if(r>.63)return rock[lit?4:2]
+  return rock[1]
+ }
+ const left=u<mid
+ const split=mid+(left?-step:0)
+ const crack=Math.abs(v-split)<step||Math.abs(u-mid)<step&&v>=mid-step&&v<=mid
+ const bevel=u+v<n
+ if(mode==='flash'){
+  if(crack)return rock[0]
+  if(rim===0)return gem[bevel?4:2]
+  if(Math.abs(v-split)<=step*2)return gem[7]
+  return gem[bevel?6:5]
+ }
+ if(crack)return rock[0]
+ if(rim===0)return rock[bevel?5:2]
+ if(rim===1&&n>=7)return rock[1]
+ if(v===split+step&&u>=step&&u<n-step)return gem[0]
+ return rock[v<split?3:2]
 }
 export function inserts(bones,select){
  const added=[]
@@ -45,7 +73,7 @@ export function insertTracks(bones,action,length,tracks){
   }
   const dark=mode==='spent',sign=side==='front'?-1:1
   const delayed=/satellite|wing|hand|tail/.test(source)
-  const start=(dark?.25:.10)+(delayed?.05:0)
+  const start=(dark?.60:.20)+(delayed?.10:0)
   const position={}
   const keys=Object.entries(original.position)
   for(let i=0;i<=Math.round(length*20);i++){

@@ -25,7 +25,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,9)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,11)
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
@@ -37,7 +37,7 @@ function validateGif(f,duration){
  }
 }
 const hollowColors=new Set([...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
-for(const {id,mob,friend} of products){
+for(const {id,mob,friend,boss} of products){
  const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  pack(a)
  for(const [k,b] of Object.entries(a)){
@@ -81,7 +81,18 @@ for(const {id,mob,friend} of products){
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:8,hollow_sentinel:7,gloom_moth:6,duskcap_bun:8,lantern_kit:8,shardback:7,starfin:6,moon_owlet:6}[id])
+  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,rift_wyrm:7,eclipse_engine:7}[id])
+  const seconds=k=>clips[client.animations[k]].animation_length
+  assert.equal(seconds('death'),boss?3.2:2.4)
+  assert.equal(seconds('ranged'),bp.component_groups['modelling:cast']['minecraft:timer'].time)
+  assert.equal(seconds('death')+.25,bp.component_groups['modelling:fade']['minecraft:timer'].time)
+  assert.equal(seconds('attack'),boss?4:2.5)
+  for(const type of boss?['ranged','attack']:['ranged']){
+   const tracks=clips[client.animations[type]].bones
+   const release=boss?'2.00':'1.40'
+   assert(tracks.bolt_0.scale[release][0]>tracks.bolt_0.scale['0.65'][0]&&tracks.bolt_0.scale['0.65'][0]>0)
+   assert(tracks.bolt_fire_0?.scale['2.20']?.[0]>0||tracks.bolt_ray?.scale['2.20']?.[0]>0||tracks.bolt_0.position['2.40'][2]<tracks.bolt_0.position[release][2])
+  }
   for(const edit of project.animations){
    const clip=clips[edit.name],type=edit.name.split('.').pop()
    assert.equal(client.animations[type],edit.name)

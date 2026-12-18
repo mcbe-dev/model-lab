@@ -13,12 +13,10 @@
         "default": "entity_emissive_alpha"
       },
       "animations": {
-        "summon": "animation.modelling.tide_mine.summon",
         "idle": "animation.modelling.tide_mine.idle",
         "walk": "animation.modelling.tide_mine.walk",
         "arm": "animation.modelling.tide_mine.arm",
         "hit": "animation.modelling.tide_mine.hit",
-        "death": "animation.modelling.tide_mine.death",
         "state": "controller.animation.modelling.tide_mine"
       },
       "scripts": {

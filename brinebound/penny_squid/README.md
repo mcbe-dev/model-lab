@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 0.66 blocks
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![penny_squid full animation reel](previews/penny_squid-all.gif)
 
-summon → idle → walk ×3 → jet → hit → death
+idle → walk ×3 → jet → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/penny_squid-summon.gif) · 1 s · once | [Idle](previews/penny_squid-idle.gif) · 2.6 s · loop |
+| [Idle](previews/penny_squid-idle.gif) · 2.6 s · loop | [Walk](previews/penny_squid-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![penny_squid summon](previews/penny_squid-summon.gif) | ![penny_squid idle](previews/penny_squid-idle.gif) |
+| ![penny_squid idle](previews/penny_squid-idle.gif) | ![penny_squid walk](previews/penny_squid-walk.gif) |
 
-| [Walk](previews/penny_squid-walk.gif) · 1 s · loop | [Jet](previews/penny_squid-jet.gif) · 1.6 s · once |
+| [Jet](previews/penny_squid-jet.gif) · 1.6 s · once | [Hit](previews/penny_squid-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![penny_squid walk](previews/penny_squid-walk.gif) | ![penny_squid jet](previews/penny_squid-jet.gif) |
-
-| [Hit](previews/penny_squid-hit.gif) · 0.45 s · once | [Death](previews/penny_squid-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![penny_squid hit](previews/penny_squid-hit.gif) | ![penny_squid death](previews/penny_squid-death.gif) |
+| ![penny_squid jet](previews/penny_squid-jet.gif) | ![penny_squid hit](previews/penny_squid-hit.gif) |
 
 <!-- clips:end -->
 

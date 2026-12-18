@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 1 blocks ac
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![tide_mine full animation reel](previews/tide_mine-all.gif)
 
-summon → idle → walk ×3 → arm → hit → death
+idle → walk ×3 → arm → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/tide_mine-summon.gif) · 1 s · once | [Idle](previews/tide_mine-idle.gif) · 2.6 s · loop |
+| [Idle](previews/tide_mine-idle.gif) · 2.6 s · loop | [Walk](previews/tide_mine-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![tide_mine summon](previews/tide_mine-summon.gif) | ![tide_mine idle](previews/tide_mine-idle.gif) |
+| ![tide_mine idle](previews/tide_mine-idle.gif) | ![tide_mine walk](previews/tide_mine-walk.gif) |
 
-| [Walk](previews/tide_mine-walk.gif) · 1 s · loop | [Arm](previews/tide_mine-arm.gif) · 1.6 s · once |
+| [Arm](previews/tide_mine-arm.gif) · 1.6 s · once | [Hit](previews/tide_mine-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![tide_mine walk](previews/tide_mine-walk.gif) | ![tide_mine arm](previews/tide_mine-arm.gif) |
-
-| [Hit](previews/tide_mine-hit.gif) · 0.45 s · once | [Death](previews/tide_mine-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![tide_mine hit](previews/tide_mine-hit.gif) | ![tide_mine death](previews/tide_mine-death.gif) |
+| ![tide_mine arm](previews/tide_mine-arm.gif) | ![tide_mine hit](previews/tide_mine-hit.gif) |
 
 <!-- clips:end -->
 

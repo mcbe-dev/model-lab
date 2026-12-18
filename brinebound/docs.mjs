@@ -28,7 +28,7 @@ ${play}
 ${products.map(p=>summon(p.id)).join('\n')}
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. The arrival plays on controller initialization. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage interrupts the pose, and death ends playback. The bite, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, mine and treasure animations are visual only.
 
 ## Rebuild and review
 

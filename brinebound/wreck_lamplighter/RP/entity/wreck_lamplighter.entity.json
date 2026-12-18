@@ -13,12 +13,10 @@
         "default": "entity_emissive_alpha"
       },
       "animations": {
-        "summon": "animation.modelling.wreck_lamplighter.summon",
         "idle": "animation.modelling.wreck_lamplighter.idle",
         "walk": "animation.modelling.wreck_lamplighter.walk",
         "signal": "animation.modelling.wreck_lamplighter.signal",
         "hit": "animation.modelling.wreck_lamplighter.hit",
-        "death": "animation.modelling.wreck_lamplighter.death",
         "state": "controller.animation.modelling.wreck_lamplighter"
       },
       "scripts": {

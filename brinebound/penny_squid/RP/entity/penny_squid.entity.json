@@ -13,12 +13,10 @@
         "default": "entity_emissive_alpha"
       },
       "animations": {
-        "summon": "animation.modelling.penny_squid.summon",
         "idle": "animation.modelling.penny_squid.idle",
         "walk": "animation.modelling.penny_squid.walk",
         "jet": "animation.modelling.penny_squid.jet",
         "hit": "animation.modelling.penny_squid.hit",
-        "death": "animation.modelling.penny_squid.death",
         "state": "controller.animation.modelling.penny_squid"
       },
       "scripts": {

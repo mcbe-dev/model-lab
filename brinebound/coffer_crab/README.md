@@ -1,6 +1,6 @@
 # Coffer Crab
 
-A six-legged crab carries a lockbox on its back. The lid swings open to reveal coins and a coral ruby between its pincers.
+A six-legged crab carries a lockbox on its back. The lid swings open to reveal a fixed bed of coins and a coral ruby inside.
 
 ![Coffer Crab 3d](previews/coffer_crab-3d.png)
 
@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 1.35 blocks
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![coffer_crab full animation reel](previews/coffer_crab-all.gif)
 
-summon → idle → walk ×3 → reveal → hit → death
+idle → walk ×3 → reveal → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/coffer_crab-summon.gif) · 1 s · once | [Idle](previews/coffer_crab-idle.gif) · 2.6 s · loop |
+| [Idle](previews/coffer_crab-idle.gif) · 2.6 s · loop | [Walk](previews/coffer_crab-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![coffer_crab summon](previews/coffer_crab-summon.gif) | ![coffer_crab idle](previews/coffer_crab-idle.gif) |
+| ![coffer_crab idle](previews/coffer_crab-idle.gif) | ![coffer_crab walk](previews/coffer_crab-walk.gif) |
 
-| [Walk](previews/coffer_crab-walk.gif) · 1 s · loop | [Reveal](previews/coffer_crab-reveal.gif) · 1.6 s · once |
+| [Reveal](previews/coffer_crab-reveal.gif) · 1.6 s · once | [Hit](previews/coffer_crab-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![coffer_crab walk](previews/coffer_crab-walk.gif) | ![coffer_crab reveal](previews/coffer_crab-reveal.gif) |
-
-| [Hit](previews/coffer_crab-hit.gif) · 0.45 s · once | [Death](previews/coffer_crab-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![coffer_crab hit](previews/coffer_crab-hit.gif) | ![coffer_crab death](previews/coffer_crab-death.gif) |
+| ![coffer_crab reveal](previews/coffer_crab-reveal.gif) | ![coffer_crab hit](previews/coffer_crab-hit.gif) |
 
 <!-- clips:end -->
 
@@ -60,6 +56,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Coffer Crab texture](previews/coffer_crab-texture.png) | ![Coffer Crab icon](previews/coffer_crab-icon.png) |
 
-The editable project contains 52 cubes. Inspect the [geometry](RP/models/entity/coffer_crab.geo.json), [texture](RP/textures/entity/coffer_crab.png), [clips](RP/animations/coffer_crab.animation.json), [controller](RP/animation_controllers/coffer_crab.json) and [behavior](BP/entities/coffer_crab.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 62 cubes. Inspect the [geometry](RP/models/entity/coffer_crab.geo.json), [texture](RP/textures/entity/coffer_crab.png), [clips](RP/animations/coffer_crab.animation.json), [controller](RP/animation_controllers/coffer_crab.json) and [behavior](BP/entities/coffer_crab.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

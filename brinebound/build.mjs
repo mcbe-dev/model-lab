@@ -74,13 +74,11 @@ for(const p of products){
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
  const hurt={hit:'q.hurt_time > 0'},done={idle:'q.all_animations_finished'}
- files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'summon',states:{
-  summon:{animations:['summon'],transitions:[{death:"!q.is_alive"},hurt,done]},
-  idle:{animations:['idle'],blend_transition:.15,transitions:[{death:"!q.is_alive"},hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
-  walk:{animations:['walk'],blend_transition:.15,transitions:[{death:"!q.is_alive"},hurt,{idle:'q.ground_speed < 0.03'}]},
-  ritual:{animations:[p.action],blend_transition:.1,transitions:[{death:"!q.is_alive"},hurt,done]},
-  death:{animations:["death"]},
-  hit:{animations:['hit'],transitions:[{death:"!q.is_alive"},{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
+ files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
+  idle:{animations:['idle'],blend_transition:.15,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
+  walk:{animations:['walk'],blend_transition:.15,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
+  ritual:{animations:[p.action],blend_transition:.1,transitions:[hurt,done]},
+  hit:{animations:['hit'],transitions:[{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{

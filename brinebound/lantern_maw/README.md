@@ -18,13 +18,13 @@ Give this passive rig room on the seabed. The collision box measures 1.15 blocks
 
 <!-- clips:start -->
 
-## Animation gallery · 6 clips
+## Animation gallery · 4 clips
 
-### All animations · 10.6 s
+### All animations · 8.4 s
 
 ![lantern_maw full animation reel](previews/lantern_maw-all.gif)
 
-summon → idle → walk ×3 → bite → hit → death
+idle → walk ×3 → bite → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,17 +32,13 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/lantern_maw-summon.gif) · 1 s · once | [Idle](previews/lantern_maw-idle.gif) · 2.6 s · loop |
+| [Idle](previews/lantern_maw-idle.gif) · 2.6 s · loop | [Walk](previews/lantern_maw-walk.gif) · 1 s · loop |
 |:---:|:---:|
-| ![lantern_maw summon](previews/lantern_maw-summon.gif) | ![lantern_maw idle](previews/lantern_maw-idle.gif) |
+| ![lantern_maw idle](previews/lantern_maw-idle.gif) | ![lantern_maw walk](previews/lantern_maw-walk.gif) |
 
-| [Walk](previews/lantern_maw-walk.gif) · 1 s · loop | [Bite](previews/lantern_maw-bite.gif) · 1.6 s · once |
+| [Bite](previews/lantern_maw-bite.gif) · 1.6 s · once | [Hit](previews/lantern_maw-hit.gif) · 0.45 s · once |
 |:---:|:---:|
-| ![lantern_maw walk](previews/lantern_maw-walk.gif) | ![lantern_maw bite](previews/lantern_maw-bite.gif) |
-
-| [Hit](previews/lantern_maw-hit.gif) · 0.45 s · once | [Death](previews/lantern_maw-death.gif) · 0.9 s · hold |
-|:---:|:---:|
-| ![lantern_maw hit](previews/lantern_maw-hit.gif) | ![lantern_maw death](previews/lantern_maw-death.gif) |
+| ![lantern_maw bite](previews/lantern_maw-bite.gif) | ![lantern_maw hit](previews/lantern_maw-hit.gif) |
 
 <!-- clips:end -->
 

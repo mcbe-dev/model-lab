@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/lantern_kit-summon.gif) · 1.2 s · once | [Idle](previews/lantern_kit-idle.gif) · 3.2 s · loop |
+| [Summon](previews/lantern_kit-summon.gif) · 1.2 s · hold | [Idle](previews/lantern_kit-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![lantern_kit summon](previews/lantern_kit-summon.gif) | ![lantern_kit idle](previews/lantern_kit-idle.gif) |
 
@@ -42,11 +42,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_kit walk](previews/lantern_kit-walk.gif) | ![lantern_kit run](previews/lantern_kit-run.gif) |
 
-| [Jump](previews/lantern_kit-jump.gif) · 0.5 s · hold | [Attack](previews/lantern_kit-attack.gif) · 2.5 s · once |
+| [Jump](previews/lantern_kit-jump.gif) · 0.5 s · hold | [Attack](previews/lantern_kit-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![lantern_kit jump](previews/lantern_kit-jump.gif) | ![lantern_kit attack](previews/lantern_kit-attack.gif) |
 
-| [Ranged](previews/lantern_kit-ranged.gif) · 2.8 s · once | [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once |
+| [Ranged](previews/lantern_kit-ranged.gif) · 2.8 s · hold | [Hit](previews/lantern_kit-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![lantern_kit ranged](previews/lantern_kit-ranged.gif) | ![lantern_kit hit](previews/lantern_kit-hit.gif) |
 

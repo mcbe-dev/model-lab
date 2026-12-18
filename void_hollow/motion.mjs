@@ -1,3 +1,4 @@
+import {sign} from './sides.mjs'
 import {cast,bossMotion} from './combat.mjs'
 import {cycle} from '../_motion/gaits.mjs'
 const zero=[0,0,0]
@@ -10,7 +11,7 @@ export function animate(p){
  const moth=p.id==='gloom_moth',bug=p.id==='rift_skitter'
  const wave=f=>{const times=Array.from({length:33},(_,i)=>i/10);return keys(times,times.map(t=>f(t*2*Math.PI/3.2)))}
  for(const {name,pivot} of rig){
-  const [part,side,idx]=name.split('_'),s=+side||1
+  const [part,side,idx]=name.split('_'),s=sign(side)||1
   const foot=part==='foot',leg=part==='leg',hand=part==='hand',wing=part==='wing',tail=part==='tail'
   const delta=t=>Math.sin(t*2)
   const lift=moth?1.3:foot||leg?0:hand?1:bug?.35:.65
@@ -88,14 +89,14 @@ export function animate(p){
  death.portal=open([0,.25,.35,.5,.8,.9,.95],[0,0,.45,1,1,.5,0],-135)
  summon.portal=open([0,.1,.25,.8,.95,1.1,1.2],[0,.5,1,1,.8,.2,0],155)
  const clips={}
- for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,false],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,false]]){
+ for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,'hold_on_last_frame'],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,'hold_on_last_frame']]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
  const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
  for(const [action,length] of actions){
   const bones={},fast=action==='run',jump=action==='jump'
   for(const {name} of rig){
-   const [part,side,index]=name.split('_'),s=Number(side)||1
+   const [part,side,index]=name.split('_'),s=sign(side)||1
    const track=bones[name]={}
    const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
    if(p.friend){

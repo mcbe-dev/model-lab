@@ -28,11 +28,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/void_watcher-summon.gif) · 2.4 s · once | [Idle](previews/void_watcher-idle.gif) · 4 s · loop |
+| [Summon](previews/void_watcher-summon.gif) · 2.4 s · hold | [Idle](previews/void_watcher-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![void_watcher summon](previews/void_watcher-summon.gif) | ![void_watcher idle](previews/void_watcher-idle.gif) |
 
-| [Glide](previews/void_watcher-glide.gif) · 1.6 s · loop | [Attack](previews/void_watcher-attack.gif) · 2.8 s · once |
+| [Glide](previews/void_watcher-glide.gif) · 1.6 s · loop | [Attack](previews/void_watcher-attack.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![void_watcher glide](previews/void_watcher-glide.gif) | ![void_watcher attack](previews/void_watcher-attack.gif) |
 

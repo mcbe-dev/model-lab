@@ -1,11 +1,12 @@
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
+import {radians} from './sides.mjs'
 import {vanillaDust} from './void_watcher/vanilla-source.mjs'
 const dust=await vanillaDust()
 const {cos,sin}=Math
 function center(bone,point,pose){
  const {position,rotation,scale}=pose[bone.name]
- const [a,b,c]=rotation.map(v=>v*Math.PI/180)
+ const [a,b,c]=radians(rotation)
  let [x,y,z]=point.map((v,i)=>(v-bone.pivot[i])*scale[i])
  ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
  ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]

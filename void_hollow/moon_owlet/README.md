@@ -34,15 +34,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/moon_owlet-summon.gif) · 1.2 s · once | [Idle](previews/moon_owlet-idle.gif) · 3.2 s · loop |
+| [Summon](previews/moon_owlet-summon.gif) · 1.2 s · hold | [Idle](previews/moon_owlet-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![moon_owlet summon](previews/moon_owlet-summon.gif) | ![moon_owlet idle](previews/moon_owlet-idle.gif) |
 
-| [Fly](previews/moon_owlet-fly.gif) · 0.6 s · loop | [Attack](previews/moon_owlet-attack.gif) · 2.5 s · once |
+| [Fly](previews/moon_owlet-fly.gif) · 0.6 s · loop | [Attack](previews/moon_owlet-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![moon_owlet fly](previews/moon_owlet-fly.gif) | ![moon_owlet attack](previews/moon_owlet-attack.gif) |
 
-| [Ranged](previews/moon_owlet-ranged.gif) · 2.8 s · once | [Hit](previews/moon_owlet-hit.gif) · 0.5 s · once |
+| [Ranged](previews/moon_owlet-ranged.gif) · 2.8 s · hold | [Hit](previews/moon_owlet-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![moon_owlet ranged](previews/moon_owlet-ranged.gif) | ![moon_owlet hit](previews/moon_owlet-hit.gif) |
 

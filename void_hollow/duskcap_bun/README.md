@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/duskcap_bun-summon.gif) · 1.2 s · once | [Idle](previews/duskcap_bun-idle.gif) · 3.2 s · loop |
+| [Summon](previews/duskcap_bun-summon.gif) · 1.2 s · hold | [Idle](previews/duskcap_bun-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![duskcap_bun summon](previews/duskcap_bun-summon.gif) | ![duskcap_bun idle](previews/duskcap_bun-idle.gif) |
 
@@ -42,11 +42,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![duskcap_bun walk](previews/duskcap_bun-walk.gif) | ![duskcap_bun run](previews/duskcap_bun-run.gif) |
 
-| [Jump](previews/duskcap_bun-jump.gif) · 0.5 s · hold | [Attack](previews/duskcap_bun-attack.gif) · 2.5 s · once |
+| [Jump](previews/duskcap_bun-jump.gif) · 0.5 s · hold | [Attack](previews/duskcap_bun-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![duskcap_bun jump](previews/duskcap_bun-jump.gif) | ![duskcap_bun attack](previews/duskcap_bun-attack.gif) |
 
-| [Ranged](previews/duskcap_bun-ranged.gif) · 2.8 s · once | [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once |
+| [Ranged](previews/duskcap_bun-ranged.gif) · 2.8 s · hold | [Hit](previews/duskcap_bun-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![duskcap_bun ranged](previews/duskcap_bun-ranged.gif) | ![duskcap_bun hit](previews/duskcap_bun-hit.gif) |
 

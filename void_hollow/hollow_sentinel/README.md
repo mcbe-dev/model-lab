@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/hollow_sentinel-summon.gif) · 1.2 s · once | [Idle](previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
+| [Summon](previews/hollow_sentinel-summon.gif) · 1.2 s · hold | [Idle](previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![hollow_sentinel summon](previews/hollow_sentinel-summon.gif) | ![hollow_sentinel idle](previews/hollow_sentinel-idle.gif) |
 
@@ -42,7 +42,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![hollow_sentinel walk](previews/hollow_sentinel-walk.gif) | ![hollow_sentinel run](previews/hollow_sentinel-run.gif) |
 
-| [Attack](previews/hollow_sentinel-attack.gif) · 2.5 s · once | [Ranged](previews/hollow_sentinel-ranged.gif) · 2.8 s · once |
+| [Attack](previews/hollow_sentinel-attack.gif) · 2.5 s · hold | [Ranged](previews/hollow_sentinel-ranged.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![hollow_sentinel attack](previews/hollow_sentinel-attack.gif) | ![hollow_sentinel ranged](previews/hollow_sentinel-ranged.gif) |
 

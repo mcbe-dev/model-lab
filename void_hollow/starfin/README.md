@@ -34,15 +34,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/starfin-summon.gif) · 1.2 s · once | [Idle](previews/starfin-idle.gif) · 3.2 s · loop |
+| [Summon](previews/starfin-summon.gif) · 1.2 s · hold | [Idle](previews/starfin-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![starfin summon](previews/starfin-summon.gif) | ![starfin idle](previews/starfin-idle.gif) |
 
-| [Fly](previews/starfin-fly.gif) · 1.2 s · loop | [Attack](previews/starfin-attack.gif) · 2.5 s · once |
+| [Fly](previews/starfin-fly.gif) · 1.2 s · loop | [Attack](previews/starfin-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![starfin fly](previews/starfin-fly.gif) | ![starfin attack](previews/starfin-attack.gif) |
 
-| [Ranged](previews/starfin-ranged.gif) · 2.8 s · once | [Hit](previews/starfin-hit.gif) · 0.5 s · once |
+| [Ranged](previews/starfin-ranged.gif) · 2.8 s · hold | [Hit](previews/starfin-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![starfin ranged](previews/starfin-ranged.gif) | ![starfin hit](previews/starfin-hit.gif) |
 

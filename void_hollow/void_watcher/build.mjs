@@ -1,6 +1,7 @@
 import {installParticles} from '../particles.mjs'
 import {sprites,paintFx,fxTracks} from '../fx.mjs'
 import {material} from '../material.mjs'
+import {lift} from '../faces.mjs'
 import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '../eyes.mjs'
 import {locomotion} from '../../_motion/gaits.mjs'
 import {installDust} from './dust.mjs'
@@ -80,7 +81,7 @@ const moons=[[-13,10,-5],[13,10,6],[13,-10,-5],[-13,-10,6]]
 moons.forEach(([x,y,z],i)=>cube('satellite_'+i,[x,18+y,z],8,[i%2*32,33]))
 bones.push({name:'bolt',pivot:[0,18,0],cubes:[]})
 groups.push({name:'bolt',origin:[0,18,0],uuid:uuid('bolt'),children:[]})
-const layers=paintFrames(atlas,bones,reserve(bones,true))
+const layers=paintFrames(atlas,bones,reserve(bones,true),lift(id))
 for(const {name,pivot,cubes} of layers){
  const origin=[-pivot[0],pivot[1],pivot[2]],children=[]
  groups[0].children.push({name,origin,uuid:uuid(name),children})

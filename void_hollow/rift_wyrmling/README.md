@@ -36,15 +36,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_wyrmling-summon.gif) · 2.4 s · once | [Idle](previews/rift_wyrmling-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_wyrmling-summon.gif) · 2.4 s · hold | [Idle](previews/rift_wyrmling-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![rift_wyrmling summon](previews/rift_wyrmling-summon.gif) | ![rift_wyrmling idle](previews/rift_wyrmling-idle.gif) |
 
-| [Fly](previews/rift_wyrmling-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrmling-attack.gif) · 4 s · once |
+| [Fly](previews/rift_wyrmling-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrmling-attack.gif) · 4 s · hold |
 |:---:|:---:|
 | ![rift_wyrmling fly](previews/rift_wyrmling-fly.gif) | ![rift_wyrmling attack](previews/rift_wyrmling-attack.gif) |
 
-| [Ranged](previews/rift_wyrmling-ranged.gif) · 4 s · once | [Hit](previews/rift_wyrmling-hit.gif) · 0.5 s · once |
+| [Ranged](previews/rift_wyrmling-ranged.gif) · 4 s · hold | [Hit](previews/rift_wyrmling-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![rift_wyrmling ranged](previews/rift_wyrmling-ranged.gif) | ![rift_wyrmling hit](previews/rift_wyrmling-hit.gif) |
 

@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_skitter-summon.gif) · 1.2 s · once | [Idle](previews/rift_skitter-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_skitter-summon.gif) · 1.2 s · hold | [Idle](previews/rift_skitter-idle.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![rift_skitter summon](previews/rift_skitter-summon.gif) | ![rift_skitter idle](previews/rift_skitter-idle.gif) |
 
@@ -42,11 +42,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_skitter walk](previews/rift_skitter-walk.gif) | ![rift_skitter run](previews/rift_skitter-run.gif) |
 
-| [Jump](previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](previews/rift_skitter-attack.gif) · 2.5 s · once |
+| [Jump](previews/rift_skitter-jump.gif) · 0.5 s · hold | [Attack](previews/rift_skitter-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![rift_skitter jump](previews/rift_skitter-jump.gif) | ![rift_skitter attack](previews/rift_skitter-attack.gif) |
 
-| [Ranged](previews/rift_skitter-ranged.gif) · 2.8 s · once | [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once |
+| [Ranged](previews/rift_skitter-ranged.gif) · 2.8 s · hold | [Hit](previews/rift_skitter-hit.gif) · 0.5 s · once |
 |:---:|:---:|
 | ![rift_skitter ranged](previews/rift_skitter-ranged.gif) | ![rift_skitter hit](previews/rift_skitter-hit.gif) |
 

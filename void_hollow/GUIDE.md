@@ -8,7 +8,7 @@ Use this guide for the thirteen creatures of the floating basalt garden and for 
 - Work in Bedrock model units, 16 per block. Use cuboids, stepped profiles and small bevels. Break up long square corners with tapered segments where the anatomy turns. Use a few controlled rotations for wings and limbs. Keep the style readable beside vanilla blocks.
 - Attach short ivory horns to the Watcher core alone. Each rises four units above the shell. Keep its four eight-unit satellites clear of the horns throughout flight, recoil, emergence and collapse.
 - Adult bosses stand roughly three to four player heights. Build articulated necks, wing ribs, vanes, armor tiers and recessed seams at the same pixel density. Check for at least three times the juvenile body cube count, excluding effects and eye drawings. Keep the two juveniles as distinct summonable rigs.
-- Put pivots at joints. Keep the eye drawings under the head or core so they follow every rotation. Separate coincident surfaces. Check UV bounds, intentional island reuse, clipping and readable front, side, top and rear silhouettes.
+- Put pivots at joints. Keep the eye drawings under the head or core so they follow every rotation. Name bones with letters, digits and underscores only, because Bedrock does not draw a bone with a hyphen in its name. Keep parallel surfaces at least 0.24 units apart, or 0.72 on the juveniles. Hold the last frame of attacks and arrivals so effect planes stay hidden until the next state. Check UV bounds, intentional island reuse, clipping and readable front, side, top and rear silhouettes.
 
 ## Pixel art
 
@@ -41,7 +41,7 @@ The material behavior follows [Bedrock Wiki's glowing texture guide](https://wik
 | --- | --- |
 | Summon | Rise through a rotating portal at full size. Start with a closed eye and dark inlays. Reverse the eye drawings and restore energy in five steps. Regular arrivals last 1.2 seconds. Bosses, juveniles and the Watcher use 2.4 seconds. |
 | Watcher arrival | Raise the core alone. Open the eye between 0.65 and 1.55 seconds. Release the upper satellites from inside the core at 1.30 seconds and the lower pair at 1.45. Brighten them from 1.40 to 2.20 seconds. |
-| Idle | Hold the eye open. Ease the live colors through strengths 1, 0.95, 0.90, 0.84 and back. Preserve the hover or breathing rhythm and match the first and last poses. |
+| Idle | Hold the eye open. Ease the live colors through strengths 1, 0.98, 0.96, 0.94 and back. Larger steps read as blinking in game. Preserve the hover or breathing rhythm and match the first and last poses. |
 | Travel | Choose walk, run and jump where the anatomy supports them. Use flight or glide for airborne rigs. Match footfalls, stagger tails and wings, and return to idle without a snap. |
 | Attack | Preserve physical attacks alongside ranged casts. Allow anticipation, delayed charge, projectile growth, release and recovery. Use distinct boss attacks. Peak at 1.50 seconds for ordinary contact, 1.40 for ordinary casts, 1.95 for the Watcher and 2.00 for boss casts. Raise live colors through 1.20, 1.45 and 1.75. |
 | Hit | Overlay a short recoil and temporarily dim to 0.70. Restore the underlying attack phase by 0.40 seconds. Clear the hit override on exit. |

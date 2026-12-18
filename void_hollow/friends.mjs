@@ -1,3 +1,4 @@
+import {side} from './sides.mjs'
 // Coordinates use the horizontal center and the bottom of each box.
 export function addFriends(product,products){
  const sides=[-1,1]
@@ -9,7 +10,7 @@ export function addFriends(product,products){
  function paws(bone,x,z,w,h,d){
   for(const s of sides)for(const i of [0,1]){
    const a=s*x,b=i?z:-z
-   bone('foot_'+s+'_'+i,a,h,b)(a,0,b,w,h,d,'rock')
+   bone('foot_'+side(s)+'_'+i,a,h,b)(a,0,b,w,h,d,'rock')
   }
  }
  {
@@ -22,7 +23,7 @@ export function addFriends(product,products){
   head(0,19,-2,14,2,11,'brim')
   head(0,21,-2,8,1,7,'brim')
   for(const s of sides){
-   const ear=bone('ear_'+s,s*5,19,-3)
+   const ear=bone('ear_'+side(s),s*5,19,-3)
    ear(s*5,19,-3,4,10,3,'petal')
    ear(s*5,29,-3,2,1,2,'bone')
   }
@@ -38,7 +39,7 @@ export function addFriends(product,products){
   head(0,6,-6,16,11,11,'iris')
   for(const s of sides){
    head(s*8,7,-6,3,3,7,'armor')
-   const ear=bone('ear_'+s,s*5,16,-5)
+   const ear=bone('ear_'+side(s),s*5,16,-5)
    for(let j=0;j<3;j++)ear(s*(5+j*.5),16+j*2,-5,6-2*j,2,4-j,j===2?'bone':'petal')
   }
   const body=bone('body',0,7,0)
@@ -80,7 +81,7 @@ export function addFriends(product,products){
   for(const s of sides){
    tail(s*4,17,17,8,3,6,'plume')
    tail(s*7,18,20,4,2,3,'plume')
-   const wing=bone('wing_'+s,s*8,12,-2)
+   const wing=bone('wing_'+side(s),s*8,12,-2)
    wing(s*11,10,0,7,3,7,'rock')
    wing(s*15,9,2,3,3,5,'plume')
   }
@@ -98,7 +99,7 @@ export function addFriends(product,products){
    head(6*s,22,-2,4,3,6,'rock')
    head(7*s,25,-2,2,2,4,'ivory')
    body(3*s,4,-2,3,3,4,'bone')
-   const wing=bone('wing_'+s,6*s,14,0)
+   const wing=bone('wing_'+side(s),6*s,14,0)
    wing(9*s,10,1,7,5,9,'rock')
    for(let j=0;j<3;j++)wing((13-j)*s,9-j,3*j-2,5,3,3,'plume')
   }

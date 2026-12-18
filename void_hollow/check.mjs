@@ -9,6 +9,7 @@ import {PNG} from 'pngjs'
 import {GifReader} from 'omggif'
 import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
+import {clearance,conflicts,lift} from './faces.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()
@@ -71,7 +72,11 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
   assert(nodes.every(n=>n>=0)&&Math.max(...nodes)>0)
   assert.equal(nodes.length,Math.round(horizontal_range*20)+1)
  }
+ assert(bones.every(b=>/^\w+$/.test(b.name)))
+ const eyelids=bones.filter(b=>b.name.startsWith('lid_')).map(b=>b.cubes[0].origin[2])
+ assert(eyelids.slice(1).every(z=>z-eyelids[0]>2*lift(id)),id+' eye depth')
  const planes=bones.filter(b=>b.name.startsWith('fx_'))
+ for(const key of ['attack','ranged','summon'])if(client.animations[key])assert.equal(actions[client.animations[key]].loop,'hold_on_last_frame')
  assert.equal(planes.length,24)
  for(const [name,clip] of Object.entries(actions)){
   const action=name.split('.').at(-1)
@@ -237,6 +242,8 @@ for(const {id,mob,friend,boss,young,adult} of products){
  assert.deepEqual([width,height],[g.description.texture_width,g.description.texture_height])
  const cubes=g.bones.flatMap(b=>b.cubes)
  assert.equal(cubes.length,project.elements.filter(e=>e.type==='cube').length)
+ const solid=g.bones.filter(b=>!/^(portal|bolt|fx_|lid_)/.test(b.name)).flatMap(b=>b.cubes)
+ assert.deepEqual(conflicts(solid,clearance(id)-.01),[],id+' overlapping faces')
  const used=new Map()
  for(const [i,c] of cubes.entries()){
   const e=project.elements[i],{origin:[x,y,z],size:[w,h,d],uv:[u,v]}=c

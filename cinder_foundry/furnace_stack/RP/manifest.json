@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Furnace Stack RP",
+    "description": "Cinder Foundry • Furnace Stack",
+    "uuid": "d5ebdaa2-dcde-4909-8658-9c05d7b84fa2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e9101a8d-e658-4b19-86e7-e0bbd682a5d0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

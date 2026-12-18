@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Rotor BP",
+    "description": "Cinder Foundry • Ember Rotor",
+    "uuid": "3c947002-b191-4096-8f36-180e1f87adea",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4f21901b-66b4-4f95-8d95-4cfb4b21ad3c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4f6f9692-c561-4d89-8e02-c27b01c8ad71",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

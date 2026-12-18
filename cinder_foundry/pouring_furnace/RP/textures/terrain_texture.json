@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "pouring_furnace",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_pouring_furnace": {
+      "textures": "textures/blocks/pouring_furnace"
+    }
+  }
+}

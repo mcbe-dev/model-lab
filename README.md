@@ -51,6 +51,24 @@ Products in a collection live under its folder. Each product directory contains 
 | [Lotus Plinth](moonglaze_court/lotus_plinth/) | A painted drum on marble slabs forms the foot of a column. |
 | [Fluted Shaft](moonglaze_court/fluted_shaft/) | A grooved column drum carries a blue glass vine. |
 | [Broken Capital](moonglaze_court/broken_capital/) | A split marble crown ends a ruined column. |
+| [Cinder Foundry](cinder_foundry/) | Eight iron creatures and nine blocks from a foundry that never closed. |
+| [Furnace Titan](cinder_foundry/furnace_titan/) | A walking furnace with two chimneys swings its own hammer. |
+| [Bellows Bat](cinder_foundry/bellows_bat/) | A bat fans the coals with two riveted wings. |
+| [Ember Rotor](cinder_foundry/ember_rotor/) | A flying stove inspects the chimneys and drops sparks. |
+| [Tongs Smith](cinder_foundry/tongs_smith/) | A thin automaton checks the color of one glowing ingot. |
+| [Rivet Boar](cinder_foundry/rivet_boar/) | A boar in boiler plate charges with molten tusks. |
+| [Ingot Armadillo](cinder_foundry/ingot_armadillo/) | An armadillo keeps a hoard of ingots warm on its back. |
+| [Coal Chick](cinder_foundry/coal_chick/) | A chick from the coal bin pecks at sparks. |
+| [Slag Snail](cinder_foundry/slag_snail/) | A bead of slag lives under a discarded boiler lid. |
+| [Foundry Anvil](cinder_foundry/foundry_anvil/) | An anvil stands on a riveted chest. |
+| [Ingot Crate](cinder_foundry/ingot_crate/) | Six fresh ingots cool in an iron crate. |
+| [Quench Barrel](cinder_foundry/quench_barrel/) | Water splashes in a hooped barrel. |
+| [Pouring Furnace](cinder_foundry/pouring_furnace/) | Molten slag runs over the lip of the old smelter. |
+| [Furnace Stack](cinder_foundry/furnace_stack/) | A chimney section with two copper hoops. |
+| [Slag Channel](cinder_foundry/slag_channel/) | An iron trough carries slag across the floor. |
+| [Hazard Plate](cinder_foundry/hazard_plate/) | A riveted block with a painted warning. |
+| [Grate Plate](cinder_foundry/grate_plate/) | Fire shows through a slotted iron block. |
+| [Forge Brick](cinder_foundry/forge_brick/) | Red firebrick laid in short courses. |
 | [GitHub Octocat](github_octocat/) | Redstone-tamed companion and hostile mob with eight animations and a branch-and-merge attack. |
 | [Moss Mage](moss_mage/) | Four-footed woodland mage with a floating yellow TNT orb, a fire bolt, three shields and a healing spell. |
 | [Tide Lantern](tide_lantern/) | A handheld lantern with brass trim and a mint lens, also available as a display entity. |

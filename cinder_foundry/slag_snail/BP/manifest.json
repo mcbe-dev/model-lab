@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slag Snail BP",
+    "description": "Cinder Foundry • Slag Snail",
+    "uuid": "bbcd7170-df5b-45ea-8c1b-acd0f940c2d6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cb7b8a8d-2bc6-482e-869d-2fb443b1ed6e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "146b5518-4690-4d20-87c1-1eb2f194c5d1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

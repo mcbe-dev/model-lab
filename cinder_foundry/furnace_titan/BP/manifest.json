@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Furnace Titan BP",
+    "description": "Cinder Foundry • Furnace Titan",
+    "uuid": "5898757e-9a31-48de-8edc-218cc89b52a8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8824c4fa-4f00-4ab8-8f08-7d082d76cd10",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c8d8f4f2-3723-46d4-827a-fcfbb24bc616",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

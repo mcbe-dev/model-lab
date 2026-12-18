@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Crate BP",
+    "description": "Cinder Foundry • Ingot Crate",
+    "uuid": "e326a2e4-41cc-4941-8df5-803b453e26ff",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6749e76a-9d94-4ad4-8c55-32c53b521a3e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1780d2a8-9e19-4d72-8ebb-a14be8d4b653",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

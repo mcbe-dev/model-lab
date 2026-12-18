@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Armadillo BP",
+    "description": "Cinder Foundry • Ingot Armadillo",
+    "uuid": "9caec4d0-7da3-4e6c-838b-9452a265cce9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d7b2459a-d96b-4820-8410-e8394a8b5a98",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7f0f1303-94c8-4821-8f97-e3af259bf079",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

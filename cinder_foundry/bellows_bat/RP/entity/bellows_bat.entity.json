@@ -1,0 +1,49 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bellows_bat",
+      "geometry": {
+        "default": "geometry.modelling.bellows_bat"
+      },
+      "textures": {
+        "default": "textures/entity/bellows_bat",
+        "dim1": "textures/entity/bellows_bat_dim1",
+        "dim2": "textures/entity/bellows_bat_dim2",
+        "dim3": "textures/entity/bellows_bat_dim3",
+        "dim4": "textures/entity/bellows_bat_dim4",
+        "dim5": "textures/entity/bellows_bat_dim5",
+        "dim6": "textures/entity/bellows_bat_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bellows_bat.idle",
+        "fly": "animation.modelling.bellows_bat.fly",
+        "fan": "animation.modelling.bellows_bat.fan",
+        "hit": "animation.modelling.bellows_bat.hit",
+        "death": "animation.modelling.bellows_bat.death",
+        "state": "controller.animation.modelling.bellows_bat"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bellows_bat"
+      ],
+      "spawn_egg": {
+        "base_color": "#8a2e2c",
+        "overlay_color": "#ee660c"
+      }
+    }
+  }
+}

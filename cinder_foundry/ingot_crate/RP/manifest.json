@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Crate RP",
+    "description": "Cinder Foundry • Ingot Crate",
+    "uuid": "1780d2a8-9e19-4d72-8ebb-a14be8d4b653",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "09a6db0e-7cb3-4cdd-8bee-f7b0b23d9b18",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

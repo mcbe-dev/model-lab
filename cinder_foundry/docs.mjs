@@ -1,0 +1,83 @@
+import fs from 'node:fs'
+import {products} from './models.mjs'
+import {gesture, triggers} from './motion.mjs'
+import {collectionTable, gallery} from '../motion/catalog.mjs'
+
+process.chdir(import.meta.dirname)
+const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
+const list = rows => rows.join('\n')
+
+fs.writeFileSync('README.md', `# Cinder Foundry
+
+![Eight foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+
+${collectionTable(products)}
+
+[Download all seventeen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+
+The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
+
+The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. The chick hatched in the coal bin.
+
+## Playing in Bedrock
+
+Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
+
+\`\`\`text
+${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
+${list(blocks.map(p => '/give @s modelling:' + p.id))}
+\`\`\`
+
+All eight creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+
+\`\`\`text
+${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
+/event entity @e[type=modelling:furnace_titan,c=1] modelling:death
+\`\`\`
+
+Every creature accepts the \`modelling:death\` event. It plays the full death clip, cools every glowing part and then removes the entity.
+
+## Building with the blocks
+
+Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+
+## Source and checks
+
+Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
+
+The tests compare every export with its archive and check UV islands, emission and the cooling textures. They sample each clip at 20 fps for ground contact, visible bounds and cubes that cut into each other. Live gameplay, material brightness and collision behavior remain unverified.
+`)
+
+for (const p of products) {
+ const {id, title, story, role, mob, bones, health, light, solid} = p
+ const image = key => '![' + title + ' ' + key + '](previews/' + id + '-' + key + '.png)'
+ const row = (...keys) => '| ' + keys.map(image).join(' | ') + ' |'
+ const cubes = bones.flatMap(b => b.cubes).length
+ const commands = mob ? triggers(id) : []
+ const usage = mob
+  ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
+  : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has ${solid ? 'a solid collision box' : 'no collision'}.`
+ const links = mob
+  ? [['Geometry', 'RP/models/entity/' + id + '.geo.json'], ['Animation', 'RP/animations/' + id + '.animation.json'], ['Emissive texture', 'RP/textures/entity/' + id + '.png'], ['Behavior', 'BP/entities/' + id + '.json']]
+  : [['Geometry', 'RP/models/blocks/' + id + '.geo.json'], ['Texture', 'RP/textures/blocks/' + id + '.png'], ['Behavior', 'BP/blocks/' + id + '.json']]
+ const sections = [
+  '# ' + title,
+  story,
+  image('3d'),
+  `[Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Cinder Foundry](../)`,
+  usage,
+  ...commands.length ? [
+   '## Commanded clips',
+   'These clips run from entity events and deal no damage.',
+   '```text\n' + list(commands.map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`)) + '\n```'
+  ] : [],
+  ...mob ? [gallery(id)] : [],
+  '## Orthographic views',
+  list(['| Front | Back | Left |', '| --- | --- | --- |', row('front', 'back', 'left'), '| Right | Top | Bottom |', row('right', 'top', 'bottom')]),
+  '## Artwork',
+  list(['| Editor texture | [32 px icon](' + id + '.png) |', '| --- | --- |', row('texture', 'icon')]),
+  links.map(([label, file]) => `[${label}](${file})`).join(' · '),
+  'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
+ ]
+ fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Furnace Stack BP",
+    "description": "Cinder Foundry • Furnace Stack",
+    "uuid": "00d105ca-b344-4cbd-83d0-493cc46950d0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "860b6421-26c7-4e5a-8a93-6ba23aa37de8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d5ebdaa2-dcde-4909-8658-9c05d7b84fa2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

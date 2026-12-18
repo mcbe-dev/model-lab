@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rivet Boar BP",
+    "description": "Cinder Foundry • Rivet Boar",
+    "uuid": "3be82d89-8423-4762-85a6-db07cf905b89",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0955a12f-28f6-4173-83db-729bf54056c6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0ea14248-ae45-4c61-84e4-0911de41ea1e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

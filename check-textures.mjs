@@ -12,7 +12,7 @@ for(const id of products){
   const atlas=PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64'))
   models++
   for(const cube of model.elements.filter(e=>e.type==='cube'&&e.uv_offset)){
-   const [w,h,d]=cube.to.map((n,i)=>n-cube.from[i]),[u,v]=cube.uv_offset
+   const [w,h,d]=cube.to.map((n,i)=>Math.round(n-cube.from[i])),[u,v]=cube.uv_offset
    for(const [a,b,W,H] of [[d,0,w,d],[w+d,0,w,d],[0,d,d,h],[d,d,w,h],[w+d,d,d,h],[w+2*d,d,w,h]]){
     if(W*H<16)continue
     const colors=new Set()

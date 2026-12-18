@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slag Channel RP",
+    "description": "Cinder Foundry • Slag Channel",
+    "uuid": "a59b9e6a-464b-4d63-849f-c17a40b0e7cd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d5d5ef17-0e88-496c-8cfe-0eb7ae38982b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foundry Anvil BP",
+    "description": "Cinder Foundry • Foundry Anvil",
+    "uuid": "30dd1c58-722c-46e5-844f-ac0c133b2c44",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "00880975-143b-4fe2-8231-ce92544b6ded",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dc53c5b8-ed32-4473-8f8d-bbef0e6cba64",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

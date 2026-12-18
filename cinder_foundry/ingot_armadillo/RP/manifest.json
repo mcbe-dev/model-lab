@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Armadillo RP",
+    "description": "Cinder Foundry • Ingot Armadillo",
+    "uuid": "7f0f1303-94c8-4821-8f97-e3af259bf079",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e7c347cc-413b-4d87-881a-2046e499abdd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

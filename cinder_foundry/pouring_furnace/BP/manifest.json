@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pouring Furnace BP",
+    "description": "Cinder Foundry • Pouring Furnace",
+    "uuid": "e09c3186-ad61-40db-8cf1-82895c623490",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "37024d6f-0b5c-464b-8953-6f5bc156a271",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2201b559-2737-415b-8789-74226cc26827",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

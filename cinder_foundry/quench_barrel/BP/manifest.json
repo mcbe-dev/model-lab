@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quench Barrel BP",
+    "description": "Cinder Foundry • Quench Barrel",
+    "uuid": "da284855-563d-439c-8e90-a51927a7f407",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c5094bf2-0a5c-4ea9-80ac-41af132e5238",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8b818d29-36c3-4b19-8134-6607b43aec8f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

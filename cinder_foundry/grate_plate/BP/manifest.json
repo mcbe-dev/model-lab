@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Grate Plate BP",
+    "description": "Cinder Foundry • Grate Plate",
+    "uuid": "89a9e9f0-58e4-47a5-8831-08ddfdc0bfa1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "38f9d843-d44c-413d-87da-40c186edda7b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "af3974aa-13db-44f2-869a-1fb494e83b80",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

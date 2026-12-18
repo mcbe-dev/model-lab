@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slag Snail RP",
+    "description": "Cinder Foundry • Slag Snail",
+    "uuid": "146b5518-4690-4d20-87c1-1eb2f194c5d1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "bf729de8-43d4-4dd6-8c9a-33ac637c265f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

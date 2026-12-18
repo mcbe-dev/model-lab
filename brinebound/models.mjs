@@ -1,0 +1,251 @@
+export const products=[]
+let p,b
+const sides=[-1,1],rad=Math.PI/180
+function start(id,action,story,span,center,width,height,color,yaw=.48,pitch=.26,ground=false){
+ p={id,title:id.split('_').map(s=>s[0].toUpperCase()+s.slice(1)).join(' '),action,story,span,center,collision:{width,height},color,yaw,pitch,ground,mob:true,bones:[],joints:{}}
+ products.push(p)
+ joint('root',[0,0,0],null)
+ joint('body',[0,center,0])
+}
+function joint(name,pivot,parent='root',wave=[0,0,0],accent=[0,0,0],phase=0){
+ b={name,pivot,cubes:[],...(parent?{parent}:{})}
+ p.bones.push(b)
+ if(parent&&name!=='body')p.joints[name]={wave,accent,phase}
+}
+function use(name){b=p.bones.find(v=>v.name===name)}
+function box(paint,x,y,z,w,h,d,rz=0,rx=0,ry=0,inflate=0){
+ // Stagger coincident face planes on adjoining plates.
+ inflate+=.055*Math.sin(2.4*(p.serial=(p.serial??0)+1))
+ b.cubes.push({paint,origin:[x-w/2,y-h/2,z-d/2],size:[w,h,d],inflate,...(rz||rx||ry?{pivot:[x,y,z],rotation:[-rx,ry,-rz]}:{})})
+}
+function line(m,x,y,X,Y,z,t,d=t){
+ box(m,(x+X)/2,(y+Y)/2,z,Math.round(Math.hypot(X-x,Y-y)) +1,t,d,Math.atan2(Y-y,X-x)/rad)
+}
+function port(x,y,z,r,eyes=false){
+ const n=r*2-1
+ box('dark',x,y,z,n,n,2)
+ for(let i=0;i<8;i++){
+  const a=i*45
+  box('bronze',x+r*Math.sin(a*rad),y+r*Math.cos(a*rad),z-.6,Math.ceil(.84*r),r>5?2:1,2,-a)
+ }
+ if(eyes){
+  for(const s of sides)box('light',x+s*r*.48,y,z-1.1,2,3,1)
+ }else box('light',x,y,z-1,n-2,n-2,1)
+ for(const s of (eyes?sides:[0])){
+  box('dark',x,y+s*r*.38,z-1.6,n,1,1)
+  box('dark',x+s*r*.2,y,z-1.85,1,n,1)
+ }
+}
+function helmet(y,r){
+ const w=2*r
+ box('reef',0,y,0,w-4,w,w-3)
+ box('reef',0,y,0,w,w-5,w-4)
+ box('bronze',0,y,0,w-5,w-5,w)
+ for(const s of sides){
+  box('bronze',s*(r-2),y,0,1,w-3,w-2)
+  box('bronze',s*r,y,0,2,r+1,r+1)
+  box('dark',s*(r+1),y,0,1,r,r)
+  box('light',s*(r+1.4),y,0,1,r-2,r-2)
+  box('dark',s*(r+1.8),y,0,1,1,r)
+  box('dark',s*(r+1.85),y,0,1,r,1)
+ }
+ box('bronze',0,y+r,0,r+1,2,r+1)
+ box('dark',0,y+r+1,0,r,1,r)
+ for(const s of sides)box('light',s*1.5,y+r+1.4,0,2,1,r-2)
+ box('bronze',0,y-r+.3,0,w-1,3,w-2)
+ box('reef',0,y-r+.3,0,w,2,w-1)
+ for(const s of [-2,-1,0,1,2])box(s%2?'gold':'bronze',s*r*.36,y-r+.3,-r,2,2,2)
+ port(0,y,-r-.7,r-2,r>7)
+}
+start('abyssal_keymaster','unlock','Eight arms guard the floodgate. The port arm hoists an anchor while the starboard arm turns the gate key.',84,18,2.1,2.2,'#cb3253',.26,.31)
+helmet(23,10)
+box('rose',0,12,0,17,7,15)
+for(const s of sides){
+ const paths=[
+ [[6,12,-2],[13,11,-2],[18,16,-2],[21,21,-2]],
+ [[5,11,4],[15,6,6],[24,9,7],[30,15,6],[34,16,6],[36,12,5]],
+ [[6,10,-4],[13,5,-6],[20,7,-8],[26,9,-9],[29,5,-10],[27,3,-11]],
+ [[2,10,-6],[4,6,-12],[9,5,-17],[13,7,-19],[15,4,-20],[13,2,-20]]
+ ]
+ paths.forEach((path,i)=>{
+  let parent='body'
+  for(let k=1;k<path.length;k++){
+   const [a,y,z]=path[k-1],[c,Y,Z]=path[k],x=s*a,X=s*c
+   const name='arm_'+(s<0?'l':'r')+i+'_'+k
+   joint(name,[x,y,z],parent,i===0?[2,s*2,s*1.5]:[3,s*3,s*3],i===0?[-3,s*3,k===1?8*s:-9*s]:[-6,2*s,5*s],k*.11+i*.23+s*.08)
+   const t=i===0?5:Math.max(2,7-k)
+   const yaw=-Math.asin((Z-z)/Math.hypot(X-x,Y-y,Z-z))/rad
+   const len=Math.hypot(X-x,Y-y,Z-z),ang=Math.atan2(Y-y,X-x)/rad
+   // Yaw follows the arm in plan. The socket covers each elbow.
+   box('rose',(x+X)/2,(y+Y)/2,(z+Z)/2,Math.round(len)+2,t,t,ang,0,yaw)
+   box('rose',X,Y,Z,t,t,t,0,0,0,.16)
+   if(i!==0)box('blush',X,Y-1,Z-t/2,Math.min(3,t),Math.min(3,t),1)
+   parent=name
+  }
+  if(i)return
+  joint(s<0?'anchor':'key',[21*s,21,-4],parent,[0,0,6],[0,s*40,-s*12],.34)
+  const x=s*21
+  box('bronze',x,22,-5,2,14,2)
+  if(s<0){
+   box('bronze',x,26,-5,9,2,2)
+   for(const j of sides){
+    line('reef',x,15,x+5*j,16,-5,3)
+    line('reef',x+5*j,16,x+7*j,19,-5,2)
+   }
+   for(let a=0;a<360;a+=45)box('reef',x+3*Math.sin(a*rad),32+3*Math.cos(a*rad),-5,3,2,2,-a)
+  }else{
+   for(let a=0;a<360;a+=90)box('gold',x+3*Math.sin(a*rad),30+3*Math.cos(a*rad),-5,7,2,2,-a)
+   box('light',x,30,-5.5,2,4,2);box('light',x,30,-5.6,4,2,1)
+   for(const y of [16,19])box('gold',x+2,y,-5,3,2,2)
+  }
+ })
+}
+start('lantern_maw','bite','A wreck fish lures salvagers with a hanging lamp. The lower jaw snaps shut beneath two rows of ivory teeth.',58,16,1.15,1.55,'#346d62',.94,.24)
+box('reef',0,17,1,15,12,21)
+box('oak',0,16,6,13,10,18)
+box('reef',0,21,-10,14,5,9)
+box('dark',0,15,-6,12,8,2)
+for(const z of [-7,7,12])box('bronze',0,17,z,16,13,2)
+for(const s of sides){
+ box('dark',s*6,21,-12,4,5,6)
+ box('light',s*6,21,-15,2,3,1)
+ for(const z of [-4,0,4]){
+  box('bronze',s*8,17,z,2,6,4)
+  box('dark',s*9,17,z,1,4,3)
+  box('light',s*9.5,17,z,1,2,2)
+ }
+ joint('fin'+(s+1),[s*6,12,2],'body',[12,0,14*s],[18,10*s,24*s],s*.18)
+ box('bronze',s*10,10,3,9,2,6,-s*23,0,-s*20)
+ use('body')
+}
+for(const x of [-5,-2,2,5])box('pearl',x,17,-15,1,4,1,x*.9)
+joint('jaw',[0,12,-4],'body',[5,0,0],[24,0,0])
+box('reef',0,9,-10,14,3,11)
+box('bronze',0,9,-15,15,3,2)
+for(const x of [-6,-3,0,3,6])box('pearl',x,12,-14,1,3,1)
+joint('tail',[0,17,14],'body',[0,18,0],[0,-32,0],.15)
+for(const s of sides)box('bronze',0,17+s*3,19,3,6,11,0,-s*28)
+use('body')
+for(let i=0;i<3;i++)box('bronze',0,24+i,2+i*3,3,4+i*2,3,0,24)
+joint('rod',[0,23,-6],'body',[4,0,3],[-17,0,0],.17)
+box('bronze',0,26,-8,2,2,8,0,48)
+box('bronze',0,29,-14,2,2,8)
+box('bronze',0,28,-19,2,2,5,0,-35)
+joint('lamp',[0,27,-21],'rod',[9,0,9],[26,0,0],.36)
+function lamp(x,y,z){
+ box('light',x,y,z,4,5,4)
+ for(const s of sides){
+  box('bronze',x,y+s*2.7,z,5,1,5)
+  for(const t of sides)box('dark',x+s*2,y,z+t*2,1,5,1)
+ }
+ box('oak',x,y+4,z,2,2,2)
+}
+lamp(0,23,-22)
+start('rose_medusa','pulse','The rosy bell folds over a lemon lantern. Eight trailing filaments sweep inward in a delayed wave.',32,14,.85,1.4,'#ff5084',.44,.11)
+box('pink',0,22,0,10,5,10)
+box('pink',0,20,0,13,5,13)
+box('gold',0,17,0,9,2,9)
+box('light',0,15,0,7,5,7)
+for(let i=0;i<8;i++){
+ const a=i*45,x=Math.sin(a*rad),z=Math.cos(a*rad)
+ joint('petal'+i,[6*x,21,6*z],'body',[5*z,0,-5*x],[28*z,0,-28*x],i*.125)
+ box('pink',7*x,18,7*z,6,6,3,0,0,a)
+ box('blush',8*x,16,8*z,5,1,2,0,0,a)
+ joint('thread'+i,[4*x,15,4*z],'body',[9*z,0,-9*x],[-22*z,0,22*x],i*.17)
+ box(i%2?'pink':'light',4*x,11,4*z,1,8,1)
+ joint('tip'+i,[4*x,7,4*z],'thread'+i,[14*z,0,-14*x],[31*z,0,-31*x],i*.17+.2)
+ box(i%2?'pink':'light',4*x,5-i%3*.5,4*z,1,5+i%3,1)
+}
+
+start('wreck_lamplighter','signal','A brass-helmeted diver lifts a caged lamp to signal the crew. A diagonal rope and torn red sash mark the old salvage guild.',48,18,1,2.2,'#795038',.49,.19,true)
+box('cloth',0,16,0,12,12,8)
+box('reef',0,18,0,13,8,9)
+box('oak',0,13,0,14,3,10)
+box('gold',0,13,-5,4,4,2)
+box('dark',0,13,-6,2,2,1)
+box('bronze',0,18,6,10,12,4)
+for(let i=-5;i<=5;i++)box('pearl',i,18+i*.54,-5,2,2,2,27,0,0,i%2*.07)
+joint('visor',[0,22,0],'body',[2,6,0],[5,28,0],.25)
+helmet(29,7)
+joint('sash',[-4,12,-4],'body',[6,0,5],[-16,0,-9])
+box('rose',-5,9,-5,5,7,1,-16)
+box('rose',-7,6,-5,2,4,1,-16)
+for(const s of sides){
+ joint('boot'+(s+1),[s*3.4,11,0],'body',[s*7,0,0],[s*6,0,0])
+ box('cloth',s*3.4,7,0,5,9,6)
+ box('bronze',s*3.4,5,0,6,2,7)
+ box('oak',s*3.4,2, -.8,6,4,8)
+ joint('sleeve'+(s+1),[s*7,21,0],'body',[-s*5,0,2*s],s<0?[44,0,-17]:[-20,0,25],.15)
+ box('cloth',s*9,18,0,5,9,6,s*24)
+ box('bronze',s*8,21,0,6,3,7,s*24)
+ box('bronze',s*10,15,0,5,2,6,s*24)
+ box('dark',s*11,13,s<0?-3:0,5,5,s<0?10:5)
+}
+joint('lantern',[-11,12,-7],'sleeve0',[6,0,6],[-41,0,18],.31)
+lamp(-11,7,-7)
+start('coffer_crab','reveal','A six-legged crab carries a lockbox on its back. The lid swings open to reveal coins and a coral ruby between its pincers.',51,15,1.35,1.4,'#de513c',.52,.34,true)
+box('rose',0,7,0,17,6,13)
+box('oak',0,13,0,19,7,14)
+box('reef',0,16,0,20,2,15)
+box('bronze',0,14,-8,5,5,2)
+box('dark',0,14,-9,2,2,1)
+box('dark',0,13,-9.1,1,2,1)
+joint('lid',[0,17,7],'body',[2,0,0],[68,0,0])
+box('reef',0,20,0,19,5,14)
+box('reef',0,23,0,19,2,10)
+for(const s of sides){
+ box('bronze',s*6,20,0,2,6,15)
+ box('bronze',s*6,23,0,2,3,11)
+ use('body')
+ box('bronze',s*6,13,0,2,7,15)
+ box('dark',s*4,9,-7,4,5,3)
+ box('light',s*4,9,-8.5,2,3,1)
+ for(let i=0;i<3;i++){
+  joint('leg'+(s+1)+'_'+i,[s*7,7,i*5-3],'body',[0,7*s,6*s],[-6,0,9*s],i*.5+s*.25)
+  line('rose',7*s,7,12*s,9,i*5-3,3)
+  line('bronze',12*s,9,15*s,5,i*5-3,3)
+  line('rose',15*s,5,16*s,1,i*5-3,2)
+ }
+ joint('claw'+(s+1),[8*s,7,-5],'body',[6,s*5,0],[16,14*s,s*8],s*.14)
+ box('rose',s*11,7,-10,6,6,10,0,0,-s*15)
+ box('bronze',s*12,8,-15,6,4,5,0,16)
+ box('blush',s*12,7,-18,3,3,2)
+ joint('thumb'+(s+1),[s*12,6,-13],'claw'+(s+1),[7,0,0],[-23,0,0],s*.14)
+ box('rose',s*12,4,-15,4,2,6)
+ box('blush',s*12,4,-18,2,2,2)
+ use('lid')
+}
+joint('treasure',[0,16,0],'body')
+for(let i=-2;i<=2;i++)box('gold',3*i,15,-3,3,2+Math.abs(i%2),4,i*6)
+box('pink',4,15,1,4,4,4,45)
+start('penny_squid','jet','The smallest courier wears a patinated thimble for a helmet. Its striped arms fan out and tuck under the visor for a jet hop.',30,11,.66,1.1,'#65bc99')
+box('reef',0,13,0,12,11,10)
+box('bronze',0,16,0,13,2,11)
+box('reef',0,19,0,9,3,8)
+box('gold',0,20,0,6,2,6)
+box('dark',0,12,-5,10,6,2)
+for(const s of sides){
+ box('light',s*2.6,12,-6,2,3,1)
+ box('bronze',s*6,14,0,2,4,5)
+}
+for(let i=0;i<8;i++){
+ const a=i*45+22.5,x=Math.sin(a*rad),z=Math.cos(a*rad)
+ joint('foot'+i,[4*x,8,4*z],'body',[10*z,0,-10*x],[36*z,0,-36*x],i*.125)
+ box('reef',x*5,6,z*5,3,5,3,0,0,a)
+ box('bronze',x*6,4,z*6,3,2,3,0,0,a)
+ box('blush',x*7,3.4,z*7,3,3,3,0,0,a)
+}
+start('tide_mine','arm','A drifting mine watches the channel through a barred lens. Eight copper plungers extend as the central wheel winds up.',39,16,1,1.55,'#287977')
+box('reef',0,16,0,17,12,13)
+box('reef',0,16,0,12,17,12)
+box('reef',0,16,0,13,13,17)
+for(const s of sides)for(const t of sides)box('bronze',s*5,16+t*5,-8.5,2,2,2)
+joint('wheel',[0,16,-9],'body',[0,0,8],[0,0,90])
+port(0,16,-9,5)
+for(let i=0;i<8;i++){
+ const a=i*45,x=Math.sin(a*rad),y=Math.cos(a*rad)
+ joint('pin'+i,[x*8,16+y*8,0],'body',[0,0,4],[0,0,0],i*.125)
+ box('dark',x*10,16+y*10,0,3,6,3,-a)
+ box('bronze',x*12,16+y*12,0,4,3,4,-a)
+ box('gold',x*13.5,16+y*13.5,0,3,1,3,-a)
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Abyssal Keymaster BP",
+    "description": "Brinebound • Abyssal Keymaster",
+    "uuid": "333499dc-7090-48a9-8606-fa52db5ee8bd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "26ecaae1-fd9d-4eeb-8e61-df9195ba2c6d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "faa6f328-d145-4953-8cf5-0b3f50ce8170",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

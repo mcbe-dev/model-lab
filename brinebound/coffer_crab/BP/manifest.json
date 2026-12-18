@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coffer Crab BP",
+    "description": "Brinebound • Coffer Crab",
+    "uuid": "c8601053-f314-45b4-81fc-9eca63e78d90",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9bdb2dc8-a281-4080-8647-5efb94b7d431",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4b2521cf-e9a4-4c44-8616-db4ee6b5e475",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

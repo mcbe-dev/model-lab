@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.rose_medusa": {
+      "initial_state": "summon",
+      "states": {
+        "summon": {
+          "animations": [
+            "summon"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "walk": "q.ground_speed > 0.08"
+            },
+            {
+              "ritual": "math.mod(q.life_time, 8) > 6.7"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "ritual": {
+          "animations": [
+            "pulse"
+          ],
+          "blend_transition": 0.1,
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "hit": "q.hurt_time > 0"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+# Wreck Lamplighter
+
+A brass-helmeted diver lifts a caged lamp to signal the crew. A diagonal rope and torn red sash mark the old salvage guild.
+
+![Wreck Lamplighter 3d](previews/wreck_lamplighter-3d.png)
+
+[Brinebound](../README.md) · [Standalone add-on](wreck_lamplighter.mcaddon) · [Blockbench project](wreck_lamplighter.bbmodel) · [PNG icon](wreck_lamplighter.png)
+
+## In the world
+
+Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and enable both packs in a test world. Use the spawn eggs or enable cheats and run the commands below. Install either the collection or the standalone copies to avoid duplicate identifiers.
+
+```text
+/summon modelling:wreck_lamplighter ~ ~ ~
+```
+
+Give this passive rig room on the seabed. The collision box measures 1 blocks across and 2.2 blocks high. The `signal` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+
+<!-- clips:start -->
+
+## Animation gallery · 6 clips
+
+### All animations · 10.6 s
+
+![wreck_lamplighter full animation reel](previews/wreck_lamplighter-all.gif)
+
+summon → idle → walk ×3 → signal → hit → death
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Summon](previews/wreck_lamplighter-summon.gif) · 1 s · once | [Idle](previews/wreck_lamplighter-idle.gif) · 2.6 s · loop |
+|:---:|:---:|
+| ![wreck_lamplighter summon](previews/wreck_lamplighter-summon.gif) | ![wreck_lamplighter idle](previews/wreck_lamplighter-idle.gif) |
+
+| [Walk](previews/wreck_lamplighter-walk.gif) · 1 s · loop | [Signal](previews/wreck_lamplighter-signal.gif) · 1.6 s · once |
+|:---:|:---:|
+| ![wreck_lamplighter walk](previews/wreck_lamplighter-walk.gif) | ![wreck_lamplighter signal](previews/wreck_lamplighter-signal.gif) |
+
+| [Hit](previews/wreck_lamplighter-hit.gif) · 0.45 s · once | [Death](previews/wreck_lamplighter-death.gif) · 0.9 s · hold |
+|:---:|:---:|
+| ![wreck_lamplighter hit](previews/wreck_lamplighter-hit.gif) | ![wreck_lamplighter death](previews/wreck_lamplighter-death.gif) |
+
+<!-- clips:end -->
+
+## Orthographic views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Wreck Lamplighter front](previews/wreck_lamplighter-front.png) | ![Wreck Lamplighter back](previews/wreck_lamplighter-back.png) | ![Wreck Lamplighter left](previews/wreck_lamplighter-left.png) |
+| Right | Top | Bottom |
+| ![Wreck Lamplighter right](previews/wreck_lamplighter-right.png) | ![Wreck Lamplighter top](previews/wreck_lamplighter-top.png) | ![Wreck Lamplighter bottom](previews/wreck_lamplighter-bottom.png) |
+
+## Surface and silhouette
+
+| Box UV · 256 × 128 | Preview icon · 32 × 32 |
+|:---:|:---:|
+| ![Wreck Lamplighter texture](previews/wreck_lamplighter-texture.png) | ![Wreck Lamplighter icon](previews/wreck_lamplighter-icon.png) |
+
+The editable project contains 79 cubes. Inspect the [geometry](RP/models/entity/wreck_lamplighter.geo.json), [texture](RP/textures/entity/wreck_lamplighter.png), [clips](RP/animations/wreck_lamplighter.animation.json), [controller](RP/animation_controllers/wreck_lamplighter.json) and [behavior](BP/entities/wreck_lamplighter.json). The separate icon is for the gallery. Spawn eggs use two colors.
+
+Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

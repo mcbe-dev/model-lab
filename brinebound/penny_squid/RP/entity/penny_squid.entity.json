@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:penny_squid",
+      "geometry": {
+        "default": "geometry.modelling.penny_squid"
+      },
+      "textures": {
+        "default": "textures/entity/penny_squid"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "summon": "animation.modelling.penny_squid.summon",
+        "idle": "animation.modelling.penny_squid.idle",
+        "walk": "animation.modelling.penny_squid.walk",
+        "jet": "animation.modelling.penny_squid.jet",
+        "hit": "animation.modelling.penny_squid.hit",
+        "death": "animation.modelling.penny_squid.death",
+        "state": "controller.animation.modelling.penny_squid"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.penny_squid"
+      ],
+      "spawn_egg": {
+        "base_color": "#65bc99",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

@@ -83,7 +83,7 @@ for(const [name,clip] of Object.entries({...clips,sequence:{animation_length:dur
  }
  for(const [bone,tracks] of Object.entries(clip.bones??{})){
  assert(geo.bones.some(b=>b.name===bone))
- if(clip.loop===true)for(const channel of Object.values(tracks))channel['0.00'].forEach((x,j)=>assert(Math.abs(x-channel['2.00'][j])<1e-6))
+ if(clip.loop===true)for(const channel of Object.values(tracks))channel['0.00'].forEach((x,j)=>assert(Math.abs(x-channel[clip.animation_length.toFixed(2)][j])<1e-6))
  }
 }
 console.log('Archive, UVs, texture, aliases, contact, transitions, interrupts, death priority and GIF timing passed.',route)

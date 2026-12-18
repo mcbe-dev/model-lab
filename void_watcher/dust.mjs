@@ -7,6 +7,7 @@ const ring=Array.from({length:12},(_,i)=>{
 })
 const order=[2,6,11,4,8,1,5,10,3,7,0,9]
 const timeline={
+ glide:order.map((n,i)=>[Math.floor(i*32/12),n]),
  idle:Array.from({length:24},(_,i)=>[Math.round(i*80/24),order[i%12]]),
  attack:[[0,4],[5,0],[9,12],[13,13],[17,14],[21,15],[25,12],[29,13],[33,14],[37,15],[39,12],[40,14],[41,13],[42,15],[46,3],[51,6]],
  hit:[[1,5],[2,1],[3,11],[4,7]],

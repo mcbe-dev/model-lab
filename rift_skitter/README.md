@@ -18,7 +18,17 @@ The legs brace and the jaws open before a short forward bite.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Rift Skitter hit](previews/rift_skitter-hit.gif) | ![Rift Skitter death](previews/rift_skitter-death.gif) |
 
-Open the project in Blockbench and select Animate to inspect the four clips. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+## Movement
+
+The skitter alternates two tripods and folds its legs in the air.
+
+![Rift Skitter walk](previews/rift_skitter-walk.gif)
+
+![Rift Skitter run](previews/rift_skitter-run.gif)
+
+![Rift Skitter jump](previews/rift_skitter-jump.gif)
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

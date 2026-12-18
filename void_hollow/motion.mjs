@@ -1,3 +1,4 @@
+import {cycle} from '../motion/gaits.mjs'
 const zero=[0,0,0]
 const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),values[i].map(v=>+v.toFixed(3))]))
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])
@@ -44,6 +45,44 @@ export function animate(p){
  const clips={}
  for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,false],['hit',hit,.5,false],['death',death,.95,'hold_on_last_frame']]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
+ }
+ const actions=moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
+ for(const [action,length] of actions){
+  const bones={},fast=action==='run',jump=action==='jump'
+  for(const {name} of p.bones){
+   const [part,side,index]=name.split('_'),s=Number(side)||1
+   const track=bones[name]={}
+   const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
+   if(moth){
+    const tail=part==='tail'
+    set('position',a=>[0,1.1*Math.sin(a),0])
+    if(part==='wing'||tail)set('rotation',a=>[12,s*(22+(tail?25:48)*Math.sin(a-(tail?.85:0))),s*8*Math.cos(a)])
+    else set('rotation',a=>[15+4*Math.cos(a),0,0])
+   }else if(jump){
+    const leg=part==='leg'
+    track.position=keys([0,.1,.25,.5],[zero,[0,leg?0:.6,0],[0,leg?2:.3,0],[0,leg?.8:0,0]])
+    track.rotation=keys([0,.1,.25,.5],[zero,leg?[0,0,8*s]:[-9,0,0],leg?[0,s*(index-1)*22,-16*s]:zero,leg?[0,0,-6*s]:[10,0,0]])
+   }else if(bug){
+    // Alternating tripods keep three feet planted during the swing.
+    const sign=s*(index==='1'?-1:1)
+    if(part==='leg'){
+     set('position',a=>[0,(fast?2:1.3)*Math.max(0,sign*Math.sin(a)),(fast?2.5:1.6)*sign*Math.cos(a)])
+    }else{
+     set('position',a=>[.4*Math.sin(a),(fast?.9:.45)*Math.sin(a)**2,0])
+     set('rotation',a=>[fast?6:0,part==='jaw'?-s*(9+5*Math.sin(a)):0,3*Math.sin(a)])
+    }
+   }else{
+    const stride=fast?4:2.8
+    if(part==='foot'){
+     set('position',a=>[0,(fast?3:2)*Math.max(0,s*Math.sin(a)),stride*s*Math.cos(a)])
+    }else{
+     const hand=part==='hand'
+     set('position',a=>[1.1*Math.sin(a),(fast?1.8:1)*Math.sin(a)**2,hand?-stride*s*Math.cos(a):0])
+     set('rotation',a=>[hand?s*15*Math.cos(a):fast?7:2,(part==='head'?-3:6)*Math.cos(a),4*Math.sin(a)])
+    }
+   }
+  }
+  clips['animation.modelling.'+p.id+'.'+action]={bones,animation_length:length,loop:jump?'hold_on_last_frame':true}
  }
  return clips
 }

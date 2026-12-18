@@ -44,9 +44,19 @@ The front shield and two rear shields face outward at 120° intervals. Resistanc
 
 [Ward keyframes](wards.mjs) use a common resting pose at clip boundaries. The GIFs repeat for review. Only guarded idle loops during the defense sequence in game.
 
+## Movement and reactions
+
+The movement layer adds diagonal steps or a quicker trot to the current spell. The mage tucks its paws when airborne. Hits rock the hat and orb slightly later than the coat. Death stops locomotion, hides the spell pieces and shrinks the caster away. In Blockbench, play the movement or hit clip over idle to reproduce these previews.
+
 | Idle | Walking |
 | --- | --- |
 | ![Orb bob](previews/moss_mage-idle.gif) | ![Diagonal steps](previews/moss_mage-walk.gif) |
+
+| Run | Jump |
+| --- | --- |
+| ![Trot](previews/moss_mage-run.gif) | ![Airborne tuck](previews/moss_mage-jump.gif) |
+| **Hit** | **Death** |
+| ![Recoil](previews/moss_mage-hit.gif) | ![Collapse](previews/moss_mage-death.gif) |
 
 ## Views
 

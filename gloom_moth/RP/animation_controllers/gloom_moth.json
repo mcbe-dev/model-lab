@@ -8,15 +8,35 @@
           "animations": [
             "idle"
           ],
-          "blend_transition": 0.15,
           "transitions": [
             {
               "death": "!q.is_alive"
             },
             {
               "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "fly": "query.ground_speed > 0.08 || math.abs(query.vertical_speed) > 0.12"
             }
-          ]
+          ],
+          "blend_transition": 0.18
+        },
+        "fly": {
+          "animations": [
+            "fly"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "query.ground_speed < 0.04 && math.abs(query.vertical_speed) < 0.06"
+            }
+          ],
+          "blend_transition": 0.18
         },
         "attack": {
           "animations": [

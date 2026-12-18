@@ -21,14 +21,19 @@
         "defense_attack": "animation.modelling.moss_mage.defense_attack",
         "defense_end": "animation.modelling.moss_mage.defense_end",
         "walk": "animation.modelling.moss_mage.walk",
-        "state": "controller.animation.modelling.moss_mage"
+        "run": "animation.modelling.moss_mage.run",
+        "jump": "animation.modelling.moss_mage.jump",
+        "hit": "animation.modelling.moss_mage.hit",
+        "death": "animation.modelling.moss_mage.death",
+        "state": "controller.animation.modelling.moss_mage",
+        "movement": "controller.animation.modelling.moss_mage.movement",
+        "reaction": "controller.animation.modelling.moss_mage.reaction"
       },
       "scripts": {
         "animate": [
           "state",
-          {
-            "walk": "q.modified_move_speed > 0.01"
-          }
+          "movement",
+          "reaction"
         ]
       },
       "render_controllers": [

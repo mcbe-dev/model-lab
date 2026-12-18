@@ -12,6 +12,12 @@ A floating, square-eyed monster with an obsidian shell and four violet satellite
 
 The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple dust falls from points around the shell.
 
+## Glide · 1.6 seconds
+
+![Glide](previews/void_watcher-glide.gif)
+
+When moved horizontally or vertically, the eye pitches forward and the satellites stream behind it. It returns to hovering at rest. The demonstration entity has no autonomous flight path.
+
 ## Attack · 2.8 seconds
 
 ![Delayed charge, growing orb, launch and recoil](previews/void_watcher-attack.gif)
@@ -57,7 +63,7 @@ The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `pu
 }
 ```
 
-Each event emits one particle. Twelve locators surround the core and four sit in front of the eye. Idle emits 24 particles over four seconds. Attack emits 16, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
+Each event emits one particle. Twelve locators surround the core and four sit in front of the eye. Idle emits 24 particles over four seconds. Glide emits 12 per cycle. Attack emits 16, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
 
 The Blockbench project stores the keyframes, aliases, locators and scripts without a local particle file. Blockbench may show only the rig unless a local copy of the matching vanilla falling_dust.json is assigned to the Effects track for preview. No separate editor archive is needed.
 
@@ -67,7 +73,7 @@ The tint channels and motion are based on Mojang's [Bedrock 1.21.90 sample](http
 
 ## Test in Bedrock
 
-Open the saved project in Blockbench and select **Animate**. Play the four clips individually or layer hit over idle or attack. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+Open the saved project in Blockbench and select **Animate**. Play the five clips individually or layer hit over idle or attack. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
 Run each command separately. Use the damage command while the orb grows to test a hit during attack. The last command plays the death sequence and removes the nearest watcher after 1.25 seconds.
 

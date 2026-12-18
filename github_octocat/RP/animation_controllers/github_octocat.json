@@ -28,7 +28,7 @@
           "animations": [
             "idle"
           ],
-          "blend_transition": 0.05,
+          "blend_transition": 0.1,
           "transitions": [
             {
               "death": "!query.is_alive"
@@ -38,6 +38,15 @@
             },
             {
               "attack": "query.is_delayed_attacking"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
             }
           ]
         },
@@ -77,6 +86,84 @@
             "death"
           ],
           "blend_transition": 0.05
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "death": "!query.is_alive"
+            },
+            {
+              "hit": "query.hurt_time > 0"
+            },
+            {
+              "attack": "query.is_delayed_attacking"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "transitions": [
+            {
+              "death": "!query.is_alive"
+            },
+            {
+              "hit": "query.hurt_time > 0"
+            },
+            {
+              "attack": "query.is_delayed_attacking"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            },
+            {
+              "walk": "query.ground_speed < 3.2"
+            }
+          ],
+          "blend_transition": 0.1
+        },
+        "jump": {
+          "animations": [
+            "jump"
+          ],
+          "transitions": [
+            {
+              "death": "!query.is_alive"
+            },
+            {
+              "hit": "query.hurt_time > 0"
+            },
+            {
+              "attack": "query.is_delayed_attacking"
+            },
+            {
+              "run": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed < 0.04"
+            },
+            {
+              "walk": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 0.04"
+            }
+          ],
+          "blend_transition": 0.1
         }
       }
     }

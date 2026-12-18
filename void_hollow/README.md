@@ -25,7 +25,7 @@ The scene uses the six exported models and the existing Void Watcher as a scale 
 
 ![Bite, dive and twin slam](previews/attacks.gif)
 
-Each creature has idle, attack, hit and death clips. The individual galleries include every animation, all six views and the editable project. Attacks play on command. The collection does not implement combat AI, damage from attacks or natural world generation.
+Each creature has idle, attack, hit and death clips plus movement specific to its rig. The individual galleries include every animation, all six views and the editable project. Attacks play on command. The collection does not implement combat AI, damage from attacks or natural world generation.
 
 ## Set up a test world
 

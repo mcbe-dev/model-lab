@@ -18,6 +18,9 @@
         "attack": "animation.modelling.github_octocat.attack",
         "hit": "animation.modelling.github_octocat.hit",
         "death": "animation.modelling.github_octocat.death",
+        "walk": "animation.modelling.github_octocat.walk",
+        "run": "animation.modelling.github_octocat.run",
+        "jump": "animation.modelling.github_octocat.jump",
         "motion": "controller.animation.modelling.github_octocat"
       },
       "scripts": {

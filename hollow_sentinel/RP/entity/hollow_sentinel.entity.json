@@ -17,6 +17,8 @@
         "attack": "animation.modelling.hollow_sentinel.attack",
         "hit": "animation.modelling.hollow_sentinel.hit",
         "death": "animation.modelling.hollow_sentinel.death",
+        "walk": "animation.modelling.hollow_sentinel.walk",
+        "run": "animation.modelling.hollow_sentinel.run",
         "state": "controller.animation.modelling.hollow_sentinel",
         "reaction": "controller.animation.modelling.hollow_sentinel.reaction"
       },

@@ -17,6 +17,7 @@
         "attack": "animation.modelling.gloom_moth.attack",
         "hit": "animation.modelling.gloom_moth.hit",
         "death": "animation.modelling.gloom_moth.death",
+        "fly": "animation.modelling.gloom_moth.fly",
         "state": "controller.animation.modelling.gloom_moth",
         "reaction": "controller.animation.modelling.gloom_moth.reaction"
       },

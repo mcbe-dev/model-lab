@@ -18,7 +18,15 @@ Both fists rise above the mask and slam into the floor together.
 | **Hit · 0.5 s** | **Death · 0.95 s** |
 | ![Hollow Sentinel hit](previews/hollow_sentinel-hit.gif) | ![Hollow Sentinel death](previews/hollow_sentinel-death.gif) |
 
-Open the project in Blockbench and select Animate to inspect the four clips. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
+## Movement
+
+The sentinel counterbalances each heavy step with the opposite fist. Its feet stay close to the ground.
+
+![Hollow Sentinel walk](previews/hollow_sentinel-walk.gif)
+
+![Hollow Sentinel run](previews/hollow_sentinel-run.gif)
+
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death holds the final collapsed pose. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

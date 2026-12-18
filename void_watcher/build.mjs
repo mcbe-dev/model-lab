@@ -1,3 +1,4 @@
+import {locomotion} from '../motion/gaits.mjs'
 import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
 import fs from 'node:fs'
@@ -99,7 +100,7 @@ const test="q.property('"+flag+"')",dead="!q.is_alive || q.property('"+dying+"')
 const flinch=ctl+'.flinch'
 json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{
  [ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],blend_transition:.2,transitions:[{death:dead},{attack:test}]},
+  ...locomotion(id,{animations:['idle'],transitions:[{death:dead},{attack:test}]}),
   attack:{animations:['attack'],blend_transition:.25,transitions:[{death:dead},{idle:'!'+test}]},
   death:{animations:['death']}
  }},

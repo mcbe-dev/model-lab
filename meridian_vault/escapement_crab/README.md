@@ -6,7 +6,7 @@ A six-legged mechanic tests worn gear teeth with two hinged pincers.
 
 [Standalone add-on](escapement_crab.mcaddon) · [Blockbench project](escapement_crab.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:escapement_crab ~ ~ ~`. This passive rig has 12 bones and 44 cubes.
+Enable both packs and run `/summon modelling:escapement_crab ~ ~ ~`. This rig has 12 bones and 44 cubes.
 
 The **gear** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
 

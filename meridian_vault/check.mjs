@@ -1,3 +1,4 @@
+import {effects} from './combat.mjs'
 import {rotors,angle,rate} from './rotor.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
@@ -5,6 +6,8 @@ import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
+import {spells,emitSpell,gem,shapes} from './spells.mjs'
+import './simulate.mjs'
 import {flames} from './fire.mjs'
 process.chdir(import.meta.dirname)
 const uuids=new Set()
@@ -14,7 +17,13 @@ function pack(file){
  for(const manifest of [bp,rp])for(const {uuid} of [manifest.header,...manifest.modules]){
   assert(!uuids.has(uuid));uuids.add(uuid)
  }
- assert.deepEqual(bp.dependencies,[{uuid:rp.header.uuid,version:rp.header.version}])
+ const ids=Object.keys(spells).filter(id=>zip['BP/entities/'+id+'.json'])
+ assert.deepEqual(bp.dependencies,[{uuid:rp.header.uuid,version:rp.header.version},...ids.length?[{module_name:'@minecraft/server',version:'2.0.0'}]:[]])
+ if(ids.length){
+  assert.equal(bp.modules[1].entry,'scripts/main.js')
+  assert(Buffer.from(zip['BP/scripts/main.js']).toString().includes('start('+JSON.stringify(ids)+')'))
+  for(const key of ['runtime','spells'])assert(fs.readFileSync(key+'.mjs').equals(zip['BP/scripts/'+key+'.js']))
+ }
  return zip
 }
 const all=pack('meridian_vault')
@@ -23,7 +32,7 @@ for(const {id,bones} of products){
  const read=key=>JSON.parse(Buffer.from(zip[key]))
  for(const [key,bytes] of Object.entries(zip)){
   assert(fs.readFileSync(id+'/'+key).equals(bytes))
-  if(!key.endsWith('manifest.json')&&!key.includes('/texts/'))assert.deepEqual(bytes,all[key])
+  if(key!=='BP/scripts/main.js'&&!key.endsWith('manifest.json')&&!key.includes('/texts/'))assert.deepEqual(bytes,all[key])
  }
  const client=read('RP/entity/'+id+'.entity.json')['minecraft:client_entity'].description
  const server=read('BP/entities/'+id+'.json')['minecraft:entity'].description
@@ -43,6 +52,7 @@ for(const {id,bones} of products){
  for(const b of geo.bones){
   if(b.parent)assert(names.has(b.parent))
   names.add(b.name)
+  if(b.name.includes('_frame_'))continue
   for(const {size:[w,h,d],uv:[u,v]} of b.cubes){
    assert(u>=0&&v>=0&&u+2*(w+d)<=tex.width&&v+h+d<=tex.height)
    const tile=[w,h,d,u,v].join()
@@ -53,7 +63,7 @@ for(const {id,bones} of products){
    }
   }
  }
- assert.equal(names.size,bones.length)
+ assert.equal(names.size,bones.length+(id==='vigil_cantor'?flames.length*13:0))
  function gif(key,count){
   const reader=new GifReader(fs.readFileSync(id+'/previews/'+id+'-'+key+'.gif'))
   assert.equal(reader.numFrames(),count)
@@ -72,6 +82,67 @@ for(const {id,bones} of products){
   for(const bone in clip.bones)assert(names.has(bone))
   assert.equal(client.animations[key.split('.').pop()],key)
   gif(key.split('.').pop(),clip.animation_length*20)
+ }
+ const walk=clips[client.animations.walk].bones
+ if(id==='solstice_hart'){
+  for(const b of geo.bones.filter(b=>b.name.startsWith('leg'))){
+   assert(b.cubes.every(c=>c.origin[1]+c.size[1]<=10))
+   assert(b.pivot[1]<10)
+  }
+ }
+ if(id==='vellum_hare'){
+  assert(Object.values(walk.heart.position).every(v=>v[1]===0))
+  assert(walk.foot1&&walk.foot3)
+  assert(geo.bones.filter(b=>b.name.startsWith('ear')).every(b=>b.cubes.length===2))
+ }
+ if(id==='equinox_ray'){
+  assert(walk.tail_mid&&walk.tail_end)
+  assert.equal(Object.keys(walk).filter(k=>k.startsWith('fin')).length,8)
+ }
+ if(id==='zenith_keeper')assert(!geo.bones.find(b=>b.name==='staff').parent)
+ if(spells[id]){
+  const states=controllers[client.animations.state].states
+  for(const [index,spell] of spells[id].entries()){
+   assert.equal(states[spell.key].animations[0],spell.key)
+   assert(states.idle.transitions[index][spell.key].endsWith('== '+(index+1)))
+   const clip=clips[client.animations[spell.key]]
+   if(['lance','trident'].includes(spell.key)){
+    const tick=spell.hits[0]
+    for(let i=0;i<9;i++)for(const track of Object.values(clip.bones.heart))
+     assert(track[((tick+i)/20).toFixed(2)].every(n=>n===0))
+    emitSpell(spell,shapes(spell.key,4),tick,(effect,x,z,h,dx,dz,half)=>{
+     if(!half)return
+     assert(Math.abs(x-half*dx)<1e-6&&Math.abs(z-half*dz-gem.forward)<1e-6)
+     assert.equal(h,gem.height)
+    })
+   }
+   for(const tick of spell.hits)assert(clip.particle_effects[(tick/20).toFixed(2)].every(e=>e.effect===spell.key+'_cast'))
+   for(const events of Object.values(clip.particle_effects))for(const {effect,locator} of events){
+    assert(geo.bones.some(b=>b.locators?.[locator]))
+    assert.equal(client.particle_effects[effect],'modelling:'+id+'_'+effect)
+   }
+  }
+  for(const [k,{art,ticks}] of Object.entries(effects(id))){
+   const fx=read('RP/particles/'+id+'_'+k+'.particle.json').particle_effect
+   assert.equal(fx.description.identifier,'modelling:'+id+'_'+k)
+   const texture=fx.description.basic_render_parameters.texture
+   assert.equal(texture,'textures/particle/'+id+'_'+art)
+   const {width,height,data}=PNG.sync.read(Buffer.from(zip['RP/'+texture+'.png']))
+   const {uv}=fx.components['minecraft:particle_appearance_billboard']
+   assert.deepEqual([uv.texture_width,uv.texture_height],[width,height])
+   const count=width/height
+   assert.equal(uv.flipbook.max_frame,count)
+   assert.equal(uv.flipbook.frames_per_second,count/((ticks??count)/20))
+   if(!ticks||k.endsWith('_charge')){
+    gif('fx-'+art,count)
+    for(let i=0;i<count;i++){
+     let ink=0
+     for(let y=0;y<height;y++)for(let x=0;x<height;x++)
+      if(data[4*(width*y+i*height+x)+3])ink++
+     assert(ink>0&&ink<height*height,art)
+    }
+   }
+  }
  }
  const rotor=rotors[id]
  if(rotor){
@@ -111,19 +182,25 @@ for(const {id,bones} of products){
     assert.equal(Math.abs(layers[0].rotation[dx?0:2]),45)
    }
   }
-  const events=controllers[client.animations.fire].states.burning.particle_effects
-  assert.equal(events.length,3)
-  assert(!names.has('flame'))
-  for(const {alias,bone,point} of flames){
-   assert.deepEqual(geo.bones.find(b=>b.name===bone).locators[alias],point)
-   const {effect}=events.find(e=>e.locator===alias)
-   const fx=read('RP/particles/'+effect+'.particle.json').particle_effect
-   assert.equal(client.particle_effects[effect],fx.description.identifier)
-   const sheet=PNG.sync.read(Buffer.from(zip['RP/'+fx.description.basic_render_parameters.texture+'.png']))
-   const {uv}=fx.components['minecraft:particle_appearance_billboard']
-   assert.equal(sheet.width,uv.flipbook.max_frame*uv.flipbook.size_UV[0])
-   assert.equal(sheet.height,uv.flipbook.size_UV[1])
+  const tracks=clips[client.animations.idle].bones
+  for(const clip of Object.values(clips))for(const {alias} of flames)assert.deepEqual(clip.bones[alias],tracks[alias])
+  const visibility=read('RP/render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]].part_visibility
+  assert.equal(visibility.length,36)
+  assert(!client.animations.fire)
+  for(const {alias,bone} of flames){
+   assert.equal(geo.bones.find(b=>b.name===alias).parent,bone)
+   assert.equal(tracks[alias].relative_to.rotation,'entity')
+   for(let i=0;i<12;i++){
+    const name=alias+'_frame_'+i
+    const frame=geo.bones.find(b=>b.name===name)
+    assert.equal(frame.parent,alias)
+    const face=frame.cubes[0]
+    assert.equal(face.size[2],0)
+    assert(face.uv.north&&face.uv.south)
+    assert(visibility.some(v=>v[name]?.endsWith('== '+i)))
+   }
   }
+  assert.deepEqual(zip['RP/textures/particle/vigil_cantor_lance.png'],all['RP/textures/particle/zenith_keeper_lance.png'])
   for(const k of ['wick','ember'])gif(k,24)
  }
  console.log('PASS',id,names.size,'bones')

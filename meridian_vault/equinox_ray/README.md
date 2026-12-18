@@ -6,17 +6,17 @@ A sky ray sweeps dust from the star charts with articulated porcelain fins. Its 
 
 [Standalone add-on](equinox_ray.mcaddon) · [Blockbench project](equinox_ray.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:equinox_ray ~ ~ ~`. This passive rig has 6 bones and 49 cubes.
+Enable both packs and run `/summon modelling:equinox_ray ~ ~ ~`. This rig has 14 bones and 61 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 4 clips
 
-### All animations · 8.15 s
+### All animations · 7.55 s
 
 ![equinox_ray full animation reel](previews/equinox_ray-all.gif)
 
-idle → walk ×3 → bank → hit
+idle → walk → bank → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/equinox_ray-idle.gif) · 2.4 s · loop | [Walk](previews/equinox_ray-walk.gif) · 1 s · loop |
+| [Idle](previews/equinox_ray-idle.gif) · 2.4 s · loop | [Walk](previews/equinox_ray-walk.gif) · 2.4 s · loop |
 |:---:|:---:|
 | ![equinox_ray idle](previews/equinox_ray-idle.gif) | ![equinox_ray walk](previews/equinox_ray-walk.gif) |
 

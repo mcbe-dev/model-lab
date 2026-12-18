@@ -6,19 +6,46 @@ A choir of blue flames keeps time in the unlit stacks. The cantor swings two cen
 
 [Standalone add-on](vigil_cantor.mcaddon) · [Blockbench project](vigil_cantor.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:vigil_cantor ~ ~ ~`. This passive rig has 6 bones and 49 cubes.
+Enable both packs and run `/summon modelling:vigil_cantor ~ ~ ~`. This rig has 6 bones and 49 cubes.
 
 The **crown** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
 
+## Attacks
+
+The rotating clock alternates three patterns. A cast locks on the initial target position.
+
+| Skill | Impact times | Damage per hit | Pattern |
+| --- | --- | --- | --- |
+| echo | 0.8 s, 1.5 s | 4 | Two delayed detonations strike the same targeted spot. |
+| stasis | 1 s, 1.6 s, 2.2 s | 2 | A persistent field slows players for two seconds on each pulse. |
+| cross | 1.2 s | 6 | Two perpendicular lines strike through the targeted position. |
+
+[Server logic](BP/scripts/runtime.js) · [Attack areas](BP/scripts/spells.js)
+
+Individual attack GIFs use a wider view with a sample target four blocks ahead. The full reel keeps a close view of the caster. A single animated ribbon follows each beam. The keeper fires from its chest gem. The ground stays clear during the windup.
+
+## PixelFX attack textures
+
+The previews below play at 20 fps. Each charge stretches to match its attack windup.
+
+| Sheet | Animation |
+| --- | --- |
+| [ray](RP/textures/particle/vigil_cantor_ray.png) | ![ray](previews/vigil_cantor-fx-ray.gif) |
+| [echo](RP/textures/particle/vigil_cantor_echo.png) | ![echo](previews/vigil_cantor-fx-echo.gif) |
+| [orbit](RP/textures/particle/vigil_cantor_orbit.png) | ![orbit](previews/vigil_cantor-fx-orbit.gif) |
+| [lance](RP/textures/particle/vigil_cantor_lance.png) | ![lance](previews/vigil_cantor-fx-lance.gif) |
+| [stasis](RP/textures/particle/vigil_cantor_stasis.png) | ![stasis](previews/vigil_cantor-fx-stasis.gif) |
+| [cross](RP/textures/particle/vigil_cantor_cross.png) | ![cross](previews/vigil_cantor-fx-cross.gif) |
+
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 7 clips
 
-### All animations · 18.35 s
+### All animations · 26.1 s
 
 ![vigil_cantor full animation reel](previews/vigil_cantor-all.gif)
 
-idle → walk → chime → hit
+idle → walk → chime → echo → stasis → cross → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -30,9 +57,17 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vigil_cantor idle](previews/vigil_cantor-idle.gif) | ![vigil_cantor walk](previews/vigil_cantor-walk.gif) |
 
-| [Chime](previews/vigil_cantor-chime.gif) · 1.6 s · once | [Hit](previews/vigil_cantor-hit.gif) · 0.4 s · once |
+| [Chime](previews/vigil_cantor-chime.gif) · 1.6 s · once | [Echo](previews/vigil_cantor-echo.gif) · 2.3 s · once |
 |:---:|:---:|
-| ![vigil_cantor chime](previews/vigil_cantor-chime.gif) | ![vigil_cantor hit](previews/vigil_cantor-hit.gif) |
+| ![vigil_cantor chime](previews/vigil_cantor-chime.gif) | ![vigil_cantor echo](previews/vigil_cantor-echo.gif) |
+
+| [Stasis](previews/vigil_cantor-stasis.gif) · 3 s · once | [Cross](previews/vigil_cantor-cross.gif) · 2 s · once |
+|:---:|:---:|
+| ![vigil_cantor stasis](previews/vigil_cantor-stasis.gif) | ![vigil_cantor cross](previews/vigil_cantor-cross.gif) |
+
+[Hit](previews/vigil_cantor-hit.gif) · 0.4 s · once
+
+![vigil_cantor hit](previews/vigil_cantor-hit.gif)
 
 <!-- clips:end -->
 
@@ -42,7 +77,9 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | --- | --- |
 | ![Vigil Cantor wick](previews/vigil_cantor-wick.gif) | ![Vigil Cantor ember](previews/vigil_cantor-ember.gif) |
 
-The [wick](RP/particles/vault_wick.particle.json) and [ember](RP/particles/vault_ember.particle.json) billboards attach to three locators. The editor project contains the physical rig and locators. The resource pack supplies the fire. Offline previews sample the same two sprite sheets.
+Three double-sided planes follow the wick and censer bones. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
+
+The hands share the keeper's golden cast flare. Only the target receives the blue fire pillar.
 
 ## Orthographic views
 

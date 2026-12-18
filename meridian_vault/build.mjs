@@ -1,5 +1,6 @@
+import {arm,scripts} from './combat.mjs'
 import {drive} from './rotor.mjs'
-import {installFire} from './fire.mjs'
+import {fireAtlas,installFire} from './fire.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
@@ -14,7 +15,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=[1,0,0],lang=[]
+ const version=id==='escapement_crab'?[1,0,0]:['meridian_vault','zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
@@ -25,6 +26,7 @@ function bundle(id,title,files,entries){
   files[side+'/texts/languages.json']=['en_US']
   files[side+'/texts/en_US.lang']=lang.join('\n')
  }
+ scripts(files,entries,uuid,id)
  const pack={}
  for(const [key,data] of Object.entries(files)){
   pack[key]=encode(data)
@@ -35,7 +37,7 @@ function bundle(id,title,files,entries){
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
- const im=paint(p),groups=new Map()
+ const base=paint(p),im=id==='vigil_cantor'?fireAtlas(base):base,groups=new Map()
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
@@ -95,9 +97,13 @@ for(const p of products){
    'minecraft:jump.static':{},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
    'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}}
  }}
- drive(id,clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
- if(id==='vigil_cantor')installFire({id,bones,elements,groups,uuid,files,client:files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description})
- write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
+
+ if(id==='vigil_cantor')installFire({height,id,bones,elements,groups,uuid,files,client:files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description})
+ const client=files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description
+ const states=files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states
+ arm({id,bones,elements,groups,uuid,files,client,states,clips,animations})
+ drive(id,clips,states,client.scripts)
+ write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:id!=='vigil_cantor'},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
  Object.assign(all,files)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)

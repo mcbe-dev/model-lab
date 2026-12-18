@@ -16,6 +16,9 @@
         "idle": "animation.modelling.zenith_keeper.idle",
         "walk": "animation.modelling.zenith_keeper.walk",
         "calibrate": "animation.modelling.zenith_keeper.calibrate",
+        "lance": "animation.modelling.zenith_keeper.lance",
+        "pulse": "animation.modelling.zenith_keeper.pulse",
+        "trident": "animation.modelling.zenith_keeper.trident",
         "hit": "animation.modelling.zenith_keeper.hit",
         "state": "controller.animation.modelling.zenith_keeper"
       },
@@ -37,6 +40,14 @@
       "spawn_egg": {
         "base_color": "#292338",
         "overlay_color": "#efbf69"
+      },
+      "particle_effects": {
+        "lance_charge": "modelling:zenith_keeper_lance_charge",
+        "lance_cast": "modelling:zenith_keeper_lance_cast",
+        "pulse_charge": "modelling:zenith_keeper_pulse_charge",
+        "pulse_cast": "modelling:zenith_keeper_pulse_cast",
+        "trident_charge": "modelling:zenith_keeper_trident_charge",
+        "trident_cast": "modelling:zenith_keeper_trident_cast"
       }
     }
   }

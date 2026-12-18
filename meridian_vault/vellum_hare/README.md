@@ -1,18 +1,18 @@
 # Vellum Hare
 
-A hovering courier listens for a chime with two long ears and presents a sealed almanac.
+A walking courier listens for a chime with two long ears and presents a sealed almanac.
 
 ![Vellum Hare 3d](previews/vellum_hare-3d.png)
 
 [Standalone add-on](vellum_hare.mcaddon) · [Blockbench project](vellum_hare.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:vellum_hare ~ ~ ~`. This passive rig has 5 bones and 32 cubes.
+Enable both packs and run `/summon modelling:vellum_hare ~ ~ ~`. This rig has 7 bones and 28 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 4 clips
 
-### All animations · 8.15 s
+### All animations · 7.55 s
 
 ![vellum_hare full animation reel](previews/vellum_hare-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/vellum_hare-idle.gif) · 2.4 s · loop | [Walk](previews/vellum_hare-walk.gif) · 1 s · loop |
+| [Idle](previews/vellum_hare-idle.gif) · 2.4 s · loop | [Walk](previews/vellum_hare-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![vellum_hare idle](previews/vellum_hare-idle.gif) | ![vellum_hare walk](previews/vellum_hare-walk.gif) |
 

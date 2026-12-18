@@ -1,16 +1,56 @@
+import {spells} from './spells.mjs'
 import {bake} from './rotor.mjs'
+export function hover(t){
+ const a=t*Math.PI*2/3
+ return {position:[.8*Math.sin(a),1.6*Math.sin(a+.8),1.2*Math.cos(a)],
+  rotation:[2*Math.cos(a),6*Math.sin(a),1.5*Math.sin(a+.5)]}
+}
 export function animate(p){
  const clips={}
- for(const [key,length,loop] of [['idle',2.4,true],['walk',p.action==='chime'?1.2:1,true],[p.action,1.6,false],['hit',.4,false]]){
+ const skills=spells[p.id]??[]
+ const stride=({chime:1.2,bank:2.4,present:.8})[p.action]??1
+ for(const [key,length,loop] of [['idle',2.4,true],['walk',stride,true],[p.action,1.6,false],
+  ...skills.map(s=>[s.key,(s.hits.at(-1)+16)/20,false]),['hit',.4,false]]){
+  const skill=skills.find(s=>s.key===key)
   const bones={},moving=key==='walk',act=key===p.action
   clips['animation.modelling.'+p.id+'.'+key]={animation_length:length,loop,bones}
   function track(name,fn,channel='rotation'){
    if(!p.bones.some(b=>b.name===name))return
    const bone=bones[name]??={}
-   bone[channel]=Object.fromEntries(Array.from({length:9},(_,n)=>{
-    const a=n*Math.PI/4
-    return [(n*length/8).toFixed(2),fn(Math.sin(a),(1-Math.cos(a))/2,a).map(v=>+v.toFixed(3))]
+   const steps=p.id==='escapement_crab'?8:Math.round(length*20)
+   bone[channel]=Object.fromEntries(Array.from({length:steps+1},(_,n)=>{
+    const a=n*2*Math.PI/steps
+    return [(n*length/steps).toFixed(2),fn(Math.sin(a),(1-Math.cos(a))/2,a).map(v=>+v.toFixed(3))]
    }))
+  }
+  if(skill){
+   const last=skill.hits.at(-1)
+   const envelope=(bone,fn,channel='rotation')=>track(bone,(s,u,a)=>{
+    const t=a*length*20/(2*Math.PI)
+    const wind=Math.sin(Math.min(1,t/skill.hits[0])*Math.PI/2)**2
+    const decay=Math.cos(Math.max(0,t-last)*Math.PI/32)**2
+    const kick=Math.max(...skill.hits.map(h=>Math.max(0,1-Math.abs(t-h)/5)**2))
+    return fn(wind*decay,kick,t)
+   },channel)
+   const slam=key==='pulse',fan=key==='trident',cross=key==='cross',slow=key==='stasis'
+   envelope('heart',(w,k)=>[w*5-k*11,0,fan?w*5:0])
+   envelope('heart',(w,k)=>[0,w*(slow?6:3)-k*2,0],'position')
+   // Hold the gem on the beam axis for its nine visible ticks.
+   if(key==='lance'||fan){
+    for(const channel of ['rotation','position'])for(const [time,v] of Object.entries(bones.heart[channel])){
+     const t=Number(time)*20
+     const weight=Math.min(1,Math.max(0,skill.hits[0]-t-2,t-last-9)/5)
+     bones.heart[channel][time]=v.map(n=>+(n*weight).toFixed(3))
+    }
+   }
+   envelope('mask',(w,k)=>[-6*w+8*k,0,0])
+   envelope('staff',(w,k,t)=>[0,(slam?11:5)*w-(slam?14:3)*k,-w*6-k*5],'position')
+   envelope('staff',(w,k,t)=>[slam?0:-w*(fan?38:52)-13*k,0,fan?14*Math.sin(t/5)*w:-w*4])
+   for(const r of [-1,1]){
+    envelope('arm'+(r+2),(w,k,t)=>[-(cross?55:slow?12:32)*w+17*k,0,r*((cross?77:slow?48:fan?12:9)*w+6*k)])
+    envelope('censer'+(r+2),(w,k,t)=>[-20*w+25*k,0,r*w*(slow?30*Math.sin(t/4):cross?-65:18)])
+   }
+   continue
   }
   if(key==='hit'){
    track('heart',(_,u)=>[u*9,0,4*u])
@@ -21,7 +61,13 @@ export function animate(p){
   track('heart',(s,u)=>[moving&&!p.grounded?-7:0,0,act&&p.action==='bank'?s*24:0])
   track('mask',(s,u)=>[act&&p.action==='bow'?-35*u:3*s,act?0:s*9,0])
   track('tail',(s,u)=>[s*12,s*20,0])
-  track('staff',(s,u)=>[act?-12*u:2*s,0,act?-12*u:1*s])
+  if(p.action==='bank'){
+   const amplitude=moving?1:.65
+   track('heart',(s,u,a)=>[3*Math.sin(a+.4),4*s,(act?19:4)*Math.sin(a-.6)])
+   track('heart',(s,u,a)=>[1.5*s,1.4*Math.sin(a-.5),0],'position')
+   for(const [i,name] of ['tail','tail_mid','tail_end'].entries())
+    track(name,(s,u,a)=>[6*Math.sin(a-1-i*.65),amplitude*(14+i*5)*Math.sin(a-1.2-i*.75),0])
+  }
   track('parcel',(s,u)=>[0,act?u:0,act?-4*u:0],'position')
   for(const side of [1,3]){
    const r=side-2
@@ -29,17 +75,31 @@ export function animate(p){
    track('claw'+side,(s,u)=>[0,-r*(act?30*s*s:6*u),0])
    track('censer'+side,(s,u)=>[s*14,0,r*s*(act?34:8)])
    track('ear'+side,(s,u)=>[s*9,0,-r*u*(act?38:9)])
-   track('fin'+side,(s,u)=>[0,0,r*s*(moving?23:12)])
-   track('tip'+side,(s,u,a)=>[0,0,r*Math.sin(a-.8)*18])
+   if(moving){
+    track('foot'+side,s=>[-r*s*8,0,0])
+    track('foot'+side,(s,u,a)=>[0,1.15*Math.max(0,r*Math.cos(a))**2+.5*Math.abs(s),r*1.85*s],'position')
+   }
+   track('tip'+side,(s,u,a)=>[3*Math.sin(a-2),0,r*6*Math.sin(a-2.8)])
    for(let i=0;i<4;i++){
+    track('fin'+side+'_'+i,(s,u,a)=>[
+     (moving?5:3)*Math.cos(a-i*.6)/(i+1),0,r*(moving?6:4)*Math.sin(a-i*.72)])
     const sign=p.action==='bow'?r*(i-2):r*(-1)**i
     if(moving){
-     track('leg'+side+i,s=>[sign*s*(p.action==='bow'?20:13),0,0])
-     track('leg'+side+i,(s,u,a)=>[0,Math.max(0,sign*Math.cos(a))*2,0],'position')
+     track('leg'+side+i,s=>[sign*s*(p.action==='bow'?17:13),0,0])
+     track('leg'+side+i,(s,u,a)=>[0,Math.max(0,sign*Math.cos(a))*(p.action==='bow'?.85:2),0],'position')
     }
    }
   }
  }
  bake(p.id,clips)
+ if(p.id==='zenith_keeper')for(const [name,clip] of Object.entries(clips)){
+  if(clip.bones.staff)continue
+  const period=name.endsWith('.idle')?3.2:3
+  clip.bones.staff={}
+  for(const channel of ['position','rotation']){
+   clip.bones.staff[channel]=Object.fromEntries(Array.from({length:Math.round(clip.animation_length*20)+1},(_,i)=>
+    [(i/20).toFixed(2),hover(i/20*3/period)[channel].map(x=>+x.toFixed(4))]))
+  }
+ }
  return clips
 }

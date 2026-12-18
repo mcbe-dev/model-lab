@@ -1,3 +1,5 @@
+import {effects} from './combat.mjs'
+import {spells} from './spells.mjs'
 import {rotors} from './rotor.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
@@ -21,17 +23,23 @@ Import the combined add-on and enable its behavior and resource packs together. 
 ${products.map(p=>'/summon modelling:'+p.id+' ~ ~ ~').join('\n')}
 \`\`\`
 
-These are passive wandering entities. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other four entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+
+## Combat
+
+Both guardians require the bundled behavior script using @minecraft/server 2.0.0. Watch the staff or censers charge before each strike. Move outside the attack area or break line of sight before impact. The casters lock their aim during a spell and wait at least two seconds after recovery. They do not damage blocks.
 
 ## Particle artwork
 
-[PixelFX](https://github.com/patch-gg/pixelfx) revision 5294518ce7c72e48b6100a744596e0acf57f2826 provides fire/spirit-flame under the [MIT license](PIXELFX-LICENSE.txt). The [optional baker](bake-fire.mjs) samples 12 of 90 frames, crops 72 pixels square at (4, 26), and reduces the art to a turquoise 24 px flipbook at 10 fps. The embers use the same frames upside down. Run it with a sibling PixelFX checkout. Normal builds read the [baked sheet](spirit_flame.png).
+[PixelFX](https://github.com/patch-gg/pixelfx) revision 5294518ce7c72e48b6100a744596e0acf57f2826 provides fire/spirit-flame under the [MIT license](PIXELFX-LICENSE.txt). The [optional baker](bake-fire.mjs) samples 12 of 90 frames, crops 72 pixels square at (4, 26), and reduces the art to a turquoise 24 px flipbook at 10 fps. The embers use the same frames upside down. Normal builds read the [baked sheet](spirit_flame.png).
+
+The [combat baker](bake-combat.mjs) samples transparent PixelFX frames for six impacts, two charges and two directional beams. Run \`node bake-combat.mjs\` with a sibling PixelFX checkout before rebuilding to regenerate the checked-in sheets. The staff gathers light and the censers draw runes until the first impact. Each hit plays a brief flare at the casting sockets. The clock at the target persists across all three pulses.
 
 ## Source and checks
 
 Run \`npm ci\`, \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
 
-Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. Live gameplay, material brightness and collision behavior remain unverified.
+Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. The server tests simulate target acquisition, damage timing, cooldowns, dodges and cover. Live gameplay, material brightness and collision behavior remain unverified.
 `)
 for(const {id,title,story,bones} of products){
  const img=k=>'!['+title+' '+k+'](previews/'+id+'-'+k+'.png)'
@@ -44,9 +52,29 @@ ${img('3d')}
 
 [Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This passive rig has ${bones.length} bones and ${bones.flatMap(b=>b.cubes).length} cubes.
+Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This rig has ${bones.length} bones and ${bones.flatMap(b=>b.cubes).length} cubes.
 
 ${rotors[id]?`The **${rotors[id].bone}** turns continuously around the ${rotors[id].axis===2?'Z':'Y'} axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+
+`:''}${spells[id]?`## Attacks
+
+${id==='zenith_keeper'?'The astrolabe floats independently of both arms. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.':'The rotating clock alternates three patterns. A cast locks on the initial target position.'}
+
+| Skill | Impact times | Damage per hit | Pattern |
+| --- | --- | --- | --- |
+${spells[id].map(s=>'| '+s.key+' | '+s.hits.map(t=>t/20+' s').join(', ')+' | '+s.damage+' | '+s.description+' |').join('\n')}
+
+[Server logic](BP/scripts/runtime.js) · [Attack areas](BP/scripts/spells.js)
+
+Individual attack GIFs use a wider view with a sample target four blocks ahead. The full reel keeps a close view of the caster. A single animated ribbon follows each beam. The keeper fires from its chest gem. The ground stays clear during the windup.
+
+## PixelFX attack textures
+
+The previews below play at 20 fps. Each charge stretches to match its attack windup.
+
+| Sheet | Animation |
+| --- | --- |
+${[...new Set(Object.values(effects(id)).map(e=>e.art))].map(k=>'| ['+k+'](RP/textures/particle/'+id+'_'+k+'.png) | !['+k+'](previews/'+id+'-fx-'+k+'.gif) |').join('\n')}
 
 `:''}${gallery(id)}
 
@@ -56,7 +84,9 @@ ${id==='vigil_cantor'?`## Spirit fire
 | --- | --- |
 ${grid('wick','ember').replaceAll('.png','.gif')}
 
-The [wick](RP/particles/vault_wick.particle.json) and [ember](RP/particles/vault_ember.particle.json) billboards attach to three locators. The editor project contains the physical rig and locators. The resource pack supplies the fire. Offline previews sample the same two sprite sheets.
+Three double-sided planes follow the wick and censer bones. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
+
+The hands share the keeper's golden cast flare. Only the target receives the blue fire pillar.
 
 `:''}## Orthographic views
 

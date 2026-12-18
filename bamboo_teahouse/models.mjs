@@ -397,4 +397,91 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .5, pit
  box('turtle', 0, 7, 18, 4, 3, 7, {pitch: 12})
 }
 
+{
+ const {bone, box, drum, wall, gaze} = creature('pestle_rabbit', {
+  story: 'A rabbit who came down from the moon for the tea and stayed to grind it. Every leaf in the house passes through its stone mortar.',
+  role: 'Creature', health: 16, collision: {width: .8, height: 1.6}, yaw: .5, pitch: .2
+ })
+ const degrees = radians => radians * 180 / Math.PI
+ function limb(paint, [x0, y0, z0], [x1, y1, z1], w, h) {
+  const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, length = Math.round(Math.hypot(dx, dy, dz))
+  box(paint, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, w, h, length, {pitch: degrees(Math.atan2(dy, Math.hypot(dx, dz))), yaw: degrees(Math.atan2(-dx, -dz))})
+ }
+ bone('heart', 0, 11, 0, null)
+ box('rabbit', 0, 17, 1, 12, 12, 10)
+ box('vest', 0, 18, 1, 13, 8, 11)
+ box('gold', 0, 14, 1, 14, 2, 12)
+ bone('tail', 0, 14, 6)
+ box('rabbit', 0, 14.5, 7.5, 5, 5, 4)
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 3.5, 12, 2)
+  box('rabbit', s * 3.5, 7.5, 2.5, 5, 9, 7)
+  box('rabbit', s * 3.5, 1.5, -.5, 5, 3, 10)
+ }
+
+ bone('head', 0, 23, 0)
+ box('rabbit', 0, 28.5, -.5, 12, 11, 10)
+ box('eggwhite', 0, 26, -6, 6, 3, 2)
+ box('bunnose', 0, 27.6, -7.2, 2, 1, 1)
+ gaze('head', 3.5, 30, -5.5, {lid: 'rabbit'})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 3, 33, .5, 'head')
+  box('bunear', s * 3.8, 40, .5, 4, 14, 2, {roll: -s * 10})
+ }
+ bone('sprig', 4, 34, 2, 'head')
+ box('scallion', 4.5, 35.5, 2.5, 3, 4, 3, {roll: -20})
+ box('scallion', 2.5, 35, 3, 3, 3, 3, {roll: 25})
+
+ bone('arm_right', -6.5, 21, -.5)
+ limb('rabbit', [-6.5, 21, -.5], [-2, 21, -9.5], 4, 4)
+ box('rabbit', -2, 21, -9.5, 4, 4, 4)
+ bone('pestle', -2, 21, -9.5, 'arm_right')
+ box('pestle', -2, 21.5, -9.5, 2, 7, 2)
+ box('pestlehead', -2, 16.5, -9.5, 3, 4, 3)
+ bone('arm_left', 6.5, 21, -.5)
+ limb('rabbit', [6.5, 21, -.5], [2.5, 9, -8.5], 4, 4)
+ box('rabbit', 2.5, 7.5, -9, 4, 3, 4)
+ bone('mortar', -1, 8, -9.5, 'arm_left')
+ drum('stone', -1, 9, -9.5, 10, 1)
+ wall('stone', -1, 9.5, -9.5, 4, 4, 2)
+ box('scallion', -1, 10, -9.5, 4, 1, 4)
+}
+
+{
+ const {bone, box, drum, sideGaze} = creature('lotus_frog', {
+  story: 'A pond frog who wraps sticky rice in lotus leaves for the morning crowd. It wears the widest leaf as a hat and carries the day\'s parcel on its back.',
+  role: 'Creature', health: 14, collision: {width: 1.1, height: 1.2}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 6, 1, null)
+ box('frog', 0, 9.5, 2, 16, 9, 18)
+ box('frogbelly', 0, 7, -1, 14, 5, 15)
+ bone('parcel', 0, 14, 4)
+ box('parcel', 0, 17, 4.5, 12, 6, 11, {yaw: 8})
+ box('gold', 0, 20.4, 4.5, 4, 1, 4, {yaw: 8})
+
+ bone('head', 0, 11, -6)
+ box('froghead', 0, 13.5, -12, 17, 7, 12)
+ for (const s of sides) box('frog', s * 5.5, 18.5, -13, 5, 5, 5)
+ sideGaze('head', 8, 19, -13, {eye: 'ember', lid: 'frog', h: 3, d: 4})
+ bone('jaw', 0, 10, -7, 'head')
+ box('frogbelly', 0, 9, -12.5, 16, 2, 11)
+ bone('tongue', 0, 10.5, -12, 'jaw')
+ box('tongue', 0, 10.5, -12, 3, 1, 8)
+ bone('hat', 0, 22, -12, 'head')
+ drum('leaf', 0, 22.5, -12, 20, 1)
+ box('scallion', 0, 24, -12, 2, 2, 2)
+ box('lotus', 0, 26, -12, 3, 3, 3)
+ for (const s of sides) box('lotus', s * 1.6, 26, -12, 2, 4, 2, {roll: -s * 24})
+ for (const s of sides) box('lotus', 0, 26, -12 + s * 1.6, 2, 4, 2, {pitch: s * 24})
+
+ for (const s of sides) {
+  bone('leg_front_' + side(s), s * 6, 8, -6)
+  box('frog', s * 7.5, 4.5, -7, 3, 7, 3)
+  box('frog', s * 8, .5, -8.5, 5, 1, 5)
+  bone('leg_rear_' + side(s), s * 7, 9, 6)
+  box('frog', s * 9, 6, 6, 4, 8, 9)
+  box('frog', s * 9.5, 1, 3, 5, 2, 9)
+ }
+}
+
 addBlocks(products)

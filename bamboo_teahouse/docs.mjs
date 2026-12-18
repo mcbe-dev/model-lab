@@ -9,15 +9,15 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Bamboo Teahouse
 
-![A panda chef, seven kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 ${collectionTable(products)}
 
-[Download all eighteen members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
-Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea.
+Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea. A rabbit grinds the leaves in a stone mortar, and a frog from the lotus pond brings sticky rice wrapped in leaves.
 
 ## Playing in Bedrock
 
@@ -28,7 +28,7 @@ ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eight creatures are passive. Silk Magpie moves with ground navigation while its model hovers. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
+All ten creatures are passive. Silk Magpie moves with ground navigation while its model hovers. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

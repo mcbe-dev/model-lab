@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Frog BP",
+    "description": "Bamboo Teahouse • Lotus Frog",
+    "uuid": "855ee341-5c73-4655-8ef1-ae8481b26af5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4f8ab8c2-268c-4b32-8516-28e7d6f7efd0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ed36052d-eb53-4ff0-8bb3-c444f85384fe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

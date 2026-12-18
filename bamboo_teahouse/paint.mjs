@@ -283,6 +283,49 @@ const styles = {
   if (blossom(x, y, W, H, 6)) return ramps.gold[y < 6 ? 4 : 3]
   return scarlet(f)
  },
+ rabbit: solid('linen', 4, {grain: .26}),
+ bunear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[f.y < 4 ? 3 : 2] : shade('linen', 4, f),
+ bunnose: solid('pink', 3),
+ vest(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4 && (y === 0 || y === H - 1)) return gold(f)
+  if (side === 1 && blossom(x, y - 1, W, H - 2, 5)) return ramps.gold[y < 4 ? 4 : 3]
+  return side === 3 && x % 4 === 1 ? ramps.jade[2] : jade(f)
+ },
+ stone(f) {
+  if (f.side === 4) return ramps.iron[rim(f) === 0 ? 4 : 3 - (f.x + f.y) % 2]
+  if (f.side === 5) return ramps.iron[1 + (f.x + f.y) % 2]
+  return f.y === 0 && f.H > 2 ? ramps.iron[4] : shade('iron', 3, f, {grain: .3})
+ },
+ pestle: solid('wood', 4, {grain: .3}),
+ pestlehead: f => f.y === 0 && f.side < 4 ? ramps.gold[3] : shade('wood', 2, f),
+ frog(f) {
+  if (f.side === 5) return shade('dough', 3, f)
+  const n = cluster(f.x, f.y, f.W, f.H, f.side * 7 + 2, 2)
+  return n > .84 ? ramps.stalk[2] : shade('stalk', 4, f, {grain: .18})
+ },
+ froghead(f) {
+  const {x, y, W, H, side} = f, X = Math.abs(x + .5 - W / 2)
+  if (side === 1 && y === H - 1 && X < 7) return ramps.stalk[0]
+  if (side === 1 && y === H - 2 && X > 4.5 && X < 7) return ramps.pink[2]
+  return styles.frog(f)
+ },
+ frogbelly: solid('dough', 4, {grain: .16}),
+ leaf(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return ramps.turtle[(side === 5 ? 1 : 2) + ((x + y) % 3 ? 0 : 1)]
+  const X = x + .5 - W / 2, Y = y + .5 - H / 2
+  if (Math.abs(X) < 1 && Math.abs(Y) < 1) return ramps.turtle[5]
+  const vein = Math.abs(X) < .6 || Math.abs(Y) < .6 || Math.abs(Math.abs(X) - Math.abs(Y)) < .6
+  return vein ? ramps.turtle[4] : shade('turtle', 3, f, {grain: .3})
+ },
+ lotus: f => ramps.pink[f.side === 4 ? 4 : f.y === 0 ? 4 : f.y < f.H - 1 ? 3 : 1],
+ parcel(f) {
+  const {x, y, W, H, side} = f
+  const string = side === 4 ? x === W >> 1 || y === H >> 1 : side < 4 ? x === W >> 1 || y === H >> 1 : false
+  if (string) return ramps.gold[3 + (x + y) % 2]
+  return x % 4 === 0 ? ramps.turtle[1] : shade('turtle', 2, f, {grain: .3})
+ },
  plank: planks,
  door(f) {
   const {x, y, W, H, side} = f

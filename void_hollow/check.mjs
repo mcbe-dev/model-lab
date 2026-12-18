@@ -25,7 +25,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,11)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,13)
 let frames=0
 function validateGif(f,duration){
  const gif=new GifReader(fs.readFileSync(f)),rgba=Buffer.alloc(gif.width*gif.height*4)
@@ -37,7 +37,12 @@ function validateGif(f,duration){
  }
 }
 const hollowColors=new Set([...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
-for(const {id,mob,friend,boss} of products){
+const countBody=rig=>rig.bones.reduce((n,b)=>n+b.cubes.length,0)
+for(const adult of products.filter(p=>p.adult)){
+ const young=products.find(p=>p.family===adult.id)
+ assert(young.young&&countBody(adult)>=3*countBody(young))
+}
+for(const {id,mob,friend,boss,young,adult} of products){
  const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  pack(a)
  for(const [k,b] of Object.entries(a)){
@@ -59,6 +64,11 @@ for(const {id,mob,friend,boss} of products){
  for(const [i,c] of cubes.entries()){
   const e=project.elements[i],{origin:[x,y,z],size:[w,h,d],uv:[u,v]}=c
   assert.deepEqual(e.from,[-x-w,y,z]);assert.deepEqual(e.to,[-x||0,y+h,z+d])
+  if(c.rotation){
+   assert.deepEqual(c.pivot,c.origin.map((v,i)=>+(v+c.size[i]/2).toFixed(3)))
+   assert.deepEqual(e.origin,[-c.pivot[0]||0,...c.pivot.slice(1)])
+   assert.deepEqual(e.rotation,[-c.rotation[0]||0,-c.rotation[1]||0,c.rotation[2]])
+  }
   assert.deepEqual(e.uv_offset,c.uv);assert.equal(e.inflate,c.inflate)
   assert(u>=0&&v>=0&&u+2*(w+d)<=width&&v+h+d<=height)
   const key=[u,v,w,h,d].join(',')
@@ -76,12 +86,14 @@ for(const {id,mob,friend,boss} of products){
  if(mob){
   const client=json(r+'RP/entity/'+id+'.entity.json')['minecraft:client_entity'].description
   const bp=json(r+'BP/entities/'+id+'.json')['minecraft:entity']
+  if(young)assert.equal(bp.components['minecraft:scale'].value,1/3)
+  if(adult)assert(!bp.components['minecraft:scale'])
   assert.equal(client.identifier,bp.description.identifier)
   assert.equal(client.geometry.default,g.description.identifier)
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,rift_wyrm:7,eclipse_engine:7}[id])
+  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7}[id])
   const seconds=k=>clips[client.animations[k]].animation_length
   assert.equal(seconds('death'),boss?3.2:2.4)
   assert.equal(seconds('ranged'),bp.component_groups['modelling:cast']['minecraft:timer'].time)

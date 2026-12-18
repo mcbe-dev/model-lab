@@ -67,13 +67,13 @@ The shell recoils, the satellites follow 0.05 seconds later and the rig settles 
 
 ## Death · 2.4 seconds
 
-A bright fracture crosses the iris at 0.20 seconds. The satellite eyes follow two ticks later. At 0.60 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and settle at their original size. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final collapsed pose. GIFs repeat for review. The death state has no return transition.
+A bright fracture crosses the iris at 0.20 seconds. The satellite eyes follow two ticks later. At 0.60 seconds the central lens goes dark and the shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and sink through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
 
 ## Transition review · 8.25 seconds
 
 ![Continuous view of attack, hits, recovery and death](previews/void_watcher-sequence.gif)
 
-The camera stays fixed. Attack starts at 1.2 s, a hit lands during charging at 1.95 s, the projectile launches at 3.15 s, idle resumes at 4 s, another hit lands at 4.55 s and death begins at 5.6 s. The GIF restarts after a short hold on the landing. This focused combat study starts in idle. The complete reel above includes the portal arrival and glide.
+The camera stays fixed. Attack starts at 1.2 s, a hit lands during charging at 1.95 s, the projectile launches at 3.15 s, idle resumes at 4 s, another hit lands at 4.55 s and death begins at 5.6 s. The GIF restarts after a short hold after the portal closes. This focused combat study starts in idle. The complete reel above includes the portal arrival and glide.
 
 The offline sampler freezes the outgoing pose and blends toward the incoming clip over 0.18 s from idle or 0.25 s from attack. It fades an interrupted hit over 0.10 s. The test checks positions, rotations and scales on either side of 141 sampled boundaries, including 16 idle phases and six interrupted attack times. The bolt is excluded from continuity comparisons because death deliberately hides it. Separate tests check the charge delay, growth, release, hit recovery and final scale.
 

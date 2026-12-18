@@ -1,3 +1,4 @@
+import {addYoung} from './young.mjs'
 import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'
 export const products=[]
@@ -151,6 +152,7 @@ const sides=[-1,1]
 
 
 addFriends(product,products)
+addYoung(product,products)
 addBosses(product,products)
 
 // Separate overlapping surfaces without changing the integer UV layout.
@@ -165,7 +167,7 @@ export function separateFaces(p){
    return placed.every(b=>a.some(([l,h],k)=>l>=b[k][1]||h<=b[k][0])||
     !a.some(([l,h],k)=>Math.abs(l-b[k][0])<.003||Math.abs(h-b[k][1])<.003))
   }
-  const amount=[0,.012,.024,.036,.048,-.012,-.024].find(fits)
+  const amount=(p.adult?Array.from({length:31},(_,i)=>i*.004):[0,.012,.024,.036,.048,-.012,-.024]).find(fits)
   if(amount===undefined)throw Error('Overlapping face in '+p.id)
   if(amount)cube.inflate=amount
   placed.push(faces(amount))

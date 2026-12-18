@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.3.0](void_hollow.mcaddon)** · Nine creatures, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.4.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -11,6 +11,8 @@ A star struck the garden and broke into singing crystals. The island has drifted
 Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.
 
 Two sentries stand between the garden and the sky. Rift Wyrm carries a burning fragment in its throat. Eclipse Engine has trapped a second shard inside its lens. Every time the dragon exhales, the machine fires at the light.
+
+Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.
 
 ## Inhabitants and landmarks
 
@@ -25,6 +27,8 @@ Two sentries stand between the garden and the sky. Rift Wyrm carries a burning f
 | [Shardback](shardback/) | ![Shardback](shardback/previews/shardback-3d.png) | ![Shardback full animation](shardback/previews/shardback-all.gif) |
 | [Starfin](starfin/) | ![Starfin](starfin/previews/starfin-3d.png) | ![Starfin full animation](starfin/previews/starfin-all.gif) |
 | [Moon Owlet](moon_owlet/) | ![Moon Owlet](moon_owlet/previews/moon_owlet-3d.png) | ![Moon Owlet full animation](moon_owlet/previews/moon_owlet-all.gif) |
+| [Rift Wyrmling](rift_wyrmling/) | ![Rift Wyrmling](rift_wyrmling/previews/rift_wyrmling-3d.png) | ![Rift Wyrmling full animation](rift_wyrmling/previews/rift_wyrmling-all.gif) |
+| [Eclipse Seed](eclipse_seed/) | ![Eclipse Seed](eclipse_seed/previews/eclipse_seed-3d.png) | ![Eclipse Seed full animation](eclipse_seed/previews/eclipse_seed-all.gif) |
 | [Rift Wyrm](rift_wyrm/) | ![Rift Wyrm](rift_wyrm/previews/rift_wyrm-3d.png) | ![Rift Wyrm full animation](rift_wyrm/previews/rift_wyrm-all.gif) |
 | [Eclipse Engine](eclipse_engine/) | ![Eclipse Engine](eclipse_engine/previews/eclipse_engine-3d.png) | ![Eclipse Engine full animation](eclipse_engine/previews/eclipse_engine-all.gif) |
 | [Rift Cluster](rift_cluster/) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) |
@@ -49,6 +53,8 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /summon modelling:moon_owlet ~4 ~ ~12
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged
+/summon modelling:rift_wyrmling ~-5 ~ ~16
+/summon modelling:eclipse_seed ~5 ~ ~16
 /summon modelling:rift_wyrm ~-10 ~ ~24
 /summon modelling:eclipse_engine ~10 ~ ~24
 /give @s modelling:rift_cluster
@@ -56,12 +62,12 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /give @s modelling:eye_reliquary
 ```
 
-Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 12 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.
+Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.
 
 The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
 
 ## Rebuild and verification
 
-Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with `npm ci`, then `npm run build` to regenerate all fourteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
+Use Node.js 22 or later. Install dependencies here and in the [Watcher directory](void_watcher/) with `npm ci`, then `npm run build` to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. The Watcher renderer uses the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 
 The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.

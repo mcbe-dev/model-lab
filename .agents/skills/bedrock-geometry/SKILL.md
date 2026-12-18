@@ -14,6 +14,12 @@ Establish the intended view, size in blocks, contact plane and moving joints bef
 3. Put rigid parts on a shared bone. Parent a hinge to its housing and its moving parts to the hinge. Place the pivot on the physical pin. Rotate through both limits and the midpoint, then return to rest. Put effect locators on the moving bone so their offsets follow it.
 4. Use distinct bone names. Mirror the shape first, then check asymmetric pixels, joint signs and left/right names separately. Keep grip or carrier transforms on a parent so that animating a child cannot move the entire prop.
 
+## Large creatures
+
+Keep the block scale and pixel density consistent with the rest of the pack. Use tapered segments and a few purposeful rotations to follow a wing spar, jaw, horn or mechanical shell. Check the silhouette from the front, side and three-quarter view. Preserve broad readable surfaces between details. Avoid long runs of square steps that obscure the anatomy.
+
+When comparing a boss with a juvenile, count the physical body separately from portals, projectiles and eye overlays. Measure the resting height from the rotated corners. Check the extremes of the flight cycle and preview the icon at native resolution.
+
 ## Trace an export
 
 For an ordinary unrotated cube in the Blockbench Bedrock exporter, the editor X interval [2, 5] becomes an exported X origin of −5 with width 3. In general use minus the far X endpoint. A pivot is a point, so negate only its X coordinate. Preserve Y and Z. When using the exporter, let it do this conversion once. Reimport a textured asymmetric test piece before hand-editing rotated or mirrored cubes.

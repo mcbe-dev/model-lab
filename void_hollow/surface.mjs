@@ -7,6 +7,46 @@ export function surface(style,side,x,y,w,h){
  const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2)
  const edge=Math.min(x,y,w-1-x,h-1-y),top=side===4
  const lit=x+y<(w+h)/2
+ if(style.startsWith('web_')){
+  // A connected, scalloped violet border runs across the entire wing.
+  const [,j,s,base]=style.split('_').map(Number),hem=h-y-1
+  const u=4*j+((side===3)===(s>0)?w-x-1:x)
+  const v=hem+Math.floor(Math.abs(4-u%8)/2)
+  if(side===1||side===3){
+   for(const [cx,cy,size] of [[19,67,6],[48,73,9],[76,55,6]]){
+    const d=Math.abs(u-cx)+Math.abs(base+hem-cy)*.67
+    if(d<=size)return d>size-2?light[4]:d<size*.34?light[6]:stone[1]
+   }
+   if(v===10||v===11)return light[3]
+   if(hem<2)return stone[hem?4:1]
+   if(hem<5)return light[hem===3?4:2]
+   if(hem<9)return light[hem===7?2:1]
+   return light[base+hem>75?0:base+hem>62?1:2]
+  }
+  return light[hem<4?3:y<h*.33?0:y<h*.65?1:2]
+ }
+ if(style==='vein')return light[edge===0?lit?3:1:lit?6:4]
+ if(style==='tusk'||style==='quill'){
+  const ridge=x===Math.floor(w/3)
+  if(style==='quill'&&y>h*.6)return stone[edge===0?2:4]
+  return horn[Math.min(5,(y<h*.3?4:y<h*.72?3:2)+(ridge?1:0)+(x===0?1:0))]
+ }
+ if(style==='mail'){
+  if(edge===0)return stone[y===0?6:x===0?5:1]
+  if(edge===1)return stone[lit?4:2]
+  if(h>=8&&w>=6&&Y<1&&X<w*.23)return light[X<1?3:1]
+  return stone[lit?3:2]
+ }
+ if(style==='plate'&&side<4){
+  if(edge===0)return stone[y===0?5:1]
+  if(w>12&&X<w*.22&&y===Math.floor(h/2))return light[X<2?3:1]
+  return stone[Math.min(x,w-x-1)<3?5:lit?3:2]
+ }
+ if(style==='scalehide'&&edge>0&&w>6&&h>5){
+  const row=Math.floor(y/6),dx=Math.abs((x+row*4)%8-4)
+  const band=(y+Math.floor(dx/2))%6
+  return stone[band===0?1:band===1?5:band<=3?3:2]
+ }
  // Use the Watcher's shell for the base and inlay only the exposed ridges.
  if(style==='brim'){
   if(top&&Math.abs(X-2.5)+Math.abs(Y-2.5)<=1)return light[2]

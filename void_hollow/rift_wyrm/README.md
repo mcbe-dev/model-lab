@@ -1,6 +1,6 @@
 # Rift Wyrm
 
-A horned dragon with a segmented tail, swept obsidian wings and a furnace behind its lower jaw.
+An adult Rift Wyrm carries a crown of swept horns, a hinged furnace jaw and two ribbed wings veined with violet fire.
 
 The Wyrm nested beneath the island long before the star fell. It swallowed the hottest fragment. Each breath now opens another fissure, and its wings scatter molten shards over the garden.
 
@@ -8,7 +8,9 @@ The Wyrm nested beneath the island long before the star fell. It swallowed the h
 
 [Blockbench project](rift_wyrm.bbmodel) · [Individual add-on](rift_wyrm.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-191 cubes · 35 bones · 512×256 atlas · [32×32 gallery icon](rift_wyrm.png)
+558 cubes · 45 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrm.png)
+
+At rest the adult stands about 7.1 blocks tall. Its 498 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
 
 <!-- clips:start -->
 
@@ -46,7 +48,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-**Nightfall breath** · The jaw drops and a charged lance of violet fire pours down the throat of the rift.
+**Nightfall breath** · The wings brace and the jaw opens. A widening torrent of violet fire rolls out between the fangs.
 
 Both attacks charge for 2 seconds and recover by 4 seconds.
 
@@ -56,7 +58,7 @@ The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dar
 
 ## Movement
 
-The wing spars rise together. The crest follows the chest and the tail flexes from base to tip.
+The shoulders lift before the wing tips. The neck steadies the eye while a wave runs along eleven tail joints to the split blade.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

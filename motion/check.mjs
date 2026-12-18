@@ -5,14 +5,14 @@ import {createRequire} from 'node:module'
 const Molang=createRequire(new URL('../github_octocat/package.json',import.meta.url))('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
-for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","rift_wyrm","eclipse_engine"]){
+for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","rift_wyrmling","eclipse_seed","rift_wyrm","eclipse_engine"]){
  const read=file=>JSON.parse(fs.readFileSync('../'+productPath(id)+'/'+file))
  const controllers=read('RP/animation_controllers/'+id+'.json').animation_controllers
  const clips=read('RP/animations/'+id+'.animation.json').animations
  const project=read(id+'.bbmodel')
  const mage=id==='moss_mage',cat=id==='github_octocat'
  const {states}=controllers['controller.animation.modelling.'+id+(mage?'.movement':'')]
- const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',rift_wyrm:'fly',eclipse_engine:'fly',void_watcher:'glide'}[id]
+ const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',rift_wyrmling:'fly',eclipse_seed:'fly',rift_wyrm:'fly',eclipse_engine:'fly',void_watcher:'glide'}[id]
  const jump=!flight&&!['hollow_sentinel','shardback'].includes(id)
  const moves=flight?[flight]:['walk','run',...(jump?['jump']:[])]
  for(const file of fs.readdirSync('../'+productPath(id)+'/RP/entity')){

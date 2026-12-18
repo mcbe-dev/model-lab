@@ -1,6 +1,6 @@
 # Eclipse Engine
 
-A suspended mechanical sphere built around a shuttered violet lens. Twelve independent teeth form its outer escapement.
+A mechanical eclipse with a spherical iron shell, a recessed mechanical iris and twelve orbiting vanes. A second ring turns behind the lens.
 
 The shrine once used twelve counterweights to keep the island afloat. When the star broke, they locked around its darkest fragment. The machine now mistakes every returning spark for a fault to erase.
 
@@ -8,7 +8,9 @@ The shrine once used twelve counterweights to keep the island afloat. When the s
 
 [Blockbench project](eclipse_engine.bbmodel) · [Individual add-on](eclipse_engine.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-133 cubes · 26 bones · 1024×256 atlas · [32×32 gallery icon](eclipse_engine.png)
+477 cubes · 27 bones · 1024×512 atlas · [32×32 gallery icon](eclipse_engine.png)
+
+At rest the adult stands about 7.35 blocks tall. Its 422 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 78 body cubes.
 
 <!-- clips:start -->
 
@@ -46,7 +48,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-**Meridian laser** · The outer teeth separate as the lens focuses. A white-hot beam burns through three violet collars.
+**Meridian laser** · Twelve vanes separate as the focusing collar turns. A white-hot beam burns through three violet rings.
 
 Both attacks charge for 2 seconds and recover by 4 seconds.
 
@@ -56,7 +58,7 @@ The death clip runs for 3.2 seconds. The lens splits at 0.2 seconds and goes dar
 
 ## Movement
 
-The inner housing rises before the outer teeth. The governor turns faster during flight.
+The heavy rotor and inner dial turn in opposite directions. The vanes spread away from the shell before discharge.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

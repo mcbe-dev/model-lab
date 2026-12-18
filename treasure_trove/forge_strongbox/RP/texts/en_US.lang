@@ -1,0 +1,3 @@
+entity.modelling:forge_strongbox.name=Forge Strongbox
+item.spawn_egg.entity.modelling:forge_strongbox.name=Spawn Forge Strongbox
+action.interact.modelling.open_chest=Open

@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glacier_chest",
+      "geometry": {
+        "default": "geometry.modelling.glacier_chest"
+      },
+      "textures": {
+        "default": "textures/entity/glacier_chest"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glacier_chest.idle",
+        "shake": "animation.modelling.glacier_chest.shake",
+        "open": "animation.modelling.glacier_chest.open",
+        "opened": "animation.modelling.glacier_chest.opened",
+        "close": "animation.modelling.glacier_chest.close",
+        "hit": "animation.modelling.glacier_chest.hit",
+        "state": "controller.animation.modelling.glacier_chest"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glacier_chest"
+      ],
+      "spawn_egg": {
+        "base_color": "#5a3b2a",
+        "overlay_color": "#6fffd2"
+      }
+    }
+  }
+}

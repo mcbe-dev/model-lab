@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:emerald_jackpot",
+      "geometry": {
+        "default": "geometry.modelling.emerald_jackpot"
+      },
+      "textures": {
+        "default": "textures/entity/emerald_jackpot"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.emerald_jackpot.idle",
+        "shake": "animation.modelling.emerald_jackpot.shake",
+        "open": "animation.modelling.emerald_jackpot.open",
+        "opened": "animation.modelling.emerald_jackpot.opened",
+        "close": "animation.modelling.emerald_jackpot.close",
+        "hit": "animation.modelling.emerald_jackpot.hit",
+        "state": "controller.animation.modelling.emerald_jackpot"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.emerald_jackpot"
+      ],
+      "spawn_egg": {
+        "base_color": "#1d8a50",
+        "overlay_color": "#8affb0"
+      }
+    }
+  }
+}

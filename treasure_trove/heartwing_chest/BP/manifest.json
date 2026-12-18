@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Heartwing Chest BP",
+    "description": "Treasure Trove • Heartwing Chest",
+    "uuid": "672ae842-6155-4233-8a84-1973bb67e1b9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2792c2dc-5f44-4bb6-863c-6ce6b1db03b0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "713cc444-0059-4f51-89fe-0287d7d1867d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

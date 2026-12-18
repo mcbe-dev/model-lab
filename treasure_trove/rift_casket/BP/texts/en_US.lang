@@ -1,0 +1,3 @@
+entity.modelling:rift_casket.name=Rift Casket
+item.spawn_egg.entity.modelling:rift_casket.name=Spawn Rift Casket
+action.interact.modelling.open_chest=Open

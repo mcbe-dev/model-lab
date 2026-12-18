@@ -1,0 +1,38 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tidelock_coffer",
+      "geometry": {
+        "default": "geometry.modelling.tidelock_coffer"
+      },
+      "textures": {
+        "default": "textures/entity/tidelock_coffer"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tidelock_coffer.idle",
+        "shake": "animation.modelling.tidelock_coffer.shake",
+        "open": "animation.modelling.tidelock_coffer.open",
+        "opened": "animation.modelling.tidelock_coffer.opened",
+        "close": "animation.modelling.tidelock_coffer.close",
+        "hit": "animation.modelling.tidelock_coffer.hit",
+        "state": "controller.animation.modelling.tidelock_coffer"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tidelock_coffer"
+      ],
+      "spawn_egg": {
+        "base_color": "#287977",
+        "overlay_color": "#f7fa37"
+      }
+    }
+  }
+}

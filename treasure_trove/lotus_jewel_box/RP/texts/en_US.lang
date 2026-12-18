@@ -1,0 +1,3 @@
+entity.modelling:lotus_jewel_box.name=Lotus Jewel Box
+item.spawn_egg.entity.modelling:lotus_jewel_box.name=Spawn Lotus Jewel Box
+action.interact.modelling.open_chest=Open

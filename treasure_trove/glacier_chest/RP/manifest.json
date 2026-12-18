@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Chest RP",
+    "description": "Treasure Trove • Glacier Chest",
+    "uuid": "66d79f6c-d008-42cd-8b3b-dc8b284c20ba",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4a2dd78f-53fe-4423-8514-579299242702",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

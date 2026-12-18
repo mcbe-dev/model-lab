@@ -1,0 +1,3 @@
+entity.modelling:heartwing_chest.name=Heartwing Chest
+item.spawn_egg.entity.modelling:heartwing_chest.name=Spawn Heartwing Chest
+action.interact.modelling.open_chest=Open

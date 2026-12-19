@@ -6,7 +6,7 @@ The anvil stands on a riveted chest. The dents on its face spell out three gener
 
 [Standalone add-on](foundry_anvil.mcaddon) · [Blockbench project](foundry_anvil.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:foundry_anvil`. The model has 13 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:foundry_anvil`. The model has 14 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

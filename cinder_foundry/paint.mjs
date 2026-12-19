@@ -13,10 +13,11 @@ export const ramps = {
  bill: ramp('8c3c10 c05c18 e0802a f4a648'),
  water: ramp('1c5c98 2c88c8 54bcec 9ce4fa d8f8ff'),
  smoke: ramp('4a3a46 5e4c58 745f6b 8c7680'),
+ steam: ramp('9fb2be b9c8d2 d2dde4 e8eef0'),
  lava: ramp('a62608 d24408 ee660c fa8e16 fdb626 fed84a fff2a0'),
  gold: ramp('b45a0c de8418 f6a828 fcc844 ffe478 fff6bc')
 }
-const {iron, slate, steel, red, ivory, copper, wood, brick, water, smoke, lava, gold} = ramps
+const {iron, slate, steel, red, ivory, copper, wood, brick, water, smoke, steam, lava, gold} = ramps
 
 function noise(x, y, {W, H}, seed = 0, size = 2) {
  const row = Math.floor(y / size)
@@ -28,6 +29,7 @@ const rim = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
 
 function metal(colors, base, f, seed = 0) {
  const {x, y, W, H, side} = f
+ if (f.still) return still(colors, base, f, seed)
  const n = noise(x, y, f, side + seed)
  let tone = base + (n > .76 ? 1 : n < .22 ? -1 : 0)
  if (side < 4) {
@@ -36,6 +38,19 @@ function metal(colors, base, f, seed = 0) {
   if ((x === 0 || x === W - 1) && W > 4 && y > 0) tone = base - (n > .5 ? 1 : 0)
  } else if (side === 4) tone += x === 0 || y === H - 1 ? 2 : 1
  else tone -= 1
+ return pick(colors, tone)
+}
+// Blocks and held items: the game shades each face, so the top keeps the side tone.
+// Large faces use wider, rarer clusters; a light stroke marks the upper and left edge.
+function still(colors, base, f, seed) {
+ const {x, y, W, H, side} = f
+ const large = W * H >= 64, n = noise(x, y, f, side + seed, large ? 3 : 2)
+ let tone = base + (n > (large ? .84 : .78) ? 1 : n < (large ? .14 : .2) ? -1 : 0)
+ if (side === 5) return pick(colors, tone - 1)
+ if (y === 0 && H > 2) tone = base + 1
+ else if (x === 0 && W > 2 && side === 4) tone = base + 1
+ else if (y === H - 1 && H > 2) tone = base - 1
+ else if ((x === 0 || x === W - 1) && W > 4 && side < 4) tone = Math.min(tone, base)
  return pick(colors, tone)
 }
 function rivet({x, y, W, H, side}, bright = steel[5], dark = iron[0]) {
@@ -179,20 +194,41 @@ const styles = {
  },
  water: f => pick(water, (f.side === 4 ? 2 : 1) + noise(f.x, f.y, f, f.side) * 2.2 + (f.y === 0 ? .6 : 0)),
  smoke: f => pick(smoke, (f.side === 4 ? 2 : f.side === 5 ? .2 : 1.6 - f.y / f.H) + noise(f.x, f.y, f, f.side + 2) * 1.4),
+ // Block faces: a light outer frame, a dark inner line and a quiet riveted field around one symbol.
+ frame(f) {
+  const {x, y, W, H} = f, edge = rim(f)
+  if (W !== 16 || H !== 16) return metal(iron, 2, f)
+  if (edge === 0) return iron[x === 0 || y === 0 ? 5 : 3]
+  if (edge === 1) return iron[0]
+  const dx = Math.min(x, W - 1 - x), dy = Math.min(y, H - 1 - y)
+  if (dx === 2 && dy === 2) return steel[4]
+  if ((x === 3 || x === W - 2) && dy === 2 && x > 2 || (y === 3 || y === H - 2) && dx === 2 && y > 2) return iron[0]
+  return metal(iron, 2, f)
+ },
  warning(f) {
-  const edge = rim(f)
-  if (f.side > 3) return rivet(f) ?? metal(iron, 2, f)
-  if (edge === 3 && f.y > 3 && f.y < 12 || (f.y === 4 || f.y === 11) && edge > 2) return red[f.y === 4 ? 3 : 2]
-  if (edge > 3 && f.y > 4 && f.y < 11) return stripe(f.x, f.y, {...f, y: 1})
-  return rivet(f) ?? metal(iron, 2, f)
+  const {x, y} = f
+  if (f.side > 3) return styles.frame(f)
+  // A 10 by 8 striped sign framed in red with a drop shadow one texel right and down.
+  if (x >= 3 && x <= 12 && y >= 4 && y <= 11) {
+   if (x === 3 || y === 4) return red[4]
+   if (x === 12 || y === 11) return red[2]
+   return slant(x, y) ? ivory[y > 8 ? 3 : 4] : iron[1]
+  }
+  if (x >= 4 && x <= 13 && y >= 5 && y <= 12) return iron[0]
+  return styles.frame(f)
  },
  hearth(f) {
-  const {x, y, W, side} = f
-  if (side > 3) return rivet(f) ?? metal(iron, 2, f)
-  const inside = x > 2 && x < W - 3 && y > 4 && y < 11
-  if (inside) return (x - 3) % 4 === 3 ? iron[0] : molten(f, 5.4 - Math.abs(y - 8) * .7)
-  if (x > 1 && x < W - 2 && y > 3 && y < 12) return red[y === 4 ? 2 : 1]
-  return rivet(f) ?? metal(iron, 2, f)
+  const {x, y} = f
+  if (f.side > 3) return styles.frame(f)
+  // A slotted fire window with a steel lintel, a dark sill and a shadow under the right edge.
+  if (x >= 3 && x <= 12 && y >= 4 && y <= 11) {
+   if (y === 4) return steel[x === 3 ? 5 : 3]
+   if (x === 3 || x === 12 || y === 11) return red[1]
+   if ((x - 4) % 3 === 2) return iron[0]
+   return molten(f, 5.2 - Math.abs(y - 8) * .8 - (y === 5 ? 1.4 : 0))
+  }
+  if (x >= 4 && x <= 13 && y >= 5 && y <= 12) return iron[0]
+  return styles.frame(f)
  },
  tile: f => f.side === 4 && rim(f) === 0 ? iron[f.y === 15 || f.x === 0 ? 4 : 1] : metal(iron, 2, f),
  bolted: f => rivet(f) ?? metal(iron, 2, f),
@@ -221,8 +257,8 @@ const styles = {
   let tone = 3 - soot
   if (ly === 0 || lx === 0) tone += 1
   if (ly === 6 || lx === width - 2) tone -= .6
-  const fleck = noise(x * 3, y * 5, f, 9, 1)
-  if (fleck > .94) return smoke[3]
+  const fleck = noise(x, y, f, 9 + side, 2)
+  if (fleck > .96 && ly > 0 && lx > 0 && ly < 6 && lx < width - 2) return smoke[2]
   return pick(slate, Math.max(0, tone))
  },
  // Moth wing: enamel plate with a hot eye spot and an ember edge on the top and bottom faces.
@@ -282,6 +318,24 @@ const styles = {
   if (gx >= 1 && gx < 4 && gy >= 1 && gy < 6 && digit[gy - 1][gx - 1] === '1') return gold[0]
   return rim(f) === 0 ? gold[1] : pick(gold, 1.6 + noise(x, y, f, 3, 1) * 1.2)
  },
+ // The chimney flue: a dark sooty opening inside a one-texel lip.
+ flue(f) {
+  if (f.side !== 4) return metal(iron, 2, f)
+  const edge = rim(f)
+  if (edge === 0) return iron[3]
+  if (edge === 1) return iron[1]
+  return iron[noise(f.x, f.y, f, 17, 2) > .7 ? 1 : 0]
+ },
+ // Anvil face: polished steel with a square hardy hole near the heel.
+ face(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return metal(slate, 2, f)
+  if (rim(f) === 0) return slate[x === 0 || y === 0 ? 5 : 3]
+  if (x >= W - 5 && x <= W - 4 && y >= Math.floor(H / 2) - 1 && y <= Math.floor(H / 2)) return iron[0]
+  const glint = x + y === 5 || x + y === 6
+  return glint && x > 1 && y > 1 ? steel[5] : pick(steel, 3 + (noise(x, y, f, 23, 3) > .8 ? 1 : 0))
+ },
+ steam: f => pick(steam, (f.side === 4 ? 3 : f.side === 5 ? 1 : 2) + (noise(f.x, f.y, f, 27, 1) > .7 ? -1 : 0)),
  coal(f) {
   const {x, y, side} = f
   const n = noise(x, y, f, side + 21, 1), m = noise(x, y, f, side + 5, 2)
@@ -311,7 +365,7 @@ function pack(tiles, width) {
  return Math.max(...sky)
 }
 
-export function paint({bones}) {
+export function paint({bones, mob}) {
  const islands = new Map()
  for (const cube of bones.flatMap(bone => bone.cubes)) {
   const key = cube.paint + cube.size
@@ -330,7 +384,7 @@ export function paint({bones}) {
   const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const hex = color(paint, {side, x, y, W, H})
+    const hex = color(paint, {side, x, y, W, H, ...(mob ? {} : {still: true})})
     if (!hex) throw Error('No color for ' + [paint, side, x, y, W, H])
     image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }

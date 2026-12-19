@@ -17,9 +17,12 @@ export function addBlocks(products) {
   box('slate', 0, 13, 0, 13, 2, 11)
   box('slate', 0, 14.5, 0, 10, 2, 8)
   box('iron', 0, 17.5, 0, 7, 5, 6)
-  box('slate', 1, 22, 0, 18, 5, 10)
-  box('slate', -10, 22.5, 0, 5, 4, 7)
-  box('slate', -12.2, 23.2, 0, 3, 2, 4)
+  box('face', 1, 22, 0, 18, 5, 10)
+  // The horn tapers in two steps and lifts a little towards its tip.
+  box('slate', -10, 22.5, 0, 4, 4, 7)
+  box('slate', -12.3, 23, 0, 3, 3, 4, {roll: -5})
+  // A short heel step on the far side.
+  box('slate', 11, 22.5, 0, 2, 4, 8)
  }
  {
   const {box, ingot} = block('ingot_crate', {
@@ -47,8 +50,8 @@ export function addBlocks(products) {
   hoop('plank', 0, 7.5, 0, 6.4, 6, 15, 2)
   for (const y of [3.5, 11.5]) hoop('steel', 0, y, 0, 6.9, 7, 2, 2)
   box('water', 0, 12.5, 0, 11, 1, 11)
-  box('water', 0, 14.5, 0, 3, 4, 3)
-  for (const [x, y, z, w] of [[-3, 15, 2, 2], [3, 17, -1, 2], [1, 20, 1, 2], [-2, 19, -2, 1], [4, 21, 2, 1]]) box('water', x, y, z, w, w, w)
+  // Steam rises in a leaning column and thins out at the top.
+  for (const [x, y, z, w] of [[-2, 16, 1, 3], [-1, 18.5, 0, 2], [1, 20.5, 1, 2], [2, 22.5, -1, 1]]) box('steam', x, y, z, w, w, w)
  }
  {
   const {box} = block('pouring_furnace', {
@@ -70,7 +73,7 @@ export function addBlocks(products) {
  }
  {
   const {box, hoop} = block('furnace_stack', {story: 'One section of chimney with two copper hoops. Stack it as high as the smoke has to go.', solid: {origin: [-7, 0, -7], size: [14, 16, 14]}})
-  box('iron', 0, 7.5, 0, 9, 15, 9)
+  box('flue', 0, 7.5, 0, 9, 15, 9)
   hoop('iron', 0, 8, 0, 5.4, 6, 16, 3)
   for (const y of [3, 12]) hoop('copper', 0, y, 0, 6.7, 7, 3, 2)
  }

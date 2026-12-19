@@ -96,7 +96,7 @@ function animations(p) {
 
 // The forearm ends in the fist around the grip_root pivot. It shows how each pose sits in the hand,
 // before the game applies its own arm transform.
-const arm = {bones: [{name: 'arm', pivot: [0, 0, 0], cubes: [{paint: 'smoke', origin: [-2, -2, -2], size: [4, 12, 4]}, {paint: 'iron', origin: [-2.5, 6, -2.5], size: [5, 6, 5]}]}]}
+const arm = {mob: true, bones: [{name: 'arm', pivot: [0, 0, 0], cubes: [{paint: 'smoke', origin: [-2, -2, -2], size: [4, 12, 4]}, {paint: 'iron', origin: [-2.5, 6, -2.5], size: [5, 6, 5]}]}]}
 arm.texture = paint(arm)
 function heldPose(hold, first) {
  const resolve = value => typeof value === 'number' ? value : Number(value.split('?')[1].split(':')[first ? 0 : 1])

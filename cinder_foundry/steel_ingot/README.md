@@ -4,7 +4,7 @@ A bar of cooled foundry steel with the stamp of the night shift. The armadillo w
 
 ![Three-quarter view of Steel Ingot](previews/steel_ingot-3d.png)
 
-**7 wide × 4 high × 12 deep** · 2 cubes · [Blockbench source](steel_ingot.bbmodel) · [Standalone add-on](steel_ingot.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
+**7 wide × 4 high × 12 deep** · 3 cubes · [Blockbench source](steel_ingot.bbmodel) · [Standalone add-on](steel_ingot.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
 
 ## Hand poses
 

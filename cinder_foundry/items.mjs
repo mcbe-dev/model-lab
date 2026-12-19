@@ -120,7 +120,9 @@ const item = (id, options) => {
   hold: {third: {rotation: [-15, 0, 0], position: [0, 0, 0]}, first: {rotation: [-5, 25, 10], position: [-1, 1, 0]}}
  })
  // The fist closes around the back third of the bar.
- box('steel', 0, 0, -3.5, 7, 3, 12)
+ // A tapered bar: a wide foot, a narrower body and the stamped top.
+ box('steel', 0, -.5, -3.5, 7, 2, 12)
+ box('steel', 0, 1, -3.5, 6, 1, 11)
  box('stamp', 0, 2, -3.5, 5, 1, 10)
 }
 {

@@ -1,6 +1,14 @@
 # Minecraft Bedrock modeling and textures
 
-Browse eight themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+Browse nine themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+
+### [Create Workshop](create_workshop/)
+
+![Create Workshop](create_workshop/previews/create_workshop.png)
+
+[Mechanical Press](create_workshop/mechanical_press/) · [Download](create_workshop/mechanical_press/mechanical_press.mcaddon) · Feed iron ingots into a geared press to make sheets.
+
+### Themed collections
 
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|

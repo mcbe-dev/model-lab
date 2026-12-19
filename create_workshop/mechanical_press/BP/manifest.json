@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Workshop Press BP",
+    "description": "Hand-fed iron sheet press",
+    "uuid": "1fad69ed-6c5e-5946-aa04-9b6394962b32",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8496a4d3-1873-534c-98ac-791504226fe4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e7c17178-7fdc-5bbe-8c49-fab5357a9838",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

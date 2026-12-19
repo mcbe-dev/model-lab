@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Workshop Press RP",
+    "description": "Hand-fed iron sheet press",
+    "uuid": "e7c17178-7fdc-5bbe-8c49-fab5357a9838",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4e4b278a-6b8a-559e-81f1-1cb7e6c582c3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

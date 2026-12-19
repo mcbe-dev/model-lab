@@ -3,8 +3,12 @@ import {spells} from './spells.mjs'
 import {rotors} from './rotor.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {lengths,summaries} from './death.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
+function deathNotes(){
+ return ['| Entity | Death | Length |','| --- | --- | --- |',...products.map(p=>'| ['+p.title+']('+p.id+'/) | '+summaries[p.id]+' | '+lengths[p.id]+' s |')].join('\n')
+}
 fs.writeFileSync('README.md',`# Meridian Vault
 
 ![The eleven custodians beneath the brass meridian arch](previews/meridian_vault.png)
@@ -24,6 +28,14 @@ Import the combined add-on and enable its behavior and resource packs together. 
 \`\`\`text
 ${products.map(p=>'/summon modelling:'+p.id+' ~ ~ ~').join('\n')}
 \`\`\`
+
+Every custodian accepts the \`modelling:death\` event. It plays the full death clip, stops any spell in progress and then removes the entity. A death from damage starts the same clip, but Bedrock removes the body after about one second.
+
+\`\`\`text
+/event entity @e[type=modelling:zenith_keeper,c=1] modelling:death
+\`\`\`
+
+${deathNotes()}
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
@@ -61,7 +73,7 @@ ${img('3d')}
 
 Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This rig has ${bones.length} bones and ${bones.flatMap(b=>b.cubes).length} cubes.
 
-${rotors[id]?`The **${rotors[id].bone}** turns continuously around the ${rotors[id].axis===2?'Z':'Y'} axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+${rotors[id]?`The **${rotors[id].bone}** turns continuously around the ${rotors[id].axis===2?'Z':'Y'} axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 `:''}${spells[id]?`## Attacks
 

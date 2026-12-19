@@ -17,6 +17,7 @@
         "walk": "animation.modelling.equinox_ray.walk",
         "bank": "animation.modelling.equinox_ray.bank",
         "hit": "animation.modelling.equinox_ray.hit",
+        "death": "animation.modelling.equinox_ray.death",
         "state": "controller.animation.modelling.equinox_ray"
       },
       "scripts": {

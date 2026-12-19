@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:vellum_hare ~ ~ ~`. This rig has 7 
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 7.55 s
+### All animations · 9.7 s
 
 ![vellum_hare full animation reel](previews/vellum_hare-all.gif)
 
-idle → walk ×3 → present → hit
+idle → walk ×3 → present → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Present](previews/vellum_hare-present.gif) · 1.6 s · hold | [Hit](previews/vellum_hare-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![vellum_hare present](previews/vellum_hare-present.gif) | ![vellum_hare hit](previews/vellum_hare-hit.gif) |
+
+[Death](previews/vellum_hare-death.gif) · 2 s · hold
+
+![vellum_hare death](previews/vellum_hare-death.gif)
 
 <!-- clips:end -->
 

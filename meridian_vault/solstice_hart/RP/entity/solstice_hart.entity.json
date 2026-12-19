@@ -17,6 +17,7 @@
         "walk": "animation.modelling.solstice_hart.walk",
         "bow": "animation.modelling.solstice_hart.bow",
         "hit": "animation.modelling.solstice_hart.hit",
+        "death": "animation.modelling.solstice_hart.death",
         "state": "controller.animation.modelling.solstice_hart"
       },
       "scripts": {

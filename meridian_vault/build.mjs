@@ -1,5 +1,6 @@
 import {arm,scripts} from './combat.mjs'
 import {drive} from './rotor.mjs'
+import {expire} from './death.mjs'
 import {fireAtlas,installFire} from './fire.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -104,7 +105,9 @@ for(const p of products){
  const client=files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description
  const states=files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states
  arm({id,bones,elements,groups,uuid,files,client,states,clips,animations})
+ expire({id,files,states,clips})
  drive(id,clips,states,client.scripts)
+ if(id==='vigil_cantor')states.death.on_entry.push('v.dying_at = q.life_time;')
  write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:id!=='vigil_cantor'},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
  Object.assign(all,files)
  bundle(id,title,files,[p])

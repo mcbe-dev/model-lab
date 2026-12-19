@@ -8,7 +8,7 @@ A choir of blue flames keeps time in the unlit stacks. The cantor swings two cen
 
 Enable both packs and run `/summon modelling:vigil_cantor ~ ~ ~`. This rig has 6 bones and 49 cubes.
 
-The **crown** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+The **crown** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 ## Attacks
 
@@ -39,13 +39,13 @@ The previews below play at 20 fps. Each charge stretches to match its attack win
 
 <!-- clips:start -->
 
-## Animation gallery · 7 clips
+## Animation gallery · 8 clips
 
-### All animations · 26.1 s
+### All animations · 28.65 s
 
 ![vigil_cantor full animation reel](previews/vigil_cantor-all.gif)
 
-idle → walk → chime → echo → stasis → cross → hit
+idle → walk → chime → echo → stasis → cross → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -65,9 +65,9 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vigil_cantor stasis](previews/vigil_cantor-stasis.gif) | ![vigil_cantor cross](previews/vigil_cantor-cross.gif) |
 
-[Hit](previews/vigil_cantor-hit.gif) · 0.4 s · hold
-
-![vigil_cantor hit](previews/vigil_cantor-hit.gif)
+| [Hit](previews/vigil_cantor-hit.gif) · 0.4 s · hold | [Death](previews/vigil_cantor-death.gif) · 2.4 s · hold |
+|:---:|:---:|
+| ![vigil_cantor hit](previews/vigil_cantor-hit.gif) | ![vigil_cantor death](previews/vigil_cantor-death.gif) |
 
 <!-- clips:end -->
 

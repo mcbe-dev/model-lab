@@ -17,6 +17,7 @@
         "walk": "animation.modelling.brass_carillon.walk",
         "toll": "animation.modelling.brass_carillon.toll",
         "hit": "animation.modelling.brass_carillon.hit",
+        "death": "animation.modelling.brass_carillon.death",
         "state": "controller.animation.modelling.brass_carillon"
       },
       "scripts": {

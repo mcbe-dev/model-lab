@@ -4,6 +4,8 @@ import {spells,shapes,inside,emitSpell} from './spells.js'
 const property='modelling:cast'
 const eligible=p=>p.isValid&&[GameMode.Survival,GameMode.Adventure].includes(p.getGameMode())&&alive(p)
 const alive=e=>e.getComponent('minecraft:health')?.currentValue>0
+// The death event plays the full clip before removal. A dying caster never starts or resumes.
+const standing=mob=>alive(mob)&&!mob.getProperty('modelling:dying')
 function visible(dim,from,to){
  const delta={x:to.x-from.x,y:to.y-from.y,z:to.z-from.z}
  const range=Math.hypot(delta.x,delta.y,delta.z)
@@ -65,7 +67,7 @@ export function start(ids){
  const active=new Map(),history=new Map()
  function finish(key,cast){
   active.delete(key)
-  if(cast.mob.isValid){
+  if(cast.mob.isValid&&!cast.mob.getProperty('modelling:dying')){
    cast.mob.setProperty(property,0)
    cast.mob.triggerEvent('modelling:resume')
   }
@@ -74,7 +76,7 @@ export function start(ids){
   const now=system.currentTick,peaceful=world.getDifficulty()===Difficulty.Peaceful
   for(const [key,cast] of active){
    try{
-    if(peaceful||!cast.mob.isValid||!alive(cast.mob)||cast.mob.dimension.id!==cast.dim.id||advance(cast)){
+    if(peaceful||!cast.mob.isValid||!standing(cast.mob)||cast.mob.dimension.id!==cast.dim.id||advance(cast)){
      finish(key,cast)
      history.set(key,{index:cast.index,ready:now+40})
     }
@@ -90,7 +92,7 @@ export function start(ids){
    for(const id of ids){
     for(const mob of player.dimension.getEntities({type:'modelling:'+id,location:player.location,maxDistance:24})){
      const key=mob.id
-     if(active.has(key)||seen.has(key)||!alive(mob))continue
+     if(active.has(key)||seen.has(key)||!standing(mob))continue
      seen.add(key)
      if(mob.getProperty(property)!==0)finish(key,{mob})
      const last=history.get(key)

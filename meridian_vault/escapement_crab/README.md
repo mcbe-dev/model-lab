@@ -8,17 +8,17 @@ A six-legged mechanic tests worn gear teeth with two hinged pincers.
 
 Enable both packs and run `/summon modelling:escapement_crab ~ ~ ~`. This rig has 12 bones and 44 cubes.
 
-The **gear** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+The **gear** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 18.35 s
+### All animations · 20.5 s
 
 ![escapement_crab full animation reel](previews/escapement_crab-all.gif)
 
-idle → walk → pinch → hit
+idle → walk → pinch → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,6 +33,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Pinch](previews/escapement_crab-pinch.gif) · 1.6 s · hold | [Hit](previews/escapement_crab-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![escapement_crab pinch](previews/escapement_crab-pinch.gif) | ![escapement_crab hit](previews/escapement_crab-hit.gif) |
+
+[Death](previews/escapement_crab-death.gif) · 2 s · hold
+
+![escapement_crab death](previews/escapement_crab-death.gif)
 
 <!-- clips:end -->
 

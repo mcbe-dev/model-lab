@@ -27,8 +27,13 @@
 | [Firewood Stack](firewood_stack/) | ![Firewood Stack](firewood_stack/previews/firewood_stack-3d.png) | ![Firewood Stack](firewood_stack/previews/firewood_stack-3d.png) |
 | [Map Table](map_table/) | ![Map Table](map_table/previews/map_table-3d.png) | ![Map Table](map_table/previews/map_table-3d.png) |
 | [Camp Stove](camp_stove/) | ![Camp Stove](camp_stove/previews/camp_stove-3d.png) | ![Camp Stove](camp_stove/previews/camp_stove-3d.png) |
+| [Aurora Shard](aurora_shard/) | ![Aurora Shard](aurora_shard/previews/aurora_shard-3d.png) | ![Aurora Shard](aurora_shard/previews/aurora_shard-3d.png) |
+| [Mammoth Wool](mammoth_wool/) | ![Mammoth Wool](mammoth_wool/previews/mammoth_wool-3d.png) | ![Mammoth Wool](mammoth_wool/previews/mammoth_wool-3d.png) |
+| [Camp Cocoa](camp_cocoa/) | ![Camp Cocoa](camp_cocoa/previews/camp_cocoa-3d.png) | ![Camp Cocoa](camp_cocoa/previews/camp_cocoa-3d.png) |
+| [Glacier Compass](glacier_compass/) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) |
+| [Ice Axe](ice_axe/) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) |
 
-[Download all twenty-three members and five items](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all twenty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -89,17 +94,9 @@ Lay [Trail Ice](trail_ice/) for the camp floor and line its rim with [Glacier Ic
 
 Wall the camp with [Snow Bricks](snow_bricks/) and floor the tents with [Sled Planks](sled_planks/). Put a [Camp Stove](camp_stove/) inside with a [Firewood Stack](firewood_stack/) beside it, and plan the next leg at the [Map Table](map_table/).
 
-## Items
+## Carrying the items
 
-The caravan also carries five plain inventory items. They use vanilla item components only.
-
-| Item | Icon | Use |
-| --- | :---: | --- |
-| [Aurora Shard](aurora_shard/) | ![Aurora Shard icon](aurora_shard/previews/aurora_shard-icon.png) | Aurora Shard is a crafting material that shimmers in the inventory. It stacks to 64. |
-| [Mammoth Wool](mammoth_wool/) | ![Mammoth Wool icon](mammoth_wool/previews/mammoth_wool-icon.png) | Mammoth Wool is a crafting material. It stacks to 64. |
-| [Camp Cocoa](camp_cocoa/) | ![Camp Cocoa icon](camp_cocoa/previews/camp_cocoa-icon.png) | Camp Cocoa is a drink that restores 4 hunger and can be drunk at any time. It stacks to 16. |
-| [Glacier Compass](glacier_compass/) | ![Glacier Compass icon](glacier_compass/previews/glacier_compass-icon.png) | Glacier Compass is a trinket that does not stack. |
-| [Ice Axe](ice_axe/) | ![Ice Axe icon](ice_axe/previews/ice_axe-icon.png) | Ice Axe is a hand-held tool that does not stack. |
+The caravan also carries five held items: [Aurora Shard](aurora_shard/), [Mammoth Wool](mammoth_wool/), [Camp Cocoa](camp_cocoa/), [Glacier Compass](glacier_compass/) and [Ice Axe](ice_axe/). Each one keeps a 16 px inventory icon and shows a small 3D model in the hand. An attachable binds the model to the hand slot and poses it separately for first and third person. The items use vanilla components only. Camp Cocoa is a drink, and the shard has an enchantment glint.
 
 ## Source and checks
 

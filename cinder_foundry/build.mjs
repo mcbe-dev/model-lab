@@ -5,6 +5,7 @@ import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
+import {items, icon, enlarge} from './items.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
@@ -22,8 +23,12 @@ function write(file, bytes) {
 function bundle(id, title, files, members) {
  const names = members.flatMap(p => p.mob
   ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
-  : ['tile.modelling:' + p.id + '.name=' + p.title])
- const blocks = members.filter(p => !p.mob)
+  : p.item ? ['item.modelling:' + p.id + '.name=' + p.title] : ['tile.modelling:' + p.id + '.name=' + p.title])
+ const blocks = members.filter(p => !p.mob && !p.item), loose = members.filter(p => p.item)
+ if (loose.length) files['RP/textures/item_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.items',
+  texture_data: Object.fromEntries(loose.map(p => ['modelling_' + p.id, {textures: 'textures/items/' + p.id}]))
+ }
  if (blocks.length) files['RP/textures/terrain_texture.json'] = {
   resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
   texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
@@ -237,4 +242,16 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-bundle(collection, collectionTitle, combined, products)
+for (const p of items) {
+ const {id, category, components} = p, files = {}, image = icon(id)
+ files['BP/items/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:item': {
+  description: {identifier: 'modelling:' + id, menu_category: {category}},
+  components: {'minecraft:icon': 'modelling_' + id, 'minecraft:display_name': {value: 'item.modelling:' + id + '.name'}, ...components}
+ }}
+ files['RP/textures/items/' + id + '.png'] = PNG.sync.write(image)
+ write(id + '/previews/' + id + '-icon.png', PNG.sync.write(enlarge(image, 16)))
+ Object.assign(combined, files)
+ bundle(id, p.title, files, [p])
+ console.log(id, '16x16 item icon')
+}
+bundle(collection, collectionTitle, combined, [...products, ...items])

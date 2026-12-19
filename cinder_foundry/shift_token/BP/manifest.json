@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Shift Token BP",
+    "description": "Cinder Foundry • Shift Token",
+    "uuid": "e216ed23-9672-4116-82cc-3bd551b337c8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "94f5fb5d-37da-4847-8aaa-a89a1ce67daa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2cdd36b4-02d9-41e8-8785-d08f3c885781",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

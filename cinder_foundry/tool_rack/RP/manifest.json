@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tool Rack RP",
+    "description": "Cinder Foundry • Tool Rack",
+    "uuid": "0175dbff-2686-4cc8-8597-d1377d0e1257",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "91fbe09c-498f-4499-8eeb-59e405b59e9e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

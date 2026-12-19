@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Forge Hammer BP",
+    "description": "Cinder Foundry • Forge Hammer",
+    "uuid": "0f2c9120-2be5-4066-8bf8-cb08d2cb7b93",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9160f60c-5b3f-487e-8534-7a48c0742037",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d4ff06bb-151e-4080-87fa-bcda3784db4e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

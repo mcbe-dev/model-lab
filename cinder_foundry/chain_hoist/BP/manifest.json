@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chain Hoist BP",
+    "description": "Cinder Foundry • Chain Hoist",
+    "uuid": "05da0448-a565-4e00-81f1-c28b3b2c0e13",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a8a57214-d98e-4df1-81b0-48c09dec1ed2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b50e6eea-08fc-48b2-8f5a-839c201cdc37",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

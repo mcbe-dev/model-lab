@@ -83,4 +83,60 @@ export function addBlocks(products) {
  block('hazard_plate', {story: 'A riveted iron block with a painted warning. It marks the edge of every hot floor.'}).box('warning', 0, 8, 0, 16, 16, 16)
  block('grate_plate', {story: 'An iron block with a slotted window. The fire under the foundry floor shows through it.', light: 9}).box('hearth', 0, 8, 0, 16, 16, 16)
  block('forge_brick', {story: 'Red firebrick laid in short courses. It holds the heat of the last pour until morning.'}).box('brick', 0, 8, 0, 16, 16, 16)
+ block('tread_plate', {story: 'A riveted checker plate from the casting floor. Lay it edge to edge and the lozenges line up across the seams.'}).box('tread', 0, 8, 0, 16, 16, 16)
+ block('soot_stone', {story: 'Grey ashlar from the old furnace hall. Every stone wears its own stain from a century of smoke.'}).box('ashlar', 0, 8, 0, 16, 16, 16)
+ {
+  const {box} = block('tool_rack', {
+   story: 'A plank board on an iron frame holds the tongs, a hammer and a pouring ladle. Each tool hangs on its own steel hook.',
+   solid: {origin: [-8, 0, 3], size: [16, 16, 5]}
+  })
+  box('plank', 0, 8, 6.5, 12, 14, 2)
+  for (const s of sides) box('iron', s * 7, 8, 6.5, 2, 16, 3)
+  for (const y of [1, 15]) box('iron', 0, y, 6.5, 12, 2, 3)
+  box('steel', 0, 12.5, 4.5, 12, 1, 1)
+  for (const x of [-4, 0, 4]) box('steel', x, 12, 5, 1, 2, 1)
+  // Tongs: two jaws pinned by a rivet.
+  for (const x of [-4.7, -3.3]) box('slate', x, 7, 4.5, 1, 9, 1)
+  box('steel', -4, 9.5, 4, 3, 2, 1)
+  // Hammer hangs by its head.
+  box('slate', 0, 10.5, 4.5, 5, 2, 2)
+  box('plank', 0, 6, 4.5, 1, 7, 1)
+  // Ladle: an iron handle and a copper bowl.
+  box('iron', 4, 8.5, 4.5, 1, 7, 1)
+  box('copper', 4, 4, 4, 4, 3, 3)
+ }
+ {
+  const {box} = block('coal_bunker', {
+   story: 'A riveted iron bin heaped with coal. A few lumps still glow, and the stoking shovel stays where the last shift left it.',
+   light: 4, solid: {origin: [-8, 0, -8], size: [16, 12, 16]}
+  })
+  box('bolted', 0, 4.5, -7, 14, 9, 2)
+  box('bolted', 0, 6, 7, 14, 12, 2)
+  for (const s of sides) box('bolted', s * 7, 5.5, 0, 2, 11, 12)
+  for (const x of sides) for (const z of sides) box('steel', x * 7, 6, z * 7, 2, 12, 2)
+  box('guard', 0, 8.5, -7, 16, 2, 2)
+  box('coal', 0, 7.5, 0, 12, 5, 12)
+  box('coal', 0.5, 10.5, 1, 9, 2, 8)
+  box('coal', 1, 12, 2, 5, 1, 4)
+  // The shovel leans on the back wall.
+  box('plank', 3, 12, 3.5, 1, 9, 1, {pitch: 22.5})
+  box('steel', 3, 5.5, 3.5, 4, 4, 1, {pitch: 22.5, pivot: [3, 12, 3.5]})
+ }
+ {
+  const {box} = block('chain_hoist', {
+   story: 'An iron beam with a red pulley block and a hand chain. The hook still swings a little after every pour.',
+   solid: {origin: [-8, 9, -3], size: [16, 7, 6]}, pick: {origin: [-8, 0, -3], size: [16, 16, 6]}
+  })
+  box('iron', 0, 15, 0, 16, 2, 6)
+  box('iron', 0, 12.5, 0, 16, 3, 2)
+  box('iron', 0, 10.5, 0, 16, 2, 6)
+  box('steel', 0, 8.5, 0, 2, 2, 2)
+  box('guard', 0, 6, 0, 5, 3, 4)
+  for (let i = 0; i < 2; i++) box('slate', 0, 3.5 - i * 1.8, 0, i % 2 ? 2 : 1, 2, i % 2 ? 1 : 2)
+  box('steel', 0, 1.5, 0, 1, 2, 1)
+  box('steel', 1, 0.5, 0, 3, 1, 1)
+  box('steel', 2, 1.5, 0, 1, 1, 1)
+  // The slack hand chain hangs beside the block.
+  for (let i = 0; i < 3; i++) box('slate', 3, 5 - i * 1.8, -1, 1, 2, 1)
+ }
 }

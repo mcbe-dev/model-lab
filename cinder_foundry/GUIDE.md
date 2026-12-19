@@ -1,6 +1,6 @@
 # Cinder Foundry art and animation guide
 
-Use this guide for new members of the foundry. The [gallery](README.md) shows the ten creatures and nine blocks that set the style.
+Use this guide for new members of the foundry. The [gallery](README.md) shows the ten creatures, fourteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -57,7 +57,7 @@ The build also writes six cooling textures for each creature. The render control
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw item icons as 16x16 letter grids on the palette ramps. The build traces the 1 px iron outline. Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the face at icon size. Step through each clip at its widest pose and confirm that the last death frame is dark.

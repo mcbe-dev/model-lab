@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Coal BP",
+    "description": "Cinder Foundry • Ember Coal",
+    "uuid": "323834bc-6dee-4485-8841-b213c082d505",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "33a2890e-44e4-46bb-848f-7b9ea9be3698",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d93111dc-2006-4757-8107-d364f4ad9de8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

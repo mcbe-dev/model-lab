@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Shift Token RP",
+    "description": "Cinder Foundry • Shift Token",
+    "uuid": "2cdd36b4-02d9-41e8-8785-d08f3c885781",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d7238046-d563-49d7-8e81-a16733e3afa2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "chain_hoist",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_chain_hoist": {
+      "textures": "textures/blocks/chain_hoist"
+    }
+  }
+}

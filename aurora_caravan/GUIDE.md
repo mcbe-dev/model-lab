@@ -41,7 +41,7 @@ Model each item in [items.mjs](items.mjs) with the same kit and paint styles as 
 
 Draw item icons as 16 by 16 character sketches of the model in [items.mjs](items.mjs). Each letter names a step of one of these ramps, and the builder adds the outline around every painted pixel except steam. The outline is a dark tone of the material it borders, so ice and brass keep their own hue at the edge.
 
-Build full-cube blocks such as Snow Bricks and Sled Planks from patterns that repeat every 16 pixels, so neighboring blocks join without seams. Paint side patterns from `around` in [paint.mjs](paint.mjs), the distance along the four side faces, so snow drips, streaks and cracks continue around corners. Ice uses broad 4 by 3 texel patches, and a crack starts at an edge and stops after a few rows. Replace checkerboard dithering with flat tones, 2 texel twists or one hard diagonal change.
+Build full-cube blocks such as Snow Bricks and Sled Planks from patterns that repeat every 16 pixels, so neighboring blocks join without seams. The Glacier Fissure rift crosses the top face and continues down the front and back faces without a break. Replace checkerboard dithering with flat tones, 2 texel twists or one hard diagonal change.
 
 ## Emission
 

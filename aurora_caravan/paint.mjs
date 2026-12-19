@@ -34,17 +34,8 @@ function cluster({x, y, W, H, side}, seed = 0) {
  return noise(Math.floor((x + row % 2) / 2), row, W * .37 + H * .19 + side + seed)
 }
 const border = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
-// Distance along the four side faces of a box UV strip, so patterns carry around corners.
-const around = ({x, side, size: [w, , d]}) => [0, d, d + w, 2 * d + w][side] + x
 // Broad low-contrast patches, 4 texels wide and 3 high, for stone and ice.
 const patch = (u, y, seed) => noise(Math.floor(u / 4), Math.floor((y + (Math.floor(u / 4) % 2) * 2) / 3), seed)
-// A crack that wanders down from the top edge of a face, then stops.
-function crack(u, y, seed, length) {
- if (y >= length) return false
- let at = 1 + Math.floor(noise(seed, 1) * 12)
- for (let i = 1; i <= y; i++) at += noise(seed, i + 3) > .6 ? 1 : noise(seed, i + 3) < .25 ? -1 : 0
- return u === at
-}
 // The fissure path, one column per row, from the back edge of the top face
 // down the front face. Row 16 is the first row of the front face.
 const rift = Array.from({length: 48}, (_, i) => i).reduce((path, i) => {
@@ -326,28 +317,17 @@ const styles = {
  },
  glacier(f) {
   const {x, y, side} = f
-  if (side === 4) return tone('snow', 3 + (patch(x, y, 31) > .55 ? 1 : 0))
-  if (side === 5) return tone('glacier', 1 + (patch(x, y, 33) > .6 ? 1 : 0))
-  const u = around(f), drip = 2 + Math.floor(noise(Math.floor(u / 3), 0, 4) * 3)
-  if (y < drip) return tone('snow', y === drip - 1 ? 2 : 3 + (patch(u, y, 35) > .6 ? 1 : 0))
-  if (y === drip) return tone('glacier', 1)
-  if (side % 3 === 0 && crack(x, y - drip, side * 7 + 40, 5)) return tone('glacier', 0)
-  const n = patch(u, y, 37)
-  return tone('glacier', 2 + (n > .72 ? 1 : n < .22 ? -1 : 0) - (y > 13 ? 1 : 0))
+  if (side === 4) return tone('snow', 3 + (cluster(f) > .5 ? 1 : 0) - (cluster(f, 3) > .86 ? 1 : 0))
+  const drip = 3 + Math.floor(noise(Math.floor(x / 3), 0, 4) * 3)
+  if (side < 4 && y < drip) return tone('snow', y === drip - 1 ? 1 : 3 + (cluster(f) > .6 ? 1 : 0))
+  const n = cluster(f, 6)
+  return tone('glacier', 2 + (n > .7 ? 1 : n < .3 ? -1 : 0) - (y > 12 ? 1 : 0))
  },
  polished(f) {
-  const {x, y, W, H, side} = f
-  if (side === 4) {
-   const corners = [[0, 0, 4], [W - 1, 0, 2], [0, H - 1, 3], [W - 1, H - 1, 5]]
-   const drift = Math.min(...corners.map(([cx, cy, r]) => Math.abs(x - cx) + Math.abs(y - cy) - r))
-   if (drift < 0) return tone('snow', drift < -2 ? 3 : 2)
-   if (drift === 0) return tone('glacier', 4)
-   const streak = (x - y + 32) % 7 === 0 && noise(Math.floor((x + y) / 5), 1, 9) > .35
-   return tone('glacier', 3 + (streak ? 1 : 0) - (patch(x, y, 41) < .25 ? 1 : 0))
-  }
-  if (side === 5) return tone('glacier', 1 + (patch(x, y, 45) > .6 ? 1 : 0))
-  const u = around(f), streak = (u + y * 2) % 13 < 2 && noise(Math.floor((u + y) / 6), 5) > .4
-  return tone('glacier', 2 + (streak ? 1 : 0) - (patch(u, y, 43) < .25 ? 1 : 0) - (y > 12 ? 1 : 0))
+  const {x, y, side} = f, drift = noise(Math.floor(x / 4), Math.floor(y / 4), side + 2) * .7 + noise(Math.floor(x / 2), Math.floor(y / 2), side + 8) * .3
+  if (side === 4 && drift > .72) return tone('snow', 2 + (noise(x, y) > .5 ? 1 : 0))
+  const streak = (x + y * 2 + side * 5) % 13 < 2 && noise(Math.floor((x + y) / 6), side) > .4
+  return tone('glacier', (side === 4 ? 3 : 2) + (streak ? 1 : 0) - (cluster(f, 5) < .3 ? 1 : 0) - (side < 4 && y > 12 ? 1 : 0))
  },
  fissure(f) {
   const {x, y, W, side} = f

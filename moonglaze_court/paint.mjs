@@ -248,8 +248,9 @@ function cap({x, y, W, H, side}) {
 }
 Object.assign(styles, {tile, paving, barrel, trough, cap})
 
-// Block faces after STYLE.md: a light frame, a dark inner line, a calm two-tone field split
-// on one hard diagonal and a symbol with a one-texel drop shadow to the lower right.
+// Block faces after STYLE.md: a light frame, a dark inner line and an emblem with a
+// one-texel drop shadow to the lower right. The glaze field keeps its clustered texture
+// and only leans one step lighter above a diagonal.
 function frieze(f) {
  const {x, y, W, H} = f
  const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
@@ -258,17 +259,10 @@ function frieze(f) {
  const height = motif(x, y, W, H, 2)
  if (height) return porcelain(height)
  if (motif(x - 1, y - 1, W, H, 2)) return ramps.cobalt[0]
- return ramps.cobalt[x + y < W - 1 ? 3 : 2]
+ const n = cluster(x, y, W, H, 6)
+ return ramps.cobalt[clamp((x + y < W - 1 ? 3 : 2) + (n > .72 ? 1 : n < .25 ? -1 : 0), 4)]
 }
-// Column flutes: one dark groove and one shaded step per four texels, so the drum reads
-// as carved from a distance without striping every column of the face.
-function fluting(f) {
- if (f.side > 3) return stone(f)
- const n = cluster(f.x, f.y, f.W, f.H, 3)
- const tone = [6, 6, 5, 3][f.x % 4] + (n > .86 && f.x % 4 < 2 ? 1 : 0)
- return ramps.marble[clamp(tone, 7)]
-}
-Object.assign(styles, {frieze, fluting})
+Object.assign(styles, {frieze})
 
 // Held items: gold fittings, baked crust, tea and a glaze-loaded brush.
 Object.assign(styles, {

@@ -77,9 +77,9 @@ export function addBlocks(products) {
    story: 'A grooved column drum with a blue glass vine. Stack as many as the hall needs.',
    light: 0, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}
   })
-  box('fluting', 0, 8, 0, 12, 16, 8)
-  box('fluting', 0, 8, 0, 8, 16, 12)
-  box('fluting', 0, 8, 0, 10, 16, 10)
+  box('flute', 0, 8, 0, 12, 16, 8)
+  box('flute', 0, 8, 0, 8, 16, 12)
+  box('flute', 0, 8, 0, 10, 16, 10)
   vine(box, -6.5, 1)
   vine(box, 6.5, -1)
  }
@@ -89,13 +89,13 @@ export function addBlocks(products) {
    light: 0, solid: {origin: [-7, 0, -7], size: [14, 13, 14]}
   })
   // The neck repeats the shaft profile so a capital seats on a drum without a step.
-  box('fluting', 0, 2, 0, 12, 4, 8)
-  box('fluting', 0, 2, 0, 8, 4, 12)
-  box('fluting', 0, 2, 0, 10, 4, 10)
-  box('cuff', 0, 5, 0, 13, 2, 13)
-  box('step', 0, 7, 0, 14, 2, 14)
+  box('flute', 0, 2, 0, 12, 4, 8)
+  box('flute', 0, 2, 0, 8, 4, 12)
+  box('flute', 0, 2, 0, 10, 4, 10)
+  box('cuff', 0, 5, 0, 13, 3, 13)
+  box('marble', 0, 7.5, 0, 14, 2, 14)
   // Three volutes hold the slab. The fourth fell with the broken front corner.
-  for (const [x, z] of [[-1, -1], [-1, 1], [1, 1]]) box('cap', x * 6.5, 7, z * 6.5, 3, 3, 3)
+  for (const [x, z] of [[-1, -1], [-1, 1], [1, 1]]) box('ivory', x * 6.5, 7, z * 6.5, 3, 3, 3)
   // The abacus slab with its front-right corner split away in two steps.
   box('marble', 0, 10, 3, 16, 4, 10)
   box('marble', -3, 10, -5, 10, 4, 6)

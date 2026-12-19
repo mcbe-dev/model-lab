@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Royal Regalia Chest RP",
+    "description": "Treasure Trove • Royal Regalia Chest",
+    "uuid": "235ddea8-e64f-441c-8798-18a9d9479842",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e819efc0-2774-454a-8400-015888e6180b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:tidelock_coffer_key",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_tidelock_coffer_key",
+      "minecraft:display_name": {
+        "value": "item.modelling:tidelock_coffer_key.name"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

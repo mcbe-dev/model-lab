@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Astral Reliquary RP",
+    "description": "Treasure Trove • Astral Reliquary",
+    "uuid": "c56abcc1-6d53-4cea-8d63-61f18ea58123",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e49b041f-c3cb-4831-8417-2eb60c2477c7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

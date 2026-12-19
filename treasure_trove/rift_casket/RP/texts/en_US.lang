@@ -1,0 +1,4 @@
+entity.modelling:rift_casket.name=Rift Casket
+item.spawn_egg.entity.modelling:rift_casket.name=Spawn Rift Casket
+item.modelling:rift_casket_key.name=Rift Key
+action.interact.modelling.unlock_chest=Unlock

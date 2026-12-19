@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Forge Strongbox BP",
+    "description": "Treasure Trove • Forge Strongbox",
+    "uuid": "c1a57e41-0b23-4412-8117-099cf9f167e7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3dcfc562-9dca-4ec3-80d6-038c802f4793",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c07c460b-3f7f-4915-8173-69a07dffe44b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+entity.modelling:tidelock_coffer.name=Tidelock Coffer
+item.spawn_egg.entity.modelling:tidelock_coffer.name=Spawn Tidelock Coffer
+item.modelling:tidelock_coffer_key.name=Tidelock Key
+action.interact.modelling.unlock_chest=Unlock

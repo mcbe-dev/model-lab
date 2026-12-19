@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:airmail_strongbox_key",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_airmail_strongbox_key",
+      "minecraft:display_name": {
+        "value": "item.modelling:airmail_strongbox_key.name"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

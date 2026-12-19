@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Lacquer Treasure Box",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_lacquer_treasure_box_key": {
+      "textures": "textures/items/lacquer_treasure_box_key"
+    }
+  }
+}

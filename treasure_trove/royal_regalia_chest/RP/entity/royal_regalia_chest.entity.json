@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:royal_regalia_chest",
+      "geometry": {
+        "default": "geometry.modelling.royal_regalia_chest"
+      },
+      "textures": {
+        "default": "textures/entity/royal_regalia_chest"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.royal_regalia_chest.idle",
+        "unlock": "animation.modelling.royal_regalia_chest.unlock",
+        "open": "animation.modelling.royal_regalia_chest.open",
+        "opened": "animation.modelling.royal_regalia_chest.opened",
+        "close": "animation.modelling.royal_regalia_chest.close",
+        "hit": "animation.modelling.royal_regalia_chest.hit",
+        "state": "controller.animation.modelling.royal_regalia_chest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.royal_regalia_chest"
+      ],
+      "spawn_egg": {
+        "base_color": "#8e1c2c",
+        "overlay_color": "#ff6d84"
+      }
+    }
+  }
+}

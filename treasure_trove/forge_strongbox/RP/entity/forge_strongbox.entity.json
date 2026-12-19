@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:forge_strongbox",
+      "geometry": {
+        "default": "geometry.modelling.forge_strongbox"
+      },
+      "textures": {
+        "default": "textures/entity/forge_strongbox"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.forge_strongbox.idle",
+        "unlock": "animation.modelling.forge_strongbox.unlock",
+        "open": "animation.modelling.forge_strongbox.open",
+        "opened": "animation.modelling.forge_strongbox.opened",
+        "close": "animation.modelling.forge_strongbox.close",
+        "hit": "animation.modelling.forge_strongbox.hit",
+        "state": "controller.animation.modelling.forge_strongbox"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.forge_strongbox"
+      ],
+      "spawn_egg": {
+        "base_color": "#4a3c3a",
+        "overlay_color": "#ff8a2a"
+      }
+    }
+  }
+}

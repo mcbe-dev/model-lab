@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {deaths} from './motion.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 const write=(file,text)=>fs.writeFileSync(file,text.trim()+'\n')
@@ -26,9 +27,10 @@ ${play}
 
 \`\`\`text
 ${products.map(p=>summon(p.id)).join('\n')}
+/event entity @e[type=modelling:keel_turtle,c=1] modelling:death
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, lunge, bell, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow switches the controller to a held death clip, although Minecraft removes a slain mob after about a second. Every creature also accepts the \`modelling:death\` event, which plays the full clip, holds the final pose briefly and then removes the entity. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards and the others slump where they stand. The bite, lunge, bell, mine and treasure animations are visual only.
 
 ## Rebuild and review
 
@@ -61,9 +63,10 @@ ${play}
 
 \`\`\`text
 ${summon(id)}
+/event entity @e[type=modelling:${id},c=1] modelling:death
 \`\`\`
 
-Give this passive rig room on the seabed. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. The \`${action}\` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. The \`${action}\` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. ${deaths[id][1]} A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The \`modelling:death\` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 ${gallery(id)}
 

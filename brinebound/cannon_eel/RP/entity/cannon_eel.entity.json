@@ -17,6 +17,7 @@
         "walk": "animation.modelling.cannon_eel.walk",
         "lunge": "animation.modelling.cannon_eel.lunge",
         "hit": "animation.modelling.cannon_eel.hit",
+        "death": "animation.modelling.cannon_eel.death",
         "state": "controller.animation.modelling.cannon_eel"
       },
       "scripts": {

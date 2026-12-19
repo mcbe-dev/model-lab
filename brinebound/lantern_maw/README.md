@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:lantern_maw ~ ~ ~
+/event entity @e[type=modelling:lantern_maw,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.15 blocks across and 1.55 blocks high. The `bite` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 1.15 blocks across and 1.55 blocks high. The `bite` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gapes the jaw, rolls the fish onto its side and lets the lamp sag by its mouth as it sinks to the seabed. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.75 s
 
 ![lantern_maw full animation reel](previews/lantern_maw-all.gif)
 
-idle → walk ×3 → bite → hit
+idle → walk ×3 → bite → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Bite](previews/lantern_maw-bite.gif) · 1.6 s · hold | [Hit](previews/lantern_maw-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![lantern_maw bite](previews/lantern_maw-bite.gif) | ![lantern_maw hit](previews/lantern_maw-hit.gif) |
+
+[Death](previews/lantern_maw-death.gif) · 2.2 s · hold
+
+![lantern_maw death](previews/lantern_maw-death.gif)
 
 <!-- clips:end -->
 

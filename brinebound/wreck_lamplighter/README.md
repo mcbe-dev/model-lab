@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:wreck_lamplighter ~ ~ ~
+/event entity @e[type=modelling:wreck_lamplighter,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1 blocks across and 2.2 blocks high. The `signal` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 1 blocks across and 2.2 blocks high. The `signal` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip lowers the lamp, buckles the knees and topples the diver backwards onto the air tank. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.95 s
 
 ![wreck_lamplighter full animation reel](previews/wreck_lamplighter-all.gif)
 
-idle → walk ×3 → signal → hit
+idle → walk ×3 → signal → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Signal](previews/wreck_lamplighter-signal.gif) · 1.6 s · hold | [Hit](previews/wreck_lamplighter-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![wreck_lamplighter signal](previews/wreck_lamplighter-signal.gif) | ![wreck_lamplighter hit](previews/wreck_lamplighter-hit.gif) |
+
+[Death](previews/wreck_lamplighter-death.gif) · 2.4 s · hold
+
+![wreck_lamplighter death](previews/wreck_lamplighter-death.gif)
 
 <!-- clips:end -->
 

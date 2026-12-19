@@ -17,6 +17,7 @@
         "walk": "animation.modelling.wreck_lamplighter.walk",
         "signal": "animation.modelling.wreck_lamplighter.signal",
         "hit": "animation.modelling.wreck_lamplighter.hit",
+        "death": "animation.modelling.wreck_lamplighter.death",
         "state": "controller.animation.modelling.wreck_lamplighter"
       },
       "scripts": {

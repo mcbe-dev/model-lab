@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:tide_mine ~ ~ ~
+/event entity @e[type=modelling:tide_mine,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1 blocks across and 1.55 blocks high. The `arm` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 1 blocks across and 1.55 blocks high. The `arm` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip spins the wheel down, retracts the plungers one by one and drops the mine to the seabed with a tilt. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.55 s
 
 ![tide_mine full animation reel](previews/tide_mine-all.gif)
 
-idle → walk ×3 → arm → hit
+idle → walk ×3 → arm → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Arm](previews/tide_mine-arm.gif) · 1.6 s · hold | [Hit](previews/tide_mine-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![tide_mine arm](previews/tide_mine-arm.gif) | ![tide_mine hit](previews/tide_mine-hit.gif) |
+
+[Death](previews/tide_mine-death.gif) · 2 s · hold
+
+![tide_mine death](previews/tide_mine-death.gif)
 
 <!-- clips:end -->
 

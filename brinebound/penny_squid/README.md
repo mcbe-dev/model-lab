@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:penny_squid ~ ~ ~
+/event entity @e[type=modelling:penny_squid,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.66 blocks across and 1.1 blocks high. The `jet` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 0.66 blocks across and 1.1 blocks high. The `jet` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives one last jet before the squid rolls onto its side with the arms curled. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.55 s
 
 ![penny_squid full animation reel](previews/penny_squid-all.gif)
 
-idle → walk ×3 → jet → hit
+idle → walk ×3 → jet → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Jet](previews/penny_squid-jet.gif) · 1.6 s · hold | [Hit](previews/penny_squid-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![penny_squid jet](previews/penny_squid-jet.gif) | ![penny_squid hit](previews/penny_squid-hit.gif) |
+
+[Death](previews/penny_squid-death.gif) · 2 s · hold
+
+![penny_squid death](previews/penny_squid-death.gif)
 
 <!-- clips:end -->
 

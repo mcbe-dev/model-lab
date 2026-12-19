@@ -55,16 +55,27 @@
           {
             "on_interact": {
               "filters": {
-                "test": "bool_property",
-                "subject": "self",
-                "domain": "modelling:open",
-                "value": false
+                "all_of": [
+                  {
+                    "test": "bool_property",
+                    "subject": "self",
+                    "domain": "modelling:open",
+                    "value": false
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "modelling:lacquer_treasure_box_key"
+                  }
+                ]
               },
               "event": "modelling:open",
               "target": "self"
             },
+            "use_item": true,
             "swing": true,
-            "interact_text": "action.interact.modelling.open_chest"
+            "interact_text": "action.interact.modelling.unlock_chest"
           }
         ]
       }

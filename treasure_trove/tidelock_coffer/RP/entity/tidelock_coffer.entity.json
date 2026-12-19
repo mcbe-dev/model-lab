@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.tidelock_coffer.idle",
-        "shake": "animation.modelling.tidelock_coffer.shake",
+        "unlock": "animation.modelling.tidelock_coffer.unlock",
         "open": "animation.modelling.tidelock_coffer.open",
         "opened": "animation.modelling.tidelock_coffer.opened",
         "close": "animation.modelling.tidelock_coffer.close",

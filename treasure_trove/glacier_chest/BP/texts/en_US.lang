@@ -1,3 +1,4 @@
 entity.modelling:glacier_chest.name=Glacier Chest
 item.spawn_egg.entity.modelling:glacier_chest.name=Spawn Glacier Chest
-action.interact.modelling.open_chest=Open
+item.modelling:glacier_chest_key.name=Glacier Key
+action.interact.modelling.unlock_chest=Unlock

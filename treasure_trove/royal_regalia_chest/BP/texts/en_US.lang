@@ -1,3 +1,4 @@
 entity.modelling:royal_regalia_chest.name=Royal Regalia Chest
 item.spawn_egg.entity.modelling:royal_regalia_chest.name=Spawn Royal Regalia Chest
-action.interact.modelling.open_chest=Open
+item.modelling:royal_regalia_chest_key.name=Royal Key
+action.interact.modelling.unlock_chest=Unlock

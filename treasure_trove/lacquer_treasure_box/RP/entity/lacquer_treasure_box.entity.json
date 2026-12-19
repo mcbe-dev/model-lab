@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.lacquer_treasure_box.idle",
-        "shake": "animation.modelling.lacquer_treasure_box.shake",
+        "unlock": "animation.modelling.lacquer_treasure_box.unlock",
         "open": "animation.modelling.lacquer_treasure_box.open",
         "opened": "animation.modelling.lacquer_treasure_box.opened",
         "close": "animation.modelling.lacquer_treasure_box.close",

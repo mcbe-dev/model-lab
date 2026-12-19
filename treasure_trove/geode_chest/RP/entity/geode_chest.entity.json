@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.geode_chest.idle",
-        "shake": "animation.modelling.geode_chest.shake",
+        "unlock": "animation.modelling.geode_chest.unlock",
         "open": "animation.modelling.geode_chest.open",
         "opened": "animation.modelling.geode_chest.opened",
         "close": "animation.modelling.geode_chest.close",

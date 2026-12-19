@@ -29,7 +29,7 @@ function heart(m,x,y,z,s,depth=2){
  for(const t of sides)box(m,x+t*s*.36,y+s*.38,z,s-1,s-1,depth,45)
 }
 function wing(name,s,x,y,z,parent,m='feather',size=1){
- joint(name,[x,y,z],parent,'wing',{side:s})
+ joint(name,[x,y,z],parent,'wing',{side:s,floating:parent==='topper'})
  for(let i=0;i<3;i++){
   const len=Math.round((7-i)*size),ang=s*(18+i*24)
   box(i===2?p.pal.trim:m,x+s*Math.cos((ang)*rad)*len/2,y+Math.sin(ang*s*rad)*len/2+i*.4,z+i*.5,len,2,1,ang)
@@ -348,3 +348,33 @@ const labels={
  emerald_jackpot:['Coin fountain and emeralds','Emerald star']
 }
 for(const p of products)[p.loot,p.top]=labels[p.id]
+
+// Each chest has a matching key. The key bone sits in the lock and stays
+// hidden at scale zero until the unlock clip brings it out.
+const keys={
+ tidelock_coffer:['ring','pearl','Tidelock Key'],astral_reliquary:['star','azure','Astral Key'],
+ rift_casket:['diamond','violet','Rift Key'],lotus_jewel_box:['ring','moon','Lotus Key'],
+ forge_strongbox:['ring','ember','Forge Key'],glacier_chest:['star','aurora','Glacier Key'],
+ lacquer_treasure_box:['diamond','jade','Lacquer Key'],airmail_strongbox:['ring','lemon','Airmail Key'],
+ geode_chest:['diamond','amethyst','Geode Key'],royal_regalia_chest:['crown','ruby','Royal Key'],
+ heartwing_chest:['heart','rose','Heartwing Key'],emerald_jackpot:['star','emerald','Jackpot Key']
+}
+export const keyhole=[0,5.5,-6.5]
+for(p of products){
+ const [bow,stone,name]=keys[p.id],m=p.pal.trim
+ p.key={bow,stone,metal:m,name,id:p.id+'_key'}
+ joint('key',keyhole,'body','key')
+ const [x,y]=keyhole,z=-12
+ box(m,x,y,-7.5,1,1,5)
+ box(m,x,y-1,-5.5,1,1,1)
+ box(m,x,y-1,-7,1,1,1)
+ box(m,x,y,-10.5,2,2,1)
+ if(bow==='heart'){heart(m,x,y+.5,z,4,1);heart(stone,x,y+.6,z-.5,2,1)}
+ else if(bow==='diamond'){box(m,x,y,z,4,4,1,45);box(stone,x,y,z-.5,2,2,1,45)}
+ else if(bow==='star'){for(const a of [0,45])box(m,x,y,z,5,5,1,a);box(stone,x,y,z-.5,3,3,1)}
+ else{
+  for(const t of sides){box(m,x,y+t*2,z,5,1,1);box(m,x+t*2,y,z,1,3,1)}
+  box(stone,x,y,z,3,3,1)
+  if(bow==='crown')for(const t of [-2,0,2])box(m,x+t,y+3,z,1,2,1)
+ }
+}

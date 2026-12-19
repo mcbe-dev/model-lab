@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.royal_regalia_chest.idle",
-        "shake": "animation.modelling.royal_regalia_chest.shake",
+        "unlock": "animation.modelling.royal_regalia_chest.unlock",
         "open": "animation.modelling.royal_regalia_chest.open",
         "opened": "animation.modelling.royal_regalia_chest.opened",
         "close": "animation.modelling.royal_regalia_chest.close",

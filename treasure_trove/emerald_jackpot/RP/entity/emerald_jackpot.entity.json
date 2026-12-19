@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.emerald_jackpot.idle",
-        "shake": "animation.modelling.emerald_jackpot.shake",
+        "unlock": "animation.modelling.emerald_jackpot.unlock",
         "open": "animation.modelling.emerald_jackpot.open",
         "opened": "animation.modelling.emerald_jackpot.opened",
         "close": "animation.modelling.emerald_jackpot.close",

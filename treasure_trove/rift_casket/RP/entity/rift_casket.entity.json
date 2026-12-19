@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.rift_casket.idle",
-        "shake": "animation.modelling.rift_casket.shake",
+        "unlock": "animation.modelling.rift_casket.unlock",
         "open": "animation.modelling.rift_casket.open",
         "opened": "animation.modelling.rift_casket.opened",
         "close": "animation.modelling.rift_casket.close",

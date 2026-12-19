@@ -1,3 +1,4 @@
 entity.modelling:airmail_strongbox.name=Airmail Strongbox
 item.spawn_egg.entity.modelling:airmail_strongbox.name=Spawn Airmail Strongbox
-action.interact.modelling.open_chest=Open
+item.modelling:airmail_strongbox_key.name=Airmail Key
+action.interact.modelling.unlock_chest=Unlock

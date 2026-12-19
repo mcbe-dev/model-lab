@@ -1,3 +1,4 @@
 entity.modelling:lacquer_treasure_box.name=Lacquer Treasure Box
 item.spawn_egg.entity.modelling:lacquer_treasure_box.name=Spawn Lacquer Treasure Box
-action.interact.modelling.open_chest=Open
+item.modelling:lacquer_treasure_box_key.name=Lacquer Key
+action.interact.modelling.unlock_chest=Unlock

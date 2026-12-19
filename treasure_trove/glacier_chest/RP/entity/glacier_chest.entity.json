@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.glacier_chest.idle",
-        "shake": "animation.modelling.glacier_chest.shake",
+        "unlock": "animation.modelling.glacier_chest.unlock",
         "open": "animation.modelling.glacier_chest.open",
         "opened": "animation.modelling.glacier_chest.opened",
         "close": "animation.modelling.glacier_chest.close",

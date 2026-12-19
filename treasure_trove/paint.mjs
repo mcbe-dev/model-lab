@@ -100,3 +100,43 @@ export function emissive(im){
  for(let i=0;i<data.length;i+=4)if(lights.has(data.readUInt32BE(i)))data[i+3]=32
  return PNG.sync.write({...im,data})
 }
+// A 16 × 16 inventory sprite: the bow at lower left and the bit at upper right.
+export function keyIcon({bow,stone,metal}){
+ const im=new PNG({width:16,height:16}),mask=new Map()
+ const put=(x,y,mat,tone)=>{if(x>=0&&y>=0&&x<16&&y<16)mask.set(x+','+y,[mat,tone])}
+ const [cx,cy]=[4.5,11.5]
+ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+  const dx=x-cx,dy=y-cy,r=Math.hypot(dx,dy),d=Math.abs(dx)+Math.abs(dy)
+  let inner=false,outer=false
+  if(bow==='diamond'){outer=d<=4;inner=d<=1.6}
+  else if(bow==='star'){outer=Math.abs(dx)<=1.1&&Math.abs(dy)<=4.3||Math.abs(dy)<=1.1&&Math.abs(dx)<=4.3||r<=2.9;inner=r<1.6}
+  else if(bow==='heart'){
+   const hx=dx/3.4,hy=-(dy+.4)/3.4
+   outer=(hx*hx+hy*hy-1)**3-hx*hx*hy**3<=0;inner=Math.hypot(dx,dy+.4)<1.5
+  }else{outer=r<=3.9;inner=r<=2.1;if(bow==='crown'&&y<cy-3&&y>=cy-5.5&&[2.5,4.5,6.5].some(v=>Math.abs(x+.5-v-1)<.6))outer=true}
+  if(!outer)continue
+  if(inner)put(x,y,stone,dx+dy<-.5?4:dx+dy>.5?1:3)
+  else put(x,y,metal,dx+dy<-2?4:dx+dy>2?1:2+(r>3.2?0:1))
+ }
+ // A two-pixel shaft runs diagonally to the bit.
+ for(let i=0;i<8;i++){
+  const x=7+i,y=8-i
+  put(x,y,metal,3);put(x,y+1,metal,1)
+ }
+ for(const [x,y] of [[11,6],[12,6],[12,7],[13,4],[14,4],[14,5]])put(x,y,metal,1)
+ // Outline every opaque pixel with the darkest metal tone.
+ const outline=new Set()
+ for(const k of mask.keys()){
+  const [x,y]=k.split(',').map(Number)
+  for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(!mask.has((x+a)+','+(y+b)))outline.add((x+a)+','+(y+b))
+ }
+ for(const k of outline){
+  const [x,y]=k.split(',').map(Number)
+  if(x>=0&&y>=0&&x<16&&y<16)im.data.writeUInt32BE(colors.soot[0],4*(y*16+x))
+ }
+ for(const [k,[mat,tone]] of mask){
+  const [x,y]=k.split(',').map(Number)
+  im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,tone))],4*(y*16+x))
+ }
+ return im
+}

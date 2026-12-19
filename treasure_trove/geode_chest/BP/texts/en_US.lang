@@ -1,3 +1,4 @@
 entity.modelling:geode_chest.name=Geode Chest
 item.spawn_egg.entity.modelling:geode_chest.name=Spawn Geode Chest
-action.interact.modelling.open_chest=Open
+item.modelling:geode_chest_key.name=Geode Key
+action.interact.modelling.unlock_chest=Unlock

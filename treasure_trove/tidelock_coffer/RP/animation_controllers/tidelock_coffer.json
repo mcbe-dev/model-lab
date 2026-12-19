@@ -12,16 +12,16 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
-              "shake": "q.property('modelling:open')"
+              "unlock": "q.property('modelling:open')"
             },
             {
               "hit": "q.hurt_time > 0"
             }
           ]
         },
-        "shake": {
+        "unlock": {
           "animations": [
-            "shake"
+            "unlock"
           ],
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
@@ -63,7 +63,7 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
-              "shake": "q.property('modelling:open') && q.all_animations_finished"
+              "unlock": "q.property('modelling:open') && q.all_animations_finished"
             },
             {
               "idle": "q.all_animations_finished"
@@ -76,7 +76,7 @@
           ],
           "transitions": [
             {
-              "shake": "q.property('modelling:open')"
+              "unlock": "q.property('modelling:open')"
             },
             {
               "idle": "q.all_animations_finished && q.hurt_time <= 0"

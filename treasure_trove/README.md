@@ -21,22 +21,22 @@
 
 ## Reward chests
 
-Treasure Trove gathers animated reward chests in one pack. Eight chests borrow the palette and motifs of the other collections and four are original treasure designs. Every chest shares one rig. The lid swings back past its stop, the loot rises out of the dark lining and the topper lifts and spins above it.
+Treasure Trove gathers animated reward chests in one pack. Eight chests borrow the palette and motifs of the other collections and four are original treasure designs. Every chest shares one rig. Each chest has its own key item. The key turns in the lock before the lid swings back past its stop and the loot rises out of the dark lining. The floating topper keeps its own period, phase and delay, so it reacts after the chest instead of moving in step with it.
 
-| Chest | Style | Loot | Topper |
-| --- | --- | --- | --- |
-| [Tidelock Coffer](tidelock_coffer/) | Brinebound | Pearls, coral and coins | Clam that opens on a pearl |
-| [Astral Reliquary](astral_reliquary/) | Meridian Vault | Star gems and scrolls | Orrery with two turning rings |
-| [Rift Casket](rift_casket/) | Void Hollow | Violet crystal burst | Crystal with orbiting shards |
-| [Lotus Jewel Box](lotus_jewel_box/) | Moonglaze Court | Moon pearl and jade | Lotus that blooms |
-| [Forge Strongbox](forge_strongbox/) | Cinder Foundry | Stacked gold ingots | Caged furnace core |
-| [Glacier Chest](glacier_chest/) | Aurora Caravan | Ice crystals and aurora gem | Spinning aurora star |
-| [Lacquer Treasure Box](lacquer_treasure_box/) | Bamboo Teahouse | Jade coins and gold ingots | Knot with a swaying tassel |
-| [Airmail Strongbox](airmail_strongbox/) | Stormpost Quay | Letters and a bottled bolt | Propeller beacon |
-| [Geode Chest](geode_chest/) | Treasure Trove | Amethyst geode | Amethyst gem |
-| [Royal Regalia Chest](royal_regalia_chest/) | Treasure Trove | Rubies and gold coins | Ruby crown |
-| [Heartwing Chest](heartwing_chest/) | Treasure Trove | Candy hearts and gems | Winged heart |
-| [Emerald Jackpot](emerald_jackpot/) | Treasure Trove | Coin fountain and emeralds | Emerald star |
+| Chest | Style | Loot | Topper | Key |
+| --- | --- | --- | --- | :---: |
+| [Tidelock Coffer](tidelock_coffer/) | Brinebound | Pearls, coral and coins | Clam that opens on a pearl | ![Tidelock Key](tidelock_coffer/previews/tidelock_coffer-key.png) |
+| [Astral Reliquary](astral_reliquary/) | Meridian Vault | Star gems and scrolls | Orrery with two turning rings | ![Astral Key](astral_reliquary/previews/astral_reliquary-key.png) |
+| [Rift Casket](rift_casket/) | Void Hollow | Violet crystal burst | Crystal with orbiting shards | ![Rift Key](rift_casket/previews/rift_casket-key.png) |
+| [Lotus Jewel Box](lotus_jewel_box/) | Moonglaze Court | Moon pearl and jade | Lotus that blooms | ![Lotus Key](lotus_jewel_box/previews/lotus_jewel_box-key.png) |
+| [Forge Strongbox](forge_strongbox/) | Cinder Foundry | Stacked gold ingots | Caged furnace core | ![Forge Key](forge_strongbox/previews/forge_strongbox-key.png) |
+| [Glacier Chest](glacier_chest/) | Aurora Caravan | Ice crystals and aurora gem | Spinning aurora star | ![Glacier Key](glacier_chest/previews/glacier_chest-key.png) |
+| [Lacquer Treasure Box](lacquer_treasure_box/) | Bamboo Teahouse | Jade coins and gold ingots | Knot with a swaying tassel | ![Lacquer Key](lacquer_treasure_box/previews/lacquer_treasure_box-key.png) |
+| [Airmail Strongbox](airmail_strongbox/) | Stormpost Quay | Letters and a bottled bolt | Propeller beacon | ![Airmail Key](airmail_strongbox/previews/airmail_strongbox-key.png) |
+| [Geode Chest](geode_chest/) | Treasure Trove | Amethyst geode | Amethyst gem | ![Geode Key](geode_chest/previews/geode_chest-key.png) |
+| [Royal Regalia Chest](royal_regalia_chest/) | Treasure Trove | Rubies and gold coins | Ruby crown | ![Royal Key](royal_regalia_chest/previews/royal_regalia_chest-key.png) |
+| [Heartwing Chest](heartwing_chest/) | Treasure Trove | Candy hearts and gems | Winged heart | ![Heartwing Key](heartwing_chest/previews/heartwing_chest-key.png) |
+| [Emerald Jackpot](emerald_jackpot/) | Treasure Trove | Coin fountain and emeralds | Emerald star | ![Jackpot Key](emerald_jackpot/previews/emerald_jackpot-key.png) |
 
 The [scene](scene.mjs) uses the exported geometry, textures and poses of all twelve chests. The vault walls, floor and coin piles are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
 
@@ -57,9 +57,21 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:royal_regalia_chest ~ ~ ~
 /summon modelling:heartwing_chest ~ ~ ~
 /summon modelling:emerald_jackpot ~ ~ ~
+/give @s modelling:tidelock_coffer_key
+/give @s modelling:astral_reliquary_key
+/give @s modelling:rift_casket_key
+/give @s modelling:lotus_jewel_box_key
+/give @s modelling:forge_strongbox_key
+/give @s modelling:glacier_chest_key
+/give @s modelling:lacquer_treasure_box_key
+/give @s modelling:airmail_strongbox_key
+/give @s modelling:geode_chest_key
+/give @s modelling:royal_regalia_chest_key
+/give @s modelling:heartwing_chest_key
+/give @s modelling:emerald_jackpot_key
 ```
 
-Interact with a closed chest to open it. The behavior pack sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `shake`, `open` and the looping `opened` pose, then `close` when the timer clears the property. Interaction is ignored while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
+Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
 
 ## Rebuild and review
 

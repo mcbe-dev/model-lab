@@ -5,21 +5,24 @@ import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
-import {paint,emissive} from './paint.mjs'
+import {paint,emissive,keyIcon} from './paint.mjs'
 import {animate} from './motion.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='treasure_trove'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
 const uuid=seed=>createHash('sha256').update('modelling.treasure_trove.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
-const open='action.interact.modelling.open_chest=Open'
+const open='action.interact.modelling.unlock_chest=Unlock'
 function bundle(id,title,files,entries){
  const version=[1,0,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+  lang.push('item.modelling:'+p.key.id+'.name='+p.key.name)
  }
  lang.push(open)
+ // One item atlas lists every key in the archive.
+ files['RP/textures/item_texture.json']={resource_pack_name:title,texture_name:'atlas.items',texture_data:Object.fromEntries(entries.map(p=>['modelling_'+p.key.id,{textures:'textures/items/'+p.key.id}]))}
  for(const side of ['BP','RP']){
   const rp=side==='RP'
   files[side+'/manifest.json']={format_version:2,header:{name:title+' '+side,description:'Treasure Trove • '+title,uuid:uuid(id+side),version,min_engine_version:[1,21,90]},modules:[{type:rp?'resources':'data',uuid:uuid(id+side+'module'),version}],...rp?{}:{dependencies:[{uuid:uuid(id+'RP'),version}]}}
@@ -36,7 +39,9 @@ function bundle(id,title,files,entries){
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
- separateFaces(id,bones)
+ // The hidden key is checked on its own so the lock never pushes it around.
+ separateFaces(id,bones.filter(b=>b.name!=='key'))
+ separateFaces(id+' key',bones.filter(b=>b.name==='key'))
  const im=paint(p),groups=new Map()
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
@@ -81,12 +86,12 @@ for(const p of products){
  const done=next=>({[next]:'q.all_animations_finished'})
  // The behavior pack sets modelling:open on interaction and clears it eight seconds later.
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],...blend,transitions:[{shake:opened},{hit:'q.hurt_time > 0'}]},
-  shake:{animations:['shake'],...blend,transitions:[done('open')]},
+  idle:{animations:['idle'],...blend,transitions:[{unlock:opened},{hit:'q.hurt_time > 0'}]},
+  unlock:{animations:['unlock'],...blend,transitions:[done('open')]},
   open:{animations:['open'],blend_transition:.05,blend_via_shortest_path:true,transitions:[done('opened')]},
   opened:{animations:['opened'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{close:'!'+opened}]},
-  close:{animations:['close'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{shake:opened+' && q.all_animations_finished'},done('idle')]},
-  hit:{animations:['hit'],transitions:[{shake:opened},{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  close:{animations:['close'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{unlock:opened+' && q.all_animations_finished'},done('idle')]},
+  hit:{animations:['hit'],transitions:[{unlock:opened},{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
@@ -94,7 +99,11 @@ for(const p of products){
   animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:p.spot}
  }}}
- const flag={test:'bool_property',subject:'self',domain:'modelling:open',value:false}
+ // Only the matching key opens the chest, and the interaction uses it up.
+ const key='modelling:'+p.key.id
+ const flag={all_of:[{test:'bool_property',subject:'self',domain:'modelling:open',value:false},{test:'has_equipment',subject:'other',domain:'hand',value:key}]}
+ files['BP/items/'+p.key.id+'.json']={format_version:'1.21.90','minecraft:item':{description:{identifier:key,menu_category:{category:'items'}},components:{'minecraft:icon':'modelling_'+p.key.id,'minecraft:display_name':{value:'item.'+key+'.name'},'minecraft:max_stack_size':16}}}
+ files['RP/textures/items/'+p.key.id+'.png']=PNG.sync.write(keyIcon(p.key))
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,
    properties:{'modelling:open':{type:'bool',default:false,client_sync:true}}},
@@ -102,7 +111,7 @@ for(const p of products){
   components:{'minecraft:type_family':{family:['modelling_chest','inanimate']},'minecraft:physics':{},'minecraft:persistent':{},
    'minecraft:health':{value:40,max:40},'minecraft:collision_box':p.collision,'minecraft:knockback_resistance':{value:1},
    'minecraft:pushable':{is_pushable:false,is_pushable_by_piston:true},
-   'minecraft:interact':{interactions:[{on_interact:{filters:flag,event:'modelling:open',target:'self'},swing:true,interact_text:'action.interact.modelling.open_chest'}]}},
+   'minecraft:interact':{interactions:[{on_interact:{filters:flag,event:'modelling:open',target:'self'},use_item:true,swing:true,interact_text:'action.interact.modelling.unlock_chest'}]}},
   events:{
    'modelling:open':{set_property:{'modelling:open':true},add:{component_groups:['modelling:opened']}},
    'modelling:close':{set_property:{'modelling:open':false},remove:{component_groups:['modelling:opened']}}

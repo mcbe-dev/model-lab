@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.astral_reliquary.idle",
-        "shake": "animation.modelling.astral_reliquary.shake",
+        "unlock": "animation.modelling.astral_reliquary.unlock",
         "open": "animation.modelling.astral_reliquary.open",
         "opened": "animation.modelling.astral_reliquary.opened",
         "close": "animation.modelling.astral_reliquary.close",

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Lotus Jewel Box",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_lotus_jewel_box_key": {
+      "textures": "textures/items/lotus_jewel_box_key"
+    }
+  }
+}

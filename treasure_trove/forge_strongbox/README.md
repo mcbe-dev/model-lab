@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:forge_strongbox ~ ~ ~
+/give @s modelling:forge_strongbox_key
 ```
 
-The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Interact with a closed chest to open it. The behavior pack sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `shake`, `open` and the looping `opened` pose, then `close` when the timer clears the property. Interaction is ignored while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
+The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 9 s
+### All animations · 9.7 s
 
 ![forge_strongbox full animation reel](previews/forge_strongbox-all.gif)
 
-idle → shake → open → opened → close → hit
+idle → unlock → open → opened → close → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,9 +33,9 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/forge_strongbox-idle.gif) · 2.4 s · loop | [Shake](previews/forge_strongbox-shake.gif) · 0.8 s · hold |
+| [Idle](previews/forge_strongbox-idle.gif) · 2.4 s · loop | [Unlock](previews/forge_strongbox-unlock.gif) · 1.5 s · hold |
 |:---:|:---:|
-| ![forge_strongbox idle](previews/forge_strongbox-idle.gif) | ![forge_strongbox shake](previews/forge_strongbox-shake.gif) |
+| ![forge_strongbox idle](previews/forge_strongbox-idle.gif) | ![forge_strongbox unlock](previews/forge_strongbox-unlock.gif) |
 
 | [Open](previews/forge_strongbox-open.gif) · 1.4 s · hold | [Opened](previews/forge_strongbox-opened.gif) · 2 s · loop |
 |:---:|:---:|
@@ -56,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 64 | Preview icon · 32 × 32 |
-|:---:|:---:|
-| ![Forge Strongbox texture](previews/forge_strongbox-texture.png) | ![Forge Strongbox icon](previews/forge_strongbox-icon.png) |
+| Box UV · 128 × 64 | Preview icon · 32 × 32 | Forge Key · 16 × 16 |
+|:---:|:---:|:---:|
+| ![Forge Strongbox texture](previews/forge_strongbox-texture.png) | ![Forge Strongbox icon](previews/forge_strongbox-icon.png) | ![Forge Strongbox key](previews/forge_strongbox-key.png) |
 
-The editable project contains 53 cubes. Inspect the [geometry](RP/models/entity/forge_strongbox.geo.json), [texture](RP/textures/entity/forge_strongbox.png), [clips](RP/animations/forge_strongbox.animation.json), [controller](RP/animation_controllers/forge_strongbox.json) and [behavior](BP/entities/forge_strongbox.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 62 cubes. The key item uses the [sprite](RP/textures/items/forge_strongbox_key.png) and [definition](BP/items/forge_strongbox_key.json). Its 3D copy is the hidden `key` bone in the chest. Inspect the [geometry](RP/models/entity/forge_strongbox.geo.json), [texture](RP/textures/entity/forge_strongbox.png), [clips](RP/animations/forge_strongbox.animation.json), [controller](RP/animation_controllers/forge_strongbox.json) and [behavior](BP/entities/forge_strongbox.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. Glowing gems and seams use emissive alpha. They do not light nearby blocks. Minecraft import, the interaction, the property sync and controller timing still need a live world test.

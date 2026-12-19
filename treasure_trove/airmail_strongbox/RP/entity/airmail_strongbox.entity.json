@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.airmail_strongbox.idle",
-        "shake": "animation.modelling.airmail_strongbox.shake",
+        "unlock": "animation.modelling.airmail_strongbox.unlock",
         "open": "animation.modelling.airmail_strongbox.open",
         "opened": "animation.modelling.airmail_strongbox.opened",
         "close": "animation.modelling.airmail_strongbox.close",

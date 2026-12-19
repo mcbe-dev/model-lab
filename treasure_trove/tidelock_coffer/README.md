@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:tidelock_coffer ~ ~ ~
+/give @s modelling:tidelock_coffer_key
 ```
 
-The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Interact with a closed chest to open it. The behavior pack sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `shake`, `open` and the looping `opened` pose, then `close` when the timer clears the property. Interaction is ignored while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
+The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 9 s
+### All animations · 9.7 s
 
 ![tidelock_coffer full animation reel](previews/tidelock_coffer-all.gif)
 
-idle → shake → open → opened → close → hit
+idle → unlock → open → opened → close → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,9 +33,9 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tidelock_coffer-idle.gif) · 2.4 s · loop | [Shake](previews/tidelock_coffer-shake.gif) · 0.8 s · hold |
+| [Idle](previews/tidelock_coffer-idle.gif) · 2.4 s · loop | [Unlock](previews/tidelock_coffer-unlock.gif) · 1.5 s · hold |
 |:---:|:---:|
-| ![tidelock_coffer idle](previews/tidelock_coffer-idle.gif) | ![tidelock_coffer shake](previews/tidelock_coffer-shake.gif) |
+| ![tidelock_coffer idle](previews/tidelock_coffer-idle.gif) | ![tidelock_coffer unlock](previews/tidelock_coffer-unlock.gif) |
 
 | [Open](previews/tidelock_coffer-open.gif) · 1.4 s · hold | [Opened](previews/tidelock_coffer-opened.gif) · 2 s · loop |
 |:---:|:---:|
@@ -56,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 |
-|:---:|:---:|
-| ![Tidelock Coffer texture](previews/tidelock_coffer-texture.png) | ![Tidelock Coffer icon](previews/tidelock_coffer-icon.png) |
+| Box UV · 128 × 128 | Preview icon · 32 × 32 | Tidelock Key · 16 × 16 |
+|:---:|:---:|:---:|
+| ![Tidelock Coffer texture](previews/tidelock_coffer-texture.png) | ![Tidelock Coffer icon](previews/tidelock_coffer-icon.png) | ![Tidelock Coffer key](previews/tidelock_coffer-key.png) |
 
-The editable project contains 57 cubes. Inspect the [geometry](RP/models/entity/tidelock_coffer.geo.json), [texture](RP/textures/entity/tidelock_coffer.png), [clips](RP/animations/tidelock_coffer.animation.json), [controller](RP/animation_controllers/tidelock_coffer.json) and [behavior](BP/entities/tidelock_coffer.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 66 cubes. The key item uses the [sprite](RP/textures/items/tidelock_coffer_key.png) and [definition](BP/items/tidelock_coffer_key.json). Its 3D copy is the hidden `key` bone in the chest. Inspect the [geometry](RP/models/entity/tidelock_coffer.geo.json), [texture](RP/textures/entity/tidelock_coffer.png), [clips](RP/animations/tidelock_coffer.animation.json), [controller](RP/animation_controllers/tidelock_coffer.json) and [behavior](BP/entities/tidelock_coffer.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. Glowing gems and seams use emissive alpha. They do not light nearby blocks. Minecraft import, the interaction, the property sync and controller timing still need a live world test.

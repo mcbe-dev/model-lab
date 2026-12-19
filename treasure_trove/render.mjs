@@ -172,6 +172,7 @@ for(const p of selected){
  const icon=render(p,32,yaw*.6,pitch,'',0,'icon')
  save(p.dir+p.id,icon)
  save(p.out+'icon',enlarge(icon,10))
+ save(p.out+'key',enlarge(png(p.dir+'RP/textures/items/'+p.id+'_key.png'),16))
 }
 function pngFromModel(p){
  return PNG.sync.read(Buffer.from(read(p.dir+p.id+'.bbmodel').textures[0].source.split(',')[1],'base64'))

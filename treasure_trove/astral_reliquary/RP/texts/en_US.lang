@@ -1,3 +1,4 @@
 entity.modelling:astral_reliquary.name=Astral Reliquary
 item.spawn_egg.entity.modelling:astral_reliquary.name=Spawn Astral Reliquary
-action.interact.modelling.open_chest=Open
+item.modelling:astral_reliquary_key.name=Astral Key
+action.interact.modelling.unlock_chest=Unlock

@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:emerald_jackpot ~ ~ ~
+/give @s modelling:emerald_jackpot_key
 ```
 
-The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Interact with a closed chest to open it. The behavior pack sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `shake`, `open` and the looping `opened` pose, then `close` when the timer clears the property. Interaction is ignored while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
+The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 9 s
+### All animations · 9.7 s
 
 ![emerald_jackpot full animation reel](previews/emerald_jackpot-all.gif)
 
-idle → shake → open → opened → close → hit
+idle → unlock → open → opened → close → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,9 +33,9 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/emerald_jackpot-idle.gif) · 2.4 s · loop | [Shake](previews/emerald_jackpot-shake.gif) · 0.8 s · hold |
+| [Idle](previews/emerald_jackpot-idle.gif) · 2.4 s · loop | [Unlock](previews/emerald_jackpot-unlock.gif) · 1.5 s · hold |
 |:---:|:---:|
-| ![emerald_jackpot idle](previews/emerald_jackpot-idle.gif) | ![emerald_jackpot shake](previews/emerald_jackpot-shake.gif) |
+| ![emerald_jackpot idle](previews/emerald_jackpot-idle.gif) | ![emerald_jackpot unlock](previews/emerald_jackpot-unlock.gif) |
 
 | [Open](previews/emerald_jackpot-open.gif) · 1.4 s · hold | [Opened](previews/emerald_jackpot-opened.gif) · 2 s · loop |
 |:---:|:---:|
@@ -56,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 64 | Preview icon · 32 × 32 |
-|:---:|:---:|
-| ![Emerald Jackpot texture](previews/emerald_jackpot-texture.png) | ![Emerald Jackpot icon](previews/emerald_jackpot-icon.png) |
+| Box UV · 128 × 64 | Preview icon · 32 × 32 | Jackpot Key · 16 × 16 |
+|:---:|:---:|:---:|
+| ![Emerald Jackpot texture](previews/emerald_jackpot-texture.png) | ![Emerald Jackpot icon](previews/emerald_jackpot-icon.png) | ![Emerald Jackpot key](previews/emerald_jackpot-key.png) |
 
-The editable project contains 58 cubes. Inspect the [geometry](RP/models/entity/emerald_jackpot.geo.json), [texture](RP/textures/entity/emerald_jackpot.png), [clips](RP/animations/emerald_jackpot.animation.json), [controller](RP/animation_controllers/emerald_jackpot.json) and [behavior](BP/entities/emerald_jackpot.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 65 cubes. The key item uses the [sprite](RP/textures/items/emerald_jackpot_key.png) and [definition](BP/items/emerald_jackpot_key.json). Its 3D copy is the hidden `key` bone in the chest. Inspect the [geometry](RP/models/entity/emerald_jackpot.geo.json), [texture](RP/textures/entity/emerald_jackpot.png), [clips](RP/animations/emerald_jackpot.animation.json), [controller](RP/animation_controllers/emerald_jackpot.json) and [behavior](BP/entities/emerald_jackpot.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. Glowing gems and seams use emissive alpha. They do not light nearby blocks. Minecraft import, the interaction, the property sync and controller timing still need a live world test.

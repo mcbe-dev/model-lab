@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.lotus_jewel_box.idle",
-        "shake": "animation.modelling.lotus_jewel_box.shake",
+        "unlock": "animation.modelling.lotus_jewel_box.unlock",
         "open": "animation.modelling.lotus_jewel_box.open",
         "opened": "animation.modelling.lotus_jewel_box.opened",
         "close": "animation.modelling.lotus_jewel_box.close",

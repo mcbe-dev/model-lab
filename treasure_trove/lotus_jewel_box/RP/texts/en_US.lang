@@ -1,3 +1,4 @@
 entity.modelling:lotus_jewel_box.name=Lotus Jewel Box
 item.spawn_egg.entity.modelling:lotus_jewel_box.name=Spawn Lotus Jewel Box
-action.interact.modelling.open_chest=Open
+item.modelling:lotus_jewel_box_key.name=Lotus Key
+action.interact.modelling.unlock_chest=Unlock

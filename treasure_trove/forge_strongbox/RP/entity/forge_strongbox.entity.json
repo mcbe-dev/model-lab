@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.forge_strongbox.idle",
-        "shake": "animation.modelling.forge_strongbox.shake",
+        "unlock": "animation.modelling.forge_strongbox.unlock",
         "open": "animation.modelling.forge_strongbox.open",
         "opened": "animation.modelling.forge_strongbox.opened",
         "close": "animation.modelling.forge_strongbox.close",

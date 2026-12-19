@@ -14,7 +14,7 @@
       },
       "animations": {
         "idle": "animation.modelling.heartwing_chest.idle",
-        "shake": "animation.modelling.heartwing_chest.shake",
+        "unlock": "animation.modelling.heartwing_chest.unlock",
         "open": "animation.modelling.heartwing_chest.open",
         "opened": "animation.modelling.heartwing_chest.opened",
         "close": "animation.modelling.heartwing_chest.close",

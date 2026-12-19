@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Geode Chest",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_geode_chest_key": {
+      "textures": "textures/items/geode_chest_key"
+    }
+  }
+}

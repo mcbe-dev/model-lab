@@ -25,7 +25,7 @@ for(const {id} of products){
  const zip=archive(id+'/'+id+'.mcaddon')
  for(const f in zip){
   assert(fs.readFileSync(id+'/'+f).equals(zip[f]))
-  if(!f.includes('texts/')&&!f.endsWith('manifest.json'))assert.deepEqual(zip[f],all[f])
+  if(!f.includes('texts/')&&!f.endsWith('manifest.json')&&!f.endsWith('item_texture.json'))assert.deepEqual(zip[f],all[f])
  }
  const bb=read(id+'/'+id+'.bbmodel')
  const load=f=>read(id+'/RP/'+f+'/'+id+'.json')
@@ -77,7 +77,19 @@ for(const {id} of products){
  assert.deepEqual(bp.events['modelling:open'].set_property,{'modelling:open':true})
  assert.deepEqual(bp.events['modelling:close'].set_property,{'modelling:open':false})
  assert(bp.component_groups['modelling:opened']['minecraft:timer'].time_down_event.event==='modelling:close')
- assert(ctl.states.idle.transitions.some(t=>t.shake?.includes("q.property('modelling:open')")))
+ assert(ctl.states.idle.transitions.some(t=>t.unlock?.includes("q.property('modelling:open')")))
+ assert.deepEqual(Object.keys(ctl.states.unlock.transitions[0]),['open'])
+ // The matching key item is required, consumed and drawn in the atlas.
+ const interaction=bp.components['minecraft:interact'].interactions[0]
+ assert.equal(interaction.use_item,true)
+ assert(interaction.on_interact.filters.all_of.some(f=>f.test==='has_equipment'&&f.value==='modelling:'+id+'_key'))
+ const item=read(id+'/BP/items/'+id+'_key.json')['minecraft:item']
+ const icon=item.components['minecraft:icon']
+ assert.equal(read(id+'/RP/textures/item_texture.json').texture_data[icon].textures,'textures/items/'+id+'_key')
+ assert.equal(unzipSync(fs.readFileSync('treasure_trove.mcaddon'))['RP/textures/item_texture.json']&&JSON.parse(Buffer.from(all['RP/textures/item_texture.json'])).texture_data[icon].textures,'textures/items/'+id+'_key')
+ const sprite=PNG.sync.read(fs.readFileSync(id+'/RP/textures/items/'+id+'_key.png'))
+ assert.deepEqual([sprite.width,sprite.height],[16,16])
+ for(const clip of ['idle','hit'])assert.deepEqual(Object.values(clips[client.animations[clip]].bones.key.scale)[0],[0,0,0])
  for(const bone of ['lid','loot','topper'])assert(names.has(bone),id+' missing '+bone)
  const lid=clips[client.animations.open].bones.lid.rotation
  assert(Math.abs(Object.values(lid).at(-1)[0])>=100,id+' lid must open')

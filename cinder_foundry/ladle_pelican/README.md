@@ -6,7 +6,7 @@ Its bill is a casting ladle and the pouch below it never cools. It waddles to th
 
 [Standalone add-on](ladle_pelican.mcaddon) · [Blockbench project](ladle_pelican.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:ladle_pelican ~ ~ ~`. This creature rig has 12 bones and 22 cubes. The entity has 22 health. It plays `pour` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ladle_pelican ~ ~ ~`. This creature rig has 12 bones and 29 cubes. The entity has 22 health. It plays `pour` every twelve seconds at rest.
 
 <!-- clips:start -->
 

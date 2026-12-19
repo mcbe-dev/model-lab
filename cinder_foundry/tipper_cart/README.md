@@ -6,7 +6,7 @@ A coal tub that ran off its rails and kept going. It rolls to the furnace on its
 
 [Standalone add-on](tipper_cart.mcaddon) · [Blockbench project](tipper_cart.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:tipper_cart ~ ~ ~`. This creature rig has 6 bones and 24 cubes. The entity has 34 health. It plays `tip` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tipper_cart ~ ~ ~`. This creature rig has 6 bones and 28 cubes. The entity has 34 health. It plays `tip` every twelve seconds at rest.
 
 <!-- clips:start -->
 

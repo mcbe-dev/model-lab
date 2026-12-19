@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Star Shard BP",
+    "description": "Void Hollow • Star Shard",
+    "uuid": "065ae6ae-1b67-4aed-88d2-64d52082c459",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "935dbd65-b33b-49b0-82b7-02b2b5f82975",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93cd45d0-6a54-4097-81d4-13cf579a4e67",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "star_shard",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_star_shard": {
+      "textures": "textures/items/star_shard"
+    }
+  }
+}

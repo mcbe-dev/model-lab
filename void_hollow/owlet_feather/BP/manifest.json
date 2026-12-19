@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Owlet Feather BP",
+    "description": "Void Hollow • Owlet Feather",
+    "uuid": "d3623b49-bdce-4b3b-849f-2462ec7ed91f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b3649fda-755a-4a8c-8d72-8976b178d85b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9bbb1ef2-e863-4c18-8670-e11b5c218b6d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

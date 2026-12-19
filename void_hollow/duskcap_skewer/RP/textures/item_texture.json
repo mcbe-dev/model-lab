@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "duskcap_skewer",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_duskcap_skewer": {
+      "textures": "textures/items/duskcap_skewer"
+    }
+  }
+}

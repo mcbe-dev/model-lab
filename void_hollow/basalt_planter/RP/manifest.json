@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Basalt Planter RP",
+    "description": "Void Hollow • Basalt Planter",
+    "uuid": "d26f4a99-8f21-4f76-8b68-65f4b0700c4b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ac40a14a-d3f7-4284-8cc9-8d478ca950ac",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

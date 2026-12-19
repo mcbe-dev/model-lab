@@ -15,6 +15,7 @@ import {products} from './models.mjs'
 import {separateFaces} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {paint} from './paint.mjs'
+import {repaint,blockRules,items,itemIcon,enlargeIcon} from './blocks.mjs'
 import {animate} from './motion.mjs'
 import {sensor,living,grounded} from './sensor-build.mjs'
 process.chdir(import.meta.dirname)
@@ -23,16 +24,20 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,8,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
- const atlas={},lang=[]
+ const version=id==='void_hollow'?[1,9,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
+ const atlas={},icons={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
-  if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+  if(p.item){
+   lang.push('item.'+ns+'.name='+p.title)
+   icons['modelling_'+p.id]={textures:'textures/items/'+p.id}
+  }else if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
   else{
    lang.push('tile.'+ns+'.name='+p.title)
    atlas['modelling_'+p.id]={textures:'textures/blocks/'+p.id}
   }
  }
+ if(Object.keys(icons).length)files['RP/textures/item_texture.json']={resource_pack_name:id,texture_name:'atlas.items',texture_data:icons}
  if(Object.keys(atlas).length)files['RP/textures/terrain_texture.json']={resource_pack_name:id,texture_name:'atlas.terrain',padding:8,num_mip_levels:4,texture_data:atlas}
  for(const side of ['BP','RP']){
   const rp=side==='RP'
@@ -58,6 +63,7 @@ for(const p of products){
  const fx=mob&&sprites(bones)
  const slot=mob&&reserve(bones),im=paint(p),layers=mob&&paintFrames(im,bones,slot,lift(id))
  if(mob)paintFx(im,fx)
+ else repaint(im,p)
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){
@@ -146,18 +152,32 @@ for(const p of products){
    })
   }}
  }else{
-  files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{description:{identifier:ns,menu_category:{category:'nature'}},components:{
+  // Full building cubes are solid and block light. The decorations keep their own boxes.
+  const rule=blockRules[id],full=rule?.collision===true,box={origin:[-8,0,-8],size:[16,16,16]}
+  files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{description:{identifier:ns,menu_category:{category:rule?'construction':'nature'}},components:{
    'minecraft:geometry':geo,'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
-   'minecraft:light_emission':p.light,'minecraft:light_dampening':0,
-   'minecraft:selection_box':{origin:[-7,0,-7],size:[14,16,14]},
-   'minecraft:collision_box':id==='eye_reliquary'?{origin:[-7,0,-6],size:[14,15,12]}:false,
-   'minecraft:destructible_by_mining':{seconds_to_destroy:1}
+   'minecraft:light_emission':p.light,'minecraft:light_dampening':full?15:0,
+   'minecraft:selection_box':full?box:rule?.selection??{origin:[-7,0,-7],size:[14,16,14]},
+   'minecraft:collision_box':full?box:rule?rule.collision:id==='eye_reliquary'?{origin:[-7,0,-6],size:[14,15,12]}:false,
+   'minecraft:destructible_by_mining':{seconds_to_destroy:rule?.seconds??1}
   }}}
  }
  write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:p.boss?[36,18,1]:mob?[12,6,1]:[6,5,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
  Object.assign(all,files)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
+}
+// Plain inventory items carry a 16x16 icon and vanilla components only.
+for(const item of items){
+ const {id,title}=item,ns='modelling:'+id,icon=itemIcon(item)
+ const components={'minecraft:icon':'modelling_'+id,'minecraft:display_name':{value:'item.'+ns+'.name'},'minecraft:max_stack_size':item.stack}
+ if(item.hand)components['minecraft:hand_equipped']=true
+ if(item.food)Object.assign(components,{'minecraft:food':item.food,'minecraft:use_animation':item.anim,'minecraft:use_modifiers':{use_duration:1.6,movement_modifier:.35}})
+ const files={['BP/items/'+id+'.json']:{format_version:'1.21.90','minecraft:item':{description:{identifier:ns,menu_category:{category:item.category}},components}},['RP/textures/items/'+id+'.png']:PNG.sync.write(icon)}
+ write(id+'/previews/'+id+'-icon.png',PNG.sync.write(enlargeIcon(icon)))
+ Object.assign(all,files)
+ bundle(id,title,files,[{...item,item:true}])
+ console.log(id,'item')
 }
 // Rebuild the standalone rig first. Only the collection owns manifests and language tables.
 execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
@@ -167,4 +187,4 @@ for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/v
  if(key in all)throw Error('Duplicate collection path '+key)
  all[key]=Buffer.from(data)
 }
-bundle('void_hollow','Void Hollow',all,[...products,{id:'void_watcher',title:'Void Watcher',mob:true}])
+bundle('void_hollow','Void Hollow',all,[...products,...items.map(i=>({...i,item:true})),{id:'void_watcher',title:'Void Watcher',mob:true}])

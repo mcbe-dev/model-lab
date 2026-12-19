@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Duskmoss Soil BP",
+    "description": "Void Hollow • Duskmoss Soil",
+    "uuid": "ae01d52f-290e-4aa3-82ec-3e7b1e8f2ad3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "037c9193-db32-4716-852a-6e612773e14d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cc090231-41da-43df-896a-c2524fd46e17",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

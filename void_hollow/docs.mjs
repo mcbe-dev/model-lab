@@ -2,6 +2,7 @@ import {spells} from './combat.mjs'
 import {gallery,collectionTable} from '../_motion/catalog.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {items,blockRules} from './blocks.mjs'
 process.chdir(import.meta.dirname)
 const code=s=>'\x60'+s+'\x60'
 const commands=lines=>'\x60\x60\x60mcfunction\n'+lines.join('\n')+'\n\x60\x60\x60'
@@ -20,7 +21,12 @@ const lore={
  moon_owlet:'From the highest basalt column, the owlet listens for the note missing from the shrine. When a Shardback arrives with the right crystal, it calls Starfin down.',
  rift_cluster:'The garden began where a fallen star split the basalt. Each new crystal carries a single note of the song that once held the island aloft.',
  duskcap:'At dusk the gills open and the spores catch in passing fur. Kits leave with bright tails. Buns sometimes leave with the entire cap.',
- eye_reliquary:'At the center of the garden, crystal notes ring together in this stone eye. When the last note sounds, its pupil opens and releases a spark.'
+ eye_reliquary:'At the center of the garden, crystal notes ring together in this stone eye. When the last note sounds, its pupil opens and releases a spark.',
+ hollow_basalt_bricks:'The Sentinels cut these bricks from the island’s own floor. Every path to the shrine is paved with them, and the owlet columns are stacked from the same courses.',
+ starvein_basalt:'Where the star struck, its light ran into the cracks of the basalt and set there. Lay the blocks side by side and the seams join into one long vein.',
+ duskmoss_soil:'Duskmoss grows only where crystal dust settles. The garden’s mushrooms, moths and buns all depend on this thin violet carpet.',
+ crystal_lantern:'Lantern Kits refill these lanterns with fresh shards each dusk. A lit row of them is how a Shardback finds its way to the shrine.',
+ basalt_planter:'Duskcap Buns tend these troughs on the terraces. A shard planted in duskmoss sends up new shoots before the next moonrise.'
 }
 for(const p of products){
  const {id,title,mob,description,attack,light}=p,dir=id+'/',src=JSON.parse(fs.readFileSync(dir+id+'.bbmodel'))
@@ -54,18 +60,35 @@ for(const p of products){
   const target='@e[type=modelling:'+id+',c=1]'
   list.push(commands(['/summon modelling:'+id+' ~ ~ ~'+(p.boss?14:4),'/event entity '+target+' modelling:attack','/event entity '+target+' modelling:ranged','/damage '+target+' 1','/event entity '+target+' modelling:death']),
   'Wait for each animation to finish before starting another. The ranged effects use particle billboards. The final command plays the full death sequence before despawning. A natural kill plays the same full clip. A damage sensor turns the fatal hit into the death event, so the vanilla sideways fall and red flash never happen. The creature ignores further damage and cannot attack or cast while it dies. The damage command tests the hit reaction on the nearest matching entity. These are summonable animation studies with no natural spawning, target selection or outgoing damage.')
- }else list.push(commands(['/give @s modelling:'+id,'/setblock ~ ~ ~3 modelling:'+id+' keep']),
- 'This single-cell decoration has light level '+light+'. '+(id==='eye_reliquary'?'A solid collision box covers the pedestal.':'Players can walk through it.')+' It can be placed manually and does not generate in terrain.')
+ }else{
+  const rule=blockRules[id]
+  list.push(commands(['/give @s modelling:'+id,'/setblock ~ ~ ~3 modelling:'+id+' keep']),
+  rule?.collision===true?'This full building block tiles seamlessly with copies of itself on every side. It is solid, blocks light'+(light?' and gives off light level '+light:'')+'. It is listed under Construction in the creative inventory, can be placed manually and does not generate in terrain.':
+  'This single-cell decoration has light level '+light+'. '+(rule?'A collision box covers its body, and it is listed under Construction in the creative inventory.':id==='eye_reliquary'?'A solid collision box covers the pedestal.':'Players can walk through it.')+' It can be placed manually and does not generate in terrain.')
+ }
  list.push('## Six views at rest','| Front | Back | Left |\n|:---:|:---:|:---:|\n| '+img('front')+' | '+img('back')+' | '+img('left')+' |\n| **Right** | **Top** | **Bottom** |\n| '+img('right')+' | '+img('top')+' | '+img('bottom')+' |','## Texture and gallery icon',
  '| Enlarged atlas | Enlarged icon |\n|:---:|:---:|\n| '+img('texture')+' | '+img('icon')+' |',
  'Repeated parts share UV islands. The gallery icon is an independent project thumbnail. The images are offline renders. In-game appearance and behavior remain unverified.',
  'Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.')
  fs.writeFileSync(dir+'README.md',list.join('\n\n')+'\n')
 }
+for(const item of items){
+ const {id,title}=item,img='!['+title+' icon](previews/'+id+'-icon.png)'
+ const parts=[item.hand?'`minecraft:hand_equipped`':'',item.food?'`minecraft:food` (nutrition '+item.food.nutrition+', saturation modifier '+item.food.saturation_modifier+(item.food.can_always_eat?', can always be eaten':'')+'), `minecraft:use_animation` ('+item.anim+') and `minecraft:use_modifiers` (1.6 seconds)':''].filter(Boolean)
+ fs.writeFileSync(id+'/README.md',['# '+title,item.description,img,
+  '[Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
+  '## Use',item.use,
+  'The item uses vanilla components only: `minecraft:icon`, `minecraft:display_name`, `minecraft:max_stack_size` ('+item.stack+')'+(parts.length?', '+parts.join(' and '):'')+'. It is listed in the '+item.category[0].toUpperCase()+item.category.slice(1)+' tab of the creative inventory. It has no recipe, loot table or script, so get it with a command.',
+  '## Test in Bedrock','Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.',
+  commands(['/give @s modelling:'+id]),
+  '## Icon','The 16×16 icon is drawn at native resolution in the Watcher palette with a one-texel basalt outline. The preview above enlarges it 16 times with nearest-neighbor sampling over a checkerboard.',
+  'Source generation is shared across [Void Hollow](../). Preserve manual edits before running the generator. In-game appearance and behavior remain unverified.'].join('\n\n')+'\n')
+}
+const itemTable=['| Name | Static image | Full animation GIF |','| --- | :---: | :---: |',...items.map(({id,title})=>'| ['+title+']('+id+'/) | !['+title+']('+id+'/previews/'+id+'-icon.png) | !['+title+']('+id+'/previews/'+id+'-icon.png) |')].join('\n')
 const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.8.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)',
+ '**[Download Void Hollow 1.9.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
@@ -73,14 +96,19 @@ const text=['# Void Hollow',
  'Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.',
  '## Inhabitants and landmarks',collectionTable(members),
  'Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.',
+ '## Building the Hollow',
+ 'Hollow Basalt Bricks, Starvein Basalt and Duskmoss Soil are full building blocks whose faces tile seamlessly. Crystal Lantern and Basalt Planter dress paths and terraces. All five use the same basalt, violet crystal and ivory ramps as the creatures.',
+ '## Items',
+ 'Inventory items carry 16×16 icons and vanilla components only. Static icons fill both columns.',
+ itemTable,
  '## Set up a test world',
  'Only the central eye closes. The pupil contracts into a violet line as the lids close. On arrival the drawings play in reverse and energy returns in five steps. The eye stays open at rest. The iris and energy markings dim gently and recover, flare at the peak of an attack and darken briefly on impact. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.',
  'Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.',
- commands([...members.filter(p=>p.mob&&!p.boss).map((p,i)=>'/summon modelling:'+p.id+' ~'+(i%3*4-4||'')+' ~ ~'+(4+4*Math.floor(i/3))),'/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack','/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged','/summon modelling:rift_wyrmling ~-5 ~ ~16','/summon modelling:eclipse_seed ~5 ~ ~16','/summon modelling:rift_wyrm ~-10 ~ ~24','/summon modelling:eclipse_engine ~10 ~ ~24',...members.filter(p=>!p.mob).map(p=>'/give @s modelling:'+p.id)]),
+ commands([...members.filter(p=>p.mob&&!p.boss).map((p,i)=>'/summon modelling:'+p.id+' ~'+(i%3*4-4||'')+' ~ ~'+(4+4*Math.floor(i/3))),'/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack','/event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged','/summon modelling:rift_wyrmling ~-5 ~ ~16','/summon modelling:eclipse_seed ~5 ~ ~16','/summon modelling:rift_wyrm ~-10 ~ ~24','/summon modelling:eclipse_engine ~10 ~ ~24',...members.filter(p=>!p.mob).map(p=>'/give @s modelling:'+p.id),...items.map(p=>'/give @s modelling:'+p.id)]),
  'Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.',
  'The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.',
  '## Rebuild and verification',
  '[Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.',
- 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
+ 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all twenty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
  'The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.']
 fs.writeFileSync('README.md',text.join('\n\n')+'\n')

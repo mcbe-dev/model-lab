@@ -6,7 +6,7 @@ A brass beetle with a gnomon horn. It opens its wing cases to show the hour dial
 
 [Standalone add-on](gnomon_beetle.mcaddon) · [Blockbench project](gnomon_beetle.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:gnomon_beetle ~ ~ ~`. This rig has 10 bones and 22 cubes.
+Enable both packs and run `/summon modelling:gnomon_beetle ~ ~ ~`. This rig has 10 bones and 24 cubes.
 
 <!-- clips:start -->
 

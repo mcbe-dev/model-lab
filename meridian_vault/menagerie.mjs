@@ -513,9 +513,11 @@ export function menagerie(rig,products){
    b('ink',s*2.5,21.5,-8.5,1,1,1,-s*8)
   }
   j('tail',0,12,6)
-  b('copper',0,17,7.5,4,10,4,0,-12)
-  b('gold',0,18,7.8,6,2,5,0,-12)
-  b('ivory',0,23.5,9,4,3,4,0,-12)
+  // The tail tapers like a metronome arm: a thick root, a slimmer rod, the brass weight and a pale tip.
+  b('copper',0,15,7.1,4,6,4,0,-12)
+  b('copper',0,20,8.2,3,6,3,0,-12)
+  b('gold',0,18.5,7.8,6,2,5,0,-12)
+  b('ivory',0,24.2,9.1,3,3,3,0,-12)
   tag('metronome_fox',['#c96d34','#fff4d5'])
  }
  {
@@ -549,6 +551,8 @@ export function menagerie(rig,products){
   for(const s of sides){
    j('shell'+(s+2),s*.5,9,1)
    b('bronze',s*2.75,9.5,1,5,2,12)
+   // A narrower crown on each wing case rounds the shell in two steps.
+   b('bronze',s*2.25,11,.5,3,1,10)
    b('gold',s*2.75,10.5,6.5,5,1,1)
   }
   j('head',0,6,-6)
@@ -591,6 +595,7 @@ export function menagerie(rig,products){
   const {j,b}=make('brass_ibis','probe','A wading ibis on brass legs that sounds the floor for hidden drawers with its curved beak.',50,17,.7,2,.55,.16)
   b('ivory',0,17,1,7,7,10)
   b('ivory',0,14,1,5,1,8)
+  b('ivory',0,16,-4.5,5,5,2)
   for(const s of sides){
    j('leg'+(s+2),s*2,14,1)
    b('gold',s*2,7.5,1,1,14,1)
@@ -603,6 +608,7 @@ export function menagerie(rig,products){
   }
   j('tail',0,17,6)
   b('ink',0,17,7.5,4,2,3,0,-20)
+  b('ivory',0,18.5,7,5,1,4,0,-28)
   j('neck',0,19,-3)
   b('ivory',0,23,-4,2,8,2,0,10)
   j('head',0,27,-5,'neck')
@@ -620,8 +626,9 @@ export function menagerie(rig,products){
   j('cog',0,7,1)
   b('bronze',0,7.5,1,10,5,11)
   for(let i=-2;i<=2;i++){
-   b('gold',0,10.6,1+i*2.4,2,2,2,45)
-   for(const s of sides)b('gold',s*5.2,8.6,1+i*2.4,2,2,2,45)
+   // One unit deep, so each tooth stands apart instead of merging into a plank.
+   b('gold',0,10.6,1+i*2.4,2,2,1,45)
+   for(const s of sides)b('gold',s*5.2,8.6,1+i*2.4,2,2,1,45)
   }
   b('jade',0,10.5,1,4,1,2)
   j('head',0,4,-4)

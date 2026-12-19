@@ -6,7 +6,7 @@ The fox keeps time for the bell ringers. Its tail swings like a metronome arm wi
 
 [Standalone add-on](metronome_fox.mcaddon) · [Blockbench project](metronome_fox.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:metronome_fox ~ ~ ~`. This rig has 9 bones and 24 cubes.
+Enable both packs and run `/summon modelling:metronome_fox ~ ~ ~`. This rig has 9 bones and 25 cubes.
 
 <!-- clips:start -->
 

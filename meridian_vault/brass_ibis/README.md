@@ -6,7 +6,7 @@ A wading ibis on brass legs that sounds the floor for hidden drawers with its cu
 
 [Standalone add-on](brass_ibis.mcaddon) · [Blockbench project](brass_ibis.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:brass_ibis ~ ~ ~`. This rig has 8 bones and 16 cubes.
+Enable both packs and run `/summon modelling:brass_ibis ~ ~ ~`. This rig has 8 bones and 18 cubes.
 
 <!-- clips:start -->
 

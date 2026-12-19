@@ -31,7 +31,7 @@ export function renderScene(models) {
  const cast = [
   ['wok_panda', 2, 0, 22, -.12, .4, 34, 12], ['steamer_boar', -92, 0, 16, -.75, .4, 40, 16], ['noodle_sage', 96, 0, 8, .2, .6, 26, 9],
   ['chili_gecko', -98, 0, -62, -1.05, .5, 24, 8], ['bao_chick', -34, 0, -64, -.12, .3, 18, 7], ['teapot_tortoise', 40, 0, -54, .72, .5, 30, 12],
-  ['pestle_rabbit', 118, 0, -40, .55, .4, 14, 7], ['lotus_frog', 2, 0, -72, .15, .4, 20, 9]
+  ['oolong_shar_pei', 118, 0, -40, .55, .4, 18, 10], ['lotus_frog', 2, 0, -72, .15, .4, 20, 9]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const s of sides) view.shadow([s * 146, 0, 46], 14, 6, .5)

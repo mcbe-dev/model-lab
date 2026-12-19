@@ -398,53 +398,57 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .5, pit
 }
 
 {
- const {bone, box, drum, wall, gaze} = creature('pestle_rabbit', {
-  story: 'A rabbit who came down from the moon for the tea and stayed to grind it. Every leaf in the house passes through its stone mortar.',
-  role: 'Creature', health: 16, collision: {width: .8, height: 1.6}, yaw: .5, pitch: .2
+ const {bone, box, gaze} = creature('oolong_shar_pei', {
+  story: 'A wrinkled shar pei who waits on every table and has never spilled a drop. It carries the teapot and two cups on a lacquer tray and bows to each guest it serves.',
+  role: 'Creature', health: 20, collision: {width: .9, height: 1.5}, yaw: .62, pitch: .24
  })
- const degrees = radians => radians * 180 / Math.PI
- function limb(paint, [x0, y0, z0], [x1, y1, z1], w, h) {
-  const dx = x1 - x0, dy = y1 - y0, dz = z1 - z0, length = Math.round(Math.hypot(dx, dy, dz))
-  box(paint, (x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2, w, h, length, {pitch: degrees(Math.atan2(dy, Math.hypot(dx, dz))), yaw: degrees(Math.atan2(-dx, -dz))})
- }
  bone('heart', 0, 11, 0, null)
- box('rabbit', 0, 17, 1, 12, 12, 10)
- box('vest', 0, 18, 1, 13, 8, 11)
- box('gold', 0, 14, 1, 14, 2, 12)
- bone('tail', 0, 14, 6)
- box('rabbit', 0, 14.5, 7.5, 5, 5, 4)
- for (const s of sides) {
-  bone('leg_' + side(s), s * 3.5, 12, 2)
-  box('rabbit', s * 3.5, 7.5, 2.5, 5, 9, 7)
-  box('rabbit', s * 3.5, 1.5, -.5, 5, 3, 10)
+ box('sharpei', 0, 13.5, 1, 12, 10, 18)
+ box('skinfold', 0, 14, -5, 13, 11, 5)
+ box('skinfold', 0, 16, -8.5, 11, 8, 3)
+ box('saddle', 0, 17.5, 1.5, 13, 3, 12)
+ box('collar', 0, 15, -9, 13, 3, 4)
+ bone('bell', 0, 13.5, -11, 'heart')
+ box('gold', 0, 12.5, -11.4, 2, 2, 2)
+
+ bone('tray', 0, 19, 1, 'heart')
+ box('tray', 0, 20, 1, 16, 2, 13)
+ bone('teapot', -3.5, 21, 3, 'tray')
+ box('pot', -3.5, 23, 3, 5, 4, 5)
+ box('porcelain', -3.5, 25.5, 3, 3, 1, 3)
+ box('gold', -3.5, 26.5, 3, 1, 1, 1)
+ box('porcelain', -3.5, 24, -.2, 1, 1, 3, {pitch: 30})
+ box('porcelain', -3.5, 23.5, 6, 1, 3, 1)
+ for (const [name, z] of [['cup_front', -2], ['cup_rear', 4]]) {
+  bone(name, 3.5, 21, z, 'tray')
+  box('cup', 3.5, 22.5, z, 4, 3, 4)
  }
 
- bone('head', 0, 23, 0)
- box('rabbit', 0, 28.5, -.5, 12, 11, 10)
- box('eggwhite', 0, 26, -6, 6, 3, 2)
- box('bunnose', 0, 27.6, -7.2, 2, 1, 1)
- gaze('head', 3.5, 30, -5.5, {lid: 'rabbit'})
+ bone('head', 0, 17, -8)
+ box('sharhead', 0, 19.5, -12, 10, 9, 8)
+ box('skinfold', 0, 23, -16.2, 10, 2, 1)
+ box('muzzle', 0, 17, -18, 9, 6, 5)
+ box('nose', 0, 19.5, -20.8, 4, 2, 1)
+ for (const s of sides) box('muzzle', s * 4.6, 15.5, -17.6, 2, 4, 4)
+ gaze('head', 2.8, 21, -16, {lid: 'skinfold', h: 2})
+ bone('jaw', 0, 14.5, -15.5, 'head')
+ box('chin', 0, 13.5, -18, 7, 2, 5)
+ bone('tongue', 0, 14, -18.5, 'jaw')
+ box('bluetongue', 0, 14.2, -18.6, 3, 1, 3)
  for (const s of sides) {
-  bone('ear_' + side(s), s * 3, 33, .5, 'head')
-  box('bunear', s * 3.8, 40, .5, 4, 14, 2, {roll: -s * 10})
+  bone('ear_' + side(s), s * 3.5, 24, -11, 'head')
+  box('sharear', s * 3.8, 24.4, -12.4, 3, 2, 3, {pitch: -25, roll: -s * 12})
  }
- bone('sprig', 4, 34, 2, 'head')
- box('scallion', 4.5, 35.5, 2.5, 3, 4, 3, {roll: -20})
- box('scallion', 2.5, 35, 3, 3, 3, 3, {roll: 25})
 
- bone('arm_right', -6.5, 21, -.5)
- limb('rabbit', [-6.5, 21, -.5], [-2, 21, -9.5], 4, 4)
- box('rabbit', -2, 21, -9.5, 4, 4, 4)
- bone('pestle', -2, 21, -9.5, 'arm_right')
- box('pestle', -2, 21.5, -9.5, 2, 7, 2)
- box('pestlehead', -2, 16.5, -9.5, 3, 4, 3)
- bone('arm_left', 6.5, 21, -.5)
- limb('rabbit', [6.5, 21, -.5], [2.5, 9, -8.5], 4, 4)
- box('rabbit', 2.5, 7.5, -9, 4, 3, 4)
- bone('mortar', -1, 8, -9.5, 'arm_left')
- drum('stone', -1, 9, -9.5, 10, 1)
- wall('stone', -1, 9.5, -9.5, 4, 4, 2)
- box('scallion', -1, 10, -9.5, 4, 1, 4)
+ for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 6.5]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.8, 10, z)
+  box('sharleg', s * 3.8, 5, z, 4, 10, 4)
+  box('sharpaw', s * 3.8, 1, z - .7, 5, 2, 5)
+  if (name === 'rear') box('sharpei', s * 4.2, 10, z + .5, 5, 6, 6)
+ }
+ bone('tail', 0, 17, 9.5)
+ box('sharpei', 0, 19.5, 10.5, 3, 5, 3, {pitch: 15})
+ box('sharpei', 0, 22, 9.4, 3, 3, 3)
 }
 
 {

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Oolong Shar Pei RP",
+    "description": "Bamboo Teahouse • Oolong Shar Pei",
+    "uuid": "535b3dcf-5cf5-4e86-8c75-7111f0523854",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1c5a9cff-462f-42ac-8480-64191647c5f4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

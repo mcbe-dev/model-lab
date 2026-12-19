@@ -51,6 +51,24 @@ const fur = solid('ink', 2), jade = solid('jade', 3), hide = solid('hide', 3), b
 function bordered(f, ground, border = gold, width = 1) {
  return rim(f) < width ? border(f) : ground(f)
 }
+// Shar pei coat: an even tone with sparse flecks so the creases read.
+function coat(f, base) {
+ const {x, y, H, side} = f
+ if (side === 5) return ramps.bamboo[base - ((x + y) % 3 ? 1 : 2)]
+ const n = cluster(x, y, f.W, H, side * 5, 2)
+ if (side < 4 && y === H - 1 && H > 2) return ramps.bamboo[base - 1]
+ if (side === 4 && y === 0) return ramps.bamboo[base + 1]
+ return ramps.bamboo[base + (n > .92 ? 1 : n < .06 ? -1 : 0)]
+}
+// Shar pei skin: wavy dark creases with a lit ridge below each one.
+function crease(f, period, base) {
+ const {x, y, side} = f
+ if (side === 5) return coat(f, base)
+ const k = ((y + Math.round(Math.sin(x * .9 + side * 2))) % period + period) % period
+ if (k === 0) return ramps.bamboo[base - 1 - (x % 5 === 2 ? 1 : 0)]
+ if (k === 1) return ramps.bamboo[base + 1]
+ return coat(f, base)
+}
 function slats(name, base, gap) {
  return f => {
   const along = f.side > 3 ? f.x : f.x
@@ -283,22 +301,59 @@ const styles = {
   if (blossom(x, y, W, H, 6)) return ramps.gold[y < 6 ? 4 : 3]
   return scarlet(f)
  },
- rabbit: solid('linen', 4, {grain: .26}),
- bunear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[f.y < 4 ? 3 : 2] : shade('linen', 4, f),
- bunnose: solid('pink', 3),
- vest(f) {
+ sharpei: f => crease(f, 5, 4),
+ skinfold: f => crease(f, 3, 4),
+ sharhead(f) {
+  const {side, y} = f
+  if (side === 1 && y < 4) return crease(f, 2, 4)
+  if (side === 4) return crease(f, 3, 4)
+  return coat(f, 4)
+ },
+ muzzle(f) {
+  const {x, y, W, H, side} = f, X = Math.abs(x + .5 - W / 2)
+  if (side === 1 && y === H - 1) return ramps.bamboo[1]
+  if (side === 1 && y > 1 && y < H - 1 && X > 1.5 && x % 2 === 0 && y % 2 === 0) return ramps.bamboo[3]
+  if (side === 4 && y > 1) return crease({...f, y: y + 1}, 2, 5)
+  return coat(f, 5)
+ },
+ chin: f => coat(f, 4),
+ sharear: f => f.side === 4 ? ramps.bamboo[f.y ? 3 : 4] : shade('bamboo', 2, f),
+ sharleg: f => f.side < 4 && (f.y === 1 || f.y === 4) ? ramps.bamboo[3] : coat(f, 4),
+ sharpaw(f) {
+  const {x, side} = f
+  if (side === 1 && (x === 1 || x === 3)) return ramps.bamboo[3]
+  return coat(f, 5)
+ },
+ bluetongue: solid('ink', 4, {grain: .3}),
+ collar: f => f.side < 4 && f.y === 1 && f.x % 3 === 1 ? ramps.gold[4] : scarlet(f),
+ saddle(f) {
+  const {side, y, H} = f
+  if (side < 4) return y === H - 1 ? gold(f) : jade(f)
+  return rim(f) === 0 ? gold(f) : jade(f)
+ },
+ tray(f) {
   const {x, y, W, H, side} = f
-  if (side < 4 && (y === 0 || y === H - 1)) return gold(f)
-  if (side === 1 && blossom(x, y - 1, W, H - 2, 5)) return ramps.gold[y < 4 ? 4 : 3]
-  return side === 3 && x % 4 === 1 ? ramps.jade[2] : jade(f)
+  if (side === 4) {
+   if (rim(f) === 0) return gold(f)
+   if (blossom(x - 1, y - 1, W - 2, H - 2, 6)) return ramps.gold[4]
+   return rim(f) === 1 ? ramps.scarlet[2] : scarlet(f)
+  }
+  if (side === 5) return ramps.scarlet[(x + y) % 3 ? 1 : 0]
+  return y === 0 ? ramps.gold[4] : ramps.scarlet[x % 4 === 3 ? 1 : 2]
  },
- stone(f) {
-  if (f.side === 4) return ramps.iron[rim(f) === 0 ? 4 : 3 - (f.x + f.y) % 2]
-  if (f.side === 5) return ramps.iron[1 + (f.x + f.y) % 2]
-  return f.y === 0 && f.H > 2 ? ramps.iron[4] : shade('iron', 3, f, {grain: .3})
+ cup(f) {
+  const {side, y} = f
+  if (side === 4) return rim(f) === 0 ? ramps.linen[5] : ramps.gold[1]
+  if (side === 5) return ramps.linen[(f.x + f.y) % 3 ? 2 : 1]
+  return y === 1 ? ramps.jade[3 + f.x % 2] : shade('linen', 4, f, {grain: .16})
  },
- pestle: solid('wood', 4, {grain: .3}),
- pestlehead: f => f.y === 0 && f.side < 4 ? ramps.gold[3] : shade('wood', 2, f),
+ pot(f) {
+  const {x, y, W, side} = f
+  if (side === 4) return rim(f) === 0 ? ramps.linen[4] : ramps.linen[5]
+  if (side === 5) return ramps.linen[(x + y) % 3 ? 2 : 1]
+  if (y === 1 || y === 2) return Math.abs(x + .5 - W / 2) < 1 ? ramps.jade[y === 1 ? 4 : 3] : y === 2 ? ramps.jade[2] : linen(f)
+  return shade('linen', 4, f, {grain: .16})
+ },
  frog(f) {
   if (f.side === 5) return shade('dough', 3, f)
   const n = cluster(f.x, f.y, f.W, f.H, f.side * 7 + 2, 2)

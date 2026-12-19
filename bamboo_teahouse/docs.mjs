@@ -17,7 +17,7 @@ ${collectionTable(products)}
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
-Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea. A rabbit grinds the leaves in a stone mortar, and a frog from the lotus pond brings sticky rice wrapped in leaves.
+Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea. A wrinkled shar pei carries the teapot from table to table without spilling a drop, and a frog from the lotus pond brings sticky rice wrapped in leaves.
 
 ## Playing in Bedrock
 

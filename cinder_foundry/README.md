@@ -66,7 +66,7 @@ All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own ri
 /event entity @e[type=modelling:furnace_titan,c=1] modelling:death
 ```
 
-Every creature accepts the `modelling:death` event. It plays the full death clip, cools every glowing part and then removes the entity.
+Every creature accepts the `modelling:death` event. It plays the full death clip, cools every glowing part and then removes the entity. A fatal blow raises the same event through a damage sensor. The sensor cancels that blow, so health never reaches zero and the vanilla roll-over death never runs. A natural kill plays the full death clip and ends with the creature resting on the floor. The dying creature ignores further damage, stops moving, wandering and looking around, and rejects commanded clips.
 
 ## Building with the blocks
 

@@ -78,7 +78,7 @@ function checkStates(id, client, server, controller, clips) {
  }
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
- for (const event of Object.values(events)) {
+ for (const event of Object.values(events).flatMap(e => [e, ...e.sequence ?? []])) {
   for (const name of [event.add, event.remove].flatMap(e => e?.component_groups ?? [])) assert(component_groups[name], name)
   for (const name of Object.keys(event.set_property ?? {})) assert(server.description.properties[name], name)
  }
@@ -86,6 +86,17 @@ function checkStates(id, client, server, controller, clips) {
   const timer = group['minecraft:timer']
   if (timer) assert(events[timer.time_down_event.event])
  }
+ const dying = {test: 'bool_property', domain: 'modelling:dying', value: true}
+ const [fatal, ignore] = server.components['minecraft:damage_sensor'].triggers
+ assert.deepEqual(fatal, {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, {...dying, operator: '!='}]}, event: 'modelling:death'}, deals_damage: 'no'}, id + ' fatal blow')
+ assert.deepEqual(ignore, {on_damage: {filters: dying}, deals_damage: 'no'}, id + ' dying body')
+ assert.deepEqual(events['modelling:death'].set_property, {'modelling:dying': true})
+ const removed = new Set(events['modelling:death'].remove.component_groups)
+ for (const [name, group] of Object.entries(component_groups)) {
+  if (Object.keys(group).some(key => /behavior\.|movement$/.test(key)) && name !== 'modelling:fading') assert(removed.has(name), id + ' keeps ' + name + ' while dying')
+ }
+ for (const key of Object.keys(server.components)) assert(!key.includes('behavior.'), id + ' ' + key + ' runs while dying')
+ assert.equal(component_groups['modelling:fading']['minecraft:movement'].value, 0)
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }

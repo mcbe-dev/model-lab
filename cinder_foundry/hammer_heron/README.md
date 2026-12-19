@@ -6,13 +6,13 @@ A wading bird that stands in the quench trough and strikes with a beak shaped li
 
 [Standalone add-on](hammer_heron.mcaddon) · [Blockbench project](hammer_heron.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:hammer_heron ~ ~ ~`. This creature rig has 8 bones and 29 cubes. The entity has 22 health. It plays `strike` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:hammer_heron ~ ~ ~`. This creature rig has 10 bones and 31 cubes. The entity has 22 health. It plays `strike` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 12.7 s
 
 ![hammer_heron full animation reel](previews/hammer_heron-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/hammer_heron-idle.gif) · 3.2 s · loop | [Walk](previews/hammer_heron-walk.gif) · 1.4 s · loop |
+| [Idle](previews/hammer_heron-idle.gif) · 3.2 s · loop | [Walk](previews/hammer_heron-walk.gif) · 1.8 s · loop |
 |:---:|:---:|
 | ![hammer_heron idle](previews/hammer_heron-idle.gif) | ![hammer_heron walk](previews/hammer_heron-walk.gif) |
 

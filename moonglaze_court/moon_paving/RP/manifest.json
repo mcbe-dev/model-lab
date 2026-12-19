@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Paving RP",
+    "description": "Moonglaze Court • Moon Paving",
+    "uuid": "249c031e-48dd-4d19-8ea2-1e36015f5293",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e6088cf5-779c-45a0-814f-2002a9aeb2a1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

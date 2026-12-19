@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Brush RP",
+    "description": "Moonglaze Court • Glaze Brush",
+    "uuid": "0048418d-640b-4718-8d6b-3b342a139a87",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "fed468ba-54db-4cd5-8650-bbcd4d9ec397",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

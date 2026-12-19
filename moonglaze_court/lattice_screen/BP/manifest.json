@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lattice Screen BP",
+    "description": "Moonglaze Court • Lattice Screen",
+    "uuid": "e035857d-9043-484f-803a-1ab74cda2219",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ac89f216-ca34-4911-89a2-54f5dcd4a334",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6a44c616-2dfb-464d-87d3-2f0d818284d9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Mooncake BP",
+    "description": "Moonglaze Court • Lotus Mooncake",
+    "uuid": "a4efcee5-c578-4cd0-8788-f25c258ff24f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "48525ff8-32f1-4a75-86c2-1b5b6cdde0b9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2443d471-6c14-49ec-883a-962e15adb405",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Shard BP",
+    "description": "Moonglaze Court • Glaze Shard",
+    "uuid": "e7106271-6cec-4bc9-8c2f-91562c630413",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4152a7e9-277e-4ae7-842b-c5e029bf25e4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f6d1b33e-0e77-459f-8a6a-ac97424ffc0d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

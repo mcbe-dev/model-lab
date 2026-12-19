@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lattice Screen RP",
+    "description": "Moonglaze Court • Lattice Screen",
+    "uuid": "6a44c616-2dfb-464d-87d3-2f0d818284d9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9d114745-9c92-4893-8800-5c8a6d84a819",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glazed Roof Tiles BP",
+    "description": "Moonglaze Court • Glazed Roof Tiles",
+    "uuid": "cd361a18-c006-4f3e-81ec-d56841e3c17f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b4a82b29-22e9-441b-88ad-93dac800e3f9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5779afcf-3d33-427c-8e0a-84c344c80b16",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

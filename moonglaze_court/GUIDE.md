@@ -1,6 +1,6 @@
 # Moonglaze Court art and animation guide
 
-Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the ten creatures and six blocks that set the style.
+Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the ten creatures, eleven blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -11,7 +11,8 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 - Give armor that sits over a limb its own bone on the body. Ziggurat Maw's `shoulder` bones only rise and fall while the legs swing beneath them.
 - Draw thin cloth as zero-width boxes with a cutout texture. Each koi ribbon is one painted curve across five hinged planes.
 - Keep hands to a single block.
-- Keep block models within 30 units on each axis and on a single bone.
+- Keep block models within 30 units on each axis and on a single bone. Building blocks such as Glazed Tile and Moon Paving repeat their pattern within each 16 px face so neighbors join without a seam.
+- Draw item icons on a 16 px grid in [items.mjs](items.mjs) with the collection ramps and a 1 px `0a1038` outline.
 
 ## Pixel art
 
@@ -53,7 +54,7 @@ Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the emblem at icon size. Step through each clip and look for parts that cross at the widest pose.

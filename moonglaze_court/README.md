@@ -20,8 +20,23 @@
 | [Lotus Plinth](lotus_plinth/) | ![Lotus Plinth](lotus_plinth/previews/lotus_plinth-3d.png) | ![Lotus Plinth](lotus_plinth/previews/lotus_plinth-3d.png) |
 | [Fluted Shaft](fluted_shaft/) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) | ![Fluted Shaft](fluted_shaft/previews/fluted_shaft-3d.png) |
 | [Broken Capital](broken_capital/) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) | ![Broken Capital](broken_capital/previews/broken_capital-3d.png) |
+| [Glazed Tile](glazed_tile/) | ![Glazed Tile](glazed_tile/previews/glazed_tile-3d.png) | ![Glazed Tile](glazed_tile/previews/glazed_tile-3d.png) |
+| [Moon Paving](moon_paving/) | ![Moon Paving](moon_paving/previews/moon_paving-3d.png) | ![Moon Paving](moon_paving/previews/moon_paving-3d.png) |
+| [Glazed Roof Tiles](glazed_roof_tiles/) | ![Glazed Roof Tiles](glazed_roof_tiles/previews/glazed_roof_tiles-3d.png) | ![Glazed Roof Tiles](glazed_roof_tiles/previews/glazed_roof_tiles-3d.png) |
+| [Lattice Screen](lattice_screen/) | ![Lattice Screen](lattice_screen/previews/lattice_screen-3d.png) | ![Lattice Screen](lattice_screen/previews/lattice_screen-3d.png) |
+| [Moon Basin](moon_basin/) | ![Moon Basin](moon_basin/previews/moon_basin-3d.png) | ![Moon Basin](moon_basin/previews/moon_basin-3d.png) |
 
-[Download all sixteen members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+### Items
+
+| Name | Static image | Full animation GIF |
+| --- | :---: | :---: |
+| [Glaze Shard](glaze_shard/) | ![Glaze Shard](glaze_shard/previews/glaze_shard-icon.png) | ![Glaze Shard](glaze_shard/previews/glaze_shard-icon.png) |
+| [Moon Pearl](moon_pearl/) | ![Moon Pearl](moon_pearl/previews/moon_pearl-icon.png) | ![Moon Pearl](moon_pearl/previews/moon_pearl-icon.png) |
+| [Lotus Mooncake](lotus_mooncake/) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-icon.png) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-icon.png) |
+| [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-icon.png) | ![Moon Tea](moon_tea/previews/moon_tea-icon.png) |
+| [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-icon.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-icon.png) |
+
+[Download all twenty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
@@ -48,6 +63,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:lotus_plinth
 /give @s modelling:fluted_shaft
 /give @s modelling:broken_capital
+/give @s modelling:glazed_tile
+/give @s modelling:moon_paving
+/give @s modelling:glazed_roof_tiles
+/give @s modelling:lattice_screen
+/give @s modelling:moon_basin
+/give @s modelling:glaze_shard
+/give @s modelling:moon_pearl
+/give @s modelling:lotus_mooncake
+/give @s modelling:moon_tea
+/give @s modelling:glaze_brush
 ```
 
 All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
@@ -65,6 +90,12 @@ Every creature accepts the `modelling:death` event, which plays the full death c
 ## Building with the blocks
 
 Stack a [Broken Capital](broken_capital/) on two or more [Fluted Shafts](fluted_shaft/) and a [Lotus Plinth](lotus_plinth/) to make a column. Run [Lotus Frieze](lotus_frieze/) along a terrace rim. Float [Moon Lotus](moon_lotus/) over the pool and mark the path with [Lotus Lanterns](lotus_lantern/). The paving and water in the concept scene are preview scenery.
+
+Pave the terraces with [Moon Paving](moon_paving/) and face floors and walls with [Glazed Tile](glazed_tile/). Both full blocks repeat without a seam. Roof a pavilion with [Glazed Roof Tiles](glazed_roof_tiles/), a half-height slab whose white eave caps face north. Divide the court with [Lattice Screens](lattice_screen/), which turn to face the player when placed, and set a [Moon Basin](moon_basin/) beside the oracle's steps.
+
+## Items
+
+Five plain items come from the garden. [Glaze Shard](glaze_shard/) and [Moon Pearl](moon_pearl/) are materials. [Lotus Mooncake](lotus_mooncake/) is food and [Moon Tea](moon_tea/) is a drink that can be taken at any time. The [Glaze Brush](glaze_brush/) is a held tool. They use vanilla item components only.
 
 ## Source and checks
 

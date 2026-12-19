@@ -176,7 +176,7 @@ const styles = {
  paver: f => f.y === 0 || f.side === 4 && f.x === 0 ? ramps.marble[3] : stone({...f, x: f.x + 20, W: f.W + 40}, -1),
  pool(f) {
   const n = cluster(f.x + Math.floor(f.y / 3) * 3, f.y * 2, f.W, f.H)
-  return f.side === 4 ? ramps.pool[n > .9 ? 3 : n > .6 ? 2 : n > .25 ? 1 : 0] : ramps.pool[0]
+  return f.side === 4 ? ramps.pool[n > .9 ? 3 : n > .6 ? 2 : n > .25 ? 1 : 0] : ramps.pool[f.side === 5 && n > .5 ? 1 : 0]
  },
  scroll(f) {
   const {x, y, W, H, side} = f
@@ -185,6 +185,66 @@ const styles = {
   return spiral.has(X + ',' + y) ? stone({...f, y: 2}, 1) : glaze({...f, y: 2, side: 1})
  }
 }
+
+// Seamless building surfaces: every pattern repeats within one 16 px face.
+const tiles = [`
+...2...
+..242..
+.1.4.1.
+224.422
+.1.4.1.
+..242..
+...2...`, `
+1.....1
+...2...
+..2.2..
+.2.4.2.
+..2.2..
+...2...
+1.....1`].map(t => t.trim().split('\n'))
+function tile({x, y, W, H, side}) {
+ const tx = x % 8, ty = y % 8
+ if (tx === 7 || ty === 7) return ramps.marble[tx === 7 && ty === 7 ? 2 : 3]
+ const mark = tiles[(Math.floor(x / 8) + Math.floor(y / 8)) % 2][ty][tx]
+ if (mark !== '.') return ramps.cobalt[Number(mark)]
+ const n = cluster(x, y, W, H, side + 9)
+ return ramps.marble[n > .8 ? 6 : tx + ty < 2 ? 7 : n < .2 ? 5 : 7]
+}
+// Two staggered courses of 7 px flagstones with 1 px joints.
+function paving({x, y, W, H, side}) {
+ const course = y < 8 ? 0 : 1, top = course * 8, row = y - top
+ const joint = course ? 1 : 5
+ const along = (x - joint - 1 + 16) % 8
+ if (row === 7 || along === 7) return ramps.marble[row === 7 && along === 7 ? 1 : 2]
+ const stone = course * 2 + Math.floor(((x - joint - 1 + 16) % 16) / 8)
+ const n = cluster(x, y, W, H, side * 3 + stone)
+ let tone = [5, 6, 6, 5][stone] + (n > .82 ? 1 : n < .16 ? -1 : 0)
+ if (row === 0 || along === 0) tone += 1
+ if (row === 6 || along === 6) tone -= 1
+ return ramps.marble[clamp(tone, 7)]
+}
+function barrel({x, y, W, H, side}) {
+ const n = cluster(x, y, W, H, side + 2)
+ if (side === 4) return ramps.cobalt[y % 4 === 3 ? 1 : x === 1 ? (n > .3 ? 5 : 4) : x === 0 ? 3 : 2]
+ if (side === 0 || side === 2) {
+  const seam = (side === 2 ? x : W - 1 - x) % 4 === 3
+  return ramps.cobalt[seam ? 0 : [4, 2, 1][Math.min(y, 2)] - (n > .85 ? 1 : 0)]
+ }
+ return ramps.cobalt[side === 5 ? (n > .5 ? 1 : 0) : 2]
+}
+function trough(f) {
+ const {x, y, W, H, side} = f
+ if (side === 5) return stone(f, -1)
+ if (side === 4) return ramps.cobalt[y % 4 === 3 ? 0 : x % 4 === 3 ? 2 : 1]
+ if (y < 2) return ramps.cobalt[y === 0 ? 3 : 1]
+ return x % 4 === 3 ? ramps.marble[3] : stone({...f, side: 4, y: y - 2, H: H - 2, W: 2}, 0)
+}
+function cap({x, y, W, H, side}) {
+ if ((side === 1 || side === 3) && x === 1 && y === 1) return ramps.cobalt[4]
+ if (side === 1 || side === 3) return ramps.marble[(x + y) % 2 ? 7 : 6]
+ return ramps.marble[side === 5 ? 4 : 6]
+}
+Object.assign(styles, {tile, paving, barrel, trough, cap})
 
 function traceSpiral() {
  const corners = [[0, 0], [16, 0], [16, 16], [0, 16], [0, 4], [12, 4], [12, 12], [4, 12], [4, 8], [8, 8]]

@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {items, icon} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -184,4 +185,37 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+
+const atlas = json(combined['RP/textures/item_texture.json']).texture_data
+const names = Buffer.from(combined['RP/texts/en_US.lang']).toString()
+for (const item of items) {
+ const {id, title} = item
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const {components, description} = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(description.identifier, 'modelling:' + id)
+ assert.equal(atlas[components['minecraft:icon']].textures, 'textures/items/' + id)
+ assert(names.split('\n').includes('item.modelling:' + id + '.name=' + title), id)
+ const image = PNG.sync.read(Buffer.from(zip['RP/textures/items/' + id + '.png']))
+ assert.deepEqual([image.width, image.height], [16, 16])
+ assert(image.data.equals(icon(item).data), id + ' icon')
+ // The outline closes the silhouette, so no painted pixel touches a transparent one without it.
+ const at = (x, y) => x < 0 || y < 0 || x > 15 || y > 15 ? 0 : image.data[4 * (y * 16 + x) + 3]
+ for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
+  if (!at(x, y)) continue
+  const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !at(x + a, y + b))
+  const hex = image.data.toString('hex', 4 * (y * 16 + x), 4 * (y * 16 + x) + 3)
+  // Moon Tea's steam floats free of the cup.
+  if (edge && hex !== '0a1038' && !(id === 'moon_tea' && y < 3)) assert.fail(id + ' outline gap at ' + x + ',' + y)
+ }
+ if ('minecraft:food' in components) {
+  assert(['eat', 'drink'].includes(components['minecraft:use_animation']), id)
+  assert(components['minecraft:use_modifiers'].use_duration > 0, id)
+ }
+ assert(fs.existsSync(id + '/previews/' + id + '-icon.png'), id + ' preview')
+ console.log('PASS', id, 'item')
 }

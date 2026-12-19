@@ -175,8 +175,12 @@ const item = (id, options) => {
  box('ash', 0, 3, 0, 2, 7, 2)
  box('iron', 0, 6, 0, 3, 2, 3)
  box('slate', 0, 8.5, 0, 4, 4, 7)
+ // Striking face proud of a chamfered collar, a tapered cross peen and a wedge in the eye.
  box('steel', 0, 8.5, -4, 5, 5, 1)
- box('steel', 0, 8.5, 4.5, 4, 2, 2)
+ box('steel', 0, 8.5, -5, 3, 3, 1)
+ box('steel', 0, 8.5, 4, 4, 3, 1)
+ box('steel', 0, 8.5, 5, 4, 1, 1)
+ box('iron', 0, 10.8, 0, 1, 1, 2)
 }
 {
  const {box} = item('shift_token', {

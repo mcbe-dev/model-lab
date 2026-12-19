@@ -4,7 +4,7 @@ A smith's cross-peen hammer with a slate head and a worn ash handle. It is held 
 
 ![Three-quarter view of Forge Hammer](previews/forge_hammer-3d.png)
 
-**5 wide × 15 high × 10 deep** · 7 cubes · [Blockbench source](forge_hammer.bbmodel) · [Standalone add-on](forge_hammer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
+**5 wide × 15 high × 11 deep** · 10 cubes · [Blockbench source](forge_hammer.bbmodel) · [Standalone add-on](forge_hammer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
 
 ## Hand poses
 

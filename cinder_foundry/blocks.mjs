@@ -104,9 +104,13 @@ export function addBlocks(products) {
   // Hammer hangs by its head.
   box('slate', 0, 10.5, 4.5, 5, 2, 2)
   box('plank', 0, 6, 4.5, 1, 7, 1)
-  // Ladle: an iron handle and a copper bowl.
+  // Ladle: an iron handle and a copper bowl with a rolled lip.
   box('iron', 4, 8.5, 4.5, 1, 7, 1)
-  box('copper', 4, 4, 4, 4, 3, 3)
+  box('copper', 4, 3.5, 4, 4, 2, 3)
+  box('copper', 4, 5, 4, 5, 1, 4)
+  // A shelf keeps two chisels.
+  box('plank', 0, 2.5, 4, 12, 1, 3)
+  for (const x of [-1.5, 0.5]) box('steel', x, 4, 4.5, 1, 2, 1)
  }
  {
   const {box} = block('coal_bunker', {
@@ -133,13 +137,16 @@ export function addBlocks(products) {
   box('iron', 0, 15, 0, 16, 2, 6)
   box('iron', 0, 12.5, 0, 16, 3, 2)
   box('iron', 0, 10.5, 0, 16, 2, 6)
-  box('steel', 0, 8.5, 0, 2, 2, 2)
-  box('guard', 0, 6, 0, 5, 3, 4)
-  for (let i = 0; i < 2; i++) box('slate', 0, 3.5 - i * 1.8, 0, i % 2 ? 2 : 1, 2, i % 2 ? 1 : 2)
-  box('steel', 0, 1.5, 0, 1, 2, 1)
-  box('steel', 1, 0.5, 0, 3, 1, 1)
-  box('steel', 2, 1.5, 0, 1, 1, 1)
-  // The slack hand chain hangs beside the block.
-  for (let i = 0; i < 3; i++) box('slate', 3, 5 - i * 1.8, -1, 1, 2, 1)
+  box('plate', 0, 8.8, 0, 7, 2, 4)
+  box('guard', 0, 6, 0, 5, 4, 4)
+  for (const s of sides) box('steel', s * 3, 6, 0, 1, 3, 3)
+  // One chain link carries the hook.
+  box('slate', 0, 3.4, 0, 1, 2, 2)
+  // A J hook: the shank drops from the last link, curls under and turns up.
+  box('steel', 0, 1.5, 0, 1, 2, 2)
+  box('steel', 1, 0.5, 0, 3, 1, 2)
+  box('steel', 2, 1.5, 0, 1, 1, 2)
+  // The slack hand chain hangs from the sheave on one side.
+  for (let i = 0; i < 4; i++) box('slate', 4, 5 - i * 1.5, -1, 1, i % 2 ? 1 : 2, i % 2 ? 2 : 1)
  }
 }

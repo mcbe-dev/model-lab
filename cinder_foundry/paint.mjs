@@ -40,18 +40,13 @@ function metal(colors, base, f, seed = 0) {
  else tone -= 1
  return pick(colors, tone)
 }
-// Blocks and held items: the game shades each face, so the top keeps the side tone.
-// Large faces use wider, rarer clusters; a light stroke marks the upper and left edge.
+// Blocks and held items keep the same 2-texel mottling as creatures, but the top stays at the side
+// tone with only a light stroke on its left and lower edge, because the game shades each face itself.
 function still(colors, base, f, seed) {
  const {x, y, W, H, side} = f
- const large = W * H >= 64, n = noise(x, y, f, side + seed, large ? 3 : 2)
- let tone = base + (n > (large ? .84 : .78) ? 1 : n < (large ? .14 : .2) ? -1 : 0)
- if (side === 5) return pick(colors, tone - 1)
- if (y === 0 && H > 2) tone = base + 1
- else if (x === 0 && W > 2 && side === 4) tone = base + 1
- else if (y === H - 1 && H > 2) tone = base - 1
- else if ((x === 0 || x === W - 1) && W > 4 && side < 4) tone = Math.min(tone, base)
- return pick(colors, tone)
+ if (side !== 4) return metal(colors, base, {...f, still: false}, seed)
+ const n = noise(x, y, f, side + seed)
+ return pick(colors, base + (n > .76 ? 1 : n < .22 ? -1 : 0) + (x === 0 || y === H - 1 ? 1 : 0))
 }
 function rivet({x, y, W, H, side}, bright = steel[5], dark = iron[0]) {
  if (W < 6 || H < 4 || side === 5) return
@@ -198,8 +193,9 @@ const styles = {
  frame(f) {
   const {x, y, W, H} = f, edge = rim(f)
   if (W !== 16 || H !== 16) return metal(iron, 2, f)
-  if (edge === 0) return iron[x === 0 || y === 0 ? 5 : 3]
-  if (edge === 1) return iron[0]
+  const n = noise(x, y, f, 41, 2)
+  if (edge === 0) return iron[(x === 0 || y === 0 ? 4 : 3) + (n > .6 ? 1 : 0) - (n < .2 ? 1 : 0)]
+  if (edge === 1) return iron[n > .7 ? 1 : 0]
   const dx = Math.min(x, W - 1 - x), dy = Math.min(y, H - 1 - y)
   if (dx === 2 && dy === 2) return steel[4]
   if ((x === 3 || x === W - 2) && dy === 2 && x > 2 || (y === 3 || y === H - 2) && dx === 2 && y > 2) return iron[0]
@@ -210,8 +206,9 @@ const styles = {
   if (f.side > 3) return styles.frame(f)
   // A 10 by 8 striped sign framed in red with a drop shadow one texel right and down.
   if (x >= 3 && x <= 12 && y >= 4 && y <= 11) {
-   if (x === 3 || y === 4) return red[4]
-   if (x === 12 || y === 11) return red[2]
+   const n = noise(x, y, f, 43, 2)
+   if (x === 3 || y === 4) return red[n > .65 ? 5 : 4]
+   if (x === 12 || y === 11) return red[n > .65 ? 3 : 2]
    return slant(x, y) ? ivory[y > 8 ? 3 : 4] : iron[1]
   }
   if (x >= 4 && x <= 13 && y >= 5 && y <= 12) return iron[0]
@@ -222,7 +219,7 @@ const styles = {
   if (f.side > 3) return styles.frame(f)
   // A slotted fire window with a steel lintel, a dark sill and a shadow under the right edge.
   if (x >= 3 && x <= 12 && y >= 4 && y <= 11) {
-   if (y === 4) return steel[x === 3 ? 5 : 3]
+   if (y === 4) return steel[x === 3 ? 5 : noise(x, y, f, 47, 2) > .55 ? 4 : 2]
    if (x === 3 || x === 12 || y === 11) return red[1]
    if ((x - 4) % 3 === 2) return iron[0]
    return molten(f, 5.2 - Math.abs(y - 8) * .8 - (y === 5 ? 1.4 : 0))
@@ -258,7 +255,7 @@ const styles = {
   if (ly === 0 || lx === 0) tone += 1
   if (ly === 6 || lx === width - 2) tone -= .6
   const fleck = noise(x, y, f, 9 + side, 2)
-  if (fleck > .96 && ly > 0 && lx > 0 && ly < 6 && lx < width - 2) return smoke[2]
+  if (fleck > .88 && ly > 0 && lx > 0 && ly < 6 && lx < width - 2) return smoke[2]
   return pick(slate, Math.max(0, tone))
  },
  // Moth wing: enamel plate with a hot eye spot and an ember edge on the top and bottom faces.
@@ -332,8 +329,8 @@ const styles = {
   if (side !== 4) return metal(slate, 2, f)
   if (rim(f) === 0) return slate[x === 0 || y === 0 ? 5 : 3]
   if (x >= W - 5 && x <= W - 4 && y >= Math.floor(H / 2) - 1 && y <= Math.floor(H / 2)) return iron[0]
-  const glint = x + y === 5 || x + y === 6
-  return glint && x > 1 && y > 1 ? steel[5] : pick(steel, 3 + (noise(x, y, f, 23, 3) > .8 ? 1 : 0))
+  const glint = x + y === 5 || x + y === 6, n = noise(x, y, f, 23, 2)
+  return glint && x > 1 && y > 1 ? steel[5] : pick(steel, 3 + (n > .74 ? 1 : n < .24 ? -1 : 0))
  },
  steam: f => pick(steam, (f.side === 4 ? 3 : f.side === 5 ? 1 : 2) + (noise(f.x, f.y, f, 27, 1) > .7 ? -1 : 0)),
  coal(f) {

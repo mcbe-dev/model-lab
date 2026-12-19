@@ -34,7 +34,7 @@ Use this guide for new members of the foundry. The [gallery](README.md) shows th
 | Smoke | `4a3a46 5e4c58 745f6b 8c7680` | Chimney puffs |
 | Steam | `9fb2be b9c8d2 d2dde4 e8eef0` | Steam over the quench barrel |
 
-Blocks and held items paint metal without a lighter top, because the game already shades each face. Large faces use wider and rarer clusters, and a one-texel light stroke marks the upper and left edge. Full-cube machine blocks share the `frame` border: a light outer frame, a dark inner line and four corner rivets around one 10 by 8 symbol with a drop shadow one texel right and down. Recess a dark opening behind a rim before adding another box, as on the chimney flue and the anvil's hardy hole.
+Blocks and held items keep the creatures' two-texel mottling on every face. Their tops stay at the side tone with a light stroke on one edge, because the game already shades each face. Keep frames, sign borders and lintels mottled too, since single-color lines read as flat. Full-cube machine blocks share the `frame` border: a light outer frame, a dark inner line and four corner rivets around one 10 by 8 symbol with a drop shadow one texel right and down. Recess a dark opening behind a rim before adding another box, as on the chimney flue and the anvil's hardy hole.
 
 Use `plate` and `guard` for riveted steel and enamel. Use `hazard` for a red plate with a striped window, `stripes` for a bare striped band, `grate` for fire behind bars and `moth` for an enamel wing with a hot eye spot. Stripes lean the same way on every panel. Reserve blue for water.
 

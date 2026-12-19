@@ -45,7 +45,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `bite`, `sweep`, `banish` and `pounce` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
-| Death | Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor. |
+| Death | Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
 
 Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Turn limbs away from the body and keep the amplitude low near the root of a tail.
 

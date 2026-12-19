@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.glaze_darter","texture_width":128,"texture_height":48,"visible_bounds_width":7,"visible_bounds_height":5,"visible_bounds_offset":[0,1.69,0]},"bones":[{"name":"heart","pivot":[0,20,0],"cubes":[{"origin":[-4,16,-5],"size":[8,8,10],"uv":[0,0]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.glaze_darter","texture_width":128,"texture_height":48,"visible_bounds_width":7,"visible_bounds_height":5,"visible_bounds_offset":[0,1.64,0]},"bones":[{"name":"heart","pivot":[0,20,0],"cubes":[{"origin":[-4,16,-5],"size":[8,8,10],"uv":[0,0]},
 {"origin":[-3,23,-4.5],"size":[6,2,9],"uv":[62,0]},
 {"origin":[-4.5,17.5,-5],"size":[9,5,2],"inflate":0.24,"uv":[98,20]},
 {"origin":[-3,17,4.5],"size":[6,6,4],"uv":[62,11]}]},

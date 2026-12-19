@@ -223,12 +223,15 @@ const koi = {
   p.turn('tail', 0, -22 * k)
  },
  death(p, u) {
-  const sink = smooth((u - .3) / .6), roll = smooth((u - .1) / .6)
-  p.move('heart', 0, -8 * sink)
+  // The rolled body is 11 px shallower below the heart than the upright one, so the
+  // sink trails the roll closely and a small dip covers the widest diagonal. The
+  // lower fin folds first so it never sweeps through the floor.
+  const roll = smooth((u - .05) / .5), sink = smooth((u - .15) / .47), fold = smooth((u - .05) / .2)
+  p.move('heart', 0, -11 * sink - 1.8 * sin(PI * min(1, max(0, (u - .24) / .36))))
   p.turn('heart', 0, 0, 84 * roll)
   p.turn('tail', 0, -5 * roll)
   for (const s of sides) {
-   p.turn('fin_' + side(s), 0, 0, (s > 0 ? 34 : 56) * roll)
+   p.turn('fin_' + side(s), 0, 0, s > 0 ? 34 * roll : 56 * fold)
    p.turn('ribbon_' + side(s) + '_0', 0, -s * 8 * roll)
   }
  }
@@ -276,7 +279,7 @@ const darter = {
  },
  death(p, u) {
   const sink = smooth(u / .7)
-  p.move('heart', 0, -8.6 * sink)
+  p.move('heart', 0, -13.2 * sink)
   p.turn('heart', -10 * hold(u, 0, .3, .5, .75), 200 * sink)
   for (const s of sides) {
    p.turn('wing_fore_' + side(s), 0, -s * 16 * sink, -s * 22 * sink)

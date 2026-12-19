@@ -60,7 +60,7 @@ All ten creatures are passive. The floating creatures move with ground navigatio
 /event entity @e[type=modelling:tassel_crane,c=1] modelling:death
 ```
 
-Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity.
+Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity. A natural kill takes the same path: a damage sensor catches the fatal hit, cancels it and fires the event, so the vanilla sideways topple and red flash never happen. The creature stops moving and ignores further damage while the full death clip plays to its last frame.
 
 ## Building with the blocks
 

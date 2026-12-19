@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.summit_mammoth","texture_width":512,"texture_height":256,"visible_bounds_width":13,"visible_bounds_height":8,"visible_bounds_offset":[0,3.36,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.summit_mammoth","texture_width":512,"texture_height":256,"visible_bounds_width":13,"visible_bounds_height":8,"visible_bounds_offset":[0,3.37,0]},"bones":[{"name":"root","pivot":[0,0,0],"cubes":[]},
 {"name":"heart","pivot":[0,16,18],"cubes":[{"origin":[-17,26,-23],"size":[34,28,50],"uv":[0,0]},
 {"origin":[-18,50,-24],"size":[36,8,22],"uv":[220,92]},
 {"origin":[-19,48,-4],"size":[38,8,32],"uv":[358,48]},

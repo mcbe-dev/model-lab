@@ -98,6 +98,13 @@ const eggs = {
  pack_husky: ['#4e5260', '#faf4ea'], scarf_seal: ['#f0e6d8', '#d65c14'],
  marker_hare: ['#faf4ea', '#191e29'], drift_narwhal: ['#35343f', '#a2e4da']
 }
+// A fatal hit starts the scripted death instead of the vanilla one, so the
+// body never tips onto its side and the whole death clip plays before despawn.
+const dyingFilter = {test: 'bool_property', domain: 'modelling:dying', value: true}
+const deathSensor = [
+ {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, {test: 'bool_property', domain: 'modelling:dying', operator: '!=', value: true}]}, event: 'modelling:death'}, deals_damage: 'no'},
+ {on_damage: {filters: dyingFilter}, deals_damage: 'no'}
+]
 function entityFiles(p, clips, files) {
  const {id, health, collision, runs} = p, type = 'modelling:' + id
  const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
@@ -155,11 +162,16 @@ function entityFiles(p, clips, files) {
   },
   component_groups: {
    ...Object.fromEntries(commands.map(key => ['modelling:' + key, {...timer(key, length(key), 'modelling:reset'), 'minecraft:movement': {value: 0}}])),
-   'modelling:fading': {...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0}},
+   'modelling:fading': {
+    ...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0},
+    'minecraft:body_rotation_blocked': {}, 'minecraft:knockback_resistance': {value: 1},
+    'minecraft:pushable': {is_pushable: false, is_pushable_by_piston: false}
+   },
    'modelling:gone': {'minecraft:instant_despawn': {}}
   },
   components: {
    'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:damage_sensor': {triggers: deathSensor},
    'minecraft:movement': {value: runs ? .3 : p.role === 'Boss' ? .14 : .17}, 'minecraft:movement.basic': {},
    ...runs ? {'minecraft:behavior.panic': {priority: 1, speed_multiplier: 1.5}} : {},
    'minecraft:navigation.walk': {avoid_water: true}, 'minecraft:jump.static': {},

@@ -35,7 +35,7 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:death
 \`\`\`
 
-Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity.
+Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A fatal hit fires the same event instead of the vanilla death, so a natural kill also plays the full clip without tipping the body onto its side. The creature ignores further damage and stands still until the clip ends.
 
 ## Building with the blocks
 

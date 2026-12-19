@@ -6,7 +6,7 @@ A jar of lightning on a short post. It guides the last flight home.
 
 [Standalone add-on](storm_lantern.mcaddon) · [Blockbench project](storm_lantern.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:storm_lantern`. The model has 11 cubes. The block emits light level 14 and has a solid collision box.
+Enable both packs and run `/give @s modelling:storm_lantern`. The model has 14 cubes. The block emits light level 14 and has a solid collision box.
 
 ## Orthographic views
 

@@ -6,7 +6,7 @@ A timber mast with a brass collar. Stack a few beneath a windsock.
 
 [Standalone add-on](mooring_post.mcaddon) · [Blockbench project](mooring_post.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:mooring_post`. The model has 4 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:mooring_post`. The model has 15 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

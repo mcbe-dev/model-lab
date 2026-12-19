@@ -14,7 +14,7 @@ export function addBlocks(products) {
  }
 
  {
-  const {box} = block('storm_crate', {
+  const {box, within} = block('storm_crate', {
    story: 'A red crate for heavy post. The bolt marks cargo that may travel through a storm.',
    solid: cube(16, 16), turns: true
   })
@@ -22,6 +22,11 @@ export function addBlocks(products) {
   box('red', 0, 13.5, 0, 16, 5, 16)
   for (const x of sides) for (const z of sides) box('navy', x * 6.5, 5.5, z * 6.5, 3, 11, 3)
   box('gold', 0, 12, -7.8, 4, 4, 2)
+  // A padlock hangs from the hasp, turned a few degrees off square.
+  within([0, 9.5, -8.6], {roll: 6}, () => {
+   box('ink', 0, 1.5, .5, 2, 2, 1)
+   box('gold', 0, -.5, 0, 3, 3, 1)
+  })
  }
  {
   const {box} = block('airmail_parcel', {
@@ -68,7 +73,7 @@ export function addBlocks(products) {
   box('timber', 0, 5.5, 0, 16, 2, 2)
  }
  {
-  const {box} = block('mooring_post', {
+  const {box, within, drum} = block('mooring_post', {
    story: 'A timber mast with a brass collar. Stack a few beneath a windsock.',
    solid: cube(8, 16)
   })
@@ -76,9 +81,13 @@ export function addBlocks(products) {
   box('navy', 0, 5, 0, 6, 2, 6)
   box('timber', 0, 8, 0, 4, 16, 4)
   box('gold', 0, 13, 0, 6, 3, 6)
+  // Two turns of line under the collar, with the loose end hanging toward the quay.
+  for (const y of [8, 10]) drum('rope', [0, y, 0], 6, 2)
+  within([2.5, 8, -2], {roll: -12}, () => box('rope', 0, -2, 0, 1, 4, 1))
+  for (const s of sides) box('gold', s * 3, 5.5, 0, 2, 1, 1)
  }
  {
-  const {box} = block('storm_lantern', {
+  const {box, within} = block('storm_lantern', {
    story: 'A jar of lightning on a short post. It guides the last flight home.',
    light: 14, solid: cube(10, 16)
   })
@@ -88,6 +97,11 @@ export function addBlocks(products) {
   for (const x of sides) for (const z of sides) box('ink', x * 3.4, 9.5, z * 3.4, 1, 7, 1)
   box('ink', 0, 13.5, 0, 9, 2, 9)
   box('gold', 0, 15, 0, 5, 2, 5)
+  // A carry bail, tipped back a little as if it was just set down.
+  within([0, 16, 0], {pitch: -10}, () => {
+   for (const s of sides) box('ink', s * 2.5, 1.5, 0, 1, 3, 1)
+   box('ink', 0, 3.5, 0, 6, 1, 1)
+  })
  }
  {
   const {box, within} = block('windsock', {
@@ -130,11 +144,13 @@ export function addBlocks(products) {
   for (const y of [6.5, 10.5]) box('timber', 0, y, -7, 14, 1, 2)
   for (const y of [4.5, 8.5, 12.5]) for (const s of sides) box('timber', s * 2.5, y, -7, 1, 3, 2)
   box('gold', 0, 15, -8.5, 6, 1, 1)
-  box('cream+envelope:1', -5, 4.5, -6.5, 3, 3, 3)
+  box('cream+envelope:1', -5, 4.5, -6.5, 3, 3, 3, {roll: 7})
   box('red+string:1', 0, 8.5, -6.5, 3, 3, 3)
-  box('cream+envelope:1', 5, 12.5, -6.5, 3, 3, 3)
+  box('cream+envelope:1', 5, 12.5, -6.5, 3, 3, 3, {roll: -6})
   box('cream', -5, 12, -6, 3, 2, 2)
   box('cream', 5, 4, -6, 2, 2, 2)
+  // A late letter pokes out of the middle row.
+  box('cream+envelope:1', 5.2, 9, -8, 2, 3, 3, {pitch: -12, roll: 9})
  }
  {
   const {box, drum} = block('rope_bollard', {

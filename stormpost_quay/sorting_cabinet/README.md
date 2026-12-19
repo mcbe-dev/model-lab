@@ -6,7 +6,7 @@ Nine pigeonholes in a timber frame. Each one holds the post for a single island.
 
 [Standalone add-on](sorting_cabinet.mcaddon) · [Blockbench project](sorting_cabinet.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:sorting_cabinet`. The model has 19 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
+Enable both packs and run `/give @s modelling:sorting_cabinet`. The model has 20 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
 
 ## Orthographic views
 

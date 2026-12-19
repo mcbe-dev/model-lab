@@ -6,7 +6,7 @@ A red crate for heavy post. The bolt marks cargo that may travel through a storm
 
 [Standalone add-on](storm_crate.mcaddon) · [Blockbench project](storm_crate.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:storm_crate`. The model has 7 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
+Enable both packs and run `/give @s modelling:storm_crate`. The model has 9 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
 
 ## Orthographic views
 

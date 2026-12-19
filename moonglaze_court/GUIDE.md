@@ -12,7 +12,7 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 - Draw thin cloth as zero-width boxes with a cutout texture. Each koi ribbon is one painted curve across five hinged planes.
 - Keep hands to a single block.
 - Keep block models within 30 units on each axis and on a single bone. Building blocks such as Glazed Tile and Moon Paving repeat their pattern within each 16 px face so neighbors join without a seam.
-- Draw item icons on a 16 px grid in [items.mjs](items.mjs) with the collection ramps and a 1 px `0a1038` outline.
+- Model each item in [items.mjs](items.mjs) with the collection kit and paint styles, 4 to 16 units in its longest axis, with the grip point at the origin under a single `grip_root` bone. Give it a first-person and third-person `hold` pose. Draw its 16 px icon from the model with the collection ramps and a 1 px `0a1038` outline.
 
 ## Pixel art
 

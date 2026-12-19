@@ -246,19 +246,53 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-// Items have no model: a 16 px icon, a behavior file and an enlarged preview.
+// Items keep a 16 px inventory icon and are held as a modeled attachable.
+const hand = side => Object.fromEntries(['position', 'rotation'].map(key => [key,
+ side.first[key].map((v, i) => 'c.is_first_person ? ' + v + ' : ' + side.third[key][i])]))
 for (const item of items) {
- const {id, title, category, components} = item, files = {}, image = icon(item)
+ const {id, title, category, components, bones, hold} = item, files = {}, image = icon(item)
+ const geometry = 'geometry.modelling.' + id, pose = 'animation.modelling.' + id + '.hold'
+ separateFaces(id, bones)
+ const texture = paint(item), {width, height} = texture, png = PNG.sync.write(texture)
+ const tree = editorTree(item)
+ for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
+ const {low, high} = bounds(vertices(bones))
+ const reach = Math.max(...low.map(Math.abs), ...high.map(Math.abs))
+ const exported = bones.map(({cubes, ...bone}) => bone.name === 'grip_root'
+  ? {...bone, binding: 'q.item_slot_to_bone_name(c.item_slot)'} : {...bone, cubes})
  files['BP/items/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:item': {
   description: {identifier: 'modelling:' + id, menu_category: {category}},
   components: {'minecraft:icon': 'modelling_' + id, 'minecraft:display_name': {value: 'item.modelling:' + id + '.name'}, ...components}
  }}
  files['RP/textures/items/' + id + '.png'] = PNG.sync.write(image)
+ files['RP/models/entity/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
+  description: {identifier: geometry, texture_width: width, texture_height: height,
+   visible_bounds_width: Math.ceil(reach / 8) + 1, visible_bounds_height: Math.ceil(reach / 8) + 1, visible_bounds_offset: [0, 0, 0]},
+  bones: exported
+ }]}
+ files['RP/textures/entity/' + id + '.png'] = png
+ files['RP/animations/' + id + '.animation.json'] = {format_version: '1.10.0', animations: {[pose]: {loop: true, bones: {grip_root: hand(hold)}}}}
+ files['RP/attachables/' + id + '.json'] = {format_version: '1.10.0', 'minecraft:attachable': {description: {
+  identifier: 'modelling:' + id,
+  materials: {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'},
+  textures: {default: 'textures/entity/' + id, enchanted: 'textures/misc/enchanted_item_glint'},
+  geometry: {default: geometry},
+  render_controllers: ['controller.render.item_default'],
+  animations: {hold: pose},
+  scripts: {animate: ['hold']}
+ }}}
+ write(id + '/' + id + '.bbmodel', encode({
+  meta: {format_version: '4.10', model_format: 'bedrock', box_uv: true},
+  name: id, model_identifier: 'modelling.' + id, visible_box: [2, 2, 0],
+  resolution: {width, height}, ...tree,
+  textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
+  animations: []
+ }))
  const preview = id + '/previews/' + id + '-icon.png', large = enlarge(image)
  // Compare pixels so a re-encoded preview is left alone.
  if (!fs.existsSync(preview) || !PNG.sync.read(fs.readFileSync(preview)).data.equals(large.data)) write(preview, PNG.sync.write(large))
  Object.assign(combined, files)
  bundle(id, title, files, [{...item, item: true}])
- console.log(id, 'item')
+ console.log(id, width + 'x' + height, tree.elements.length, 'cubes', 'held item')
 }
 bundle(collection, collectionTitle, combined, [...products, ...items.map(p => ({...p, item: true}))])

@@ -11,7 +11,9 @@ export const ramps = {
  vine: ramp('12306c 1d4892 2c66bc 4a8ce0'),
  flame: ramp('c8805c eeb684 fcdca8 fff2cc ffffff'),
  pool: ramp('163a78 1e4c90 2c66a8 5a9cd0'),
- maw: ramp('0a1038 121a4c 1c2660')
+ maw: ramp('0a1038 121a4c 1c2660'),
+ gold: ramp('5c3a1a 8a5a22 b88232 dcaa48 f2d070 fff0b0'),
+ crust: ramp('7a3e1c a05a26 c27a34 dc9c48 f0c068 fce0a0')
 }
 
 const motif = (x, y, W, H, margin) => flower(W, H, margin)(x, y)
@@ -246,6 +248,66 @@ function cap({x, y, W, H, side}) {
 }
 Object.assign(styles, {tile, paving, barrel, trough, cap})
 
+// Held items: gold fittings, baked crust, tea and a glaze-loaded brush.
+Object.assign(styles, {
+ gold(f) {
+  const {x, y, W, H, side} = f
+  const n = cluster(x, y, W, H, side + 11)
+  if (side === 4) return ramps.gold[x === 0 || y === H - 1 ? 5 : n > .6 ? 4 : 3]
+  if (side === 5) return ramps.gold[n > .5 ? 1 : 0]
+  let tone = 2 + (n > .75 ? 1 : n < .2 ? -1 : 0)
+  if (y === 0 && H > 1) tone = 4
+  else if (y === H - 1 && H > 2) tone = 1
+  if (x === 0 && W > 2 && y > 0) tone += 1
+  return ramps.gold[clamp(tone, 5)]
+ },
+ crust(f) {
+  const {x, y, W, H, side} = f
+  const n = cluster(x, y, W, H, side + 13)
+  if (side === 5) return ramps.crust[n > .5 ? 1 : 0]
+  if (side === 4) {
+   const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
+   if (W < 7 || H < 7) return ramps.crust[edge === 0 ? 4 : n > .6 ? 3 : 2]
+   if (edge === 0) return ramps.crust[x === 0 || y === H - 1 ? 5 : 4]
+   if (edge === 1) return ramps.crust[1]
+   const height = motif(x, y, W, H, 1)
+   if (height) return ramps.crust[height > .55 ? 5 : 4]
+   return ramps.crust[n > .7 ? 3 : 2]
+  }
+  if (y === 0) return ramps.crust[n > .4 ? 5 : 4]
+  if (y === H - 1 && H > 2) return ramps.crust[1]
+  return ramps.crust[(x + (side % 2)) % 3 === 2 ? 2 : n > .8 ? 4 : 3]
+ },
+ tea(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return ramps.pool[side === 5 ? (x + y) % 3 ? 0 : 1 : 1 + (x + y) % 2]
+  const r = Math.hypot(x + .5 - W / 2, y + .5 - H / 2)
+  if (r < 1.2) return ramps.glow[4]
+  if (Math.abs(r - 2.2) < .5) return ramps.glow[3]
+  return ramps.glow[cluster(x, y, W, H, 17) > .6 ? 2 : 1]
+ },
+ nacre(f) {
+  const {x, y, W, H, side} = f
+  const n = cluster(x, y, W, H, side + 19)
+  if (side === 4) return x + y < 3 ? ramps.marble[7] : ramps.petal[n > .5 ? 8 : 7]
+  if (side === 5) return ramps.petal[4 + (n > .5 ? 1 : 0)]
+  const lit = 1 - (y + .5) / H - (side === 0 || side === 3 ? .25 : 0)
+  if (lit > .7 && x === 1 && W > 3) return ramps.marble[7]
+  return ramps.petal[clamp(4.4 + lit * 4.2 + (n > .8 ? .6 : 0), 8)]
+ },
+ bristle(f, tier) {
+  const {x, y, H, side} = f
+  const t = Number(tier)
+  const check = (f.x + y) % 2
+  if (side === 5) return t ? ramps.cobalt[1 + check] : ramps.marble[5 + check]
+  if (side === 4) return t === 2 ? ramps.cobalt[4 + check] : ramps.marble[6 + check]
+  const streak = (x + side) % 2
+  if (t === 0) return ramps.marble[y === H - 1 ? 4 : streak ? 6 : 7]
+  if (t === 1) return y < H / 2 ? ramps.cobalt[streak ? 3 : 4] : ramps.marble[streak ? 5 : 6]
+  return ramps.cobalt[y === 0 ? 5 : streak ? 2 : 3]
+ }
+})
+
 function traceSpiral() {
  const corners = [[0, 0], [16, 0], [16, 16], [0, 16], [0, 4], [12, 4], [12, 12], [4, 12], [4, 8], [8, 8]]
  const cells = new Set()
@@ -291,7 +353,7 @@ export function color(paint, face) {
  const [style, a, b, c] = paint.split(':')
  if (style === 'petal') return petalColor(face, Number(a), Number(b) / 100, Number(c) / 100)
  if (style === 'sash') return sashColor(face, sashes[a], Number(b))
- return styles[style](face)
+ return styles[style](face, a, b, c)
 }
 
 function pack(tiles, width) {

@@ -25,16 +25,11 @@
 | [Glazed Roof Tiles](glazed_roof_tiles/) | ![Glazed Roof Tiles](glazed_roof_tiles/previews/glazed_roof_tiles-3d.png) | ![Glazed Roof Tiles](glazed_roof_tiles/previews/glazed_roof_tiles-3d.png) |
 | [Lattice Screen](lattice_screen/) | ![Lattice Screen](lattice_screen/previews/lattice_screen-3d.png) | ![Lattice Screen](lattice_screen/previews/lattice_screen-3d.png) |
 | [Moon Basin](moon_basin/) | ![Moon Basin](moon_basin/previews/moon_basin-3d.png) | ![Moon Basin](moon_basin/previews/moon_basin-3d.png) |
-
-### Items
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-| [Glaze Shard](glaze_shard/) | ![Glaze Shard](glaze_shard/previews/glaze_shard-icon.png) | ![Glaze Shard](glaze_shard/previews/glaze_shard-icon.png) |
-| [Moon Pearl](moon_pearl/) | ![Moon Pearl](moon_pearl/previews/moon_pearl-icon.png) | ![Moon Pearl](moon_pearl/previews/moon_pearl-icon.png) |
-| [Lotus Mooncake](lotus_mooncake/) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-icon.png) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-icon.png) |
-| [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-icon.png) | ![Moon Tea](moon_tea/previews/moon_tea-icon.png) |
-| [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-icon.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-icon.png) |
+| [Glaze Shard](glaze_shard/) | ![Glaze Shard](glaze_shard/previews/glaze_shard-3d.png) | ![Glaze Shard](glaze_shard/previews/glaze_shard-3d.png) |
+| [Moon Pearl](moon_pearl/) | ![Moon Pearl](moon_pearl/previews/moon_pearl-3d.png) | ![Moon Pearl](moon_pearl/previews/moon_pearl-3d.png) |
+| [Lotus Mooncake](lotus_mooncake/) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-3d.png) | ![Lotus Mooncake](lotus_mooncake/previews/lotus_mooncake-3d.png) |
+| [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) |
+| [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) |
 
 [Download all twenty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -95,7 +90,7 @@ Pave the terraces with [Moon Paving](moon_paving/) and face floors and walls wit
 
 ## Items
 
-Five plain items come from the garden. [Glaze Shard](glaze_shard/) and [Moon Pearl](moon_pearl/) are materials. [Lotus Mooncake](lotus_mooncake/) is food and [Moon Tea](moon_tea/) is a drink that can be taken at any time. The [Glaze Brush](glaze_brush/) is a held tool. They use vanilla item components only.
+Five items come from the garden. Each keeps a 16 px inventory icon and is held as a small 3D model through an attachable. [Glaze Shard](glaze_shard/) and [Moon Pearl](moon_pearl/) are materials. [Lotus Mooncake](lotus_mooncake/) is food and [Moon Tea](moon_tea/) is a drink that can be taken at any time. The [Glaze Brush](glaze_brush/) is a held tool. Their gameplay uses vanilla item components only.
 
 ## Source and checks
 

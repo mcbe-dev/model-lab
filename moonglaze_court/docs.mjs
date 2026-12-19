@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
 import {items} from './items.mjs'
+import {vertices, bounds} from './rig.mjs'
 import {gesture, triggers} from './motion.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
 
@@ -12,13 +13,7 @@ fs.writeFileSync('README.md', `# Moonglaze Court
 
 ![Ten porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
-${collectionTable(products)}
-
-### Items
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-${list(items.map(({id, title}) => `| [${title}](${id}/) | ![${title}](${id}/previews/${id}-icon.png) | ![${title}](${id}/previews/${id}-icon.png) |`))}
+${collectionTable([...products, ...items])}
 
 [Download all twenty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -53,7 +48,7 @@ Pave the terraces with [Moon Paving](moon_paving/) and face floors and walls wit
 
 ## Items
 
-Five plain items come from the garden. [Glaze Shard](glaze_shard/) and [Moon Pearl](moon_pearl/) are materials. [Lotus Mooncake](lotus_mooncake/) is food and [Moon Tea](moon_tea/) is a drink that can be taken at any time. The [Glaze Brush](glaze_brush/) is a held tool. They use vanilla item components only.
+Five items come from the garden. Each keeps a 16 px inventory icon and is held as a small 3D model through an attachable. [Glaze Shard](glaze_shard/) and [Moon Pearl](moon_pearl/) are materials. [Lotus Mooncake](lotus_mooncake/) is food and [Moon Tea](moon_tea/) is a drink that can be taken at any time. The [Glaze Brush](glaze_brush/) is a held tool. Their gameplay uses vanilla item components only.
 
 ## Source and checks
 
@@ -96,16 +91,31 @@ for (const p of products) {
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
 }
 
-for (const {id, title, story, use, components} of items) {
+for (const {id, title, story, use, components, bones} of items) {
  const food = components['minecraft:food']
+ const image = (key, alt) => '![' + title + ' ' + alt + '](previews/' + id + '-' + key + '.png)'
+ const cubes = bones.flatMap(b => b.cubes).length
+ const {low, high} = bounds(vertices(bones))
+ const [w, h, d] = high.map((v, i) => Math.round(v - low[i]))
  fs.writeFileSync(id + '/README.md', [
   '# ' + title,
   story,
-  `![${title} icon](previews/${id}-icon.png)`,
-  `[Standalone add-on](${id}.mcaddon) · [Moonglaze Court](../)`,
+  image('3d', 'three-quarter view'),
+  `**${w} wide × ${h} high × ${d} deep** · ${cubes} cubes · [Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Moonglaze Court](../)`,
   `Enable both packs and run \`/give @s modelling:${id}\`. ${use}`,
-  'The 16 px icon is drawn in the collection palette and shown enlarged 16 times with no smoothing. ' + (food ? 'Consuming it uses the vanilla `minecraft:food`, `minecraft:use_animation` and `minecraft:use_modifiers` components.' : 'The item uses vanilla item components only.'),
-  `[Icon](RP/textures/items/${id}.png) · [Behavior](BP/items/${id}.json) · [Item atlas](RP/textures/item_texture.json)`,
-  'The [collection tests](../check.mjs) cover the exports. Live Bedrock testing is pending.'
+  '## Hand poses',
+  'The attachable binds a single `grip_root` bone to the hand slot and turns it with one fixed `hold` pose per camera perspective. The grip point sits at the model origin. Both previews center the item to show its local turn before the player arm transform.',
+  list(['| First person | Third person |', '|:---:|:---:|', '| ' + image('hold-first', 'first-person grip') + ' | ' + image('hold-third', 'third-person grip') + ' |']),
+  '## Six views',
+  list(['| Front | Back | Left |', '|:---:|:---:|:---:|', '| ' + ['front', 'back', 'left'].map(k => image(k, k)).join(' | ') + ' |',
+   '| **Right** | **Top** | **Bottom** |', '| ' + ['right', 'top', 'bottom'].map(k => image(k, k)).join(' | ') + ' |']),
+  '## Texture and icon',
+  list(['| Model texture | Inventory icon · 16×16 |', '|:---:|:---:|', '| ' + image('texture', 'enlarged texture') + ' | ' + image('icon', 'enlarged icon') + ' |']),
+  'The model is painted with the collection styles in a single Box UV texture. The icon is drawn by hand in the same palette with a 1 px outline and shown enlarged 16 times with no smoothing. ' + (food ? 'Consuming it uses the vanilla `minecraft:food`, `minecraft:use_animation` and `minecraft:use_modifiers` components.' : 'The item uses vanilla item components only.'),
+  '## Asset references',
+  list(['| View | Files |', '| --- | --- |',
+   `| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |`,
+   `| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [Texture](RP/textures/entity/${id}.png) |`]),
+  'The [collection tests](../check.mjs) cover the exports, the binding and the previews. The previews are offline renders. Live Bedrock testing is pending.'
  ].join('\n\n') + '\n')
 }

@@ -8,6 +8,7 @@ import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep} from './paint.mjs'
+import {items} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -18,16 +19,17 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, yaw, pitch}) {
- const kind = mob ? 'entity' : 'blocks', folder = id + '/'
+export function load({id, mob, item, yaw, pitch}) {
+ const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  return {
   id, mob, yaw, pitch,
-  bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones,
+  item, hold: item && read(folder + 'RP/animations/' + id + '.animation.json').animations['animation.modelling.' + id + '.hold'].bones.grip_root,
+  bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones.map(b => ({cubes: [], ...b})),
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
   atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
-  clips: mob ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
+  clips: mob && !item ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
    .map(([name, clip]) => [name.split('.').at(-1), clip])) : {},
   out: folder + 'previews/' + id + '-'
  }
@@ -44,7 +46,7 @@ function enlarge(source, n) {
 function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
- view.place(p, pose, {lit: !p.mob})
+ view.place(p, pose, {lit: !p.mob && !p.item})
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -59,9 +61,20 @@ function stills(p) {
  const span = Math.max(...frames.map(([, f]) => f.span))
  for (const [name, frame] of frames) savePng(p.out + name + '.png', shot(p, 480, {...frame, span}, undefined, {glow: false}))
  savePng(p.out + 'texture.png', enlarge(p.atlas, p.atlas.width > 128 ? 4 : 6))
+ if (p.item) return grips(p, hero)
  const icon = shot(p, 32, {...hero, span: hero.span / 1.1}, pose, {backdrop: false, glow: false})
  savePng(p.id + '/' + p.id + '.png', icon)
  savePng(p.out + 'icon.png', enlarge(icon, 10))
+}
+// Each hand pose turns grip_root as the attachable animation does. Like Tide Lantern,
+// the previews center the item to show its local turn before the player arm transform.
+function grips(p, hero) {
+ for (const [name, first] of [['first', true], ['third', false]]) {
+  const resolve = value => Number(value.split('?')[1].split(':')[first ? 0 : 1])
+  const pose = {grip_root: {position: [0, 0, 0], rotation: p.hold.rotation.map(resolve), scale: [1, 1, 1]}}
+  const frame = {yaw: hero.yaw, pitch: .3, ...fit(vertices(p.bones, pose), hero.yaw, .3, 1, 1.3)}
+  savePng(p.out + 'hold-' + name + '.png', shot(p, 448, frame, pose, {quality: 2, ground: false}))
+ }
 }
 function motionFrame(p) {
  const points = Object.values(p.clips).flatMap(clip => Array.from({length: 9}, (_, i) =>
@@ -91,12 +104,14 @@ function animations(p) {
  }
 }
 
-const chosen = products.filter(p => !picked.length || picked.includes(p.id))
+const chosen = [...products, ...items.map(({id, title}) => ({id, title, item: true, yaw: .62, pitch: .36}))]
+ .filter(p => !picked.length || picked.includes(p.id))
 if (!flags.has('--scene')) for (const entry of chosen) {
  if (!wanted('*',entry.id)) continue
  const p = load(entry)
  fs.mkdirSync(p.id + '/previews', {recursive: true})
  if (wanted('stills',p.id) && !flags.has('--reels-only')) stills(p)
+ if (p.item) continue
  if (p.mob && !flags.has('--stills')) animations(p)
 }
 if (wanted('scene') && (flags.has('--scene') || !picked.length && !flags.has('--reels-only'))) {

@@ -507,7 +507,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .5, pit
  box('hedgeface', 0, 6.5, -12, 3, 3, 3)
  box('nose', 0, 7.5, -13.8, 1, 1, 1)
  for (const s of sides) box('hedgeear', s * 3, 10.5, -7, 2, 2, 1)
- gaze('head', 2, 8.5, -10.5, {eye: 'bead', lid: 'hedgeface', w: 1, h: 2})
+ gaze('head', 2, 8.5, -11, {eye: 'bead', lid: 'hedgeface', w: 1, h: 2})
  for (const s of sides) for (const [name, z] of [['front', -3], ['rear', 5]]) {
   bone('leg_' + name + '_' + side(s), s * 3.5, 4, z)
   box('hedgepaw', s * 3.5, 2, z - .5, 3, 4, 3)

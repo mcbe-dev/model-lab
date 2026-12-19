@@ -104,9 +104,9 @@ function boards(f) {
 const styles = {
  gold, scarlet, linen, cream, fur, jade, hide, robe: solid('jade', 2, {lift: .4}), silk: solid('linen', 4, {grain: .3}),
  iron: solid('iron', 2), paw: solid('ink', 3), toe: solid('ink', 4), nose: solid('ink', 1), bark: solid('hide', 1),
- dough: cream, bao: solid('dough', 5, {grain: .12}), ivory: solid('dough', 4, {lift: .4}), crust: solid('dough', 2), noodle: solid('gold', 4, {grain: .3}),
+ dough: cream, bao: solid('dough', 5, {grain: .3}), ivory: solid('dough', 4, {lift: .4}), crust: solid('dough', 2), noodle: solid('gold', 4, {grain: .3}),
  carrot: solid('orange', 2, {grain: .3}), yolk: solid('orange', 3), beak: solid('orange', 2), scallion: solid('stalk', 4, {grain: .28}), leafblade: solid('stalk', 4),
- porcelain: solid('linen', 4), eggwhite: solid('linen', 5), tongue: solid('pink', 1), mane: solid('hide', 1),
+ porcelain: solid('linen', 4), eggwhite: solid('linen', 5, {grain: .34}), tongue: solid('pink', 1), mane: solid('hide', 1),
  turtle: solid('turtle', 3, {grain: .28}), belly: solid('gold', 3, {grain: .3}), leather: solid('hide', 1), broth: solid('gold', 2),
  seam: solid('bamboo', 1), shank: solid('hide', 1), chopstick: solid('bamboo', 5), cane: solid('bamboo', 4, {grain: .3}),
  bead: f => f.x === f.W - 1 && f.y === 0 ? ramps.ink[4] : ramps.ink[(f.x + f.y) % 3 ? 0 : 1],
@@ -264,7 +264,8 @@ const styles = {
  chick(f) {
   const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)
   if (side === 1 && X > 6 && X < 9 && (y === 7 || y === 8)) return ramps.pink[3]
-  return shade('dough', 5, f, {grain: .12})
+  // Steamed dough: soft two-texel dimples one step down, so the big round body is never one flat white.
+  return shade('dough', 5, f, {grain: .3})
  },
  folds(f) {
   if (f.side === 4) {
@@ -327,6 +328,8 @@ const styles = {
   const {side, y} = f
   if (side === 1 && y < 4) return crease(f, 2, 4)
   if (side === 4) return crease(f, 3, 4)
+  // The brow wrinkles wrap around to the sides of the head above the cheeks.
+  if ((side === 0 || side === 2) && y < 4) return crease(f, 3, 4)
   return coat(f, 4)
  },
  muzzle(f) {

@@ -3,6 +3,7 @@ import {editorArt} from '../material.mjs'
 import {composite,single,route,hits,duration} from './playback.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
+import {dyingSafe} from '../sensor-check.mjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {PNG} from 'pngjs'
@@ -12,6 +13,7 @@ const groups=m.outliner.flatMap(g=>[g,...g.children.filter(c=>c.name)])
 const g=read('RP/models/entity/void_watcher.geo.json')['minecraft:geometry'][0]
 const client=read('RP/entity/void_watcher.entity.json')['minecraft:client_entity'].description
 const bp=read('BP/entities/void_watcher.json')['minecraft:entity']
+dyingSafe(bp,['modelling:attack','modelling:death'])
 const clips=read('RP/animations/void_watcher.animation.json').animations
 const ctl=read('RP/animation_controllers/void_watcher.json').animation_controllers[client.animations.state]
 assert.equal(client.identifier,bp.description.identifier)

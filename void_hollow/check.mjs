@@ -11,6 +11,7 @@ import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
 import {conflicts} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
+import {dyingSafe} from './sensor-check.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()
@@ -272,6 +273,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
  if(mob){
   const client=json(r+'RP/entity/'+id+'.entity.json')['minecraft:client_entity'].description
   const bp=json(r+'BP/entities/'+id+'.json')['minecraft:entity']
+  dyingSafe(bp,['modelling:attack','modelling:ranged','modelling:death'])
   if(young)assert.equal(bp.components['minecraft:scale'].value,1/3)
   if(adult)assert(!bp.components['minecraft:scale'])
   assert.equal(client.identifier,bp.description.identifier)

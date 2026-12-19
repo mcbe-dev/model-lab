@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:buoy_sea_lion",
+      "geometry": {
+        "default": "geometry.modelling.buoy_sea_lion"
+      },
+      "textures": {
+        "default": "textures/entity/buoy_sea_lion"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.buoy_sea_lion.idle",
+        "walk": "animation.modelling.buoy_sea_lion.walk",
+        "balance": "animation.modelling.buoy_sea_lion.balance",
+        "hit": "animation.modelling.buoy_sea_lion.hit",
+        "death": "animation.modelling.buoy_sea_lion.death",
+        "state": "controller.animation.modelling.buoy_sea_lion"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.buoy_sea_lion"
+      ],
+      "spawn_egg": {
+        "base_color": "#7f6a5c",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

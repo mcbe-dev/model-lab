@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:coral_nudibranch",
+      "geometry": {
+        "default": "geometry.modelling.coral_nudibranch"
+      },
+      "textures": {
+        "default": "textures/entity/coral_nudibranch"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.coral_nudibranch.idle",
+        "walk": "animation.modelling.coral_nudibranch.walk",
+        "ripple": "animation.modelling.coral_nudibranch.ripple",
+        "hit": "animation.modelling.coral_nudibranch.hit",
+        "death": "animation.modelling.coral_nudibranch.death",
+        "state": "controller.animation.modelling.coral_nudibranch"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.coral_nudibranch"
+      ],
+      "spawn_egg": {
+        "base_color": "#f95266",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

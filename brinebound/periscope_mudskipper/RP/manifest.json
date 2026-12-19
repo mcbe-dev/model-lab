@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Periscope Mudskipper RP",
+    "description": "Brinebound • Periscope Mudskipper",
+    "uuid": "78f9d135-9fed-481e-89c8-1221a371ce8c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "55ca61df-3bd0-47f1-8aad-591f9095b1e6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

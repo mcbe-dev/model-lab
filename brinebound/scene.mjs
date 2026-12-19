@@ -3,7 +3,7 @@ import {paint} from './paint.mjs'
 // Stage the exported rigs together in one orthographic view.
 export function renderScene(camera,products){
  const w=1720,h=1100
- const {im,place,shade,project,scale}=camera(w,h,0,.31,176,30,'scene')
+ const {im,place,shade,project,scale}=camera(w,h,0,.31,194,25,'scene')
  let seed=714
  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
  // Shafts of filtered light and suspended plankton behind the lock.
@@ -56,12 +56,12 @@ export function renderScene(camera,products){
  stage([.18,.44,.52])
  shade(w/2,h*.35,w*.86,h*.72,.46,[12,79,91])
  shade(w/2,h*.37,w*.27,h*.52,.55,[9,46,65])
- for(let i=-5;i<=5;i++)for(let j=-3;j<=2;j++){
+ for(let i=-6;i<=6;i++)for(let j=-6;j<=2;j++){
   box('reef',14*i,-4,14*j,14,8,14)
-  if(j===-3){
-   box('bronze',14*i,-4,-49,14,7,1)
-   box('dark',14*i,-4,-50,10,4,1)
-   box('gold',14*i,-4,-51,2,2,2,45)
+  if(j===-6){
+   box('bronze',14*i,-4,-91,14,7,1)
+   box('dark',14*i,-4,-92,10,4,1)
+   box('gold',14*i,-4,-93,2,2,2,45)
   }
  }
  for(const s of [-1,1]){
@@ -112,6 +112,17 @@ export function renderScene(camera,products){
  put('sextant_otter',76,0,-46,-.6,.8,'sight',.6)
  put('anchor_seahorse',-74,14,-30,.4,.66,'idle',.4)
  put('porthole_puffer',-26,18,-34,-.3,.7,'idle',.6)
+ // The third crew lines the front of the quay.
+ put('buoy_sea_lion',-80,0,-80,.6,.62,'balance',.5)
+ put('tow_retriever',-58,0,-86,.45,.66,'tug',.45)
+ put('periscope_mudskipper',-40,0,-84,.3,.8,'idle',.3)
+ put('lifebuoy_corgi',-22,0,-88,.2,.7,'wiggle',.5)
+ put('coral_nudibranch',-6,0,-84,.1,.85,'ripple',.5)
+ put('captain_bulldog',12,0,-88,-.15,.68,'salute',.55)
+ put('rivet_lobster',30,0,-84,-.3,.8,'snip',.5)
+ put('galley_cat',46,0,-88,-.45,.75,'stretch',.55)
+ put('deckhand_puffin',64,0,-84,-.6,.78,'flap',.5)
+ put('bell_snail',82,0,-80,-.7,.72,'idle',.4)
  if(seen.size!==crew.size)throw Error('Incomplete Brinebound scene')
  // Bloom only the lemon lights actually visible after depth testing.
  const glow=new Float32Array(w*h)

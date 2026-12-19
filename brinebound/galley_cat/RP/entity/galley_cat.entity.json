@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:galley_cat",
+      "geometry": {
+        "default": "geometry.modelling.galley_cat"
+      },
+      "textures": {
+        "default": "textures/entity/galley_cat"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.galley_cat.idle",
+        "walk": "animation.modelling.galley_cat.walk",
+        "stretch": "animation.modelling.galley_cat.stretch",
+        "hit": "animation.modelling.galley_cat.hit",
+        "death": "animation.modelling.galley_cat.death",
+        "state": "controller.animation.modelling.galley_cat"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.galley_cat"
+      ],
+      "spawn_egg": {
+        "base_color": "#9fb2bf",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

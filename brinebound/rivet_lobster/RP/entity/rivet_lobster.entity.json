@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rivet_lobster",
+      "geometry": {
+        "default": "geometry.modelling.rivet_lobster"
+      },
+      "textures": {
+        "default": "textures/entity/rivet_lobster"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rivet_lobster.idle",
+        "walk": "animation.modelling.rivet_lobster.walk",
+        "snip": "animation.modelling.rivet_lobster.snip",
+        "hit": "animation.modelling.rivet_lobster.hit",
+        "death": "animation.modelling.rivet_lobster.death",
+        "state": "controller.animation.modelling.rivet_lobster"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rivet_lobster"
+      ],
+      "spawn_egg": {
+        "base_color": "#d83356",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:deckhand_puffin",
+      "geometry": {
+        "default": "geometry.modelling.deckhand_puffin"
+      },
+      "textures": {
+        "default": "textures/entity/deckhand_puffin"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.deckhand_puffin.idle",
+        "walk": "animation.modelling.deckhand_puffin.walk",
+        "flap": "animation.modelling.deckhand_puffin.flap",
+        "hit": "animation.modelling.deckhand_puffin.hit",
+        "death": "animation.modelling.deckhand_puffin.death",
+        "state": "controller.animation.modelling.deckhand_puffin"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.deckhand_puffin"
+      ],
+      "spawn_egg": {
+        "base_color": "#ff5d8e",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

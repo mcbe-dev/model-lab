@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coral Nudibranch BP",
+    "description": "Brinebound • Coral Nudibranch",
+    "uuid": "2ede454d-206f-4478-87bf-431913d7feb0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c548daf5-26a4-42ef-8972-b9dbd5e1f6d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6c3886df-7d86-4678-8344-6e407bb07644",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

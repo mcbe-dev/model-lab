@@ -13,6 +13,7 @@ export const colors={
  pink:'8a2053 bd2664 ee3972 ff5d8e ff94a2 ffcbaf',
  fur:'2e1a1f 4a2a26 6b402f 8e5a3b b07a4c d4a066',
  foam:'34445a 4f6479 74899b 9fb2bf cbd9de eef5f2',
+ seal:'2c2228 46363a 655150 857064 a99282 cdb7a2',
  shine:'d8e4e6 eef4f2 ffffff ffffff ffffff ffffff'
 }
 for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lifebuoy Corgi BP",
+    "description": "Brinebound • Lifebuoy Corgi",
+    "uuid": "169fe5c2-7670-4ce3-8ca8-354f635c3371",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b5b3d0d2-03b6-470e-84be-09f55c2126cc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0de13256-68d7-483e-8b5e-e6892249198c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

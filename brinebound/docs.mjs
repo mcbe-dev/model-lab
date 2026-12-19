@@ -17,7 +17,7 @@ ${collectionTable([...products,...blocks,...items])}
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds twenty creatures, five building blocks and five modeled items.
+The collection holds thirty creatures, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -25,7 +25,9 @@ The salvage crew has found the gate to a drowned port. The lamplighter signals t
 
 A second crew keeps the dock running. A terrier in a sou'wester stands watch, a gull bosun calls the shifts and an otter takes sightings with a brass sextant. A rat hauls messages in a corked bottle, a hermit crab lives in a rum keg and an old walrus guards the slipway with brass-capped tusks. A giant clam keeps the best pearl, a starfish carries the compass, a seahorse tows a spare anchor and a pufferfish keeps watch through a porthole monocle.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all twenty creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
+A third crew works the quay itself. A chocolate retriever brings the tow line ashore, a corgi patrols the pier in a life ring and an old bulldog skippers the harbor tug in a captain's cap. A sea lion balances a marker buoy for the crowd, a grey tabby keeps the galley free of mice and a puffin deckhand runs errands with sprats in its beak. Down in the tide pools a riveted lobster inspects the welds, a mudskipper peers through bronze-rimmed eyes, a sea slug ripples its coral tufts and a snail carries a diving bell for a shell.
+
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -36,7 +38,7 @@ ${products.map(p=>summon(p.id)).join('\n')}
 /event entity @e[type=modelling:keel_turtle,c=1] modelling:death
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl and sniff animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple and hide animations are visual only.
 
 ## Building the port
 

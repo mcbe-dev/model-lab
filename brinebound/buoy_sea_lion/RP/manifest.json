@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Buoy Sea Lion RP",
+    "description": "Brinebound • Buoy Sea Lion",
+    "uuid": "1c85c60c-e1db-4cbf-88bf-b14c42dcb62b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a6099599-f65d-40fd-8efb-6dc74bdb895d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

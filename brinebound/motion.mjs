@@ -52,6 +52,7 @@ export function animate(p){
   const {reach}=p.joints[name]
   if(reach)act(name,t=>mul(reach,drive(t)),'position')
  }
+ rituals[p.id]?.(act,{drive,strike,p})
  const hit=add('hit',9)
  hit('body',t=>mul([16,0,-11],Math.sin(Math.PI*t**.6)))
  hit('body',t=>[0,1.3*Math.sin(t*Math.PI),2*Math.sin(t*Math.PI)],'position')
@@ -294,4 +295,149 @@ Object.assign(deaths,{
   k('tail1',t=>[0,50*ramp(t,.35,.85),0])
   k('bottle',t=>[0,0,-12*land(t,.4,.85)])
  },.7]
+})
+// Signature motions that the shared accent curve cannot express. Each overrides only the tracks it names.
+const beat=(t,n)=>Math.sin(2*Math.PI*n*t)
+export const rituals={
+ tow_retriever:(k,{drive})=>{
+  k('body',t=>[-3*drive(t),0,0])
+  k('head',t=>[6*drive(t),20*beat(t,3)*drive(t),8*beat(t,3)*drive(t)])
+  k('rope',t=>[0,0,-24*beat(t-.04,3)*drive(t)])
+  k('tail',t=>[0,30*beat(t,4)*drive(t),0])
+ },
+ lifebuoy_corgi:(k,{drive})=>{
+  k('body',t=>[0,10*beat(t,4)*drive(t),4*beat(t,4)*drive(t)])
+  k('head',t=>[-4*drive(t),-9*beat(t,4)*drive(t),6*drive(t)])
+  k('tail',t=>[0,45*beat(t,8)*drive(t),0])
+ },
+ captain_bulldog:(k,{drive})=>{
+  k('body',t=>[14*drive(t),0,3*drive(t)])
+  k('body',t=>[0,.8*drive(t),0],'position')
+  k('stride_fl',t=>[-120*drive(t),0,-30*drive(t)])
+  for(const s of ['l','r'])k('stride_b'+s,t=>[-14*drive(t),0,0])
+  k('head',t=>[-6*drive(t),-6*drive(t),4*drive(t)])
+  k('hat',t=>[-5*drive(t),0,0])
+ },
+ buoy_sea_lion:(k,{drive})=>{
+  k('ball',t=>[0,720*ramp(t,.12,.82),7*beat(t,2)*drive(t)])
+  k('ball',t=>[1.2*beat(t,2)*drive(t),0,0],'position')
+ },
+ rivet_lobster:(k,{drive})=>{
+  for(const s of ['l','r'])k('nipper_'+s,t=>[34*Math.abs(beat(t,3))*drive(t),0,0])
+ },
+ deckhand_puffin:(k,{drive})=>{
+  for(const s of [-1,1])k('wing_'+(s<0?'l':'r'),t=>[0,0,s*70*(.5-.5*Math.cos(10*Math.PI*t))*drive(t)])
+ },
+ galley_cat:(k,{drive})=>{
+  k('body',t=>[10*drive(t),0,0])
+  k('body',t=>[0,-1.5*drive(t),-1*drive(t)],'position')
+  for(const s of ['l','r']){
+   k('stride_f'+s,t=>[-62*drive(t),0,0])
+   k('stride_b'+s,t=>[-12*drive(t),0,0])
+  }
+  k('head',t=>[-8*drive(t),0,0])
+  k('tail0',t=>[-26*drive(t),0,0])
+ },
+ periscope_mudskipper:(k,{drive})=>{
+  const jump=t=>Math.sin(Math.PI*ramp(t,.32,.58))
+  k('body',t=>[0,5*jump(t)-.8*Math.sin(Math.PI*ramp(t,.18,.32))-.6*Math.sin(Math.PI*ramp(t,.58,.72)),0],'position')
+  k('body',t=>[-14*jump(t)*fade(t,.45,.58)+6*Math.sin(Math.PI*ramp(t,.55,.75)),0,0])
+  k('tail',t=>[30*Math.sin(Math.PI*ramp(t,.2,.4)),14*beat(t,2)*drive(t),0])
+  for(const s of ['l','r'])k('stride_'+s,t=>[-30*jump(t),0,0])
+ },
+ coral_nudibranch:(k,{drive})=>{
+  ;['seg0','seg1','tail'].forEach((n,i)=>k(n,t=>[16*beat(2*t-i*.18,1)*drive(t),0,0]))
+  for(const s of [-1,1])k('horn_'+(s<0?'l':'r'),t=>[-10*drive(t),0,s*8*beat(t,3)*drive(t)])
+ }
+}
+Object.assign(deaths,{
+ tow_retriever:[2.2,'The death clip shakes the rope loose, folds the legs and lays the retriever down on its belly with its chin on the fender.',(k,p)=>{
+  k('body',t=>[0,-5*land(t,.25,.7),0],'position')
+  k('body',t=>[3*shudder(t)+2*ramp(t,.3,.8),5*shudder(t,.25,4),4*ramp(t,.35,.8)])
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?72:-72)*land(t,.2,.65),0,0]))
+  k('head',t=>[10*Math.sin(Math.PI*ramp(t,0,.3))-14*ramp(t,.4,.9),14*ramp(t,.4,.9),0])
+  k('rope',t=>[20*ramp(t,.15,.5),0,30*ramp(t,.3,.7)])
+  for(const s of [-1,1])k('ear_'+(s<0?'l':'r'),t=>[-10*ramp(t,.4,.85),0,-s*10*shudder(t,.3,5)])
+  k('tail',t=>[20*ramp(t,.35,.8),20*shudder(t,.3,4),0])
+ },.7],
+ lifebuoy_corgi:[2.2,'The death clip gives a last rump wiggle and rolls the corgi onto its side inside the life ring with its short legs stuck out.',(k,p)=>{
+  const roll=t=>land(t,.3,.75,.9)
+  k('body',t=>[0,10*Math.sin(6*Math.PI*ramp(t,0,.3))*fade(t,.15,.3),84*roll(t)])
+  k('body',t=>[0,0,0],'position')
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?-20:20)*ramp(t,.5,.9),0,-25*ramp(t,.45,.9)]))
+  k('head',t=>[-12*ramp(t,.4,.9),0,-18*ramp(t,.45,.9)])
+  for(const s of [-1,1])k('ear_'+(s<0?'l':'r'),t=>[-28*ramp(t,.45,.9),0,0])
+  k('tail',t=>[0,30*shudder(t,.4,5),0])
+ },.75],
+ captain_bulldog:[2.4,'The death clip lowers the saluting paw, settles the bulldog onto its belly and tips the cap down over its eyes.',(k,p)=>{
+  k('body',t=>[0,-4*land(t,.3,.75),0],'position')
+  k('body',t=>[2*shudder(t)+3*ramp(t,.35,.8),4*shudder(t,.25,3),0])
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?75:-70)*land(t,.25,.7),0,(z<0?0:side(n)*-10)*ramp(t,.4,.8)]))
+  k('head',t=>[-14*ramp(t,.4,.9),0,6*ramp(t,.5,.9)])
+  k('hat',t=>[24*land(t,.55,.85),0,6*ramp(t,.6,.95)])
+  k('tail',t=>[0,18*shudder(t,.3,4),0])
+ },.75],
+ buoy_sea_lion:[2.4,'The death clip wobbles the buoy off its nose, lays the sea lion flat on its belly and rolls the buoy away across the floor.',(k,p)=>{
+  k('body',t=>[0,-3*land(t,.3,.75),0],'position')
+  k('body',t=>[-18*land(t,.3,.75)+2*shudder(t),0,4*ramp(t,.5,.9)])
+  legs(p,n=>k(n,t=>[30*land(t,.3,.75),0,side(n)*40*ramp(t,.35,.8)]))
+  k('head',t=>[-10*ramp(t,.35,.8),16*ramp(t,.45,.9),0])
+  k('tail',t=>[50*ramp(t,.4,.85),0,0])
+  k('ball',t=>[0,0,-30*Math.sin(Math.PI*ramp(t,0,.25))-200*ramp(t,.3,.9)])
+  k('ball',t=>[9*ramp(t,.3,.9)+1.5*beat(t,2)*fade(t,0,.25),5*Math.sin(Math.PI*ramp(t,.25,.45))-13.6*ramp(t,.35,.62),0],'position')
+ },.75],
+ rivet_lobster:[2,'The death clip snaps the claws once more, splays the legs and lets the lobster sink with its claws and tail fan flat on the floor.',(k,p)=>{
+  k('body',t=>[0,-2*land(t,.25,.7),0],'position')
+  k('body',t=>[-3*ramp(t,.3,.75)+2*shudder(t),5*shudder(t,.25,4),0])
+  legs(p,n=>k(n,t=>[0,0,-side(n)*(10*shudder(t,.3,6)+28*land(t,.25,.7))]))
+  for(const s of ['l','r']){
+   k('claw_'+s,t=>[22*Math.sin(Math.PI*ramp(t,0,.3))-8*ramp(t,.35,.8),(s==='l'?16:-16)*ramp(t,.35,.85),0])
+   k('nipper_'+s,t=>[30*Math.sin(Math.PI*ramp(t,.05,.25))+12*ramp(t,.6,.9),0,0])
+   k('stalk_'+s,t=>[-35*ramp(t,.35,.85),0,(s==='l'?20:-20)*ramp(t,.4,.9)])
+   k('feeler_'+s,t=>[22*ramp(t,.4,.9),0,0])
+  }
+  k('tail0',t=>[8*ramp(t,.35,.8),0,0])
+  k('tail1',t=>[10*ramp(t,.4,.85),0,0])
+ },.6],
+ deckhand_puffin:[2.2,'The death clip ruffles the stubby wings, folds the orange feet and settles the puffin onto its breast with the cap slipping off.',(k,p)=>{
+  k('body',t=>[0,-4*land(t,.25,.7),0],'position')
+  k('body',t=>[-8*ramp(t,.25,.7)+4*shudder(t),6*shudder(t,.2,4),4*ramp(t,.4,.9)])
+  legs(p,n=>k(n,t=>[-80*land(t,.2,.6),0,0]))
+  for(const s of [-1,1])k('wing_'+(s<0?'l':'r'),t=>[0,0,s*(40*Math.sin(Math.PI*ramp(t,0,.35))+10*ramp(t,.5,.9))])
+  k('neck',t=>[-24*ramp(t,.35,.85),30*ramp(t,.4,.9),-8*ramp(t,.45,.9)])
+  k('cap',t=>[-10*ramp(t,.5,.9),0,16*land(t,.5,.85)])
+  k('tail',t=>[10*ramp(t,.4,.8),0,0])
+ },.7],
+ galley_cat:[2.2,'The death clip arches the back, lowers the cat onto its belly and curls the tail around its paws with the ears laid flat.',(k,p)=>{
+  k('body',t=>[0,1*Math.sin(Math.PI*ramp(t,0,.25))-4*land(t,.3,.75),0],'position')
+  k('body',t=>[-4*Math.sin(Math.PI*ramp(t,0,.25))+2*ramp(t,.4,.8),6*shudder(t,.25,4),0])
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?70:-70)*land(t,.25,.7),0,0]))
+  k('head',t=>[-10*ramp(t,.4,.9),-20*ramp(t,.4,.9),0])
+  for(const s of [-1,1])k('ear_'+(s<0?'l':'r'),t=>[-20*ramp(t,.35,.8),0,s*24*ramp(t,.35,.8)])
+  k('tail0',t=>[70*ramp(t,.35,.85),-30*ramp(t,.4,.9),0])
+  k('tail1',t=>[20*ramp(t,.4,.9),-40*ramp(t,.45,.95),0])
+ },.75],
+ periscope_mudskipper:[2,'The death clip gives one weak hop, flips the mudskipper onto its side and lets the fins and tail go still.',(k,p)=>{
+  k('body',t=>[0,2*Math.sin(Math.PI*ramp(t,.05,.3)),0],'position')
+  k('body',t=>[4*shudder(t,.4,6),0,-82*land(t,.3,.7)])
+  legs(p,n=>k(n,t=>[20*shudder(t,.5,4),0,0]))
+  k('tail',t=>[0,30*shudder(t,.6,3),0])
+  k('fin',t=>[0,0,-20*ramp(t,.4,.85)])
+  for(const s of ['l','r'])k('blink_'+s,t=>[1,+(1-.9*ramp(t,.6,.75)).toFixed(3),1],'scale')
+ },.6],
+ coral_nudibranch:[2,'The death clip ripples the tufts one last time, curls the slug into a crescent and lays the horns flat.',(k,p)=>{
+  k('body',t=>[0,0,0],'position')
+  k('body',t=>[0,-20*ramp(t,.3,.8),0])
+  ;['seg0','seg1','tail'].forEach((n,i)=>k(n,t=>[14*beat(2*t-i*.18,1)*fade(t,.2,.45),(i===2?40:12)*ramp(t,.3+i*.05,.8+i*.05),0]))
+  for(const s of [-1,1])k('horn_'+(s<0?'l':'r'),t=>[-60*ramp(t,.35,.8),0,s*10*ramp(t,.35,.8)])
+  for(const s of ['l','r'])k('blink_'+s,t=>[1,+(1-.9*ramp(t,.4,.55)).toFixed(3),1],'scale')
+ },.5],
+ bell_snail:[2.2,'The death clip draws the eyestalks in, tips the diving bell over onto its side and lets the head slump onto the floor.',(k,p)=>{
+  k('body',t=>[0,0,0],'position')
+  k('body',t=>[4*shudder(t,.3,5),0,40*land(t,.35,.8)])
+  k('head',t=>[-14*ramp(t,.45,.9),0,-30*ramp(t,.45,.9)])
+  k('head',t=>[0,0,2*Math.sin(Math.PI*ramp(t,0,.35))],'position')
+  for(const s of [-1,1])k('stalk_'+(s<0?'l':'r'),t=>[50*Math.sin(Math.PI*ramp(t,0,.4))+20*ramp(t,.5,.9),0,-s*20*ramp(t,.5,.9)])
+  k('tail',t=>[0,10*ramp(t,.4,.8),0])
+ },.8]
 })

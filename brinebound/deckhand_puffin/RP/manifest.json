@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Deckhand Puffin RP",
+    "description": "Brinebound • Deckhand Puffin",
+    "uuid": "a8b9d007-acde-4a84-8da5-50cdd0a68780",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3fd2cd2f-ff45-4149-8857-33cbb24dd28b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

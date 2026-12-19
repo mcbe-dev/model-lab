@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Captain Bulldog BP",
+    "description": "Brinebound • Captain Bulldog",
+    "uuid": "b0afca7c-128e-4051-8d60-da6383a8e330",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e8d3087c-b24c-44ec-88c6-a5eec08c98a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "85e53e4a-464c-4e5d-87b0-7fd3e90a0bef",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

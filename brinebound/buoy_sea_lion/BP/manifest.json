@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Buoy Sea Lion BP",
+    "description": "Brinebound • Buoy Sea Lion",
+    "uuid": "53828dd4-bcb8-4875-8956-60a8dead2bb3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a371b029-7c06-405e-8169-f67518f8562e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1c85c60c-e1db-4cbf-88bf-b14c42dcb62b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

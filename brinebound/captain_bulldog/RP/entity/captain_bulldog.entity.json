@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:captain_bulldog",
+      "geometry": {
+        "default": "geometry.modelling.captain_bulldog"
+      },
+      "textures": {
+        "default": "textures/entity/captain_bulldog"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.captain_bulldog.idle",
+        "walk": "animation.modelling.captain_bulldog.walk",
+        "salute": "animation.modelling.captain_bulldog.salute",
+        "hit": "animation.modelling.captain_bulldog.hit",
+        "death": "animation.modelling.captain_bulldog.death",
+        "state": "controller.animation.modelling.captain_bulldog"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.captain_bulldog"
+      ],
+      "spawn_egg": {
+        "base_color": "#d7a871",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

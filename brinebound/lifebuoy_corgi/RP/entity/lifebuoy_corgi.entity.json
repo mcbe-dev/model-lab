@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lifebuoy_corgi",
+      "geometry": {
+        "default": "geometry.modelling.lifebuoy_corgi"
+      },
+      "textures": {
+        "default": "textures/entity/lifebuoy_corgi"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lifebuoy_corgi.idle",
+        "walk": "animation.modelling.lifebuoy_corgi.walk",
+        "wiggle": "animation.modelling.lifebuoy_corgi.wiggle",
+        "hit": "animation.modelling.lifebuoy_corgi.hit",
+        "death": "animation.modelling.lifebuoy_corgi.death",
+        "state": "controller.animation.modelling.lifebuoy_corgi"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lifebuoy_corgi"
+      ],
+      "spawn_egg": {
+        "base_color": "#be7342",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

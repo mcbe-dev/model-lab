@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Galley Cat BP",
+    "description": "Brinebound • Galley Cat",
+    "uuid": "cda579b2-22ac-49e8-8e19-6a117aa04553",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6f2f6149-444c-419a-87cc-1498f210a0a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "039ff93a-bc81-4238-87ec-6cf348d9a20b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

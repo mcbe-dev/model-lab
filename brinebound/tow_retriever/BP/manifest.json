@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tow Retriever BP",
+    "description": "Brinebound • Tow Retriever",
+    "uuid": "fe70d1d7-93cc-45a2-854f-9428ee021380",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "aa4ed724-97f6-431d-85c7-3e8e4f3b7b74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "53f2529e-6389-4a03-8af1-9f8e918f96c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

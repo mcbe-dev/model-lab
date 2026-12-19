@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coral Nudibranch RP",
+    "description": "Brinebound • Coral Nudibranch",
+    "uuid": "6c3886df-7d86-4678-8344-6e407bb07644",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a077a5b3-7ffe-4357-88bf-c41cc1caad36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

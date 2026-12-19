@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:periscope_mudskipper",
+      "geometry": {
+        "default": "geometry.modelling.periscope_mudskipper"
+      },
+      "textures": {
+        "default": "textures/entity/periscope_mudskipper"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.periscope_mudskipper.idle",
+        "walk": "animation.modelling.periscope_mudskipper.walk",
+        "hop": "animation.modelling.periscope_mudskipper.hop",
+        "hit": "animation.modelling.periscope_mudskipper.hit",
+        "death": "animation.modelling.periscope_mudskipper.death",
+        "state": "controller.animation.modelling.periscope_mudskipper"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.periscope_mudskipper"
+      ],
+      "spawn_egg": {
+        "base_color": "#509b7d",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

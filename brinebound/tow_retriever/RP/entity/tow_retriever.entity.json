@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tow_retriever",
+      "geometry": {
+        "default": "geometry.modelling.tow_retriever"
+      },
+      "textures": {
+        "default": "textures/entity/tow_retriever"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tow_retriever.idle",
+        "walk": "animation.modelling.tow_retriever.walk",
+        "tug": "animation.modelling.tow_retriever.tug",
+        "hit": "animation.modelling.tow_retriever.hit",
+        "death": "animation.modelling.tow_retriever.death",
+        "state": "controller.animation.modelling.tow_retriever"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tow_retriever"
+      ],
+      "spawn_egg": {
+        "base_color": "#6b402f",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

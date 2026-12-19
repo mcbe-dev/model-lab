@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Captain Bulldog RP",
+    "description": "Brinebound • Captain Bulldog",
+    "uuid": "85e53e4a-464c-4e5d-87b0-7fd3e90a0bef",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "70a9cfeb-5183-4d33-89d1-fb119ad3ff4d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

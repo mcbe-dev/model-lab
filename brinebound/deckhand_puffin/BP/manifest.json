@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Deckhand Puffin BP",
+    "description": "Brinebound • Deckhand Puffin",
+    "uuid": "632bf334-c908-4e56-8564-9f5eef7e015c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7a8c3aae-77e6-4acf-889d-187fd0fbb4ff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a8b9d007-acde-4a84-8da5-50cdd0a68780",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

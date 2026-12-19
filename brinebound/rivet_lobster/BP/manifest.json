@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rivet Lobster BP",
+    "description": "Brinebound • Rivet Lobster",
+    "uuid": "ceabe8ff-7814-4fa4-87ed-53ae15b665e1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "79f65e88-6c5b-44e9-8857-1a0d2d39595c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f5d445ae-6630-4af8-8267-fa4d8d02eb8d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

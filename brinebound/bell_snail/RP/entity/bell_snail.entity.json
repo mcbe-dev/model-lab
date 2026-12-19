@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bell_snail",
+      "geometry": {
+        "default": "geometry.modelling.bell_snail"
+      },
+      "textures": {
+        "default": "textures/entity/bell_snail"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bell_snail.idle",
+        "walk": "animation.modelling.bell_snail.walk",
+        "hide": "animation.modelling.bell_snail.hide",
+        "hit": "animation.modelling.bell_snail.hit",
+        "death": "animation.modelling.bell_snail.death",
+        "state": "controller.animation.modelling.bell_snail"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bell_snail"
+      ],
+      "spawn_egg": {
+        "base_color": "#31746b",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

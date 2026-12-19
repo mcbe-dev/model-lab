@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bell Snail BP",
+    "description": "Brinebound • Bell Snail",
+    "uuid": "4902dba8-5a66-4619-89a7-9108be0e3446",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a11a3a76-5414-4120-863f-e291cafd5d91",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "996bac30-7242-44b5-8f5b-f1cc37044ec8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -3,7 +3,7 @@ from pathlib import Path
 from PIL import Image
 import numpy as np
 def uid(s): return str(uuid.uuid5(uuid.NAMESPACE_DNS,'skygear.research.'+s))
-def source(kind,bones,paths,stem):
+def source(kind,bones,paths,stem,resolution=16):
     names=list(paths)
     def asset(n):return paths[n]
     textures=[dict(id=str(i),uuid=uid(n),name=n+'.png',mode='bitmap',source='data:image/png;base64,'+base64.b64encode(asset(n).read_bytes()).decode()) for i,n in enumerate(names)]
@@ -18,7 +18,7 @@ def source(kind,bones,paths,stem):
             for f,a in c['uv'].items():
                 u,v=a['uv']
                 W,H=a['uv_size']
-                assert min(u,v,u+W,v+H)>=0 and max(u,v,u+W,v+H)<=16.001
+                assert min(u,v,u+W,v+H)>=0 and max(u,v,u+W,v+H)<=resolution+.001
                 mat=a.get('material_instance','*')
                 faces[f]=dict(uv=[u,v,u+W,v+H],texture=names.index(mat),material_name=mat)
             for f in set(['north','south','east','west','up','down'])-faces.keys():
@@ -28,10 +28,10 @@ def source(kind,bones,paths,stem):
             elements.append({'type':'cube','name':key,'uuid':uid(key),'from':[-x-w,y,z],'to':[-x,y+h,z+d],'origin':[0,0,0],'box_uv':False,'faces':faces,'visibility':True})
         groups.append(dict(name=n,uuid=uid(n),origin=[0,0,0],children=children,visibility=True))
     f=Path(stem+'.bbmodel')
-    f.write_text(json.dumps(dict(meta=dict(format_version='4.10',model_format='bedrock_block',box_uv=False),name=kind,model_identifier='skygear_'+kind,resolution=dict(width=16,height=16),elements=elements,outliner=groups,textures=textures)))
+    f.write_text(json.dumps(dict(meta=dict(format_version='4.10',model_format='bedrock_block',box_uv=False),name=kind,model_identifier='skygear_'+kind,resolution=dict(width=resolution,height=resolution),elements=elements,outliner=groups,textures=textures)))
     for n,t in zip(names,json.loads(f.read_bytes())['textures']):
         assert base64.b64decode(t['source'].split(',')[1])==asset(n).read_bytes()
-def draw(bones,maps,yaw=212,pitch=26,size=480):
+def draw(bones,maps,yaw=212,pitch=26,size=480,*,center=(0,8,0),span=27,transparent=False,uv_scale=16):
     a,t=np.radians([yaw,pitch])
     s,c=np.sin(a),np.cos(a)
     S,C=np.sin(t),np.cos(t)
@@ -44,8 +44,8 @@ def draw(bones,maps,yaw=212,pitch=26,size=480):
     for bone in bones:
         for cube in bone['cubes']:
             corners=np.array([[i&1,i>>1&1,i>>2&1] for i in range(8)])
-            q=(corners*cube['size']+cube['origin']-[0,8,0])@R.T
-            q[:,:2]=size/2+q[:,:2]*size/27
+            q=(corners*cube['size']+cube['origin']-center)@R.T
+            q[:,:2]=size/2+q[:,:2]*size/span
             for f,A,B,D,light,normal in [('north',2,3,0,1,[0,0,-1]),('south',7,6,5,.91,[0,0,1]),('west',6,2,4,.9,[-1,0,0]),('east',3,7,1,.78,[1,0,0]),('up',6,7,2,1.15,[0,1,0]),('down',0,1,4,.67,[0,-1,0])]:
                 if f not in cube['uv'] or R[2]@normal<1e-6:continue
                 x,y,z=q[A]
@@ -65,11 +65,13 @@ def draw(bones,maps,yaw=212,pitch=26,size=480):
                 tile=maps[face.get('material_instance','*')]
                 u,v=face['uv']
                 w,d=face['uv_size']
-                rgba=tile[((v+d*t)*len(tile)/16).astype(int).clip(0,len(tile)-1),((u+w*r)*len(tile)/16).astype(int).clip(0,len(tile)-1)]
+                rgba=tile[((v+d*t)*len(tile)/uv_scale).astype(int).clip(0,len(tile)-1),((u+w*r)*len(tile)/uv_scale).astype(int).clip(0,len(tile)-1)]
                 mask=(r>=0)&(t>=0)&(r<=1)&(t<=1)&(Z>depth[patch])&(rgba[:,:,3]>0)
                 depth[patch][mask]=Z[mask]
                 im[patch][mask]=np.minimum(255,light*rgba[:,:,:3][mask])
-    return Image.fromarray(im)
+    result=Image.fromarray(im)
+    if transparent:result.putalpha(Image.fromarray(np.where(np.isfinite(depth),255,0).astype(np.uint8)))
+    return result
 def gif(out,stem,frames,duration):
     file=out/(stem+'.gif')
     frames[0].save(file,save_all=True,append_images=frames[1:],loop=0,duration=duration,disposal=2)

@@ -1175,4 +1175,382 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  })
 }
 
+{
+ const {bone, box, within} = creature('parcel_pug', {
+  story: 'A pug delivers the small parcels within snorting distance of the quay. It snorts at every doorstep, so nobody can say it did not knock.',
+  role: 'Creature', health: 14, collision: {width: .7, height: 1.1}, yaw: .66, pitch: .22
+ })
+ bone('heart', 0, 8, 2, null)
+ box('deck', 0, 9, 2, 9, 8, 14)
+ box('cream', 0, 5.4, 2, 7, 1, 10)
+ box('navy', 0, 9.5, -2.5, 10, 7, 2)
+ box('gold', 0, 9, -3.8, 2, 2, 1)
+ box('leather', 0, 13.4, 3, 4, 1, 9)
+ bone('parcel', 0, 13.5, 3)
+ box('cream+string:01234', 0, 16, 3, 7, 5, 7)
+ box('red', 0, 18.9, 3, 2, 1, 2)
+ for (const s of sides) box('red', s * 1.8, 19.2, 3, 2, 1, 1, {roll: -s * 25})
+ bone('head', 0, 12, -5)
+ box('deck', 0, 14.5, -9, 10, 9, 8)
+ box('ink', 0, 12, -13.6, 7, 4, 2)
+ box('ink', 0, 13.6, -14.9, 3, 2, 1)
+ box('pink', 0, 10.2, -14, 2, 1, 2)
+ box('deck', 0, 17, -13.2, 6, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 3, 15.5, -13.2, 2, 2, 1)
+ box('leather', 0, 19.5, -9, 9, 2, 7)
+ box('leather', 0, 19, -13, 7, 1, 2)
+ box('gold', 0, 19.6, -12.8, 2, 2, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 4.5, 18, -8, 'head')
+  box('ink', s * 5.4, 17, -8.5, 2, 3, 3, {roll: -s * 25})
+ }
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 7]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 5.5, z)
+  box('deck', s * 3, 3.5, z, 3, 4, 3)
+  box('ink+toes:1', s * 3, 1, z - .5, 3, 2, 4)
+ }
+ bone('tail', 0, 12, 9)
+ box('deck', 0, 13.5, 9.5, 3, 3, 2)
+ box('deck', 0, 15.5, 8.5, 3, 2, 3)
+}
+
+{
+ const {bone, box, within} = creature('buoy_newfie', {
+  story: 'A Newfoundland keeps a lifebuoy on its back in case a letter falls off the quay. It has jumped after eleven letters and one very surprised pigeon.',
+  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.9}, yaw: .7, pitch: .2
+ })
+ bone('heart', 0, 14, 2, null)
+ box('fur', 0, 15, 3, 13, 12, 26)
+ box('ink', 0, 16, 8, 14, 10, 12)
+ box('fur', 0, 9.4, 3, 11, 1, 22)
+ box('fur+blaze:1', 0, 14, -10.6, 9, 9, 2)
+ box('red', 0, 16, -4, 14, 11, 3)
+ box('gold', 0, 12, -5.8, 2, 2, 1)
+ bone('buoy', 0, 21, 7)
+ for (let i = 0; i < 8; i++) {
+  const a = i * 45, r = a * Math.PI / 180
+  box(i % 2 ? 'cream' : 'red', +(5.5 * Math.sin(r)).toFixed(3), 22.5, 7 + +(5.5 * Math.cos(r)).toFixed(3), 5, 3, 3, {yaw: a})
+ }
+ box('leather', 0, 21.6, 7, 15, 1, 2)
+ bone('head', 0, 21, -10)
+ box('ink', 0, 24, -15, 11, 10, 10)
+ box('fur+blaze:1', 0, 24.5, -20.4, 5, 8, 1)
+ box('fur', 0, 21.5, -21.5, 7, 5, 5)
+ box('ink', 0, 23.4, -24.3, 3, 2, 1)
+ box('pink', 0, 19.4, -22, 3, 1, 3)
+ for (const s of sides) box('ink+glint:1', s * 3.2, 25.5, -20.3, 2, 2, 1)
+ box('navy', 0, 29.4, -15, 9, 1, 8)
+ box('navy', 0, 29, -19.8, 8, 1, 2)
+ box('gold', 0, 29.6, -19.4, 2, 2, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 5.5, 27, -14, 'head')
+  box('ink', s * 6.2, 23.5, -14, 2, 7, 5)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -6], ['rear', 12]]) {
+  bone('leg_' + name + '_' + side(s), s * 4, 10, z)
+  box('fur', s * 4, 6, z, 5, 8, 5)
+  box('fur+toes:1', s * 4, 1.5, z - .5, 6, 3, 6)
+ }
+ bone('tail', 0, 18, 16)
+ within([0, 18, 16], {pitch: 40}, () => {
+  box('ink', 0, 0, 4, 4, 4, 8)
+  box('fur', 0, 0, 9, 3, 3, 3)
+ })
+}
+
+{
+ const {bone, box, within} = creature('weather_puffin', {
+  story: 'A puffin wears a weather vane on its cap and reads the wind for the morning flights. It is right four days in five and loud on all five.',
+  role: 'Creature', health: 8, collision: {width: .6, height: 1.2}, yaw: .72, pitch: .22
+ })
+ bone('heart', 0, 8, 1, null)
+ box('ink', 0, 9.5, 1, 8, 9, 10)
+ box('cream', 0, 9, -3.5, 7, 7, 2)
+ box('cream', 0, 5.2, 1, 6, 1, 8)
+ bone('tail', 0, 8, 6)
+ box('ink', 0, 8, 7, 5, 2, 3)
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 4, 13, -1)
+  box('ink', s * 4.6, 10, 1.5, 2, 7, 8)
+  box('slate', s * 4.8, 7.5, 4, 2, 2, 4)
+ }
+ bone('head', 0, 13.5, -2)
+ box('ink', 0, 16.5, -2.5, 7, 6, 6)
+ box('cream', 0, 16, -3, 8, 4, 5)
+ for (const s of sides) box('ink+glint:1', s * 2.2, 17, -5.8, 2, 2, 1)
+ box('slate', 0, 16, -6.2, 3, 3, 2)
+ box('orange', 0, 16, -7.6, 3, 3, 1)
+ box('red', 0, 15.5, -8.6, 2, 2, 1)
+ box('navy', 0, 20, -2.5, 6, 1, 5)
+ bone('vane', 0, 20.5, -2.5, 'head')
+ box('gold', 0, 23, -2.5, 1, 5, 1)
+ box('gold', 0, 25, -2.5, 1, 1, 8)
+ box('gold', 0, 25, -6.5, 1, 3, 1)
+ box('red', 0, 25.5, 1, 0, 3, 3)
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 2, 5.5, 1)
+  box('orange', s * 2, 3, 1, 1, 5, 1)
+  box('orange', s * 2, .5, 0, 3, 1, 4)
+ }
+}
+
+{
+ const {bone, box, within} = creature('pouch_kangaroo', {
+  story: 'A kangaroo carries the express letters in its pouch and hops them across the quay in four bounds. It has never been asked to sign for anything.',
+  role: 'Creature', health: 20, collision: {width: .8, height: 2.2}, yaw: .7, pitch: .18
+ })
+ bone('heart', 0, 12, 4, null)
+ box('wood', 0, 17, 3, 10, 14, 9)
+ box('cream', 0, 14, -2.5, 7, 5, 2)
+ box('navy', 0, 21.5, 3, 11, 5, 10)
+ box('gold', 0, 21.5, -2.2, 2, 2, 1)
+ bone('letter', 0, 16, -2.5)
+ box('cream+envelope:13', -1, 17, -2.5, 3, 4, 1, {roll: 10})
+ box('cream+airmail', 1.5, 17, -2.2, 2, 3, 1, {roll: -12})
+ bone('head', 0, 24, 2)
+ box('wood', 0, 27.5, 1, 7, 7, 7)
+ box('wood', 0, 26.5, -4, 5, 4, 4)
+ box('cream', 0, 25, -4.2, 4, 1, 4)
+ box('ink', 0, 27.6, -6.4, 2, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2, 29, -2.8, 2, 2, 1)
+ box('navy', 0, 31.5, 1, 7, 2, 7)
+ box('navy', 0, 31, -3.5, 6, 1, 2)
+ box('gold', 0, 31.6, -2.8, 2, 2, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2.5, 32, 2.5, 'head')
+  box('wood', s * 2.8, 35, 2.5, 2, 6, 2, {roll: s * 10})
+  box('pink', s * 2.8, 35, 1.4, 1, 4, 1, {roll: s * 10})
+ }
+ for (const s of sides) {
+  bone('arm_' + side(s), s * 5, 21, 0)
+  box('wood', s * 5.2, 18, -1, 2, 6, 2)
+  box('wood', s * 5.2, 14.5, -1.5, 2, 2, 3)
+ }
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 4, 12, 4)
+  box('wood', s * 4.5, 9, 4.5, 4, 7, 7)
+  box('wood', s * 4.5, 4, 6, 3, 4, 3)
+  box('wood', s * 4.5, 1, 2, 3, 2, 10)
+  box('cream', s * 4.5, 1, -3.5, 3, 2, 1)
+ }
+ bone('tail', 0, 12, 7.5)
+ within([0, 12, 7.5], {pitch: 38}, () => {
+  box('wood', 0, 0, 5, 4, 4, 10)
+  box('wood', 0, 0, 11, 3, 3, 3)
+ })
+}
+
+{
+ const {bone, box} = creature('telegraph_mole', {
+  story: 'A mole listens to the telegraph wires through brass earphones and taps the replies on a key strapped to its back. It has never seen who it talks to.',
+  role: 'Creature', health: 12, collision: {width: .8, height: .8}, yaw: .66, pitch: .26
+ })
+ bone('heart', 0, 7, 2, null)
+ box('leather', 0, 7.5, 2, 11, 8, 16)
+ box('leather', 0, 12, 2, 9, 2, 14)
+ box('wood', 0, 13.5, 5, 6, 2, 6)
+ box('gold', 0, 13, 1.5, 7, 1, 1)
+ box('ink', 2, 17.5, 7, 1, 6, 1)
+ box('glow', 2, 21, 7, 2, 2, 2)
+ bone('key', 0, 15, 7)
+ box('gold', 0, 15, 4.5, 1, 1, 5)
+ box('ink', 0, 15.8, 2.2, 2, 1, 2)
+ bone('head', 0, 8, -6)
+ box('leather', 0, 8.5, -9, 9, 7, 6)
+ box('leather', 0, 7.5, -13, 4, 3, 3)
+ box('pink', 0, 8, -15, 4, 3, 1)
+ for (const s of sides) box('pink', s * 2.5, 8, -15, 1, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2.5, 10.5, -12.2, 2, 1, 1)
+ box('navy', 0, 12.5, -8.5, 10, 1, 2)
+ for (const s of sides) {
+  box('gold', s * 5, 10, -8.5, 1, 3, 3)
+  box('navy', s * 5.6, 10, -8.5, 1, 2, 2)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -3], ['rear', 8]]) {
+  bone('leg_' + name + '_' + side(s), s * 4.5, 5, z)
+  box('leather', s * 4.5, 3, z, 3, 4, 3)
+  box('pink+toes:1', s * (name === 'front' ? 5.5 : 4.5), 1, z - .5, name === 'front' ? 4 : 3, 2, 4)
+ }
+ bone('tail', 0, 6, 10)
+ box('pink', 0, 6, 11.5, 1, 1, 3)
+}
+
+{
+ const {bone, box, drum} = creature('buoy_seal', {
+  story: 'A seal balances the harbour buoy on its head while the airships moor. When the buoy is needed in the water, the seal goes with it.',
+  role: 'Creature', health: 16, collision: {width: .9, height: 1.3}, yaw: .64, pitch: .22
+ })
+ bone('heart', 0, 5, 2, null)
+ box('stone', 0, 5, 1, 11, 10, 14)
+ box('stone', 0, 4.5, 10, 9, 8, 4)
+ box('cream', 0, 4, -5.6, 9, 7, 1)
+ box('navy', 0, 9.5, -5, 11, 3, 3)
+ box('gold', 0, 9.2, -6.8, 2, 2, 1)
+ bone('head', 0, 9, -5)
+ box('stone', 0, 12.5, -7, 9, 8, 8)
+ box('cream', 0, 11, -11.5, 5, 3, 2)
+ box('ink', 0, 12.2, -12.6, 2, 1, 1)
+ for (const s of sides) for (const e of sides) box('cream', s * 3.5, 11 + e * .6, -12, 3, 0, 1, {roll: s * e * 10})
+ for (const s of sides) box('ink+glint:1', s * 2.4, 14, -11.2, 2, 2, 1)
+ bone('buoy', 0, 16.5, -7, 'head')
+ drum(['red', 'cream'], [0, 18.5, -7], 6, 4)
+ box('gold', 0, 20.8, -7, 2, 1, 2)
+ for (const s of sides) {
+  bone('flipper_' + side(s), s * 5.5, 2, -3)
+  box('stone', s * 7.5, 1, -2, 4, 1, 5, {yaw: -s * 20})
+ }
+ bone('tail', 0, 3, 12)
+ box('stone', 0, 3, 13, 5, 4, 3)
+ for (const s of sides) box('stone', s * 2.5, 1, 15.5, 4, 1, 5, {yaw: s * 20})
+}
+
+{
+ const {bone, box} = creature('courier_goose', {
+  story: 'A goose runs the parcel counter and lets nobody past without a stamp. The other couriers queue very politely.',
+  role: 'Creature', health: 14, collision: {width: .7, height: 2}, yaw: .72, pitch: .2
+ })
+ bone('heart', 0, 12, 2, null)
+ box('fur', 0, 13, 3, 10, 9, 15)
+ box('fur', 0, 15, 11.5, 7, 4, 4)
+ box('cream', 0, 8.8, 3, 8, 1, 12)
+ bone('satchel', 0, 17, 3)
+ for (const s of sides) box('red+bolt:02', s * 6, 13.5, 3, 2, 6, 7)
+ box('leather', 0, 17.8, 3, 11, 1, 2)
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 5, 16, -2)
+  box('fur', s * 5.6, 14.5, 4, 2, 5, 12)
+  box('slate', s * 5.6, 15, 10.5, 2, 4, 3)
+ }
+ bone('neck', 0, 16, -3)
+ box('fur', 0, 21, -4, 4, 10, 4)
+ box('red', 0, 18.5, -4, 5, 2, 5)
+ bone('head', 0, 26, -4, 'neck')
+ box('fur', 0, 28, -5, 5, 5, 6)
+ box('bill', 0, 27.5, -9.5, 3, 2, 3)
+ box('bill', 0, 28.8, -8.4, 2, 1, 1)
+ for (const s of sides) box('ink+glint:02', s * 2.6, 29, -6, 1, 2, 2)
+ box('navy', 0, 30.6, -5, 6, 2, 6)
+ box('navy', 0, 30, -8.5, 4, 1, 2)
+ box('gold', 0, 31, -8.2, 2, 1, 1)
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 2.5, 9, 3)
+  box('bill', s * 2.5, 5, 3, 2, 8, 2)
+  box('bill', s * 2.5, .5, 1.5, 4, 1, 5)
+ }
+}
+
+{
+ const {bone, box, within} = creature('glider_squirrel', {
+  story: 'A flying squirrel glides the urgent notes from the mooring masts to the counter. It wears goggles for the landings, which are frequent and sudden.',
+  role: 'Creature', health: 8, collision: {width: .6, height: .9}, yaw: .68, pitch: .24
+ })
+ bone('heart', 0, 7, 2, null)
+ box('slate', 0, 8, 2, 7, 6, 11)
+ box('cream', 0, 5.4, 2, 5, 1, 9)
+ box('red', 0, 9.5, -3.5, 8, 4, 2)
+ for (const s of sides) {
+  bone('cape_' + side(s), s * 3.5, 7, 2)
+  box('slate', s * 5, 6.5, 2, 3, 1, 9)
+  box('cream', s * 6.2, 6.5, 2, 1, 1, 7)
+ }
+ bone('head', 0, 10, -3)
+ box('slate', 0, 12, -6, 7, 6, 6)
+ box('cream', 0, 10.5, -8.6, 5, 2, 2)
+ box('pink', 0, 11.6, -9.4, 1, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2, 13, -9.2, 2, 2, 1)
+ box('leather', 0, 15.4, -5.5, 8, 1, 2)
+ for (const s of sides) box('lens', s * 1.8, 15.8, -8, 2, 2, 1, {pitch: 20})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2.5, 15, -4.5, 'head')
+  box('slate', s * 2.5, 16, -4.5, 2, 3, 1)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -1], ['rear', 6]]) {
+  bone('leg_' + name + '_' + side(s), s * 2.5, 5, z)
+  box('slate', s * 2.5, 3, z, 2, 4, 2)
+  box('ink', s * 2.5, .5, z - .5, 2, 1, 3)
+ }
+ bone('tail_0', 0, 10, 7.5)
+ within([0, 10, 7.5], {pitch: -30}, () => {
+  box('slate', 0, 0, 2.5, 6, 2, 5)
+  bone('tail_1', 0, 0, 4.5, 'tail_0')
+  within([0, 0, 4.5], {pitch: -45}, () => {
+   box('slate', 0, 0, 3, 7, 2, 6)
+   box('cream', 0, 0, 6.5, 6, 2, 1)
+  })
+ })
+}
+
+{
+ const {bone, box, within, hull, hoop} = creature('blimp_puffer', {
+  story: 'A pufferfish swallowed enough warm air to float and now tows the small parcels between the islands. When it is startled, the parcels get startled too.',
+  role: 'Creature', health: 12, collision: {width: 1, height: 1.6}, yaw: .64, pitch: .2, floats: true
+ })
+ bone('heart', 0, 26, 0, null)
+ hull({z: 0, d: 14, y: 26, W: 8, H: 8, c: 3, sag: 7, upper: 'bill'})
+ hull({z: -9, d: 4, y: 26, W: 6, H: 6, c: 2, sag: 5, upper: 'bill'})
+ hull({z: 9, d: 4, y: 26, W: 6, H: 6, c: 2, sag: 5, upper: 'bill'})
+ hoop({z: 0, d: 2, y: 26, W: 9, H: 9, c: 3, sag: 8}, 'navy')
+ for (const s of sides) box('ink+glint:1', s * 2.6, 28, -11.2, 2, 2, 1)
+ box('red', 0, 24.5, -11.2, 2, 1, 1)
+ for (const [name, at, turn] of [['top', [0, 34, 0], 0], ['left', [-8, 28, 0], 90], ['right', [8, 28, 0], -90]]) {
+  bone('spikes_' + name, ...at)
+  within(at, {roll: turn}, () => {
+   for (const z of [-5, 5]) box('cream', 0, .8, z, 1, 2, 1)
+   box('cream', 0, .8, -9, 1, 2, 1)
+  })
+ }
+ for (const s of sides) {
+  bone('fin_' + side(s), s * 8, 24, -4)
+  box('red', s * 9.5, 24, -4, 3, 1, 4, {roll: -s * 20})
+ }
+ bone('tail', 0, 26, 11)
+ box('red', 0, 26, 13, 1, 6, 4)
+ bone('prop', 0, 26, 15.5, 'tail')
+ box('gold', 0, 26, 15.5, 2, 2, 1)
+ for (const r of [0, 180]) within([0, 26, 15.8], {roll: r}, () => box('cream', 0, 3, 0, 2, 4, 1, {yaw: 18}))
+ bone('basket', 0, 18, 0)
+ for (const s of sides) box('ink', s * 3, 16, 0, 1, 4, 1)
+ box('leather', 0, 12, 0, 7, 4, 5)
+ box('gold', 0, 14.2, 0, 8, 1, 6)
+ box('cream+envelope:13', -1, 14.5, 0, 3, 3, 1)
+ box('cream+airmail', 1.6, 15, .5, 2, 3, 2)
+}
+
+{
+ const {bone, box, within} = creature('inkquill_hedgehog', {
+  story: 'A hedgehog keeps the station quills in its spines and lends them out for signatures. It counts them back in every evening.',
+  role: 'Creature', health: 10, collision: {width: .7, height: .9}, yaw: .66, pitch: .26
+ })
+ bone('heart', 0, 6, 2, null)
+ box('deck', 0, 6.5, 2, 9, 7, 12)
+ box('wood', 0, 8.5, 3, 11, 7, 12)
+ box('wood', 0, 12.4, 3, 9, 1, 10)
+ for (const z of [0, 4, 8]) for (const s of sides) box('wood', s * 3, 12.4, z, 2, 3, 2, {pitch: -30, roll: s * 22})
+ bone('quills', 0, 12, 4)
+ for (const [x, z, roll] of [[-2, 1, 18], [1.5, 3, -12], [-.5, 6.5, 6]]) {
+  within([x, 12, z], {pitch: -30, roll}, () => {
+   box('cream', 0, 3, 0, 1, 6, 1)
+   box('cream', 0, 4.5, .6, 0, 4, 2)
+   box('ink', 0, 6.5, 0, 1, 1, 1)
+  })
+ }
+ box('cream+airmail', 3, 12.5, 6.5, 4, 3, 1, {pitch: -20, yaw: 10})
+ bone('head', 0, 7, -4)
+ box('deck', 0, 7.5, -6.5, 7, 6, 5)
+ box('wood', 0, 10.5, -5.5, 8, 2, 4)
+ box('deck', 0, 6.5, -10, 4, 3, 3)
+ box('ink', 0, 7.4, -11.8, 2, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2, 9, -9.1, 2, 2, 1)
+ box('pink', 0, 5.4, -10.2, 2, 1, 2)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 3, 10, -6, 'head')
+  box('deck', s * 3.4, 11, -6.5, 2, 2, 1)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 6]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 3.5, z)
+  box('deck', s * 3, 2, z, 2, 3, 2)
+  box('ink', s * 3, .5, z - .5, 2, 1, 3)
+ }
+}
+
 addBlocks(products)

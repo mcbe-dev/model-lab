@@ -1,0 +1,87 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.glider_squirrel": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.2,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "scamper": "q.ground_speed > 0.08"
+            },
+            {
+              "glide": "math.mod(q.life_time, 12) > 11.8"
+            }
+          ]
+        },
+        "scamper": {
+          "animations": [
+            "scamper"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "glide": {
+          "animations": [
+            "glide"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

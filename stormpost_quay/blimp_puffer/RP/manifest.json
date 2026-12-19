@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blimp Puffer RP",
+    "description": "Stormpost Quay • Blimp Puffer",
+    "uuid": "664466d4-32e3-4037-894f-c0f1897ad181",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4bc5e5bb-7657-40d3-8096-1c3939ee77bf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

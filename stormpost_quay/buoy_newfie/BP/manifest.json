@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Buoy Newfie BP",
+    "description": "Stormpost Quay • Buoy Newfie",
+    "uuid": "248864a2-06ae-41f6-8c82-131cc88ade66",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cb353dc6-4394-4a03-8513-64e1d0a3eaad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bc778f66-59cc-4f3a-840d-573ac470f56c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

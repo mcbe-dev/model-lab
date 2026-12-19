@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Goose BP",
+    "description": "Stormpost Quay • Courier Goose",
+    "uuid": "af96204b-e769-4f25-898b-e7a06d5be37a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "96b0a2fb-9ba7-42b7-8068-bf7cee1c301c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "77d614ce-df46-42fd-8715-8c8baf4a93ff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

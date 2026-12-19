@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glider Squirrel RP",
+    "description": "Stormpost Quay • Glider Squirrel",
+    "uuid": "745924e5-4acd-4911-85df-a6df6a0dd130",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b977b464-740f-4b93-8376-1cb3e7de52b1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

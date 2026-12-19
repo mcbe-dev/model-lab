@@ -105,7 +105,11 @@ const eggs = {
  mailbag_basset: ['#e48a34', '#b82e2e'], cloud_samoyed: ['#eae5e0', '#c93a35'], homing_pigeon: ['#6e7789', '#467d36'],
  stamp_frog: ['#67983a', '#ece0cb'], anchor_crab: ['#b82e2e', '#eeb02e'], zeppelin_jelly: ['#aa84bc', '#eeb02e'],
  harbor_otter: ['#6d4428', '#1f475e'], tally_raccoon: ['#6e7789', '#15111b'], rotor_dragonfly: ['#1f475e', '#acd0f6'],
- semaphore_fox: ['#e48a34', '#fcc01c']
+ semaphore_fox: ['#e48a34', '#fcc01c'],
+ parcel_pug: ['#c0a075', '#15111b'], buoy_newfie: ['#eae5e0', '#15111b'], weather_puffin: ['#15111b', '#e48a34'],
+ pouch_kangaroo: ['#845733', '#1f475e'], telegraph_mole: ['#5c3927', '#ee9ca3'], buoy_seal: ['#8893a5', '#c93a35'],
+ courier_goose: ['#f8f5f0', '#f2b22a'], glider_squirrel: ['#6e7789', '#ece0cb'], blimp_puffer: ['#f2b22a', '#1f475e'],
+ inkquill_hedgehog: ['#55331f', '#ece0cb']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

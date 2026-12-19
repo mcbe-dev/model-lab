@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Inkquill Hedgehog BP",
+    "description": "Stormpost Quay • Inkquill Hedgehog",
+    "uuid": "e8ecb13d-c8a2-41ca-81d4-ced742a303b6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1d24909a-e017-4ad4-8345-b8eb90c326d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "29eb37ae-3a4e-4351-8451-46342c5b4bd9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

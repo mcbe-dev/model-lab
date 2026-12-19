@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:inkquill_hedgehog",
+      "geometry": {
+        "default": "geometry.modelling.inkquill_hedgehog"
+      },
+      "textures": {
+        "default": "textures/entity/inkquill_hedgehog",
+        "dim1": "textures/entity/inkquill_hedgehog_dim1",
+        "dim2": "textures/entity/inkquill_hedgehog_dim2",
+        "dim3": "textures/entity/inkquill_hedgehog_dim3",
+        "dim4": "textures/entity/inkquill_hedgehog_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.inkquill_hedgehog.idle",
+        "trundle": "animation.modelling.inkquill_hedgehog.trundle",
+        "curl": "animation.modelling.inkquill_hedgehog.curl",
+        "hit": "animation.modelling.inkquill_hedgehog.hit",
+        "death": "animation.modelling.inkquill_hedgehog.death",
+        "state": "controller.animation.modelling.inkquill_hedgehog"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.inkquill_hedgehog"
+      ],
+      "spawn_egg": {
+        "base_color": "#55331f",
+        "overlay_color": "#ece0cb"
+      }
+    }
+  }
+}

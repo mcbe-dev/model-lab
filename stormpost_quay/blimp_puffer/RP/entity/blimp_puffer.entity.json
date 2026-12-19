@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:blimp_puffer",
+      "geometry": {
+        "default": "geometry.modelling.blimp_puffer"
+      },
+      "textures": {
+        "default": "textures/entity/blimp_puffer",
+        "dim1": "textures/entity/blimp_puffer_dim1",
+        "dim2": "textures/entity/blimp_puffer_dim2",
+        "dim3": "textures/entity/blimp_puffer_dim3",
+        "dim4": "textures/entity/blimp_puffer_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.blimp_puffer.idle",
+        "cruise": "animation.modelling.blimp_puffer.cruise",
+        "puff": "animation.modelling.blimp_puffer.puff",
+        "hit": "animation.modelling.blimp_puffer.hit",
+        "death": "animation.modelling.blimp_puffer.death",
+        "state": "controller.animation.modelling.blimp_puffer"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.blimp_puffer"
+      ],
+      "spawn_egg": {
+        "base_color": "#f2b22a",
+        "overlay_color": "#1f475e"
+      }
+    }
+  }
+}

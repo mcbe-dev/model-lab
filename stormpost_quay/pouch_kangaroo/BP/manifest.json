@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pouch Kangaroo BP",
+    "description": "Stormpost Quay • Pouch Kangaroo",
+    "uuid": "f042b8a5-38d5-4bbe-811e-753bb9cc987e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f1780144-9d24-4838-8337-2a60576709ed",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9047ef7b-e808-44b7-8b56-741d3b4be3c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

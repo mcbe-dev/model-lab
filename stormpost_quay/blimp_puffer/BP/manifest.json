@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blimp Puffer BP",
+    "description": "Stormpost Quay • Blimp Puffer",
+    "uuid": "b78c8471-a911-489e-8df6-6af964df1d6e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3c845f58-b0ef-4e0a-8201-21e92ab0ba30",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "664466d4-32e3-4037-894f-c0f1897ad181",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

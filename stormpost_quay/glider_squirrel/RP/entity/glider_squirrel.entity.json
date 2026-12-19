@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glider_squirrel",
+      "geometry": {
+        "default": "geometry.modelling.glider_squirrel"
+      },
+      "textures": {
+        "default": "textures/entity/glider_squirrel",
+        "dim1": "textures/entity/glider_squirrel_dim1",
+        "dim2": "textures/entity/glider_squirrel_dim2",
+        "dim3": "textures/entity/glider_squirrel_dim3",
+        "dim4": "textures/entity/glider_squirrel_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glider_squirrel.idle",
+        "scamper": "animation.modelling.glider_squirrel.scamper",
+        "glide": "animation.modelling.glider_squirrel.glide",
+        "hit": "animation.modelling.glider_squirrel.hit",
+        "death": "animation.modelling.glider_squirrel.death",
+        "state": "controller.animation.modelling.glider_squirrel"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glider_squirrel"
+      ],
+      "spawn_egg": {
+        "base_color": "#6e7789",
+        "overlay_color": "#ece0cb"
+      }
+    }
+  }
+}

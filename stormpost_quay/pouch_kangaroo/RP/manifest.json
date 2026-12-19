@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pouch Kangaroo RP",
+    "description": "Stormpost Quay • Pouch Kangaroo",
+    "uuid": "9047ef7b-e808-44b7-8b56-741d3b4be3c1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8683d1fe-bf36-4150-8756-cfd5a75afcf7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

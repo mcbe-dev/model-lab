@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Telegraph Mole RP",
+    "description": "Stormpost Quay • Telegraph Mole",
+    "uuid": "c28c8808-d597-4a4b-8423-fb90028ee3f1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8e38a50b-6189-4e71-8611-d64f1fa8bf59",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

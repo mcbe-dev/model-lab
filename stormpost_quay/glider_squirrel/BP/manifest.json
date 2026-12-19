@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glider Squirrel BP",
+    "description": "Stormpost Quay • Glider Squirrel",
+    "uuid": "58d678ba-b05f-4af0-8f87-4dc9afa4c0a9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b1d19fad-5361-4dc9-8009-2a104de8b603",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "745924e5-4acd-4911-85df-a6df6a0dd130",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

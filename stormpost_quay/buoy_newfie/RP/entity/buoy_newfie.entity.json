@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:buoy_newfie",
+      "geometry": {
+        "default": "geometry.modelling.buoy_newfie"
+      },
+      "textures": {
+        "default": "textures/entity/buoy_newfie",
+        "dim1": "textures/entity/buoy_newfie_dim1",
+        "dim2": "textures/entity/buoy_newfie_dim2",
+        "dim3": "textures/entity/buoy_newfie_dim3",
+        "dim4": "textures/entity/buoy_newfie_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.buoy_newfie.idle",
+        "walk": "animation.modelling.buoy_newfie.walk",
+        "bark": "animation.modelling.buoy_newfie.bark",
+        "hit": "animation.modelling.buoy_newfie.hit",
+        "death": "animation.modelling.buoy_newfie.death",
+        "state": "controller.animation.modelling.buoy_newfie"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.buoy_newfie"
+      ],
+      "spawn_egg": {
+        "base_color": "#eae5e0",
+        "overlay_color": "#15111b"
+      }
+    }
+  }
+}

@@ -11,17 +11,19 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Stormpost Quay
 
-![Twenty-one couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Thirty-one couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all thirty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all forty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
 The lamps run on lightning. A ram brings it down in its fleece, and a beetle with a dynamo under its shell keeps the current steady. On foggy nights a tortoise walks the lighthouse to the edge of the landing. The corgi has a pilot's licence. Nobody has asked to see it.
 
 The ground crew came later. A basset hound hauls the second-class bags, a samoyed in a leather cap scouts the weather, and a fox with two flags on its harness waves the airships in. An otter ties them to the bollards and a crab with a brass anchor makes sure they stay. A raccoon counts the parcels at the counter, where a frog licks the stamps. A pigeon flies the regular island run, a dragonfly with a nose propeller takes the urgent telegrams, and a jellyfish full of warm air carries the night post.
+
+The evening shift arrived with the last airship. A pug snorts at every doorstep on the short round, and a Newfoundland carries a lifebuoy for letters that fall off the quay. A puffin reads the wind from the vane on its cap, a goose guards the parcel counter, and a kangaroo hops the express letters across in its pouch. A mole taps replies on the telegraph key on its back, a seal balances the harbour buoy on its head, and a flying squirrel glides notes down from the mooring masts. A hedgehog lends out the station quills, and a pufferfish full of warm air tows the small parcels between the islands.
 
 ## Playing in Bedrock
 
@@ -33,7 +35,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All twenty-one creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
+All thirty-one creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

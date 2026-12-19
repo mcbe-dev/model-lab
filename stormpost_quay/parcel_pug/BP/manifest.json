@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Parcel Pug BP",
+    "description": "Stormpost Quay • Parcel Pug",
+    "uuid": "6a2950db-0bf4-4f4b-8ca5-7f2d12e45f0b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "84fd8987-6653-45e2-8ade-2d277c1b4c77",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "90abc021-7ee3-4ba5-88de-b0ad8b2a56b0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

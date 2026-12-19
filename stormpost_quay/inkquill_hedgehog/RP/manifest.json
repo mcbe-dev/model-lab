@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Inkquill Hedgehog RP",
+    "description": "Stormpost Quay • Inkquill Hedgehog",
+    "uuid": "29eb37ae-3a4e-4351-8451-46342c5b4bd9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "35336e05-be3d-41f9-850e-4d2d95e2a561",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

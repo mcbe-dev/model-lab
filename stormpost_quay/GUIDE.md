@@ -1,6 +1,6 @@
 # Stormpost Quay art and animation guide
 
-Use this guide for new members of the sky mail station. The [gallery](README.md) shows the twenty-one couriers, thirteen blocks and five items that set the style.
+Use this guide for new members of the sky mail station. The [gallery](README.md) shows the thirty-one couriers, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -62,7 +62,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat and the beetle's shell turns about its top front edge for this reason.
 
-[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up.
+[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up. `knots` eases through a list of `[u, value]` pairs. Use it for a root height measured on the exported model, so a body that tips over keeps its lowest point on the floor.
 
 ## Build and review
 

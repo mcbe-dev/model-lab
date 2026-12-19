@@ -1,6 +1,6 @@
 # Stormpost Quay
 
-![Twenty-one couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Thirty-one couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -25,6 +25,16 @@
 | [Tally Raccoon](tally_raccoon/) | ![Tally Raccoon](tally_raccoon/previews/tally_raccoon-3d.png) | ![Tally Raccoon full animation](tally_raccoon/previews/tally_raccoon-all.gif) |
 | [Rotor Dragonfly](rotor_dragonfly/) | ![Rotor Dragonfly](rotor_dragonfly/previews/rotor_dragonfly-3d.png) | ![Rotor Dragonfly full animation](rotor_dragonfly/previews/rotor_dragonfly-all.gif) |
 | [Semaphore Fox](semaphore_fox/) | ![Semaphore Fox](semaphore_fox/previews/semaphore_fox-3d.png) | ![Semaphore Fox full animation](semaphore_fox/previews/semaphore_fox-all.gif) |
+| [Parcel Pug](parcel_pug/) | ![Parcel Pug](parcel_pug/previews/parcel_pug-3d.png) | ![Parcel Pug full animation](parcel_pug/previews/parcel_pug-all.gif) |
+| [Buoy Newfie](buoy_newfie/) | ![Buoy Newfie](buoy_newfie/previews/buoy_newfie-3d.png) | ![Buoy Newfie full animation](buoy_newfie/previews/buoy_newfie-all.gif) |
+| [Weather Puffin](weather_puffin/) | ![Weather Puffin](weather_puffin/previews/weather_puffin-3d.png) | ![Weather Puffin full animation](weather_puffin/previews/weather_puffin-all.gif) |
+| [Pouch Kangaroo](pouch_kangaroo/) | ![Pouch Kangaroo](pouch_kangaroo/previews/pouch_kangaroo-3d.png) | ![Pouch Kangaroo full animation](pouch_kangaroo/previews/pouch_kangaroo-all.gif) |
+| [Telegraph Mole](telegraph_mole/) | ![Telegraph Mole](telegraph_mole/previews/telegraph_mole-3d.png) | ![Telegraph Mole full animation](telegraph_mole/previews/telegraph_mole-all.gif) |
+| [Buoy Seal](buoy_seal/) | ![Buoy Seal](buoy_seal/previews/buoy_seal-3d.png) | ![Buoy Seal full animation](buoy_seal/previews/buoy_seal-all.gif) |
+| [Courier Goose](courier_goose/) | ![Courier Goose](courier_goose/previews/courier_goose-3d.png) | ![Courier Goose full animation](courier_goose/previews/courier_goose-all.gif) |
+| [Glider Squirrel](glider_squirrel/) | ![Glider Squirrel](glider_squirrel/previews/glider_squirrel-3d.png) | ![Glider Squirrel full animation](glider_squirrel/previews/glider_squirrel-all.gif) |
+| [Blimp Puffer](blimp_puffer/) | ![Blimp Puffer](blimp_puffer/previews/blimp_puffer-3d.png) | ![Blimp Puffer full animation](blimp_puffer/previews/blimp_puffer-all.gif) |
+| [Inkquill Hedgehog](inkquill_hedgehog/) | ![Inkquill Hedgehog](inkquill_hedgehog/previews/inkquill_hedgehog-3d.png) | ![Inkquill Hedgehog full animation](inkquill_hedgehog/previews/inkquill_hedgehog-all.gif) |
 | [Storm Crate](storm_crate/) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) |
 | [Airmail Parcel](airmail_parcel/) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) |
 | [Letter Stack](letter_stack/) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) |
@@ -44,13 +54,15 @@
 | [Courier Cocoa](courier_cocoa/) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) |
 | [Postmark Stamp](postmark_stamp/) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) |
 
-[Download all thirty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all forty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
 The lamps run on lightning. A ram brings it down in its fleece, and a beetle with a dynamo under its shell keeps the current steady. On foggy nights a tortoise walks the lighthouse to the edge of the landing. The corgi has a pilot's licence. Nobody has asked to see it.
 
 The ground crew came later. A basset hound hauls the second-class bags, a samoyed in a leather cap scouts the weather, and a fox with two flags on its harness waves the airships in. An otter ties them to the bollards and a crab with a brass anchor makes sure they stay. A raccoon counts the parcels at the counter, where a frog licks the stamps. A pigeon flies the regular island run, a dragonfly with a nose propeller takes the urgent telegrams, and a jellyfish full of warm air carries the night post.
+
+The evening shift arrived with the last airship. A pug snorts at every doorstep on the short round, and a Newfoundland carries a lifebuoy for letters that fall off the quay. A puffin reads the wind from the vane on its cap, a goose guards the parcel counter, and a kangaroo hops the express letters across in its pouch. A mole taps replies on the telegraph key on its back, a seal balances the harbour buoy on its head, and a flying squirrel glides notes down from the mooring masts. A hedgehog lends out the station quills, and a pufferfish full of warm air tows the small parcels between the islands.
 
 ## Playing in Bedrock
 
@@ -78,6 +90,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:tally_raccoon ~ ~ ~
 /summon modelling:rotor_dragonfly ~ ~ ~
 /summon modelling:semaphore_fox ~ ~ ~
+/summon modelling:parcel_pug ~ ~ ~
+/summon modelling:buoy_newfie ~ ~ ~
+/summon modelling:weather_puffin ~ ~ ~
+/summon modelling:pouch_kangaroo ~ ~ ~
+/summon modelling:telegraph_mole ~ ~ ~
+/summon modelling:buoy_seal ~ ~ ~
+/summon modelling:courier_goose ~ ~ ~
+/summon modelling:glider_squirrel ~ ~ ~
+/summon modelling:blimp_puffer ~ ~ ~
+/summon modelling:inkquill_hedgehog ~ ~ ~
 /give @s modelling:storm_crate
 /give @s modelling:airmail_parcel
 /give @s modelling:letter_stack
@@ -98,7 +120,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:postmark_stamp
 ```
 
-All twenty-one creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
+All thirty-one creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:dirigible_whale,c=1] modelling:ram

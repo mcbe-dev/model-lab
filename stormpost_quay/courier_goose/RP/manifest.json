@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Goose RP",
+    "description": "Stormpost Quay • Courier Goose",
+    "uuid": "77d614ce-df46-42fd-8715-8c8baf4a93ff",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "02a8beb4-4b5f-434d-801f-71cf471521db",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

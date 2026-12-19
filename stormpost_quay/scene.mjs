@@ -33,7 +33,12 @@ export function renderScene(models) {
   ['mailbag_basset', -104, -36, .7, .3, 14, 6], ['homing_pigeon', -36, -30, .9, .2, 6, 4],
   ['cloud_samoyed', 6, -14, .5, .5, 14, 6], ['stamp_frog', 18, -66, .6, .4, 9, 5],
   ['harbor_otter', 40, -72, .4, .6, 12, 5], ['semaphore_fox', -46, -74, .5, .2, 12, 5],
-  ['anchor_crab', 124, -58, .8, .5, 16, 8], ['tally_raccoon', -150, -72, .8, .9, 10, 5]
+  ['anchor_crab', 124, -58, .8, .5, 16, 8], ['tally_raccoon', -150, -72, .8, .9, 10, 5],
+  ['parcel_pug', -88, -70, .6, .4, 10, 5], ['buoy_newfie', 66, -12, .7, .6, 16, 8],
+  ['weather_puffin', -72, -40, .8, .3, 6, 4], ['pouch_kangaroo', -148, 40, .9, .2, 9, 5],
+  ['telegraph_mole', 70, -80, .5, .5, 9, 5], ['buoy_seal', 150, -80, .6, .6, 10, 5],
+  ['courier_goose', 48, -40, .7, .1, 9, 5], ['glider_squirrel', 100, -80, .6, .2, 6, 4],
+  ['inkquill_hedgehog', -122, -80, .7, .4, 7, 4]
  ]
  for (const [, x, z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (let i = -reach; i <= reach; i++) put('quay_railing', i * tile, 0, far * tile)
@@ -60,6 +65,7 @@ export function renderScene(models) {
  put('tempest_ray', 122, 84, 30, .62, 1)
  put('zeppelin_jelly', 92, 50, -40, .5, .4)
  put('rotor_dragonfly', -70, 44, -50, .9, .3)
+ put('blimp_puffer', -60, 66, 10, .6, .5)
  view.halo(3.4, .45)
  return view.finish()
 }

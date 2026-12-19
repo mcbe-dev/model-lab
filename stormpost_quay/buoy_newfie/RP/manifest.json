@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Buoy Newfie RP",
+    "description": "Stormpost Quay • Buoy Newfie",
+    "uuid": "bc778f66-59cc-4f3a-840d-573ac470f56c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7104cdb0-732b-4858-8993-23a752dd7520",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -651,12 +651,12 @@ function creature(id, options) {
  }
 
  bone('tail_0', 0, 11, 7.5)
- box('fluff', 0, 11.5, 10.5, 5, 5, 6, {pitch: 12})
+ box('fluff', 0, 11.5, 10.5, 4, 4, 6, {pitch: 12})
  bone('tail_1', 0, 12, 13, 'tail_0')
- box('fluff', 0, 12.5, 17, 8, 8, 8, {pitch: 8})
- bone('tail_2', 0, 13, 20.5, 'tail_1')
- box('fluff', 0, 13, 23, 6, 6, 5)
- box('snow', 0, 13, 26, 4, 4, 2)
+ box('fluff', 0, 12.5, 16.5, 6, 6, 7, {pitch: 8})
+ bone('tail_2', 0, 13, 20, 'tail_1')
+ box('fluff', 0, 13, 22.5, 5, 5, 5)
+ box('snow', 0, 13, 26, 3, 3, 2)
 
  for (const s of sides) for (const [name, at] of [['front', -4], ['rear', 6]]) {
   bone('leg_' + name + '_' + side(s), s * 2.6, 7, at, 'root')
@@ -717,8 +717,8 @@ function creature(id, options) {
  box('hem', 0, 15.3, 3, 6, 1, 6)
  box('buckle', 0, 14, .2, 2, 2, 1)
  bone('tail', 0, 11, 6.5)
- box('down_black', 0, 12, 9, 6, 1, 5, {pitch: 25})
- box('plume', 0, 12.8, 8.2, 4, 1, 3, {pitch: 25})
+ box('down_black', 0, 11.6, 9, 6, 1, 5, {pitch: 12})
+ box('plume', 0, 12.4, 8.4, 4, 1, 4, {pitch: 12})
 
  bone('head', 0, 12, -4)
  box('plume', 0, 14.5, -6.5, 5, 5, 5)
@@ -726,7 +726,7 @@ function creature(id, options) {
  box('beak', 0, 14, -9.6, 1, 1, 2)
  for (const s of sides) {
   box('eye', s * 2.6, 15, -7, 1, 2, 2)
-  box('blush', s * 2.6, 16.5, -7, 1, 1, 2)
+  box('blush', s * 2.6, 16.4, -7, 1, 1, 2)
  }
  for (const s of sides) {
   bone('wing_' + side(s), s * 4, 11.5, -1)
@@ -799,13 +799,15 @@ function creature(id, options) {
  box('fluff', 0, 11, 2, 12, 10, 15)
  box('fluff', 0, 10.5, 10, 10, 8, 3)
  box('fluff', 0, 13, 12, 3, 3, 2)
+ box('fluff', 0, 16.5, -3.5, 10, 2, 6)
  box('roll:x', 0, 17.5, 4, 10, 4, 4)
  for (const s of sides) box('webbing', s * 3, 17.5, 4, 2, 5, 5)
 
  bone('head', 0, 14, -5)
  box('fluff', 0, 18, -9.5, 12, 10, 9)
- box('fluff', 0, 15.5, -15.5, 6, 4, 4)
- box('beak', 0, 17, -17.8, 3, 2, 1)
+ box('fluff', 0, 15.5, -16, 6, 4, 5)
+ box('fluff', 0, 17.8, -15, 4, 1, 3)
+ box('beak', 0, 17, -18.8, 3, 2, 1)
  for (const s of sides) {
   box('eye', s * 3.4, 18.8, -14.3, 3, 3, 1)
   box('fluff', s * 5, 23.5, -9, 3, 3, 2)
@@ -817,6 +819,7 @@ function creature(id, options) {
   bone('leg_' + name + '_' + side(s), s * 3.6, 7.5, at, 'root')
   box('fluff', s * 3.6, 4, at, 4, 7, 4)
   box('fluff', s * 3.6, 1, at - .5, 5, 2, 5)
+  if (name === 'front') for (const i of [-1, 1]) box('beak', s * 3.6 + i * 1.5, .5, at - 3.4, 1, 1, 1)
  }
 }
 

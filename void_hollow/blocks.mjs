@@ -58,26 +58,52 @@ const styles={
   if(y===hang)return R[2]
   return soil(x,y)
  },
- // Dressed basalt for the decorative blocks: a lit upper and left edge, a shaded lower row
- // and broad low-contrast patches on the field.
+ // Dressed basalt for the decorative blocks. Tall faces split into staggered courses of cut
+ // stone. Each stone has a lit upper and left edge, a shaded lower row, mottled 2 to 3 texel
+ // patches in three close tones, chipped corners and now and then a crack with a violet glint.
  ashlar(side,x,y,w,h){
-  if(side===5)return R[x===0||y===0?3:2]
-  const patch=cell(x+w,y+h,3,12)<.28?-1:0
-  if(side===4)return R[(x===0||y===0?5:4)+patch]
-  if(y===0)return R[x===w-1?5:6]
-  if(y===h-1&&h>2)return R[3]
-  if(x===0)return R[5]
-  return R[4+patch]
+  const seed=w*31+h*7+side*3
+  const mottle=(i,j)=>{const m=cell(i+seed,j+2*seed,2,12),n=cell(i+1+seed,j+seed,3,14);return m<.3?3:m>.78?5:n>.82?5:4}
+  if(side>=4){
+   if(side===5)return R[x===0||y===0?3:mottle(x,y)-1]
+   if(x===0||y===0)return R[5]
+   if(x===w-1||y===h-1)return R[3]
+   return R[mottle(x,y)]
+  }
+  // Courses four or five texels tall, with vertical joints offset by half a stone.
+  const course=h>=6?(h%5===0||h>=10?5:4):h,row=Math.floor(y/course),ty=y%course
+  const len=w>=8?Math.max(4,Math.round(w/2)):w,shift=row%2?Math.floor(len/2):0,sx=wrap(x+shift,len),stone=Math.floor((x+shift)/len)
+  const joint=h>=6&&(ty===course-1&&y<h-1||w>=8&&sx===len-1&&x<w-1)
+  if(joint)return R[2]
+  if(y===h-1)return R[x%3===1?3:2]
+  const id=unit(stone,row,seed+15)
+  // A crack runs down from the top edge of one stone in five.
+  if(id>.8&&h>=4){
+   const cx=Math.floor(len*.4)+(ty>>1)%2
+   if(sx===cx&&ty>0&&ty<course-2)return ty===2&&id>.9?G[2]:R[1]
+   if(sx===cx+1&&ty>0&&ty<course-2)return R[5]
+  }
+  if(ty===0)return R[(sx===0||sx===len-2)&&id<.35?4:6]
+  if(sx===0&&w>3)return R[5]
+  if(ty===course-2&&h>=6)return R[3]
+  return R[mottle(x,y)]
  },
- // A ledge or cornice: a bright lip over a shaded band, with a sunk dish on top for anything set in it.
+ // A ledge or cornice: a bright lip with nicks over a mottled band and a shaded underside,
+ // with a sunk dish on top for anything set in it.
  ledge(side,x,y,w,h){
-  if(side===5)return R[x===0||y===0?3:2]
+  const seed=w*17+h*5+side
+  const mottle=(i,j)=>{const m=cell(i+seed,j+seed,2,16);return m<.3?3:m>.75?5:4}
+  if(side===5)return R[x===0||y===0?3:mottle(x,y)-1]
   if(side===4){
    const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2),edge=Math.min(x,y,w-1-x,h-1-y)
-   if(w>=12&&X<4&&Y<4)return R[X<3&&Y<3?1:2]
-   return R[edge===0?6:edge===1?4:5]
+   if(w>=12&&X<4&&Y<4)return R[X<3&&Y<3?(cell(x,y,2,17)>.7?2:1):2]
+   if(edge===0)return R[unit(x+y,seed,18)>.85?4:6]
+   if(edge===1)return R[mottle(x,y)-1]
+   return R[mottle(x,y)]
   }
-  return R[y===0?6:y===h-1?2:4]
+  if(y===0)return R[unit(x,seed,19)>.86?4:unit(x>>1,seed,21)>.6?5:6]
+  if(y===h-1&&h>1)return R[mottle(x,y)-1]
+  return R[mottle(x,y)]
  },
  // The Reliquary die: a framed field with the Sentinel's eye cut in as a groove and a
  // set star crystal for a pupil. The groove has a lit lower-right edge, like real carving.
@@ -93,7 +119,8 @@ const styles={
   if(c==='q')return G[5]
   if(c==='r')return G[3]
   if(at(gx-1,gy-1)==='o'||at(gx-1,gy)==='o'||at(gx,gy-1)==='o')return R[6]
-  return R[cell(x,y,3,13)<.25?4:5]
+  const m=cell(x,y,2,13)
+  return R[m<.3?4:m>.85?6:5]
  }
 }
 function soil(x,y){

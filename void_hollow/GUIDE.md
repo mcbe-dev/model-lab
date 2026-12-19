@@ -64,7 +64,7 @@ For optional regeneration, check out PixelFX revision 5294518ce7c72e48b6100a7445
 Blocks and held props are building pieces of the garden, not creatures. Follow the block rules in the [style guide](../STYLE.md).
 
 - Paint them with the block styles in [blocks.mjs](blocks.mjs): `brick`, `vein` and `moss` for full cubes, `ashlar` for dressed stone, `ledge` for lips and cornices and `glyph` for a carved symbol. Do not use the creature shell, eye or sigil styles on a block.
-- Use the upper half of the basalt ramp so masonry reads beside the darker creature shells. Give every face at least two tones in clusters of two to four texels, with mortar and recesses on the second step rather than black.
+- Use the upper half of the basalt ramp so masonry reads beside the darker creature shells. Give every face at least two tones in clusters of two to four texels, with mortar and recesses on the second step rather than black. Keep the texture: split tall stone faces into staggered courses, mottle the field in three close tones and chip the rims. A face with one lit line over a flat field reads as plastic.
 - Show the Sentinel's eye only as a symbol cut into stone. Blocks carry no horns, sockets or open irises. The star crystal is the one bright accent, and loose crystals lean apart by 8 to 25 degrees.
 - Outline each 16×16 icon in a dark tone of its main material.
 

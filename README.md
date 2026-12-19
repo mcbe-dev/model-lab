@@ -1,6 +1,6 @@
 # Minecraft Bedrock modeling and textures
 
-Browse eight themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+Browse eight themed add-ons and four [individual projects](etc/). Open a collection for its models, animation reels and summon commands.
 
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|
@@ -43,11 +43,15 @@ Browse eight themed add-ons and three [standalone packs](etc/). Open a collectio
 
 </details>
 
-## [Etc · Standalone packs](etc/)
+## [Etc · Individual projects](etc/)
 
 | [GitHub Octocat](etc/github_octocat/) | [Moss Mage](etc/moss_mage/) | [Tide Lantern](etc/tide_lantern/) |
 |:---:|:---:|:---:|
 | ![GitHub Octocat](etc/github_octocat/previews/github_octocat-3d.png) | ![Moss Mage](etc/moss_mage/previews/moss_mage-3d.png) | ![Tide Lantern](etc/tide_lantern/previews/tide-3d.png) |
+
+### [SkyGear Essence Extractor](etc/skygear_essence_extractor/)
+
+![SkyGear Essence Extractor](etc/skygear_essence_extractor/previews/skygear_essence_extractor-3d.png)
 
 ## Working with the models
 

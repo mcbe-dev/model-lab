@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.slag_snail","texture_width":128,"texture_height":112,"visible_bounds_width":4,"visible_bounds_height":3,"visible_bounds_offset":[0,0.84,0]},"bones":[{"name":"heart","pivot":[0,2,2],"cubes":[{"origin":[-6.5,2,-10.5],"size":[13,5,25],"uv":[0,0]}]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.slag_snail","texture_width":128,"texture_height":112,"visible_bounds_width":4,"visible_bounds_height":3,"visible_bounds_offset":[0,0.85,0]},"bones":[{"name":"heart","pivot":[0,2,2],"cubes":[{"origin":[-6.5,2,-10.5],"size":[13,5,25],"uv":[0,0]}]},
 {"name":"skirt_front","pivot":[0,1,-8],"cubes":[{"origin":[-8.5,0,-15.5],"size":[17,2,17],"uv":[58,30]},
 {"origin":[-7,0,-18],"size":[8,2,3],"inflate":0.24,"uv":[22,92]}],"parent":"heart"},
 {"name":"skirt_rear","pivot":[0,1,8],"cubes":[{"origin":[-9,0,1.5],"size":[18,2,13],"uv":[50,67]},

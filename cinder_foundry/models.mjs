@@ -478,6 +478,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  for (const s of sides) {
   box('red', s * 5.5, 26, 4, 2, 7, 13)
   box('stripes', s * 5.8, 23, 11, 2, 3, 6)
+  box('red', s * 2.5, 18.5, 4, 3, 5, 4)
  }
 
  bone('neck', 0, 28, -4)
@@ -496,10 +497,11 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
 
  for (const s of sides) {
   bone('leg_' + side(s), s * 2.5, 21, 4)
-  box('red', s * 2.5, 18.5, 4, 3, 5, 4)
-  bone('shin_' + side(s), s * 2.5, 16, 4, 'leg_' + side(s))
-  box('ivory', s * 2.5, 15.5, 4, 3, 3, 3)
-  box('steel', s * 2.5, 8, 4, 2, 13, 2)
+  box('steel', s * 2.5, 14.5, 4, 2, 9, 2)
+  bone('shin_' + side(s), s * 2.5, 10, 4, 'leg_' + side(s))
+  box('ivory', s * 2.5, 10, 4, 3, 3, 3)
+  box('steel', s * 2.5, 5.5, 4, 2, 8, 2)
+  bone('foot_' + side(s), s * 2.5, 1.5, 4, 'shin_' + side(s))
   box('slate', s * 2.5, 1, 3, 3, 2, 5)
   box('ivory', s * 2.5, .5, -.5, 4, 1, 3)
  }

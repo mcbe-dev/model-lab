@@ -37,6 +37,15 @@
           "value": 0
         }
       },
+      "modelling:alive": {
+        "minecraft:behavior.random_stroll": {
+          "priority": 3,
+          "speed_multiplier": 1
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 5
+        }
+      },
       "modelling:fading": {
         "minecraft:timer": {
           "time": 2.5,
@@ -48,6 +57,13 @@
         },
         "minecraft:movement": {
           "value": 0
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": false
+        },
+        "minecraft:knockback_resistance": {
+          "value": 1
         }
       },
       "modelling:gone": {
@@ -72,12 +88,39 @@
         "avoid_water": true
       },
       "minecraft:jump.static": {},
-      "minecraft:behavior.random_stroll": {
-        "priority": 3,
-        "speed_multiplier": 1
-      },
-      "minecraft:behavior.random_look_around": {
-        "priority": 5
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
       },
       "minecraft:pushable": {
         "is_pushable": true,
@@ -85,18 +128,35 @@
       }
     },
     "events": {
-      "modelling:charge": {
-        "remove": {
-          "component_groups": []
-        },
+      "minecraft:entity_spawned": {
         "add": {
           "component_groups": [
-            "modelling:charge"
+            "modelling:alive"
           ]
-        },
-        "set_property": {
-          "modelling:action": 1
         }
+      },
+      "modelling:charge": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": []
+            },
+            "add": {
+              "component_groups": [
+                "modelling:charge"
+              ]
+            },
+            "set_property": {
+              "modelling:action": 1
+            }
+          }
+        ]
       },
       "modelling:reset": {
         "remove": {
@@ -111,7 +171,8 @@
       "modelling:death": {
         "remove": {
           "component_groups": [
-            "modelling:charge"
+            "modelling:charge",
+            "modelling:alive"
           ]
         },
         "add": {

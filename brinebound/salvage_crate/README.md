@@ -1,6 +1,6 @@
 # Salvage Crate
 
-A wreck crate lashed with hemp rope and capped in copper. Nobody has opened it since it came up.
+A braced wreck crate lashed with hemp rope and capped in copper. Nobody has opened it since it came up.
 
 ![Salvage Crate 3d](previews/salvage_crate-3d.png)
 
@@ -8,7 +8,7 @@ A wreck crate lashed with hemp rope and capped in copper. Nobody has opened it s
 
 ## In the world
 
-Enable both packs and run `/give @s modelling:salvage_crate`. The model has 12 cubes in one bone. The block emits no light. Its collision box is 14 × 14 × 14 pixels. It keeps one fixed orientation.
+Enable both packs and run `/give @s modelling:salvage_crate`. The model has 11 cubes in one bone. The block emits no light. Its collision box is 14 × 14 × 14 pixels. It keeps one fixed orientation.
 
 ## Orthographic views
 

@@ -184,20 +184,21 @@ const tilted = (box, hinge, rotation) => (paint, x, y, z, w, h, d) => {
  box('twine', 1.5, 6.5, -2, 1, 1, 2)
 }
 {
+ // A long oak shaft with a rope grip ends in a brass ferrule and a gaff hook. The hook is the one
+ // exaggerated feature: a thick spine, a wide crook and a point that turns back towards the shaft.
  const box = item('salvage_hook', 'A brass gaff hook on an oak shaft with a rope grip. The salvagers drag wreck crates up the gate with it.', 'Tool', {
   'minecraft:hand_equipped': true
- }, [0, 4, 0], {first: {position: [0, 0, 0], rotation: [50, 10, 0]}, third: {position: [0, 0, 0], rotation: [45, 0, 0]}}, {yaw: .8, pitch: .3})
+ }, [0, 3, 0], {first: {position: [0, 0, 0], rotation: [50, 10, 0]}, third: {position: [0, 0, 0], rotation: [45, 0, 0]}}, {yaw: .8, pitch: .3})
  box('bronze', 0, .5, 0, 3, 1, 3)
  box('shaft', 0, 5.5, 0, 2, 9, 2)
- box('rope', 0, 4, 0, 3, 4, 3)
- box('twine', 0, 8.5, 0, 3, 1, 3)
- box('patina', 0, 10.5, 0, 3, 1, 3)
- box('brass', 0, 12, 0, 2, 2, 2)
- box('brass', 0, 13.5, -2, 2, 1, 6)
- box('brass', 0, 11.5, -4.5, 2, 3, 1)
- box('brass', 0, 9.5, -4, 2, 1, 2)
- box('bronze', 0, 10.5, -3, 1, 1, 1)
- box('brass', 0, 14.5, .5, 2, 1, 1)
+ box('rope', 0, 3, 0, 3, 4, 3)
+ box('twine', 0, 5.5, 0, 3, 1, 3)
+ box('patina', 0, 9.5, 0, 3, 1, 3)
+ box('bronze', 0, 10.5, 0, 3, 1, 3)
+ box('brass', 0, 12.5, 0, 2, 3, 2)
+ box('brass', 0, 15, -3, 2, 2, 8)
+ box('brass', 0, 12.5, -6, 2, 3, 2)
+ box('brass', 0, 10, -6.5, 1, 2, 1)
 }
 
 // The arm used in hold previews. It is preview scenery and is not exported.
@@ -222,14 +223,21 @@ export function grid(rows) {
 }
 export const icons = {}
 
-// A 1 px dark outline around every filled pixel keeps the silhouette readable at 16 px.
+// A 1 px outline around every filled pixel keeps the silhouette readable at 16 px. It uses a dark tone
+// of the neighboring material's own hue, halfway between that ramp's darkest step and the deep navy.
+const outline = c => {
+ const ramp = Object.values(ramps).find(r => r.includes(c)) ?? [dark[0]]
+ const mix = i => Math.round(((ramp[0] >>> i) & 255) * .5 + ((dark[0] >>> i) & 255) * .5)
+ return ((mix(24) << 24 | mix(16) << 16 | mix(8) << 8 | 255) >>> 0)
+}
 export function itemIcon({id}) {
  const draw = icons[id], im = new PNG({width: 16, height: 16}), fill = []
  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) fill[y * 16 + x] = draw(x, y) || 0
  const at = (x, y) => x >= 0 && y >= 0 && x < 16 && y < 16 ? fill[y * 16 + x] : 0
  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
   let c = fill[y * 16 + x]
-  if (!c && (at(x - 1, y) || at(x + 1, y) || at(x, y - 1) || at(x, y + 1))) c = dark[0]
+  const near = [at(x - 1, y), at(x + 1, y), at(x, y - 1), at(x, y + 1)].filter(Boolean)
+  if (!c && near.length) c = outline(near.at(-1))
   im.data.writeUInt32BE(c >>> 0, 4 * (y * 16 + x))
  }
  return im
@@ -302,16 +310,16 @@ icons.hardtack = grid([
 icons.salvage_hook = grid([
  '',
  '',
- '.......hjkkkj',
- '......hj...jkh',
- '......ih....jh',
- '......hi..ijh',
- '.......h.hjh',
- '.........cb',
- '........QPa',
- '.......rsQ',
- '......rsr',
+ '.......ijkkj',
+ '......ijl..kj',
+ '......ij....kh',
+ '......hi....jh',
+ '.......h...jkh',
+ '..........jkh',
+ '.........c3',
+ '........32',
+ '.......QP',
+ '......rs',
  '.....rsr',
- '....3OR',
- '....21'
+ '....31'
 ])

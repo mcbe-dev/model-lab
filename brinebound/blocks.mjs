@@ -73,7 +73,7 @@ const styles = {
    if (cell > .72 && x < 15 && y < 15) {
     if (cx === 1 && cy === 0) return pearl[4]
     if (cy === 1 && cx < 3) return pearl[cx === 2 ? 2 : 3]
-    if (cy === 2 && cx === 2) return reef[0]
+    if (cy === 2 && cx === 2) return pearl[1]
    }
    return pick(reef, 1.6 + n * 2.6 + (hash(x, y, 2) > .8 ? 1 : 0))
   }
@@ -84,7 +84,7 @@ const styles = {
   if (cell > .7 && ry < 3 && cx < 3) {
    if (cx === 1 && ry === 0) return pearl[4]
    if (ry === 1) return pearl[cx === 2 ? 2 : 3]
-   if (ry === 2 && cx === 2) return reef[0]
+   if (ry === 2 && cx === 2) return pearl[1]
   }
   if (ry === 0) return reef[3]
   return pick(reef, 1.6 + blob(x, y, side) * 1.4 + (hash(x, y, side) > .82 ? 1 : 0))
@@ -111,8 +111,12 @@ const styles = {
   const {x, y, W, H, side} = f
   if (side >= 4) return rim(f) === 0 ? light[2] : pick(light, 3.5 + (hash(x, y, side) > .6 ? 1 : 0) - (x + y > W ? 1 : 0))
   const core = 1 - Math.abs(x + .5 - W / 2) / (W / 2)
-  if (x === 1 && y > 0 && y < H - 2) return light[5]
-  return pick(light, 2.2 + core * 2.2 - (y === H - 1 ? 1 : 0))
+  // A wick flame stands in the middle of each pane, so the cage reads against a calmer glow.
+  const cx = Math.abs(x + .5 - W / 2)
+  if (cx < 1 && y >= 2 && y < H - 2) return y < H - 3 ? light[5] : bronze[1]
+  if (cx < 2 && y >= 3 && y < H - 2) return light[4]
+  if (x === 1 && y > 0 && y < H - 2) return light[4]
+  return pick(light, 1.4 + core * 1.6 - (y === H - 1 ? 1 : 0) + (hash(x, y, side) > .75 ? 1 : 0))
  },
  rope(f) {
   const {x, y, W, H, side} = f
@@ -128,6 +132,11 @@ const styles = {
    const edge = x === 0 || y === 0
    return pick(oak, (edge ? 3 : 2) + (hash(x, y, side + 6) > .8 ? -1 : 0) - (x === W - 1 || y === H - 1 ? 1 : 0))
   }
+  // A diagonal brace crosses each side panel, like a dock crate.
+  const u = x - 2, v = y - 2, n = W - 4
+  const d = side >= 4 ? Infinity : Math.abs(u - (side % 2 ? v : n - 1 - v))
+  if (d < 2) return pick(oak, (d ? 3 : 4) + (hash(x, y, side + 12) > .8 ? -1 : 0))
+  if (d === 2) return oak[1]
   const along = side >= 4 ? x : y, r = (along - 2) % 3
   if (r === 2) return oak[1]
   if (side < 4 && x === Math.floor(W / 2) && r === 0) return reef[3]
@@ -204,12 +213,11 @@ block('wreck_planks', 'Hull boards pried from the old wrecks. The copper nails w
  box('bronze', 0, 16.5, 0, 6, 1, 1)
 }
 {
- const box = block('salvage_crate', 'A wreck crate lashed with hemp rope and capped in copper. Nobody has opened it since it came up.', {
+ const box = block('salvage_crate', 'A braced wreck crate lashed with hemp rope and capped in copper. Nobody has opened it since it came up.', {
   solid: {origin: [-7, 0, -7], size: [14, 14, 14]}
  })
  box('crate', 0, 6.5, 0, 14, 13, 14)
  for (const x of [-1, 1]) for (const z of [-1, 1]) for (const y of [1.5, 11.5]) box('bronze', x * 6, y, z * 6, 3, 3, 3)
- box('rope', 0, 6.5, 0, 15, 2, 15)
  box('rope', 0, 7, 0, 2, 14, 15)
  box('rope', 0, 14.5, 0, 4, 1, 3)
 }

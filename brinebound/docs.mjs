@@ -177,7 +177,7 @@ The attachable binds the \`grip_root\` bone to the hand slot and plays one fixed
 |:---:|:---:|
 | ${im('texture','Enlarged box UV texture')} | ${im('icon','Enlarged icon')} |
 
-The texture uses the crew palette and the same box UV painter as the blocks. The icon is drawn by hand to match the model, with a one-pixel dark outline.
+The texture uses the crew palette and the same box UV painter as the blocks. The icon is drawn by hand to match the model, with a one-pixel outline in a dark tone of the neighboring material.
 
 ## Try it in a world
 

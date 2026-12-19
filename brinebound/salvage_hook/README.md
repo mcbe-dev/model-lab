@@ -4,11 +4,11 @@ A brass gaff hook on an oak shaft with a rope grip. The salvagers drag wreck cra
 
 ![Three-quarter view of Salvage Hook](previews/salvage_hook-3d.png)
 
-**3 wide × 15 high × 7 deep** · 11 cubes · [Blockbench source](salvage_hook.bbmodel) · [Standalone add-on](salvage_hook.mcaddon) · [Brinebound](../README.md)
+**3 wide × 16 high × 9 deep** · 10 cubes · [Blockbench source](salvage_hook.bbmodel) · [Standalone add-on](salvage_hook.mcaddon) · [Brinebound](../README.md)
 
 ## Hand poses
 
-The attachable binds the `grip_root` bone to the hand slot and plays one fixed `hold` pose per perspective. The grip point sits at [0, 4, 0]. The first-person pose turns the model by [50, 10, 0] degrees and the third-person pose by [45, 0, 0] degrees. Both previews draw a plain arm that hangs from the fist along the hand slot axis, before the player arm swings. The arm is preview scenery.
+The attachable binds the `grip_root` bone to the hand slot and plays one fixed `hold` pose per perspective. The grip point sits at [0, 3, 0]. The first-person pose turns the model by [50, 10, 0] degrees and the third-person pose by [45, 0, 0] degrees. Both previews draw a plain arm that hangs from the fist along the hand slot axis, before the player arm swings. The arm is preview scenery.
 
 | First person | Third person |
 |:---:|:---:|
@@ -28,7 +28,7 @@ The attachable binds the `grip_root` bone to the hand slot and plays one fixed `
 |:---:|:---:|
 | ![Enlarged box UV texture](previews/salvage_hook-texture.png) | ![Enlarged icon](previews/salvage_hook-icon.png) |
 
-The texture uses the crew palette and the same box UV painter as the blocks. The icon is drawn by hand to match the model, with a one-pixel dark outline.
+The texture uses the crew palette and the same box UV painter as the blocks. The icon is drawn by hand to match the model, with a one-pixel outline in a dark tone of the neighboring material.
 
 ## Try it in a world
 

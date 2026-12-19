@@ -1,6 +1,6 @@
 # Void Hollow art and animation guide
 
-Use this guide for the twenty-three creatures of the floating basalt garden and for new members of the collection. The [gallery](README.md) pairs each design with its motion reel. Void Watcher is the reference for the shell, eye and energy markings.
+Use this guide for the thirty-three creatures of the floating basalt garden and for new members of the collection. The [gallery](README.md) pairs each design with its motion reel. Void Watcher is the reference for the shell, eye and energy markings.
 
 ## Shape and rig
 

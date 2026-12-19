@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moss Ram BP",
+    "description": "Void Hollow • Moss Ram",
+    "uuid": "34db2ab0-067e-46c2-87e8-8ebff508ff50",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3b285e6b-a1d1-4e34-864f-d5ac93593199",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "350dc304-1e33-434b-8522-202392fa7b5d",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

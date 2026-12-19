@@ -1,0 +1,72 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:crater_pug",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:crater_pug_ranged_orb_0",
+        "ranged_orb_1": "modelling:crater_pug_ranged_orb_1",
+        "ranged_orb_2": "modelling:crater_pug_ranged_orb_2"
+      },
+      "geometry": {
+        "default": "geometry.modelling.crater_pug"
+      },
+      "textures": {
+        "default": "textures/entity/crater_pug",
+        "fade1": "textures/entity/crater_pug_fade1",
+        "fade2": "textures/entity/crater_pug_fade2",
+        "fade3": "textures/entity/crater_pug_fade3",
+        "fade4": "textures/entity/crater_pug_fade4",
+        "fade5": "textures/entity/crater_pug_fade5",
+        "light6": "textures/entity/crater_pug_light6",
+        "light7": "textures/entity/crater_pug_light7",
+        "light8": "textures/entity/crater_pug_light8",
+        "light9": "textures/entity/crater_pug_light9",
+        "light10": "textures/entity/crater_pug_light10",
+        "light11": "textures/entity/crater_pug_light11",
+        "light12": "textures/entity/crater_pug_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.crater_pug.idle",
+        "attack": "animation.modelling.crater_pug.attack",
+        "hit": "animation.modelling.crater_pug.hit",
+        "death": "animation.modelling.crater_pug.death",
+        "summon": "animation.modelling.crater_pug.summon",
+        "walk": "animation.modelling.crater_pug.walk",
+        "run": "animation.modelling.crater_pug.run",
+        "jump": "animation.modelling.crater_pug.jump",
+        "ranged": "animation.modelling.crater_pug.ranged",
+        "state": "controller.animation.modelling.crater_pug",
+        "reaction": "controller.animation.modelling.crater_pug.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.crater_pug"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

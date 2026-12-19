@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crystal Snail BP",
+    "description": "Void Hollow • Crystal Snail",
+    "uuid": "770fa370-1044-4489-8c68-609509b20b3e",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "984b6ca5-37ae-44c2-8b34-94db4010e04a",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2883dd5d-0149-4ba9-8956-08f112339c8f",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

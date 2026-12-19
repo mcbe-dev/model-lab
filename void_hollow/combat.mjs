@@ -19,6 +19,16 @@ export const spells={
  gloom_toad:['Bubble hex','pulse',3],
  veil_ray:['Veil wave','helix',3],
  shard_crow:['Shard caw','fan',3],
+ crater_pug:['Huff bubbles','pulse',3],
+ dusk_dachshund:['Tag chime','split',2],
+ crystal_snail:['Shell shards','arc',4],
+ moss_ram:['Horn ring','pulse',3],
+ void_mole:['Grit spray','fan',5],
+ eclipse_lynx:['Dusk claws','split',4],
+ basalt_crab:['Pincer sparks','fan',4],
+ rift_heron:['Beak lance','beam',1],
+ crystal_dragonfly:['Wing glints','helix',4],
+ shard_stag:['Antler bloom','arc',4],
  rift_wyrm:['Meteor clutch','arc',5],
  eclipse_engine:['Satellite barrage','helix',6]
 }

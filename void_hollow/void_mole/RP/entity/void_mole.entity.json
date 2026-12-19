@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:void_mole",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:void_mole_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.void_mole"
+      },
+      "textures": {
+        "default": "textures/entity/void_mole",
+        "fade1": "textures/entity/void_mole_fade1",
+        "fade2": "textures/entity/void_mole_fade2",
+        "fade3": "textures/entity/void_mole_fade3",
+        "fade4": "textures/entity/void_mole_fade4",
+        "fade5": "textures/entity/void_mole_fade5",
+        "light6": "textures/entity/void_mole_light6",
+        "light7": "textures/entity/void_mole_light7",
+        "light8": "textures/entity/void_mole_light8",
+        "light9": "textures/entity/void_mole_light9",
+        "light10": "textures/entity/void_mole_light10",
+        "light11": "textures/entity/void_mole_light11",
+        "light12": "textures/entity/void_mole_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.void_mole.idle",
+        "attack": "animation.modelling.void_mole.attack",
+        "hit": "animation.modelling.void_mole.hit",
+        "death": "animation.modelling.void_mole.death",
+        "summon": "animation.modelling.void_mole.summon",
+        "walk": "animation.modelling.void_mole.walk",
+        "run": "animation.modelling.void_mole.run",
+        "jump": "animation.modelling.void_mole.jump",
+        "ranged": "animation.modelling.void_mole.ranged",
+        "state": "controller.animation.modelling.void_mole",
+        "reaction": "controller.animation.modelling.void_mole.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.void_mole"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

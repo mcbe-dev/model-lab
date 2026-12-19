@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rift_heron",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:rift_heron_ranged_orb_0",
+        "ranged_ray_1": "modelling:rift_heron_ranged_ray_1"
+      },
+      "geometry": {
+        "default": "geometry.modelling.rift_heron"
+      },
+      "textures": {
+        "default": "textures/entity/rift_heron",
+        "fade1": "textures/entity/rift_heron_fade1",
+        "fade2": "textures/entity/rift_heron_fade2",
+        "fade3": "textures/entity/rift_heron_fade3",
+        "fade4": "textures/entity/rift_heron_fade4",
+        "fade5": "textures/entity/rift_heron_fade5",
+        "light6": "textures/entity/rift_heron_light6",
+        "light7": "textures/entity/rift_heron_light7",
+        "light8": "textures/entity/rift_heron_light8",
+        "light9": "textures/entity/rift_heron_light9",
+        "light10": "textures/entity/rift_heron_light10",
+        "light11": "textures/entity/rift_heron_light11",
+        "light12": "textures/entity/rift_heron_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rift_heron.idle",
+        "attack": "animation.modelling.rift_heron.attack",
+        "hit": "animation.modelling.rift_heron.hit",
+        "death": "animation.modelling.rift_heron.death",
+        "summon": "animation.modelling.rift_heron.summon",
+        "walk": "animation.modelling.rift_heron.walk",
+        "run": "animation.modelling.rift_heron.run",
+        "jump": "animation.modelling.rift_heron.jump",
+        "ranged": "animation.modelling.rift_heron.ranged",
+        "state": "controller.animation.modelling.rift_heron",
+        "reaction": "controller.animation.modelling.rift_heron.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rift_heron"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Eclipse Lynx BP",
+    "description": "Void Hollow • Eclipse Lynx",
+    "uuid": "6c2ea5bb-0926-4758-82ea-133639bd06cd",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e626faa4-8520-4e83-8edd-9f3e335e2c89",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "12c9b29c-c3c2-46f8-82fc-7e886dc595df",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

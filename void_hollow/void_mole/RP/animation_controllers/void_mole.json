@@ -1,0 +1,220 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.void_mole": {
+      "initial_state": "summon",
+      "states": {
+        "summon": {
+          "on_entry": [
+            "v.void_wake = 0.0;"
+          ],
+          "on_exit": [
+            "v.void_wake = 3.0;"
+          ],
+          "animations": [
+            "summon"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "walk": "query.ground_speed > 0.08"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "run": "query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "jump": "!query.is_on_ground && !query.is_in_water"
+            },
+            {
+              "idle": "query.ground_speed < 0.04"
+            },
+            {
+              "walk": "query.ground_speed < 3.2"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "jump": {
+          "animations": [
+            "jump"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "run": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 3.8"
+            },
+            {
+              "idle": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed < 0.04"
+            },
+            {
+              "walk": "(!query.is_on_ground && !query.is_in_water) == 0 && query.ground_speed >= 0.04"
+            }
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "idle": "!q.property('modelling:attacking')"
+            }
+          ]
+        },
+        "ranged": {
+          "animations": [
+            "ranged"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "!q.property('modelling:ranged')"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.void_mole.reaction": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "hurt": "v.hurt && q.is_alive"
+            }
+          ]
+        },
+        "hurt": {
+          "animations": [
+            "hit"
+          ],
+          "on_exit": [
+            "v.void_hit = 0.0;"
+          ],
+          "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "ready": "!q.is_alive || q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

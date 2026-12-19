@@ -1,0 +1,73 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:shard_stag",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:shard_stag_ranged_orb_0",
+        "ranged_orb_1": "modelling:shard_stag_ranged_orb_1",
+        "ranged_orb_2": "modelling:shard_stag_ranged_orb_2",
+        "ranged_orb_3": "modelling:shard_stag_ranged_orb_3"
+      },
+      "geometry": {
+        "default": "geometry.modelling.shard_stag"
+      },
+      "textures": {
+        "default": "textures/entity/shard_stag",
+        "fade1": "textures/entity/shard_stag_fade1",
+        "fade2": "textures/entity/shard_stag_fade2",
+        "fade3": "textures/entity/shard_stag_fade3",
+        "fade4": "textures/entity/shard_stag_fade4",
+        "fade5": "textures/entity/shard_stag_fade5",
+        "light6": "textures/entity/shard_stag_light6",
+        "light7": "textures/entity/shard_stag_light7",
+        "light8": "textures/entity/shard_stag_light8",
+        "light9": "textures/entity/shard_stag_light9",
+        "light10": "textures/entity/shard_stag_light10",
+        "light11": "textures/entity/shard_stag_light11",
+        "light12": "textures/entity/shard_stag_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.shard_stag.idle",
+        "attack": "animation.modelling.shard_stag.attack",
+        "hit": "animation.modelling.shard_stag.hit",
+        "death": "animation.modelling.shard_stag.death",
+        "summon": "animation.modelling.shard_stag.summon",
+        "walk": "animation.modelling.shard_stag.walk",
+        "run": "animation.modelling.shard_stag.run",
+        "jump": "animation.modelling.shard_stag.jump",
+        "ranged": "animation.modelling.shard_stag.ranged",
+        "state": "controller.animation.modelling.shard_stag",
+        "reaction": "controller.animation.modelling.shard_stag.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.shard_stag"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

@@ -38,6 +38,16 @@ const lore={
  gloom_toad:'At dusk the toads sing from the planters. Each throat sac rings a different note, and together they try to match the song the star lost.',
  veil_ray:'The ray glides across the island edge where the dark is deepest. Its cape catches the drifting crystal dust and carries it back over the garden.',
  shard_crow:'Crows pick loose shards out of the old basalt walls and stack them on the columns. Owlets complain about the noise, but the stacks mark every safe path home.',
+ crater_pug:'A pug once fell asleep inside the Eye Reliquary and woke up with a crystal bead on its tail. It still snores in tune with the shrine.',
+ dusk_dachshund:'Dachshunds fit into the narrow terrace paths where no hound can turn around. They carry lost shards back in their long jaws, one at a time.',
+ crystal_snail:'Each crystal on the snail’s whorl marks a night it spent beside a Rift Cluster. The oldest snails carry enough to light their own path.',
+ moss_ram:'Rams graze the duskmoss on the highest terraces. When two of them clash horns the sound carries all the way to the Sentinels.',
+ void_mole:'Moles loosen the soil under the planters so new shards can root. A pink nose in the moss means the next crop is close.',
+ eclipse_lynx:'The lynx walks the top of the garden walls and never misses a step. Bats leave the ledges when its ear tufts twitch.',
+ basalt_crab:'Crabs sort the pebbles in the dark pools under the ledges. The ones with the most crystals on their shells win the best rocks.',
+ rift_heron:'Herons stand in the dark pools for hours, waiting for a falling crystal to ripple the water. Their stilt legs never seem to get wet.',
+ crystal_dragonfly:'Dragonflies hatch in the pools where crystal dust settles. Their wings ring faintly, and the toads try to sing along.',
+ shard_stag:'A stag sheds its crystal antlers once a year. The Sentinels set the fallen tines along the paths as markers for the night walk.',
  basalt_planter:'Duskcap Buns tend these troughs on the terraces. A shard planted in duskmoss sends up new shoots before the next moonrise.'
 }
 for(const p of products){
@@ -114,12 +124,13 @@ const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.fil
 const table=[...members,...items]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.10.0](void_hollow.mcaddon)** · Nineteen creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)',
+ '**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
  'Two sentries stand between the garden and the sky. Rift Wyrm carries a burning fragment in its throat. Eclipse Engine has trapped a second shard inside its lens. Every time the dragon exhales, the machine fires at the light.',
  'Ten newer residents share the garden. A hound and a corgi patrol the paths, a newt and a beetle work the basalt seams, and a hedgehog, a toad and a crow gather shards. A jelly, a bat and a ray keep watch from the air.',
+ 'Ten more followed the light. A pug and a dachshund join the patrols, a mole and a snail tend the planters, a ram, a lynx and a stag roam the terraces, a crab and a heron work the dark pools, and a dragonfly skims the crystals.',
  'Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.',
  '## Inhabitants and landmarks',collectionTable(table),
  'Open a name for its story, editable model, individual clips and test commands. Blocks and items show the same still in both columns. The island and its lighting belong to the concept scene.',
@@ -135,6 +146,6 @@ const text=['# Void Hollow',
  'The story describes the garden. The add-on provides summonable animation studies, placeable blocks and held items. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.',
  '## Rebuild and verification',
  '[Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.',
- 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all thirty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
+ 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all forty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
  'The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.']
 fs.writeFileSync('README.md',text.join('\n\n')+'\n')

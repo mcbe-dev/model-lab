@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crystal Dragonfly BP",
+    "description": "Void Hollow • Crystal Dragonfly",
+    "uuid": "6d531ccd-acd9-45c2-87a1-b1a0631b7426",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e705fd88-df03-4bc6-825d-b6747003bd49",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "403d377e-ddb2-4096-8c47-10cd38970fb1",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

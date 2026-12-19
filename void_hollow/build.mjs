@@ -25,7 +25,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,10,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,11,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
  const atlas={},icons={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id

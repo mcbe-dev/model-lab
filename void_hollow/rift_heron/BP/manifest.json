@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Heron BP",
+    "description": "Void Hollow • Rift Heron",
+    "uuid": "0ff75ad2-dcd7-4008-8d68-0fc7d26b3f52",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "18e233a6-b78b-4ecf-8cc9-b54ded72ff4d",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3e4e3f4f-8f69-433a-8655-79a8860d66b4",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

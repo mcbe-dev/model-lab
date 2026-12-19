@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:dusk_dachshund",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:dusk_dachshund_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.dusk_dachshund"
+      },
+      "textures": {
+        "default": "textures/entity/dusk_dachshund",
+        "fade1": "textures/entity/dusk_dachshund_fade1",
+        "fade2": "textures/entity/dusk_dachshund_fade2",
+        "fade3": "textures/entity/dusk_dachshund_fade3",
+        "fade4": "textures/entity/dusk_dachshund_fade4",
+        "fade5": "textures/entity/dusk_dachshund_fade5",
+        "light6": "textures/entity/dusk_dachshund_light6",
+        "light7": "textures/entity/dusk_dachshund_light7",
+        "light8": "textures/entity/dusk_dachshund_light8",
+        "light9": "textures/entity/dusk_dachshund_light9",
+        "light10": "textures/entity/dusk_dachshund_light10",
+        "light11": "textures/entity/dusk_dachshund_light11",
+        "light12": "textures/entity/dusk_dachshund_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.dusk_dachshund.idle",
+        "attack": "animation.modelling.dusk_dachshund.attack",
+        "hit": "animation.modelling.dusk_dachshund.hit",
+        "death": "animation.modelling.dusk_dachshund.death",
+        "summon": "animation.modelling.dusk_dachshund.summon",
+        "walk": "animation.modelling.dusk_dachshund.walk",
+        "run": "animation.modelling.dusk_dachshund.run",
+        "jump": "animation.modelling.dusk_dachshund.jump",
+        "ranged": "animation.modelling.dusk_dachshund.ranged",
+        "state": "controller.animation.modelling.dusk_dachshund",
+        "reaction": "controller.animation.modelling.dusk_dachshund.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.dusk_dachshund"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

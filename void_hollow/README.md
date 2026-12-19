@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.10.0](void_hollow.mcaddon)** · Nineteen creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)
+**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -13,6 +13,8 @@ Listen for three quick knocks. A bun has found a shard. The Sentinel opens the p
 Two sentries stand between the garden and the sky. Rift Wyrm carries a burning fragment in its throat. Eclipse Engine has trapped a second shard inside its lens. Every time the dragon exhales, the machine fires at the light.
 
 Ten newer residents share the garden. A hound and a corgi patrol the paths, a newt and a beetle work the basalt seams, and a hedgehog, a toad and a crow gather shards. A jelly, a bat and a ray keep watch from the air.
+
+Ten more followed the light. A pug and a dachshund join the patrols, a mole and a snail tend the planters, a ram, a lynx and a stag roam the terraces, a crab and a heron work the dark pools, and a dragonfly skims the crystals.
 
 Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.
 
@@ -39,6 +41,16 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 | [Gloom Toad](gloom_toad/) | ![Gloom Toad](gloom_toad/previews/gloom_toad-3d.png) | ![Gloom Toad full animation](gloom_toad/previews/gloom_toad-all.gif) |
 | [Veil Ray](veil_ray/) | ![Veil Ray](veil_ray/previews/veil_ray-3d.png) | ![Veil Ray full animation](veil_ray/previews/veil_ray-all.gif) |
 | [Shard Crow](shard_crow/) | ![Shard Crow](shard_crow/previews/shard_crow-3d.png) | ![Shard Crow full animation](shard_crow/previews/shard_crow-all.gif) |
+| [Crater Pug](crater_pug/) | ![Crater Pug](crater_pug/previews/crater_pug-3d.png) | ![Crater Pug full animation](crater_pug/previews/crater_pug-all.gif) |
+| [Dusk Dachshund](dusk_dachshund/) | ![Dusk Dachshund](dusk_dachshund/previews/dusk_dachshund-3d.png) | ![Dusk Dachshund full animation](dusk_dachshund/previews/dusk_dachshund-all.gif) |
+| [Crystal Snail](crystal_snail/) | ![Crystal Snail](crystal_snail/previews/crystal_snail-3d.png) | ![Crystal Snail full animation](crystal_snail/previews/crystal_snail-all.gif) |
+| [Moss Ram](moss_ram/) | ![Moss Ram](moss_ram/previews/moss_ram-3d.png) | ![Moss Ram full animation](moss_ram/previews/moss_ram-all.gif) |
+| [Void Mole](void_mole/) | ![Void Mole](void_mole/previews/void_mole-3d.png) | ![Void Mole full animation](void_mole/previews/void_mole-all.gif) |
+| [Eclipse Lynx](eclipse_lynx/) | ![Eclipse Lynx](eclipse_lynx/previews/eclipse_lynx-3d.png) | ![Eclipse Lynx full animation](eclipse_lynx/previews/eclipse_lynx-all.gif) |
+| [Basalt Crab](basalt_crab/) | ![Basalt Crab](basalt_crab/previews/basalt_crab-3d.png) | ![Basalt Crab full animation](basalt_crab/previews/basalt_crab-all.gif) |
+| [Rift Heron](rift_heron/) | ![Rift Heron](rift_heron/previews/rift_heron-3d.png) | ![Rift Heron full animation](rift_heron/previews/rift_heron-all.gif) |
+| [Crystal Dragonfly](crystal_dragonfly/) | ![Crystal Dragonfly](crystal_dragonfly/previews/crystal_dragonfly-3d.png) | ![Crystal Dragonfly full animation](crystal_dragonfly/previews/crystal_dragonfly-all.gif) |
+| [Shard Stag](shard_stag/) | ![Shard Stag](shard_stag/previews/shard_stag-3d.png) | ![Shard Stag full animation](shard_stag/previews/shard_stag-all.gif) |
 | [Rift Wyrmling](rift_wyrmling/) | ![Rift Wyrmling](rift_wyrmling/previews/rift_wyrmling-3d.png) | ![Rift Wyrmling full animation](rift_wyrmling/previews/rift_wyrmling-all.gif) |
 | [Eclipse Seed](eclipse_seed/) | ![Eclipse Seed](eclipse_seed/previews/eclipse_seed-3d.png) | ![Eclipse Seed full animation](eclipse_seed/previews/eclipse_seed-all.gif) |
 | [Rift Wyrm](rift_wyrm/) | ![Rift Wyrm](rift_wyrm/previews/rift_wyrm-3d.png) | ![Rift Wyrm full animation](rift_wyrm/previews/rift_wyrm-all.gif) |
@@ -93,6 +105,16 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /summon modelling:gloom_toad ~ ~ ~24
 /summon modelling:veil_ray ~4 ~ ~24
 /summon modelling:shard_crow ~-4 ~ ~28
+/summon modelling:crater_pug ~ ~ ~28
+/summon modelling:dusk_dachshund ~4 ~ ~28
+/summon modelling:crystal_snail ~-4 ~ ~32
+/summon modelling:moss_ram ~ ~ ~32
+/summon modelling:void_mole ~4 ~ ~32
+/summon modelling:eclipse_lynx ~-4 ~ ~36
+/summon modelling:basalt_crab ~ ~ ~36
+/summon modelling:rift_heron ~4 ~ ~36
+/summon modelling:crystal_dragonfly ~-4 ~ ~40
+/summon modelling:shard_stag ~ ~ ~40
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged
 /summon modelling:rift_wyrmling ~-5 ~ ~32
@@ -122,6 +144,6 @@ The story describes the garden. The add-on provides summonable animation studies
 
 [Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.
 
-Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all thirty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
+Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all forty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 
 The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.

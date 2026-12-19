@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Basalt Crab BP",
+    "description": "Void Hollow • Basalt Crab",
+    "uuid": "02f033e9-4637-4a8d-88ad-7e8ae0b4f796",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d4848c8e-16a1-45e5-8ac6-d84e29678991",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8aea1f4d-84ba-4ece-8b0d-de4d3ce7f820",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

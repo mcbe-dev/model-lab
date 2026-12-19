@@ -1,0 +1,98 @@
+{
+  "format_version": "1.10.0",
+  "particle_effect": {
+    "description": {
+      "identifier": "modelling:rift_heron_ranged_orb_0",
+      "basic_render_parameters": {
+        "material": "particles_alpha",
+        "texture": "textures/particle/void_hollow_orb"
+      }
+    },
+    "curves": {
+      "variable.radius": {
+        "type": "linear",
+        "input": "variable.particle_age",
+        "horizontal_range": 1.55,
+        "nodes": [
+          0,
+          0.0021,
+          0.0087,
+          0.0189,
+          0.0324,
+          0.0489,
+          0.0678,
+          0.0885,
+          0.111,
+          0.1344,
+          0.1584,
+          0.1827,
+          0.207,
+          0.2304,
+          0.2529,
+          0.2736,
+          0.2925,
+          0.309,
+          0.3225,
+          0.3327,
+          0.339,
+          0.3414,
+          0.3414,
+          0.3414,
+          0.3267,
+          0.288,
+          0.2334,
+          0.1707,
+          0.108,
+          0.0534,
+          0.0147,
+          0
+        ]
+      }
+    },
+    "components": {
+      "minecraft:emitter_local_space": {
+        "position": true,
+        "rotation": true
+      },
+      "minecraft:emitter_rate_instant": {
+        "num_particles": 1
+      },
+      "minecraft:emitter_lifetime_once": {
+        "active_time": 1.55
+      },
+      "minecraft:emitter_shape_point": {},
+      "minecraft:particle_lifetime_expression": {
+        "max_lifetime": 1.55
+      },
+      "minecraft:particle_initial_speed": 0,
+      "minecraft:particle_appearance_billboard": {
+        "size": [
+          "variable.radius",
+          "variable.radius"
+        ],
+        "facing_camera_mode": "lookat_xyz",
+        "uv": {
+          "texture_width": 384,
+          "texture_height": 32,
+          "flipbook": {
+            "base_UV": [
+              0,
+              0
+            ],
+            "size_UV": [
+              32,
+              32
+            ],
+            "step_UV": [
+              32,
+              0
+            ],
+            "frames_per_second": 12,
+            "max_frame": 12,
+            "loop": true
+          }
+        }
+      }
+    }
+  }
+}

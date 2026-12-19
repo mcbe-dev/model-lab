@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dusk Dachshund RP",
+    "description": "Void Hollow • Dusk Dachshund",
+    "uuid": "4584a04a-dc7b-4776-8c35-b2aa6f210578",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "56777a9f-14bf-45ca-852d-b4226a46158c",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moss Ram RP",
+    "description": "Void Hollow • Moss Ram",
+    "uuid": "350dc304-1e33-434b-8522-202392fa7b5d",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9e454133-11ab-45e3-89f9-63ff2995029c",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

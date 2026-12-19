@@ -33,7 +33,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,23)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,33)
 // Compare every texture stage against the atlas used by the client.
 for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
@@ -282,7 +282,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,basalt_hound:9,geode_corgi:9,rift_newt:9,prism_beetle:9,star_jelly:7,hollow_bat:7,quill_hedgehog:9,gloom_toad:9,veil_ray:7,shard_crow:9,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7}[id])
+  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,basalt_hound:9,geode_corgi:9,rift_newt:9,prism_beetle:9,star_jelly:7,hollow_bat:7,quill_hedgehog:9,gloom_toad:9,veil_ray:7,shard_crow:9,crater_pug:9,dusk_dachshund:9,crystal_snail:8,moss_ram:9,void_mole:9,eclipse_lynx:9,basalt_crab:9,rift_heron:9,crystal_dragonfly:7,shard_stag:9,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7}[id])
   const seconds=k=>clips[client.animations[k]].animation_length
   assert.equal(seconds('death'),boss?3.2:2.4)
   assert.equal(seconds('ranged'),bp.component_groups['modelling:cast']['minecraft:timer'].time)

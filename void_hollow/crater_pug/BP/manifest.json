@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crater Pug BP",
+    "description": "Void Hollow • Crater Pug",
+    "uuid": "49b7d300-f7ab-41e9-85a4-15a957b08451",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "801a5329-d3c5-4cd0-81af-44d84f0c8acb",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a6a6ace8-4c22-4509-8f16-4fa29432a589",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

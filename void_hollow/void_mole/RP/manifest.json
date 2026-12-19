@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Void Mole RP",
+    "description": "Void Hollow • Void Mole",
+    "uuid": "8de04b79-c99b-44d7-8b5b-47ad9744e698",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f917bfc6-1384-47ec-86e3-f5447c684c23",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

@@ -22,7 +22,7 @@ export function animate(p){
   if(part==='head')idle[name].rotation=wave(t=>[0,12*Math.sin(t),0])
   const a=attack[name]={}
   if(p.friend){
-   const shell=p.id==='shardback',fox=p.id==='lantern_kit',ear=part==='ear',owl=p.id==='moon_owlet'
+   const shell=p.id==='shardback'||p.heavy,fox=p.id==='lantern_kit',ear=part==='ear',owl=p.id==='moon_owlet'||p.flutter
    idle[name]={position:wave(t=>[0,foot?0:(p.airborne?1.2:shell?.2:.42)*delta(t),0])}
    if(wing)idle[name].rotation=wave(t=>[0,0,s*(owl?25:p.airborne?12:3)*Math.sin(t*(owl?6:2))])
    if(ear)idle[name].rotation=wave(t=>[5*delta(t),0,s*16*Math.max(0,Math.sin(t*s))**12])
@@ -92,7 +92,7 @@ export function animate(p){
  for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,'hold_on_last_frame'],['hit',hit,.5,'hold_on_last_frame'],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,'hold_on_last_frame']]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
- const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'||p.slow?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
+ const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'||p.slow?1.2:.6]]:p.friend&&p.id!=='shardback'&&!p.heavy?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
  for(const [action,length] of actions){
   const bones={},fast=action==='run',jump=action==='jump'
   for(const {name} of rig){
@@ -100,7 +100,7 @@ export function animate(p){
    const track=bones[name]={}
    const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
    if(p.friend){
-    const owl=p.id==='moon_owlet',bun=p.id==='duskcap_bun',shell=p.id==='shardback'
+    const owl=p.id==='moon_owlet'||p.flutter,bun=p.id==='duskcap_bun',shell=p.id==='shardback'||p.heavy
     const front=+index%2?-1:1,foot=part==='foot',ear=part==='ear',tail=part==='tail'
     if(p.airborne){
      set('position',a=>[0,1.1*Math.sin(a),0])

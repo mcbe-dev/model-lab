@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:brass_carillon ~ ~ ~`. This rig has
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.15 s
+### All animations · 10.5 s
 
 ![brass_carillon full animation reel](previews/brass_carillon-all.gif)
 
-idle → walk ×3 → toll → hit
+idle → walk ×3 → toll → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Toll](previews/brass_carillon-toll.gif) · 1.6 s · hold | [Hit](previews/brass_carillon-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![brass_carillon toll](previews/brass_carillon-toll.gif) | ![brass_carillon hit](previews/brass_carillon-hit.gif) |
+
+[Death](previews/brass_carillon-death.gif) · 2.2 s · hold
+
+![brass_carillon death](previews/brass_carillon-death.gif)
 
 <!-- clips:end -->
 

@@ -40,6 +40,26 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:archive_scribe ~ ~ ~
 ```
 
+Every custodian accepts the `modelling:death` event. It plays the full death clip, stops any spell in progress and then removes the entity. A death from damage starts the same clip, but Bedrock removes the body after about one second.
+
+```text
+/event entity @e[type=modelling:zenith_keeper,c=1] modelling:death
+```
+
+| Entity | Death | Length |
+| --- | --- | --- |
+| [Zenith Keeper](zenith_keeper/) | The halo winds down and the astrolabe loses its lift and clatters to the floor. The keeper sinks to the ground and bows. | 2.4 s |
+| [Solstice Hart](solstice_hart/) | The stag rears, its forelegs buckle and it rolls onto its flank. | 2.2 s |
+| [Escapement Crab](escapement_crab/) | The spring lets go with a shudder. The gear winds down, the legs splay flat and the pincers sag open. | 2 s |
+| [Equinox Ray](equinox_ray/) | The ray stalls, flutters down and drapes its fins on the floor. | 2.4 s |
+| [Vellum Hare](vellum_hare/) | The courier startles, drops the almanac and topples onto its side with its ears flopped. | 2 s |
+| [Vigil Cantor](vigil_cantor/) | The censers swing loose and the three flames go out one by one. The crown winds down as the cantor sinks and slumps forward. | 2.4 s |
+| [Vesper Arbiter](vesper_arbiter/) | The beam tips, then crashes to one side as the pans swing free. The arbiter sinks and bows. | 2.4 s |
+| [Aeon Spindle](aeon_spindle/) | The gimbal winds down like a spinning top. The spindle wobbles wider, sinks and falls onto its side. | 2.4 s |
+| [Brass Carillon](brass_carillon/) | The pipes slip in their sockets, the knees give way and the carillon falls on its face. | 2.2 s |
+| [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
+| [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
+
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Combat

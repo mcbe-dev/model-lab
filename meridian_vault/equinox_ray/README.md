@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:equinox_ray ~ ~ ~`. This rig has 14
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 7.55 s
+### All animations · 10.1 s
 
 ![equinox_ray full animation reel](previews/equinox_ray-all.gif)
 
-idle → walk → bank → hit
+idle → walk → bank → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Bank](previews/equinox_ray-bank.gif) · 1.6 s · hold | [Hit](previews/equinox_ray-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![equinox_ray bank](previews/equinox_ray-bank.gif) | ![equinox_ray hit](previews/equinox_ray-hit.gif) |
+
+[Death](previews/equinox_ray-death.gif) · 2.4 s · hold
+
+![equinox_ray death](previews/equinox_ray-death.gif)
 
 <!-- clips:end -->
 

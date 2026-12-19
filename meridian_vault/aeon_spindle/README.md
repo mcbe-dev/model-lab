@@ -8,17 +8,17 @@ The spindle inverts an ivory hourglass inside a revolving brass gimbal to reclai
 
 Enable both packs and run `/summon modelling:aeon_spindle ~ ~ ~`. This rig has 3 bones and 113 cubes.
 
-The **gimbal** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+The **gimbal** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 18.35 s
+### All animations · 20.9 s
 
 ![aeon_spindle full animation reel](previews/aeon_spindle-all.gif)
 
-idle → walk → invert → hit
+idle → walk → invert → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,6 +33,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Invert](previews/aeon_spindle-invert.gif) · 1.6 s · hold | [Hit](previews/aeon_spindle-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![aeon_spindle invert](previews/aeon_spindle-invert.gif) | ![aeon_spindle hit](previews/aeon_spindle-hit.gif) |
+
+[Death](previews/aeon_spindle-death.gif) · 2.4 s · hold
+
+![aeon_spindle death](previews/aeon_spindle-death.gif)
 
 <!-- clips:end -->
 

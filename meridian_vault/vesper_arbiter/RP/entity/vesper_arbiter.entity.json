@@ -17,6 +17,7 @@
         "walk": "animation.modelling.vesper_arbiter.walk",
         "weigh": "animation.modelling.vesper_arbiter.weigh",
         "hit": "animation.modelling.vesper_arbiter.hit",
+        "death": "animation.modelling.vesper_arbiter.death",
         "state": "controller.animation.modelling.vesper_arbiter"
       },
       "scripts": {

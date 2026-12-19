@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:vesper_arbiter ~ ~ ~`. This rig has
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.15 s
+### All animations · 10.7 s
 
 ![vesper_arbiter full animation reel](previews/vesper_arbiter-all.gif)
 
-idle → walk ×3 → weigh → hit
+idle → walk ×3 → weigh → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Weigh](previews/vesper_arbiter-weigh.gif) · 1.6 s · hold | [Hit](previews/vesper_arbiter-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![vesper_arbiter weigh](previews/vesper_arbiter-weigh.gif) | ![vesper_arbiter hit](previews/vesper_arbiter-hit.gif) |
+
+[Death](previews/vesper_arbiter-death.gif) · 2.4 s · hold
+
+![vesper_arbiter death](previews/vesper_arbiter-death.gif)
 
 <!-- clips:end -->
 

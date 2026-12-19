@@ -17,6 +17,7 @@
         "walk": "animation.modelling.vellum_hare.walk",
         "present": "animation.modelling.vellum_hare.present",
         "hit": "animation.modelling.vellum_hare.hit",
+        "death": "animation.modelling.vellum_hare.death",
         "state": "controller.animation.modelling.vellum_hare"
       },
       "scripts": {

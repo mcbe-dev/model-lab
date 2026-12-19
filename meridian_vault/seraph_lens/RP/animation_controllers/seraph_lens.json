@@ -12,6 +12,9 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -33,6 +36,9 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -51,6 +57,9 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
               "hit": "q.hurt_time > 0"
             },
             {
@@ -67,11 +76,24 @@
           ],
           "transitions": [
             {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
               "idle": "q.all_animations_finished && q.hurt_time <= 0"
             }
           ],
           "on_entry": [
             "v.rate = 37.5;"
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "on_entry": [
+            "v.rate_drop = v.rate / 1.4;"
           ]
         }
       }

@@ -54,7 +54,7 @@ export function arm({id,bones,elements,groups,uuid,files,client,states,clips,ani
  const keeper=id==='zenith_keeper'
  if(keeper){
   for(const [name,clip] of Object.entries(clips)){
-   if(list.some(s=>name.endsWith('.'+s.key)))continue
+   if(list.some(s=>name.endsWith('.'+s.key))||name.endsWith('.death'))continue
    // The same clock runs through locomotion, gestures and hit reactions.
    clip.bones.staff={
     position:{'0.00':['0.8 * math.sin(q.life_time * 120)','1.6 * math.sin(q.life_time * 120 + 45.84)','1.2 * math.cos(q.life_time * 120)']},

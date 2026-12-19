@@ -1,6 +1,6 @@
 import {gifTicks} from '../_motion/gif-ticks.mjs'
 import {effects} from './combat.mjs'
-import {rotors,angle,rate} from './rotor.mjs'
+import {rotors,angle,rate,turned,settle} from './rotor.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
@@ -10,6 +10,7 @@ import {products} from './models.mjs'
 import {spells,emitSpell,gem,shapes} from './spells.mjs'
 import './simulate.mjs'
 import {flames} from './fire.mjs'
+import {dying} from './death.mjs'
 process.chdir(import.meta.dirname)
 const uuids=new Set()
 function pack(file){
@@ -83,6 +84,20 @@ for(const {id,bones} of products){
   assert.equal(client.animations[key.split('.').pop()],key)
   gif(key.split('.').pop(),clip.animation_length*20)
  }
+ // Death overrides every state, holds its last pose and lasts until the entity is removed.
+ const fall=clips[client.animations.death],stateList=controllers[client.animations.state].states
+ assert.equal(fall.loop,'hold_on_last_frame')
+ assert(fall.animation_length>=2&&fall.animation_length<=2.4)
+ assert.deepEqual(stateList.death.animations,['death'])
+ assert.equal(stateList.death.blend_via_shortest_path,true)
+ assert(!stateList.death.transitions?.length)
+ for(const [name,state] of Object.entries(stateList))if(name!=='death')assert.deepEqual(state.transitions[0],{death:dying},name)
+ const entity=read('BP/entities/'+id+'.json')['minecraft:entity']
+ assert.equal(entity.description.properties['modelling:dying'].client_sync,true)
+ assert.equal(entity.events['modelling:death'].set_property['modelling:dying'],true)
+ assert.equal(entity.component_groups['modelling:fading']['minecraft:timer'].time,fall.animation_length+.5)
+ assert.equal(entity.events['modelling:remove'].add.component_groups[0],'modelling:gone')
+ if(spells[id])assert.deepEqual(entity.events['modelling:death'].remove.component_groups,['modelling:roam','modelling:locked'])
  const walk=clips[client.animations.walk].bones
  const ritual=controllers[client.animations.state].states.ritual.animations[0]
  const action=clips[client.animations[ritual]].bones
@@ -143,7 +158,7 @@ for(const {id,bones} of products){
   const states=controllers[client.animations.state].states
   for(const [index,spell] of spells[id].entries()){
    assert.equal(states[spell.key].animations[0],spell.key)
-   assert(states.idle.transitions[index][spell.key].endsWith('== '+(index+1)))
+   assert(states.idle.transitions[index+1][spell.key].endsWith('== '+(index+1)))
    const clip=clips[client.animations[spell.key]]
    if(['lance','trident'].includes(spell.key)){
     const tick=spell.hits[0]
@@ -209,6 +224,16 @@ for(const {id,bones} of products){
    }
   }
   assert(wraps>=4)
+  // The rotor slows to a stop during the death clip.
+  assert.equal(states.death.on_entry[0],'v.rate_drop = v.rate / '+settle+';')
+  assert.equal(client.scripts.pre_animation.at(-1),'v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);')
+  const name=client.animations.death
+  const frames=Object.values(model.animations.find(a=>a.name===name).animators).find(a=>a.name===rotor.bone).keyframes
+  for(const frame of frames){
+   const value=Number(frame.data_points[0]['xyz'[rotor.axis]])*-rotor.sign
+   assert(Math.abs(value-turned('death',frame.time))<1e-5)
+  }
+  assert(Math.abs(turned('death',fall.animation_length)-rate('death')*settle/2)<1e-9)
  }
  if(id==='vigil_cantor'){
   const crown=geo.bones.find(b=>b.name==='crown').cubes
@@ -225,6 +250,7 @@ for(const {id,bones} of products){
   for(const clip of Object.values(clips))for(const {alias} of flames)assert.deepEqual(clip.bones[alias],tracks[alias])
   const visibility=read('RP/render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]].part_visibility
   assert.equal(visibility.length,36)
+  assert(controllers[client.animations.state].states.death.on_entry.includes('v.dying_at = q.life_time;'))
   assert(!client.animations.fire)
   for(const {alias,bone} of flames){
    assert.equal(geo.bones.find(b=>b.name===alias).parent,bone)
@@ -236,7 +262,7 @@ for(const {id,bones} of products){
     const face=frame.cubes[0]
     assert.equal(face.size[2],0)
     assert(face.uv.north&&face.uv.south)
-    assert(visibility.some(v=>v[name]?.endsWith('== '+i)))
+    assert(visibility.some(v=>v[name]?.endsWith('== '+i)&&v[name].includes('q.life_time - v.dying_at < ')))
    }
   }
   assert.deepEqual(zip['RP/textures/particle/vigil_cantor_lance.png'],all['RP/textures/particle/zenith_keeper_lance.png'])

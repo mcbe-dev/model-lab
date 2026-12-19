@@ -3,7 +3,7 @@ import {wanted} from '../_build/select.mjs'
 import {spells,emitSpell,shapes} from './spells.mjs'
 import {effects} from './combat.mjs'
 import {hover} from './motion.mjs'
-import {rotors,angle,rate} from './rotor.mjs'
+import {rotors,angle,rate,turned} from './rotor.mjs'
 import {flames} from './fire.mjs'
 import {paint} from './paint.mjs'
 import {renderReel} from '../_motion/reel.mjs'
@@ -65,13 +65,13 @@ function pose(p,clip,t){
    return [b.name,{position:[0,0,0],rotation:[180*(sin(a)-a)/(2*PI),0,0],scale:[1,1,1]}]
   }
   if(track?.relative_to)return [b.name,{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}]
-  if(b.name==='staff'&&track&&!spells[p.id].some(s=>s.key===clip))
+  if(b.name==='staff'&&track&&clip!=='death'&&!spells[p.id].some(s=>s.key===clip))
    return [b.name,{...hover(clip==='idle'?t*3/3.2:t),scale:[1,1,1]}]
   return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale??p.clips.idle?.bones[b.name]?.scale,t,1)}]
  }))
  if(rotors[p.id]&&clip){
   const rotor=rotors[p.id]
-  result[rotor.bone].rotation=angle(rotor,t*rate(clip))
+  result[rotor.bone].rotation=angle(rotor,turned(clip,t))
  }
  return result
 }
@@ -156,7 +156,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   }
  }
   }
-  const sprites=p.fire?flames.map((f,i)=>({...f,point:transforms[f.bone](bones.find(b=>b.name===f.alias).pivot),lift:f.point[1]-bones.find(b=>b.name===f.alias).pivot[1],tex:p.fire[i?1:0],frame:Math.floor(t*10+1e-6)%12})):[]
+  const sprites=p.fire?flames.filter(f=>clip!=='death'||t<f.out).map(f=>({...f,point:transforms[f.bone](bones.find(b=>b.name===f.alias).pivot),lift:f.point[1]-bones.find(b=>b.name===f.alias).pivot[1],tex:p.fire[f.alias==='wick'?0:1],frame:Math.floor(t*10+1e-6)%12})):[]
   const spell=spells[p.id]?.find(s=>s.key===clip)
   if(spell){
    function add(effect,age,origin){
@@ -276,10 +276,10 @@ if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(cons
    const rotor=rotors[p.id]
    if(rotor&&index!==undefined){
     reelPose[rotor.bone].rotation=angle(rotor,phase)
-    phase=(phase+rate(key)/20)%360
+    phase=(phase+(key==='death'?turned(key,t+.05)-turned(key,t):rate(key)/20))%360
    }
    if(index!==undefined&&reelPose.staff&&!spells[p.id].some(s=>s.key===key)){
-    const weight=key==='hit'?Math.min(1,t/.15):1
+    const weight=key==='death'?1-Math.min(1,t/.2):key==='hit'?Math.min(1,t/.15):1
     const h=hover(index/20)
     for(const channel of ['position','rotation'])
      reelPose.staff[channel]=h[channel].map((v,i)=>v*weight+reelPose.staff[channel][i]*(1-weight))

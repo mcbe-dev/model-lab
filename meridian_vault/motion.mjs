@@ -1,5 +1,6 @@
 import {spells} from './spells.mjs'
 import {bake} from './rotor.mjs'
+import {death} from './death.mjs'
 export function hover(t){
  const a=t*Math.PI*2/3
  return {position:[.8*Math.sin(a),1.6*Math.sin(a+.8),1.2*Math.cos(a)],
@@ -128,6 +129,8 @@ export function animate(p){
    }
   }
  }
+ const fall=clips['animation.modelling.'+p.id+'.death']=death(p,clips['animation.modelling.'+p.id+'.idle'])
+ if(p.action==='inscribe')fall.bones.quill.scale={'0.00':[.7,.7,.7]}
  bake(p.id,clips)
  if(p.id==='zenith_keeper')for(const [name,clip] of Object.entries(clips)){
   if(clip.bones.staff)continue

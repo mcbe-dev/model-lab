@@ -7,7 +7,14 @@ export const rotors={
  vigil_cantor:{bone:'crown',axis:1,sign:1},
  escapement_crab:{bone:'gear',axis:1,sign:-1}
 }
-export const rate=key=>key==='walk'?60:key==='idle'||key==='hit'?37.5:75
+export const rate=key=>key==='walk'?60:['idle','hit','death'].includes(key)?37.5:75
+// A dying rotor loses its speed at a constant rate and stops after this many seconds.
+export const settle=1.4
+export function turned(key,t){
+ if(key!=='death')return t*rate(key)
+ const s=Math.min(t,settle)
+ return rate(key)*(s-s*s/(2*settle))
+}
 export function angle(rotor,phase){
  const v=[0,0,0]
  const turn=rotor.axis===1?rotor.sign:-rotor.sign
@@ -32,9 +39,9 @@ export function bake(id,clips){
   const rotation={}
   for(let i=0;i<=8;i++){
    const time=i*clip.animation_length/8
-   rotation[time.toFixed(3)]=angle(rotor,time*speed)
+   rotation[time.toFixed(3)]=angle(rotor,turned(name.split('.').at(-1),time))
   }
-  clip.bones[rotor.bone]={rotation}
+  clip.bones[rotor.bone]={...clip.bones[rotor.bone],rotation}
  }
 }
 
@@ -44,7 +51,7 @@ export function drive(id,clips,states,scripts){
  if(!rotor)return
  scripts.initialize=['v.phase = 0.0;','v.rate = '+rate('idle')+';']
  scripts.pre_animation=['v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);']
- for(const [state,config] of Object.entries(states))config.on_entry=['v.rate = '+rate(state)+';']
+ for(const [state,config] of Object.entries(states))config.on_entry=state==='death'?['v.rate_drop = v.rate / '+settle+';']:['v.rate = '+rate(state)+';']
  for(const clip of Object.values(clips))
   clip.bones[rotor.bone].rotation={'0.00':angle(rotor,'v.phase')}
  if(id==='aeon_spindle'){
@@ -56,4 +63,6 @@ export function drive(id,clips,states,scripts){
   for(const clip of Object.values(clips))
    clip.bones.glass={rotation:{'0.00':['-v.flip_angle',0,0]}}
  }
+ // Only the death state sets a nonzero drop. Earlier states keep their speed.
+ scripts.pre_animation.push('v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);')
 }

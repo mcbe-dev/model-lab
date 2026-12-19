@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:solstice_hart ~ ~ ~`. This rig has 
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.15 s
+### All animations · 10.5 s
 
 ![solstice_hart full animation reel](previews/solstice_hart-all.gif)
 
-idle → walk ×3 → bow → hit
+idle → walk ×3 → bow → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Bow](previews/solstice_hart-bow.gif) · 1.6 s · hold | [Hit](previews/solstice_hart-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![solstice_hart bow](previews/solstice_hart-bow.gif) | ![solstice_hart hit](previews/solstice_hart-hit.gif) |
+
+[Death](previews/solstice_hart-death.gif) · 2.2 s · hold
+
+![solstice_hart death](previews/solstice_hart-death.gif)
 
 <!-- clips:end -->
 

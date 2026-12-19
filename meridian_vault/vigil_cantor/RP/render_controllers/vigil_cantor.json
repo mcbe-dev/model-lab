@@ -13,112 +13,112 @@
       ],
       "part_visibility": [
         {
-          "wick_frame_0": "math.mod(math.floor(q.life_time * 10), 12) == 0"
+          "wick_frame_0": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 0"
         },
         {
-          "wick_frame_1": "math.mod(math.floor(q.life_time * 10), 12) == 1"
+          "wick_frame_1": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 1"
         },
         {
-          "wick_frame_2": "math.mod(math.floor(q.life_time * 10), 12) == 2"
+          "wick_frame_2": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 2"
         },
         {
-          "wick_frame_3": "math.mod(math.floor(q.life_time * 10), 12) == 3"
+          "wick_frame_3": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 3"
         },
         {
-          "wick_frame_4": "math.mod(math.floor(q.life_time * 10), 12) == 4"
+          "wick_frame_4": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 4"
         },
         {
-          "wick_frame_5": "math.mod(math.floor(q.life_time * 10), 12) == 5"
+          "wick_frame_5": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 5"
         },
         {
-          "wick_frame_6": "math.mod(math.floor(q.life_time * 10), 12) == 6"
+          "wick_frame_6": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 6"
         },
         {
-          "wick_frame_7": "math.mod(math.floor(q.life_time * 10), 12) == 7"
+          "wick_frame_7": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 7"
         },
         {
-          "wick_frame_8": "math.mod(math.floor(q.life_time * 10), 12) == 8"
+          "wick_frame_8": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 8"
         },
         {
-          "wick_frame_9": "math.mod(math.floor(q.life_time * 10), 12) == 9"
+          "wick_frame_9": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 9"
         },
         {
-          "wick_frame_10": "math.mod(math.floor(q.life_time * 10), 12) == 10"
+          "wick_frame_10": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 10"
         },
         {
-          "wick_frame_11": "math.mod(math.floor(q.life_time * 10), 12) == 11"
+          "wick_frame_11": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 1.3) && math.mod(math.floor(q.life_time * 10), 12) == 11"
         },
         {
-          "left_ember_frame_0": "math.mod(math.floor(q.life_time * 10), 12) == 0"
+          "left_ember_frame_0": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 0"
         },
         {
-          "left_ember_frame_1": "math.mod(math.floor(q.life_time * 10), 12) == 1"
+          "left_ember_frame_1": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 1"
         },
         {
-          "left_ember_frame_2": "math.mod(math.floor(q.life_time * 10), 12) == 2"
+          "left_ember_frame_2": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 2"
         },
         {
-          "left_ember_frame_3": "math.mod(math.floor(q.life_time * 10), 12) == 3"
+          "left_ember_frame_3": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 3"
         },
         {
-          "left_ember_frame_4": "math.mod(math.floor(q.life_time * 10), 12) == 4"
+          "left_ember_frame_4": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 4"
         },
         {
-          "left_ember_frame_5": "math.mod(math.floor(q.life_time * 10), 12) == 5"
+          "left_ember_frame_5": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 5"
         },
         {
-          "left_ember_frame_6": "math.mod(math.floor(q.life_time * 10), 12) == 6"
+          "left_ember_frame_6": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 6"
         },
         {
-          "left_ember_frame_7": "math.mod(math.floor(q.life_time * 10), 12) == 7"
+          "left_ember_frame_7": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 7"
         },
         {
-          "left_ember_frame_8": "math.mod(math.floor(q.life_time * 10), 12) == 8"
+          "left_ember_frame_8": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 8"
         },
         {
-          "left_ember_frame_9": "math.mod(math.floor(q.life_time * 10), 12) == 9"
+          "left_ember_frame_9": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 9"
         },
         {
-          "left_ember_frame_10": "math.mod(math.floor(q.life_time * 10), 12) == 10"
+          "left_ember_frame_10": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 10"
         },
         {
-          "left_ember_frame_11": "math.mod(math.floor(q.life_time * 10), 12) == 11"
+          "left_ember_frame_11": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.6) && math.mod(math.floor(q.life_time * 10), 12) == 11"
         },
         {
-          "right_ember_frame_0": "math.mod(math.floor(q.life_time * 10), 12) == 0"
+          "right_ember_frame_0": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 0"
         },
         {
-          "right_ember_frame_1": "math.mod(math.floor(q.life_time * 10), 12) == 1"
+          "right_ember_frame_1": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 1"
         },
         {
-          "right_ember_frame_2": "math.mod(math.floor(q.life_time * 10), 12) == 2"
+          "right_ember_frame_2": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 2"
         },
         {
-          "right_ember_frame_3": "math.mod(math.floor(q.life_time * 10), 12) == 3"
+          "right_ember_frame_3": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 3"
         },
         {
-          "right_ember_frame_4": "math.mod(math.floor(q.life_time * 10), 12) == 4"
+          "right_ember_frame_4": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 4"
         },
         {
-          "right_ember_frame_5": "math.mod(math.floor(q.life_time * 10), 12) == 5"
+          "right_ember_frame_5": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 5"
         },
         {
-          "right_ember_frame_6": "math.mod(math.floor(q.life_time * 10), 12) == 6"
+          "right_ember_frame_6": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 6"
         },
         {
-          "right_ember_frame_7": "math.mod(math.floor(q.life_time * 10), 12) == 7"
+          "right_ember_frame_7": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 7"
         },
         {
-          "right_ember_frame_8": "math.mod(math.floor(q.life_time * 10), 12) == 8"
+          "right_ember_frame_8": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 8"
         },
         {
-          "right_ember_frame_9": "math.mod(math.floor(q.life_time * 10), 12) == 9"
+          "right_ember_frame_9": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 9"
         },
         {
-          "right_ember_frame_10": "math.mod(math.floor(q.life_time * 10), 12) == 10"
+          "right_ember_frame_10": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 10"
         },
         {
-          "right_ember_frame_11": "math.mod(math.floor(q.life_time * 10), 12) == 11"
+          "right_ember_frame_11": "(v.dying_at == 0.0 || q.life_time - v.dying_at < 0.9) && math.mod(math.floor(q.life_time * 10), 12) == 11"
         }
       ]
     }

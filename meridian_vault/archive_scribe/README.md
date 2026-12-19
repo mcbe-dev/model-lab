@@ -10,13 +10,13 @@ Enable both packs and run `/summon modelling:archive_scribe ~ ~ ~`. This rig has
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.15 s
+### All animations · 10.5 s
 
 ![archive_scribe full animation reel](previews/archive_scribe-all.gif)
 
-idle → walk ×3 → inscribe → hit
+idle → walk ×3 → inscribe → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -31,6 +31,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Inscribe](previews/archive_scribe-inscribe.gif) · 1.6 s · hold | [Hit](previews/archive_scribe-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![archive_scribe inscribe](previews/archive_scribe-inscribe.gif) | ![archive_scribe hit](previews/archive_scribe-hit.gif) |
+
+[Death](previews/archive_scribe-death.gif) · 2.2 s · hold
+
+![archive_scribe death](previews/archive_scribe-death.gif)
 
 <!-- clips:end -->
 

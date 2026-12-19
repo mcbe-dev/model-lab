@@ -17,6 +17,7 @@
         "walk": "animation.modelling.archive_scribe.walk",
         "inscribe": "animation.modelling.archive_scribe.inscribe",
         "hit": "animation.modelling.archive_scribe.hit",
+        "death": "animation.modelling.archive_scribe.death",
         "state": "controller.animation.modelling.archive_scribe"
       },
       "scripts": {

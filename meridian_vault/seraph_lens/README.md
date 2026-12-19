@@ -8,17 +8,17 @@ Six enamel shutters unfold around a survey lens. Its rotating reticle measures t
 
 Enable both packs and run `/summon modelling:seraph_lens ~ ~ ~`. This rig has 10 bones and 85 cubes.
 
-The **reticle** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. The full reel uses the same clock across clip boundaries.
+The **reticle** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 18.35 s
+### All animations · 20.7 s
 
 ![seraph_lens full animation reel](previews/seraph_lens-all.gif)
 
-idle → walk → unseal → hit
+idle → walk → unseal → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,6 +33,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Unseal](previews/seraph_lens-unseal.gif) · 1.6 s · hold | [Hit](previews/seraph_lens-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![seraph_lens unseal](previews/seraph_lens-unseal.gif) | ![seraph_lens hit](previews/seraph_lens-hit.gif) |
+
+[Death](previews/seraph_lens-death.gif) · 2.2 s · hold
+
+![seraph_lens death](previews/seraph_lens-death.gif)
 
 <!-- clips:end -->
 

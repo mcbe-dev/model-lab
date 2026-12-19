@@ -1,10 +1,11 @@
 import {PNG} from 'pngjs'
 import fs from 'node:fs'
 
+// Each flame goes out this many seconds into the death clip.
 export const flames=[
- {alias:'wick',bone:'heart',point:[0,46,0],size:15},
- {alias:'left_ember',bone:'censer1',point:[-10,2.5,0],size:9},
- {alias:'right_ember',bone:'censer3',point:[10,2.5,0],size:9}
+ {alias:'wick',bone:'heart',point:[0,46,0],size:15,out:1.3},
+ {alias:'left_ember',bone:'censer1',point:[-10,2.5,0],size:9,out:.6},
+ {alias:'right_ember',bone:'censer3',point:[10,2.5,0],size:9,out:.9}
 ]
 
 // Keep the three moving pivots on the physical wick and censer rims.
@@ -20,7 +21,7 @@ function cell(height,i){return [i%4*26+1,height-72+Math.floor(i/4)*24]}
 
 export function installFire({id,bones,elements,groups,uuid,files,client,height}){
  const tracks={},visibility=[]
- for(const {alias,bone,point:[x,y,z],size} of flames){
+ for(const {alias,bone,point:[x,y,z],size,out} of flames){
   const hanging=alias!=='wick'
   const pivot=[x,hanging?6:40,z],origin=[-x,pivot[1],z]
   const group={name:alias,origin,uuid:uuid(id+alias),children:[]}
@@ -33,7 +34,7 @@ export function installFire({id,bones,elements,groups,uuid,files,client,height})
    const [u,v]=cell(height,i),v0=hanging?v+24:v,v1=hanging?v:v+24
    const uv={north:{uv:[u,v0],uv_size:[24,v1-v0]},south:{uv:[u+24,v0],uv_size:[-24,v1-v0]}}
    bones.push({name,parent:alias,pivot,cubes:[{origin:[x-size/2,y-size/2,z],size:[size,size,0],uv}]})
-   visibility.push({[name]:'math.mod(math.floor(q.life_time * 10), 12) == '+i})
+   visibility.push({[name]:'(v.dying_at == 0.0 || q.life_time - v.dying_at < '+out+') && math.mod(math.floor(q.life_time * 10), 12) == '+i})
    group.children.push({name,uuid:uuid(id+name),origin,children:[key],visibility:i===0})
    elements.push({name,uuid:key,type:'cube',box_uv:false,origin,
     from:[-x-size/2,y-size/2,z],to:[-x+size/2,y+size/2,z],

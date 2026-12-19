@@ -17,6 +17,7 @@
         "walk": "animation.modelling.seraph_lens.walk",
         "unseal": "animation.modelling.seraph_lens.unseal",
         "hit": "animation.modelling.seraph_lens.hit",
+        "death": "animation.modelling.seraph_lens.death",
         "state": "controller.animation.modelling.seraph_lens"
       },
       "scripts": {
@@ -28,7 +29,8 @@
           "v.rate = 37.5;"
         ],
         "pre_animation": [
-          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);"
+          "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);",
+          "v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);"
         ]
       },
       "render_controllers": [

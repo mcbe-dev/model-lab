@@ -9,6 +9,7 @@ import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
 import {travel} from './motion.mjs'
+import {items, icon} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -204,4 +205,27 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+
+for (const item of items) {
+ const {id} = item, zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const {description, components} = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(description.identifier, 'modelling:' + id)
+ assert(['items', 'equipment', 'nature'].includes(description.menu_category.category), id)
+ for (const pack of [zip, combined]) {
+  const {textures} = json(pack['RP/textures/item_texture.json']).texture_data[components['minecraft:icon']]
+  const image = PNG.sync.read(Buffer.from(pack['RP/' + textures + '.png']))
+  assert.deepEqual([image.width, image.height], [16, 16], id)
+  assert(image.data.equals(icon(item).data), id + ' icon')
+  assert(pack['RP/texts/en_US.lang'] && Buffer.from(pack['RP/texts/en_US.lang']).toString().includes('item.modelling:' + id + '.name=' + item.title), id + ' name')
+ }
+ if (components['minecraft:food']) assert.equal(components['minecraft:use_animation'], 'drink', id)
+ if (components['minecraft:hand_equipped']) assert.equal(components['minecraft:max_stack_size'], 1, id)
+ const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-icon.png'))
+ assert.deepEqual([preview.width, preview.height], [256, 256], id)
+ console.log('PASS', id, 'item')
 }

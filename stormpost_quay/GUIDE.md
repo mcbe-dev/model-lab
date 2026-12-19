@@ -1,6 +1,6 @@
 # Stormpost Quay art and animation guide
 
-Use this guide for new members of the sky mail station. The [gallery](README.md) shows the eleven couriers and eight blocks that set the style.
+Use this guide for new members of the sky mail station. The [gallery](README.md) shows the eleven couriers, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -29,8 +29,14 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 | Bolt | `e8980c f4ac14 fcc01c ffd02c ffdf48 ffec74` | Lightning marks |
 | Glow | `ecb818 f8cc2c ffdc44 ffea68 fff598 fffcd0` | Eyes, lanterns and the beetle's dynamo |
 | Lens | `5078b4 6c96cf 8cb4e6 acd0f6 cfe7fe f4fcff` | Goggles and the glint in a dark eye |
+| Cloudstone | `4f5a6e 6a7689 8893a5 a3adbd bec6d2 d8dee6` | Cloudstone Pavers |
+| Hemp | `5a4128 76583a 92714a aa8a5c c2a374 d8bc90` | Mooring rope |
 
 A paint name is a base material followed by optional layers, such as `red+bolt:02`. The digits choose the faces: 0 and 2 are the sides, 1 is the front, 3 is the back, 4 is the top and 5 is the bottom. A second colon passes numbers to the layer, as in `cream+airmail:45:2` for a border two pixels wide.
+
+Full-cube building blocks use the `pavers` and `plating` paints. They skip the face bevel and wrap every 16 pixels, so neighbouring blocks join without a seam.
+
+Items live in [items.mjs](items.mjs). Each icon is a 16 by 16 fill map in the ramps above. The painter adds the dark outline around filled pixels, except around soft steam.
 
 Draw the bolt from [motifs.mjs](motifs.mjs). It holds four sizes and picks the largest that fits. Keep brass and bolt yellow apart, because the bolt ramp glows. Reserve the red and blue dashes for paper.
 
@@ -57,7 +63,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Step through each clip and look for parts that cross at the widest pose.

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rope Bollard BP",
+    "description": "Stormpost Quay • Rope Bollard",
+    "uuid": "a0c32b2b-4d3a-49b4-82fb-8711476c91ad",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f1e17598-a3c0-4149-816c-699be740da94",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "48388bde-b089-4971-8cec-6f63b5f86120",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

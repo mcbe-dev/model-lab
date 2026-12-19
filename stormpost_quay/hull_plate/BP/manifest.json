@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hull Plate BP",
+    "description": "Stormpost Quay • Hull Plate",
+    "uuid": "06a71ee9-7fb4-4bbe-86f0-5c34b862d2fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "11e7a08b-ac58-4c13-8c76-2145f5572cac",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b5911f91-b6f8-41b1-876a-9121144141db",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Cocoa BP",
+    "description": "Stormpost Quay • Courier Cocoa",
+    "uuid": "f4ae1eb0-58ed-49b5-8c13-1af3838ecaba",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "22945fd6-26da-422d-866a-f28ace1177c8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a9173bb8-f469-46a6-88f5-930c43a11815",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

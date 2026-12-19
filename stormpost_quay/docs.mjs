@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
+import {items} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
@@ -13,7 +14,15 @@ fs.writeFileSync('README.md', `# Stormpost Quay
 
 ${collectionTable(products)}
 
-[Download all nineteen members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+## Items
+
+Inventory items have a 16 px icon and no model.
+
+| Name | Static image | Full animation GIF |
+| --- | :---: | :---: |
+${list(items.map(({id, title}) => `| [${title}](${id}/) | ![${title}](${id}/previews/${id}-icon.png) | ![${title}](${id}/previews/${id}-icon.png) |`))}
+
+[Download all twenty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
@@ -26,6 +35,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 \`\`\`text
 ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
+${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
 All eleven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
@@ -40,6 +50,12 @@ Every creature accepts the \`modelling:death\` event, which plays the full death
 ## Building with the blocks
 
 Lay [Quay Deck](quay_deck/) for the landing and line its edge with [Quay Railing](quay_railing/). Stack [Mooring Posts](mooring_post/) and finish them with a [Windsock](windsock/). Pile [Storm Crates](storm_crate/), [Airmail Parcels](airmail_parcel/) and [Letter Stacks](letter_stack/) between the couriers and mark the corners with [Storm Lanterns](storm_lantern/). The railing, the windsock and the cargo turn with the direction the player faces when placing them. The clouds in the concept scene are preview scenery.
+
+Pave the ground behind the landing with [Cloudstone Pavers](cloudstone_pavers/) and raise the sorting office from [Hull Plate](hull_plate/). Both are full cubes with textures that repeat across neighbouring blocks. Line the office wall with [Sorting Cabinets](sorting_cabinet/), tie airships to a [Rope Bollard](rope_bollard/) at the edge of the deck and set a [Lightning Rod](lightning_rod/) on the roof. The cabinet faces the player when placed, and the rod emits light level 10.
+
+## Items
+
+[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. They use vanilla item components only.
 
 ## Source and checks
 
@@ -80,4 +96,24 @@ for (const p of products) {
   'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
  ]
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}
+
+for (const {id, title, story, stack, food, tool, glint, category} of items) {
+ const traits = [
+  'It stacks to ' + stack + '.',
+  ...food ? ['It restores ' + food.nutrition + ' hunger with a drinking animation and can be drunk at full hunger.'] : [],
+  ...tool ? ['It is held like a tool.'] : [],
+  ...glint ? ['It shimmers with the enchantment glint.'] : []
+ ]
+ fs.writeFileSync(id + '/README.md', [
+  '# ' + title,
+  story,
+  '![' + title + ' icon](previews/' + id + '-icon.png)',
+  `[Standalone add-on](${id}.mcaddon) · [Stormpost Quay](../)`,
+  `Enable both packs and run \`/give @s modelling:${id}\`. The item appears in the ${category} tab of the creative inventory. ${traits.join(' ')}`,
+  '## Artwork',
+  'The 16 px icon is drawn in the collection palette with a one-pixel dark outline. The preview above enlarges it 16 times without smoothing.',
+  `[Icon](RP/textures/items/${id}.png) · [Behavior](BP/items/${id}.json) · [Item atlas](RP/textures/item_texture.json)`,
+  'The [collection tests](../check.mjs) cover the exports. Live Bedrock testing is pending.'
+ ].join('\n\n') + '\n')
 }

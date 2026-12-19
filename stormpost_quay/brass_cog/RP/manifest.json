@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Brass Cog RP",
+    "description": "Stormpost Quay • Brass Cog",
+    "uuid": "15e34848-a4ff-4511-8b5c-34f36d2255f7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d04726d6-7ec9-4e4d-8583-705f31ba322d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

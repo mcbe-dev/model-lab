@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {items, itemFiles, icon, enlarge} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'stormpost_quay', collectionTitle = 'Stormpost Quay', version = [1, 0, 0]
@@ -22,8 +23,12 @@ function write(file, bytes) {
 function bundle(id, title, files, members) {
  const names = members.flatMap(p => p.mob
   ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
-  : ['tile.modelling:' + p.id + '.name=' + p.title])
- const blocks = members.filter(p => !p.mob)
+  : p.item ? ['item.modelling:' + p.id + '.name=' + p.title] : ['tile.modelling:' + p.id + '.name=' + p.title])
+ const blocks = members.filter(p => !p.mob && !p.item), loose = members.filter(p => p.item)
+ if (loose.length) files['RP/textures/item_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.items',
+  texture_data: Object.fromEntries(loose.map(p => ['modelling_' + p.id, {textures: 'textures/items/' + p.id}]))
+ }
  if (blocks.length) files['RP/textures/terrain_texture.json'] = {
   resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
   texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
@@ -195,13 +200,13 @@ const permutations = Object.entries(headings).map(([heading, angle]) => ({
  condition: "q.block_state('minecraft:cardinal_direction') == '" + heading + "'",
  components: {'minecraft:transformation': {rotation: [0, angle, 0]}}
 }))
-function blockFiles({id, light, solid, turns}, files) {
+function blockFiles({id, light, solid, turns, full}, files) {
  files['BP/blocks/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:block': {
   description: {identifier: 'modelling:' + id, menu_category: {category: 'construction'}, ...(turns ? {traits} : {})},
   components: {
    'minecraft:geometry': 'geometry.modelling.' + id,
    'minecraft:material_instances': {'*': {texture: 'modelling_' + id, render_method: 'opaque'}},
-   'minecraft:light_emission': light, 'minecraft:light_dampening': 0,
+   'minecraft:light_emission': light, 'minecraft:light_dampening': full ? 15 : 0,
    'minecraft:selection_box': solid, 'minecraft:collision_box': solid,
    'minecraft:destructible_by_mining': {seconds_to_destroy: 1}
   },
@@ -241,4 +246,11 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-bundle(collection, collectionTitle, combined, products)
+for (const item of items) {
+ const files = itemFiles(item)
+ Object.assign(combined, files)
+ bundle(item.id, item.title, files, [{...item, item: true}])
+ write(item.id + '/previews/' + item.id + '-icon.png', PNG.sync.write(enlarge(icon(item), 16)))
+ console.log(item.id, 'item icon 16x16')
+}
+bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])

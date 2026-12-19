@@ -15,6 +15,18 @@
       }
     },
     "component_groups": {
+      "modelling:roaming": {
+        "minecraft:movement": {
+          "value": 0.17
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 3,
+          "speed_multiplier": 1
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 5
+        }
+      },
       "modelling:fading": {
         "minecraft:timer": {
           "time": 2.9,
@@ -26,7 +38,8 @@
         },
         "minecraft:movement": {
           "value": 0
-        }
+        },
+        "minecraft:body_rotation_blocked": {}
       },
       "modelling:gone": {
         "minecraft:instant_despawn": {}
@@ -47,27 +60,63 @@
         "width": 1.4,
         "height": 1.1
       },
-      "minecraft:movement": {
-        "value": 0.17
-      },
       "minecraft:movement.basic": {},
       "minecraft:navigation.walk": {
         "avoid_water": false
       },
       "minecraft:jump.static": {},
-      "minecraft:behavior.random_stroll": {
-        "priority": 3,
-        "speed_multiplier": 1
-      },
-      "minecraft:behavior.random_look_around": {
-        "priority": 5
-      },
       "minecraft:pushable": {
         "is_pushable": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
       }
     },
     "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        }
+      },
       "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        },
         "add": {
           "component_groups": [
             "modelling:fading"

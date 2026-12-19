@@ -33,6 +33,18 @@ for(const {id} of products){
  const bp=read(id+'/BP/entities/'+id+'.json')['minecraft:entity']
  assert.equal(bp.description.identifier,'modelling:'+id)
  assert.equal(client.identifier,bp.description.identifier)
+ // A fatal blow must start the death event instead of killing the rig, and a dying rig takes no damage.
+ const [fatal,dying]=bp.components['minecraft:damage_sensor'].triggers
+ assert.deepEqual(fatal.on_damage.filters.all_of[0],{test:'has_damage',value:'fatal'})
+ assert.equal(fatal.on_damage.event,'modelling:death')
+ assert.equal(fatal.deals_damage,'no')
+ assert.equal(dying.on_damage.filters.domain,'modelling:dying')
+ assert.equal(dying.deals_damage,'no')
+ const death=bp.events['modelling:death']
+ assert.deepEqual(death.remove.component_groups,['modelling:roaming'])
+ for(const c of ['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around','minecraft:movement'])
+  assert(!bp.components[c]&&bp.component_groups['modelling:roaming'][c])
+ assert.equal(bp.component_groups['modelling:fading']['minecraft:movement'].value,0)
  const geo=read(id+'/RP/models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
  assert.equal(geo.description.identifier,client.geometry.default)
  assert(load('render_controllers').render_controllers[client.render_controllers[0]])
@@ -90,7 +102,11 @@ for(const {id} of products){
    const keys=anim.animators[groups.get(bone).uuid].keyframes
    for(const [channel,track] of Object.entries(tracks)){
     assert.equal(keys.filter(k=>k.channel===channel).length,Object.keys(track).length)
-    if(clip.loop===true)assert.deepEqual(Object.values(track)[0],Object.values(track).at(-1))
+    // A loop closes on the same pose. A wheel may finish whole turns away from where it started.
+    if(clip.loop===true)Object.values(track)[0].forEach((v,j)=>{
+     const d=Object.values(track).at(-1)[j]-v
+     assert(channel==='rotation'&&bone.startsWith('wheel')?d%360===0:d===0)
+    })
    }
   }
   const gif=new omggif.GifReader(fs.readFileSync(id+'/previews/'+id+'-'+name.split('.').pop()+'.gif'))

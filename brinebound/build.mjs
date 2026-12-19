@@ -94,17 +94,26 @@ for(const p of products){
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,
    properties:{'modelling:dying':{type:'bool',default:false,client_sync:true}}},
-  // The death event plays the full clip on a living rig, then removes it.
+  // The death event plays the full clip on a living rig, then removes it. Roaming lives in its own group so
+  // the death event can take it away. The rig then stays put until the clip ends.
   component_groups:{
-   'modelling:fading':{'minecraft:timer':{time:clips['animation.modelling.'+id+'.death'].animation_length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},'minecraft:movement':{value:0}},
+   'modelling:roaming':{'minecraft:movement':{value:.17},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
+    'minecraft:behavior.random_look_around':{priority:5}},
+   'modelling:fading':{'minecraft:timer':{time:clips['animation.modelling.'+id+'.death'].animation_length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},
+    'minecraft:movement':{value:0},'minecraft:body_rotation_blocked':{}},
    'modelling:gone':{'minecraft:instant_despawn':{}}
   },
   components:{'minecraft:physics':{},'minecraft:breathable':{breathes_air:true,breathes_water:true,total_supply:15},'minecraft:health':{value:30,max:30},'minecraft:collision_box':p.collision,
-   'minecraft:movement':{value:.17},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:false},
-   'minecraft:jump.static':{},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
-   'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}},
+   'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:false},'minecraft:jump.static':{},'minecraft:pushable':{is_pushable:true},
+   // A fatal blow never lands. It starts the death event instead, so health never reaches zero and the
+   // vanilla sideways flop and early removal never happen. A dying rig ignores further damage.
+   'minecraft:damage_sensor':{triggers:[
+    {on_damage:{filters:{all_of:[{test:'has_damage',value:'fatal'},{test:'bool_property',domain:'modelling:dying',operator:'!=',value:true}]},event:'modelling:death'},deals_damage:'no'},
+    {on_damage:{filters:{test:'bool_property',domain:'modelling:dying',value:true}},deals_damage:'no'}
+   ]}},
   events:{
-   'modelling:death':{add:{component_groups:['modelling:fading']},set_property:{'modelling:dying':true}},
+   'minecraft:entity_spawned':{add:{component_groups:['modelling:roaming']}},
+   'modelling:death':{remove:{component_groups:['modelling:roaming']},add:{component_groups:['modelling:fading']},set_property:{'modelling:dying':true}},
    'modelling:remove':{add:{component_groups:['modelling:gone']}}
   }
  }}

@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:cannon_eel,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 1.1 blocks high. The `lunge` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip slides the moray out of the muzzle until its head rests on the seabed with the jaw ajar. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
+Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 1.1 blocks high. The `lunge` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The carriage rolls level on four separate wheels. Each wheel makes two full turns per one-second travel loop, about 2.7 blocks of rolling, while only the moray sways gently in the muzzle. The death clip slides the moray out of the muzzle until its head rests on the seabed with the jaw ajar. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Cannon Eel texture](previews/cannon_eel-texture.png) | ![Cannon Eel icon](previews/cannon_eel-icon.png) |
 
-The editable project contains 48 cubes. Inspect the [geometry](RP/models/entity/cannon_eel.geo.json), [texture](RP/textures/entity/cannon_eel.png), [clips](RP/animations/cannon_eel.animation.json), [controller](RP/animation_controllers/cannon_eel.json) and [behavior](BP/entities/cannon_eel.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 52 cubes. Inspect the [geometry](RP/models/entity/cannon_eel.geo.json), [texture](RP/textures/entity/cannon_eel.png), [clips](RP/animations/cannon_eel.animation.json), [controller](RP/animation_controllers/cannon_eel.json) and [behavior](BP/entities/cannon_eel.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

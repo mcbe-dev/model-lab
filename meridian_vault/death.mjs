@@ -245,18 +245,46 @@ export function death(p,idle){
 
 // Death overrides every other state, including casts, and the event plays the whole clip before removal.
 export const dying="!q.is_alive || q.property('modelling:dying')"
+// Fatal damage starts the death event instead of killing the entity, so Bedrock never tips the body
+// onto its side or removes it early. Health never reaches zero and a dying body ignores further damage.
+export const sensor=[
+ {on_damage:{filters:{all_of:[
+  {test:'has_damage',value:'fatal'},
+  {test:'bool_property',domain:'modelling:dying',operator:'!=',value:true}]},
+  event:'modelling:death'},deals_damage:'no'},
+ {on_damage:{filters:{test:'bool_property',domain:'modelling:dying',value:true}},deals_damage:'no'}
+]
+const living={test:'bool_property',domain:'modelling:dying',operator:'!=',value:true}
 export function expire({id,files,states,clips}){
  for(const state of Object.values(states))state.transitions.unshift({death:dying})
  states.death={animations:['death'],blend_transition:.15,blend_via_shortest_path:true}
  const bp=files['BP/entities/'+id+'.json']['minecraft:entity']
  const casting=!!bp.component_groups
  const length=clips['animation.modelling.'+id+'.death'].animation_length
+ const own=bp.components['minecraft:damage_sensor']?.triggers
+ bp.components['minecraft:damage_sensor']={triggers:[...sensor,...own?[own].flat():[]]}
+ if(!casting){
+  // Wandering lives in a group so the death event can take it away.
+  const roam={}
+  for(const component of ['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around']){
+   roam[component]=bp.components[component]
+   delete bp.components[component]
+  }
+  bp.component_groups={'modelling:roam':roam}
+  bp.events={'minecraft:entity_spawned':{add:{component_groups:['modelling:roam']}}}
+ }
+ // A late resume or anchor from the script cannot wake a dying caster.
+ for(const key of ['minecraft:entity_spawned','modelling:resume','modelling:anchor']){
+  const event=bp.events[key]
+  if(event)bp.events[key]={sequence:[{filters:living,...event}]}
+ }
  bp.description.properties={...bp.description.properties,'modelling:dying':{type:'bool',default:false,client_sync:true}}
  bp.component_groups={...bp.component_groups,
-  'modelling:fading':{'minecraft:timer':{time:length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},'minecraft:movement':{value:0}},
+  'modelling:fading':{'minecraft:timer':{time:length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},
+   'minecraft:movement':{value:0},'minecraft:pushable':{is_pushable:false,is_pushable_by_piston:false}},
   'modelling:gone':{'minecraft:instant_despawn':{}}}
  bp.events={...bp.events,
-  'modelling:death':{...casting?{remove:{component_groups:['modelling:roam','modelling:locked']}}:{},add:{component_groups:['modelling:fading']},
+  'modelling:death':{remove:{component_groups:casting?['modelling:roam','modelling:locked']:['modelling:roam']},add:{component_groups:['modelling:fading']},
    set_property:{...casting?{'modelling:cast':0}:{},'modelling:dying':true}},
   'modelling:remove':{add:{component_groups:['modelling:gone']}}}
 }

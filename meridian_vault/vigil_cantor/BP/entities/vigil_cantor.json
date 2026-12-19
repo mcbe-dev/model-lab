@@ -43,6 +43,40 @@
       "minecraft:jump.static": {},
       "minecraft:pushable": {
         "is_pushable": true
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
       }
     },
     "component_groups": {
@@ -75,6 +109,10 @@
         },
         "minecraft:movement": {
           "value": 0
+        },
+        "minecraft:pushable": {
+          "is_pushable": false,
+          "is_pushable_by_piston": false
         }
       },
       "modelling:gone": {
@@ -83,40 +121,70 @@
     },
     "events": {
       "minecraft:entity_spawned": {
-        "remove": {
-          "component_groups": [
-            "modelling:locked"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "modelling:roam"
-          ]
-        }
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:locked"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:roam"
+              ]
+            }
+          }
+        ]
       },
       "modelling:resume": {
-        "remove": {
-          "component_groups": [
-            "modelling:locked"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "modelling:roam"
-          ]
-        }
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:locked"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:roam"
+              ]
+            }
+          }
+        ]
       },
       "modelling:anchor": {
-        "remove": {
-          "component_groups": [
-            "modelling:roam"
-          ]
-        },
-        "add": {
-          "component_groups": [
-            "modelling:locked"
-          ]
-        }
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:roam"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:locked"
+              ]
+            }
+          }
+        ]
       },
       "modelling:death": {
         "remove": {

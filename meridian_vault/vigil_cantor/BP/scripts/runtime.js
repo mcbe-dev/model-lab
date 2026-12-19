@@ -4,7 +4,9 @@ import {spells,shapes,inside,emitSpell} from './spells.js'
 const property='modelling:cast'
 const eligible=p=>p.isValid&&[GameMode.Survival,GameMode.Adventure].includes(p.getGameMode())&&alive(p)
 const alive=e=>e.getComponent('minecraft:health')?.currentValue>0
-// The death event plays the full clip before removal. A dying caster never starts or resumes.
+// The damage sensor turns fatal damage into the death event, so a dying caster keeps its health.
+// Only the dying property marks it. It never starts, resumes or deals another hit.
+// Spells damage players only and always through applyDamage, so the casters' own sensors stay in charge.
 const standing=mob=>alive(mob)&&!mob.getProperty('modelling:dying')
 function visible(dim,from,to){
  const delta={x:to.x-from.x,y:to.y-from.y,z:to.z-from.z}
@@ -51,6 +53,8 @@ function advance(cast){
  })
  if(impact){
   for(const player of dim.getPlayers({location:origin,maxDistance:16})){
+   // Thorns on an earlier target can start the death event inside this loop.
+   if(!standing(mob))break
    if(!eligible(player))continue
    const {x,y,z}=player.location,dx=x-origin.x,dz=z-origin.z
    if(Math.abs(y-baseY)>1.5||!inside(zones,dx*cos-dz*sin,dx*sin+dz*cos))continue

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gnomon Beetle BP",
+    "description": "Meridian Vault • Gnomon Beetle",
+    "uuid": "86e07fd1-aa43-454e-8ee2-669455200cb1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c034e8e0-4839-43a9-8235-6c3259a220b2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7912f018-7c43-4bf9-856e-3bae932eb9f5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

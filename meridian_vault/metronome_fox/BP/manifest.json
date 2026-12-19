@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Metronome Fox BP",
+    "description": "Meridian Vault • Metronome Fox",
+    "uuid": "1a5c0612-8dda-45fb-80bb-61f1455a99e5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7a2b8064-62cd-4d89-8b38-c91da75e5617",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d5691b53-3407-429a-877b-091ecbb2340e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

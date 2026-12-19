@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sundial_tortoise",
+      "geometry": {
+        "default": "geometry.modelling.sundial_tortoise"
+      },
+      "textures": {
+        "default": "textures/entity/sundial_tortoise"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sundial_tortoise.idle",
+        "walk": "animation.modelling.sundial_tortoise.walk",
+        "bask": "animation.modelling.sundial_tortoise.bask",
+        "hit": "animation.modelling.sundial_tortoise.hit",
+        "death": "animation.modelling.sundial_tortoise.death",
+        "state": "controller.animation.modelling.sundial_tortoise"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sundial_tortoise"
+      ],
+      "spawn_egg": {
+        "base_color": "#6d4a32",
+        "overlay_color": "#9fd8c8"
+      }
+    }
+  }
+}

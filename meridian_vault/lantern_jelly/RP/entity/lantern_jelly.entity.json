@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_jelly",
+      "geometry": {
+        "default": "geometry.modelling.lantern_jelly"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_jelly"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_jelly.idle",
+        "walk": "animation.modelling.lantern_jelly.walk",
+        "pulse": "animation.modelling.lantern_jelly.pulse",
+        "hit": "animation.modelling.lantern_jelly.hit",
+        "death": "animation.modelling.lantern_jelly.death",
+        "state": "controller.animation.modelling.lantern_jelly"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_jelly"
+      ],
+      "spawn_egg": {
+        "base_color": "#ece0bc",
+        "overlay_color": "#0bc2bb"
+      }
+    }
+  }
+}

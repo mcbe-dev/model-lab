@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cog_hedgehog",
+      "geometry": {
+        "default": "geometry.modelling.cog_hedgehog"
+      },
+      "textures": {
+        "default": "textures/entity/cog_hedgehog"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cog_hedgehog.idle",
+        "walk": "animation.modelling.cog_hedgehog.walk",
+        "curl": "animation.modelling.cog_hedgehog.curl",
+        "hit": "animation.modelling.cog_hedgehog.hit",
+        "death": "animation.modelling.cog_hedgehog.death",
+        "state": "controller.animation.modelling.cog_hedgehog"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cog_hedgehog"
+      ],
+      "spawn_egg": {
+        "base_color": "#bf904e",
+        "overlay_color": "#2b243b"
+      }
+    }
+  }
+}

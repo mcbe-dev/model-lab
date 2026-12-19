@@ -8,6 +8,7 @@ const ramps={
  wax:'857450 b4a06a d6bf86 f0d89c fce8b9 fff6d7',
  teal:'034f60 016575 037b87 009ca1 0bc2bb 22e7de',
  jade:'006168 009887 16c7aa 4df4ce 9effdf dcffef',
+ copper:'3a1c1d 6a2a22 9a4326 c8692f e8923f f6c06c',
  star:'4affcc 96ffdd afffe8 efffff efffff ffffff'
 }
 for(const k in ramps)ramps[k]=ramps[k].split(' ')
@@ -25,7 +26,9 @@ export function paint(p){
   uv.push(u,v);u+=2*(w+d);row=Math.max(row,h+d)
  }
  const im=new PNG({width,height:Math.ceil((v+row)/16)*16})
- for(const {paint:m,size:[w,h,d],uv:[u,v]} of tiles.values()){
+ for(const {paint:full,size:[w,h,d],uv:[u,v]} of tiles.values()){
+  // A mark after @ adds a detail to the front face of the base material.
+  const [m,mark]=full.split('@')
   function face(a,b,W,H,front=false){
    const symbol=['vermillion','azure','ochre'].includes(m)
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -109,6 +112,13 @@ export function paint(p){
     if(m==='jade'&&W>2&&H>2){
      if(i===0||j===0)hex=ramps.teal[bevel?4:2]
      else if(x+y===Math.floor(W/2)+Math.floor(H/2)-1)hex=ramps.star[4]
+    }
+    if(mark==='eyes'&&front){
+     // Wide-set 2x1 eyes at or below the middle: a dark pupil with the white on the outer side.
+     const ey=Math.floor(H/2),pl=Math.floor((W-1)/2)-1,pr=W-1-pl
+     if(y===ey&&(x===pl||x===pr))hex=ramps.ink[0]
+     else if(y===ey&&(x===pl-1||x===pr+1))hex=ramps.ivory[5]
+     else if(Math.abs(y-ey)<=1&&Math.min(Math.abs(x-pl),Math.abs(x-pr))<=2)hex=ramps[pal][3]
     }
     im.data.writeUInt32BE(parseInt(hex+'ff',16),4*((v+b+y)*width+u+a+x))
    }

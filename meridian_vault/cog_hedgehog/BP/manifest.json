@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cog Hedgehog BP",
+    "description": "Meridian Vault • Cog Hedgehog",
+    "uuid": "e0d81164-4770-479a-8285-c13a09a503ae",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e58b064f-0183-437e-8696-22b0192d8626",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "04944204-62d8-4729-8cf6-defb87c8793f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

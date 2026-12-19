@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:inkwell_owl",
+      "geometry": {
+        "default": "geometry.modelling.inkwell_owl"
+      },
+      "textures": {
+        "default": "textures/entity/inkwell_owl"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.inkwell_owl.idle",
+        "walk": "animation.modelling.inkwell_owl.walk",
+        "swivel": "animation.modelling.inkwell_owl.swivel",
+        "hit": "animation.modelling.inkwell_owl.hit",
+        "death": "animation.modelling.inkwell_owl.death",
+        "state": "controller.animation.modelling.inkwell_owl"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.inkwell_owl"
+      ],
+      "spawn_egg": {
+        "base_color": "#22324a",
+        "overlay_color": "#e2a95a"
+      }
+    }
+  }
+}

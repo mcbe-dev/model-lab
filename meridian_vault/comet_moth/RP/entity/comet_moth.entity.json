@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:comet_moth",
+      "geometry": {
+        "default": "geometry.modelling.comet_moth"
+      },
+      "textures": {
+        "default": "textures/entity/comet_moth"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.comet_moth.idle",
+        "walk": "animation.modelling.comet_moth.walk",
+        "dust": "animation.modelling.comet_moth.dust",
+        "hit": "animation.modelling.comet_moth.hit",
+        "death": "animation.modelling.comet_moth.death",
+        "state": "controller.animation.modelling.comet_moth"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.comet_moth"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0d89c",
+        "overlay_color": "#16c7aa"
+      }
+    }
+  }
+}

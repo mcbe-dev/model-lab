@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cog Hedgehog RP",
+    "description": "Meridian Vault • Cog Hedgehog",
+    "uuid": "04944204-62d8-4729-8cf6-defb87c8793f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f57f3684-d519-405a-8ed5-567076eb3092",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

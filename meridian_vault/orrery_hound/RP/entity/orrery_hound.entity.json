@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:orrery_hound",
+      "geometry": {
+        "default": "geometry.modelling.orrery_hound"
+      },
+      "textures": {
+        "default": "textures/entity/orrery_hound"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.orrery_hound.idle",
+        "walk": "animation.modelling.orrery_hound.walk",
+        "howl": "animation.modelling.orrery_hound.howl",
+        "hit": "animation.modelling.orrery_hound.hit",
+        "death": "animation.modelling.orrery_hound.death",
+        "state": "controller.animation.modelling.orrery_hound"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.orrery_hound"
+      ],
+      "spawn_egg": {
+        "base_color": "#7f5236",
+        "overlay_color": "#f2d38a"
+      }
+    }
+  }
+}

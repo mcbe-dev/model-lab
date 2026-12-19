@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:metronome_fox",
+      "geometry": {
+        "default": "geometry.modelling.metronome_fox"
+      },
+      "textures": {
+        "default": "textures/entity/metronome_fox"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.metronome_fox.idle",
+        "walk": "animation.modelling.metronome_fox.walk",
+        "tick": "animation.modelling.metronome_fox.tick",
+        "hit": "animation.modelling.metronome_fox.hit",
+        "death": "animation.modelling.metronome_fox.death",
+        "state": "controller.animation.modelling.metronome_fox"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.metronome_fox"
+      ],
+      "spawn_egg": {
+        "base_color": "#c96d34",
+        "overlay_color": "#fff4d5"
+      }
+    }
+  }
+}

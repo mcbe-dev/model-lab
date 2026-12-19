@@ -20,11 +20,13 @@ fs.writeFileSync('README.md',`# Meridian Vault
 
 ${collectionTable([...products,...blocks,...items])}
 
-[Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all twenty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
 During that minute the second watch awakens. The lens finds the lost star, the arbiter weighs its light, and the spindle turns the hourglass. The scribe adds a line to the ledger before the carillon rings the vault back into time.
+
+Between watches the menagerie keeps the stacks. A hound with a planet on its tail howls at returning stars, and a tortoise carries the sundial. An owl in brass spectacles reads two shelves at once while a comet moth dusts the ceiling. A fox keeps time with its metronome tail and a lantern jelly lights the deep aisles. A beetle opens its wing cases on the hour dial, a ferret unrolls star charts, an ibis sounds the floor for hidden drawers, and a cog hedgehog rolls away when startled.
 
 ## Playing in Bedrock
 
@@ -43,7 +45,7 @@ Every custodian accepts the \`modelling:death\` event. It plays the full death c
 
 ${deathNotes()}
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nineteen entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Building with the blocks
 

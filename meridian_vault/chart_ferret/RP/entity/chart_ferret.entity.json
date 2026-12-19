@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:chart_ferret",
+      "geometry": {
+        "default": "geometry.modelling.chart_ferret"
+      },
+      "textures": {
+        "default": "textures/entity/chart_ferret"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.chart_ferret.idle",
+        "walk": "animation.modelling.chart_ferret.walk",
+        "unroll": "animation.modelling.chart_ferret.unroll",
+        "hit": "animation.modelling.chart_ferret.hit",
+        "death": "animation.modelling.chart_ferret.death",
+        "state": "controller.animation.modelling.chart_ferret"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.chart_ferret"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0d89c",
+        "overlay_color": "#2b243b"
+      }
+    }
+  }
+}

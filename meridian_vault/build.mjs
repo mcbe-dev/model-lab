@@ -20,7 +20,7 @@ const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest(
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
  const fresh=[...blocks,...items].some(p=>p.id===id)
- const version=id==='meridian_vault'?[1,4,0]:items.some(p=>p.id===id)?[1,1,0]:fresh?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
+ const version=id==='meridian_vault'?[1,5,0]:items.some(p=>p.id===id)?[1,1,0]:fresh||products.some(p=>p.id===id&&p.menagerie)?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
@@ -60,7 +60,7 @@ for(const p of products){
    const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
    const key=uuid(id+'cube'+elements.length)
    children.push(key)
-   elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   elements.push({inflate:cube.inflate,name:paint.replace(/\W/g,'_')+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
    if(cube.rotation){
     const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
     Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
@@ -98,7 +98,7 @@ for(const p of products){
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
   animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
-  spawn_egg:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536',weigh:'#232d40',invert:'#e8d7ab',toll:'#76452a',unseal:'#146564',inscribe:'#352641'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7',weigh:'#f3c66e',invert:'#10cdb8',toll:'#ffe7a2',unseal:'#ffde88',inscribe:'#32dfd2'}[p.action]}
+  spawn_egg:p.egg?{base_color:p.egg[0],overlay_color:p.egg[1]}:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536',weigh:'#232d40',invert:'#e8d7ab',toll:'#76452a',unseal:'#146564',inscribe:'#352641'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7',weigh:'#f3c66e',invert:'#10cdb8',toll:'#ffe7a2',unseal:'#ffde88',inscribe:'#32dfd2'}[p.action]}
  }}}
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},

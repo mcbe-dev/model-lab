@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chart Ferret RP",
+    "description": "Meridian Vault • Chart Ferret",
+    "uuid": "ff41c93f-ef72-421d-87c2-e60a4edc721a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c1dfe8dc-86cc-41a7-8de7-0f37a0a364c5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

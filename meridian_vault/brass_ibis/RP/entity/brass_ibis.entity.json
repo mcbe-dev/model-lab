@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:brass_ibis",
+      "geometry": {
+        "default": "geometry.modelling.brass_ibis"
+      },
+      "textures": {
+        "default": "textures/entity/brass_ibis"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.brass_ibis.idle",
+        "walk": "animation.modelling.brass_ibis.walk",
+        "probe": "animation.modelling.brass_ibis.probe",
+        "hit": "animation.modelling.brass_ibis.hit",
+        "death": "animation.modelling.brass_ibis.death",
+        "state": "controller.animation.modelling.brass_ibis"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.brass_ibis"
+      ],
+      "spawn_egg": {
+        "base_color": "#fff4d5",
+        "overlay_color": "#1e192e"
+      }
+    }
+  }
+}

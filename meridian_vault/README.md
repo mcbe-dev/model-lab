@@ -15,6 +15,16 @@
 | [Brass Carillon](brass_carillon/) | ![Brass Carillon](brass_carillon/previews/brass_carillon-3d.png) | ![Brass Carillon full animation](brass_carillon/previews/brass_carillon-all.gif) |
 | [Seraph Lens](seraph_lens/) | ![Seraph Lens](seraph_lens/previews/seraph_lens-3d.png) | ![Seraph Lens full animation](seraph_lens/previews/seraph_lens-all.gif) |
 | [Archive Scribe](archive_scribe/) | ![Archive Scribe](archive_scribe/previews/archive_scribe-3d.png) | ![Archive Scribe full animation](archive_scribe/previews/archive_scribe-all.gif) |
+| [Orrery Hound](orrery_hound/) | ![Orrery Hound](orrery_hound/previews/orrery_hound-3d.png) | ![Orrery Hound full animation](orrery_hound/previews/orrery_hound-all.gif) |
+| [Sundial Tortoise](sundial_tortoise/) | ![Sundial Tortoise](sundial_tortoise/previews/sundial_tortoise-3d.png) | ![Sundial Tortoise full animation](sundial_tortoise/previews/sundial_tortoise-all.gif) |
+| [Inkwell Owl](inkwell_owl/) | ![Inkwell Owl](inkwell_owl/previews/inkwell_owl-3d.png) | ![Inkwell Owl full animation](inkwell_owl/previews/inkwell_owl-all.gif) |
+| [Comet Moth](comet_moth/) | ![Comet Moth](comet_moth/previews/comet_moth-3d.png) | ![Comet Moth full animation](comet_moth/previews/comet_moth-all.gif) |
+| [Metronome Fox](metronome_fox/) | ![Metronome Fox](metronome_fox/previews/metronome_fox-3d.png) | ![Metronome Fox full animation](metronome_fox/previews/metronome_fox-all.gif) |
+| [Lantern Jelly](lantern_jelly/) | ![Lantern Jelly](lantern_jelly/previews/lantern_jelly-3d.png) | ![Lantern Jelly full animation](lantern_jelly/previews/lantern_jelly-all.gif) |
+| [Gnomon Beetle](gnomon_beetle/) | ![Gnomon Beetle](gnomon_beetle/previews/gnomon_beetle-3d.png) | ![Gnomon Beetle full animation](gnomon_beetle/previews/gnomon_beetle-all.gif) |
+| [Chart Ferret](chart_ferret/) | ![Chart Ferret](chart_ferret/previews/chart_ferret-3d.png) | ![Chart Ferret full animation](chart_ferret/previews/chart_ferret-all.gif) |
+| [Brass Ibis](brass_ibis/) | ![Brass Ibis](brass_ibis/previews/brass_ibis-3d.png) | ![Brass Ibis full animation](brass_ibis/previews/brass_ibis-all.gif) |
+| [Cog Hedgehog](cog_hedgehog/) | ![Cog Hedgehog](cog_hedgehog/previews/cog_hedgehog-3d.png) | ![Cog Hedgehog full animation](cog_hedgehog/previews/cog_hedgehog-all.gif) |
 | [Archive Marble](archive_marble/) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) |
 | [Gear Tile](gear_tile/) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) |
 | [Star Scroll Shelf](star_scroll_shelf/) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) |
@@ -26,11 +36,13 @@
 | [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) |
 | [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) |
 
-[Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all twenty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
 During that minute the second watch awakens. The lens finds the lost star, the arbiter weighs its light, and the spindle turns the hourglass. The scribe adds a line to the ledger before the carillon rings the vault back into time.
+
+Between watches the menagerie keeps the stacks. A hound with a planet on its tail howls at returning stars, and a tortoise carries the sundial. An owl in brass spectacles reads two shelves at once while a comet moth dusts the ceiling. A fox keeps time with its metronome tail and a lantern jelly lights the deep aisles. A beetle opens its wing cases on the hour dial, a ferret unrolls star charts, an ibis sounds the floor for hidden drawers, and a cog hedgehog rolls away when startled.
 
 ## Playing in Bedrock
 
@@ -48,6 +60,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:brass_carillon ~ ~ ~
 /summon modelling:seraph_lens ~ ~ ~
 /summon modelling:archive_scribe ~ ~ ~
+/summon modelling:orrery_hound ~ ~ ~
+/summon modelling:sundial_tortoise ~ ~ ~
+/summon modelling:inkwell_owl ~ ~ ~
+/summon modelling:comet_moth ~ ~ ~
+/summon modelling:metronome_fox ~ ~ ~
+/summon modelling:lantern_jelly ~ ~ ~
+/summon modelling:gnomon_beetle ~ ~ ~
+/summon modelling:chart_ferret ~ ~ ~
+/summon modelling:brass_ibis ~ ~ ~
+/summon modelling:cog_hedgehog ~ ~ ~
 /give @s modelling:archive_marble
 /give @s modelling:gear_tile
 /give @s modelling:star_scroll_shelf
@@ -79,8 +101,18 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Brass Carillon](brass_carillon/) | The pipes slip in their sockets, the knees give way and the carillon falls on its face. | 2.2 s |
 | [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
 | [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
+| [Orrery Hound](orrery_hound/) | The hound yelps, its forelegs fold and it rolls onto its flank. The tail planet swings once and comes to rest. | 2.2 s |
+| [Sundial Tortoise](sundial_tortoise/) | The head and legs pull into the shell, the shell drops onto the floor and the gnomon tips over. | 2.2 s |
+| [Inkwell Owl](inkwell_owl/) | The owl ruffles, its head droops and it topples sideways with one wing spread. | 2.2 s |
+| [Comet Moth](comet_moth/) | The moth stalls, spirals down with failing wingbeats and lands flat with its wings spread. | 2.4 s |
+| [Metronome Fox](metronome_fox/) | The tail stops mid-beat and falls flat. The fox lies down on its side with its head on the floor. | 2.2 s |
+| [Lantern Jelly](lantern_jelly/) | The bell shudders and sinks. The tendrils spread across the floor as the lantern settles onto them. | 2.4 s |
+| [Gnomon Beetle](gnomon_beetle/) | The beetle flips onto its back, kicks twice and curls its legs. | 2 s |
+| [Chart Ferret](chart_ferret/) | The ferret startles, drops onto its side and lets the tail fall. The rolled chart stays strapped to its back. | 2.2 s |
+| [Brass Ibis](brass_ibis/) | The brass legs fold beneath the ibis. It sits down and lays its neck along the floor. | 2.4 s |
+| [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. | 2 s |
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nineteen entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Building with the blocks
 

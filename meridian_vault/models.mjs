@@ -1,4 +1,5 @@
 import {secondWatch} from './watch.mjs'
+import {menagerie} from './menagerie.mjs'
 export const products=[]
 function rig(id,story,span,center,width,height,yaw=.44,pitch=.24,action){
  const bones=[],p={id,action,title:id.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),story,span,center,collision:{width,height},bones,mob:true,yaw,pitch}
@@ -245,6 +246,7 @@ const sides=[-1,1]
  }
 }
 secondWatch(rig)
+menagerie(rig,products)
 for(const p of products){
  p.grounded=/hart|crab|hare|carillon/.test(p.id)
  p.action??=({zenith_keeper:'calibrate',solstice_hart:'bow',escapement_crab:'pinch',equinox_ray:'bank',vellum_hare:'present',vigil_cantor:'chime'})[p.id]

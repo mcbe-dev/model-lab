@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Brass Ibis BP",
+    "description": "Meridian Vault • Brass Ibis",
+    "uuid": "2234dc9d-9b1f-49e8-8ca9-a1ced83002d8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "50a39ed6-57d1-43aa-8263-64abc983eaa8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93a062d1-4589-4a30-82e9-f7730ba9bdc3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

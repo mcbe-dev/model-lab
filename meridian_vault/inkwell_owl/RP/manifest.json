@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Inkwell Owl RP",
+    "description": "Meridian Vault • Inkwell Owl",
+    "uuid": "1cc1dc16-fc3c-4100-8569-dfd073012978",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b97c4349-a471-40df-89aa-89a2a3f79795",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

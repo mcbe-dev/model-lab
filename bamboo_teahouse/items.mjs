@@ -143,6 +143,7 @@ export const items = [
    box('ferrule', 0, 6.5, 0, 3, 1, 3)
    box('blade', 0, 11, -2, 1, 8, 6)
    box('edge', 0, 11, -5.5, 1, 8, 1)
+   box('spine', 0, 15.5, -1.5, 2, 1, 5)
   },
   colors: {o: ramps.iron[0], S: ramps.iron[3], I: ramps.linen[0], i: ramps.linen[1], E: ramps.linen[4], k: ramps.iron[0], r: ramps.scarlet[3], P: ramps.scarlet[3], R: ramps.scarlet[1], G: ramps.gold[3], B: ramps.bamboo[5], b: ramps.bamboo[3]},
   art: grid(`

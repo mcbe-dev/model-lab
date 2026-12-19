@@ -661,8 +661,10 @@ Object.assign(styles, {
   if (back < 2) return ramps.linen[back ? 1 : 2]
   // One short glint below the spine that stops before the edge, over a two-step field.
   if (y > 1 && y < 5 && back === W - 1 - y) return ramps.linen[3]
-  return ramps.linen[y < H / 2 ? 1 : 0]
+  // Brushed marks: short runs one step lighter or darker, so the flat of the blade keeps a forged grain.
+  return grain('linen', y < H / 2 ? 1 : 0, f, .26, 2, 5)
  },
+ spine: f => f.side === 4 ? grain('iron', 3, f, .3) : ramps.iron[f.side === 5 ? 1 : f.y ? 2 : 4],
  edge: f => f.side > 3 ? ramps.linen[2] : ramps.linen[f.y === 0 ? 5 : (f.y + f.x) % 3 ? 3 : 4],
  // Jade disc: lit rim, two tones of glaze and pale clouds in the stone.
  jadedisc(f) {

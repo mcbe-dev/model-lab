@@ -108,5 +108,12 @@ export function addBlocks(products) {
   drum('brazier', 0, 6, 0, 14, 6)
   drum('gold', 0, 9.5, 0, 15, 1)
   drum('coals', 0, 10, 0, 12, 2)
+  // An iron grill over the coals and a ring handle on each side for carrying it out to the yard.
+  for (const z of [-2.5, 2.5]) box('spine', 0, 11.5, z, 11, 1, 1)
+  box('spine', 0, 11.5, 0, 1, 1, 11)
+  for (const s of sides) {
+   box('iron', s * 8, 7.5, 0, 1, 1, 4)
+   for (const e of sides) box('iron', s * 7.5, 6.5, e * 1.5, 1, 1, 1)
+  }
  }
 }

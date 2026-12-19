@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salvage Hook BP",
+    "description": "Brinebound • Salvage Hook",
+    "uuid": "97d26f00-b436-4cee-8b82-88e530583573",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "726a4daa-f4cd-4bee-82cb-ac1021d06bb3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e7069a73-06a8-4450-8b8a-6400519f6c85",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

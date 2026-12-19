@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "owlet_feather",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_owlet_feather": {
+      "textures": "textures/items/owlet_feather"
+    }
+  }
+}

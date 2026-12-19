@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "steamed_bun",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_steamed_bun": {
+      "textures": "textures/items/steamed_bun"
+    }
+  }
+}

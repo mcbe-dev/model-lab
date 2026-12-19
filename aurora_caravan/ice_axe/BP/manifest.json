@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ice Axe BP",
+    "description": "Aurora Caravan: Ice Axe",
+    "uuid": "4e6c307d-d42c-4cec-8389-99e20425f032",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "39f6237f-7fb6-4add-8186-24f2e724d3a8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9ba250d4-ea04-4409-81ac-6cfccd885932",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

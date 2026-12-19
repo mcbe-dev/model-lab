@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:kitchen_cleaver",
+      "menu_category": {
+        "category": "equipment"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_kitchen_cleaver",
+      "minecraft:display_name": {
+        "value": "item.modelling:kitchen_cleaver.name"
+      },
+      "minecraft:max_stack_size": 1,
+      "minecraft:hand_equipped": true,
+      "minecraft:damage": 4
+    }
+  }
+}

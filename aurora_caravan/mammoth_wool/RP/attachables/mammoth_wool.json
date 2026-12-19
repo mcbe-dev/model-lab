@@ -1,0 +1,30 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:attachable": {
+    "description": {
+      "identifier": "modelling:mammoth_wool",
+      "materials": {
+        "default": "entity_alphatest",
+        "enchanted": "entity_alphatest_glint"
+      },
+      "textures": {
+        "default": "textures/entity/mammoth_wool",
+        "enchanted": "textures/misc/enchanted_item_glint"
+      },
+      "geometry": {
+        "default": "geometry.modelling.mammoth_wool"
+      },
+      "render_controllers": [
+        "controller.render.item_default"
+      ],
+      "animations": {
+        "hold": "animation.modelling.mammoth_wool.hold"
+      },
+      "scripts": {
+        "animate": [
+          "hold"
+        ]
+      }
+    }
+  }
+}

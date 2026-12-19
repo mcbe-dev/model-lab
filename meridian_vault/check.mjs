@@ -283,3 +283,105 @@ for(const {id,bones} of products){
  }
  console.log('PASS',id,names.size,'bones')
 }
+// Blocks and items: exports match the archives, atlases resolve and previews exist.
+{
+ const {blocks}=await import('./blocks.mjs')
+ const {items}=await import('./items.mjs')
+ const json=(zip,key)=>JSON.parse(Buffer.from(zip[key]))
+ const terrain=json(all,'RP/textures/terrain_texture.json').texture_data,atlas=json(all,'RP/textures/item_texture.json').texture_data
+ const lang=Buffer.from(all['RP/texts/en_US.lang']).toString()
+ for(const {id,title,light,solid} of blocks){
+  const zip=pack(id+'/'+id)
+  for(const [key,bytes] of Object.entries(zip)){
+   assert(fs.readFileSync(id+'/'+key).equals(bytes),key)
+   if(!key.endsWith('manifest.json')&&!key.includes('/texts/')&&!key.endsWith('terrain_texture.json'))assert.deepEqual(bytes,all[key],key)
+  }
+  const block=json(zip,'BP/blocks/'+id+'.json')['minecraft:block'],c=block.components
+  assert.equal(block.description.identifier,'modelling:'+id)
+  assert.equal(c['minecraft:material_instances']['*'].texture,'modelling_'+id)
+  assert.equal(terrain['modelling_'+id].textures,'textures/blocks/'+id)
+  assert.equal(c['minecraft:light_emission'],light)
+  assert.deepEqual(c['minecraft:collision_box'],solid)
+  assert(lang.includes('tile.modelling:'+id+'.name='+title))
+  const geo=json(zip,'RP/models/blocks/'+id+'.geo.json')['minecraft:geometry'][0]
+  assert.equal(c['minecraft:geometry'],geo.description.identifier)
+  assert.equal(geo.bones.length,1)
+  const tex=PNG.sync.read(Buffer.from(zip['RP/textures/blocks/'+id+'.png']))
+  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+  assert.deepEqual(PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64')).data,tex.data)
+  assert.deepEqual([geo.description.texture_width,geo.description.texture_height],[tex.width,tex.height])
+  for(const {origin,size:[w,h,d],uv:[u,v],inflate=0} of geo.bones[0].cubes){
+   assert(u+2*(w+d)<=tex.width&&v+h+d<=tex.height)
+   // Every block stays inside its own cell.
+   assert(origin.every((o,i)=>o-inflate>=(i===1?0:-8)-1e-6&&o+[w,h,d][i]+inflate<=(i===1?16:8)+1e-6),id)
+  }
+  for(const k of ['3d','front','back','left','right','top','bottom','texture','icon'])assert(fs.existsSync(id+'/previews/'+id+'-'+k+'.png'),k)
+  console.log('PASS',id,'block')
+ }
+ for(const {id,title,kind,stack,category} of items){
+  const zip=pack(id+'/'+id)
+  for(const [key,bytes] of Object.entries(zip)){
+   assert(fs.readFileSync(id+'/'+key).equals(bytes),key)
+   if(!key.endsWith('manifest.json')&&!key.includes('/texts/')&&!key.endsWith('item_texture.json'))assert.deepEqual(bytes,all[key],key)
+  }
+  const item=json(zip,'BP/items/'+id+'.json')['minecraft:item'],c=item.components
+  assert.equal(item.description.identifier,'modelling:'+id)
+  assert.equal(item.description.menu_category.category,category)
+  assert.equal(c['minecraft:icon'],'modelling_'+id)
+  assert.equal(atlas['modelling_'+id].textures,'textures/items/'+id)
+  assert.equal(c['minecraft:max_stack_size'],stack)
+  assert(lang.includes('item.modelling:'+id+'.name='+title))
+  if(kind==='drink')assert(c['minecraft:food'].can_always_eat&&c['minecraft:use_animation']==='drink'&&c['minecraft:use_modifiers'].use_duration>0)
+  if(kind==='trinket')assert(c['minecraft:hand_equipped']&&stack===1)
+  const icon=PNG.sync.read(Buffer.from(zip['RP/textures/items/'+id+'.png']))
+  assert.deepEqual([icon.width,icon.height],[16,16])
+  let opaque=0
+  for(let i=3;i<icon.data.length;i+=4){assert([0,255].includes(icon.data[i]));if(icon.data[i])opaque++}
+  assert(opaque>60&&opaque<256,id)
+  const big=PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-icon.png'))
+  assert.equal(big.width,256)
+  // The held model: attachable -> geometry, texture, hold pose and the hand binding.
+  const held=json(zip,'RP/attachables/'+id+'.json')['minecraft:attachable'].description
+  assert.equal(held.identifier,'modelling:'+id)
+  assert.deepEqual(held.materials,{default:'entity_alphatest',enchanted:'entity_alphatest_glint'})
+  assert.deepEqual(held.textures,{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'})
+  assert.deepEqual(held.render_controllers,['controller.render.item_default'])
+  assert.deepEqual(held.scripts.animate,['hold'])
+  const geo=json(zip,'RP/models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
+  assert.equal(held.geometry.default,geo.description.identifier)
+  assert.equal(geo.description.identifier,'geometry.modelling.'+id)
+  const [root,...rest]=geo.bones
+  assert.deepEqual([root.name,root.binding,root.parent],['grip_root','q.item_slot_to_bone_name(c.item_slot)',undefined])
+  const names=new Set([root.name])
+  for(const b of rest){assert(names.has(b.parent),b.name);assert(!b.binding);names.add(b.name)}
+  const clip=json(zip,'RP/animations/'+id+'.animation.json').animations[held.animations.hold]
+  assert.equal(held.animations.hold,'animation.modelling.'+id+'.hold')
+  assert.deepEqual(Object.keys(clip.bones),['grip_root'])
+  for(const track of Object.values(clip.bones.grip_root)){
+   assert.equal(track.length,3)
+   for(const v of track)assert.match(v,/^c\.is_first_person \? -?[\d.]+ : -?[\d.]+$/)
+  }
+  const tex=PNG.sync.read(Buffer.from(zip['RP/textures/entity/'+id+'.png']))
+  assert.deepEqual([geo.description.texture_width,geo.description.texture_height],[tex.width,tex.height])
+  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+  assert.deepEqual(PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64')).data,tex.data)
+  assert.equal(model.outliner[0].bedrock_binding,root.binding)
+  const cubes=rest.flatMap(b=>b.cubes),pixels=new Map()
+  assert(cubes.length>=5)
+  for(const {size:[w,h,d],uv:[u,v]} of cubes){
+   assert(u>=0&&v>=0&&u+2*(w+d)<=tex.width&&v+h+d<=tex.height)
+   const tile=[w,h,d,u,v].join()
+   for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
+    const k=y*tex.width+x
+    if(pixels.has(k))assert.equal(pixels.get(k),tile)
+    pixels.set(k,tile)
+   }
+  }
+  // Hand-held scale: between 4 and 14 units tall before inflation, with the grip inside the reach of the model.
+  const low=Math.min(...cubes.map(c=>c.origin[1])),high=Math.max(...cubes.map(c=>c.origin[1]+c.size[1]))
+  assert(high-low>=4&&high-low<=15.5,id+' height '+(high-low))
+  assert(low<=0&&high>=0,id+' grip outside the model')
+  for(const k of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])assert(fs.existsSync(id+'/previews/'+id+'-'+k+'.png'),k)
+  console.log('PASS',id,'item')
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Starvein Basalt RP",
+    "description": "Void Hollow • Starvein Basalt",
+    "uuid": "c975c26b-5d19-422e-8794-e7378c941d54",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a3fdc14c-ddcf-4ae0-8f13-3c479363a0bd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

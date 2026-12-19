@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {items} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -195,4 +196,74 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+
+const combinedLang = Buffer.from(combined['RP/texts/en_US.lang']).toString()
+function checkHeld(id, zip, hold) {
+ const attachable = json(zip['RP/attachables/' + id + '.json'])['minecraft:attachable'].description
+ assert.equal(attachable.identifier, 'modelling:' + id)
+ assert.deepEqual(attachable.render_controllers, ['controller.render.item_default'])
+ assert.deepEqual(attachable.materials, {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'})
+ assert.equal(attachable.textures.default, 'textures/entity/' + id)
+ assert.equal(attachable.textures.enchanted, 'textures/misc/enchanted_item_glint')
+ assert(zip['RP/' + attachable.textures.default + '.png'], id + ' texture')
+ const geometry = json(zip['RP/models/entity/' + id + '.geo.json'])['minecraft:geometry'][0]
+ assert.equal(attachable.geometry.default, geometry.description.identifier)
+ // One top-level grip bone carries the hand binding; every other bone hangs below it.
+ const [root, ...rest] = geometry.bones
+ assert.equal(root.name, 'grip_root', id)
+ assert.equal(root.binding, 'q.item_slot_to_bone_name(c.item_slot)', id)
+ assert(!root.parent && !root.cubes && rest.length && rest.every(b => b.parent), id + ' grip root')
+ const seen = new Set([root.name])
+ for (const {name, parent} of rest) {
+  assert(!seen.has(name) && seen.has(parent), name)
+  seen.add(name)
+ }
+ const bones = rest
+ const project = json(fs.readFileSync(id + '/' + id + '.bbmodel'))
+ const atlas = PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64'))
+ const texture = PNG.sync.read(Buffer.from(zip['RP/textures/entity/' + id + '.png']))
+ assert.deepEqual([geometry.description.texture_width, geometry.description.texture_height], [texture.width, texture.height])
+ assert(texture.data.equals(atlas.data), id + ' texture matches the project')
+ assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ assert.equal(project.outliner[0].bedrock_binding, root.binding)
+ checkAtlas({bones}, atlas)
+ const {low, high} = bounds(vertices([{...root, cubes: []}, ...bones]))
+ const height = high[1] - low[1]
+ assert(height >= 4 && height <= 18 && high[0] - low[0] <= 16 && high[2] - low[2] <= 16, id + ' is not hand sized')
+ const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+ const clip = clips[attachable.animations.hold]
+ assert(clip && clip.loop === true && attachable.scripts.animate.includes('hold'), id + ' hold pose')
+ assert.deepEqual(Object.keys(clip.bones), ['grip_root'])
+ // Each channel matches the third-person pose, and branches to the first-person pose where they differ.
+ for (const channel of ['position', 'rotation']) clip.bones.grip_root[channel].forEach((value, i) => {
+  const [first, third] = [hold.first[channel][i], hold.third[channel][i]]
+  assert.deepEqual(value, first === third ? first : 'c.is_first_person ? ' + first + ' : ' + third, id + ' ' + channel)
+ })
+ for (const key of ['3d', 'front', 'back', 'left', 'right', 'top', 'bottom', 'texture', 'hold-first', 'hold-third']) {
+  assert(fs.existsSync(id + '/previews/' + id + '-' + key + '.png'), id + ' ' + key + ' preview')
+ }
+}
+for (const {id, title, components, hold} of items) {
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ checkHeld(id, zip, hold)
+ const item = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(item.description.identifier, 'modelling:' + id)
+ assert.deepEqual(item.components, {'minecraft:icon': 'modelling_' + id, 'minecraft:display_name': {value: 'item.modelling:' + id + '.name'}, ...components})
+ for (const pack of [zip, combined]) {
+  const {textures} = json(pack['RP/textures/item_texture.json']).texture_data['modelling_' + id]
+  const icon = PNG.sync.read(Buffer.from(pack['RP/' + textures + '.png']))
+  assert.deepEqual([icon.width, icon.height], [16, 16], id)
+  for (let i = 3; i < icon.data.length; i += 4) assert(icon.data[i] === 0 || icon.data[i] === 255, id + ' icon alpha')
+ }
+ assert(combinedLang.includes('item.modelling:' + id + '.name=' + title), id)
+ const food = components['minecraft:food']
+ if (food) assert(components['minecraft:use_animation'] && components['minecraft:use_modifiers'].use_duration > 0, id)
+ const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-icon.png'))
+ assert.deepEqual([preview.width, preview.height], [256, 256], id)
+ console.log('PASS', id, 'held item')
 }

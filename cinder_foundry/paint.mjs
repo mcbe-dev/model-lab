@@ -194,7 +194,87 @@ const styles = {
   if (x > 1 && x < W - 2 && y > 3 && y < 12) return red[y === 4 ? 2 : 1]
   return rivet(f) ?? metal(iron, 2, f)
  },
- tile: f => f.side === 4 && rim(f) === 0 ? iron[f.y === 15 || f.x === 0 ? 4 : 1] : metal(iron, 2, f)
+ tile: f => f.side === 4 && rim(f) === 0 ? iron[f.y === 15 || f.x === 0 ? 4 : 1] : metal(iron, 2, f),
+ bolted: f => rivet(f) ?? metal(iron, 2, f),
+ // Checker plate: one riveted plate per face, raised lozenges on a 4 px lattice so faces tile.
+ tread(f) {
+  const {x, y, side} = f
+  if (x === 0 || y === 0) return iron[0]
+  if (x === 15 || y === 15) return iron[3]
+  if ((x === 2 || x === 13) && (y === 2 || y === 13)) return steel[4]
+  if ((x === 3 || x === 14) && (y === 2 || y === 13) || (x === 2 || x === 13) && (y === 3 || y === 14)) return iron[0]
+  const cell = (Math.floor(x / 4) + Math.floor(y / 4)) % 2, u = x % 4, v = y % 4
+  const lozenge = cell ? u === v || u === v + 1 : u + v === 3 || u + v === 4
+  const n = noise(x, y, f, side + 3)
+  if (lozenge) return u === 0 || v === 0 ? steel[1] : iron[5]
+  return iron[n > .8 ? 3 : n < .2 ? 1 : 2]
+ },
+ // Rough ashlar in two 8 px courses; every stone carries its own soot stain and ash flecks.
+ ashlar(f) {
+  const {x, y, side} = f
+  const course = y >> 3, xs = (x + course * 5) % 16, cut = course ? 9 : 6
+  const start = xs >= cut ? cut : 0, width = start ? 16 - cut : cut
+  const ly = y & 7, lx = xs - start
+  if (ly === 7 || lx === width - 1) return iron[1]
+  const stone = noise(course * 5 + start, side, f, 7, 1)
+  const soot = noise(x, y, f, side * 5 + course, 2) * .9 + stone * 1.4 - ly * .14
+  let tone = 3 - soot
+  if (ly === 0 || lx === 0) tone += 1
+  if (ly === 6 || lx === width - 2) tone -= .6
+  const fleck = noise(x * 3, y * 5, f, 9, 1)
+  if (fleck > .94) return smoke[3]
+  return pick(slate, Math.max(0, tone))
+ },
+ // Held items. Each one keeps to the creature and block ramps.
+ stamp(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4 || W < 5 || H < 8) return metal(steel, 3, f)
+  const cx = Math.floor(W / 2), top = Math.floor(H / 2) - 2
+  if (y === top && Math.abs(x - cx) <= 1 || x === cx && y > top && y <= top + 3) return steel[1]
+  if (y === top + 1 && Math.abs(x - cx) === 1 || x === cx + 1 && y > top + 1 && y <= top + 4) return steel[5]
+  return metal(steel, 3, f)
+ },
+ ember(f) {
+  const {x, y, side} = f
+  const n = noise(x, y, f, side + 31, 2), m = noise(x, y, f, side + 7, 1)
+  if (n > .84) return pick(lava, 2.5 + m * 3.5)
+  if (n > .76) return lava[m > .5 ? 1 : 0]
+  return iron[Math.round(m * 2.2 + (side === 4 ? 1 : 0))]
+ },
+ enamel(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return rim(f) === 0 ? ivory[3] : pick(wood, 2 + noise(x, y, f, 4, 1) * 1.4 + ((x + y) % 4 === 0 ? 1 : 0))
+  const chip = noise(x, y, f, side + 13, 1)
+  if (side < 4 && chip > .95) return iron[1]
+  if (side < 4 && chip > .9) return ivory[4]
+  if (side === 1 && x === 1 && y === 1 && W > 4 && H > 4) return red[5]
+  return metal(red, 3, f)
+ },
+ // Pale ash with a grain line every other column and darker end grain.
+ ash(f) {
+  const {x, y, side} = f
+  if (side > 3) return pick(ivory, 1 + noise(x, y, f, 9, 1))
+  return pick(ivory, 2 + (x % 2 ? -1 : 0) + (noise(x, y, f, side + 9, 1) > .7 ? 1 : 0))
+ },
+ wrap: f => f.side < 4 && (f.x + f.y) % 3 === 0 ? red[1] : metal(red, 3, f),
+ token(f) {
+  const {x, y, W, H, side} = f
+  if ((side !== 1 && side !== 3) || W < 7 || H < 7) return styles.gold(f)
+  const cx = Math.floor(W / 2)
+  if (x === cx && y === 0) return iron[0]
+  if (side === 3) return rim(f) === 0 ? gold[1] : pick(gold, 1.6 + noise(x, y, f, 3, 1) * 1.2)
+  const digit = ['111', '1.1', '111', '..1', '111'], gx = x - cx + 1, gy = y - 1
+  if (gx >= 0 && gx < 3 && gy >= 0 && gy < 5 && digit[gy][gx] === '1') return gold[5]
+  if (gx >= 1 && gx < 4 && gy >= 1 && gy < 6 && digit[gy - 1][gx - 1] === '1') return gold[0]
+  return rim(f) === 0 ? gold[1] : pick(gold, 1.6 + noise(x, y, f, 3, 1) * 1.2)
+ },
+ coal(f) {
+  const {x, y, side} = f
+  const n = noise(x, y, f, side + 21, 1), m = noise(x, y, f, side + 5, 2)
+  if (side === 4 && n > .95) return lava[m > .5 ? 3 : 2]
+  if (side === 4 && n > .9) return lava[0]
+  return iron[Math.round(m * 2.4 + (n > .7 ? 1 : 0))]
+ }
 }
 
 export function color(paint, face) {

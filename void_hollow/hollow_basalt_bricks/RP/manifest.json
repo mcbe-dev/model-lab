@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hollow Basalt Bricks RP",
+    "description": "Void Hollow • Hollow Basalt Bricks",
+    "uuid": "fb1a7d22-2c04-4c39-8f21-e025f2349b1a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2e308852-2a6b-443a-883b-afb86332121e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -396,6 +396,197 @@ const styles = {
   return seam ? ramps.slate[(x + y) % 4 ? 0 : 1] : shade('slate', 3, {...f, y: y % 8 + 1, H: 99}, {grain: .28})
  }
 }
+// Seamless noise for full-cube blocks: it depends only on the texel position modulo the block.
+function wrapNoise(x, y, seed = 0) {
+ const n = Math.sin(((x % 16) + 16) % 16 * 12.9898 + (((y % 16) + 16) % 16) * 78.233 + seed * 37.719) * 43758.5453
+ return n - Math.floor(n)
+}
+const tone = (name, base, n, spread = .2) => ramps[name][clamp(base + (n > 1 - spread ? 1 : n < spread ? -1 : 0), ramps[name].length - 1)]
+Object.assign(styles, {
+ // Upright canes, four texels each, with staggered nodes so stacked blocks read as one wall.
+ slats(f) {
+  const {x, y, side} = f
+  if (side > 3) {
+   const u = x % 4, v = y % 4, edge = u === 0 || u === 3 || v === 0 || v === 3
+   const corner = (u === 0 || u === 3) && (v === 0 || v === 3)
+   if (corner) return ramps.wood[1]
+   if (edge) return ramps.bamboo[u === 0 || v === 0 ? 5 : 3]
+   return ramps.bamboo[(u + v) % 2 ? 2 : 1]
+  }
+  const column = Math.floor(x / 4) + side * 4, u = x % 4, node = (column * 7 + 3) % 16
+  if (u === 3) return ramps.wood[2 + (wrapNoise(x, Math.floor(y / 3), side) > .7 ? 1 : 0)]
+  if (y === node) return ramps.bamboo[2]
+  if (y === (node + 1) % 16) return ramps.bamboo[u === 2 ? 5 : 6]
+  if (u === 0) return ramps.bamboo[5]
+  return tone('bamboo', u === 2 ? 3 : 4, wrapNoise(x, Math.floor(y / 4) + column, side), .16)
+ },
+ // Rows of barrel tiles: each course ends in a lit lip over a dark shadow line.
+ rooftile(f) {
+  const {x, y, side} = f
+  const column = Math.floor(x / 4), u = x % 4, v = y % 8
+  const n = wrapNoise(column, Math.floor(y / 8), side)
+  if (v === 7) return ramps.ink[u === 0 ? 0 : 1]
+  if (v === 0) return ramps.ink[u === 0 ? 2 : u === 2 ? 5 : 4]
+  if (u === 0) return ramps.ink[1]
+  if (u === 2) return ramps.ink[v < 4 ? 4 : 3 + (n > .6 ? 1 : 0)]
+  return ramps.ink[u === 1 ? 3 : 2 + (v > 4 && n < .3 ? -1 : 0)]
+ },
+ // Shoji lattice in a three by three grid with the house blossom in the middle pane.
+ paper(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1 && side !== 3) return ramps.bamboo[(x + y) % 3 ? 3 : 2]
+  if (x % 4 === 3 && x < W - 1 || y % 4 === 3 && y < H - 1) return ramps.bamboo[(x + y) % 4 ? 2 : 3]
+  if (blossom(x - 4, y - 4, 3, 3, 3) && x > 3 && x < 7 && y > 3 && y < 7) return ramps.scarlet[3]
+  return ramps.linen[(x * 3 + y * 5) % 7 ? 4 : 3]
+ },
+ tin(f) {
+  const {y, H, side} = f
+  if (side === 4) return rim(f) === 0 ? ramps.gold[3] : ramps.scarlet[(f.x + y) % 3 ? 3 : 4]
+  if (side === 5) return ramps.scarlet[(f.x + y) % 3 ? 1 : 0]
+  if (y === 0) return ramps.gold[4]
+  if (y === H - 1) return ramps.gold[2]
+  if (y === 1 && H > 3) return ramps.gold[3]
+  return shade('scarlet', 3, {...f, H: 99}, {grain: .3})
+ },
+ // Pressed tea cakes in paper wrappers with a red maker's print.
+ teacake(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return Math.abs(x + .5 - W / 2) < 1 && Math.abs(y + .5 - H / 2) < 1.5 ? ramps.scarlet[y % 2 ? 3 : 4] : ramps.dough[(x + y) % 3 ? 4 : 3]
+  if (side === 5) return ramps.hide[(x + y) % 3 ? 2 : 1]
+  return ramps.dough[y === 0 ? 4 : (x + side) % 3 ? 3 : 2]
+ },
+ brazier(f) {
+  const {x, y, H, side} = f
+  if (side > 3) return ramps.iron[(x + y) % 3 ? 1 : 2]
+  if (y === 0) return ramps.iron[4]
+  const vent = y >= 2 && y <= H - 3 && (x === 2 || x === 3)
+  if (vent) return ramps.lamp[y === 2 ? 4 : 3]
+  return ramps.iron[y === H - 1 ? 0 : (x * 5 + y * 3 + side) % 7 ? 2 : 3]
+ },
+ coals(f) {
+  const {x, y, side} = f
+  if (side === 5) return ramps.iron[(f.x + f.y) % 3 ? 0 : 1]
+  const n = cluster(x, y, f.W, f.H, side + 11, 1)
+  if (side < 4) return y === 0 && n > .4 ? ramps.lamp[2] : ramps.iron[n > .7 ? 2 : 1]
+  return n > .9 ? ramps.lamp[5] : n > .72 ? ramps.lamp[3] : n > .6 ? ramps.lamp[1] : ramps.iron[n > .3 ? 2 : n > .12 ? 1 : 3]
+ }
+})
+
+// Held items: tea, food, porcelain and the cleaver share the block and creature materials.
+Object.assign(styles, {
+ stem: solid('turtle', 1, {grain: .3}),
+ // Red thread wound around the stems, with one gold strand.
+ thread(f) {
+  const {x, y, side} = f
+  if (side > 3) return ramps.turtle[(x + y) % 2 ? 1 : 2]
+  if ((x + y + side) % 3 === 0) return ramps.scarlet[1]
+  return y === 1 && x % 2 ? ramps.gold[3] : ramps.scarlet[(x + side) % 2 ? 4 : 3]
+ },
+ // A leaf blade with a pale midrib, a lit left half, slanted veins and darker margins near the stem.
+ tealeaf(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1 && side !== 3) return ramps.turtle[y < 2 ? 3 : (x + y) % 3 ? 2 : 1]
+  const mid = W >> 1, left = side === 1 ? x < mid : x > mid, back = side === 3 ? 1 : 0
+  if (y === 0 && x !== mid) return ramps.turtle[2 - back]
+  if (x === mid) return ramps.turtle[(y < 2 ? 5 : 4) - back]
+  if (y >= H - 2 && (x === 0 || x === W - 1)) return ramps.turtle[1]
+  const vein = (y + Math.abs(x - mid)) % 3 === 0
+  return ramps.turtle[(left ? 3 : 2) + (vein ? 1 : 0) - back]
+ },
+ // Square of steamer paper with the bamboo weave pressed into it.
+ liner(f) {
+  const {x, y, side} = f
+  if (side < 4) return ramps.dough[(x + side) % 3 ? 2 : 1]
+  if (rim(f) === 0) return ramps.dough[(x + y) % 2 ? 2 : 3]
+  return ramps.dough[(Math.floor(x / 2) + Math.floor(y / 2)) % 2 ? 4 : 3]
+ },
+ // Round props are stepped slabs (see items.mjs). A slab marked 'o' is the outermost column,
+ // so its whole top belongs to the outline; the other slabs meet the outline at their two ends.
+ // Bun dough with soft folds running up the side.
+ bunside(f, outer) {
+  const {x, y, H, side} = f
+  if (side === 5) return ramps.dough[(x + y) % 3 ? 2 : 1]
+  if (side === 4) return outer || Math.min(y, H - 1 - y) === 0 ? ramps.dough[4] : ramps.dough[(x + y) % 4 ? 5 : 4]
+  if (y === H - 1 && H > 1) return ramps.dough[3]
+  return x % 3 === 2 ? ramps.dough[4] : shade('dough', 5, {...f, H: 99}, {grain: .16})
+ },
+ // Pinched crown with radial pleats and the red pork dot.
+ crown(f, outer) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return ramps.dough[side === 5 ? 2 + (x + y) % 2 : 4 + (x % 2)]
+  if (outer) return ramps.dough[y % 2 ? 3 : 5]
+  const X = x + .5 - W / 2, Y = y + .5 - H / 2
+  if (Math.abs(X) < 1 && Math.abs(Y) < 1) return ramps.scarlet[(x + y) % 2 ? 3 : 4]
+  return ramps.dough[(Math.floor((Math.atan2(Y, X) + Math.PI) / (Math.PI / 4)) % 2) ? 5 : 3]
+ },
+ saucer(f, outer) {
+  const {x, y, H, side} = f
+  if (side === 4) return outer || Math.min(y, H - 1 - y) === 0 ? ramps.linen[3] : ramps.linen[(x + y) % 3 ? 5 : 4]
+  if (side === 5) return ramps.linen[(x + y) % 3 ? 2 : 1]
+  return ramps.jade[x % 3 ? 3 : 4]
+ },
+ // Porcelain cup with a jade band; the lip holds green tea with one floating leaf.
+ teacup(f, outer) {
+  const {x, y, W, H, side} = f
+  if (side === 4) {
+   if (outer || Math.min(y, H - 1 - y) === 0) return ramps.linen[5]
+   if (x === W >> 1 && y === H >> 1) return ramps.turtle[5]
+   return ramps.jade[Math.min(y, H - 1 - y) === 1 ? 2 : (x + y) % 3 ? 3 : 4]
+  }
+  if (side === 5) return ramps.linen[(x + y) % 3 ? 2 : 1]
+  if (H === 1) return ramps.linen[x % 2 ? 5 : 4]
+  if (y === 1) return ramps.jade[3 + x % 2]
+  if (y === 2 && x % 3 === 1) return ramps.jade[2]
+  return shade('linen', y === H - 1 ? 3 : 4, {...f, H: 99}, {grain: .16})
+ },
+ pommel(f) {
+  const {x, y, side} = f
+  if (side === 5 || side === 4) return rim(f) === 0 ? ramps.gold[2] : ramps.scarlet[(x + y) % 2 ? 3 : 2]
+  return ramps.scarlet[x % 2 ? 3 : 4]
+ },
+ // Bamboo handle with two nodes and a red cord wrap near the blade.
+ handle(f) {
+  const {x, y, side} = f
+  if (side > 3) return ramps.bamboo[(x + y) % 2 ? 3 : 4]
+  if (y === 0) return ramps.scarlet[(x + side) % 2 ? 3 : 1]
+  if (y === 2) return ramps.bamboo[2]
+  if (y === 3) return ramps.bamboo[6 - x % 2]
+  return ramps.bamboo[x === 1 ? 5 : 4 - (y + side) % 2]
+ },
+ ferrule: f => f.side < 4 && f.y === 0 ? ramps.gold[4] : ramps.gold[f.side > 3 ? 2 + (f.x + f.y) % 2 : 3 - f.x % 2],
+ // Forged steel: dark spine, a bright bevel above the edge, a hanging hole and the red maker's stamp.
+ blade(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 || side === 3) return ramps.iron[3 + (y % 2)]
+  if (side > 3) return ramps.iron[side === 4 ? 4 : 3]
+  const back = side === 0 ? W - 1 - x : x
+  if (back === W - 1) return ramps.iron[y % 3 ? 4 : 3]
+  if (back === W - 3 && (y === 1 || y === 2)) return ramps.iron[0]
+  if (back === 2 && y === H - 3) return ramps.scarlet[3]
+  if (y === 0) return ramps.linen[1]
+  if (back < 2) return ramps.linen[back ? 1 : 2]
+  const n = cluster(x, y, W, H, side, 2)
+  return n > .82 ? ramps.linen[1] : n < .14 ? ramps.iron[4] : ramps.linen[0]
+ },
+ edge: f => f.side > 3 ? ramps.linen[2] : ramps.linen[f.y === 0 ? 5 : (f.y + f.x) % 3 ? 3 : 4],
+ // Jade disc: lit rim, two tones of glaze and pale clouds in the stone.
+ jadedisc(f) {
+  const {x, y, side} = f
+  if (side !== 1 && side !== 3) return ramps.jade[(x + y) % 2 ? 2 : 3]
+  if (y === 0) return ramps.jade[5]
+  const n = cluster(x, y, f.W, f.H, side, 2)
+  return ramps.jade[n > .8 ? 5 : n < .2 ? 2 : side === 1 ? 4 : 3]
+ },
+ boss(f) {
+  const {x, y, side} = f
+  if (side === 1 || side === 3) return x === 1 || y === 1 ? ramps.gold[x === 1 && y === 1 ? 5 : 4] : ramps.gold[2]
+  return ramps.gold[(x + y) % 2 ? 2 : 3]
+ },
+ cord: f => ramps.scarlet[(f.x + f.y + f.side) % 2 ? 3 : 4],
+ knot: f => f.side === 1 || f.side === 3 ? ramps.scarlet[f.x === f.y ? 5 : (f.x + f.y) % 2 ? 2 : 3] : ramps.scarlet[2],
+ tassel: f => f.side > 3 ? ramps.scarlet[2] : f.y === f.H - 1 && f.x % 2 ? ramps.scarlet[1] : ramps.scarlet[(f.x + f.side) % 2 ? 3 : 4]
+})
+
 function frame(f, name) {
  const {x, y, W, H, side} = f
  if (side > 3) return planks(f)
@@ -417,7 +608,7 @@ export function color(paint, face) {
  const [style, option] = paint.split(':')
  if (style === 'frame') return frame(face, option)
  if (style === 'dumpling') return dumpling(face, Number(option))
- return styles[style](face)
+ return styles[style](face, option)
 }
 
 function pack(tiles, width) {

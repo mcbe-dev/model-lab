@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "glaze_shard",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_glaze_shard": {
+      "textures": "textures/items/glaze_shard"
+    }
+  }
+}

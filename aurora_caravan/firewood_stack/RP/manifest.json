@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Firewood Stack RP",
+    "description": "Aurora Caravan: Firewood Stack",
+    "uuid": "10760995-33ec-408e-8ca7-c39c586fd3f6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3a7f9ce5-31e5-4450-8519-6afb97029dec",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

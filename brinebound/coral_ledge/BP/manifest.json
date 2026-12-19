@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coral Ledge BP",
+    "description": "Brinebound • Coral Ledge",
+    "uuid": "d2955a77-6e62-47c5-802e-657f80ad4bba",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9a458c85-13ee-4937-8016-32e908ef9ebe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2d199ba1-4a3a-43c6-8195-03ed8a387cc2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

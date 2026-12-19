@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gloom Nectar BP",
+    "description": "Void Hollow • Gloom Nectar",
+    "uuid": "32ebce0f-da90-4d57-8e2c-32cdd2848743",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "730f57fb-3c51-4b62-8e38-4deae5e59523",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cebdae28-0531-436f-893b-11fe28ac7d8d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

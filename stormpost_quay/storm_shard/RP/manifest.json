@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Storm Shard RP",
+    "description": "Stormpost Quay • Storm Shard",
+    "uuid": "b19a5388-8039-4c89-80bc-1564af4da4a4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4c400d1e-92cb-4f26-845e-13d2c2c72cb2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

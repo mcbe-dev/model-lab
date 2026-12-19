@@ -11,6 +11,8 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
+import {blocks} from './blocks.mjs'
+import {items} from './items.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
@@ -116,7 +118,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     const v=normal?turn(point):turn(sub(point,pivot).map((v,i)=>v*stretch[i])).map((n,i)=>n+pivot[i]+position[i])
     return parent?transforms[parent](v,normal):v
    }
-   for(const cube of cubes){
+   for(const cube of cubes??[]){
    const [W,H,D]=cube.size,[u,v]=cube.uv
    const local=cube.rotation?.map((v,i)=>v*(i===1?1:-1)*PI/180)
    function orient([x,y,z]){
@@ -215,8 +217,8 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
  return c.im
 }
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
-const reelsOnly=process.argv.includes('--reels-only')
-for(const p of products){
+const reelsOnly=process.argv.includes('--reels-only'),itemOnly=process.argv.includes('--items'),blockOnly=itemOnly||process.argv.includes('--blocks')
+for(const p of blockOnly?[]:products){
  const {yaw,pitch}=p
  if(process.argv.includes('--watch')&&products.indexOf(p)<6)continue
  if(process.argv.includes('--combat')&&!p.fx)continue
@@ -245,7 +247,7 @@ function animateGif(file,count,get){
  }
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
-if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(const p of products){
+if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(const p of products){
  if(process.argv.includes('--watch')&&products.indexOf(p)<6)continue
  if(process.argv.includes('--combat')&&!p.fx)continue
  if(process.argv.includes('--fire')&&!p.fire)continue
@@ -292,7 +294,7 @@ if(!process.argv.includes('--scene')&&!process.argv.includes('--still'))for(cons
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)
 }
-if(!reelsOnly&&!process.argv.includes('--scene')){
+if(!reelsOnly&&!blockOnly&&!process.argv.includes('--scene')){
  const p=products.find(p=>p.fire)
  for(const [i,tex] of p.fire.entries())animateGif(p.out+(i?'ember':'wick'),24,t=>{
   const frame=new PNG({width:24,height:24})
@@ -300,7 +302,60 @@ if(!reelsOnly&&!process.argv.includes('--scene')){
   return enlarge(frame,10)
  })
 }
-if(!reelsOnly&&wanted('scene')){
+// Blocks have no clips: stills, directional views, the enlarged atlas and an icon.
+if(!reelsOnly&&!itemOnly&&!process.argv.includes('--scene'))for(const p of blocks){
+ if(!wanted('stills',p.id))continue
+ const dir=p.id+'/'
+ Object.assign(p,{dir,out:dir+'previews/'+p.id+'-',clips:{},
+  bones:read(dir+'RP/models/blocks/'+p.id+'.geo.json')['minecraft:geometry'][0].bones,
+  tex:png(dir+'RP/textures/blocks/'+p.id+'.png')})
+ fs.mkdirSync(dir+'previews',{recursive:true})
+ for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
+ save(p.out+'3d',render(p,720,p.yaw,p.pitch))
+ save(p.out+'texture',enlarge(p.tex,p.tex.width>64?4:6))
+ const icon=render({...p,span:p.span*.86},32,p.yaw,p.pitch,'',0,'icon')
+ save(dir+p.id,icon)
+ save(p.out+'icon',enlarge(icon,10))
+}
+// Items: the held model at rest, six views, the texture and both hold poses.
+// Hold previews turn the model about the grip like grip_root does and keep it
+// centered, before the player arm transform.
+if(!reelsOnly&&!process.argv.includes('--scene')&&!(blockOnly&&!itemOnly))for(const p of items){
+ if(!wanted('stills',p.id))continue
+ const dir=p.id+'/'
+ Object.assign(p,{dir,out:dir+'previews/'+p.id+'-',clips:{},
+  bones:read(dir+'RP/models/entity/'+p.id+'.geo.json')['minecraft:geometry'][0].bones,
+  tex:png(dir+'RP/textures/entity/'+p.id+'.png')})
+ fs.mkdirSync(dir+'previews',{recursive:true})
+ for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
+ save(p.out+'3d',render(p,720,p.yaw,p.pitch))
+ save(p.out+'texture',enlarge(p.tex,8))
+ const hold=read(dir+'RP/animations/'+p.id+'.animation.json').animations['animation.modelling.'+p.id+'.hold'].bones.grip_root
+ for(const first of [true,false]){
+  const rotation=hold.rotation.map(v=>Number(v.split('?')[1].split(':')[first?0:1]))
+  const [a,b,c]=radians(rotation)
+  const turn=([x,y,z])=>{
+   ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
+   ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
+   return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
+  }
+  // Center the turned model in the frame and mark the fist at the grip.
+  const corners=p.bones.flatMap(b=>b.cubes??[]).flatMap(({origin,size})=>[0,1,2,3,4,5,6,7].map(n=>turn(origin.map((o,k)=>o+(n>>k&1)*size[k]))))
+  const mid=[0,1,2].map(k=>(Math.min(...corners.map(q=>q[k]))+Math.max(...corners.map(q=>q[k])))/2)
+  const still={grip_root:{position:[0,0,0],rotation,scale:[1,1,1]},prop:{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}}
+  const view={...p,reelPose:still,center:0}
+  const cam=camera(480,480,first?.2:p.yaw,first?.12:p.pitch,p.span*1.15,0)
+  cam.place(view,'',0,mid.map(v=>-v))
+  // A ring marks the grip point, where the fist closes.
+  const [gx,gy]=cam.project([0,0,0].map((v,k)=>v-mid[k]))
+  for(let t=0;t<64;t++){
+   const x=Math.round(gx+9*cos(t*PI/32)),y=Math.round(gy+9*sin(t*PI/32))
+   for(const [dx,dy] of [[0,0],[1,0],[0,1],[1,1]])if(x+dx>=0&&y+dy>=0&&x+dx<480&&y+dy<480)cam.im.data.writeUInt32BE(0xf36b4aff,4*((y+dy)*480+x+dx))
+  }
+  save(p.out+'hold-'+(first?'first':'third'),cam.im)
+ }
+}
+if(!reelsOnly&&!blockOnly&&wanted('scene')){
  const c=camera(1800,1170,0,.28,264,45)
  const cubes=[],hall={bones:[{name:'hall',pivot:[0,0,0],cubes}],clips:{}}
  function stone(paint,x,y,z,w,h,d,angle=0){

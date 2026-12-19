@@ -11,17 +11,24 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
+import {blocks,paintBlock} from './blocks.mjs'
+import {items,itemFiles,icon} from './items.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='meridian_vault'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
 const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='meridian_vault'?[1,2,1]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
+ const fresh=[...blocks,...items].some(p=>p.id===id)
+ const version=id==='meridian_vault'?[1,4,0]:items.some(p=>p.id===id)?[1,1,0]:fresh?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+  else lang.push((p.draw?'item.':'tile.')+ns+'.name='+p.title)
  }
+ const tiles=entries.filter(p=>!p.mob&&!p.draw),icons=entries.filter(p=>p.draw)
+ if(tiles.length)files['RP/textures/terrain_texture.json']={resource_pack_name:id,texture_name:'atlas.terrain',padding:8,num_mip_levels:4,texture_data:Object.fromEntries(tiles.map(p=>['modelling_'+p.id,{textures:'textures/blocks/'+p.id}]))}
+ if(icons.length)files['RP/textures/item_texture.json']={resource_pack_name:id,texture_name:'atlas.items',texture_data:Object.fromEntries(icons.map(p=>['modelling_'+p.id,{textures:'textures/items/'+p.id}]))}
  for(const side of ['BP','RP']){
   const rp=side==='RP'
   files[side+'/manifest.json']={format_version:2,header:{name:title+' '+side,description:'Meridian Vault • '+title,uuid:uuid(id+side),version,min_engine_version:[1,21,90]},modules:[{type:rp?'resources':'data',uuid:uuid(id+side+'module'),version}],...rp?{}:{dependencies:[{uuid:uuid(id+'RP'),version}]}}
@@ -115,4 +122,82 @@ for(const p of products){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-bundle('meridian_vault','Meridian Vault',all,products)
+// Blocks: one bone, Box UV islands and a terrain atlas entry each.
+for(const p of blocks){
+ const {id,title,bones,light,solid,pick,category}=p,files={}
+ separateFaces(id,bones,{block:true})
+ const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[]
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,children=[]
+  outliner.push({name:bone.name,origin:[-x,y,z],uuid:uuid(id+bone.name),children})
+  for(const cube of bone.cubes){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube,key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint.replace(/\W/g,'_')+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin:[-x,y,z],box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ files['RP/models/blocks/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description:{identifier:'geometry.modelling.'+id,texture_width:width,texture_height:height},bones}]}
+ files['RP/textures/blocks/'+id+'.png']=png
+ files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{
+  description:{identifier:'modelling:'+id,menu_category:{category}},
+  components:{
+   'minecraft:geometry':'geometry.modelling.'+id,
+   'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
+   'minecraft:light_emission':light,'minecraft:light_dampening':solid.size.every(n=>n===16)?15:0,
+   'minecraft:selection_box':pick??solid,'minecraft:collision_box':solid,
+   'minecraft:destructible_by_mining':{seconds_to_destroy:1.5}
+  }
+ }}
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,2,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+// Items: a held model bound to the hand, a hold pose, a 16 px icon and an item atlas entry.
+for(const p of items){
+ const {id,title,bones}=p,files={}
+ separateFaces(id,bones.filter(b=>b.cubes))
+ const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[],groups=new Map()
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,children=[]
+  const group={name:bone.name,origin:[-x,y,z],uuid:uuid(id+bone.name),children,...bone.binding?{bedrock_binding:bone.binding}:{}}
+  groups.set(bone.name,group)
+  if(bone.parent)groups.get(bone.parent).children.push(group)
+  else outliner.push(group)
+  for(const cube of bone.cubes??[]){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube,key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint.replace(/\W/g,'_')+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin:[-x,y,z],box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ // Visible bounds cover every corner around the hand, rounded up to whole blocks.
+ const ys=bones.flatMap(b=>b.cubes??[]).flatMap(c=>[c.origin[1],c.origin[1]+c.size[1]])
+ const low=Math.min(...ys),high=Math.max(...ys)
+ const description={identifier:'geometry.modelling.'+id,texture_width:width,texture_height:height,visible_bounds_width:2,visible_bounds_height:Math.ceil((high-low)/16+1),visible_bounds_offset:[0,+((low+high)/32).toFixed(2),0]}
+ files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
+ files['RP/textures/entity/'+id+'.png']=png
+ itemFiles(p,files)
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,description.visible_bounds_height,description.visible_bounds_offset[1]],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
+ const small=icon(p),big=new PNG({width:256,height:256})
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+  const c=small.data.readUInt32BE(4*((y>>4)*16+(x>>4)))
+  big.data.writeUInt32BE(c&255?c:((x>>4^y>>4)&1?0x172431ff:0x1e303aff),4*(y*256+x))
+ }
+ write(id+'/previews/'+id+'-icon.png',PNG.sync.write(big))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+bundle('meridian_vault','Meridian Vault',all,[...products,...blocks,...items])

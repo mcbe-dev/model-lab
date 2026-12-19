@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hollow Basalt Bricks BP",
+    "description": "Void Hollow • Hollow Basalt Bricks",
+    "uuid": "14f38bd3-d0d4-43cf-8caa-3c3217dd70e8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0dd5f45b-7a1e-4b76-8bc8-a639b3d64c49",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "fb1a7d22-2c04-4c39-8f21-e025f2349b1a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

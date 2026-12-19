@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Duskmoss Soil RP",
+    "description": "Void Hollow • Duskmoss Soil",
+    "uuid": "cc090231-41da-43df-896a-c2524fd46e17",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5b30ca01-276c-4077-8b05-3e1233375160",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

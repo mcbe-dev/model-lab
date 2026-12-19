@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Leaves RP",
+    "description": "Bamboo Teahouse • Tea Leaves",
+    "uuid": "eb32e1cd-d42d-48c9-8387-216b4d8a2868",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "350f08e0-8615-410e-8acf-a9f0602a9a6c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

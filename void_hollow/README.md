@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.8.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses and three blocks · [Repository](../README.md)
+**[Download Void Hollow 1.9.0](void_hollow.mcaddon)** · Nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -34,8 +34,26 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 | [Rift Cluster](rift_cluster/) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) |
 | [Duskcap](duskcap/) | ![Duskcap](duskcap/previews/duskcap-3d.png) | ![Duskcap](duskcap/previews/duskcap-3d.png) |
 | [Eye Reliquary](eye_reliquary/) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) |
+| [Hollow Basalt Bricks](hollow_basalt_bricks/) | ![Hollow Basalt Bricks](hollow_basalt_bricks/previews/hollow_basalt_bricks-3d.png) | ![Hollow Basalt Bricks](hollow_basalt_bricks/previews/hollow_basalt_bricks-3d.png) |
+| [Starvein Basalt](starvein_basalt/) | ![Starvein Basalt](starvein_basalt/previews/starvein_basalt-3d.png) | ![Starvein Basalt](starvein_basalt/previews/starvein_basalt-3d.png) |
+| [Duskmoss Soil](duskmoss_soil/) | ![Duskmoss Soil](duskmoss_soil/previews/duskmoss_soil-3d.png) | ![Duskmoss Soil](duskmoss_soil/previews/duskmoss_soil-3d.png) |
+| [Crystal Lantern](crystal_lantern/) | ![Crystal Lantern](crystal_lantern/previews/crystal_lantern-3d.png) | ![Crystal Lantern](crystal_lantern/previews/crystal_lantern-3d.png) |
+| [Basalt Planter](basalt_planter/) | ![Basalt Planter](basalt_planter/previews/basalt_planter-3d.png) | ![Basalt Planter](basalt_planter/previews/basalt_planter-3d.png) |
+| [Star Shard](star_shard/) | ![Star Shard](star_shard/previews/star_shard-3d.png) | ![Star Shard](star_shard/previews/star_shard-3d.png) |
+| [Owlet Feather](owlet_feather/) | ![Owlet Feather](owlet_feather/previews/owlet_feather-3d.png) | ![Owlet Feather](owlet_feather/previews/owlet_feather-3d.png) |
+| [Duskcap Skewer](duskcap_skewer/) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-3d.png) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-3d.png) |
+| [Gloom Nectar](gloom_nectar/) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-3d.png) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-3d.png) |
+| [Crystal Tuning Fork](crystal_tuning_fork/) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-3d.png) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-3d.png) |
 
-Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.
+Open a name for its story, editable model, individual clips and test commands. Blocks and items show the same still in both columns. The island and its lighting belong to the concept scene.
+
+## Building the Hollow
+
+Hollow Basalt Bricks, Starvein Basalt and Duskmoss Soil are full building blocks whose faces tile seamlessly. Crystal Lantern and Basalt Planter dress paths and terraces. All five use the same basalt, violet crystal and ivory ramps as the creatures.
+
+## Held items
+
+The five items keep 16×16 inventory icons and vanilla components. In the hand each one shows a modeled prop through an attachable: Star Shard, Owlet Feather, Duskcap Skewer, Gloom Nectar and Crystal Tuning Fork.
 
 ## Set up a test world
 
@@ -62,16 +80,26 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /give @s modelling:rift_cluster
 /give @s modelling:duskcap
 /give @s modelling:eye_reliquary
+/give @s modelling:hollow_basalt_bricks
+/give @s modelling:starvein_basalt
+/give @s modelling:duskmoss_soil
+/give @s modelling:crystal_lantern
+/give @s modelling:basalt_planter
+/give @s modelling:star_shard
+/give @s modelling:owlet_feather
+/give @s modelling:duskcap_skewer
+/give @s modelling:gloom_nectar
+/give @s modelling:crystal_tuning_fork
 ```
 
 Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.
 
-The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
+The story describes the garden. The add-on provides summonable animation studies, placeable blocks and held items. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
 
 ## Rebuild and verification
 
 [Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.
 
-Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all sixteen product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
+Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all twenty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 
 The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.

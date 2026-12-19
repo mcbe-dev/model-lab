@@ -1,0 +1,11 @@
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.duskcap_skewer","texture_width":64,"texture_height":64,"visible_bounds_width":2,"visible_bounds_height":2,"visible_bounds_offset":[0,0.5,0]},"bones":[{"name":"grip_root","pivot":[0,1.5,0],"binding":"q.item_slot_to_bone_name(c.item_slot)"},
+{"name":"body","parent":"grip_root","pivot":[0,1.5,0],"cubes":[{"origin":[-0.5,0,-0.5],"size":[1,15,1],"uv":[0,0]},
+{"origin":[-1,0,-1],"size":[2,3,2],"inflate":0.24,"uv":[24,0]},
+{"origin":[-1.5,3,-1.5],"size":[3,1,3],"uv":[32,0]},
+{"origin":[-1.5,4.5,-1.5],"size":[3,1,3],"rotation":[0,15,0],"pivot":[0,5,0],"uv":[44,0]},
+{"origin":[-2.5,5.5,-2.5],"size":[5,2,5],"rotation":[0,15,0],"pivot":[0,6.5,0],"uv":[4,0]},
+{"origin":[-1.5,8,-1.5],"size":[3,1,3],"rotation":[0,-20,0],"pivot":[0,8.5,0],"uv":[44,0]},
+{"origin":[-2.5,9,-2.5],"size":[5,2,5],"rotation":[0,-20,0],"pivot":[0,10,0],"uv":[4,0]},
+{"origin":[-1.5,11.5,-1.5],"size":[3,1,3],"rotation":[0,30,0],"pivot":[0,12,0],"uv":[44,0]},
+{"origin":[-2.5,12.5,-2.5],"size":[5,2,5],"rotation":[0,30,0],"pivot":[0,13.5,0],"uv":[4,0]},
+{"origin":[-0.5,15,-0.5],"size":[1,1,1],"uv":[56,0]}]}]}]}

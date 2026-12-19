@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","animations":{"animation.modelling.storm_shard.hold":{"loop":true,"bones":{"grip_root":{"position":[0,"c.is_first_person ? -1.43 : -2.48","c.is_first_person ? 2.06 : 1.9"],"rotation":["c.is_first_person ? 80 : 60",0,0]}}}}}

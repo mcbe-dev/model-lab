@@ -336,6 +336,148 @@ const styles = {
   const shine = (x + y) % 7
   return tone('lens', shine < 2 ? 3 : 2 - (y > 3 ? 1 : 0) - (edge === 1 && y === 1 ? 1 : 0))
  },
+ brick(f) {
+  const {x, y, side} = f, row = Math.floor(y / 4), along = (x + (row % 2) * 4) % 8, brick = Math.floor((x + (row % 2) * 4) / 8)
+  if (y % 4 === 3 || along === 7) return tone('snow', noise(x, y, side + 3) > .7 ? 1 : 0)
+  const shade = noise(brick, row, side) > .6 ? 1 : 0
+  return tone('snow', 2 + shade + (y % 4 === 0 || along === 0 ? 1 : 0) - (y % 4 === 2 && along > 3 ? 1 : 0) - (noise(x, y, side + 9) > .88 ? 1 : 0))
+ },
+ sled(f) {
+  const {x, y, side} = f, row = Math.floor(y / 4), across = y % 4, joint = (row * 7 + 3 + side * 5) % 16
+  if (across === 3) return tone('wood', 1)
+  if (x === joint) return tone('wood', 1)
+  if (across === 1 && (x === (joint + 1) % 16 || x === (joint + 15) % 16)) return tone('strap', 4)
+  const grain = noise(Math.floor(x / 3), y, row + side * 4)
+  return tone('wood', 3 + (across === 0 ? 1 : 0) - (grain < .3 ? 1 : 0) - (across === 2 && grain < .6 ? 1 : 0))
+ },
+ log(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 || side === 3) {
+   const corner = (x === 0 || x === W - 1) && (y === 0 || y === H - 1)
+   if (corner) return tone('wood', 1)
+   if (border(f) === 0) return tone('ruff', 2 - (noise(x, y, 4) > .6 ? 1 : 0))
+   return tone('ruff', x === 1 && y === 1 ? 2 : 3 + (x + y) % 2)
+  }
+  const [across, along] = side > 3 ? [x, y] : [y, x]
+  const n = noise(across, Math.floor(along / 3), side + 6)
+  if (noise(along, across, 13) > .93) return tone('fur', 4)
+  return tone('wood', 2 + (n > .65 ? 1 : n < .25 ? -1 : 0) + (side === 4 ? 1 : 0) - (side === 5 || side < 4 && across === H - 1 ? 1 : 0))
+ },
+ map(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return tone('fur', 3 + (x % 3 ? 1 : 0))
+  if (border(f) === 0) return tone('fur', 3)
+  const coast = Math.round(4 + Math.sin(x * .9) * 1.2 + (x > 7 ? 1 : 0))
+  if (y === coast) return tone('glacier', 1)
+  if (y < coast) return tone('ice', 3 + ((x + y) % 4 === 0 ? 1 : 0))
+  const route = Math.round(H - 3 - (x - 2) * .55)
+  if (x > 1 && x < W - 2 && y === route && x % 2 === 0) return tone('cloth', 3)
+  if ((x === 2 || x === 3) && (y === H - 3 || y === H - 4) && (x + y) % 2 === 1) return tone('cloth', 1)
+  return tone('fur', 5 + (noise(x, y, 3) > .7 ? 1 : 0) - (noise(x, y, 8) > .9 ? 1 : 0))
+ },
+ chart(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 || side === 3) return tone('fur', border(f) ? 2 : 4)
+  const across = side > 3 ? x : y
+  if ((side > 3 ? y : x) % 5 === 2) return tone('cloth', 2)
+  return tone('fur', 5 - (across === (side > 3 ? W : H) - 1 ? 2 : 0) + (side === 4 ? 1 : 0))
+ },
+ compass(f) {
+  const {x, y, W, side} = f
+  if (side !== 4 || border(f) === 0) return tone('brass', side === 4 || y === 0 ? 3 : 1)
+  return x === 1 && y === 1 ? tone('cloth', 3) : tone('lens', 2)
+ },
+ grate(f) {
+  if (f.side === 1 && f.x % 2 === 1 && f.y > 0) return tone('strap', 2 + (f.y === 1 ? 1 : 0))
+  if (f.side === 1) return tone('lamp', f.y === 0 ? 2 : 4 - Math.floor(f.y / 2))
+  return tone('strap', 2 + (f.x + f.y) % 2)
+ },
+ pot(f) {
+  const {x, y, side} = f
+  if (side === 4) return border(f) === 0 ? tone('brass', 3) : tone('snow', 3 + (noise(x, y, 2) > .6 ? 1 : 0) - (border(f) === 1 && noise(x, y, 5) > .5 ? 1 : 0))
+  return styles.brass(f)
+ },
+ stove(f) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (edge === 1 && Math.min(W, H) > 6 && (x === 1 || x === W - 2 ? y : x) % 4 === 1) return tone('brass', side === 5 ? 1 : 3)
+  if (edge === 0) return tone('strap', side === 4 || y === 0 ? 4 : 2)
+  const n = cluster(f, 2)
+  return tone('strap', 1 + (side === 4 ? 1 : 0) + (n > .75 ? 1 : n < .2 ? -1 : 0) - (side < 4 && y > H - 3 ? 1 : 0))
+ },
+ // Held items
+ shard(f, part) {
+  const {x, y, W, H, side} = f
+  if (part === 'tip' || side === 4) return tone('glow', 3 + (x + y) % 2)
+  if (side === 5) return tone('ice', 1)
+  const rise = 1 - (y + .5) / H, band = Math.abs(y - H * .4 - noise(x, side, 2) * 2) < 1
+  if (band) return tone('glow', 2 + (x === 0 ? 1 : 0))
+  return rise > .55 ? tone('glow', 1 + (x === 0 ? 2 : 0) + (noise(x, y, side) > .7 ? 1 : 0)) : tone('ice', 2 + (x === 0 ? 2 : 0) + (rise > .3 ? 1 : 0) - (x === W - 1 && W > 1 ? 1 : 0))
+ },
+ wool(f, seed) {
+  const {x, y, W, H, side} = f
+  if (side < 4 && (x + Number(seed)) % 3 === 0 && y > 0 && y < H - 1) return tone('fur', 3 - (noise(x, y) > .7 ? 1 : 0))
+  return strands('fur', 5, Number(seed) * 7 + 3)(f)
+ },
+ yarn: f => tone('fur', 4 + (f.x + f.y) % 2),
+ enamel(f, part) {
+  const {x, y, W, H, side} = f
+  if (part === 'arm') return tone('cloth', 3 + (side === 4 ? 1 : 0) - (side === 5 ? 1 : 0) + (noise(x, y, side) > .75 ? 1 : 0))
+  if (side > 3) return tone('strap', 2 + (x + y) % 2)
+  if (y === H - 1) return tone('strap', 2)
+  if (side < 3 && snowflake(W, H - 1, 0)(x, y)) return tone('fur', y < H / 2 ? 6 : 5)
+  if (noise(x, y, side + 4) > .93) return tone('fur', 5)
+  return tone('cloth', 3 + (x === 0 ? 1 : 0) - (x === W - 1 ? 1 : 0) + (y === 0 ? 1 : 0))
+ },
+ rim: f => tone('strap', 2 + (f.side === 4 ? 1 : 0) + (noise(f.x, f.y, f.side) > .6 ? 1 : 0) - (f.side === 5 ? 1 : 0)),
+ cocoa(f) {
+  const {x, y, side} = f
+  if (side !== 4) return tone('wood', 1 + (x + y) % 2)
+  const swirl = Math.abs(Math.hypot(x - 1.5, y - 2) - 2) < .6
+  return tone('wood', swirl ? 4 : 2 + (noise(x, y, 3) > .6 ? 1 : 0))
+ },
+ mallow: f => tone('fur', 6 - (f.side === 5 ? 2 : 0) - (f.side < 4 && f.y === f.H - 1 ? 1 : 0) - (noise(f.x, f.y, f.side) > .7 ? 1 : 0)),
+ case(f, part) {
+  const {x, y, side} = f
+  if (part === 'rib') return tone('brass', 1 + (x + y) % 2)
+  if (side < 4 && x % 3 === 1) return tone('brass', 1)
+  return styles.brass(f)
+ },
+ bezel: f => tone('brass', 3 + (f.side === 4 && (f.x + f.y) % 4 === 0 ? 1 : 0) - (f.side === 5 ? 2 : 0) - (f.side < 4 ? 1 : 0)),
+ dial(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4) return tone('brass', 1 + (x + y) % 2)
+  const cx = x + .5 - W / 2, cy = y + .5 - H / 2
+  if ((Math.abs(cx) < .6 || Math.abs(cy) < .6) && Math.max(Math.abs(cx), Math.abs(cy)) > 1.6) return tone('strap', 3)
+  return tone('lens', 2 - (Math.hypot(cx, cy) > 2.3 ? 1 : 0) + ((x + 2 * y) % 5 === 0 ? 1 : 0))
+ },
+ needle(f) {
+  const {y, H, side} = f
+  if (side === 4 || side === 5) return tone('cloth', y < H / 2 ? 3 + (y === 0 ? 1 : 0) : 0)
+  return tone('strap', 2 + (f.x + y) % 2)
+ },
+ lid(f) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (side !== 3) return edge === 0 || side > 3 ? tone('brass', 3) : styles.brass(f)
+  if (edge === 0) return tone('brass', y === 0 ? 4 : 2)
+  const wave = Math.round(H * .45 + Math.sin(x * .9) * 1.4)
+  if (y === wave || y === wave + 1 && x % 2) return tone('glow', 3 - (y - wave))
+  if (y > wave + 1) return tone('ice', 3 - (y > H - 3 ? 1 : 0) + (noise(x, y, 5) > .8 ? 1 : 0))
+  return tone('black', 2 + (noise(x, y, 7) > .86 ? 2 : 0))
+ },
+ shaft(f) {
+  const {x, y, side} = f
+  const n = noise(x, Math.floor(y / 3), side + 2)
+  return tone('wood', 3 + (n > .7 ? 1 : n < .25 ? -1 : 0) + (x === 0 && side < 4 ? 1 : 0) - (side > 3 ? 1 : 0))
+ },
+ steel(f, part) {
+  const {x, y, W, H, side} = f
+  if (part === 'spike') return tone('strap', 3 + (x + y) % 2)
+  const n = cluster(f, 3)
+  return tone('snow', 2 + (side === 4 || side < 4 && y === 0 ? 1 : 0) + (n > .7 ? 1 : n < .2 ? -1 : 0) - (side === 5 || side < 4 && y === H - 1 && H > 2 ? 1 : 0) - (part === 'adze' && x === W - 1 ? 1 : 0))
+ },
+ // Preview arm, not exported
+ sleeve: f => styles.coat(f),
+ mitten: f => tone('black', 2 + (cluster(f) > .6 ? 1 : 0) + (f.side === 4 ? 1 : 0)),
  lamp: f => glass(f, 'lamp'),
  aurora: f => glass(f, 'glow')
 }
@@ -371,7 +513,7 @@ function pack(tiles, width) {
  return Math.max(...sky)
 }
 
-export function paint({bones}) {
+export function paint({bones}, start = 128) {
  const islands = new Map()
  for (const cube of bones.flatMap(bone => bone.cubes)) {
   const key = cube.paint + cube.size
@@ -379,7 +521,7 @@ export function paint({bones}) {
   cube.uv = islands.get(key).uv
  }
  const tiles = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
- let width = 64, height = Infinity
+ let width = start / 2, height = Infinity
  while (height > width) {
   width *= 2
   const widest = Math.max(...tiles.map(({size: [w, , d]}) => 2 * (w + d)))

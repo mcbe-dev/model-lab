@@ -16,6 +16,8 @@ export const ramps = {
  wood: ramp('3c2419 55331f 6d4428 845733 9c6c42 b48354'),
  deck: ramp('7a5c42 94734f ac8a60 c0a075 d0b48a dfc79e'),
  fur: ramp('8e8490 aca2a8 c6bec0 dad3d1 eae5e0 f8f5f0'),
+ stone: ramp('4f5a6e 6a7689 8893a5 a3adbd bec6d2 d8dee6'),
+ hemp: ramp('5a4128 76583a 92714a aa8a5c c2a374 d8bc90'),
  cloud: ramp('b8d2f4 c8dcf8 d6e6fa e2eefc edf5fe f8fbff'),
  bolt: ramp('e8980c f4ac14 fcc01c ffd02c ffdf48 ffec74'),
  glow: ramp('ecb818 f8cc2c ffdc44 ffea68 fff598 fffcd0'),
@@ -85,6 +87,38 @@ const special = {
   if (e < 2) return surface(ramps.red, f, e ? -1 : 1)
   return surface(ramps.cream, {...f, side: 0, y: Math.max(2, f.y)}, 1)
  },
+ // Full-cube surfaces repeat across neighbouring blocks, so they skip the face bevel.
+ pavers(f) {
+  const {x, y} = f, row = y >> 3, seams = row ? [3, 12] : [9]
+  if (y % 8 === 7 || seams.includes(x)) return ramps.stone[seams.includes(x) && y % 8 !== 7 && cluster(x, y >> 1, 16, 16, 5) > .5 ? 1 : 0]
+  const left = seams.map(s => (x - s + 16) % 16).reduce((a, b) => Math.min(a, b)), right = seams.map(s => (s - x + 16) % 16).reduce((a, b) => Math.min(a, b))
+  const n = cluster(x, y, 16, 16, row * 3 + seams.findIndex(s => (x - s + 16) % 16 === left))
+  let tone = 3 + (n > .9 ? 1 : n < .08 ? -1 : 0)
+  if (y % 8 === 0 || left === 1) tone = 4 + (n > .6 ? 1 : 0)
+  else if (y % 8 === 6 || right === 1) tone = 2
+  if ((x * 7 + y * 13) % 29 === 0 && tone === 3) tone = 1
+  return ramps.stone[clamp(tone)]
+ },
+ plating(f) {
+  const {x, y} = f, row = y >> 3, seam = row ? 7 : 15, v = y % 8, u = (x - seam + 15) % 16
+  if (v === 7 || x === seam) return ramps.navy[0]
+  if (v === 1 && u % 4 === 1) return ramps.gold[4]
+  if (v === 1 && u % 4 === 2) return ramps.gold[1]
+  const streak = cluster(x, 0, 16, 16, row + 7) > .7 && v > 2
+  let tone = v === 0 ? 4 : v === 6 || u === 14 ? 2 : u === 0 ? 4 : 3
+  if (streak && tone === 3) tone = 2
+  else if (tone === 3 && cluster(x, y, 16, 16, 11) > .93) tone = 4
+  return ramps.navy[tone]
+ },
+ rope(f) {
+  const along = f.side === 0 || f.side === 2 ? f.y : f.x, across = f.side === 0 || f.side === 2 ? f.x : f.y
+  const groove = (along + across) % 4 === 0
+  let tone = groove ? 2 : 3
+  if (f.side < 4) tone += f.y === 0 ? 1 : f.y === f.H - 1 ? -1 : 0
+  else if (f.side === 4 && !groove && (along + across) % 4 === 2) tone = 4
+  else if (f.side === 5) tone -= 1
+  return ramps.hemp[clamp(tone)]
+ },
  vane(f) {
   if (f.side !== 0 && f.side !== 2) return
   const along = (f.side === 2 ? f.x : f.W - 1 - f.x) + .5
@@ -135,6 +169,10 @@ const overlays = {
   return y >= H - 2 && (x === Math.floor(W / 3) || x === W - 1 - Math.floor(W / 3)) ? ramps.ink[0] : undefined
  },
  glint: ({x, y}) => x === 0 && y === 0 ? ramps.lens[5] : undefined,
+ recess({x, y}) {
+  if (y === 2 || y === 6 || y === 10) return ramps.ink[0]
+  return ramps.ink[y === 3 || y === 7 || y === 11 ? 1 : 2]
+ },
  grate: ({x, y, W, H}) => x === 0 || x === W - 1 || y === 0 || y === H - 1 ? ramps.ink[2] : undefined
 }
 

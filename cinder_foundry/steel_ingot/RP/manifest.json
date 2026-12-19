@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steel Ingot RP",
+    "description": "Cinder Foundry • Steel Ingot",
+    "uuid": "561b1ec4-83be-4313-8fc9-a28ee3db5cce",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4bd4bd7d-7a24-47c5-86df-319d0f2c3344",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

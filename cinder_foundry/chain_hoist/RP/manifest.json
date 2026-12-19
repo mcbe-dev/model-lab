@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chain Hoist RP",
+    "description": "Cinder Foundry • Chain Hoist",
+    "uuid": "b50e6eea-08fc-48b2-8f5a-839c201cdc37",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1eebca06-7943-4934-8f35-a8b3f310f74b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "pocket_astrolabe",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_pocket_astrolabe": {
+      "textures": "textures/items/pocket_astrolabe"
+    }
+  }
+}

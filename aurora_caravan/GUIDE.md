@@ -1,6 +1,6 @@
 # Aurora Caravan art and animation guide
 
-Use this guide for new members of the caravan. The [gallery](README.md) shows the ten creatures and eight blocks that set the style.
+Use this guide for new members of the caravan. The [gallery](README.md) shows the ten creatures, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -37,6 +37,12 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 
 Orange covers the gear only, and each creature wears it in one or two places. Reserve the glow ramp for eyes and aurora light, and the lamp ramp for fire. Use the snowflake from `snowflake` in [paint.mjs](paint.mjs) as the caravan emblem on blankets and scarves.
 
+Model each item in [items.mjs](items.mjs) with the same kit and paint styles as the blocks. Keep it between 4 and 16 units on its longest side and put the grip at the origin, under an empty `grip_root` bone that the attachable binds to the hand slot. Give `hold` a third-person and a first-person pose. The preview arm leans 18 degrees forward in third person and 80 degrees in first person, so tilt upright props back by the same amount.
+
+Draw item icons as 16 by 16 character sketches of the model in [items.mjs](items.mjs). Each letter names a step of one of these ramps, and the builder adds the dark outline around every painted pixel except steam.
+
+Build full-cube blocks such as Snow Bricks and Sled Planks from patterns that repeat every 16 pixels, so neighboring blocks join without seams.
+
 ## Emission
 
 Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays opaque wherever it has paint. The resource pack copy lowers alpha on the glow, lamp, lens and ice ramps. Blocks keep opaque textures and emit light through their block component.
@@ -60,7 +66,7 @@ Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Step through each clip and look for parts that cross at the widest pose.

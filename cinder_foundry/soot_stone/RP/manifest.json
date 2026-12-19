@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Soot Stone RP",
+    "description": "Cinder Foundry • Soot Stone",
+    "uuid": "3845f3b6-fd90-48ce-8cb0-78b67111732f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ec326666-c7b5-4e51-857d-d015dfa36598",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

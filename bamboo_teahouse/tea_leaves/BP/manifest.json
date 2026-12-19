@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Leaves BP",
+    "description": "Bamboo Teahouse • Tea Leaves",
+    "uuid": "b5d24f0e-1a3e-449e-8b8c-0cce56cfe126",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "373461f3-b01e-456d-81ad-843b97cce3d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "eb32e1cd-d42d-48c9-8387-216b4d8a2868",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

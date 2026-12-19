@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sea Pearl BP",
+    "description": "Brinebound • Sea Pearl",
+    "uuid": "e8548e57-40bd-4e75-81a5-f9f9efe32cf6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6d14b40f-d55f-4b00-8c86-b28a6f47effa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f1787382-dd63-40ba-8ab4-48b81b10d78b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

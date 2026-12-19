@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "ember_coal",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_ember_coal": {
+      "textures": "textures/items/ember_coal"
+    }
+  }
+}

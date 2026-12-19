@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foundry Tea BP",
+    "description": "Cinder Foundry • Foundry Tea",
+    "uuid": "26b5cae8-5a47-4e31-8d59-e8cf503b68dd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a4673ce4-fa27-4a3f-81fc-3cf15926a674",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ab5b5e15-caba-41d1-821e-483f6c68e3ee",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

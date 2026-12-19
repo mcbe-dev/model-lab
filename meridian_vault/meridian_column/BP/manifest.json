@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Meridian Column BP",
+    "description": "Meridian Vault • Meridian Column",
+    "uuid": "60f59cce-2ae3-421b-8704-eea3923352dc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "200b9da6-3273-4332-85c6-c1a9fb436271",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a261f268-6507-4c3f-83ac-e353fd643659",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

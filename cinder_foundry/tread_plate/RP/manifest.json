@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tread Plate RP",
+    "description": "Cinder Foundry • Tread Plate",
+    "uuid": "07665fac-9815-4a9c-80fd-d0c1707010f8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "00644dfc-b75a-4c72-8fee-69a42fef41ca",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glazed Tile BP",
+    "description": "Moonglaze Court • Glazed Tile",
+    "uuid": "43446cf1-dbff-4e4b-8e40-de6494df2cb1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6b054c15-45f7-4bfd-80c9-62a7aac1f832",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "29b2987c-00c8-4545-8be3-78a77d75e01d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

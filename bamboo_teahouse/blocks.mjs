@@ -72,4 +72,41 @@ export function addBlocks(products) {
   ['jade_panel', 'frame:jade', 'Green lacquer for the panels between the red ones.'],
   ['jade_tile', 'tile', 'Glazed floor tile, cool under paw and easy to mop.']
  ]) block(id, {story}).box(paint, 0, 8, 0, 16, 16, 16)
+ for (const [id, paint, story] of [
+  ['bamboo_slats', 'slats', 'Cured canes bound upright into walls. The kitchen side smells of smoke and the dining side of tea.'],
+  ['roof_tile', 'rooftile', 'Charcoal glazed scales from the mountain kiln. Rain runs off them in thin silver lines.']
+ ]) block(id, {story}).box(paint, 0, 8, 0, 16, 16, 16)
+ {
+  const {box} = block('paper_screen', {
+   story: 'A sliding screen of rice paper in a bamboo lattice, marked with the house blossom. Steam from the kitchen glows through it at dusk.',
+   solid: {origin: [-8, 0, -1], size: [16, 16, 2]}, facing: true, yaw: .5, pitch: .2
+  })
+  for (const s of sides) box('cane', s * 7, 8, 0, 2, 16, 2)
+  box('cane', 0, 1, 0, 12, 2, 2)
+  box('paper', 0, 8, 0, 12, 12, 1)
+  box('cane', 0, 15, 0, 12, 2, 2)
+ }
+ {
+  const {box, drum} = block('tea_shelf', {story: 'Open shelves for the house tea. Jade jars hold the green leaf, red tins the oolong and the pressed cakes age on top.', facing: true, yaw: .42, pitch: .26})
+  box('plank', 0, 8, 7, 16, 16, 2)
+  for (const s of sides) box('plank', s * 7, 8, -1, 2, 16, 14)
+  box('plank', 0, 1, -1, 12, 2, 14)
+  box('plank', 0, 8.5, -1, 12, 1, 14)
+  box('plank', 0, 15, -1, 12, 2, 14)
+  drum('pot', -2.5, 4.5, -2, 6, 5)
+  drum('jade', -2.5, 7.5, -2, 3, 1)
+  box('tin', 3.5, 4, -3, 4, 4, 4)
+  for (const [y, z] of [[10, -2], [12, -2.5]]) drum('teacake', -2, y, z, 7, 2)
+  box('tin', 4, 11, -3, 3, 4, 3)
+ }
+ {
+  const {box, drum} = block('charcoal_brazier', {
+   story: 'An iron brazier that keeps the kettle warm between orders. Its vents glow red when the chef fans it.',
+   light: 12, solid: {origin: [-7, 0, -7], size: [14, 12, 14]}, yaw: .62, pitch: .5
+  })
+  for (const s of sides) for (const e of sides) box('iron', s * 4, 1.5, e * 4, 2, 3, 2)
+  drum('brazier', 0, 6, 0, 14, 6)
+  drum('gold', 0, 9.5, 0, 15, 1)
+  drum('coals', 0, 10, 0, 12, 2)
+ }
 }

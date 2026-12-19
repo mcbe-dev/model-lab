@@ -9,6 +9,7 @@ import {PNG} from 'pngjs'
 import {GifReader} from 'omggif'
 import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
 import {products} from './models.mjs'
+import {items} from './blocks.mjs'
 import {conflicts} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {dyingSafe} from './sensor-check.mjs'
@@ -342,6 +343,62 @@ for(const {id,mob,friend,boss,young,adult} of products){
   }
  }
  console.log('PASS',id,cubes.length,'cubes')
+}
+// Held items: an attachable binds one top-level grip bone, and the pack, project and previews agree.
+for(const {id} of items){
+ const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel'),ns='modelling:'+id,geo='geometry.modelling.'+id
+ pack(a)
+ for(const [k,b] of Object.entries(a)){
+  assert.deepEqual(fs.readFileSync(r+k),Buffer.from(b))
+  if(!k.includes('manifest')&&!k.includes('texts/')&&!k.endsWith('item_texture.json'))assert.deepEqual(bundle[k],b,k)
+ }
+ const item=json(r+'BP/items/'+id+'.json')['minecraft:item']
+ assert.equal(item.description.identifier,ns)
+ const icon=item.components['minecraft:icon']
+ for(const file of [a,bundle]){
+  const atlas=JSON.parse(Buffer.from(file['RP/textures/item_texture.json']))
+  const im=PNG.sync.read(Buffer.from(file['RP/'+atlas.texture_data[icon].textures+'.png']))
+  assert.deepEqual([im.width,im.height],[16,16])
+ }
+ const attachable=json(r+'RP/attachables/'+id+'.json')['minecraft:attachable'].description
+ assert.equal(attachable.identifier,ns)
+ assert.deepEqual(attachable.materials,{default:'entity_alphatest',enchanted:'entity_alphatest_glint'})
+ assert.deepEqual(attachable.textures,{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'})
+ assert.deepEqual(attachable.geometry,{default:geo})
+ assert.deepEqual(attachable.render_controllers,['controller.render.item_default'])
+ assert.deepEqual(attachable.scripts.animate,['hold'])
+ const clip=json(r+'RP/animations/'+id+'.animation.json').animations[attachable.animations.hold]
+ assert(clip&&clip.loop===true&&Object.keys(clip.bones).join()==='grip_root',id+' hold pose')
+ for(const track of Object.values(clip.bones.grip_root))for(const v of Object.values(track)[0])assert.match(v,/^c\.is_first_person \? -?[\d.]+ : -?[\d.]+$/)
+ const g=json(r+'RP/models/entity/'+id+'.geo.json')
+ assert.equal(g.format_version,'1.16.0')
+ const {description,bones}=g['minecraft:geometry'][0]
+ assert.equal(description.identifier,geo)
+ const roots=bones.filter(b=>!b.parent)
+ assert.equal(roots.length,1);assert.equal(roots[0].name,'grip_root')
+ assert.equal(roots[0].binding,'q.item_slot_to_bone_name(c.item_slot)')
+ assert(!roots[0].cubes&&bones.every(b=>b===roots[0]||bones.some(p=>p.name===b.parent)))
+ const tex=fs.readFileSync(r+'RP/textures/entity/'+id+'.png'),im=PNG.sync.read(tex),{width,height}=im
+ assert.deepEqual([width,height],[description.texture_width,description.texture_height])
+ assert.deepEqual(im.data,PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1],'base64')).data)
+ const cubes=bones.flatMap(b=>b.cubes??[])
+ assert.equal(cubes.length,project.elements.length)
+ assert.deepEqual(conflicts(cubes,clearance(id)-.01),[],id+' overlapping faces')
+ const used=new Map()
+ for(const [i,{origin:[x,y,z],size:[w,h,d],uv:[u,v]}] of cubes.entries()){
+  const e=project.elements[i]
+  assert.deepEqual([e.from,e.to,e.uv_offset],[[-x-w,y,z],[-x,y+h,z+d],[u,v]])
+  assert(u>=0&&v>=0&&u+2*(w+d)<=width&&v+h+d<=height,id+' UV bounds')
+  const key=[u,v,w,h,d].join(',')
+  for(let j=v;j<v+h+d;j++)for(let k=u;k<u+2*(w+d);k++){
+   const addr=j*width+k
+   if(used.has(addr))assert.equal(used.get(addr),key)
+   used.set(addr,key)
+   if(j>=v+d||(k>=u+d&&k<u+d+2*w))assert(im.data[4*addr+3]===255,id+' hole in a painted face')
+  }
+ }
+ for(const label of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])PNG.sync.read(fs.readFileSync(r+'previews/'+id+'-'+label+'.png'))
+ console.log('PASS',id,cubes.length,'held cubes')
 }
 for(const file of fs.readdirSync('previews'))assert.equal(file,'void_hollow.png')
 console.log('PASS',ids.size,'pack UUIDs,',frames,'decoded GIF frames')

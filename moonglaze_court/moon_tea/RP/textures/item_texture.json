@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "moon_tea",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_moon_tea": {
+      "textures": "textures/items/moon_tea"
+    }
+  }
+}

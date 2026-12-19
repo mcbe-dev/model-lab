@@ -7,6 +7,8 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
+import {blocks,paintBlock} from './blocks.mjs'
+import {items,styles,itemIcon} from './items.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='brinebound'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
@@ -17,7 +19,13 @@ function bundle(id,title,files,entries){
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
+  else lang.push((p.icon?'item.':'tile.')+ns+'.name='+p.title)
  }
+ const solid=entries.filter(p=>p.bones&&!p.mob&&!p.item),loose=entries.filter(p=>p.icon)
+ if(solid.length)files['RP/textures/terrain_texture.json']={resource_pack_name:id,texture_name:'atlas.terrain',padding:8,num_mip_levels:4,
+  texture_data:Object.fromEntries(solid.map(p=>['modelling_'+p.id,{textures:'textures/blocks/'+p.id}]))}
+ if(loose.length)files['RP/textures/item_texture.json']={resource_pack_name:id,texture_name:'atlas.items',
+  texture_data:Object.fromEntries(loose.map(p=>['modelling_'+p.id,{textures:'textures/items/'+p.id}]))}
  for(const side of ['BP','RP']){
   const rp=side==='RP'
   files[side+'/manifest.json']={format_version:2,header:{name:title+' '+side,description:'Brinebound • '+title,uuid:uuid(id+side),version,min_engine_version:[1,21,90]},modules:[{type:rp?'resources':'data',uuid:uuid(id+side+'module'),version}],...rp?{}:{dependencies:[{uuid:uuid(id+'RP'),version}]}}
@@ -123,4 +131,93 @@ for(const p of products){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-bundle('brinebound','Brinebound',all,products)
+// Blocks keep one fixed orientation and use the terrain atlas.
+for(const p of blocks){
+ const {id,title,bones,light,solid,pick}=p,files={}
+ separateFaces(id,bones,{block:true})
+ const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],children=[]
+ for(const cube of bones[0].cubes){
+  const {origin:[a,b,c],size:[w,h,d],uv,paint:kind}=cube,key=uuid(id+'cube'+elements.length)
+  children.push(key)
+  elements.push({inflate:cube.inflate,name:kind+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin:[0,0,0],box_uv:true,uv_offset:uv,
+   faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+  delete cube.paint
+ }
+ files['RP/models/blocks/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description:{identifier:'geometry.modelling.'+id,texture_width:width,texture_height:height},bones}]}
+ files['RP/textures/blocks/'+id+'.png']=png
+ files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{
+  description:{identifier:'modelling:'+id,menu_category:{category:'construction'}},
+  components:{
+   'minecraft:geometry':'geometry.modelling.'+id,
+   'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
+   'minecraft:light_emission':light,'minecraft:light_dampening':light?0:solid.size[1]===16&&!pick?15:0,
+   'minecraft:selection_box':pick??solid,'minecraft:collision_box':solid,
+   'minecraft:destructible_by_mining':{seconds_to_destroy:1.5}
+  }}}
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,2,1],resolution:{width,height},
+  elements,outliner:[{name:'block',origin:[0,0,0],uuid:uuid(id+'block'),children}],
+  textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+// Items are held models. The attachable binds grip_root to the hand slot and poses it per perspective.
+const branch=(hold,key,i)=>{
+ const [a,b]=[hold.first[key][i],hold.third[key][i]]
+ return a===b?a:'c.is_first_person ? '+a+' : '+b
+}
+for(const p of items){
+ const {id,title,components,bones,hold}=p,files={},icon=itemIcon(p),ns='modelling:'+id,geo='geometry.modelling.'+id
+ p.icon=true
+ separateFaces(id,bones)
+ const im=paintBlock(p,styles),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[],groups=new Map()
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,children=[]
+  const group={name:bone.name,origin:[-x,y,z],uuid:uuid(id+bone.name),children}
+  groups.set(bone.name,group)
+  if(bone.parent)groups.get(bone.parent).children.push(group)
+  else outliner.push(group)
+  for(const cube of bone.cubes){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint:kind}=cube,key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:kind+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin:[-x,y,z],box_uv:true,uv_offset:uv,
+    faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ const [root,model]=bones
+ files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{
+  description:{identifier:geo,texture_width:width,texture_height:height,visible_bounds_width:2,visible_bounds_height:2,visible_bounds_offset:[0,.5,0]},
+  bones:[{name:root.name,pivot:root.pivot,binding:'q.item_slot_to_bone_name(c.item_slot)'},model]}]}
+ files['RP/textures/entity/'+id+'.png']=png
+ files['RP/animations/'+id+'.animation.json']={format_version:'1.10.0',animations:{['animation.modelling.'+id+'.hold']:{loop:true,bones:{grip_root:Object.fromEntries(['position','rotation']
+  .map(key=>[key,[0,1,2].map(i=>branch(hold,key,i))]).filter(([,v])=>v.some(Boolean)))}}}}
+ files['RP/attachables/'+id+'.json']={format_version:'1.10.0','minecraft:attachable':{description:{
+  identifier:ns,materials:{default:'entity_alphatest',enchanted:'entity_alphatest_glint'},
+  textures:{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'},
+  geometry:{default:geo},render_controllers:['controller.render.item_default'],
+  animations:{hold:'animation.modelling.'+id+'.hold'},scripts:{animate:['hold']}}}}
+ files['BP/items/'+id+'.json']={format_version:'1.21.90','minecraft:item':{
+  description:{identifier:ns,menu_category:{category:p.kind==='Tool'?'equipment':p.kind==='Food'?'nature':'items'}},
+  components:{'minecraft:icon':'modelling_'+id,'minecraft:display_name':{value:'item.'+ns+'.name'},
+   'minecraft:max_stack_size':p.kind==='Tool'?1:64,...components}}}
+ files['RP/textures/items/'+id+'.png']=PNG.sync.write(icon)
+ const big=new PNG({width:256,height:256})
+ for(let y=0;y<256;y++)for(let x=0;x<256;x++){
+  const c=icon.data.readUInt32BE(4*((y>>4)*16+(x>>4)))
+  big.data.writeUInt32BE((c&255)?c:((x>>5^y>>5)&1?0x172431ff:0x1e303aff),4*(y*256+x))
+ }
+ write(id+'/previews/'+id+'-icon.png',PNG.sync.write(big))
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,2,.5],resolution:{width,height},
+  elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
+ Object.assign(all,files)
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
+}
+bundle('brinebound','Brinebound',all,[...products,...blocks,...items])

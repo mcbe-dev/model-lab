@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foundry Tea RP",
+    "description": "Cinder Foundry • Foundry Tea",
+    "uuid": "ab5b5e15-caba-41d1-821e-483f6c68e3ee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b5187b12-c76d-4bc2-8622-4dc9ac9481c5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

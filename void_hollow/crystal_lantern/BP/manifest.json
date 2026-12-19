@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crystal Lantern BP",
+    "description": "Void Hollow • Crystal Lantern",
+    "uuid": "04b3219d-9f9f-432e-866a-cbac3b04fb86",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b3120cdd-38ad-4ad7-8ac2-971ff2b0c881",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d88d3a41-e2fe-49ad-8495-af60e5ddaf70",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

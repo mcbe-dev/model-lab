@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "courier_cocoa",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_courier_cocoa": {
+      "textures": "textures/items/courier_cocoa"
+    }
+  }
+}

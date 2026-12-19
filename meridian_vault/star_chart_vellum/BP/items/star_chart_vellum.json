@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:star_chart_vellum",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_star_chart_vellum",
+      "minecraft:display_name": {
+        "value": "item.modelling:star_chart_vellum.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

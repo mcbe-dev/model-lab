@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Tea BP",
+    "description": "Moonglaze Court • Moon Tea",
+    "uuid": "73354e9e-0ddf-4c28-8c78-747d93147143",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9da979ec-e46b-4579-8651-6017391833e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93831dbf-0c21-43cf-843a-748058a7c4ed",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

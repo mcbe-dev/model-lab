@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "hourglass_cordial",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_hourglass_cordial": {
+      "textures": "textures/items/hourglass_cordial"
+    }
+  }
+}

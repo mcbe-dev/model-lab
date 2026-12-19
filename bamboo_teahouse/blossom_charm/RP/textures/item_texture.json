@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "blossom_charm",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_blossom_charm": {
+      "textures": "textures/items/blossom_charm"
+    }
+  }
+}

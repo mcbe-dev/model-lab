@@ -31,7 +31,7 @@ Both builders call [eyes.mjs](eyes.mjs) and [material.mjs](material.mjs). Each e
 - Keep the editable Blockbench bitmap opaque wherever it contains paint. Copy RGB exactly to the base resource pack texture. Leave cutouts transparent black with alpha 0 and ordinary surfaces at 255.
 - Encode selected pixels with inverse alpha. For tone 0 through 7, use `round(255 * (1 - min(0.96, (0.72 + 0.035 * tone) * strength)))`. Strength 1 gives a luminous iris with room to brighten at attack release. A zero strength restores alpha 255. Keep the darkest ink, lid stone, closed seam, ivory, ordinary armor, portal and projectiles outside the mask.
 - The thirteen texture choices share UVs. Index 0 is the resting color, 1–5 fade the accents to stone, 6–9 dim the live iris and accents, and 10–12 brighten both. Death and summon use the iris drawings independently of the accent ramp.
-- The material keeps selected pixels visible in low light. It adds no block light. The standalone gallery icons and the three placeable blocks keep their own materials. The preview renderer reads the exported alpha channel and estimates low light at 23 percent diffuse illumination. Check actual appearance in Bedrock separately.
+- The material keeps selected pixels visible in low light. It adds no block light. The standalone gallery icons, the eight placeable blocks and the five held items keep their own materials. The preview renderer reads the exported alpha channel and estimates low light at 23 percent diffuse illumination. Check actual appearance in Bedrock separately.
 
 The material behavior follows [Bedrock Wiki's glowing texture guide](https://wiki.bedrock.dev/visuals/glowing-texture) and [material table](https://wiki.bedrock.dev/visuals/bedrock-modeling.html).
 

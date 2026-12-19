@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "tread_plate",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_tread_plate": {
+      "textures": "textures/blocks/tread_plate"
+    }
+  }
+}

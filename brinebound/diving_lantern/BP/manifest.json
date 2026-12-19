@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Diving Lantern BP",
+    "description": "Brinebound • Diving Lantern",
+    "uuid": "acd09c79-a0ed-42c1-8e32-dc1b4e8f4f7b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a575675c-b12a-42b1-866a-a0bb6fe7f20b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6e0b4739-d720-467f-8998-191df8507fdf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

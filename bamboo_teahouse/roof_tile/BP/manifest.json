@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Roof Tile BP",
+    "description": "Bamboo Teahouse • Roof Tile",
+    "uuid": "dd868043-0242-40ff-8569-fe68c016875a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f2b3589f-c8a0-4365-8ab5-ff7d6ba31242",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e303bd18-c5f9-4aa2-8f6a-cbea24932ab3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.meridian_column","texture_width":64,"texture_height":64},"bones":[{"name":"block","pivot":[0,0,0],"cubes":[{"origin":[-7,0,-7],"size":[14,2,14],"uv":[0,22]},
+{"origin":[-5,2,-5],"size":[10,12,10],"uv":[0,0]},
+{"origin":[-7,14,-7],"size":[14,2,14],"uv":[0,22]},
+{"origin":[-5.5,3.5,-5.5],"size":[11,1,11],"uv":[0,38]},
+{"origin":[-5.5,11.5,-5.5],"size":[11,1,11],"uv":[0,38]}]}]}]}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Courier Cocoa RP",
+    "description": "Stormpost Quay • Courier Cocoa",
+    "uuid": "a9173bb8-f469-46a6-88f5-930c43a11815",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6b505358-9596-44fd-87bf-c7785c46f923",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

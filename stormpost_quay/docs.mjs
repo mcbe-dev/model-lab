@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
+import {items, holdClip} from './items.mjs'
+import {vertices, bounds} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
 const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
@@ -11,9 +13,9 @@ fs.writeFileSync('README.md', `# Stormpost Quay
 
 ![Eleven couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
-${collectionTable(products)}
+${collectionTable([...products, ...items])}
 
-[Download all nineteen members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
@@ -26,6 +28,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 \`\`\`text
 ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
+${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
 All eleven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
@@ -40,6 +43,12 @@ Every creature accepts the \`modelling:death\` event, which plays the full death
 ## Building with the blocks
 
 Lay [Quay Deck](quay_deck/) for the landing and line its edge with [Quay Railing](quay_railing/). Stack [Mooring Posts](mooring_post/) and finish them with a [Windsock](windsock/). Pile [Storm Crates](storm_crate/), [Airmail Parcels](airmail_parcel/) and [Letter Stacks](letter_stack/) between the couriers and mark the corners with [Storm Lanterns](storm_lantern/). The railing, the windsock and the cargo turn with the direction the player faces when placing them. The clouds in the concept scene are preview scenery.
+
+Pave the ground behind the landing with [Cloudstone Pavers](cloudstone_pavers/) and raise the sorting office from [Hull Plate](hull_plate/). Both are full cubes with textures that repeat across neighbouring blocks. Line the office wall with [Sorting Cabinets](sorting_cabinet/), tie airships to a [Rope Bollard](rope_bollard/) at the edge of the deck and set a [Lightning Rod](lightning_rod/) on the roof. The cabinet faces the player when placed, and the rod emits light level 10.
+
+## Items
+
+[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. Each one is held as a small 3D model through an attachable and keeps a 16 px icon in the inventory. They use vanilla item components only.
 
 ## Source and checks
 
@@ -80,4 +89,45 @@ for (const p of products) {
   'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
  ]
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}
+
+for (const item of items) {
+ const {id, title, story, stack, food, tool, glint, category} = item
+ const bones = JSON.parse(fs.readFileSync(id + '/RP/models/entity/' + id + '.geo.json'))['minecraft:geometry'][0].bones
+ const cubes = bones.flatMap(b => b.cubes).length, {low, high} = bounds(vertices(bones))
+ const [w, h, d] = [0, 1, 2].map(i => Math.round(high[i] - low[i]))
+ const {width, height} = JSON.parse(fs.readFileSync(id + '/' + id + '.bbmodel')).resolution
+ const image = (key, alt) => '![' + alt + '](previews/' + id + '-' + key + '.png)'
+ const traits = [
+  'It stacks to ' + stack + '.',
+  ...food ? ['It restores ' + food.nutrition + ' hunger with a drinking animation and can be drunk at full hunger.'] : [],
+  ...tool ? ['It is held like a tool.'] : [],
+  ...glint ? ['It shimmers with the enchantment glint.'] : []
+ ]
+ const hold = holdClip(item)['animation.modelling.' + id + '.hold'].bones.grip_root
+ fs.writeFileSync(id + '/README.md', [
+  '# ' + title,
+  story + ' ' + item.summary,
+  image('3d', 'Three-quarter view of ' + title),
+  `**${w} wide × ${h} high × ${d} deep** · ${cubes} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Stormpost Quay](../)`,
+  '## Hand poses',
+  'The attachable binds `grip_root` to the hand that holds the item and plays one fixed `hold` pose per camera. Each pose turns the model about the hand and moves its grip point into the fist. The previews show the pose in the space of the item bone, with a stand-in fist and sleeve, before the player arm transform.',
+  list(['| First person | Third person |', '|:---:|:---:|', '| ' + image('hold-first', 'First-person grip') + ' | ' + image('hold-third', 'Third-person grip') + ' |']),
+  `Position \`[${hold.position.join(', ')}]\` · rotation \`[${hold.rotation.join(', ')}]\``,
+  '## Six views',
+  list(['| Front | Back | Left |', '|:---:|:---:|:---:|',
+   '| ' + ['front', 'back', 'left'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |',
+   '| **Right** | **Top** | **Bottom** |',
+   '| ' + ['right', 'top', 'bottom'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |']),
+  '## Texture and icon',
+  list([`| Model texture · ${width}×${height} | Inventory icon · 16×16 |`, '|:---:|:---:|', '| ' + image('texture', 'Enlarged model texture') + ' | ' + image('icon', 'Enlarged icon') + ' |']),
+  'The model texture is painted face by face from the collection ramps. The icon is drawn by hand in the same ramps with a one-pixel dark outline and enlarged 16 times without smoothing.',
+  '## Try it in a world',
+  `Enable both packs and run \`/give @s modelling:${id}\`. The item appears in the ${category} tab of the creative inventory. ${traits.join(' ')}`,
+  '## Asset references',
+  list(['| View | Files |', '| --- | --- |',
+   `| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |`,
+   `| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [${width}×${height} texture](RP/textures/entity/${id}.png) |`]),
+  'The [collection tests](../check.mjs) cover the exports, the binding and the previews. The previews are offline renders of the model and PNG. In-game hand placement remains unverified.'
+ ].join('\n\n') + '\n')
 }

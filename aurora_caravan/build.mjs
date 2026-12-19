@@ -7,6 +7,7 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
+import {items, icon, enlarge, itemFiles} from './items.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
@@ -20,13 +21,17 @@ function write(file, bytes) {
 }
 
 function bundle(id, title, files, members) {
- const names = members.flatMap(p => p.mob
+ const names = members.flatMap(p => p.item ? ['item.modelling:' + p.id + '.name=' + p.title] : p.mob
   ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
   : ['tile.modelling:' + p.id + '.name=' + p.title])
- const blocks = members.filter(p => !p.mob)
+ const blocks = members.filter(p => !p.mob && !p.item), tools = members.filter(p => p.item)
  if (blocks.length) files['RP/textures/terrain_texture.json'] = {
   resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
   texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
+ }
+ if (tools.length) files['RP/textures/item_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.items',
+  texture_data: Object.fromEntries(tools.map(p => ['modelling_' + p.id, {textures: 'textures/items/' + p.id}]))
  }
  for (const side of ['BP', 'RP']) {
   files[side + '/manifest.json'] = {
@@ -236,4 +241,48 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-bundle(collection, collectionTitle, combined, products)
+// Held items: one rigid prop under grip_root, bound to the hand slot, with a
+// fixed pose per camera perspective.
+const branch = (first, third) => first.map((v, i) => v === third[i] ? v : 'c.is_first_person ? ' + v + ' : ' + third[i])
+for (const item of items) {
+ const {id, bones, hold} = item, files = {}, art = icon(item)
+ separateFaces(id, bones)
+ const image = paint(item, 64), {width, height} = image, png = PNG.sync.write(image)
+ const tree = editorTree(item)
+ for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
+ const {low, high} = bounds(vertices(bones))
+ const reach = Math.max(...low.map(Math.abs), ...high.map(Math.abs))
+ const size = Math.ceil(2 * reach / 16) + 1
+ bones[0].binding = 'q.item_slot_to_bone_name(c.item_slot)'
+ itemFiles(item, files)
+ files['RP/models/entity/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
+  description: {identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height,
+   visible_bounds_width: size, visible_bounds_height: size, visible_bounds_offset: [0, 0, 0]}, bones
+ }]}
+ files['RP/textures/entity/' + id + '.png'] = png
+ files['RP/textures/items/' + id + '.png'] = PNG.sync.write(art)
+ files['RP/attachables/' + id + '.json'] = {format_version: '1.10.0', 'minecraft:attachable': {description: {
+  identifier: 'modelling:' + id,
+  materials: {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'},
+  textures: {default: 'textures/entity/' + id, enchanted: 'textures/misc/enchanted_item_glint'},
+  geometry: {default: 'geometry.modelling.' + id},
+  render_controllers: ['controller.render.item_default'],
+  animations: {hold: 'animation.modelling.' + id + '.hold'},
+  scripts: {animate: ['hold']}
+ }}}
+ files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: {['animation.modelling.' + id + '.hold']: {
+  loop: true, bones: {grip_root: {position: branch(hold.first[0], hold.third[0]), rotation: branch(hold.first[1], hold.third[1])}}
+ }}}
+ write(id + '/' + id + '.bbmodel', encode({
+  meta: {format_version: '4.10', model_format: 'bedrock', box_uv: true},
+  name: id, model_identifier: 'modelling.' + id, visible_box: [size, size, 0],
+  resolution: {width, height}, ...tree,
+  textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
+  animations: []
+ }))
+ write(id + '/previews/' + id + '-icon.png', PNG.sync.write(enlarge(art)))
+ Object.assign(combined, files)
+ bundle(id, item.title, files, [{...item, item: true}])
+ console.log(id, width + 'x' + height, tree.elements.length, 'cubes', 'item')
+}
+bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])

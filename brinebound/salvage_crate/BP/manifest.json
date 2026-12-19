@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salvage Crate BP",
+    "description": "Brinebound • Salvage Crate",
+    "uuid": "923b17ad-5515-413d-8088-568d46c37139",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "05e87c19-7514-48e4-8c14-83091418ada2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b7da1c69-6264-4c3d-8262-7227c7583154",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

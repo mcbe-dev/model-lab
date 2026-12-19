@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Wreck Planks BP",
+    "description": "Brinebound • Wreck Planks",
+    "uuid": "33124e68-bae9-4238-8838-37dc6698e5b2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9d6802ac-b7a2-4991-88bd-fe6587c7d146",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f10fed12-0df0-4065-85cd-3ad7badc60da",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

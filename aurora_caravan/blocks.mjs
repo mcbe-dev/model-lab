@@ -76,4 +76,36 @@ export function addBlocks(products) {
   for (const s of sides) box('brass', s * 2.5, 15, 0, 1, 3, 1)
   box('brass', 0, 16.8, 0, 6, 1, 1)
  }
+ {
+  const {box} = block('snow_bricks', {story: 'Wind-packed snow cut with a saw into even bricks. The crew stacks them into walls around the tents before the storm.'})
+  box('brick', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('sled_planks', {story: 'Planks from a broken sled, still dotted with runner nails. They make a dry floor inside the tent.'})
+  box('sled', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('firewood_stack', {story: 'Split birch stacked on two old sled runners. Every log was carried up the glacier, so nobody burns one without asking.', solid: {origin: [-8, 0, -7], size: [16, 15, 14]}})
+  for (const z of [-5, 5]) box('plank', 0, 1, z, 16, 2, 3)
+  for (const [y, xs] of [[4, [-6, -2, 2, 6]], [8, [-4, 0, 4]], [12, [-2, 2]]]) for (const x of xs) box('log', x, y, 0, 4, 4, 14)
+  box('snow', 0, 14.5, 0, 6, 1, 12)
+ }
+ {
+  const {box} = block('map_table', {story: 'A folding table with the route chart pinned flat. The orange dots mark every camp since the coast.', solid: {origin: [-8, 0, -8], size: [16, 15, 16]}})
+  for (const s of sides) for (const e of sides) box('wood', s * 6.5, 6, e * 6.5, 2, 12, 2)
+  for (const s of sides) box('plank', 0, 4, s * 6.5, 11, 2, 1)
+  box('plank', 0, 13, 0, 16, 2, 16)
+  box('map', -1, 14.5, .5, 12, 1, 11)
+  box('chart', 6, 15, 1, 2, 2, 10)
+  box('compass', -5, 15.5, -4, 3, 1, 3)
+ }
+ {
+  const {box} = block('camp_stove', {story: 'A riveted iron stove that melts snow for tea. The firebox glows through the grate all night.', light: 12, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}})
+  for (const s of sides) for (const e of sides) box('iron', s * 4.5, 1, e * 4.5, 2, 2, 2)
+  box('stove', 0, 7, 0, 12, 10, 12)
+  box('grate', 0, 6, -6.5, 6, 4, 1)
+  box('iron', 0, 12.5, 0, 13, 1, 13)
+  box('pole', 3, 15, 3, 3, 4, 3)
+  box('pot', -2, 14.5, -2, 6, 3, 6)
+ }
 }

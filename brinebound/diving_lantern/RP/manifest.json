@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Diving Lantern RP",
+    "description": "Brinebound • Diving Lantern",
+    "uuid": "6e0b4739-d720-467f-8998-191df8507fdf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2783c70f-5cb5-463b-8781-8ad1676131b8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

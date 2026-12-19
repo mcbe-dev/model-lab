@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Soot Stone BP",
+    "description": "Cinder Foundry • Soot Stone",
+    "uuid": "38613e90-05e1-4554-8eb8-2fdd64787529",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "10dca3e0-75f8-449c-8485-1f48fbf1062a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3845f3b6-fd90-48ce-8cb0-78b67111732f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

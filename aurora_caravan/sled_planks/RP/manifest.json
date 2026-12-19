@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sled Planks RP",
+    "description": "Aurora Caravan: Sled Planks",
+    "uuid": "544a2365-a075-40b9-83ff-f5cf4721c77a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "33bf503b-6f3b-4bb9-839a-160f98fbd6cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

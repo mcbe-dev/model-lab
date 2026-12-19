@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tool Rack BP",
+    "description": "Cinder Foundry • Tool Rack",
+    "uuid": "aa5eaf3c-fd0b-415c-8231-6b7de6fb1917",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bd4b3e72-74b3-4eac-8b71-cfd77cbaae78",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0175dbff-2686-4cc8-8597-d1377d0e1257",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {items} from './items.mjs'
 import {gesture, triggers} from './motion.mjs'
+import {vertices, bounds} from './rig.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
 
 process.chdir(import.meta.dirname)
@@ -11,9 +13,9 @@ fs.writeFileSync('README.md', `# Cinder Foundry
 
 ![Ten foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
-${collectionTable(products)}
+${collectionTable([...products, ...items])}
 
-[Download all nineteen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
@@ -26,6 +28,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 \`\`\`text
 ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
+${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
 All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
@@ -39,7 +42,11 @@ Every creature accepts the \`modelling:death\` event. It plays the full death cl
 
 ## Building with the blocks
 
-Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). Pave the casting floor with [Tread Plate](tread_plate/) and raise the hall walls in [Soot Stone](soot_stone/). Both are full cubes whose faces tile without seams. Hang a [Tool Rack](tool_rack/) against the wall, set a [Coal Bunker](coal_bunker/) beside the furnace and run [Chain Hoists](chain_hoist/) along the ceiling. The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+
+## Items
+
+The foundry also hands out five held items. Each one is a small 3D model that the player carries in the hand, with a flat 16 px icon for the inventory. [Steel Ingot](steel_ingot/) and [Ember Coal](ember_coal/) are materials, and Ember Coal burns twice as long as coal in a furnace. [Foundry Tea](foundry_tea/) is an enamel mug of tea that can be drunk at any time. The [Forge Hammer](forge_hammer/) is held like a tool and deals 5 damage. The [Shift Token](shift_token/) is a brass keepsake. The items use vanilla components, an attachable with one hold pose per camera and no scripts.
 
 ## Source and checks
 
@@ -78,6 +85,46 @@ for (const p of products) {
   list(['| Editor texture | [32 px icon](' + id + '.png) |', '| --- | --- |', row('texture', 'icon')]),
   links.map(([label, file]) => `[${label}](${file})`).join(' · '),
   'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
+ ]
+ fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}
+
+for (const {id, title, story, category, components, bones} of items) {
+ const traits = [
+  'It stacks to ' + components['minecraft:max_stack_size'] + '.',
+  components['minecraft:fuel'] ? 'It burns for ' + components['minecraft:fuel'].duration + ' seconds as furnace fuel.' : '',
+  components['minecraft:food'] ? 'It restores ' + components['minecraft:food'].nutrition + ' hunger points, plays the drink animation and can be drunk on a full stomach.' : '',
+  components['minecraft:hand_equipped'] ? 'It is held like a tool and deals ' + components['minecraft:damage'] + ' damage.' : ''
+ ].filter(Boolean).join(' ')
+ const {low, high} = bounds(vertices(bones))
+ const [w, h, d] = high.map((v, i) => Math.round(v - low[i]))
+ const cubes = bones.flatMap(b => b.cubes).length
+ const image = (key, alt) => '![' + alt + '](previews/' + id + '-' + key + '.png)'
+ const {texture_width: width, texture_height: height} = JSON.parse(fs.readFileSync(id + '/RP/models/entity/' + id + '.geo.json'))['minecraft:geometry'][0].description
+ const sections = [
+  '# ' + title,
+  story,
+  image('3d', 'Three-quarter view of ' + title),
+  `**${w} wide × ${h} high × ${d} deep** · ${cubes} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)`,
+  '## Hand poses',
+  'The attachable binds the `grip_root` bone to the hand slot and plays one fixed `hold` pose, with a branch for each camera. The previews show the pose against a stand-in forearm, before the game applies its own arm transform.',
+  list(['| First person | Third person |', '|:---:|:---:|', '| ' + image('hold-first', 'First-person grip') + ' | ' + image('hold-third', 'Third-person grip') + ' |']),
+  '## Six views',
+  list(['| Front | Back | Left |', '|:---:|:---:|:---:|',
+   '| ' + [['front', 'Front'], ['back', 'Back'], ['left', 'Left']].map(([k, a]) => image(k, a)).join(' | ') + ' |',
+   '| **Right** | **Top** | **Bottom** |',
+   '| ' + [['right', 'Right'], ['top', 'Top'], ['bottom', 'Bottom']].map(([k, a]) => image(k, a)).join(' | ') + ' |']),
+  '## Texture and icon',
+  list(['| Model texture · ' + width + '×' + height + ' | Inventory icon · 16×16 |', '|:---:|:---:|', '| ' + image('texture', 'Enlarged model texture') + ' | ' + image('icon', 'Enlarged icon') + ' |']),
+  'The model texture uses the Cinder Foundry ramps with Box UV and one pixel per model unit. The icon redraws the model at 16 px with a 1 px iron outline. The preview enlarges it 16 times.',
+  '## Try it in a world',
+  `Enable both packs and run \`/give @s modelling:${id}\`. The item sits in the ${category} tab of the creative inventory. ${traits}`,
+  'The previews are offline renders of the exported model and texture. In-game placement of the held model remains unverified.',
+  '## Asset references',
+  list(['| View | Files |', '| --- | --- |',
+   `| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |`,
+   `| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [Texture](RP/textures/entity/${id}.png) |`]),
+  'The [collection tests](../check.mjs) cover the exports, the grip binding and the previews. Live Bedrock testing is pending.'
  ]
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
 }

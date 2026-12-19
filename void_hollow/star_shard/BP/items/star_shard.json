@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:star_shard",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_star_shard",
+      "minecraft:display_name": {
+        "value": "item.modelling:star_shard.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

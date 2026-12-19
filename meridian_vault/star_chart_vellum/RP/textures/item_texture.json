@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "star_chart_vellum",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_star_chart_vellum": {
+      "textures": "textures/items/star_chart_vellum"
+    }
+  }
+}

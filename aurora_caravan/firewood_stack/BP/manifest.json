@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Firewood Stack BP",
+    "description": "Aurora Caravan: Firewood Stack",
+    "uuid": "507f726a-c701-42ce-84ca-70e19bfb5d85",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b1e1a44e-76c3-4339-8542-0f299531c3fb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "10760995-33ec-408e-8ca7-c39c586fd3f6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

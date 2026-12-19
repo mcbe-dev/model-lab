@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salvage Hook RP",
+    "description": "Brinebound • Salvage Hook",
+    "uuid": "e7069a73-06a8-4450-8b8a-6400519f6c85",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "de95f3e9-7272-4b89-82df-055ae7d055f4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

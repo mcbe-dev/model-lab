@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coal Bunker BP",
+    "description": "Cinder Foundry • Coal Bunker",
+    "uuid": "894086a5-727a-4a86-8900-ba5f97bfd401",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ba77af33-2bb9-45ad-8a77-b5a216d0d9e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "260a6959-55a5-4536-81c5-3881d75e7c8c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

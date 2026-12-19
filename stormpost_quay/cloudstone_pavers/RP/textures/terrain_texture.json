@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "cloudstone_pavers",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_cloudstone_pavers": {
+      "textures": "textures/blocks/cloudstone_pavers"
+    }
+  }
+}

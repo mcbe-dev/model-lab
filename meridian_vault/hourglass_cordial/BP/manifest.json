@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hourglass Cordial BP",
+    "description": "Meridian Vault • Hourglass Cordial",
+    "uuid": "2144bbdd-d1a9-4b64-85cc-f44c2c564812",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "41c387fc-b8b6-4f58-8811-35c0a580d3f4",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5a0b5be9-b104-4f87-8596-4c05a1c40c8d",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

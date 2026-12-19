@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Harbor Walrus texture](previews/harbor_walrus-texture.png) | ![Harbor Walrus icon](previews/harbor_walrus-icon.png) |
 
-The editable project contains 28 cubes. Inspect the [geometry](RP/models/entity/harbor_walrus.geo.json), [texture](RP/textures/entity/harbor_walrus.png), [clips](RP/animations/harbor_walrus.animation.json), [controller](RP/animation_controllers/harbor_walrus.json) and [behavior](BP/entities/harbor_walrus.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 32 cubes. Inspect the [geometry](RP/models/entity/harbor_walrus.geo.json), [texture](RP/textures/entity/harbor_walrus.png), [clips](RP/animations/harbor_walrus.animation.json), [controller](RP/animation_controllers/harbor_walrus.json) and [behavior](BP/entities/harbor_walrus.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

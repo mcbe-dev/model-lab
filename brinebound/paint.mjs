@@ -48,6 +48,8 @@ export function paint(p){
      const length=Math.max(W,H),along=W>H?x:y
      const edge=Math.min(along,length-1-along)
      if(Math.min(W,H)===2&&length>=8)tone=2+top+Math.min(2,edge)
+     // Thin filaments and lenses glow brightest in the middle and dip at every third texel.
+     else if(Math.min(W,H)<=2&&length>=4)tone=2+top+Math.min(2,edge)-(length>=7&&along%3===2?1:0)
      else tone=2+top+(x&&y&&x<W-1&&y<H-1?2:0)
     }
     if(mat==='blush'&&W>=3&&H>=3&&x===1&&y===1)tone=0

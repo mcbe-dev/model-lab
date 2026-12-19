@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Rose Medusa texture](previews/rose_medusa-texture.png) | ![Rose Medusa icon](previews/rose_medusa-icon.png) |
 
-The editable project contains 36 cubes. Inspect the [geometry](RP/models/entity/rose_medusa.geo.json), [texture](RP/textures/entity/rose_medusa.png), [clips](RP/animations/rose_medusa.animation.json), [controller](RP/animation_controllers/rose_medusa.json) and [behavior](BP/entities/rose_medusa.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 45 cubes. Inspect the [geometry](RP/models/entity/rose_medusa.geo.json), [texture](RP/textures/entity/rose_medusa.png), [clips](RP/animations/rose_medusa.animation.json), [controller](RP/animation_controllers/rose_medusa.json) and [behavior](BP/entities/rose_medusa.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

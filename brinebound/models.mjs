@@ -143,6 +143,8 @@ lamp(0,23,-22)
 start('rose_medusa','pulse','The rosy bell folds over a lemon lantern. Eight trailing filaments sweep inward in a delayed wave.',32,14,.85,1.4,'#ff5084',.44,.11)
 box('pink',0,22,0,10,5,10)
 box('pink',0,20,0,13,5,13)
+// A stepped crown rounds the top of the bell.
+box('pink',0,25,0,6,1,6)
 box('gold',0,17,0,9,2,9)
 box('light',0,15,0,7,5,7)
 for(let i=0;i<8;i++){
@@ -153,6 +155,8 @@ for(let i=0;i<8;i++){
  joint('thread'+i,[4*x,15,4*z],'body',[9*z,0,-9*x],[-22*z,0,22*x],i*.17)
  box(i%2?'pink':'light',4*x,11,4*z,1,8,1)
  joint('tip'+i,[4*x,7,4*z],'thread'+i,[14*z,0,-14*x],[31*z,0,-31*x],i*.17+.2)
+ // A gold knot marks the joint so each filament reads as two segments, not one long bar.
+ box('gold',4*x,7,4*z,1,1,1,0,0,0,.3)
  box(i%2?'pink':'light',4*x,5-i%3*.5,4*z,1,5+i%3,1)
 }
 
@@ -589,8 +593,11 @@ start('harbor_walrus','bellow','An old harbor walrus hauls out on the salvage do
 box('fur',0,7,1,16,12,18)
 box('fur',0,6,0,18,8,14)
 box('fur',0,13.5,1,12,2,14)
+box('fur',0,15,2,8,1,10)
 box('fur',0,5.5,12,12,9,8)
 box('fur',0,10.5,12,8,1,6)
+// A heavy neck fold sits between the shoulders and the head.
+box('fur',0,9.5,-7.5,14,9,2,0,0,0,.3)
 joint('head',[0,11,-6],'body',[3,6,2],[24,0,0],.12)
 box('fur',0,12,-11.5,13,10,9)
 box('blush',0,9.5,-17.5,12,6,3)
@@ -606,7 +613,8 @@ joint('jaw',[0,8,-15],'head',[0,0,0],[-22,0,0],.15)
 box('blush',0,6,-16.5,7,2,3)
 for(const s of sides){
  joint('stride_'+tag(s),[s*7,5,-4],'body',[5,0,0],[0,0,0],s<0?0:.5)
- box('oak',s*10.5,1,-6,5,2,8,0,0,-s*20)
+ box('fur',s*8.5,3.5,-5,3,5,4)
+ box('oak',s*10.5,1,-6.5,6,2,9,0,0,-s*20)
  use('body')
 }
 joint('tail',[0,4,15],'body',[0,10,0],[8,0,0],.25)

@@ -34,7 +34,7 @@ An attachable replaces the flat sprite in both hands with the modeled prop. The 
 |:---:|:---:|
 | ![Star Shard used area of the model texture](previews/star_shard-texture.png) | ![Star Shard enlarged inventory icon](previews/star_shard-icon.png) |
 
-The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel basalt outline and enlarged 16 times.
+The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel outline in a dark tone of its main material and enlarged 16 times.
 
 ## Test in Bedrock
 

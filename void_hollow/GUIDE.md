@@ -59,6 +59,15 @@ The adult Eclipse Engine has twelve vanes at 30 degree intervals. Mount the two 
 
 For optional regeneration, check out PixelFX revision 5294518ce7c72e48b6100a744596e0acf57f2826 beside this repository in a folder named pixelfx. Run **node void_hollow/bake-fx.mjs** from the modeling repository before rebuilding. The regular build consumes the checked-in sheet.
 
+## Blocks and items
+
+Blocks and held props are building pieces of the garden, not creatures. Follow the block rules in the [style guide](../STYLE.md).
+
+- Paint them with the block styles in [blocks.mjs](blocks.mjs): `brick`, `vein` and `moss` for full cubes, `ashlar` for dressed stone, `ledge` for lips and cornices and `glyph` for a carved symbol. Do not use the creature shell, eye or sigil styles on a block.
+- Use the upper half of the basalt ramp so masonry reads beside the darker creature shells. Give every face at least two tones in clusters of two to four texels, with mortar and recesses on the second step rather than black.
+- Show the Sentinel's eye only as a symbol cut into stone. Blocks carry no horns, sockets or open irises. The star crystal is the one bright accent, and loose crystals lean apart by 8 to 25 degrees.
+- Outline each 16×16 icon in a dark tone of its main material.
+
 ## Build and review
 
 1. Keep the product under `void_hollow/<id>/`. Maintain the generator sources. Use the shared builders for geometry, palette, emission, cues and exports. Include the editable project, BP, RP, standalone add-on, icon and English README. Keep the combined pack in this directory.

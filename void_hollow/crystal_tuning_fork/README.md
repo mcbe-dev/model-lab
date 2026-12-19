@@ -34,7 +34,7 @@ An attachable replaces the flat sprite in both hands with the modeled prop. The 
 |:---:|:---:|
 | ![Crystal Tuning Fork used area of the model texture](previews/crystal_tuning_fork-texture.png) | ![Crystal Tuning Fork enlarged inventory icon](previews/crystal_tuning_fork-icon.png) |
 
-The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel basalt outline and enlarged 16 times.
+The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel outline in a dark tone of its main material and enlarged 16 times.
 
 ## Test in Bedrock
 

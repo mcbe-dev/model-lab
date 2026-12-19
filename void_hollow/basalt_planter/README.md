@@ -8,7 +8,7 @@ Duskcap Buns tend these troughs on the terraces. A shard planted in duskmoss sen
 
 [Blockbench project](basalt_planter.bbmodel) · [Individual add-on](basalt_planter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-13 cubes · 1 bone · 64×64 atlas · [32×32 gallery icon](basalt_planter.png)
+16 cubes · 1 bone · 64×64 atlas · [32×32 gallery icon](basalt_planter.png)
 
 ## Test in Bedrock
 

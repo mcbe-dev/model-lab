@@ -3,7 +3,7 @@ import {addYoung} from './young.mjs'
 import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'
 import {addKin} from './kin.mjs'
-import {addBlocks} from './blocks.mjs'
+import {addBlocks,spire} from './blocks.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
  const bones=[]
@@ -13,7 +13,8 @@ function product(id,description,center,span,attack,light=0){
   const cubes=[]
   bones.push({name,pivot:[x,y,z],cubes})
   // Specify horizontal center, bottom and depth center in Bedrock coordinates.
-  return (x,y,z,w,h,d,paint='rock')=>cubes.push({origin:[x-w/2,y,z-d/2],size:[w,h,d],paint})
+  // Pass a finished cube object to keep its own rotation and pivot.
+  return (x,y,z,w,h,d,paint='rock')=>cubes.push(typeof x==='object'?x:{origin:[x-w/2,y,z-d/2],size:[w,h,d],paint})
  }
 }
 const sides=[-1,1]
@@ -113,18 +114,19 @@ const sides=[-1,1]
 }
 {
  const b=product('rift_cluster','A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds.',8,23,null,7)('base',0,0,0)
- b(0,0,0,14,2,12,'rock')
- b(-2,2,1,10,2,8,'armor')
- for(const [x,z,y,w,h] of [[-2,2,4,5,10],[4,1,2,4,7],[-5,-3,2,3,6],[1,-4,2,3,4],[4,4,2,2,3]]){
-  b(x,y,z,w,h,w,'crystal')
-  b(x,y+h,z,w-1,1,w-1,'pink')
-  if(w>2)b(x,y+h+1,z,w-2,1,w-2,'spark')
+ // Broken basalt with a dark rift. Crystals fan out of it at different leans.
+ b(0,0,0,14,2,12,'ashlar')
+ b(-2,2,1,10,1,8,'ledge')
+ for(const [x,z,y,w,h,lean,axis] of [[-2,2,3,5,9,-8,2],[4,1,2,4,6,22,2],[-5,-3,2,3,5,-25,0],[1,-4,2,3,4,18,0],[4,4,2,2,3,-15,0]]){
+  const parts=[[w,h,'crystal'],[w-1,1,'pink']]
+  if(w>2)parts.push([w-2,1,'spark'])
+  spire(b,x,y,z,parts,lean,axis)
  }
- b(5,1,-4,3,2,3,'armor')
+ b(5,1,-4,3,2,3,'ashlar')
 }
 {
  const b=product('duskcap','A lantern fungus with a violet spotted cap, glowing gills and two young fruiting bodies. Its light attracts Gloom Moths in the folklore of the Hollow.',8,23,null,10)('base',0,0,0)
- b(0,0,0,12,1,10,'rock')
+ b(0,0,0,12,1,10,'moss')
  b(-1,1,1,4,4,4,'stem')
  b(-2,5,1,3,3,3,'stem')
  b(-2,8,1,6,2,6,'pink')
@@ -137,22 +139,19 @@ const sides=[-1,1]
  }
 }
 {
- const b=product('eye_reliquary','A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch.',8,23,null,5)('base',0,0,0)
- b(0,0,0,16,2,14,'armor')
- b(0,2,0,14,1,12,'amethyst')
- b(0,3,0,12,2,10,'trim')
- b(0,5,0,10,9,8,'eye')
- b(0,14,0,9,1,7,'trim')
- b(0,15,0,4,1,4,'pink')
- b(0,6,4.5,7,7,1,'sigil')
+ // A shrine pedestal, not a creature: a full-footprint plinth, a carved die, a cornice with a
+ // sunk dish and a resting star crystal. The Sentinel's eye is a symbol cut into the die.
+ const b=product('eye_reliquary','A basalt shrine pedestal with the Sentinel’s eye carved into each face. A star crystal rests in the dish on top. It marks the boundary of a Sentinel’s watch.',8,23,null,5)('base',0,0,0)
+ b(0,0,0,16,2,16,'ledge')
+ b(0,2,0,12,8,12,'glyph')
+ b(0,10,0,14,2,14,'ledge')
  for(const s of sides){
-  b(6*s,5,0,3,7,6,'armor')
-  b(6*s,11,0,3,2,5,'trim')
-  b(6*s,13,0,2,2,3,'bone')
-  b(7*s,15,0,1,1,2,'ivory')
+  b(0,12,4.5*s,10,1,1,'ashlar')
+  b(4.5*s,12,0,1,1,8,'ashlar')
  }
+ spire(b,-.5,12,.5,[[3,3,'crystal'],[2,1,'pink']],14,2)
+ spire(b,2,12,-1.5,[[2,2,'crystal'],[1,1,'spark']],-24,0)
 }
-
 
 addFriends(product,products)
 addKin(product,products)

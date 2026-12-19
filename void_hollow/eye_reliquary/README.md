@@ -1,14 +1,14 @@
 # Eye Reliquary
 
-A square eye set into a horned basalt shrine. Its violet center marks the boundary of a Sentinel’s watch.
+A basalt shrine pedestal with the Sentinel’s eye carved into each face. A star crystal rests in the dish on top. It marks the boundary of a Sentinel’s watch.
 
-At the center of the garden, crystal notes ring together in this stone eye. When the last note sounds, its pupil opens and releases a spark.
+At the center of the garden, crystal notes ring together on this carved pedestal. When the last note sounds, the crystal in its dish lights up and releases a spark.
 
 ![Eye Reliquary 3d](previews/eye_reliquary-3d.png)
 
 [Blockbench project](eye_reliquary.bbmodel) · [Individual add-on](eye_reliquary.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-15 cubes · 1 bone · 128×64 atlas · [32×32 gallery icon](eye_reliquary.png)
+11 cubes · 1 bone · 64×64 atlas · [32×32 gallery icon](eye_reliquary.png)
 
 ## Test in Bedrock
 
@@ -19,7 +19,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /setblock ~ ~ ~3 modelling:eye_reliquary keep
 ```
 
-This single-cell decoration has light level 5. A solid collision box covers the pedestal. It can be placed manually and does not generate in terrain.
+This single-cell decoration has light level 5. A collision box covers its body, and it is listed under Construction in the creative inventory. It can be placed manually and does not generate in terrain.
 
 ## Six views at rest
 

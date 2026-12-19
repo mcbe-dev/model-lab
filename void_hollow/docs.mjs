@@ -23,7 +23,7 @@ const lore={
  moon_owlet:'From the highest basalt column, the owlet listens for the note missing from the shrine. When a Shardback arrives with the right crystal, it calls Starfin down.',
  rift_cluster:'The garden began where a fallen star split the basalt. Each new crystal carries a single note of the song that once held the island aloft.',
  duskcap:'At dusk the gills open and the spores catch in passing fur. Kits leave with bright tails. Buns sometimes leave with the entire cap.',
- eye_reliquary:'At the center of the garden, crystal notes ring together in this stone eye. When the last note sounds, its pupil opens and releases a spark.',
+ eye_reliquary:'At the center of the garden, crystal notes ring together on this carved pedestal. When the last note sounds, the crystal in its dish lights up and releases a spark.',
  hollow_basalt_bricks:'The Sentinels cut these bricks from the island’s own floor. Every path to the shrine is paved with them, and the owlet columns are stacked from the same courses.',
  starvein_basalt:'Where the star struck, its light ran into the cracks of the basalt and set there. Lay the blocks side by side and the seams join into one long vein.',
  duskmoss_soil:'Duskmoss grows only where crystal dust settles. The garden’s mushrooms, moths and buns all depend on this thin violet carpet.',
@@ -76,7 +76,7 @@ for(const p of products){
   const rule=blockRules[id]
   list.push(commands(['/give @s modelling:'+id,'/setblock ~ ~ ~3 modelling:'+id+' keep']),
   rule?.collision===true?'This full building block tiles seamlessly with copies of itself on every side. It is solid, blocks light'+(light?' and gives off light level '+light:'')+'. It is listed under Construction in the creative inventory, can be placed manually and does not generate in terrain.':
-  'This single-cell decoration has light level '+light+'. '+(rule?'A collision box covers its body, and it is listed under Construction in the creative inventory.':id==='eye_reliquary'?'A solid collision box covers the pedestal.':'Players can walk through it.')+' It can be placed manually and does not generate in terrain.')
+  'This single-cell decoration has light level '+light+'. '+(rule?'A collision box covers its body, and it is listed under Construction in the creative inventory.':'Players can walk through it.')+' It can be placed manually and does not generate in terrain.')
  }
  list.push('## Six views at rest','| Front | Back | Left |\n|:---:|:---:|:---:|\n| '+img('front')+' | '+img('back')+' | '+img('left')+' |\n| **Right** | **Top** | **Bottom** |\n| '+img('right')+' | '+img('top')+' | '+img('bottom')+' |','## Texture and gallery icon',
  '| Enlarged atlas | Enlarged icon |\n|:---:|:---:|\n| '+img('texture')+' | '+img('icon')+' |',
@@ -103,7 +103,7 @@ for(const item of items){
   '## Six views','| Front | Back | Left |\n|:---:|:---:|:---:|\n| '+img('front','front')+' | '+img('back','back')+' | '+img('left','left')+' |\n| **Right** | **Top** | **Bottom** |\n| '+img('right','right')+' | '+img('top','top')+' | '+img('bottom','bottom')+' |',
   '## Texture and icon',
   '| Model texture · '+tex.width+'×'+tex.height+' | Inventory icon · 16×16 |\n|:---:|:---:|\n| '+img('texture','used area of the model texture')+' | '+img('icon','enlarged inventory icon')+' |',
-  'The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel basalt outline and enlarged 16 times.',
+  'The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel outline in a dark tone of its main material and enlarged 16 times.',
   '## Test in Bedrock','Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.',
   commands(['/give @s modelling:'+id]),
   'The held model uses one fixed pose for each camera perspective. The previews are offline renders of the model and PNG. In-game appearance and behavior remain unverified.',

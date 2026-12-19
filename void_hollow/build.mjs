@@ -164,7 +164,7 @@ for(const p of products){
    'minecraft:geometry':geo,'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
    'minecraft:light_emission':p.light,'minecraft:light_dampening':full?15:0,
    'minecraft:selection_box':full?box:rule?.selection??{origin:[-7,0,-7],size:[14,16,14]},
-   'minecraft:collision_box':full?box:rule?rule.collision:id==='eye_reliquary'?{origin:[-7,0,-6],size:[14,15,12]}:false,
+   'minecraft:collision_box':full?box:rule?rule.collision:false,
    'minecraft:destructible_by_mining':{seconds_to_destroy:rule?.seconds??1}
   }}}
  }
@@ -178,7 +178,9 @@ for(const item of items){
  const {id,title}=item,ns='modelling:'+id,icon=itemIcon(item),geo='geometry.modelling.'+id
  const {bones,hold}=models[id](),body=bones.filter(b=>b.cubes)
  separateFaces(id,body,{step:clearance(id)})
- const im=paint({bones:body}),png=PNG.sync.write(im),{width,height}=im
+ const im=paint({bones:body})
+ repaint(im,{bones:body})
+ const png=PNG.sync.write(im),{width,height}=im
  const {elements,outliner}=outline(id,bones)
  const components={'minecraft:icon':'modelling_'+id,'minecraft:display_name':{value:'item.'+ns+'.name'},'minecraft:max_stack_size':item.stack}
  if(item.hand)components['minecraft:hand_equipped']=true

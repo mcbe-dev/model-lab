@@ -9,46 +9,99 @@ const hash=(x,y,s=0)=>{let n=(x*374761393+y*668265263+s*2147483647)>>>0;n=(n^n>>
 const wrap=(n,m=16)=>(n%m+m)%m
 
 // Every full-cube pattern repeats every 16 texels, so faces tile across blocks and around corners.
+// Blocks use the upper half of the basalt ramp so masonry reads beside the darker creature shells.
+// Patterns are built from 2 to 4 texel clusters. Mortar and recesses use the second step, never pure black.
+// The hash is signed. Shift it to 0..1 for thresholds.
+const unit=(x,y,s)=>hash(x,y,s)+.5
+const cell=(x,y,n,s)=>unit(Math.floor(x/n),Math.floor(y/n),s)
+// Crystal chunks for the ore-like vein: h highlight, l light, m mid, d shade, e dark lower-right edge.
+const chunks=[
+ ['.hl..','lllm.','.mmdd','..dde'],
+ ['hl.','lmd','.de'],
+ ['lm','de']
+]
 const styles={
- // Running bond of basalt bricks, four texels a course, with dark mortar.
+ // Running bond of dressed basalt bricks, four texels a course. Each brick has a lit upper
+ // edge, a quiet body with one darker patch and a shaded lower row. One brick per tile is cracked.
  brick(side,x,y){
-  const row=Math.floor(y/4),ty=y%4,bx=wrap(x+(row%2)*4,8),id=Math.floor(wrap(x+(row%2)*4)/8)+row*2
-  if(ty===3||bx===7)return R[(hash(x,y,1)<.25)?0:1]
-  const tone=hash(id,row,2)<.3?-1:hash(id,row,3)>.8?1:0
-  if(ty===0)return R[Math.min(6,(bx<4?5:4)+tone)]
-  if(bx===6||ty===2&&bx>3)return R[2+Math.max(0,tone)]
-  const speck=hash(x,y,4)
-  return R[3+tone+(speck>.9?1:speck<.06?-1:0)]
+  const row=Math.floor(y/4),ty=y%4,shift=(row%2)*4,bx=wrap(x+shift,8),id=Math.floor(wrap(x+shift)/8)+row*2
+  if(ty===3||bx===7)return R[1]
+  const tone=unit(id,row,2)<.3?-1:unit(id,row,3)>.8?1:0
+  if(id===5&&ty===1&&bx>1&&bx<5)return R[2]
+  if(ty===0)return R[bx===0?6:5+Math.min(0,tone)]
+  if(ty===2)return R[3+Math.max(0,tone)]
+  if(bx===0)return R[5+Math.min(0,tone)]
+  const patch=unit(id,row,4),at=Math.floor(patch*4)+1
+  return R[4+tone-(bx>=at&&bx<at+2?1:0)]
  },
- // Polished basalt crossed by a wandering crystal seam that joins its neighbors.
+ // Dressed basalt cut by a dark seam. Star crystal sets in four clusters of different sizes along
+ // the seam, like an ore. The seam meets the next block at the same height on every edge.
  vein(side,x,y){
-  const a=7+Math.round(3*Math.sin(2*Math.PI*x/16)+Math.sin(4*Math.PI*x/16+1))
-  const b=wrap(3+Math.round(2*Math.sin(2*Math.PI*y/16+2)))
-  const d=Math.min(Math.abs(y-a),x===b&&y>a?0:9)
-  if(d===0)return G[(x*5+y)%11===0?6:hash(x,y,5)>.6?5:4]
-  if(d===1)return G[hash(x,y,6)>.5?1:0]
-  const slab=(Math.floor(x/8)+Math.floor(y/8))%2,s=hash(x,y,7)
-  if(x%8===0&&y%8===0)return R[1]
-  return R[(slab?3:2)+(s>.88?1:s<.08?-1:0)]
+  for(const [cx,cy,shape] of [[1,3,0],[8,8,1],[12,2,2],[4,12,1],[13,13,2]]){
+   const c=chunks[shape][y-cy]?.[x-cx]
+   if(c&&c!=='.')return G[{e:1,d:2,m:4,l:5,h:7}[c]]
+  }
+  const a=7+Math.round(2*Math.sin(2*Math.PI*x/16))
+  if(y===a)return R[1]
+  if(y===a+1)return R[2]
+  const slab=cell(x+3,y+1,4,7),p=slab<.3?3:slab>.75?5:4
+  return R[y===0||x===0?Math.min(6,p+1):p]
  },
- // Garden soil under a violet moss cap that hangs a few texels over each side.
+ // Garden loam under a cap of violet duskmoss that hangs a few texels over each side.
  moss(side,x,y){
-  const spore=hash(x,y,8)
-  const moss=()=>spore>.965?G[5]:spore>.94?G[3]:M[spore>.6?2:spore>.25?1:0]
-  if(side===4)return (x*3+y*7)%16===5&&spore>.4?G[4]:moss()
+  const clump=cell(x+1,y,2,8)
+  const moss=()=>cell(x,y+1,2,11)>.94&&wrap(x+y,2)===0?G[4]:M[clump>.66?2:clump>.25?1:0]
+  if(side===4)return moss()
   if(side===5)return soil(x,y)
   const hang=2+Math.round(1.2*Math.sin(2*Math.PI*x/16)+.8*Math.sin(6*Math.PI*x/16+.5))
   if(y<hang)return y===0?M[2]:moss()
-  if(y===hang)return M[0]
+  if(y===hang)return R[2]
   return soil(x,y)
+ },
+ // Dressed basalt for the decorative blocks: a lit upper and left edge, a shaded lower row
+ // and broad low-contrast patches on the field.
+ ashlar(side,x,y,w,h){
+  if(side===5)return R[x===0||y===0?3:2]
+  const patch=cell(x+w,y+h,3,12)<.28?-1:0
+  if(side===4)return R[(x===0||y===0?5:4)+patch]
+  if(y===0)return R[x===w-1?5:6]
+  if(y===h-1&&h>2)return R[3]
+  if(x===0)return R[5]
+  return R[4+patch]
+ },
+ // A ledge or cornice: a bright lip over a shaded band, with a sunk dish on top for anything set in it.
+ ledge(side,x,y,w,h){
+  if(side===5)return R[x===0||y===0?3:2]
+  if(side===4){
+   const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2),edge=Math.min(x,y,w-1-x,h-1-y)
+   if(w>=12&&X<4&&Y<4)return R[X<3&&Y<3?1:2]
+   return R[edge===0?6:edge===1?4:5]
+  }
+  return R[y===0?6:y===h-1?2:4]
+ },
+ // The Reliquary die: a framed field with the Sentinel's eye cut in as a groove and a
+ // set star crystal for a pupil. The groove has a lit lower-right edge, like real carving.
+ glyph(side,x,y,w,h){
+  if(side>=4)return R[x===0||y===0?4:3]
+  if(y===0||x===0)return R[6]
+  if(y===h-1||x===w-1)return R[3]
+  const mark=['...oooo...','.oo....oo.','o...pq...o','o...qr...o','.oo....oo.','...oooo...']
+  const gx=x-1,gy=y-1,at=(i,j)=>mark[j]?.[i]??'.'
+  const c=at(gx,gy)
+  if(c==='o')return R[1]
+  if(c==='p')return G[7]
+  if(c==='q')return G[5]
+  if(c==='r')return G[3]
+  if(at(gx-1,gy-1)==='o'||at(gx-1,gy)==='o'||at(gx,gy-1)==='o')return R[6]
+  return R[cell(x,y,3,13)<.25?4:5]
  }
 }
 function soil(x,y){
- const s=hash(x,y,9)
- // Small basalt pebbles sit in a darker loam.
- const pebble=hash(Math.floor(x/3),Math.floor(y/3),10)>.78&&wrap(x,3)!==2&&wrap(y,3)!==2
- if(pebble)return R[wrap(y,3)===0?6:wrap(x,3)===0?5:4]
- return R[s>.85?3:s<.2?1:2]
+ // Basalt pebbles, each a lit 2x2 cluster, sit in a loam of three close tones.
+ const px=x+Math.floor(y/3)%2*2
+ if(cell(px,y,3,10)>.6&&wrap(px,3)!==2&&wrap(y,3)!==2)return R[wrap(y,3)===0&&wrap(px,3)===0?6:5]
+ const s=cell(x+1,y+2,2,9)
+ return R[s>.6?3:2]
 }
 
 export function repaint(im,p){
@@ -58,8 +111,26 @@ export function repaint(im,p){
   if(!style||seen.has(c.uv.join()))continue
   seen.add(c.uv.join())
   const [w,h,d]=c.size,[u,v]=c.uv
-  const face=(fu,fv,fw,fh,side)=>{for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)im.data.writeUInt32BE(style(side,i,j),4*((fv+j)*im.width+fu+i))}
+  const face=(fu,fv,fw,fh,side)=>{for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)im.data.writeUInt32BE(style(side,i,j,fw,fh),4*((fv+j)*im.width+fu+i))}
   face(u,v+d,d,h,0);face(u+d,v+d,w,h,1);face(u+d+w,v+d,d,h,2);face(u+2*d+w,v+d,w,h,3);face(u+d,v,w,d,4);face(u+d+w,v,w,d,5)
+ }
+}
+// Stack the parts of a crystal along a lean of `lean` degrees about Z or, with `axis` 0, about X.
+// Each part turns about its own center, so the stack stays joined without a shared pivot.
+export function spire(push,x,y,z,parts,lean=0,axis=2){
+ const a=lean*Math.PI/180
+ let along=0
+ for(const [w,h,paint] of parts){
+  const mid=along+h/2,off=Math.sin(a)*mid,cy=y+Math.cos(a)*mid
+  const cx=axis===2?x+off:x,cz=axis===0?z-off:z
+  const origin=[cx-w/2,cy-h/2,cz-w/2].map(v=>+v.toFixed(3))
+  const cube={origin,size:[w,h,w],paint}
+  if(lean){
+   cube.rotation=axis===2?[0,0,lean]:[lean,0,0]
+   cube.pivot=[cx,cy,cz].map(v=>+v.toFixed(3))
+  }
+  push(cube)
+  along+=h
  }
 }
 
@@ -77,24 +148,26 @@ export function addBlocks(product){
  cube('starvein_basalt','vein','Polished basalt split by a thin seam of singing crystal. The seams join from block to block and give off a faint violet light.',4)
  cube('duskmoss_soil','moss','Garden loam under a cap of violet duskmoss. Spores glitter in the moss where Duskcaps take root.')
  {
+  // Lamp profile: a stepped base, four posts around a cut crystal and a cornice cap.
   const [b]=block('crystal_lantern','A cut star crystal held between four basalt posts under a stepped cap. Owlets roost on these lanterns along the garden paths.',13)
-  b(0,0,0,12,2,12,'plate')
-  b(0,2,0,10,1,10,'trim')
+  b(0,0,0,12,2,12,'ledge')
+  b(0,2,0,10,1,10,'ashlar')
   b(0,3.5,0,6,8,6,'crystal')
-  for(const x of [-4,4])for(const z of [-4,4])b(x,3,z,2,9,2,'rock')
-  b(0,12,0,12,2,12,'trim')
-  b(0,14,0,7,1,7,'plate')
+  for(const x of [-4,4])for(const z of [-4,4])b(x,3,z,2,9,2,'ashlar')
+  b(0,12,0,12,2,12,'ledge')
+  b(0,14,0,7,1,7,'ashlar')
   b(0,15,0,2,1,2,'ivory')
  }
  {
+  // A trough with a lit rim. The moss sits one texel below the rim, and the shoots lean apart.
   const [b]=block('basalt_planter','A basalt trough filled with duskmoss, sprouting crystal shoots and two button Duskcaps. Line them along terraces to edge the garden.',3)
-  b(0,0,0,14,2,14,'trim')
+  b(0,0,0,14,2,14,'ledge')
   for(const s of [-1,1]){
-   b(s*6,2,0,2,7,14,'plate')
-   b(0,2,s*6,10,7,2,'plate')
+   b(s*6,2,0,2,7,14,'ashlar')
+   b(0,2,s*6,10,7,2,'ashlar')
   }
   b(0,7,0,10,1,10,'moss')
-  for(const [x,z,h] of [[-2.5,-2.5,5],[-.5,-3.5,3],[2.5,2.5,4]])b(x,8,z,1,h,1,'crystal')
+  for(const [x,z,h,lean,axis] of [[-2.5,-2.5,4,-12,2],[.5,-3,3,18,0],[2.5,2.5,3,14,2]])spire(b,x,8,z,[[2,h,'crystal'],[1,1,'spark']],lean,axis)
   for(const [x,z,h] of [[2.5,-2,2],[-2,2,3]]){
    b(x,8,z,1,h,1,'stem')
    b(x,8+h,z,3,1,3,'cap')
@@ -106,13 +179,15 @@ export const blockRules={
  starvein_basalt:{collision:true,seconds:1.5},
  duskmoss_soil:{collision:true,seconds:.8},
  crystal_lantern:{collision:{origin:[-6,0,-6],size:[12,16,12]},selection:{origin:[-6,0,-6],size:[12,16,12]},seconds:.8},
- basalt_planter:{collision:{origin:[-7,0,-7],size:[14,9,14]},selection:{origin:[-7,0,-7],size:[14,12,14]},seconds:1}
+ basalt_planter:{collision:{origin:[-7,0,-7],size:[14,9,14]},selection:{origin:[-7,0,-7],size:[14,12,14]},seconds:1},
+ eye_reliquary:{collision:{origin:[-8,0,-8],size:[16,13,16]},selection:{origin:[-8,0,-8],size:[16,16,16]},seconds:1.5}
 }
 
-// 16x16 icons drawn at native resolution with a one-texel basalt outline.
+// 16x16 icons drawn at native resolution with a one-texel outline in a dark tone of the
+// item's main material: violet for the shard, ivory for the fork and basalt for the rest.
 const ink={o:R[0],1:R[1],2:R[2],3:R[3],4:R[4],5:R[5],6:R[6],A:G[0],B:G[1],C:G[2],D:G[3],E:G[4],F:G[5],H:G[6],W:G[7],p:I[0],q:I[1],r:I[2],s:I[3],t:I[4],u:I[5],m:M[0],n:M[1],w:M[2]}
 export const items=[
- {id:'star_shard',title:'Star Shard',category:'items',stack:64,
+ {id:'star_shard',title:'Star Shard',category:'items',stack:64,outline:'A',
   description:'A splinter of the fallen star. It hums a single note when two shards touch.',
   use:'A crafting material. The Rift Skitter hides these under its shelves.',
   art:[
@@ -194,7 +269,7 @@ export const items=[
   '...o54333221o...',
   '...oooooooooo...',
   '................']},
- {id:'crystal_tuning_fork',title:'Crystal Tuning Fork',category:'equipment',stack:1,hand:true,
+ {id:'crystal_tuning_fork',title:'Crystal Tuning Fork',category:'equipment',stack:1,hand:true,outline:'p',
   description:'An ivory fork with a star crystal set in its basalt grip. Struck against a Rift Cluster, it rings the note the Eye Reliquary is missing.',
   use:'A held trinket. It is carried like a tool and does not stack.',
   art:[
@@ -222,7 +297,7 @@ export function itemIcon(item){
   ;[...row].forEach((c,x)=>{
    if(c==='.')return
    if(!(c in ink))throw Error(item.id+' ink '+c)
-   im.data.writeUInt32BE(ink[c],4*(16*y+x))
+   im.data.writeUInt32BE(ink[c==='o'?item.outline??c:c],4*(16*y+x))
   })
  })
  return im

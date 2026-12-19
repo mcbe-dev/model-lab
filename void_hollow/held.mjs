@@ -43,8 +43,8 @@ export const models={
  star_shard(){
   // A splinter still fused to a basalt chip, held upright like a gem.
   const {box,spire,bones}=kit([0,2,0])
-  box(0,0,0,6,2,5,'rock')
-  box(-0.5,2,0.5,4,1,3,'trim')
+  box(0,0,0,6,2,5,'ashlar')
+  box(-0.5,2,0.5,4,1,3,'ledge')
   spire(0,3,0,[[3,7,'crystal'],[2,2,'pink'],[1,1,'spark']],-6,0)
   spire(1.8,2.5,-0.6,[[2,4,'crystal'],[1,1,'spark']],28,20)
   spire(-1.9,2.5,1,[[2,3,'amethyst'],[1,1,'pink']],-34,-15)
@@ -67,8 +67,8 @@ export const models={
   // Three roasted Duskcap slices threaded on an ivory pick with a basalt grip.
   const {box,bones}=kit([0,1.5,0])
   box(0,0,0,1,15,1,'stem')
-  box(0,0,0,2,3,2,'rock')
-  box(0,3,0,3,1,3,'plate')
+  box(0,0,0,2,3,2,'ashlar')
+  box(0,3,0,3,1,3,'ledge')
   for(const [y,turn] of [[4.5,15],[8,-20],[11.5,30]]){
    box(0,y,0,3,1,3,'amethyst',[0,turn,0])
    box(0,y+1,0,5,2,5,'cap',[0,turn,0])
@@ -79,12 +79,12 @@ export const models={
  gloom_nectar(){
   // A basalt cage around a glass vial of glowing nectar, stoppered in ivory.
   const {box,bones}=kit([0,4,0])
-  box(0,0,0,7,1,7,'trim')
+  box(0,0,0,7,1,7,'ledge')
   box(0,1,0,6,4,6,'ember')
   box(0,5,0,6,2,6,'amethyst')
-  for(const x of [-3,3])for(const z of [-3,3])box(x,1,z,1,6,1,'rock')
-  box(0,7,0,7,1,7,'trim')
-  box(0,8,0,3,2,3,'rock')
+  for(const x of [-3,3])for(const z of [-3,3])box(x,1,z,1,6,1,'ashlar')
+  box(0,7,0,7,1,7,'ledge')
+  box(0,8,0,3,2,3,'ashlar')
   box(0,10,0,5,1,5,'ivory')
   box(0,11,0,2,2,2,'bone')
   return {bones,hold:upright,span:18,center:6.5,grip:'middle of the caged vial'}
@@ -92,10 +92,10 @@ export const models={
  crystal_tuning_fork(){
   // An ivory fork on a basalt grip with a star crystal set into the grip.
   const {box,bones}=kit([0,3.5,0])
-  box(0,0,0,3,1,3,'plate')
-  box(0,1,0,2,6,2,'rock')
+  box(0,0,0,3,1,3,'ledge')
+  box(0,1,0,2,6,2,'ashlar')
   box(0,3,0,3,2,3,'crystal',[0,45,0])
-  box(0,7,0,4,1,3,'rock')
+  box(0,7,0,4,1,3,'ashlar')
   box(0,8,0,6,2,2,'ivory')
   for(const x of [-2.5,2.5]){
    box(x,10,0,1,4,2,'bone')

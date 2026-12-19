@@ -34,7 +34,7 @@ An attachable replaces the flat sprite in both hands with the modeled prop. The 
 |:---:|:---:|
 | ![Gloom Nectar used area of the model texture](previews/gloom_nectar-texture.png) | ![Gloom Nectar enlarged inventory icon](previews/gloom_nectar-icon.png) |
 
-The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel basalt outline and enlarged 16 times.
+The model texture is painted with the same basalt, violet crystal and ivory styles as the blocks and creatures. The preview enlarges the used corner of the sheet. The 16×16 inventory icon is drawn at native resolution from the same palette with a one-texel outline in a dark tone of its main material and enlarged 16 times.
 
 ## Test in Bedrock
 

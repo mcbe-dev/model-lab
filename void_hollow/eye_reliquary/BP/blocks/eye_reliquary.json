@@ -4,7 +4,7 @@
     "description": {
       "identifier": "modelling:eye_reliquary",
       "menu_category": {
-        "category": "nature"
+        "category": "construction"
       }
     },
     "components": {
@@ -19,30 +19,30 @@
       "minecraft:light_dampening": 0,
       "minecraft:selection_box": {
         "origin": [
-          -7,
+          -8,
           0,
-          -7
+          -8
         ],
         "size": [
-          14,
           16,
-          14
+          16,
+          16
         ]
       },
       "minecraft:collision_box": {
         "origin": [
-          -7,
+          -8,
           0,
-          -6
+          -8
         ],
         "size": [
-          14,
-          15,
-          12
+          16,
+          13,
+          16
         ]
       },
       "minecraft:destructible_by_mining": {
-        "seconds_to_destroy": 1
+        "seconds_to_destroy": 1.5
       }
     }
   }

@@ -6,7 +6,7 @@ A marble frame around a cobalt lattice. Screens like this one divide the court w
 
 [Standalone add-on](lattice_screen.mcaddon) · [Blockbench project](lattice_screen.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/give @s modelling:lattice_screen`. The model has 13 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:lattice_screen`. The model has 17 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

@@ -103,7 +103,7 @@ otljkkttttkkjlto
   icon: `
 ................
 ...oooooooooo...
-..ohKKKLKKKJgo..
+..o4KKKLKKKJ2o..
 ..ohJJKKKJJIgo..
 ..ohhhhhhhhhgo..
 ..ohhhh3hhhhgo..
@@ -185,6 +185,11 @@ const models = {
    box('stamp', s * 3.5, 4.5, 0, 1, 7, 6)
   }
   box('tea', 0, 6.5, 0, 6, 1, 6)
+  // A cobalt lip stands half a unit proud of the wall so the rim reads from the side.
+  for (const s of sides) {
+   box('glaze', 0, 8, s * 3.5, 9, 1, 2)
+   box('glaze', s * 3.5, 8, 0, 2, 1, 5)
+  }
  },
  glaze_brush({box}) {
   // A court painting brush: banded porcelain handle, gold ferrule and a cobalt-dipped tip.

@@ -6,7 +6,7 @@ The crown of a court column, split on the night the moon fell into the pool.
 
 [Standalone add-on](broken_capital.mcaddon) · [Blockbench project](broken_capital.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/give @s modelling:broken_capital`. The model has 8 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:broken_capital`. The model has 14 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

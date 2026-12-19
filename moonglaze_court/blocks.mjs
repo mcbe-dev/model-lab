@@ -6,11 +6,19 @@ export function addBlocks(products) {
   kit.bone('block', 0, 0, 0, null)
   return kit
  }
- function vine(box) {
-  for (const [x, y] of [[-4, 1.5], [-2.4, 4], [-.8, 6.5], [.8, 9], [2.4, 11.5], [4, 14]]) box('vine', x, y, -6.3, 1, 3, 1, {roll: -34})
-  for (const [x, y, w] of [[-5.4, 4, 3], [-1.6, 2, 2], [-2.6, 7.6, 3], [2, 6.4, 3], [.4, 11.6, 2], [4.4, 10.4, 3], [2.4, 14.4, 2]])
-   box('vine', x, y, -6.7, w, w, 1, {roll: 45})
-  for (const [y, z, w] of [[13, -4, 3], [10, -2.4, 2], [14.4, -1.2, 2]]) box('vine', 6.5, y, z, 1, w, w, {pitch: 45})
+ // A glass vine climbs the face in one S-curve that leaves the top at the same point it
+ // enters the bottom, so stacked drums carry one unbroken stem. Each link overlaps the
+ // last by a unit, and a few flat leaves lean off the outer bends.
+ function vine(box, z, facing) {
+  const at = y => 3 * Math.sin(Math.PI * y / 8) * facing
+  for (let y = 0; y < 16; y += 2) {
+   const dx = at(y + 2) - at(y), length = Math.round(Math.hypot(dx, 2)) + 1
+   box('vine', (at(y) + at(y + 2)) / 2, y + 1, z, 1, length, 1, {roll: -Math.atan2(dx, 2) * 180 / Math.PI})
+  }
+  for (const [y, side] of [[4, 1], [12, -1], [8, 1]]) {
+   const x = at(y) + side * facing * 2
+   box('vine', x, y + (y === 8 ? .5 : 0), z - Math.sign(z) * .2, 3, 2, 0, {roll: -side * facing * 30})
+  }
  }
 
  {
@@ -50,7 +58,7 @@ export function addBlocks(products) {
    story: 'A glazed lotus panel set in pale marble. Repeat it along the rim of a terrace.',
    light: 0, solid: {origin: [-8, 0, -8], size: [16, 16, 16]}
   })
-  box('crest', 0, 8, 0, 16, 16, 16)
+  box('frieze', 0, 8, 0, 16, 16, 16)
  }
  {
   const {box} = block('lotus_plinth', {
@@ -69,24 +77,33 @@ export function addBlocks(products) {
    story: 'A grooved column drum with a blue glass vine. Stack as many as the hall needs.',
    light: 0, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}
   })
-  box('flute', 0, 8, 0, 12, 16, 8)
-  box('flute', 0, 8, 0, 8, 16, 12)
-  box('flute', 0, 8, 0, 10, 16, 10)
-  vine(box)
+  box('fluting', 0, 8, 0, 12, 16, 8)
+  box('fluting', 0, 8, 0, 8, 16, 12)
+  box('fluting', 0, 8, 0, 10, 16, 10)
+  vine(box, -6.5, 1)
+  vine(box, 6.5, -1)
  }
  {
   const {box} = block('broken_capital', {
    story: 'The crown of a court column, split on the night the moon fell into the pool.',
    light: 0, solid: {origin: [-7, 0, -7], size: [14, 13, 14]}
   })
-  box('flute', 0, 2, 0, 12, 4, 8)
-  box('flute', 0, 2, 0, 8, 4, 12)
-  box('cuff', 0, 5, 0, 13, 3, 13)
-  box('marble', 0, 8, 0, 16, 4, 16)
-  box('marble', 2, 11.5, 1, 12, 3, 14)
-  box('marble', 4, 14, 2, 8, 3, 11, {roll: 7})
-  box('marble', 5, 17, 3, 5, 4, 7, {roll: 10})
-  box('marble', -5, 11, 4, 5, 3, 7, {roll: -9})
+  // The neck repeats the shaft profile so a capital seats on a drum without a step.
+  box('fluting', 0, 2, 0, 12, 4, 8)
+  box('fluting', 0, 2, 0, 8, 4, 12)
+  box('fluting', 0, 2, 0, 10, 4, 10)
+  box('cuff', 0, 5, 0, 13, 2, 13)
+  box('step', 0, 7, 0, 14, 2, 14)
+  // Three volutes hold the slab. The fourth fell with the broken front corner.
+  for (const [x, z] of [[-1, -1], [-1, 1], [1, 1]]) box('cap', x * 6.5, 7, z * 6.5, 3, 3, 3)
+  // The abacus slab with its front-right corner split away in two steps.
+  box('marble', 0, 10, 3, 16, 4, 10)
+  box('marble', -3, 10, -5, 10, 4, 6)
+  box('marble', 3.5, 9.5, -3.5, 3, 3, 3)
+  box('marble', 6.5, 8.5, -2.5, 3, 1, 1)
+  // The fallen piece leans on the slab, one edge down and one lifted.
+  box('marble', -2, 13.2, 1, 7, 3, 6, {roll: 8, yaw: -14})
+  box('marble', 3, 12.5, 4.5, 2, 1, 3, {yaw: 20})
  }
  {
   const {box} = block('glazed_tile', {
@@ -126,6 +143,9 @@ export function addBlocks(products) {
    for (const s of sides) box('glaze', s * 4.5, y, 0, 3, 1, 1)
    box('glaze', 0, y, 0, 4, 1, 1)
   }
+  box('glaze', 0, 3.5, 0, 1, 3, 1)
+  box('glaze', 0, 12.5, 0, 1, 3, 1)
+  for (const s of sides) box('glaze', s * 4.5, 8, 0, 3, 1, 1)
   box('cap', 0, 8, 0, 3, 3, 2, {roll: 45})
  }
  {

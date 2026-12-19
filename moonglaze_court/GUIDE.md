@@ -12,6 +12,7 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 - Draw thin cloth as zero-width boxes with a cutout texture. Each koi ribbon is one painted curve across five hinged planes.
 - Keep hands to a single block.
 - Keep block models within 30 units on each axis and on a single bone. Building blocks such as Glazed Tile and Moon Paving repeat their pattern within each 16 px face so neighbors join without a seam.
+- Follow the block rules in the root [style guide](../STYLE.md). Lotus Frieze uses the `frieze` style: a light frame, a dark inner line, a two-tone field split on one diagonal and an emblem with a one-texel shadow to the lower right. Column pieces use `fluting`, with one dark groove per four texels. Broken Capital repeats the Fluted Shaft profile at its neck, and the shaft's glass vine leaves the top where it enters the bottom so stacked drums carry one stem.
 - Model each item in [items.mjs](items.mjs) with the collection kit and paint styles, 4 to 16 units in its longest axis, with the grip point at the origin under a single `grip_root` bone. Give it a first-person and third-person `hold` pose. Draw its 16 px icon from the model with the collection ramps and a 1 px `0a1038` outline.
 
 ## Pixel art

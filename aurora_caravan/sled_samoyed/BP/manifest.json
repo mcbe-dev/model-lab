@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sled Samoyed BP",
+    "description": "Aurora Caravan: Sled Samoyed",
+    "uuid": "4d38e02c-b050-436c-864e-d95e88a40a80",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "175c0d3b-6417-4f11-8a11-c5a1ea322424",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "45e37150-27ab-49ef-8cba-e58c8980f734",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sledge Strider BP",
+    "description": "Aurora Caravan: Sledge Strider",
+    "uuid": "7311f56b-11b8-425c-8f5b-d6625c414124",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f724016b-fdcc-412e-8e93-698c27d52ec3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b3d8bbf6-3b4c-42ba-83b0-e3aee1fa1095",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

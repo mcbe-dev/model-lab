@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Frost Fox RP",
+    "description": "Aurora Caravan: Frost Fox",
+    "uuid": "93ca9f7d-7475-45ab-8695-cf813782280d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3611d546-bb04-4968-8045-7266a76b87c6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

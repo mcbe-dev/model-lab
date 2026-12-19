@@ -101,7 +101,11 @@ const eggs = {
  summit_mammoth: ['#e2d5c6', '#42404c'], trail_calf: ['#504d5a', '#ea7420'], courier_owl: ['#f0e6d8', '#8cc6b8'],
  balloon_scout: ['#f68f38', '#faf4ea'], antler_wisp: ['#d65c14', '#f8e2a8'], pathfinder_penguin: ['#191e29', '#ea7420'],
  pack_husky: ['#4e5260', '#faf4ea'], scarf_seal: ['#f0e6d8', '#d65c14'],
- marker_hare: ['#faf4ea', '#191e29'], drift_narwhal: ['#35343f', '#a2e4da']
+ marker_hare: ['#faf4ea', '#191e29'], drift_narwhal: ['#35343f', '#a2e4da'],
+ sled_samoyed: ['#faf4ea', '#ea7420'], frost_fox: ['#f0e6d8', '#8cc6b8'], musk_ox: ['#3f2c25', '#dad0c4'],
+ trail_ptarmigan: ['#faf4ea', '#232a37'], kettle_walrus: ['#aa6c5a', '#ecb848'], polar_cub: ['#f0e6d8', '#d65c14'],
+ bell_reindeer: ['#6e5a4c', '#ecb848'], lamp_ermine: ['#faf4ea', '#2edcae'], signal_tern: ['#f0e6d8', '#191e29'],
+ sledge_strider: ['#d0942e', '#2edcae']
 }
 // A fatal hit starts the scripted death instead of the vanilla one, so the
 // body never tips onto its side and the whole death clip plays before despawn.

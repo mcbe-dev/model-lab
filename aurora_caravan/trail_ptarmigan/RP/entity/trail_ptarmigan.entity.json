@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:trail_ptarmigan",
+      "geometry": {
+        "default": "geometry.modelling.trail_ptarmigan"
+      },
+      "textures": {
+        "default": "textures/entity/trail_ptarmigan",
+        "dim1": "textures/entity/trail_ptarmigan_dim1",
+        "dim2": "textures/entity/trail_ptarmigan_dim2",
+        "dim3": "textures/entity/trail_ptarmigan_dim3",
+        "dim4": "textures/entity/trail_ptarmigan_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.trail_ptarmigan.idle",
+        "walk": "animation.modelling.trail_ptarmigan.walk",
+        "flutter": "animation.modelling.trail_ptarmigan.flutter",
+        "hit": "animation.modelling.trail_ptarmigan.hit",
+        "death": "animation.modelling.trail_ptarmigan.death",
+        "state": "controller.animation.modelling.trail_ptarmigan"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.trail_ptarmigan"
+      ],
+      "spawn_egg": {
+        "base_color": "#faf4ea",
+        "overlay_color": "#232a37"
+      }
+    }
+  }
+}

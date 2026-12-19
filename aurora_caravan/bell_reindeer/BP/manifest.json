@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bell Reindeer BP",
+    "description": "Aurora Caravan: Bell Reindeer",
+    "uuid": "7ddbb7e0-1064-4853-8ac8-fb6c14131600",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d94b783e-54ad-4356-83c0-cb05d4fa15f7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b838ae8c-d065-4636-8484-14089fc34171",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Signal Tern BP",
+    "description": "Aurora Caravan: Signal Tern",
+    "uuid": "452a09dd-bc9d-4b6a-8d5e-b96e4409e20c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cefd8c6f-d150-4d51-8626-7031b6708713",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "aa05df7f-fa3a-432e-8019-163b24d2bc30",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

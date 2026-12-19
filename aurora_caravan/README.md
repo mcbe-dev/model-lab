@@ -1,6 +1,6 @@
 # Aurora Caravan
 
-![Ten polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Twenty polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -14,6 +14,16 @@
 | [Scarf Seal](scarf_seal/) | ![Scarf Seal](scarf_seal/previews/scarf_seal-3d.png) | ![Scarf Seal full animation](scarf_seal/previews/scarf_seal-all.gif) |
 | [Marker Hare](marker_hare/) | ![Marker Hare](marker_hare/previews/marker_hare-3d.png) | ![Marker Hare full animation](marker_hare/previews/marker_hare-all.gif) |
 | [Drift Narwhal](drift_narwhal/) | ![Drift Narwhal](drift_narwhal/previews/drift_narwhal-3d.png) | ![Drift Narwhal full animation](drift_narwhal/previews/drift_narwhal-all.gif) |
+| [Sled Samoyed](sled_samoyed/) | ![Sled Samoyed](sled_samoyed/previews/sled_samoyed-3d.png) | ![Sled Samoyed full animation](sled_samoyed/previews/sled_samoyed-all.gif) |
+| [Frost Fox](frost_fox/) | ![Frost Fox](frost_fox/previews/frost_fox-3d.png) | ![Frost Fox full animation](frost_fox/previews/frost_fox-all.gif) |
+| [Musk Ox](musk_ox/) | ![Musk Ox](musk_ox/previews/musk_ox-3d.png) | ![Musk Ox full animation](musk_ox/previews/musk_ox-all.gif) |
+| [Trail Ptarmigan](trail_ptarmigan/) | ![Trail Ptarmigan](trail_ptarmigan/previews/trail_ptarmigan-3d.png) | ![Trail Ptarmigan full animation](trail_ptarmigan/previews/trail_ptarmigan-all.gif) |
+| [Kettle Walrus](kettle_walrus/) | ![Kettle Walrus](kettle_walrus/previews/kettle_walrus-3d.png) | ![Kettle Walrus full animation](kettle_walrus/previews/kettle_walrus-all.gif) |
+| [Polar Cub](polar_cub/) | ![Polar Cub](polar_cub/previews/polar_cub-3d.png) | ![Polar Cub full animation](polar_cub/previews/polar_cub-all.gif) |
+| [Bell Reindeer](bell_reindeer/) | ![Bell Reindeer](bell_reindeer/previews/bell_reindeer-3d.png) | ![Bell Reindeer full animation](bell_reindeer/previews/bell_reindeer-all.gif) |
+| [Lamp Ermine](lamp_ermine/) | ![Lamp Ermine](lamp_ermine/previews/lamp_ermine-3d.png) | ![Lamp Ermine full animation](lamp_ermine/previews/lamp_ermine-all.gif) |
+| [Signal Tern](signal_tern/) | ![Signal Tern](signal_tern/previews/signal_tern-3d.png) | ![Signal Tern full animation](signal_tern/previews/signal_tern-all.gif) |
+| [Sledge Strider](sledge_strider/) | ![Sledge Strider](sledge_strider/previews/sledge_strider-3d.png) | ![Sledge Strider full animation](sledge_strider/previews/sledge_strider-all.gif) |
 | [Supply Crate](supply_crate/) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) |
 | [Crystal Crate](crystal_crate/) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) |
 | [Camp Post](camp_post/) | ![Camp Post](camp_post/previews/camp_post-3d.png) | ![Camp Post](camp_post/previews/camp_post-3d.png) |
@@ -33,11 +43,13 @@
 | [Glacier Compass](glacier_compass/) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) |
 | [Ice Axe](ice_axe/) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) |
 
-[Download all twenty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all thirty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
 On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole. A hare runs ahead with the trail markers, and a narwhal swims through the aurora overhead with the spare bedrolls.
+
+The second wave joined on the long crossing. A samoyed in orange booties leads the sled team and a reindeer rings the bells on the last mile. A musk ox breaks the wind at the back, a walrus brews tea on its kettle, and a polar cub follows for the cocoa. A fox listens for mouse tunnels, an ermine checks the snow tunnels with a tiny lantern, and a ptarmigan walks the mail between them. A tern carries the messages overhead, and a brass walker on skis hauls the heavy crates.
 
 ## Playing in Bedrock
 
@@ -54,6 +66,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:scarf_seal ~ ~ ~
 /summon modelling:marker_hare ~ ~ ~
 /summon modelling:drift_narwhal ~ ~ ~
+/summon modelling:sled_samoyed ~ ~ ~
+/summon modelling:frost_fox ~ ~ ~
+/summon modelling:musk_ox ~ ~ ~
+/summon modelling:trail_ptarmigan ~ ~ ~
+/summon modelling:kettle_walrus ~ ~ ~
+/summon modelling:polar_cub ~ ~ ~
+/summon modelling:bell_reindeer ~ ~ ~
+/summon modelling:lamp_ermine ~ ~ ~
+/summon modelling:signal_tern ~ ~ ~
+/summon modelling:sledge_strider ~ ~ ~
 /give @s modelling:supply_crate
 /give @s modelling:crystal_crate
 /give @s modelling:camp_post
@@ -74,7 +96,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:ice_axe
 ```
 
-All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All twenty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 ```text
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:stomp

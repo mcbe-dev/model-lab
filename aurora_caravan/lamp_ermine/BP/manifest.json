@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lamp Ermine BP",
+    "description": "Aurora Caravan: Lamp Ermine",
+    "uuid": "6d60e9aa-44a4-4088-820b-74a3eedac3fb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "104fb131-8afe-460c-8afe-ec5091166dd4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "95f23e2e-4beb-47a2-84c0-a8ab7c83d628",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

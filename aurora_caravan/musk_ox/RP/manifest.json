@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Musk Ox RP",
+    "description": "Aurora Caravan: Musk Ox",
+    "uuid": "9b61415d-b278-4715-827c-0501c7214923",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3ebb1514-3aeb-43f6-83b2-7fb8d037afe0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

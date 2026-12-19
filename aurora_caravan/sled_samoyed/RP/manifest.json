@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sled Samoyed RP",
+    "description": "Aurora Caravan: Sled Samoyed",
+    "uuid": "45e37150-27ab-49ef-8cba-e58c8980f734",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e60cad66-9656-498d-8aa1-7ff49cf8b382",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

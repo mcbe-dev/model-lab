@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:frost_fox",
+      "geometry": {
+        "default": "geometry.modelling.frost_fox"
+      },
+      "textures": {
+        "default": "textures/entity/frost_fox",
+        "dim1": "textures/entity/frost_fox_dim1",
+        "dim2": "textures/entity/frost_fox_dim2",
+        "dim3": "textures/entity/frost_fox_dim3",
+        "dim4": "textures/entity/frost_fox_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.frost_fox.idle",
+        "walk": "animation.modelling.frost_fox.walk",
+        "pounce": "animation.modelling.frost_fox.pounce",
+        "hit": "animation.modelling.frost_fox.hit",
+        "death": "animation.modelling.frost_fox.death",
+        "state": "controller.animation.modelling.frost_fox"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.frost_fox"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0e6d8",
+        "overlay_color": "#8cc6b8"
+      }
+    }
+  }
+}

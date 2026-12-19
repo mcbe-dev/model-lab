@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Frost Fox BP",
+    "description": "Aurora Caravan: Frost Fox",
+    "uuid": "c248427c-a9a4-410b-8f97-a698c6cf9a1e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e18e57fa-afee-4520-87f0-552054ab572a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93ca9f7d-7475-45ab-8695-cf813782280d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

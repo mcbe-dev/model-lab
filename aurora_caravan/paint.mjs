@@ -19,7 +19,9 @@ export const ramps = {
  pelt: ramp('2b2d38 3b3e4b 4e5260 646978 7e8493'),
  blush: ramp('b0566a d4748a ec98a8 f8bcc4'),
  antler: ramp('a2988f c0b5aa dad0c4 efe8dc fbf8f0'),
- ruff: ramp('a87a3c cfa054 eac67c f8e2a8 fff4d2')
+ ruff: ramp('a87a3c cfa054 eac67c f8e2a8 fff4d2'),
+ walrus: ramp('6b3e3a 8c5449 aa6c5a c38870 d9a68a'),
+ deer: ramp('3e3029 56443a 6e5a4c 88735f a08b74')
 }
 const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(n)))
 const tone = (name, n) => ramps[name][clamp(n, ramps[name].length - 1)]
@@ -109,6 +111,14 @@ const styles = {
  fluff: f => tone('fur', (f.side === 5 ? 3 : 5) + (cluster(f, 2) > .55 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 2 : 0) - (noise(f.x, f.y) > .82 ? 1 : 0)),
  white: strands('fur', 5, 7),
  hide: solid('hide', 2),
+ shag: (f, seed) => strands('wood', 3, Number(seed ?? 0) * 13 + 5)(f),
+ deer: strands('deer', 2, 6),
+ walrus(f) {
+  const {x, y, side} = f, n = cluster(f, 7)
+  if (side < 4 && f.H > 4 && (y + Math.floor(noise(x, side, 2) * 3)) % 5 === 0 && noise(Math.floor(x / 3), y, side) > .5) return tone('walrus', 2)
+  return tone('walrus', 3 + (n > .72 ? 1 : n < .22 ? -1 : 0) - (side === 5 ? 2 : 0) - (side < 4 && y === f.H - 1 && f.H > 2 ? 1 : 0))
+ },
+ walhide: solid('walrus', 2),
  tooth: solid('fur', 5),
  antler: solid('antler', 3),
  ruff: f => tone('ruff', 3 + (cluster(f, 1) > .6 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 2 : 0) - (f.side === 5 ? 2 : 0) - (noise(f.x, f.y, 4) > .84 ? 1 : 0)),

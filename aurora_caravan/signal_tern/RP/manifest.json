@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Signal Tern RP",
+    "description": "Aurora Caravan: Signal Tern",
+    "uuid": "aa05df7f-fa3a-432e-8019-163b24d2bc30",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "15ef294d-9a35-4623-8bfa-bee1607ece13",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sledge Strider RP",
+    "description": "Aurora Caravan: Sledge Strider",
+    "uuid": "b3d8bbf6-3b4c-42ba-83b0-e3aee1fa1095",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4eafb124-2d37-4242-8d9c-a1463800f265",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

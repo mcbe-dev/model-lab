@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:signal_tern",
+      "geometry": {
+        "default": "geometry.modelling.signal_tern"
+      },
+      "textures": {
+        "default": "textures/entity/signal_tern",
+        "dim1": "textures/entity/signal_tern_dim1",
+        "dim2": "textures/entity/signal_tern_dim2",
+        "dim3": "textures/entity/signal_tern_dim3",
+        "dim4": "textures/entity/signal_tern_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.signal_tern.idle",
+        "fly": "animation.modelling.signal_tern.fly",
+        "dive": "animation.modelling.signal_tern.dive",
+        "hit": "animation.modelling.signal_tern.hit",
+        "death": "animation.modelling.signal_tern.death",
+        "state": "controller.animation.modelling.signal_tern"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.signal_tern"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0e6d8",
+        "overlay_color": "#191e29"
+      }
+    }
+  }
+}

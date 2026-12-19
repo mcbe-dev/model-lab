@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Walrus BP",
+    "description": "Aurora Caravan: Kettle Walrus",
+    "uuid": "4ee98ed5-46ca-4579-85eb-35661536038c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ff8be984-be84-426e-87c1-4c0d83b17ff1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "28a67103-44ee-4e69-8ddf-ad57da22e11e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

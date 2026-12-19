@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Trail Ptarmigan BP",
+    "description": "Aurora Caravan: Trail Ptarmigan",
+    "uuid": "1adb0204-d04b-4535-8c49-87ca04b88242",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1e0eb51e-ca54-44f4-8ecd-d53349901a63",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8259be63-3adb-4f2e-8a46-c6ac71dd7d49",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

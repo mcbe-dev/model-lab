@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Polar Cub BP",
+    "description": "Aurora Caravan: Polar Cub",
+    "uuid": "472a4c12-3806-4107-8c54-4e658d22983b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e3358491-73fc-42e7-8239-d561a636559e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d3ce4f8a-00da-4aec-8bfa-1e72fba60866",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

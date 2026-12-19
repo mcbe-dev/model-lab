@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Walrus RP",
+    "description": "Aurora Caravan: Kettle Walrus",
+    "uuid": "28a67103-44ee-4e69-8ddf-ad57da22e11e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2c67da19-04c7-4cd8-8ca5-dec945e2195f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

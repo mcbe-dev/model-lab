@@ -4,8 +4,8 @@ import {sides} from './kit.mjs'
 
 const tile = 16
 const fissures = new Set(['-4,-5', '-4,-4', '-3,-4', '-3,-3', '4,-5', '4,-4', '5,-4', '5,-3'])
-const snowy = (i, j) => Math.abs(i) > 7 || j === 5 || j === -5 && i % 5 !== 3 || [[-7, 0], [-7, 1], [7, 1], [7, -1], [1, -4], [-2, -2], [6, 3]].some(([a, b]) => a === i && b === j)
-const missing =(i, j) => Math.abs(i) === 9 && (j === -5 || j === 5) || j === -5 && [-6, -1, 2, 7].includes(i)
+const snowy = (i, j) => Math.abs(i) > 10 || j === 5 || j === -6 && i % 5 !== 3 || [[-7, 0], [-7, 1], [7, 1], [7, -1], [1, -4], [-2, -2], [6, 3]].some(([a, b]) => a === i && b === j)
+const missing =(i, j) => Math.abs(i) === 12 && (j === -6 || j === 5) || j === -6 && [-9, -6, -1, 2, 7, 10].includes(i)
 
 function aurora(view) {
  const {W, H} = view, u = W / 480
@@ -23,19 +23,24 @@ function aurora(view) {
 }
 
 export function renderScene(models) {
- const view = stage(1440, 960, {yaw: 0, pitch: .3, span: 330, center: [0, 39]}, {quality: 2})
+ const view = stage(1440, 960, {yaw: 0, pitch: .3, span: 430, center: [0, 44]}, {quality: 2})
  aurora(view)
  const put = (id, x, y, z, turn = 0, time = 0, clip = 'idle') => {
   const model = models[id]
   view.place(model, model.mob ? poseAt(model.bones, model.clips[clip], time) : undefined, {at: [x, y, z], turn})
  }
- for (let i = -9; i <= 9; i++) for (let j = -5; j <= 5; j++) {
+ for (let i = -12; i <= 12; i++) for (let j = -6; j <= 5; j++) {
   if (!missing(i, j)) put(fissures.has(i + ',' + j) ? 'glacier_fissure' : snowy(i, j) ? 'glacier_ice' : 'trail_ice', i * tile, -tile, j * tile)
  }
  const cast = [
   ['summit_mammoth', 24, 0, 26, .7, .9, 62, 24], ['trail_calf', -94, 0, -40, -.55, .4, 22, 9],
   ['pathfinder_penguin', -44, 0, -60, .12, .8, 20, 8], ['pack_husky', 40, 0, -54, -.62, .5, 20, 8],
-  ['scarf_seal', 106, 0, -56, .3, .6, 26, 9], ['marker_hare', 0, 0, -74, -.3, .4, 14, 6]
+  ['scarf_seal', 106, 0, -56, .3, .6, 26, 9], ['marker_hare', 0, 0, -74, -.3, .4, 14, 6],
+  ['musk_ox', -170, 0, 34, .8, .5, 26, 14], ['kettle_walrus', -166, 0, -44, .5, .9, 26, 12],
+  ['bell_reindeer', 172, 0, 36, -.8, .6, 20, 10], ['sledge_strider', 168, 0, -40, -.6, .4, 18, 10],
+  ['frost_fox', -126, 0, -94, .5, .7, 12, 6], ['polar_cub', -72, 0, -96, .2, .5, 14, 8],
+  ['trail_ptarmigan', -28, 0, -100, .4, .3, 8, 5], ['lamp_ermine', 52, 0, -98, -.5, .6, 12, 5],
+  ['sled_samoyed', 120, 0, -94, -.4, .5, 16, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const [x, z] of [[-138, 4], [-98, 24], [112, 24], [138, 4]]) {
@@ -55,6 +60,7 @@ export function renderScene(models) {
  put('antler_wisp', -126, 40, 30, -.3, .6)
  put('balloon_scout', 122, 64, 20, .16, .5)
  put('drift_narwhal', -8, 106, 10, -1.2, .7)
+ put('signal_tern', 70, 118, 6, -.5, .3)
  view.halo(4.2, .45)
  return view.finish()
 }

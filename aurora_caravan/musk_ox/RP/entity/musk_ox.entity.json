@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:musk_ox",
+      "geometry": {
+        "default": "geometry.modelling.musk_ox"
+      },
+      "textures": {
+        "default": "textures/entity/musk_ox",
+        "dim1": "textures/entity/musk_ox_dim1",
+        "dim2": "textures/entity/musk_ox_dim2",
+        "dim3": "textures/entity/musk_ox_dim3",
+        "dim4": "textures/entity/musk_ox_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.musk_ox.idle",
+        "walk": "animation.modelling.musk_ox.walk",
+        "snort": "animation.modelling.musk_ox.snort",
+        "hit": "animation.modelling.musk_ox.hit",
+        "death": "animation.modelling.musk_ox.death",
+        "state": "controller.animation.modelling.musk_ox"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.musk_ox"
+      ],
+      "spawn_egg": {
+        "base_color": "#3f2c25",
+        "overlay_color": "#dad0c4"
+      }
+    }
+  }
+}

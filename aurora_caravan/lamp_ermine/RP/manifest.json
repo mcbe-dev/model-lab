@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lamp Ermine RP",
+    "description": "Aurora Caravan: Lamp Ermine",
+    "uuid": "95f23e2e-4beb-47a2-84c0-a8ab7c83d628",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d5ab830e-fced-4ea6-81b0-de5bb06db445",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

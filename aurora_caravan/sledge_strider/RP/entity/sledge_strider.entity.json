@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sledge_strider",
+      "geometry": {
+        "default": "geometry.modelling.sledge_strider"
+      },
+      "textures": {
+        "default": "textures/entity/sledge_strider",
+        "dim1": "textures/entity/sledge_strider_dim1",
+        "dim2": "textures/entity/sledge_strider_dim2",
+        "dim3": "textures/entity/sledge_strider_dim3",
+        "dim4": "textures/entity/sledge_strider_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sledge_strider.idle",
+        "walk": "animation.modelling.sledge_strider.walk",
+        "scan": "animation.modelling.sledge_strider.scan",
+        "hit": "animation.modelling.sledge_strider.hit",
+        "death": "animation.modelling.sledge_strider.death",
+        "state": "controller.animation.modelling.sledge_strider"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sledge_strider"
+      ],
+      "spawn_egg": {
+        "base_color": "#d0942e",
+        "overlay_color": "#2edcae"
+      }
+    }
+  }
+}

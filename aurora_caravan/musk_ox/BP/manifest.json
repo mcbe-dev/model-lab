@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Musk Ox BP",
+    "description": "Aurora Caravan: Musk Ox",
+    "uuid": "7bfdd745-4250-41f7-8496-101ce499cd0f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "665fcfb9-bb0d-4ab6-8fe1-6dc28a7fb5ad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9b61415d-b278-4715-827c-0501c7214923",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

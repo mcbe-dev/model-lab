@@ -60,7 +60,7 @@ Browse ten themed add-ons and three [standalone packs](etc/). Open a collection 
 
 ## Working with the models
 
-Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README. Include individual GIFs and a [continuous animation reel](_motion/README.md) for every moving entity.
+Write documentation and commit messages in English. Use the full product name in snake_case for each directory. Follow the [art workflow](.agents/skills/bedrock-art/SKILL.md), [style guide](STYLE.md) and [texture guide](TEXTURES.md). Embed the latest previews in the product README. Include individual GIFs and a [continuous animation reel](_motion/README.md) for every moving entity.
 
 See the [movement gallery and controller checks](_motion/) for the original fifteen rigs.
 

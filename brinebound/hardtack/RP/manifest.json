@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hardtack RP",
+    "description": "Brinebound • Hardtack",
+    "uuid": "fca8f455-f5a2-4985-8013-db2947525630",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "48a7429e-6f19-49eb-8f31-c765dbff3ec9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hardtack BP",
+    "description": "Brinebound • Hardtack",
+    "uuid": "c26bd3a1-fdb3-4a42-8321-988643220ee8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fededc68-f0c8-48b5-8d60-acdf434fadf3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "fca8f455-f5a2-4985-8013-db2947525630",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

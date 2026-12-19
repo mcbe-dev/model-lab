@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:verdigris_scrap",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_verdigris_scrap",
+      "minecraft:display_name": {
+        "value": "item.modelling:verdigris_scrap.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coral Ledge RP",
+    "description": "Brinebound • Coral Ledge",
+    "uuid": "2d199ba1-4a3a-43c6-8195-03ed8a387cc2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f08a7c4b-a94d-415e-8927-84519a798f35",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

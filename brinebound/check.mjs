@@ -7,6 +7,7 @@ import {PNG} from 'pngjs'
 import omggif from 'omggif'
 import {products} from './models.mjs'
 import {emissive} from './paint.mjs'
+import {blocks,items} from './blocks.mjs'
 process.chdir(import.meta.dirname)
 const read=f=>JSON.parse(fs.readFileSync(f))
 const ids=new Set()
@@ -118,6 +119,68 @@ for(const {id} of products){
   }
  }
  console.log('PASS',id,i,'cubes',names.size,'bones')
+}
+const lang=Buffer.from(all['RP/texts/en_US.lang']).toString()
+const terrain=JSON.parse(Buffer.from(all['RP/textures/terrain_texture.json'])).texture_data
+for(const {id,title,light,solid} of blocks){
+ const zip=archive(id+'/'+id+'.mcaddon')
+ for(const f in zip){
+  assert(fs.readFileSync(id+'/'+f).equals(zip[f]))
+  if(!f.includes('texts/')&&!f.endsWith('manifest.json')&&!f.endsWith('terrain_texture.json'))assert.deepEqual(zip[f],all[f])
+ }
+ const bp=read(id+'/BP/blocks/'+id+'.json')['minecraft:block'],c=bp.components
+ assert.equal(bp.description.identifier,'modelling:'+id)
+ assert.equal(c['minecraft:light_emission'],light)
+ assert.deepEqual(c['minecraft:collision_box'],solid)
+ for(const box of [c['minecraft:collision_box'],c['minecraft:selection_box']])box.origin.forEach((v,i)=>assert(v>=(i===1?0:-8)&&v+box.size[i]<=(i===1?16:8)))
+ const key=c['minecraft:material_instances']['*'].texture
+ assert.equal(terrain[key].textures,'textures/blocks/'+id)
+ assert(lang.includes('tile.modelling:'+id+'.name='+title))
+ const geo=read(id+'/RP/models/blocks/'+id+'.geo.json')['minecraft:geometry'][0]
+ assert.equal(geo.description.identifier,c['minecraft:geometry'])
+ assert.equal(geo.bones.length,1)
+ const bb=read(id+'/'+id+'.bbmodel')
+ const atlas=PNG.sync.read(Buffer.from(bb.textures[0].source.split(',')[1],'base64'))
+ const texture=PNG.sync.read(fs.readFileSync(id+'/RP/textures/blocks/'+id+'.png'))
+ assert(texture.data.equals(atlas.data))
+ assert.deepEqual([atlas.width,atlas.height],[geo.description.texture_width,geo.description.texture_height])
+ const used=new Set()
+ for(const {uv:[u,v],size:[w,h,d]} of geo.bones[0].cubes){
+  assert([w,h,d].every(n=>n>0&&Number.isInteger(n)))
+  for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
+   const k=y*atlas.width+x
+   assert(!used.has(k));used.add(k)
+   if(y>=v+d||x>=u+d&&x<u+d+2*w)assert.equal(atlas.data[4*k+3],255)
+  }
+ }
+ for(const view of ['3d','front','back','left','right','top','bottom','texture','icon'])assert(fs.existsSync(id+'/previews/'+id+'-'+view+'.png'))
+ console.log('PASS',id,geo.bones[0].cubes.length,'cubes block')
+}
+const atlasItems=JSON.parse(Buffer.from(all['RP/textures/item_texture.json'])).texture_data
+for(const {id,title,kind} of items){
+ const zip=archive(id+'/'+id+'.mcaddon')
+ for(const f in zip){
+  assert(fs.readFileSync(id+'/'+f).equals(zip[f]))
+  if(!f.includes('texts/')&&!f.endsWith('manifest.json')&&!f.endsWith('item_texture.json'))assert.deepEqual(zip[f],all[f])
+ }
+ const item=read(id+'/BP/items/'+id+'.json')['minecraft:item'],c=item.components
+ assert.equal(item.description.identifier,'modelling:'+id)
+ assert.equal(atlasItems[c['minecraft:icon']].textures,'textures/items/'+id)
+ assert.equal(c['minecraft:display_name'].value,'item.modelling:'+id+'.name')
+ assert(lang.includes('item.modelling:'+id+'.name='+title))
+ assert.equal(c['minecraft:max_stack_size'],kind==='Tool'?1:64)
+ if(kind==='Food')assert(c['minecraft:food']&&c['minecraft:use_animation']==='eat'&&c['minecraft:use_modifiers'].use_duration>0)
+ const icon=PNG.sync.read(fs.readFileSync(id+'/RP/textures/items/'+id+'.png'))
+ assert.deepEqual([icon.width,icon.height],[16,16])
+ // The silhouette keeps a transparent margin and a dark outline on every filled edge.
+ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+  const a=icon.data[4*(y*16+x)+3]
+  assert(a===0||a===255)
+  if(a&&(x===0||y===0||x===15||y===15))assert.fail(id+' icon touches the edge')
+ }
+ const big=PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-icon.png'))
+ assert.deepEqual([big.width,big.height],[256,256])
+ console.log('PASS',id,'item')
 }
 for(const args of [['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
  execFileSync(process.execPath,args,{stdio:'inherit'})

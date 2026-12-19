@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Verdigris Scrap RP",
+    "description": "Brinebound • Verdigris Scrap",
+    "uuid": "011478a1-c662-4617-8975-28ca8398bc39",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f59c35d5-4f27-4878-8b2f-ae18ae44d867",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

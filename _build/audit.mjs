@@ -27,7 +27,7 @@ for(const dir of products){
  }
  for(const file of list.filter(f=>f.endsWith('.geo.json'))){
   for(const geo of json(file)['minecraft:geometry']){
-   if(dir.startsWith('brinebound/')){
+   if(dir.startsWith('brinebound/')&&!file.includes('/models/blocks/')){
     const {diameter,center}=envelope(geo.bones,json(dir+'/RP/animations/'+id+'.animation.json').animations)
     const d=geo.description
     if(d.visible_bounds_width<8){

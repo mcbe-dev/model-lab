@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Verdigris Plating BP",
+    "description": "Brinebound • Verdigris Plating",
+    "uuid": "3fe594b4-61ce-4c64-82a4-c88b49574104",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b21ddc4b-91bb-4096-803d-f73fc0a6da6f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "51d19839-f847-4f1a-81a8-5b560281dbb6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

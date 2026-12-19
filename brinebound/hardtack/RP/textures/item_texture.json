@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "hardtack",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_hardtack": {
+      "textures": "textures/items/hardtack"
+    }
+  }
+}

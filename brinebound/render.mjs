@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
+import {blocks} from './blocks.mjs'
 import {renderScene} from './scene.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
@@ -22,7 +23,8 @@ function sample(track,t,v=0){
  }
  return x
 }
-for(const p of products){
+const members=[...products,...blocks]
+for(const p of members){
  const {id,mob}=p,k=mob?'entity':'blocks',dir=id+'/'
  p.dir=dir
  p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
@@ -145,7 +147,7 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
 const margin=p=>p.action==='unlock'?1.19:1.12
 if(audit){
- for(const p of products){
+ for(const p of members){
   p.edge=Infinity
   for(const [,a,e] of views)camera(100,100,a,e,p.span,p.center).place(p,'',0)
   const c=camera(100,100,p.yaw,p.pitch,p.span*margin(p),p.center)
@@ -158,7 +160,7 @@ if(audit){
  process.exit()
 }
 const sceneOnly=process.argv.includes('--scene')
-const selected=products.filter(p=>!sceneOnly&&(!process.argv.includes('--only')||process.argv.includes(p.id)))
+const selected=members.filter(p=>!sceneOnly&&(!process.argv.includes('--only')||process.argv.includes(p.id)))
 const reelsOnly=process.argv.includes('--reels-only')
 if(wanted('scene')&&(sceneOnly||!reelsOnly&&!process.argv.includes('--only')))
  save('previews/brinebound',renderScene(camera,products))
@@ -187,7 +189,7 @@ function animateGif(file,count,get){
  }
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
-if(!process.argv.includes('--still'))for(const p of selected){
+if(!process.argv.includes('--still'))for(const p of selected.filter(p=>p.mob)){
  const draw=(key,t,rig)=>render(rig,352,p.yaw,p.pitch,key,t,'hero',margin(p))
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
    (reelPose,key,t)=>draw(key,t,{...p,reelPose}))

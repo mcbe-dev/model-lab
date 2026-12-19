@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Basalt Hound BP",
+    "description": "Void Hollow • Basalt Hound",
+    "uuid": "a629adb9-76a9-4aeb-853a-3b747da0338f",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "437291cd-ddd3-401a-81ca-234dba54f245",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3a98ca36-877d-4a71-8ea3-304224bf69b8",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

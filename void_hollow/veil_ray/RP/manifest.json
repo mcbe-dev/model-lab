@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Veil Ray RP",
+    "description": "Void Hollow • Veil Ray",
+    "uuid": "70bebed5-f111-46fc-8770-b880033b4ec9",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6e2ac8e9-960d-4b1f-8dfa-550e9d55d868",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

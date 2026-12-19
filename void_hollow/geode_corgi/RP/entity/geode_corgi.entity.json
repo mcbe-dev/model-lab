@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:geode_corgi",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:geode_corgi_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.geode_corgi"
+      },
+      "textures": {
+        "default": "textures/entity/geode_corgi",
+        "fade1": "textures/entity/geode_corgi_fade1",
+        "fade2": "textures/entity/geode_corgi_fade2",
+        "fade3": "textures/entity/geode_corgi_fade3",
+        "fade4": "textures/entity/geode_corgi_fade4",
+        "fade5": "textures/entity/geode_corgi_fade5",
+        "light6": "textures/entity/geode_corgi_light6",
+        "light7": "textures/entity/geode_corgi_light7",
+        "light8": "textures/entity/geode_corgi_light8",
+        "light9": "textures/entity/geode_corgi_light9",
+        "light10": "textures/entity/geode_corgi_light10",
+        "light11": "textures/entity/geode_corgi_light11",
+        "light12": "textures/entity/geode_corgi_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.geode_corgi.idle",
+        "attack": "animation.modelling.geode_corgi.attack",
+        "hit": "animation.modelling.geode_corgi.hit",
+        "death": "animation.modelling.geode_corgi.death",
+        "summon": "animation.modelling.geode_corgi.summon",
+        "walk": "animation.modelling.geode_corgi.walk",
+        "run": "animation.modelling.geode_corgi.run",
+        "jump": "animation.modelling.geode_corgi.jump",
+        "ranged": "animation.modelling.geode_corgi.ranged",
+        "state": "controller.animation.modelling.geode_corgi",
+        "reaction": "controller.animation.modelling.geode_corgi.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.geode_corgi"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:quill_hedgehog",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:quill_hedgehog_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.quill_hedgehog"
+      },
+      "textures": {
+        "default": "textures/entity/quill_hedgehog",
+        "fade1": "textures/entity/quill_hedgehog_fade1",
+        "fade2": "textures/entity/quill_hedgehog_fade2",
+        "fade3": "textures/entity/quill_hedgehog_fade3",
+        "fade4": "textures/entity/quill_hedgehog_fade4",
+        "fade5": "textures/entity/quill_hedgehog_fade5",
+        "light6": "textures/entity/quill_hedgehog_light6",
+        "light7": "textures/entity/quill_hedgehog_light7",
+        "light8": "textures/entity/quill_hedgehog_light8",
+        "light9": "textures/entity/quill_hedgehog_light9",
+        "light10": "textures/entity/quill_hedgehog_light10",
+        "light11": "textures/entity/quill_hedgehog_light11",
+        "light12": "textures/entity/quill_hedgehog_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.quill_hedgehog.idle",
+        "attack": "animation.modelling.quill_hedgehog.attack",
+        "hit": "animation.modelling.quill_hedgehog.hit",
+        "death": "animation.modelling.quill_hedgehog.death",
+        "summon": "animation.modelling.quill_hedgehog.summon",
+        "walk": "animation.modelling.quill_hedgehog.walk",
+        "run": "animation.modelling.quill_hedgehog.run",
+        "jump": "animation.modelling.quill_hedgehog.jump",
+        "ranged": "animation.modelling.quill_hedgehog.ranged",
+        "state": "controller.animation.modelling.quill_hedgehog",
+        "reaction": "controller.animation.modelling.quill_hedgehog.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.quill_hedgehog"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:shard_crow",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:shard_crow_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.shard_crow"
+      },
+      "textures": {
+        "default": "textures/entity/shard_crow",
+        "fade1": "textures/entity/shard_crow_fade1",
+        "fade2": "textures/entity/shard_crow_fade2",
+        "fade3": "textures/entity/shard_crow_fade3",
+        "fade4": "textures/entity/shard_crow_fade4",
+        "fade5": "textures/entity/shard_crow_fade5",
+        "light6": "textures/entity/shard_crow_light6",
+        "light7": "textures/entity/shard_crow_light7",
+        "light8": "textures/entity/shard_crow_light8",
+        "light9": "textures/entity/shard_crow_light9",
+        "light10": "textures/entity/shard_crow_light10",
+        "light11": "textures/entity/shard_crow_light11",
+        "light12": "textures/entity/shard_crow_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.shard_crow.idle",
+        "attack": "animation.modelling.shard_crow.attack",
+        "hit": "animation.modelling.shard_crow.hit",
+        "death": "animation.modelling.shard_crow.death",
+        "summon": "animation.modelling.shard_crow.summon",
+        "walk": "animation.modelling.shard_crow.walk",
+        "run": "animation.modelling.shard_crow.run",
+        "jump": "animation.modelling.shard_crow.jump",
+        "ranged": "animation.modelling.shard_crow.ranged",
+        "state": "controller.animation.modelling.shard_crow",
+        "reaction": "controller.animation.modelling.shard_crow.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.shard_crow"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

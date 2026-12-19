@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:star_jelly",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:star_jelly_ranged_orb_0",
+        "ranged_orb_1": "modelling:star_jelly_ranged_orb_1",
+        "ranged_orb_2": "modelling:star_jelly_ranged_orb_2",
+        "ranged_orb_3": "modelling:star_jelly_ranged_orb_3"
+      },
+      "geometry": {
+        "default": "geometry.modelling.star_jelly"
+      },
+      "textures": {
+        "default": "textures/entity/star_jelly",
+        "fade1": "textures/entity/star_jelly_fade1",
+        "fade2": "textures/entity/star_jelly_fade2",
+        "fade3": "textures/entity/star_jelly_fade3",
+        "fade4": "textures/entity/star_jelly_fade4",
+        "fade5": "textures/entity/star_jelly_fade5",
+        "light6": "textures/entity/star_jelly_light6",
+        "light7": "textures/entity/star_jelly_light7",
+        "light8": "textures/entity/star_jelly_light8",
+        "light9": "textures/entity/star_jelly_light9",
+        "light10": "textures/entity/star_jelly_light10",
+        "light11": "textures/entity/star_jelly_light11",
+        "light12": "textures/entity/star_jelly_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.star_jelly.idle",
+        "attack": "animation.modelling.star_jelly.attack",
+        "hit": "animation.modelling.star_jelly.hit",
+        "death": "animation.modelling.star_jelly.death",
+        "summon": "animation.modelling.star_jelly.summon",
+        "fly": "animation.modelling.star_jelly.fly",
+        "ranged": "animation.modelling.star_jelly.ranged",
+        "state": "controller.animation.modelling.star_jelly",
+        "reaction": "controller.animation.modelling.star_jelly.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.star_jelly"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

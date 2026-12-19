@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Veil Ray BP",
+    "description": "Void Hollow • Veil Ray",
+    "uuid": "44ce5af7-8f2b-4f7f-8120-4ea3ee3fcb37",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "27c446e1-b136-4f63-8779-faee5b6f83bc",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "70bebed5-f111-46fc-8770-b880033b4ec9",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Shard Crow BP",
+    "description": "Void Hollow • Shard Crow",
+    "uuid": "613a4784-ed87-447c-8459-4745568163be",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b75d1489-8f7c-4905-8002-6f854ac276f2",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5e859e08-a7e3-4944-83c8-cbfe4563b3e3",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

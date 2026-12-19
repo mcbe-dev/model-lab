@@ -1,0 +1,216 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:gloom_toad",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:attacking": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:ranged": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:health": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 0.9
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "modelling:action": {
+        "minecraft:timer": {
+          "time": 2.5,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:cast": {
+        "minecraft:timer": {
+          "time": 2.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:fade": {
+        "minecraft:timer": {
+          "time": 2.65,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:physics": {
+          "has_gravity": true,
+          "has_collision": true
+        }
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "modelling:attack": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:cast"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:action"
+              ]
+            },
+            "set_property": {
+              "modelling:attacking": true,
+              "modelling:ranged": false
+            }
+          }
+        ]
+      },
+      "modelling:ranged": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:action"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:cast"
+              ]
+            },
+            "set_property": {
+              "modelling:attacking": false,
+              "modelling:ranged": true
+            }
+          }
+        ]
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:action",
+            "modelling:cast"
+          ]
+        },
+        "set_property": {
+          "modelling:attacking": false,
+          "modelling:ranged": false
+        }
+      },
+      "modelling:death": {
+        "sequence": [
+          {
+            "filters": {
+              "test": "bool_property",
+              "domain": "modelling:dying",
+              "operator": "!=",
+              "value": true
+            },
+            "remove": {
+              "component_groups": [
+                "modelling:action",
+                "modelling:cast"
+              ]
+            },
+            "add": {
+              "component_groups": [
+                "modelling:fade"
+              ]
+            },
+            "set_property": {
+              "modelling:attacking": false,
+              "modelling:ranged": false,
+              "modelling:dying": true
+            }
+          }
+        ]
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        }
+      }
+    }
+  }
+}

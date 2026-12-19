@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Newt RP",
+    "description": "Void Hollow • Rift Newt",
+    "uuid": "3eaa5822-3c55-410f-8c4c-5a2f6969e8f6",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "24b30e4b-a124-4e58-869d-cdb42ed3b5c0",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

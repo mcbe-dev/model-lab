@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Star Jelly RP",
+    "description": "Void Hollow • Star Jelly",
+    "uuid": "b5af5c5a-88e0-4a06-8eae-bf3e3bc2f986",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b7756b3f-b9fd-4b1d-85b0-3ce9e4120f79",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

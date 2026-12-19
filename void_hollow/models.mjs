@@ -2,6 +2,7 @@ import {side} from '../_build/sides.mjs'
 import {addYoung} from './young.mjs'
 import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'
+import {addKin} from './kin.mjs'
 import {addBlocks} from './blocks.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
@@ -154,6 +155,7 @@ const sides=[-1,1]
 
 
 addFriends(product,products)
+addKin(product,products)
 // Building blocks sit before the juveniles and bosses, which the scene finds from the end of the list.
 addBlocks(product)
 addYoung(product,products)

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Quill Hedgehog RP",
+    "description": "Void Hollow • Quill Hedgehog",
+    "uuid": "cb24760a-4cd3-49ae-8d33-7fe8a7b013ab",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8d7380e1-4673-43eb-8d32-917ed12f1bac",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

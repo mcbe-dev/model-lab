@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gloom Toad RP",
+    "description": "Void Hollow • Gloom Toad",
+    "uuid": "d8c703d5-cd74-45c4-8c82-d93f20b22f91",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "73e39f92-c58b-4626-8910-6d163b63e8d2",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

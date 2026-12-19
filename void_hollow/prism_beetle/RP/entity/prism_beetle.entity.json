@@ -1,0 +1,71 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:prism_beetle",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:prism_beetle_ranged_orb_0",
+        "ranged_ray_1": "modelling:prism_beetle_ranged_ray_1"
+      },
+      "geometry": {
+        "default": "geometry.modelling.prism_beetle"
+      },
+      "textures": {
+        "default": "textures/entity/prism_beetle",
+        "fade1": "textures/entity/prism_beetle_fade1",
+        "fade2": "textures/entity/prism_beetle_fade2",
+        "fade3": "textures/entity/prism_beetle_fade3",
+        "fade4": "textures/entity/prism_beetle_fade4",
+        "fade5": "textures/entity/prism_beetle_fade5",
+        "light6": "textures/entity/prism_beetle_light6",
+        "light7": "textures/entity/prism_beetle_light7",
+        "light8": "textures/entity/prism_beetle_light8",
+        "light9": "textures/entity/prism_beetle_light9",
+        "light10": "textures/entity/prism_beetle_light10",
+        "light11": "textures/entity/prism_beetle_light11",
+        "light12": "textures/entity/prism_beetle_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.prism_beetle.idle",
+        "attack": "animation.modelling.prism_beetle.attack",
+        "hit": "animation.modelling.prism_beetle.hit",
+        "death": "animation.modelling.prism_beetle.death",
+        "summon": "animation.modelling.prism_beetle.summon",
+        "walk": "animation.modelling.prism_beetle.walk",
+        "run": "animation.modelling.prism_beetle.run",
+        "jump": "animation.modelling.prism_beetle.jump",
+        "ranged": "animation.modelling.prism_beetle.ranged",
+        "state": "controller.animation.modelling.prism_beetle",
+        "reaction": "controller.animation.modelling.prism_beetle.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.prism_beetle"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

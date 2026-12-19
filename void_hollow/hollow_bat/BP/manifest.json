@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hollow Bat BP",
+    "description": "Void Hollow • Hollow Bat",
+    "uuid": "d69a9f5f-2896-4bc3-8cde-dc4ea234c771",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "23de2a04-bf52-4aff-8e73-a86adfeccd22",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8e936dba-0d10-4a33-897c-ac3535f13dae",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

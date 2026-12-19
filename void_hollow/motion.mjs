@@ -24,7 +24,7 @@ export function animate(p){
   if(p.friend){
    const shell=p.id==='shardback',fox=p.id==='lantern_kit',ear=part==='ear',owl=p.id==='moon_owlet'
    idle[name]={position:wave(t=>[0,foot?0:(p.airborne?1.2:shell?.2:.42)*delta(t),0])}
-   if(wing)idle[name].rotation=wave(t=>[0,0,s*(owl?25:12)*Math.sin(t*(owl?6:2))])
+   if(wing)idle[name].rotation=wave(t=>[0,0,s*(owl?25:p.airborne?12:3)*Math.sin(t*(owl?6:2))])
    if(ear)idle[name].rotation=wave(t=>[5*delta(t),0,s*16*Math.max(0,Math.sin(t*s))**12])
    if(tail)idle[name].rotation=wave(t=>[p.airborne?13*delta(t):0,fox?19*Math.sin(t):8*delta(t),0])
    if(owl&&part==='head')idle[name].rotation=wave(t=>[0,14*Math.sin(t),8*Math.sin(2*t)])
@@ -92,7 +92,7 @@ export function animate(p){
  for(const [mode,bones,length,loop] of [['idle',idle,3.2,true],['attack',attack,1.6,'hold_on_last_frame'],['hit',hit,.5,'hold_on_last_frame'],['death',death,.95,'hold_on_last_frame'],['summon',summon,1.2,'hold_on_last_frame']]){
   clips['animation.modelling.'+p.id+'.'+mode]={bones,animation_length:length,loop}
  }
- const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
+ const actions=p.boss?[['fly',1.6]]:p.airborne?[['fly',p.id==='starfin'||p.slow?1.2:.6]]:p.friend&&p.id!=='shardback'?[['walk',.8],['run',.5],['jump',.5]]:moth?[['fly',.6]]:bug?[['walk',.6],['run',.4],['jump',.5]]:[['walk',1.2],['run',.8]]
  for(const [action,length] of actions){
   const bones={},fast=action==='run',jump=action==='jump'
   for(const {name} of rig){
@@ -101,7 +101,7 @@ export function animate(p){
    const set=(channel,fn)=>{track[channel]=Object.fromEntries(cycle(length,fn).map(([t,v])=>[t.toFixed(2),v]))}
    if(p.friend){
     const owl=p.id==='moon_owlet',bun=p.id==='duskcap_bun',shell=p.id==='shardback'
-    const front=index==='0'?1:-1,foot=part==='foot',ear=part==='ear',tail=part==='tail'
+    const front=+index%2?-1:1,foot=part==='foot',ear=part==='ear',tail=part==='tail'
     if(p.airborne){
      set('position',a=>[0,1.1*Math.sin(a),0])
      if(part==='wing')set('rotation',a=>[0,-s*12,s*(owl?48*Math.sin(a+.32*Math.sin(a)):19*Math.cos(a))])
@@ -114,6 +114,8 @@ export function animate(p){
      set('position',a=>[0,(fast?1.9:1.2)*Math.max(0,phase*Math.sin(a)),(fast?2:1.3)*phase*Math.cos(a)])
     }else{
      set('position',a=>[0,(shell?.26:fast?1.4:.6)*Math.sin(a)**2,0])
+     // Birds push the head forward on each step and pull it back while the foot is planted.
+     if(p.bird&&part==='head')set('position',a=>[0,(fast?1.4:.6)*Math.sin(a)**2,-(fast?1.6:1.2)*Math.max(0,Math.sin(2*a))])
      if(ear||tail)set('rotation',a=>[ear?8+12*Math.sin(a):8*Math.cos(a),tail?16*Math.sin(a):0,0])
     }
    }else if(moth){

@@ -9,6 +9,16 @@ export const spells={
  shardback:['Crystal volley','fan',3],
  starfin:['Tidal pulse','pulse',3],
  moon_owlet:['Moon needles','split',4],
+ basalt_hound:['Howl rings','pulse',3],
+ geode_corgi:['Geode spray','fan',4],
+ rift_newt:['Rift spit','split',2],
+ prism_beetle:['Prism lance','beam',1],
+ star_jelly:['Star rain','arc',4],
+ hollow_bat:['Echo darts','split',4],
+ quill_hedgehog:['Quill volley','fan',5],
+ gloom_toad:['Bubble hex','pulse',3],
+ veil_ray:['Veil wave','helix',3],
+ shard_crow:['Shard caw','fan',3],
  rift_wyrm:['Meteor clutch','arc',5],
  eclipse_engine:['Satellite barrage','helix',6]
 }

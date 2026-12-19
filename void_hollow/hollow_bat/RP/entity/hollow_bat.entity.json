@@ -1,0 +1,68 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:hollow_bat",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:hollow_bat_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.hollow_bat"
+      },
+      "textures": {
+        "default": "textures/entity/hollow_bat",
+        "fade1": "textures/entity/hollow_bat_fade1",
+        "fade2": "textures/entity/hollow_bat_fade2",
+        "fade3": "textures/entity/hollow_bat_fade3",
+        "fade4": "textures/entity/hollow_bat_fade4",
+        "fade5": "textures/entity/hollow_bat_fade5",
+        "light6": "textures/entity/hollow_bat_light6",
+        "light7": "textures/entity/hollow_bat_light7",
+        "light8": "textures/entity/hollow_bat_light8",
+        "light9": "textures/entity/hollow_bat_light9",
+        "light10": "textures/entity/hollow_bat_light10",
+        "light11": "textures/entity/hollow_bat_light11",
+        "light12": "textures/entity/hollow_bat_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.hollow_bat.idle",
+        "attack": "animation.modelling.hollow_bat.attack",
+        "hit": "animation.modelling.hollow_bat.hit",
+        "death": "animation.modelling.hollow_bat.death",
+        "summon": "animation.modelling.hollow_bat.summon",
+        "fly": "animation.modelling.hollow_bat.fly",
+        "ranged": "animation.modelling.hollow_bat.ranged",
+        "state": "controller.animation.modelling.hollow_bat",
+        "reaction": "controller.animation.modelling.hollow_bat.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.hollow_bat"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

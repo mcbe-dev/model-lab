@@ -90,6 +90,18 @@ function checkStates(id, client, server, controller, clips) {
  }
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
+ // Fatal damage must start the scripted death so the vanilla flop never plays.
+ const [fatal, spent] = server.components['minecraft:damage_sensor'].triggers
+ assert.equal(fatal.on_damage.event, 'modelling:death', id)
+ assert.deepEqual(fatal.on_damage.filters.all_of.map(f => f.test), ['has_damage', 'bool_property'], id)
+ assert.equal(fatal.on_damage.filters.all_of[0].value, 'fatal', id)
+ assert.equal(fatal.deals_damage, 'no', id)
+ assert.equal(spent.on_damage.filters.domain, 'modelling:dying', id)
+ assert.equal(spent.deals_damage, 'no', id)
+ const death = events['modelling:death']
+ assert(death.remove.component_groups.includes('modelling:alive'), id + ' keeps wandering while dying')
+ assert.equal(component_groups['modelling:fading']['minecraft:movement'].value, 0, id)
+ for (const key of Object.keys(server.components)) assert(!/^minecraft:behavior\./.test(key), id + ' ' + key + ' survives death')
 }
 function checkGait(name, bones, poses) {
  const feet = bones.filter(b => /^(leg|foot)_/.test(b.name) && !bones.some(c => c.parent === b.name))
@@ -126,6 +138,10 @@ function checkMotion({id, bones}, clips, view) {
    assert(low[1] > -1.5, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
    assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
    for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')
+  }
+  if (name.endsWith('.death')) {
+   const {low} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length)))
+   assert(Math.abs(low[1]) <= .5, name + ' ends ' + low[1].toFixed(2) + ' units off the floor')
   }
  }
 }

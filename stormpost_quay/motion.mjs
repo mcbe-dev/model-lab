@@ -12,6 +12,14 @@ const smooth = t => {
 const hold = (u, rise, peak, fall, end) => smooth((u - rise) / (peak - rise)) * (1 - smooth((u - fall) / (end - fall)))
 const strike = (u, at, width) => max(0, 1 - Math.abs(u - at) / width) ** 2
 const range = n => Array.from({length: n}, (_, i) => i)
+// Eases between [u, value] knots, e.g. a root height that keeps a falling body on the floor.
+const knots = (u, list) => {
+ const next = list.findIndex(([at]) => at > u)
+ if (next < 0) return list.at(-1)[1]
+ if (!next) return list[0][1]
+ const [[u0, a], [u1, b]] = [list[next - 1], list[next]]
+ return a + (b - a) * smooth((u - u0) / (u1 - u0))
+}
 
 function poser() {
  const pose = {}
@@ -182,7 +190,7 @@ const stork = {
  },
  death(p, u) {
   const fold = smooth(u / .5), rest = smooth((u - .35) / .5)
-  p.move('heart', 0, -5 * fold + 4.5 * fold * (1 - fold))
+  p.move('heart', 0, -4.55 * fold + 4.5 * fold * (1 - fold))
   for (const s of sides) {
    p.turn('leg_' + side(s), -44 * fold)
    p.turn('shin_' + side(s), 76 * fold)
@@ -241,7 +249,8 @@ const ram = {
  },
  death(p, u) {
   const tip = smooth((u - .08) / .5) ** 1.5, rest = smooth((u - .45) / .4)
-  p.move('heart', 16 * tip, 8 * sin(PI * tip) - 2 * tip + strike(u, .64, .07))
+  const floor = [[0, 0], [.12, .2], [.22, 1.2], [.31, 2.9], [.37, 2.2], [.43, -1.2], [.49, -3.2], [.55, -1.7], [.62, -1.2], [1, -1]]
+  p.move('heart', 16 * tip, knots(u, floor) + strike(u, .64, .07))
   p.turn('heart', 0, 0, -82 * tip)
   p.move('head', 0, 0, -1.5 * rest)
   p.turn('head', -7 * rest, 0, 8 * tip)
@@ -540,7 +549,7 @@ const ray = {
  },
  death(p, u) {
   const sink = smooth(u / .6), rest = smooth((u - .35) / .45), flail = wave(u, 0, 4) * (1 - sink)
-  p.move('heart', 0, -18 * sink + .6 * strike(u, .64, .07))
+  p.move('heart', 0, -17.4 * sink + .6 * strike(u, .64, .07))
   p.turn('heart', 0, 0, 8 * hold(u, .05, .25, .35, .6))
   for (const s of sides) {
    p.turn('wing_' + side(s), 0, 0, s * (10 * flail - 8 * rest))
@@ -620,7 +629,7 @@ const octopus = {
  },
  death(p, u) {
   const sink = smooth(u / .65), rest = smooth((u - .4) / .4)
-  p.move('heart', 0, 3 * (1 - sink) - 14 * sink)
+  p.move('heart', 0, 3 * (1 - sink) - 13.25 * sink)
   p.turn('heart', -3 * rest, 0, 4 * wave(u, 0, 2) * (1 - sink))
   p.turn('balloon', 3 * rest, 0, -5 * rest)
   for (const arm of arms) {
@@ -777,7 +786,7 @@ const beetle = {
  },
  death(p, u) {
   const fall = smooth(u / .45), rest = smooth((u - .3) / .5)
-  p.move('heart', 0, -3.4 * fall + .4 * strike(u, .5, .07))
+  p.move('heart', 0, -3.97 * fall + .4 * strike(u, .5, .07))
   for (const {bone, s} of legs) {
    p.move(bone, s * 3.4 * fall, 3 * fall)
    p.turn(bone, 0, 0, s * 4 * fall)

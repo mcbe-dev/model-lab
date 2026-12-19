@@ -35,7 +35,7 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 /event entity @e[type=modelling:courier_stork,c=1] modelling:death
 \`\`\`
 
-Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity.
+Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A fatal hit raises the same event instead of killing the creature, so a natural kill also plays the full clip, ending at rest on the floor, without the vanilla sideways tip and red flash. While dying the creature ignores further damage, stops wandering and keeps its facing.
 
 ## Building with the blocks
 

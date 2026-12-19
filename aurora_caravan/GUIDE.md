@@ -39,9 +39,9 @@ Orange covers the gear only, and each creature wears it in one or two places. Re
 
 Model each item in [items.mjs](items.mjs) with the same kit and paint styles as the blocks. Keep it between 4 and 16 units on its longest side and put the grip at the origin, under an empty `grip_root` bone that the attachable binds to the hand slot. Give `hold` a third-person and a first-person pose. The preview arm leans 18 degrees forward in third person and 80 degrees in first person, so tilt upright props back by the same amount.
 
-Draw item icons as 16 by 16 character sketches of the model in [items.mjs](items.mjs). Each letter names a step of one of these ramps, and the builder adds the dark outline around every painted pixel except steam.
+Draw item icons as 16 by 16 character sketches of the model in [items.mjs](items.mjs). Each letter names a step of one of these ramps, and the builder adds the outline around every painted pixel except steam. The outline is a dark tone of the material it borders, so ice and brass keep their own hue at the edge.
 
-Build full-cube blocks such as Snow Bricks and Sled Planks from patterns that repeat every 16 pixels, so neighboring blocks join without seams.
+Build full-cube blocks such as Snow Bricks and Sled Planks from patterns that repeat every 16 pixels, so neighboring blocks join without seams. Paint side patterns from `around` in [paint.mjs](paint.mjs), the distance along the four side faces, so snow drips, streaks and cracks continue around corners. Ice uses broad 4 by 3 texel patches, and a crack starts at an edge and stops after a few rows. Replace checkerboard dithering with flat tones, 2 texel twists or one hard diagonal change.
 
 ## Emission
 

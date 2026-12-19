@@ -34,6 +34,24 @@ function cluster({x, y, W, H, side}, seed = 0) {
  return noise(Math.floor((x + row % 2) / 2), row, W * .37 + H * .19 + side + seed)
 }
 const border = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+// Distance along the four side faces of a box UV strip, so patterns carry around corners.
+const around = ({x, side, size: [w, , d]}) => [0, d, d + w, 2 * d + w][side] + x
+// Broad low-contrast patches, 4 texels wide and 3 high, for stone and ice.
+const patch = (u, y, seed) => noise(Math.floor(u / 4), Math.floor((y + (Math.floor(u / 4) % 2) * 2) / 3), seed)
+// A crack that wanders down from the top edge of a face, then stops.
+function crack(u, y, seed, length) {
+ if (y >= length) return false
+ let at = 1 + Math.floor(noise(seed, 1) * 12)
+ for (let i = 1; i <= y; i++) at += noise(seed, i + 3) > .6 ? 1 : noise(seed, i + 3) < .25 ? -1 : 0
+ return u === at
+}
+// The fissure path, one column per row, from the back edge of the top face
+// down the front face. Row 16 is the first row of the front face.
+const rift = Array.from({length: 48}, (_, i) => i).reduce((path, i) => {
+ const last = path.at(-1) ?? 7, step = noise(i, 2, 21)
+ path.push(Math.max(5, Math.min(10, last + (step > .62 ? 1 : step < .3 ? -1 : 0))))
+ return path
+}, [])
 
 function solid(name, middle, {contrast = 1, rim = 1} = {}) {
  return f => {
@@ -219,8 +237,12 @@ const styles = {
  },
  pennant(f) {
   if (f.side !== 1 && f.side !== 3) return
-  if (Math.abs(f.x + .5 - f.W / 2) > (f.H - f.y) * .34) return
-  return tone('cloth', f.y === 0 ? 5 : 3 + (noise(f.x, f.y) > .6 ? 1 : 0))
+  // A swallowtail: a square flag with a V cut into the lower edge.
+  const from = f.x + .5 - f.W / 2, notch = f.y - (f.H - 3)
+  if (notch >= 0 && Math.abs(from) < notch + 1) return
+  if (f.y === 0) return tone('cloth', 5)
+  if (f.y === 1) return tone('fur', 6)
+  return tone('cloth', (f.side === 1 ? from : -from) > f.W / 2 - 1 || f.y === f.H - 1 ? 2 : 3)
  },
  sash(f, index) {
   const {x, y, W, H, side} = f, last = index !== '0'
@@ -231,7 +253,7 @@ const styles = {
   if (index !== '2' && (y + 1) % 4 === 0) return tone('fur', 5)
   return tone('cloth', 3 + (cluster(f) > .6 ? 1 : 0))
  },
- rope: f => tone('ruff', 1 + (f.x + f.y) % 2),
+ rope: f => tone('ruff', 1 + Math.floor((f.x + f.y) / 2) % 2 - (f.side === 5 ? 1 : 0)),
  ear(f) {
   const {x, y, W, H, side} = f
   if (side === 4 || side < 4 && y < 2 + (x + side) % 2) return tone('black', 2 + (y === 0 ? 1 : 0))
@@ -299,30 +321,46 @@ const styles = {
  },
  crystal(f) {
   const {x, y, W, H, side} = f
-  if (side > 3) return tone('ice', 4 + (x + y) % 2)
+  if (side > 3) return tone('ice', x + y < W ? 5 : 4)
   return tone('ice', 5 - y * 3 / H - (x === W - 1 ? 1 : 0) + (x === 0 ? .6 : 0) - (noise(x, y) > .8 ? 1 : 0))
  },
  glacier(f) {
   const {x, y, side} = f
-  if (side === 4) return tone('snow', 3 + (cluster(f) > .5 ? 1 : 0) - (cluster(f, 3) > .86 ? 1 : 0))
-  const drip = 3 + Math.floor(noise(Math.floor(x / 3), 0, 4) * 3)
-  if (side < 4 && y < drip) return tone('snow', y === drip - 1 ? 1 : 3 + (cluster(f) > .6 ? 1 : 0))
-  const n = cluster(f, 6)
-  return tone('glacier', 2 + (n > .7 ? 1 : n < .3 ? -1 : 0) - (y > 12 ? 1 : 0))
+  if (side === 4) return tone('snow', 3 + (patch(x, y, 31) > .55 ? 1 : 0))
+  if (side === 5) return tone('glacier', 1 + (patch(x, y, 33) > .6 ? 1 : 0))
+  const u = around(f), drip = 2 + Math.floor(noise(Math.floor(u / 3), 0, 4) * 3)
+  if (y < drip) return tone('snow', y === drip - 1 ? 2 : 3 + (patch(u, y, 35) > .6 ? 1 : 0))
+  if (y === drip) return tone('glacier', 1)
+  if (side % 3 === 0 && crack(x, y - drip, side * 7 + 40, 5)) return tone('glacier', 0)
+  const n = patch(u, y, 37)
+  return tone('glacier', 2 + (n > .72 ? 1 : n < .22 ? -1 : 0) - (y > 13 ? 1 : 0))
  },
  polished(f) {
-  const {x, y, side} = f, drift = noise(Math.floor(x / 4), Math.floor(y / 4), side + 2) * .7 + noise(Math.floor(x / 2), Math.floor(y / 2), side + 8) * .3
-  if (side === 4 && drift > .72) return tone('snow', 2 + (noise(x, y) > .5 ? 1 : 0))
-  const streak = (x + y * 2 + side * 5) % 13 < 2 && noise(Math.floor((x + y) / 6), side) > .4
-  return tone('glacier', (side === 4 ? 3 : 2) + (streak ? 1 : 0) - (cluster(f, 5) < .3 ? 1 : 0) - (side < 4 && y > 12 ? 1 : 0))
+  const {x, y, W, H, side} = f
+  if (side === 4) {
+   const corners = [[0, 0, 4], [W - 1, 0, 2], [0, H - 1, 3], [W - 1, H - 1, 5]]
+   const drift = Math.min(...corners.map(([cx, cy, r]) => Math.abs(x - cx) + Math.abs(y - cy) - r))
+   if (drift < 0) return tone('snow', drift < -2 ? 3 : 2)
+   if (drift === 0) return tone('glacier', 4)
+   const streak = (x - y + 32) % 7 === 0 && noise(Math.floor((x + y) / 5), 1, 9) > .35
+   return tone('glacier', 3 + (streak ? 1 : 0) - (patch(x, y, 41) < .25 ? 1 : 0))
+  }
+  if (side === 5) return tone('glacier', 1 + (patch(x, y, 45) > .6 ? 1 : 0))
+  const u = around(f), streak = (u + y * 2) % 13 < 2 && noise(Math.floor((u + y) / 6), 5) > .4
+  return tone('glacier', 2 + (streak ? 1 : 0) - (patch(u, y, 43) < .25 ? 1 : 0) - (y > 12 ? 1 : 0))
  },
  fissure(f) {
-  const {x, y, side} = f, path = [7, 7, 8, 9, 9, 8, 7, 6, 6, 7, 8, 8, 9, 8, 8, 7][y], gap = Math.abs(x - path)
-  const branch = y > 4 && y < 10 && x === path + y - 3
-  if (gap < 2 && side < 5) return tone('glow', gap ? 1 + y % 2 : 3 + (y % 3 === 0 ? 1 : 0))
-  if (branch && side < 5) return tone('glow', 1)
-  if (gap === 2 && side < 5) return tone('glacier', 0)
-  return side === 4 ? styles.polished(f) : styles.glacier(f)
+  const {x, y, W, side} = f
+  const path = side === 4 ? rift[y + 16] : side === 1 ? rift[y + 32] : side === 3 ? W - 1 - rift[15 - y] : null
+  const gap = path === null ? Infinity : Math.abs(x - path)
+  // Two hairline branches leave the rift on the top face.
+  const branch = side === 4 && (x > path + 1 && x < path + 7 && y === 4 + Math.floor((x - path) / 3) ||
+   x < path - 1 && x > path - 6 && y === 12 - Math.floor((path - x) / 3))
+  if (gap === 0) return tone('glow', 3 + (y % 4 === 1 ? 1 : 0))
+  if (gap === 1) return tone('glow', 1)
+  if (branch) return tone('glow', 2)
+  if (gap === 2) return tone('glacier', 0)
+  return side === 4 ? tone('glacier', 3 - (patch(x, y, 47) < .3 ? 1 : 0)) : styles.glacier(f)
  },
  eye(f) {
   const {x, y, W, H} = f
@@ -348,30 +386,31 @@ const styles = {
  },
  brick(f) {
   const {x, y, side} = f, row = Math.floor(y / 4), along = (x + (row % 2) * 4) % 8, brick = Math.floor((x + (row % 2) * 4) / 8)
-  if (y % 4 === 3 || along === 7) return tone('snow', noise(x, y, side + 3) > .7 ? 1 : 0)
-  const shade = noise(brick, row, side) > .6 ? 1 : 0
-  return tone('snow', 2 + shade + (y % 4 === 0 || along === 0 ? 1 : 0) - (y % 4 === 2 && along > 3 ? 1 : 0) - (noise(x, y, side + 9) > .88 ? 1 : 0))
+  if (y % 4 === 3 || along === 7) return tone('snow', side === 4 ? 1 : 0)
+  const shade = noise(brick, row, side) > .6 ? 1 : 0, chip = noise(brick, row, side + 9) > .7
+  if (chip && y % 4 === 0 && along > 4) return tone('snow', 1)
+  return tone('snow', 2 + shade + (y % 4 === 0 ? 1 : 0) - (y % 4 === 2 && along > 2 ? 1 : 0))
  },
  sled(f) {
   const {x, y, side} = f, row = Math.floor(y / 4), across = y % 4, joint = (row * 7 + 3 + side * 5) % 16
   if (across === 3) return tone('wood', 1)
   if (x === joint) return tone('wood', 1)
-  if (across === 1 && (x === (joint + 1) % 16 || x === (joint + 15) % 16)) return tone('strap', 4)
-  const grain = noise(Math.floor(x / 3), y, row + side * 4)
+  if (across > 0 && across < 3 && x === (joint + 15) % 16) return tone('strap', across === 1 ? 4 : 2)
+  const grain = noise(Math.floor(x / 6), y, row + side * 4)
   return tone('wood', 3 + (across === 0 ? 1 : 0) - (grain < .3 ? 1 : 0) - (across === 2 && grain < .6 ? 1 : 0))
  },
  log(f) {
   const {x, y, W, H, side} = f
   if (side === 1 || side === 3) {
    const corner = (x === 0 || x === W - 1) && (y === 0 || y === H - 1)
-   if (corner) return tone('wood', 1)
-   if (border(f) === 0) return tone('ruff', 2 - (noise(x, y, 4) > .6 ? 1 : 0))
-   return tone('ruff', x === 1 && y === 1 ? 2 : 3 + (x + y) % 2)
+   if (corner) return tone('fur', 1)
+   if (border(f) === 0) return tone('fur', y === 0 || x === 0 ? 4 : 2)
+   return tone('ruff', x + y < 3 ? 4 : 3)
   }
-  const [across, along] = side > 3 ? [x, y] : [y, x]
-  const n = noise(across, Math.floor(along / 3), side + 6)
-  if (noise(along, across, 13) > .93) return tone('fur', 4)
-  return tone('wood', 2 + (n > .65 ? 1 : n < .25 ? -1 : 0) + (side === 4 ? 1 : 0) - (side === 5 || side < 4 && across === H - 1 ? 1 : 0))
+  const [across, along] = side > 3 ? [x, y] : [y, x], span = side > 3 ? W : H
+  const n = noise(Math.floor(along / 4), across, side + 6)
+  if (across > 0 && across < span - 1 && noise(Math.floor(along / 3), across >> 1, side + 13) > .6 && along % 3 < 2) return tone('hide', 2 + (across === 1 ? 1 : 0))
+  return tone('fur', 4 + (n > .7 ? 1 : n < .25 ? -1 : 0) + (side === 4 ? 1 : 0) - (side === 5 || side < 4 && across === H - 1 ? 2 : 0))
  },
  map(f) {
   const {x, y, W, H, side} = f
@@ -400,7 +439,7 @@ const styles = {
  grate(f) {
   if (f.side === 1 && f.x % 2 === 1 && f.y > 0) return tone('strap', 2 + (f.y === 1 ? 1 : 0))
   if (f.side === 1) return tone('lamp', f.y === 0 ? 2 : 4 - Math.floor(f.y / 2))
-  return tone('strap', 2 + (f.x + f.y) % 2)
+  return tone('strap', 2 + (f.y === 0 ? 1 : 0))
  },
  pot(f) {
   const {x, y, side} = f
@@ -417,7 +456,7 @@ const styles = {
  // Held items
  shard(f, part) {
   const {x, y, W, H, side} = f
-  if (part === 'tip' || side === 4) return tone('glow', 3 + (x + y) % 2)
+  if (part === 'tip' || side === 4) return tone('glow', side === 4 || x === 0 ? 4 : 3)
   if (side === 5) return tone('ice', 1)
   const rise = 1 - (y + .5) / H, band = Math.abs(y - H * .4 - noise(x, side, 2) * 2) < 1
   if (band) return tone('glow', 2 + (x === 0 ? 1 : 0))
@@ -428,34 +467,33 @@ const styles = {
   if (side < 4 && (x + Number(seed)) % 3 === 0 && y > 0 && y < H - 1) return tone('fur', 3 - (noise(x, y) > .7 ? 1 : 0))
   return strands('fur', 5, Number(seed) * 7 + 3)(f)
  },
- yarn: f => tone('fur', 4 + (f.x + f.y) % 2),
+ yarn: f => tone('fur', 4 + Math.floor((f.x + f.y) / 2) % 2),
  enamel(f, part) {
   const {x, y, W, H, side} = f
   if (part === 'arm') return tone('cloth', 3 + (side === 4 ? 1 : 0) - (side === 5 ? 1 : 0) + (noise(x, y, side) > .75 ? 1 : 0))
-  if (side > 3) return tone('strap', 2 + (x + y) % 2)
+  if (side > 3) return tone('strap', (side === 4 ? 2 : 1) + (border(f) === 0 ? 1 : 0))
   if (y === H - 1) return tone('strap', 2)
   if (side < 3 && snowflake(W, H - 1, 0)(x, y)) return tone('fur', y < H / 2 ? 6 : 5)
-  if (noise(x, y, side + 4) > .93) return tone('fur', 5)
   return tone('cloth', 3 + (x === 0 ? 1 : 0) - (x === W - 1 ? 1 : 0) + (y === 0 ? 1 : 0))
  },
- rim: f => tone('strap', 2 + (f.side === 4 ? 1 : 0) + (noise(f.x, f.y, f.side) > .6 ? 1 : 0) - (f.side === 5 ? 1 : 0)),
+ rim: f => tone('strap', 2 + (f.side === 4 || f.side < 4 && f.y === 0 ? 2 : 0) - (f.side === 5 ? 1 : 0)),
  cocoa(f) {
   const {x, y, side} = f
-  if (side !== 4) return tone('wood', 1 + (x + y) % 2)
+  if (side !== 4) return tone('wood', y === 0 ? 2 : 1)
   const swirl = Math.abs(Math.hypot(x - 1.5, y - 2) - 2) < .6
   return tone('wood', swirl ? 4 : 2 + (noise(x, y, 3) > .6 ? 1 : 0))
  },
  mallow: f => tone('fur', 6 - (f.side === 5 ? 2 : 0) - (f.side < 4 && f.y === f.H - 1 ? 1 : 0) - (noise(f.x, f.y, f.side) > .7 ? 1 : 0)),
  case(f, part) {
   const {x, y, side} = f
-  if (part === 'rib') return tone('brass', 1 + (x + y) % 2)
+  if (part === 'rib') return tone('brass', 1 + (y === 0 || f.side === 4 ? 1 : 0))
   if (side < 4 && x % 3 === 1) return tone('brass', 1)
   return styles.brass(f)
  },
  bezel: f => tone('brass', 3 + (f.side === 4 && (f.x + f.y) % 4 === 0 ? 1 : 0) - (f.side === 5 ? 2 : 0) - (f.side < 4 ? 1 : 0)),
  dial(f) {
   const {x, y, W, H, side} = f
-  if (side !== 4) return tone('brass', 1 + (x + y) % 2)
+  if (side !== 4) return tone('brass', y === 0 ? 3 : 1)
   const cx = x + .5 - W / 2, cy = y + .5 - H / 2
   if ((Math.abs(cx) < .6 || Math.abs(cy) < .6) && Math.max(Math.abs(cx), Math.abs(cy)) > 1.6) return tone('strap', 3)
   return tone('lens', 2 - (Math.hypot(cx, cy) > 2.3 ? 1 : 0) + ((x + 2 * y) % 5 === 0 ? 1 : 0))
@@ -463,7 +501,7 @@ const styles = {
  needle(f) {
   const {y, H, side} = f
   if (side === 4 || side === 5) return tone('cloth', y < H / 2 ? 3 + (y === 0 ? 1 : 0) : 0)
-  return tone('strap', 2 + (f.x + y) % 2)
+  return tone('strap', 2 + (y === 0 ? 1 : 0))
  },
  lid(f) {
   const {x, y, W, H, side} = f, edge = border(f)
@@ -481,7 +519,7 @@ const styles = {
  },
  steel(f, part) {
   const {x, y, W, H, side} = f
-  if (part === 'spike') return tone('strap', 3 + (x + y) % 2)
+  if (part === 'spike') return tone('strap', side === 4 || x === 0 ? 4 : 3)
   const n = cluster(f, 3)
   return tone('snow', 2 + (side === 4 || side < 4 && y === 0 ? 1 : 0) + (n > .7 ? 1 : n < .2 ? -1 : 0) - (side === 5 || side < 4 && y === H - 1 && H > 2 ? 1 : 0) - (part === 'adze' && x === W - 1 ? 1 : 0))
  },

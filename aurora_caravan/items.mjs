@@ -4,6 +4,8 @@ import {product, sides} from './kit.mjs'
 
 // Each icon is a 16x16 sketch in the caravan ramps. The outline is added
 // around every painted pixel except steam, which fades into the background.
+// It takes a dark tone of the material it borders, so ice gets a deep teal
+// edge and brass a deep brown one instead of one shared black.
 const keys = {
  o: 'black:1',
  a: 'ice:0', b: 'ice:1', c: 'ice:2', d: 'ice:3', e: 'ice:4', f: 'ice:5',
@@ -226,18 +228,33 @@ T...............
  return {yaw: .62, pitch: .36, ...item, title, bones}
 })
 
+const ink = '11141c'
+function outline(name) {
+ const [a, b] = [ramps[name][0], ink].map(hex => [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16)))
+ return a.map((v, i) => Math.round(v * .45 + b[i] * .55).toString(16).padStart(2, '0')).join('')
+}
 export function icon({id, art}) {
  const rows = art.trim().split('\n')
  if (rows.length !== 16 || rows.some(row => row.length !== 16)) throw Error(id + ' icon must be 16x16')
  const at = (x, y) => rows[y]?.[x] ?? '.'
  const image = new PNG({width: 16, height: 16})
  for (let y = 0; y < 16; y++) for (let x = 0; x < 16; x++) {
-  let key = at(x, y)
-  if (key === '.' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => !'.o'.includes(at(x + dx, y + dy)) && !soft.has(at(x + dx, y + dy)))) key = 'o'
+  let key = at(x, y), hex
+  const touching = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, -1], [1, -1], [-1, 1]].map(([dx, dy]) => at(x + dx, y + dy))
+   .filter((k, i) => !'.o'.includes(k) && !soft.has(k) && (i < 4 || key === 'o'))
+  if (key === '.' && touching.slice(0, 4).length) key = 'o'
   if (key === '.') continue
-  if (!keys[key]) throw Error(id + ' has unknown color ' + key)
-  const [name, step] = keys[key].split(':')
-  image.data.writeUInt32BE(parseInt(ramps[name][step] + 'ff', 16), 4 * (y * 16 + x))
+  if (key === 'o') {
+   const count = {}
+   for (const k of touching) if (keys[k]) count[keys[k].split(':')[0]] = (count[keys[k].split(':')[0]] ?? 0) + 1
+   const name = Object.entries(count).sort((a, b) => b[1] - a[1])[0]?.[0]
+   hex = name && name !== 'black' ? outline(name) : ramps.black[1]
+  } else {
+   if (!keys[key]) throw Error(id + ' has unknown color ' + key)
+   const [name, step] = keys[key].split(':')
+   hex = ramps[name][step]
+  }
+  image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * (y * 16 + x))
  }
  return image
 }

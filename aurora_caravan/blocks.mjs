@@ -47,9 +47,10 @@ export function addBlocks(products) {
  }
  {
   const {box, beam} = block('pennant_line', {story: 'Three orange pennants on a rope. A crew hangs one for every night spent on the ice.', solid: false, pick: {origin: [-8, 2, -2], size: [16, 14, 4]}, cutout: true})
-  for (const [a, b] of [[[-8, 14], [-3, 12.4]], [[-3, 12.4], [3, 12.4]], [[3, 12.4], [8, 14]]]) beam('rope', [...a, 0], [...b, 0], 1, 1)
-  for (const [x, y, roll] of [[-5.4, 13, 10], [0, 12.2, 0], [5.4, 13, -10]]) {
-   box('pennant', x, y - 4, 0, 5, 8, 0, {roll, pivot: [x, y, 0]})
+  // The rope sags in three spans. Each pennant hangs a little off square so it never reads as a single line from the side.
+  for (const [a, b] of [[[-8, 14], [-3, 12]], [[-3, 12], [3, 11.6]], [[3, 11.6], [8, 14]]]) beam('rope', [...a, 0], [...b, 0], 1, 1)
+  for (const [x, y, roll, yaw] of [[-5.4, 12.8, 8, 10], [0, 11.6, -3, -8], [5.4, 12.6, -10, 6]]) {
+   box('pennant', x, y - 3.5, 0, 5, 7, 0, {roll, yaw, pivot: [x, y, 0]})
    box('brass', x, y, 0, 2, 2, 2)
   }
  }
@@ -87,8 +88,14 @@ export function addBlocks(products) {
  {
   const {box} = block('firewood_stack', {story: 'Split birch stacked on two old sled runners. Every log was carried up the glacier, so nobody burns one without asking.', solid: {origin: [-8, 0, -7], size: [16, 15, 14]}})
   for (const z of [-5, 5]) box('plank', 0, 1, z, 16, 2, 3)
-  for (const [y, xs] of [[4, [-6, -2, 2, 6]], [8, [-4, 0, 4]], [12, [-2, 2]]]) for (const x of xs) box('log', x, y, 0, 4, 4, 14)
-  box('snow', 0, 14.5, 0, 6, 1, 12)
+  // Logs are cut to slightly different lengths and pushed in by hand, so the ends never line up.
+  const reach = [[0, 14], [1, 12], [-1, 14], [0, 13], [1, 14], [-1, 12], [0, 14], [1, 13], [0, 12]]
+  let n = 0
+  for (const [y, xs] of [[4, [-6, -2, 2, 6]], [8, [-4, 0, 4]], [12, [-2, 2]]]) for (const x of xs) {
+   const [z, d] = reach[n++]
+   box('log', x, y, z, 4, 4, d, y === 12 && x > 0 ? {yaw: -6} : {})
+  }
+  box('snow', -1, 14.5, 0, 6, 1, 10)
  }
  {
   const {box} = block('map_table', {story: 'A folding table with the route chart pinned flat. The orange dots mark every camp since the coast.', solid: {origin: [-8, 0, -8], size: [16, 15, 16]}})
@@ -96,8 +103,8 @@ export function addBlocks(products) {
   for (const s of sides) box('plank', 0, 4, s * 6.5, 11, 2, 1)
   box('plank', 0, 13, 0, 16, 2, 16)
   box('map', -1, 14.5, .5, 12, 1, 11)
-  box('chart', 6, 15, 1, 2, 2, 10)
-  box('compass', -5, 15.5, -4, 3, 1, 3)
+  box('chart', 6, 15, 1, 2, 2, 10, {yaw: 7})
+  box('compass', -5, 15.5, -4, 3, 1, 3, {yaw: 18})
  }
  {
   const {box} = block('camp_stove', {story: 'A riveted iron stove that melts snow for tea. The firebox glows through the grate all night.', light: 12, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}})

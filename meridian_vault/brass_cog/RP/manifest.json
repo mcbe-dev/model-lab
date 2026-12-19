@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Brass Cog RP",
+    "description": "Meridian Vault • Brass Cog",
+    "uuid": "cb51393c-172c-4034-848c-d5b2efffdc3c",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "853d7332-709e-4564-8c2b-70ade0570511",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

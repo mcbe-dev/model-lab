@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Letter RP",
+    "description": "Stormpost Quay • Airmail Letter",
+    "uuid": "3e50a4d3-bcc0-4a8c-847f-392c4e63a2c0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7b307979-bdeb-4817-8714-0dbc5452218a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

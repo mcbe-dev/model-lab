@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","animations":{"animation.modelling.postmark_stamp.hold":{"loop":true,"bones":{"grip_root":{"position":[0,"c.is_first_person ? -3.15 : -11","c.is_first_person ? 8.36 : -1"],"rotation":["c.is_first_person ? 80 : 0",0,0]}}}}}

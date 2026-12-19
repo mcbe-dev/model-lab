@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Cocoa BP",
+    "description": "Aurora Caravan: Camp Cocoa",
+    "uuid": "8d1209f0-60e2-48a0-8ccb-cea226366b21",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a895198c-91b1-4508-8a71-cb0fbc4dbd4d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7fbc65d8-c48c-404c-848a-04ec9d8a9864",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

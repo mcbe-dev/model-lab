@@ -14,8 +14,20 @@
 | [Bellwing Ray](bellwing_ray/) | ![Bellwing Ray](bellwing_ray/previews/bellwing_ray-3d.png) | ![Bellwing Ray full animation](bellwing_ray/previews/bellwing_ray-all.gif) |
 | [Keel Turtle](keel_turtle/) | ![Keel Turtle](keel_turtle/previews/keel_turtle-3d.png) | ![Keel Turtle full animation](keel_turtle/previews/keel_turtle-all.gif) |
 | [Cannon Eel](cannon_eel/) | ![Cannon Eel](cannon_eel/previews/cannon_eel-3d.png) | ![Cannon Eel full animation](cannon_eel/previews/cannon_eel-all.gif) |
+| [Verdigris Plating](verdigris_plating/) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) |
+| [Wreck Planks](wreck_planks/) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) |
+| [Coral Ledge](coral_ledge/) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) |
+| [Diving Lantern](diving_lantern/) | ![Diving Lantern](diving_lantern/previews/diving_lantern-3d.png) | ![Diving Lantern](diving_lantern/previews/diving_lantern-3d.png) |
+| [Salvage Crate](salvage_crate/) | ![Salvage Crate](salvage_crate/previews/salvage_crate-3d.png) | ![Salvage Crate](salvage_crate/previews/salvage_crate-3d.png) |
+| [Sea Pearl](sea_pearl/) | ![Sea Pearl](sea_pearl/previews/sea_pearl-3d.png) | ![Sea Pearl](sea_pearl/previews/sea_pearl-3d.png) |
+| [Tarnished Doubloon](tarnished_doubloon/) | ![Tarnished Doubloon](tarnished_doubloon/previews/tarnished_doubloon-3d.png) | ![Tarnished Doubloon](tarnished_doubloon/previews/tarnished_doubloon-3d.png) |
+| [Verdigris Scrap](verdigris_scrap/) | ![Verdigris Scrap](verdigris_scrap/previews/verdigris_scrap-3d.png) | ![Verdigris Scrap](verdigris_scrap/previews/verdigris_scrap-3d.png) |
+| [Hardtack](hardtack/) | ![Hardtack](hardtack/previews/hardtack-3d.png) | ![Hardtack](hardtack/previews/hardtack-3d.png) |
+| [Salvage Hook](salvage_hook/) | ![Salvage Hook](salvage_hook/previews/salvage_hook-3d.png) | ![Salvage Hook](salvage_hook/previews/salvage_hook-3d.png) |
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
+
+The collection holds ten creatures, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -43,6 +55,25 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The `modelling:death` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards and the others slump where they stand. The bite, lunge, bell, mine and treasure animations are visual only.
 
+## Building the port
+
+Clad the gate in [Verdigris Plating](verdigris_plating/) and lay a deck of [Wreck Planks](wreck_planks/). Edge the seabed with [Coral Ledges](coral_ledge/), stack a [Salvage Crate](salvage_crate/) or two on the deck and hang a [Diving Lantern](diving_lantern/) by the lock. The plating and planks are full cubes that tile on every side. The ledge is a half-height slab with coral that does not collide. The lantern emits light level 14. The blocks keep one fixed orientation.
+
+The salvagers carry [Sea Pearls](sea_pearl/), [Tarnished Doubloons](tarnished_doubloon/) and [Verdigris Scrap](verdigris_scrap/) as trade goods, eat [Hardtack](hardtack/) on long shifts and haul wreckage with the [Salvage Hook](salvage_hook/). The items use vanilla components only. Each one is a small box model that the hand holds through an attachable, with a 16 × 16 icon for the inventory.
+
+```text
+/give @s modelling:verdigris_plating
+/give @s modelling:wreck_planks
+/give @s modelling:coral_ledge
+/give @s modelling:diving_lantern
+/give @s modelling:salvage_crate
+/give @s modelling:sea_pearl
+/give @s modelling:tarnished_doubloon
+/give @s modelling:verdigris_scrap
+/give @s modelling:hardtack
+/give @s modelling:salvage_hook
+```
+
 ## Rebuild and review
 
 Run these commands from this directory with Node.js 24. The build writes the editable Blockbench sources, standalone packs, combined archive, previews and galleries. Save hand edits separately before rebuilding.
@@ -53,6 +84,6 @@ npm run build
 npm test
 ```
 
-[Models](models.mjs) defines the silhouettes and joints. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
+[Models](models.mjs) defines the silhouettes and joints. [Blocks](blocks.mjs) defines the block geometry and their tiling surface patterns. [Items](items.mjs) defines the held models, their hold poses and icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

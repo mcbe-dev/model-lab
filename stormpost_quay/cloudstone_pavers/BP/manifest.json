@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cloudstone Pavers BP",
+    "description": "Stormpost Quay • Cloudstone Pavers",
+    "uuid": "e0732788-829e-4ed2-85bd-caf58d2fa228",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a1541224-0c96-4f1f-8838-98460469a29b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2ef9bcbd-ec77-4f73-878b-c41e9e255b2c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "crystal_tuning_fork",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_crystal_tuning_fork": {
+      "textures": "textures/items/crystal_tuning_fork"
+    }
+  }
+}

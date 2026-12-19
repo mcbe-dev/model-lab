@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gear Tile BP",
+    "description": "Meridian Vault • Gear Tile",
+    "uuid": "c5afd437-e9d5-4025-8654-60b69ecf1dee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b47a775a-eebf-46df-86c1-3f87babf0fd5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "eb3fecdd-5e57-4c77-88f8-bd8c74335cf7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "steel_ingot",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_steel_ingot": {
+      "textures": "textures/items/steel_ingot"
+    }
+  }
+}

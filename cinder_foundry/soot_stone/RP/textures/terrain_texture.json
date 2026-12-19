@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "soot_stone",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_soot_stone": {
+      "textures": "textures/blocks/soot_stone"
+    }
+  }
+}

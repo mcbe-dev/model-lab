@@ -15,8 +15,18 @@
 | [Brass Carillon](brass_carillon/) | ![Brass Carillon](brass_carillon/previews/brass_carillon-3d.png) | ![Brass Carillon full animation](brass_carillon/previews/brass_carillon-all.gif) |
 | [Seraph Lens](seraph_lens/) | ![Seraph Lens](seraph_lens/previews/seraph_lens-3d.png) | ![Seraph Lens full animation](seraph_lens/previews/seraph_lens-all.gif) |
 | [Archive Scribe](archive_scribe/) | ![Archive Scribe](archive_scribe/previews/archive_scribe-3d.png) | ![Archive Scribe full animation](archive_scribe/previews/archive_scribe-all.gif) |
+| [Archive Marble](archive_marble/) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) |
+| [Gear Tile](gear_tile/) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) |
+| [Star Scroll Shelf](star_scroll_shelf/) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) |
+| [Blue Fire Brazier](blue_fire_brazier/) | ![Blue Fire Brazier](blue_fire_brazier/previews/blue_fire_brazier-3d.png) | ![Blue Fire Brazier](blue_fire_brazier/previews/blue_fire_brazier-3d.png) |
+| [Meridian Column](meridian_column/) | ![Meridian Column](meridian_column/previews/meridian_column-3d.png) | ![Meridian Column](meridian_column/previews/meridian_column-3d.png) |
+| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) |
+| [Star Chart Vellum](star_chart_vellum/) | ![Star Chart Vellum](star_chart_vellum/previews/star_chart_vellum-3d.png) | ![Star Chart Vellum](star_chart_vellum/previews/star_chart_vellum-3d.png) |
+| [Starglass Shard](starglass_shard/) | ![Starglass Shard](starglass_shard/previews/starglass_shard-3d.png) | ![Starglass Shard](starglass_shard/previews/starglass_shard-3d.png) |
+| [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) |
+| [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) |
 
-[Download all eleven entities](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
@@ -24,7 +34,7 @@ During that minute the second watch awakens. The lens finds the lost star, the a
 
 ## Playing in Bedrock
 
-Import the combined add-on and enable its behavior and resource packs together. Each product also has a standalone download. Choose one installation per entity to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use spawn eggs or the summon commands below in a world with cheats enabled.
+Import the combined add-on and enable its behavior and resource packs together. Each product also has a standalone download. Choose one installation per entity to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use spawn eggs or the summon and give commands below in a world with cheats enabled.
 
 ```text
 /summon modelling:zenith_keeper ~ ~ ~
@@ -38,6 +48,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:brass_carillon ~ ~ ~
 /summon modelling:seraph_lens ~ ~ ~
 /summon modelling:archive_scribe ~ ~ ~
+/give @s modelling:archive_marble
+/give @s modelling:gear_tile
+/give @s modelling:star_scroll_shelf
+/give @s modelling:blue_fire_brazier
+/give @s modelling:meridian_column
+/give @s modelling:brass_cog
+/give @s modelling:star_chart_vellum
+/give @s modelling:starglass_shard
+/give @s modelling:hourglass_cordial
+/give @s modelling:pocket_astrolabe
 ```
 
 Every custodian accepts the `modelling:death` event. It plays the full death clip, stops any spell in progress and then removes the entity. A fatal hit or `/kill` triggers the same event through a damage sensor, so health never reaches zero. The custodian never tips onto its side like a vanilla mob. It stops moving, wandering and casting, ignores further damage and plays the whole clip before it disappears. The body rests on the floor in its final pose.
@@ -61,6 +81,16 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+
+## Building with the blocks
+
+Face the walls with [Archive Marble](archive_marble/) and pave the clock gallery with [Gear Tile](gear_tile/). Stack [Meridian Column](meridian_column/) drums into a colonnade, line the reading rooms with the [Star Scroll Shelf](star_scroll_shelf/) and light them with the [Blue Fire Brazier](blue_fire_brazier/), which emits light level 14. Archive Marble and Gear Tile repeat without seams on every face. The blocks keep one fixed orientation, and the shelf opens to the north.
+
+## Carrying the items
+
+The five items are small brass, vellum and starglass props held in the hand as 3D models. Each one keeps a flat 16 px icon for the inventory. [Brass Cog](brass_cog/), [Star Chart Vellum](star_chart_vellum/) and [Starglass Shard](starglass_shard/) are crafting materials that stack to 64. [Hourglass Cordial](hourglass_cordial/) is a drink that restores 4 hunger and can always be consumed. [Pocket Astrolabe](pocket_astrolabe/) is a held trinket that hangs from the hand and does not stack.
+
+The items use vanilla components only. They have no crafting recipes, so take them from the creative inventory or with `/give`.
 
 ## Combat
 

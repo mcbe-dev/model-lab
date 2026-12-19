@@ -2,6 +2,9 @@ import fs from 'node:fs'
 import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
+import {items} from './items.mjs'
+import {PNG} from 'pngjs'
+import {vertices, bounds} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
 const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
@@ -11,9 +14,9 @@ fs.writeFileSync('README.md', `# Aurora Caravan
 
 ![Ten polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
-${collectionTable(products)}
+${collectionTable([...products, ...items])}
 
-[Download all eighteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all twenty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -26,6 +29,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 \`\`\`text
 ${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
+${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
 All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
@@ -40,6 +44,12 @@ Every creature accepts the \`modelling:death\` event, which plays the full death
 ## Building with the blocks
 
 Lay [Trail Ice](trail_ice/) for the camp floor and line its rim with [Glacier Ice](glacier_ice/). Run [Glacier Fissure](glacier_fissure/) through both to light the edge. Stack three [Camp Posts](camp_post/) at each end of a [Pennant Line](pennant_line/). Pile [Supply Crates](supply_crate/) beside a [Crystal Crate](crystal_crate/) and set a [Camp Lantern](camp_lantern/) by the tent.
+
+Wall the camp with [Snow Bricks](snow_bricks/) and floor the tents with [Sled Planks](sled_planks/). Put a [Camp Stove](camp_stove/) inside with a [Firewood Stack](firewood_stack/) beside it, and plan the next leg at the [Map Table](map_table/).
+
+## Carrying the items
+
+The caravan also carries five held items: [Aurora Shard](aurora_shard/), [Mammoth Wool](mammoth_wool/), [Camp Cocoa](camp_cocoa/), [Glacier Compass](glacier_compass/) and [Ice Axe](ice_axe/). Each one keeps a 16 px inventory icon and shows a small 3D model in the hand. An attachable binds the model to the hand slot and poses it separately for first and third person. The items use vanilla components only. Camp Cocoa is a drink, and the shard has an enchantment glint.
 
 ## Source and checks
 
@@ -80,4 +90,37 @@ for (const p of products) {
   'The icon is a separate gallery asset. ' + (mob ? 'The game uses a two-color spawn egg. ' : '') + 'The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.'
  ]
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
+}
+
+for (const {id, title, story, use, category, bones, grip} of items) {
+ const cubes = bones.flatMap(b => b.cubes)
+ const {low, high} = bounds(vertices(bones))
+ const [w, h, d] = high.map((v, i) => Math.round(v - low[i]))
+ const {width, height} = PNG.sync.read(fs.readFileSync(id + '/RP/textures/entity/' + id + '.png'))
+ const image = (key, alt) => '![' + alt + '](previews/' + id + '-' + key + '.png)'
+ fs.writeFileSync(id + '/README.md', [
+  '# ' + title,
+  story,
+  image('3d', 'Three-quarter view of ' + title),
+  `**${w} wide × ${h} high × ${d} deep** · ${cubes.length} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/)`,
+  '## Hand poses',
+  grip + ' The attachable uses one fixed `hold` pose per perspective. The previews put the model on a stand-in parka arm, with the hand slot three units above the bottom of the mitten. They show the local pose, not the exact in-game camera.',
+  list(['| First person | Third person |', '|:---:|:---:|', '| ' + image('hold-first', 'First-person grip') + ' | ' + image('hold-third', 'Third-person grip') + ' |']),
+  '## Six views',
+  list(['| Front | Back | Left |', '|:---:|:---:|:---:|', '| ' + ['front', 'back', 'left'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |',
+   '| **Right** | **Top** | **Bottom** |', '| ' + ['right', 'top', 'bottom'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |']),
+  '## Texture and icon',
+  list([`| Model texture · ${width}×${height} | Inventory icon · 16×16 |`, '|:---:|:---:|', '| ' + image('texture', 'Enlarged model texture') + ' | ' + image('icon', 'Enlarged icon') + ' |']),
+  'The model texture is painted face by face with the caravan ramps from [paint.mjs](../paint.mjs). The 16 px icon is a hand-drawn sketch of the same model in [items.mjs](../items.mjs), with a dark outline.',
+  '## Try it in a world',
+  `Enable both packs and run the command below in a world with cheats enabled. ${use} It appears in the ${category} tab of the creative inventory.`,
+  '```mcfunction\n/give @s modelling:' + id + '\n```',
+  'The previews are offline renders of the model and PNG. The hand poses in Bedrock remain unverified.',
+  '## Asset references',
+  list(['| View | Files |', '| --- | --- |',
+   `| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |`,
+   `| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [${width}×${height} texture](RP/textures/entity/${id}.png) |`]),
+  'The item is generated by [items.mjs](../items.mjs) and [build.mjs](../build.mjs). The [collection tests](../check.mjs) cover the pack references, the binding, the UV layout and the previews.',
+  '[Aurora Caravan](../) · [All themes](../../README.md)'
+ ].join('\n\n') + '\n')
 }

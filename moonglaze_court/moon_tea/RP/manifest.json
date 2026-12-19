@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Tea RP",
+    "description": "Moonglaze Court • Moon Tea",
+    "uuid": "93831dbf-0c21-43cf-843a-748058a7c4ed",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a68f41be-8dd2-484c-84e6-a19778953ccc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

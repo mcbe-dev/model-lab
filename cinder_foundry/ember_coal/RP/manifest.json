@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Coal RP",
+    "description": "Cinder Foundry • Ember Coal",
+    "uuid": "d93111dc-2006-4757-8107-d364f4ad9de8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0dd19b1b-597a-460f-8e84-2e02d476db64",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

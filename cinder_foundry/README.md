@@ -23,8 +23,18 @@
 | [Hazard Plate](hazard_plate/) | ![Hazard Plate](hazard_plate/previews/hazard_plate-3d.png) | ![Hazard Plate](hazard_plate/previews/hazard_plate-3d.png) |
 | [Grate Plate](grate_plate/) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) | ![Grate Plate](grate_plate/previews/grate_plate-3d.png) |
 | [Forge Brick](forge_brick/) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) | ![Forge Brick](forge_brick/previews/forge_brick-3d.png) |
+| [Tread Plate](tread_plate/) | ![Tread Plate](tread_plate/previews/tread_plate-3d.png) | ![Tread Plate](tread_plate/previews/tread_plate-3d.png) |
+| [Soot Stone](soot_stone/) | ![Soot Stone](soot_stone/previews/soot_stone-3d.png) | ![Soot Stone](soot_stone/previews/soot_stone-3d.png) |
+| [Tool Rack](tool_rack/) | ![Tool Rack](tool_rack/previews/tool_rack-3d.png) | ![Tool Rack](tool_rack/previews/tool_rack-3d.png) |
+| [Coal Bunker](coal_bunker/) | ![Coal Bunker](coal_bunker/previews/coal_bunker-3d.png) | ![Coal Bunker](coal_bunker/previews/coal_bunker-3d.png) |
+| [Chain Hoist](chain_hoist/) | ![Chain Hoist](chain_hoist/previews/chain_hoist-3d.png) | ![Chain Hoist](chain_hoist/previews/chain_hoist-3d.png) |
+| [Steel Ingot](steel_ingot/) | ![Steel Ingot](steel_ingot/previews/steel_ingot-3d.png) | ![Steel Ingot](steel_ingot/previews/steel_ingot-3d.png) |
+| [Ember Coal](ember_coal/) | ![Ember Coal](ember_coal/previews/ember_coal-3d.png) | ![Ember Coal](ember_coal/previews/ember_coal-3d.png) |
+| [Foundry Tea](foundry_tea/) | ![Foundry Tea](foundry_tea/previews/foundry_tea-3d.png) | ![Foundry Tea](foundry_tea/previews/foundry_tea-3d.png) |
+| [Forge Hammer](forge_hammer/) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) |
+| [Shift Token](shift_token/) | ![Shift Token](shift_token/previews/shift_token-3d.png) | ![Shift Token](shift_token/previews/shift_token-3d.png) |
 
-[Download all nineteen members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
@@ -54,6 +64,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:hazard_plate
 /give @s modelling:grate_plate
 /give @s modelling:forge_brick
+/give @s modelling:tread_plate
+/give @s modelling:soot_stone
+/give @s modelling:tool_rack
+/give @s modelling:coal_bunker
+/give @s modelling:chain_hoist
+/give @s modelling:steel_ingot
+/give @s modelling:ember_coal
+/give @s modelling:foundry_tea
+/give @s modelling:forge_hammer
+/give @s modelling:shift_token
 ```
 
 All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
@@ -70,7 +90,11 @@ Every creature accepts the `modelling:death` event. It plays the full death clip
 
 ## Building with the blocks
 
-Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnace](pouring_furnace/) and back them with [Forge Brick](forge_brick/). Lead the slag away through a row of [Slag Channels](slag_channel/). Trim the edge of the floor with [Hazard Plates](hazard_plate/) and [Grate Plates](grate_plate/). Furnish the shop with the [Foundry Anvil](foundry_anvil/), the [Quench Barrel](quench_barrel/) and an [Ingot Crate](ingot_crate/). Pave the casting floor with [Tread Plate](tread_plate/) and raise the hall walls in [Soot Stone](soot_stone/). Both are full cubes whose faces tile without seams. Hang a [Tool Rack](tool_rack/) against the wall, set a [Coal Bunker](coal_bunker/) beside the furnace and run [Chain Hoists](chain_hoist/) along the ceiling. The blocks keep one fixed orientation. The floor tiles in the concept scene are preview scenery.
+
+## Items
+
+The foundry also hands out five held items. Each one is a small 3D model that the player carries in the hand, with a flat 16 px icon for the inventory. [Steel Ingot](steel_ingot/) and [Ember Coal](ember_coal/) are materials, and Ember Coal burns twice as long as coal in a furnace. [Foundry Tea](foundry_tea/) is an enamel mug of tea that can be drunk at any time. The [Forge Hammer](forge_hammer/) is held like a tool and deals 5 damage. The [Shift Token](shift_token/) is a brass keepsake. The items use vanilla components, an attachable with one hold pose per camera and no scripts.
 
 ## Source and checks
 

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sea Pearl RP",
+    "description": "Brinebound • Sea Pearl",
+    "uuid": "f1787382-dd63-40ba-8ab4-48b81b10d78b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7ce9ff2c-aace-4fe7-862c-781e74e8b249",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Letter BP",
+    "description": "Stormpost Quay • Airmail Letter",
+    "uuid": "2bf1dade-b513-4d63-8b3a-a8221fedbbec",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "32cc5062-ea09-4817-82b9-097ae218142e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3e50a4d3-bcc0-4a8c-847f-392c4e63a2c0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salvage Crate RP",
+    "description": "Brinebound • Salvage Crate",
+    "uuid": "b7da1c69-6264-4c3d-8262-7227c7583154",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4cc278c8-2827-4a6f-8da8-1609faba0168",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tread Plate BP",
+    "description": "Cinder Foundry • Tread Plate",
+    "uuid": "846bafca-ef59-47ce-83e5-b6e183aad3db",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "20dca99c-4810-42cf-8ed1-7e5b389f8aba",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "07665fac-9815-4a9c-80fd-d0c1707010f8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

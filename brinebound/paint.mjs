@@ -1,5 +1,5 @@
 import {PNG} from 'pngjs'
-const colors={
+export const colors={
  bronze:'542932 884134 b85a30 e78039 ffb652 ffe195',
  reef:'17343e 205052 31746b 509b7d 83c697 b5e1a5',
  rose:'741d40 a72449 d83356 f95266 ff8076 ffc497',

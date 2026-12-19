@@ -5,6 +5,7 @@ import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
+import {items} from './items.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
@@ -183,4 +184,65 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+const views = ['3d', 'front', 'back', 'left', 'right', 'top', 'bottom', 'texture', 'icon', 'hold-first', 'hold-third']
+for (const {id} of items) {
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const item = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(item.description.identifier, 'modelling:' + id)
+ const key = item.components['minecraft:icon']
+ for (const pack of [zip, combined]) {
+  const {textures} = json(pack['RP/textures/item_texture.json']).texture_data[key]
+  const icon = PNG.sync.read(Buffer.from(pack['RP/' + textures + '.png']))
+  assert.deepEqual([icon.width, icon.height], [16, 16])
+  assert(json(pack['RP/textures/item_texture.json']).texture_name === 'atlas.items')
+  assert(Buffer.from(pack['RP/texts/en_US.lang']).toString().includes('item.modelling:' + id + '.name='), id + ' needs a name')
+ }
+
+ // The held model: attachable -> geometry + hold pose + texture.
+ const held = json(zip['RP/attachables/' + id + '.json'])['minecraft:attachable'].description
+ assert.equal(held.identifier, item.description.identifier)
+ assert.deepEqual(held.materials, {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'})
+ assert.deepEqual(held.render_controllers, ['controller.render.item_default'])
+ assert.equal(held.textures.enchanted, 'textures/misc/enchanted_item_glint')
+ const geometry = json(zip['RP/models/entity/' + id + '.geo.json'])['minecraft:geometry'][0]
+ const {bones, description} = geometry
+ assert.equal(held.geometry.default, description.identifier)
+ assert.equal(description.identifier, 'geometry.modelling.' + id)
+ const project = json(fs.readFileSync(id + '/' + id + '.bbmodel'))
+ const atlas = PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64'))
+ const texture = PNG.sync.read(Buffer.from(zip['RP/' + held.textures.default + '.png']))
+ assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
+ assert(texture.data.equals(atlas.data), id + ' texture differs from the project')
+ assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ const [root, ...parts] = bones
+ assert.equal(root.name, 'grip_root')
+ assert.equal(root.binding, 'q.item_slot_to_bone_name(c.item_slot)')
+ assert(!root.parent && !root.cubes.length && parts.length && parts.every(b => b.parent && !b.binding), id + ' needs one bound top-level bone')
+ const seen = new Set([root.name])
+ for (const {name, parent} of parts) {
+  assert(!seen.has(name) && seen.has(parent), name)
+  seen.add(name)
+ }
+ checkAtlas(geometry, atlas)
+ const {low, high} = bounds(vertices(bones))
+ const tall = Math.max(...high.map((v, i) => v - low[i]))
+ assert(tall >= 4 && tall <= 16, id + ' is not hand-sized: ' + tall)
+ const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+ assert.deepEqual(Object.keys(clips), [held.animations[held.scripts.animate[0]]])
+ const pose = clips[held.animations.hold]
+ assert.equal(pose.loop, true)
+ assert.deepEqual(Object.keys(pose.bones), [root.name])
+ const channels = Object.values(pose.bones[root.name])
+ assert(channels.length === 2 && channels.every(values => values.length === 3))
+ assert(channels.flat().some(v => /^c\.is_first_person \? -?[\d.]+ : -?[\d.]+$/.test(v)), id + ' needs a first-person branch')
+ for (const view of views) {
+  const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-' + view + '.png'))
+  if (view === 'icon') assert.deepEqual([preview.width, preview.height], [256, 256])
+ }
+ console.log('PASS', id, 'held item', bones.length, 'bones')
 }

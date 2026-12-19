@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Shelf BP",
+    "description": "Bamboo Teahouse • Tea Shelf",
+    "uuid": "2402b8a5-8208-4a78-8f8c-170feec34ecb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6720a1a8-bc72-4545-8066-1e5362ef9e1b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "df33b23e-94d9-40c5-87b3-68b0031dbf73",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

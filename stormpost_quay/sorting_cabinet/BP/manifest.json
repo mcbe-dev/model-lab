@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sorting Cabinet BP",
+    "description": "Stormpost Quay • Sorting Cabinet",
+    "uuid": "83f35577-9163-4154-8ec9-56aebe8c32fa",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ac53b761-5e96-459c-878c-31ae83965c64",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7c060a8a-079d-4462-8c51-2ae4e72c5d86",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

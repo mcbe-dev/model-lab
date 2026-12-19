@@ -23,8 +23,18 @@
 | [Mooring Post](mooring_post/) | ![Mooring Post](mooring_post/previews/mooring_post-3d.png) | ![Mooring Post](mooring_post/previews/mooring_post-3d.png) |
 | [Storm Lantern](storm_lantern/) | ![Storm Lantern](storm_lantern/previews/storm_lantern-3d.png) | ![Storm Lantern](storm_lantern/previews/storm_lantern-3d.png) |
 | [Windsock](windsock/) | ![Windsock](windsock/previews/windsock-3d.png) | ![Windsock](windsock/previews/windsock-3d.png) |
+| [Cloudstone Pavers](cloudstone_pavers/) | ![Cloudstone Pavers](cloudstone_pavers/previews/cloudstone_pavers-3d.png) | ![Cloudstone Pavers](cloudstone_pavers/previews/cloudstone_pavers-3d.png) |
+| [Hull Plate](hull_plate/) | ![Hull Plate](hull_plate/previews/hull_plate-3d.png) | ![Hull Plate](hull_plate/previews/hull_plate-3d.png) |
+| [Sorting Cabinet](sorting_cabinet/) | ![Sorting Cabinet](sorting_cabinet/previews/sorting_cabinet-3d.png) | ![Sorting Cabinet](sorting_cabinet/previews/sorting_cabinet-3d.png) |
+| [Rope Bollard](rope_bollard/) | ![Rope Bollard](rope_bollard/previews/rope_bollard-3d.png) | ![Rope Bollard](rope_bollard/previews/rope_bollard-3d.png) |
+| [Lightning Rod](lightning_rod/) | ![Lightning Rod](lightning_rod/previews/lightning_rod-3d.png) | ![Lightning Rod](lightning_rod/previews/lightning_rod-3d.png) |
+| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) |
+| [Storm Shard](storm_shard/) | ![Storm Shard](storm_shard/previews/storm_shard-3d.png) | ![Storm Shard](storm_shard/previews/storm_shard-3d.png) |
+| [Airmail Letter](airmail_letter/) | ![Airmail Letter](airmail_letter/previews/airmail_letter-3d.png) | ![Airmail Letter](airmail_letter/previews/airmail_letter-3d.png) |
+| [Courier Cocoa](courier_cocoa/) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) |
+| [Postmark Stamp](postmark_stamp/) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) |
 
-[Download all nineteen members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all twenty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
@@ -54,6 +64,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:mooring_post
 /give @s modelling:storm_lantern
 /give @s modelling:windsock
+/give @s modelling:cloudstone_pavers
+/give @s modelling:hull_plate
+/give @s modelling:sorting_cabinet
+/give @s modelling:rope_bollard
+/give @s modelling:lightning_rod
+/give @s modelling:brass_cog
+/give @s modelling:storm_shard
+/give @s modelling:airmail_letter
+/give @s modelling:courier_cocoa
+/give @s modelling:postmark_stamp
 ```
 
 All eleven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
@@ -74,6 +94,12 @@ Every creature accepts the `modelling:death` event, which plays the full death c
 ## Building with the blocks
 
 Lay [Quay Deck](quay_deck/) for the landing and line its edge with [Quay Railing](quay_railing/). Stack [Mooring Posts](mooring_post/) and finish them with a [Windsock](windsock/). Pile [Storm Crates](storm_crate/), [Airmail Parcels](airmail_parcel/) and [Letter Stacks](letter_stack/) between the couriers and mark the corners with [Storm Lanterns](storm_lantern/). The railing, the windsock and the cargo turn with the direction the player faces when placing them. The clouds in the concept scene are preview scenery.
+
+Pave the ground behind the landing with [Cloudstone Pavers](cloudstone_pavers/) and raise the sorting office from [Hull Plate](hull_plate/). Both are full cubes with textures that repeat across neighbouring blocks. Line the office wall with [Sorting Cabinets](sorting_cabinet/), tie airships to a [Rope Bollard](rope_bollard/) at the edge of the deck and set a [Lightning Rod](lightning_rod/) on the roof. The cabinet faces the player when placed, and the rod emits light level 10.
+
+## Items
+
+[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. Each one is held as a small 3D model through an attachable and keeps a 16 px icon in the inventory. They use vanilla item components only.
 
 ## Source and checks
 

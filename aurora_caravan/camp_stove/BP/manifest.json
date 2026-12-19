@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Camp Stove BP",
+    "description": "Aurora Caravan: Camp Stove",
+    "uuid": "2823a293-ce03-41be-8c5e-d48eefb91789",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "689e2b05-ecfe-4ac1-848f-442f7cc7ec8e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "95374fbc-6b76-4ba5-8f71-687b38a4c246",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Basin RP",
+    "description": "Moonglaze Court • Moon Basin",
+    "uuid": "a64b7c1d-82bb-4de2-8b9b-ef640fd7f1a9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0d2fd951-b897-4735-8dec-af9c079d0a9c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

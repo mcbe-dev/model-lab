@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "crystal_lantern",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_crystal_lantern": {
+      "textures": "textures/blocks/crystal_lantern"
+    }
+  }
+}

@@ -4,6 +4,8 @@ import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
+import {items} from './items.mjs'
+import {paint} from './paint.mjs'
 import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
@@ -18,15 +20,16 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, yaw, pitch}) {
- const kind = mob ? 'entity' : 'blocks', folder = id + '/'
+export function load({id, mob, item, yaw, pitch}) {
+ const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  return {
-  id, mob, yaw, pitch,
-  bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones,
+  id, mob, item, yaw, pitch,
+  bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones.map(b => ({cubes: [], ...b})),
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
   atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
+  hold: item && read(folder + 'RP/animations/' + id + '.animation.json').animations['animation.modelling.' + id + '.hold'].bones.grip_root,
   clips: mob ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
    .map(([name, clip]) => [name.split('.').at(-1), clip])) : {},
   out: folder + 'previews/' + id + '-'
@@ -44,7 +47,7 @@ function enlarge(source, n) {
 function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
- view.place(p, pose, {lit: !p.mob})
+ view.place(p, pose, {lit: !p.mob && !p.item})
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -91,6 +94,39 @@ function animations(p) {
  }
 }
 
+// The forearm ends in the fist around the grip_root pivot. It shows how each pose sits in the hand,
+// before the game applies its own arm transform.
+const arm = {bones: [{name: 'arm', pivot: [0, 0, 0], cubes: [{paint: 'smoke', origin: [-2, -2, -2], size: [4, 12, 4]}, {paint: 'iron', origin: [-2.5, 6, -2.5], size: [5, 6, 5]}]}]}
+arm.texture = paint(arm)
+function heldPose(hold, first) {
+ const resolve = value => typeof value === 'number' ? value : Number(value.split('?')[1].split(':')[first ? 0 : 1])
+ return {grip_root: {position: hold.position.map(resolve), rotation: hold.rotation.map(resolve), scale: [1, 1, 1]}}
+}
+function itemStills(p) {
+ const rest = vertices(p.bones)
+ const hero = {yaw: p.yaw, pitch: p.pitch, ...fit(rest, p.yaw, p.pitch, 1, 1.3)}
+ savePng(p.out + '3d.png', shot(p, 720, hero, undefined, {quality: 2, glow: false}))
+ const quarter = Math.PI / 2
+ const views = {front: [0, 0], back: [2 * quarter, 0], left: [-quarter, 0], right: [quarter, 0], top: [0, quarter], bottom: [0, -quarter]}
+ const frames = Object.entries(views).map(([name, [a, b]]) => [name, {yaw: a, pitch: b, ...fit(rest, a, b)}])
+ const span = Math.max(...frames.map(([, f]) => f.span))
+ for (const [name, frame] of frames) savePng(p.out + name + '.png', shot(p, 480, {...frame, span}, undefined, {glow: false}))
+ savePng(p.out + 'texture.png', enlarge(p.atlas, 6))
+ for (const first of [true, false]) {
+  const pose = heldPose(p.hold, first), yaw = 1.15, pitch = .25
+  const points = [...vertices(p.bones, pose), ...vertices(arm.bones)]
+  const view = stage(480, 480, {yaw, pitch, ...fit(points, yaw, pitch, 1, 1.2)}, {quality: 2})
+  view.place(arm, undefined, {shade: .9})
+  view.place(p, pose)
+  savePng(p.out + (first ? 'hold-first.png' : 'hold-third.png'), view.finish())
+ }
+}
+
+const held = items.filter(p => !picked.length || picked.includes(p.id))
+if (!flags.has('--scene') && !flags.has('--reels-only')) for (const entry of held) {
+ if (!wanted('*', entry.id)) continue
+ itemStills(load(entry))
+}
 const chosen = products.filter(p => !picked.length || picked.includes(p.id))
 if (!flags.has('--scene')) for (const entry of chosen) {
  if (!wanted('*',entry.id)) continue

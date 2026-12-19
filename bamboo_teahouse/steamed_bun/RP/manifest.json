@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamed Bun RP",
+    "description": "Bamboo Teahouse • Steamed Bun",
+    "uuid": "b0e85d3d-2253-4ce4-8638-d3c49e800700",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "83b9029c-b10d-4515-8474-f549c6f1890e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

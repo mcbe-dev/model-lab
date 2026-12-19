@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Duskcap Skewer BP",
+    "description": "Void Hollow • Duskcap Skewer",
+    "uuid": "479d99a6-7fa6-4275-82a0-44eb4d539167",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "98ae813d-cb62-44ad-884e-4caa45b63f8f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7e7a3252-a203-4063-84f6-34ac7fb6a054",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

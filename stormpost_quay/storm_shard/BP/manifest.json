@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Storm Shard BP",
+    "description": "Stormpost Quay • Storm Shard",
+    "uuid": "ce206515-028b-4276-8d6e-09aa075e6eb5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d8adffb5-d2ea-4188-8728-a87d55d26715",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b19a5388-8039-4c89-80bc-1564af4da4a4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

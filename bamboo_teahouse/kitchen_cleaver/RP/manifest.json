@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kitchen Cleaver RP",
+    "description": "Bamboo Teahouse • Kitchen Cleaver",
+    "uuid": "b8a1f5b3-2cd2-4935-8a0f-4dfe389802e5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e168ca5a-300b-43ca-8445-a49bf5f7955f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

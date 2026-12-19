@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "gloom_nectar",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_gloom_nectar": {
+      "textures": "textures/items/gloom_nectar"
+    }
+  }
+}

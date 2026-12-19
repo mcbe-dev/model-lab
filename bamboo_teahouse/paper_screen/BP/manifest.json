@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paper Screen BP",
+    "description": "Bamboo Teahouse • Paper Screen",
+    "uuid": "b4508336-122d-424b-8c51-534f6bf503f7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "91470bdf-a506-4840-84b0-a66a3ffd2a83",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cf26b67a-c65c-4627-8112-7ad7d5a39684",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

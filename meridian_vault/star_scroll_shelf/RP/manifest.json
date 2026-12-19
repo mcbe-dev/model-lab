@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Star Scroll Shelf RP",
+    "description": "Meridian Vault • Star Scroll Shelf",
+    "uuid": "0c984d12-9527-40a6-8a72-fee791924f7e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4bc18c6f-ad11-4e12-85a2-3a99bc9647eb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

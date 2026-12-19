@@ -1,5 +1,7 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {blocks} from './blocks.mjs'
+import {items} from './items.mjs'
 import {deaths} from './motion.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
@@ -11,9 +13,11 @@ write('README.md',`# Brinebound
 
 ![The keymaster and the salvage crew at a sunken gate](previews/brinebound.png)
 
-${collectionTable(products)}
+${collectionTable([...products,...blocks,...items])}
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
+
+The collection holds ten creatures, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -32,6 +36,16 @@ ${products.map(p=>summon(p.id)).join('\n')}
 
 These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards and the others slump where they stand. The bite, lunge, bell, mine and treasure animations are visual only.
 
+## Building the port
+
+Clad the gate in [Verdigris Plating](verdigris_plating/) and lay a deck of [Wreck Planks](wreck_planks/). Edge the seabed with [Coral Ledges](coral_ledge/), stack a [Salvage Crate](salvage_crate/) or two on the deck and hang a [Diving Lantern](diving_lantern/) by the lock. The plating and planks are full cubes that tile on every side. The ledge is a half-height slab with coral that does not collide. The lantern emits light level 14. The blocks keep one fixed orientation.
+
+The salvagers carry [Sea Pearls](sea_pearl/), [Tarnished Doubloons](tarnished_doubloon/) and [Verdigris Scrap](verdigris_scrap/) as trade goods, eat [Hardtack](hardtack/) on long shifts and haul wreckage with the [Salvage Hook](salvage_hook/). The items use vanilla components only. Each one is a small box model that the hand holds through an attachable, with a 16 × 16 icon for the inventory.
+
+\`\`\`text
+${[...blocks,...items].map(p=>'/give @s modelling:'+p.id).join('\n')}
+\`\`\`
+
 ## Rebuild and review
 
 Run these commands from this directory with Node.js 24. The build writes the editable Blockbench sources, standalone packs, combined archive, previews and galleries. Save hand edits separately before rebuilding.
@@ -42,7 +56,7 @@ npm run build
 npm test
 \`\`\`
 
-[Models](models.mjs) defines the silhouettes and joints. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
+[Models](models.mjs) defines the silhouettes and joints. [Blocks](blocks.mjs) defines the block geometry and their tiling surface patterns. [Items](items.mjs) defines the held models, their hold poses and icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
 
 ${status}`)
 for(const p of products){
@@ -87,4 +101,98 @@ ${gallery(id)}
 The editable project contains ${model.elements.length} cubes. Inspect the [geometry](RP/models/entity/${id}.geo.json), [texture](RP/textures/entity/${id}.png), [clips](RP/animations/${id}.animation.json), [controller](RP/animation_controllers/${id}.json) and [behavior](BP/entities/${id}.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 ${status}`)
+}
+
+const pixels=p=>p.bones[0].cubes.length
+for(const p of blocks){
+ const {id,title,story,light,solid,pick}=p
+ const im=k=>'!['+title+' '+k+'](previews/'+id+'-'+k+'.png)'
+ const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+ const n=pixels(p)
+ write(id+'/README.md',`# ${title}
+
+${story}
+
+${im('3d')}
+
+[Brinebound](../README.md) · [Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [PNG icon](${id}.png)
+
+## In the world
+
+Enable both packs and run \`/give @s modelling:${id}\`. The model has ${n} ${n===1?'cube':'cubes'} in one bone. The block ${light?'emits light level '+light:'emits no light'}. Its collision box is ${solid.size.join(' × ')} pixels${pick?' and the selection box also covers the coral':''}. It keeps one fixed orientation.
+
+## Orthographic views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ${im('front')} | ${im('back')} | ${im('left')} |
+| Right | Top | Bottom |
+| ${im('right')} | ${im('top')} | ${im('bottom')} |
+
+## Surface and silhouette
+
+| Box UV · ${model.resolution.width} × ${model.resolution.height} | Preview icon · 32 × 32 |
+|:---:|:---:|
+| ${im('texture')} | ${im('icon')} |
+
+Inspect the [geometry](RP/models/blocks/${id}.geo.json), [texture](RP/textures/blocks/${id}.png) and [behavior](BP/blocks/${id}.json). The block uses the terrain atlas and the opaque render method. The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.`)
+}
+const pose=v=>'['+v.join(', ')+']'
+for(const p of items){
+ const {id,title,story,kind,components,hold,grip}=p
+ const extra=Object.keys(components).map(k=>'`'+k+'`')
+ const im=(k,alt)=>'!['+alt+'](previews/'+id+'-'+k+'.png)'
+ const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+ const cubes=p.bones[1].cubes,lo=[0,1,2].map(i=>Math.min(...cubes.map(c=>c.origin[i]))),hi=[0,1,2].map(i=>Math.max(...cubes.map(c=>c.origin[i]+c.size[i])))
+ const [w,h,d]=hi.map((v,i)=>Math.ceil(v-lo[i]))
+ write(id+'/README.md',`# ${title}
+
+${story}
+
+${im('3d','Three-quarter view of '+title)}
+
+**${w} wide × ${h} high × ${d} deep** · ${model.elements.length} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Brinebound](../README.md)
+
+## Hand poses
+
+The attachable binds the \`grip_root\` bone to the hand slot and plays one fixed \`hold\` pose per perspective. The grip point sits at ${pose(grip)}. The first-person pose turns the model by ${pose(hold.first.rotation)} degrees and the third-person pose by ${pose(hold.third.rotation)} degrees. Both previews draw a plain arm that hangs from the fist along the hand slot axis, before the player arm swings. The arm is preview scenery.
+
+| First person | Third person |
+|:---:|:---:|
+| ${im('hold-first','First-person grip')} | ${im('hold-third','Third-person grip')} |
+
+## Six views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ${im('front','Front')} | ${im('back','Back')} | ${im('left','Left')} |
+| **Right** | **Top** | **Bottom** |
+| ${im('right','Right')} | ${im('top','Top')} | ${im('bottom','Bottom')} |
+
+## Texture and icon
+
+| Model texture · ${model.resolution.width} × ${model.resolution.height} | Inventory icon · 16 × 16 |
+|:---:|:---:|
+| ${im('texture','Enlarged box UV texture')} | ${im('icon','Enlarged icon')} |
+
+The texture uses the crew palette and the same box UV painter as the blocks. The icon is drawn by hand to match the model, with a one-pixel dark outline.
+
+## Try it in a world
+
+Enable both packs and run the command below. This ${kind.toLowerCase()} item ${kind==='Tool'?'stacks to one':'stacks to 64'}${extra.length?' and uses '+extra.join(', ').replace(/, ([^,]*)$/,' and $1'):''}. ${kind==='Food'?'It restores four hunger points after a 1.6 second eating animation. ':''}${kind==='Tool'?'It is held like a tool and has no special behavior. ':''}It has no scripts.
+
+\`\`\`text
+/give @s modelling:${id}
+\`\`\`
+
+The previews are offline renders of the exported model and texture. In-game placement of the hold pose still needs a live world test.
+
+## Asset references
+
+| View | Files |
+| --- | --- |
+| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16 × 16 icon](RP/textures/items/${id}.png) |
+| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [Texture](RP/textures/entity/${id}.png) |
+
+The [collection tests](../check.mjs) cover the exports, binding, texture and previews.`)
 }

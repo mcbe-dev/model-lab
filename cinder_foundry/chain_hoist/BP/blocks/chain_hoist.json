@@ -1,0 +1,49 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "modelling:chain_hoist",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.modelling.chain_hoist",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "modelling_chain_hoist",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:light_emission": 0,
+      "minecraft:light_dampening": 0,
+      "minecraft:selection_box": {
+        "origin": [
+          -8,
+          0,
+          -3
+        ],
+        "size": [
+          16,
+          16,
+          6
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -8,
+          9,
+          -3
+        ],
+        "size": [
+          16,
+          7,
+          6
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1
+      }
+    }
+  }
+}

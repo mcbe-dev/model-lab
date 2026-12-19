@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lightning Rod BP",
+    "description": "Stormpost Quay • Lightning Rod",
+    "uuid": "0a78fb8f-6da8-46ac-8d28-53140032ff4c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0ae474bb-a0df-40b6-8b04-0211c1b09a8f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ac26ea31-3a60-4165-8359-eb57b44303db",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

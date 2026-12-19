@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:tea_leaves",
+      "menu_category": {
+        "category": "nature"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_tea_leaves",
+      "minecraft:display_name": {
+        "value": "item.modelling:tea_leaves.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

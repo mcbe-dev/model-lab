@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gear Tile RP",
+    "description": "Meridian Vault • Gear Tile",
+    "uuid": "eb3fecdd-5e57-4c77-88f8-bd8c74335cf7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a584d014-5109-45ff-8471-2c0f98284c30",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

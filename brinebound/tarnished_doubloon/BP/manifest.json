@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tarnished Doubloon BP",
+    "description": "Brinebound • Tarnished Doubloon",
+    "uuid": "dbb46c58-0b8c-431b-85e0-0ccc81a8b3cd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8297492f-5ff2-409a-86f0-268966e81ebe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a87b1750-8cab-4337-8c93-4673a34fbb8a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

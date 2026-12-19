@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Charcoal Brazier RP",
+    "description": "Bamboo Teahouse • Charcoal Brazier",
+    "uuid": "2ce6fe78-8330-4467-8f21-1c6772e5ea53",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "12a467ff-bae4-468d-8489-ffc7ee4ee45f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

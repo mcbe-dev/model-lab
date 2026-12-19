@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Owlet Feather RP",
+    "description": "Void Hollow • Owlet Feather",
+    "uuid": "9bbb1ef2-e863-4c18-8670-e11b5c218b6d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "299f693c-6b8c-43b2-8758-ac56fc31a8fc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

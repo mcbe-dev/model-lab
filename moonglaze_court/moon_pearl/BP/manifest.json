@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Pearl BP",
+    "description": "Moonglaze Court • Moon Pearl",
+    "uuid": "b25ad609-1029-4c9e-8262-febb54bec98e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c23049df-eecc-4600-863b-4efa6942f7d1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "65364403-f763-4fd0-8c82-420823317ec4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

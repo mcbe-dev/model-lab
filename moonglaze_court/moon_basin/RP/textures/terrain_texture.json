@@ -1,0 +1,11 @@
+{
+  "resource_pack_name": "moon_basin",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "modelling_moon_basin": {
+      "textures": "textures/blocks/moon_basin"
+    }
+  }
+}

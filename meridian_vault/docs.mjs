@@ -3,9 +3,14 @@ import {spells} from './spells.mjs'
 import {rotors} from './rotor.mjs'
 import fs from 'node:fs'
 import {products} from './models.mjs'
+import {blocks} from './blocks.mjs'
+import {items} from './items.mjs'
 import {lengths,summaries} from './death.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
+function use(p){
+ return {material:'Crafting material, stacks to '+p.stack,drink:'Drink, restores 4 hunger and can always be consumed',trinket:'Held trinket that hangs from the hand and does not stack'}[p.kind]
+}
 function deathNotes(){
  return ['| Entity | Death | Length |','| --- | --- | --- |',...products.map(p=>'| ['+p.title+']('+p.id+'/) | '+summaries[p.id]+' | '+lengths[p.id]+' s |')].join('\n')
 }
@@ -13,9 +18,9 @@ fs.writeFileSync('README.md',`# Meridian Vault
 
 ![The eleven custodians beneath the brass meridian arch](previews/meridian_vault.png)
 
-${collectionTable(products)}
+${collectionTable([...products,...blocks,...items])}
 
-[Download all eleven entities](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
@@ -23,10 +28,11 @@ During that minute the second watch awakens. The lens finds the lost star, the a
 
 ## Playing in Bedrock
 
-Import the combined add-on and enable its behavior and resource packs together. Each product also has a standalone download. Choose one installation per entity to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use spawn eggs or the summon commands below in a world with cheats enabled.
+Import the combined add-on and enable its behavior and resource packs together. Each product also has a standalone download. Choose one installation per entity to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use spawn eggs or the summon and give commands below in a world with cheats enabled.
 
 \`\`\`text
 ${products.map(p=>'/summon modelling:'+p.id+' ~ ~ ~').join('\n')}
+${[...blocks,...items].map(p=>'/give @s modelling:'+p.id).join('\n')}
 \`\`\`
 
 Every custodian accepts the \`modelling:death\` event. It plays the full death clip, stops any spell in progress and then removes the entity. A fatal hit or \`/kill\` triggers the same event through a damage sensor, so health never reaches zero. The custodian never tips onto its side like a vanilla mob. It stops moving, wandering and casting, ignores further damage and plays the whole clip before it disappears. The body rests on the floor in its final pose.
@@ -38,6 +44,16 @@ Every custodian accepts the \`modelling:death\` event. It plays the full death c
 ${deathNotes()}
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+
+## Building with the blocks
+
+Face the walls with [Archive Marble](archive_marble/) and pave the clock gallery with [Gear Tile](gear_tile/). Stack [Meridian Column](meridian_column/) drums into a colonnade, line the reading rooms with the [Star Scroll Shelf](star_scroll_shelf/) and light them with the [Blue Fire Brazier](blue_fire_brazier/), which emits light level 14. Archive Marble and Gear Tile repeat without seams on every face. The blocks keep one fixed orientation, and the shelf opens to the north.
+
+## Carrying the items
+
+The five items are small brass, vellum and starglass props held in the hand as 3D models. Each one keeps a flat 16 px icon for the inventory. [Brass Cog](brass_cog/), [Star Chart Vellum](star_chart_vellum/) and [Starglass Shard](starglass_shard/) are crafting materials that stack to 64. [Hourglass Cordial](hourglass_cordial/) is a drink that restores 4 hunger and can always be consumed. [Pocket Astrolabe](pocket_astrolabe/) is a held trinket that hangs from the hand and does not stack.
+
+The items use vanilla components only. They have no crafting recipes, so take them from the creative inventory or with \`/give\`.
 
 ## Combat
 
@@ -124,5 +140,99 @@ ${grid('texture','icon')}
 [Geometry](RP/models/entity/${id}.geo.json) · [Animation](RP/animations/${id}.animation.json) · [Emissive texture](RP/textures/entity/${id}.png) · [Behavior](BP/entities/${id}.json)
 
 The portrait is a separate gallery asset. The game uses a two-color spawn egg. Offline pack and preview checks are covered by the [collection tests](../check.mjs). Live Bedrock testing is pending.
+`)
+}
+
+for(const p of blocks){
+ const {id,title,story,bones,light,solid,category}=p
+ const img=k=>'!['+title+' '+k+'](previews/'+id+'-'+k+'.png)'
+ const grid=(...keys)=>'| '+keys.map(img).join(' | ')+' |'
+ const cubes=bones.flatMap(b=>b.cubes).length
+ const full=solid.size.every(n=>n===16)
+ fs.writeFileSync(id+'/README.md',`# ${title}
+
+${story}
+
+${img('3d')}
+
+[Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Meridian Vault](../)
+
+Enable both packs and run \`/give @s modelling:${id}\`. The block sits in the ${category} tab of the creative inventory. The model has ${cubes} ${cubes===1?'cube':'cubes'}. The block ${light?'emits light level '+light:'emits no light'} and ${full?'fills its cell':'has a collision box of '+solid.size.join(' × ')+' pixels'}.
+
+## Orthographic views
+
+| Front | Back | Left |
+| --- | --- | --- |
+${grid('front','back','left')}
+| Right | Top | Bottom |
+${grid('right','top','bottom')}
+
+## Artwork
+
+| Editor texture | [32 px icon](${id}.png) |
+| --- | --- |
+${grid('texture','icon')}
+
+[Geometry](RP/models/blocks/${id}.geo.json) · [Texture](RP/textures/blocks/${id}.png) · [Behavior](BP/blocks/${id}.json)
+
+The icon is a separate gallery asset. The [collection tests](../check.mjs) cover the exports and previews. Live Bedrock testing is pending.
+`)
+}
+for(const p of items){
+ const {id,title,story,shape,pose,bones}=p
+ const img=(k,alt)=>'!['+alt+'](previews/'+id+'-'+k+'.png)'
+ const cubes=bones.flatMap(b=>b.cubes??[])
+ const size=[0,1,2].map(k=>Math.round(Math.max(...cubes.map(c=>c.origin[k]+c.size[k]+(c.inflate??0)))-Math.min(...cubes.map(c=>c.origin[k]-(c.inflate??0)))))
+ const tex=JSON.parse(fs.readFileSync(id+'/RP/models/entity/'+id+'.geo.json'))['minecraft:geometry'][0].description
+ fs.writeFileSync(id+'/README.md',`# ${title}
+
+${story} The model is ${shape}.
+
+${img('3d','Three-quarter view of '+title)}
+
+**${size[0]} wide × ${size[1]} high × ${size[2]} deep** · ${cubes.length} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Meridian Vault](../)
+
+${use(p)}. The item sits in the ${p.category} tab of the creative inventory.
+
+## Hand poses
+
+The attachable binds the model to the hand and uses one fixed \`hold\` pose per perspective. It is ${pose}. Both previews center the model to show its rotation about the grip before the player arm transform. The orange ring marks the grip point, where the fist closes.
+
+| First person | Third person |
+|:---:|:---:|
+| ${img('hold-first','First-person grip')} | ${img('hold-third','Third-person grip')} |
+
+## Six views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ${img('front','Front')} | ${img('back','Back')} | ${img('left','Left')} |
+| **Right** | **Top** | **Bottom** |
+| ${img('right','Right')} | ${img('top','Top')} | ${img('bottom','Bottom')} |
+
+## Texture and icon
+
+| Model texture · ${tex.texture_width}×${tex.texture_height} | Inventory icon · 16×16 |
+|:---:|:---:|
+| ${img('texture','Enlarged model texture')} | ${img('icon','Enlarged icon')} |
+
+## Try it in a world
+
+Enable both packs and commands in a test world, then give yourself the item.
+
+\`\`\`mcfunction
+/give @s modelling:${id}
+\`\`\`
+
+The held model uses a fixed pose for each camera perspective. The previews are offline renders of the model and PNG. In-game behavior remains unverified.
+
+## Asset references
+
+| View | Files |
+| --- | --- |
+| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |
+| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [${tex.texture_width}×${tex.texture_height} texture](RP/textures/entity/${id}.png) |
+
+The [collection tests](../check.mjs) check the pack references, the grip binding, UVs and previews. Live Bedrock testing is pending.
 `)
 }

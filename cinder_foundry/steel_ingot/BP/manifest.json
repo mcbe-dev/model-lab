@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steel Ingot BP",
+    "description": "Cinder Foundry • Steel Ingot",
+    "uuid": "15b0189f-f499-4f2e-84c1-c90c5dbbe0d0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "aba08038-21fd-4bfa-8171-5c3fd28c341b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "561b1ec4-83be-4313-8fc9-a28ee3db5cce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

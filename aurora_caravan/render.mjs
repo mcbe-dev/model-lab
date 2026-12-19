@@ -7,7 +7,9 @@ import {products} from './models.mjs'
 import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
-import {dimSteps, dimStep, emissive} from './paint.mjs'
+import {dimSteps, dimStep, emissive, paint} from './paint.mjs'
+import {items} from './items.mjs'
+import {product} from './kit.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -49,7 +51,7 @@ function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, 
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
-function stills(p) {
+function stills(p, {icon: drawIcon = true} = {}) {
  const rest = vertices(p.bones), pose = p.clips.idle && poseAt(p.bones, p.clips.idle, 0)
  const {yaw, pitch} = p
  const hero = {yaw, pitch, ...fit(vertices(p.bones, pose), yaw, pitch)}
@@ -60,6 +62,7 @@ function stills(p) {
  const span = Math.max(...frames.map(([, f]) => f.span))
  for (const [name, frame] of frames) savePng(p.out + name + '.png', shot(p, 480, {...frame, span}, undefined, {glow: false}))
  savePng(p.out + 'texture.png', enlarge(p.atlas, p.atlas.width > 128 ? 4 : 6))
+ if (!drawIcon) return
  const icon = shot(p, 32, {...hero, span: hero.span / 1.1}, pose, {backdrop: false, glow: false})
  savePng(p.id + '/' + p.id + '.png', icon)
  savePng(p.out + 'icon.png', enlarge(icon, 10))
@@ -92,6 +95,49 @@ function animations(p) {
  }
 }
 
+export function loadItem({id, yaw, pitch}) {
+ const folder = id + '/'
+ const project = read(folder + id + '.bbmodel')
+ const geometry = read(folder + 'RP/models/entity/' + id + '.geo.json')['minecraft:geometry'][0]
+ const hold = Object.values(read(folder + 'RP/animations/' + id + '.animation.json').animations)[0].bones.grip_root
+ return {
+  id, yaw, pitch, bones: geometry.bones, hold, clips: {},
+  texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '.png')),
+  atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
+  out: folder + 'previews/' + id + '-'
+ }
+}
+// A stand-in parka arm for the hand previews. Its origin is the hand slot,
+// three units above the bottom of the mitten, as in the player geometry.
+const arm = short => {
+ const list = [], {bone, box} = product(list, 'arm', {})
+ bone('arm', 0, 9, 0, null)
+ if (short) box('sleeve', 0, 3, 0, 4, 4, 4)
+ else box('sleeve', 0, 5, 0, 4, 8, 4)
+ box('fluff', 0, 1.5, 0, 5, 2, 5)
+ box('mitten', 0, -1, 0, 4, 4, 4)
+ const [p] = list, image = paint(p, 64)
+ return {bones: p.bones, texture: image}
+}
+const resolve = (values, first) => values.map(v => typeof v === 'number' ? v : Number(v.split('?')[1].split(':')[first ? 0 : 1]))
+function holdShots(p) {
+ for (const first of [true, false]) {
+  const hand = arm(first)
+  const lift = first ? [-80, 0, 0] : [-18, 0, 0]
+  const grip = {position: resolve(p.hold.position, first), rotation: resolve(p.hold.rotation, first), scale: [1, 1, 1]}
+  const bones = [{name: 'arm', pivot: [0, 9, 0], cubes: []}, ...p.bones.map(b => b.parent ? b : {...b, parent: 'arm'})]
+  const pose = {arm: {position: [0, 0, 0], rotation: lift, scale: [1, 1, 1]}, grip_root: grip}
+  const armPose = {arm: pose.arm}
+  const points = [...vertices(bones, pose), ...vertices(hand.bones, armPose)]
+  const [yaw, pitch] = first ? [Math.PI - .45, .6] : [1.15, .2]
+  const frame = {yaw, pitch, ...fit(points, yaw, pitch, 1, 1.1)}
+  const view = stage(448, 448, frame, {quality: 2})
+  view.place(hand, armPose)
+  view.place({...p, bones}, pose)
+  savePng(p.out + 'hold-' + (first ? 'first' : 'third') + '.png', view.finish())
+ }
+}
+
 const chosen = products.filter(p => !picked.length || picked.includes(p.id))
 if (!flags.has('--scene')) for (const entry of chosen) {
  if (!wanted('*',entry.id)) continue
@@ -99,6 +145,12 @@ if (!flags.has('--scene')) for (const entry of chosen) {
  fs.mkdirSync(p.id + '/previews', {recursive: true})
  if (wanted('stills',p.id) && !flags.has('--reels-only')) stills(p)
  if (p.mob && !flags.has('--stills')) animations(p)
+}
+for (const entry of items.filter(p => !picked.length || picked.includes(p.id))) {
+ if (flags.has('--scene') || flags.has('--reels-only') || !wanted('*', entry.id)) continue
+ const p = loadItem(entry)
+ stills(p, {icon: false})
+ holdShots(p)
 }
 if (wanted('scene') && (flags.has('--scene') || !picked.length && !flags.has('--reels-only'))) {
  fs.mkdirSync('previews', {recursive: true})

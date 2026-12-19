@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "tea_leaves",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_tea_leaves": {
+      "textures": "textures/items/tea_leaves"
+    }
+  }
+}

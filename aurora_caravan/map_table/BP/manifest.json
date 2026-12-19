@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Map Table BP",
+    "description": "Aurora Caravan: Map Table",
+    "uuid": "8247610e-5931-48bb-816a-41279eab86bd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8d4f9b18-809c-4878-882c-e4b0e9b7d444",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "35b5c4b8-40f1-4435-8b82-05469e79ff78",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

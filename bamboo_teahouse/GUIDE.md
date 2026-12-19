@@ -1,6 +1,6 @@
 # Bamboo Teahouse art and animation guide
 
-Use this guide for new members of the kitchen. The [gallery](README.md) shows the ten creatures and ten blocks that set the style.
+Use this guide for new members of the kitchen. The [gallery](README.md) shows the ten creatures, fifteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -10,6 +10,8 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
 - Use flat planes for ribbons, bibs, banners and fringes. Keep hands and paws as plain blocks. Give shoulder armor a bone of its own beside the arm so that it stays still while the arm turns.
 - Keep block models within 30 units on each axis and on a single bone.
+- Model items as hand props between 4 and 18 units tall in [items.mjs](items.mjs). Start each with a `grip_root` bone at the point the hand holds; the build binds it to the hand and writes the attachable and its first- and third-person `hold` pose. Build round props such as cups and buns from stepped slabs that do not overlap, so their outlines stay crisp at hand scale.
+- Build blocks from the kitchen's own materials: cured bamboo, dark wood, red lacquer, jade glaze, porcelain, charcoal tile and iron. Keep faces and creature silhouettes on the creatures. Full cubes such as Bamboo Slats and Roof Tile use `wrapNoise` in [paint.mjs](paint.mjs) so their patterns repeat across neighboring blocks.
 
 ## Pixel art
 
@@ -59,7 +61,7 @@ Lids sit inside the head and slide forward to close, so the eyes need no extra t
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs) or a block to [blocks.mjs](blocks.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
+1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw an item as a 16 by 16 letter grid with a one-pixel dark outline and map each letter to a color from the ramps above. Give a creature its motion and its egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. The tests compare the depth of every overlap with the resting pose and fail when two bones sink 1.8 units deeper. Step through each new clip at its widest pose as well.

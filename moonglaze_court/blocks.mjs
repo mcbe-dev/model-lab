@@ -88,4 +88,59 @@ export function addBlocks(products) {
   box('marble', 5, 17, 3, 5, 4, 7, {roll: 10})
   box('marble', -5, 11, 4, 5, 3, 7, {roll: -9})
  }
+ {
+  const {box} = block('glazed_tile', {
+   story: 'Blue-and-white porcelain tiles from the court kilns. Lay them on floors and walls, where they tile without a seam.',
+   light: 0, full: true, solid: {origin: [-8, 0, -8], size: [16, 16, 16]}
+  })
+  box('tile', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('moon_paving', {
+   story: 'Pale marble flagstones worn smooth by moonlit processions. They pave the terraces around the pool.',
+   light: 0, full: true, solid: {origin: [-8, 0, -8], size: [16, 16, 16]}
+  })
+  box('paving', 0, 8, 0, 16, 16, 16)
+ }
+ {
+  const {box} = block('glazed_roof_tiles', {
+   story: 'A slab of cobalt barrel tiles with white eave caps. Lay rows of them on pavilion roofs and garden walls.',
+   light: 0, solid: {origin: [-8, 0, -8], size: [16, 8, 16]}
+  })
+  box('trough', 0, 2.5, 0, 16, 5, 16)
+  for (const x of [-6.5, -2.5, 1.5, 5.5]) {
+   box('barrel', x, 6.5, .5, 3, 3, 15)
+   box('cap', x, 6.5, -7.5, 3, 3, 1)
+  }
+ }
+ {
+  const {box} = block('lattice_screen', {
+   story: 'A marble frame around a cobalt lattice. Screens like this one divide the court without hiding the moon.',
+   light: 0, turn: true, solid: {origin: [-8, 0, -1], size: [16, 16, 2]}
+  })
+  for (const s of sides) box('marble', s * 7, 8, 0, 2, 16, 2)
+  box('marble', 0, 1, 0, 12, 2, 2)
+  box('cuff', 0, 15, 0, 12, 2, 2)
+  for (const s of sides) box('glaze', s * 2.5, 8, 0, 1, 12, 1)
+  for (const y of [5.5, 10.5]) {
+   for (const s of sides) box('glaze', s * 4.5, y, 0, 3, 1, 1)
+   box('glaze', 0, y, 0, 4, 1, 1)
+  }
+  box('cap', 0, 8, 0, 3, 3, 2, {roll: 45})
+ }
+ {
+  const {box} = block('moon_basin', {
+   story: 'A porcelain basin that holds a little of the pool. Pilgrims rinse their hands here before they meet the oracle.',
+   light: 0, solid: {origin: [-7, 0, -7], size: [14, 13, 14]}
+  })
+  box('marble', 0, 1, 0, 12, 2, 12)
+  box('glaze', 0, 3.5, 0, 8, 3, 8)
+  box('marble', 0, 6, 0, 14, 2, 14)
+  for (const s of sides) {
+   box('cuff', 0, 10, s * 6, 14, 6, 2)
+   box('cuff', s * 6, 10, 0, 2, 6, 10)
+  }
+  box('pool', 0, 11.5, 0, 10, 1, 10)
+  box('leaf', 2, 12.5, -1, 4, 1, 3, {yaw: 20})
+ }
 }

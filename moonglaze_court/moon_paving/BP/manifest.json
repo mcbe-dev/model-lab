@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Paving BP",
+    "description": "Moonglaze Court • Moon Paving",
+    "uuid": "2c914474-352a-4b44-8e54-ec8c61ee7820",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fefd4480-3d6e-4591-804f-4127744f6934",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "249c031e-48dd-4d19-8ea2-1e36015f5293",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

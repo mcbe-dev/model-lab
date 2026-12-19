@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paper Screen RP",
+    "description": "Bamboo Teahouse • Paper Screen",
+    "uuid": "cf26b67a-c65c-4627-8112-7ad7d5a39684",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ac24cee2-10d5-402d-8726-c4e0a4f206ff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

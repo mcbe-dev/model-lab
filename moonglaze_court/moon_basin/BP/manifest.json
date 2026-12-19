@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Basin BP",
+    "description": "Moonglaze Court • Moon Basin",
+    "uuid": "2f761df9-7e61-4ae1-833f-389bb259742a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f86452b3-d63b-49b2-810b-fa9b9823f8d8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a64b7c1d-82bb-4de2-8b9b-ef640fd7f1a9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

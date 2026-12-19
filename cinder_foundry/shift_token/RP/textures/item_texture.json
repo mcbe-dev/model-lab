@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "shift_token",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_shift_token": {
+      "textures": "textures/items/shift_token"
+    }
+  }
+}

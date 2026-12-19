@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blue Fire Brazier BP",
+    "description": "Meridian Vault • Blue Fire Brazier",
+    "uuid": "299a8555-b890-4f0c-8dfd-49ab823a6b0e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "82b74fa8-ccd9-4f07-8c56-9e3545b58459",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8d7c8ed4-9de7-4a41-883c-67a03fa03b9d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

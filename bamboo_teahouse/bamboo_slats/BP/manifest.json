@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Slats BP",
+    "description": "Bamboo Teahouse • Bamboo Slats",
+    "uuid": "4379c2d3-4249-47c1-8268-54c1dc4f5a74",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8476676c-5aab-4ac8-8d0b-a0156f7452dc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c5d7e819-7a05-4152-8658-8de5c0ee9187",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

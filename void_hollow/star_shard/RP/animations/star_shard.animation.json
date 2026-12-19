@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","animations":{"animation.modelling.star_shard.hold":{"loop":true,"bones":{"grip_root":{"position":{"0.0":["c.is_first_person ? -5.5 : 0.5","c.is_first_person ? -2 : -1.5","c.is_first_person ? -3 : 1"]},"rotation":{"0.0":["c.is_first_person ? 38 : 0","c.is_first_person ? -120 : 0","c.is_first_person ? -63 : 0"]}}}}}}

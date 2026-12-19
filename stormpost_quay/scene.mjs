@@ -45,6 +45,10 @@ export function renderScene(models) {
  ]
  for (const [, x, y, z] of cargo) if (!y) shade(x, z, 11, 5, .24)
  for (const [id, x, y, z, turn] of cargo) put(id, x, y, z, turn)
+ shade(-40, 52, 10, 5, .24)
+ put('sorting_cabinet', -40, 0, 52)
+ put('rope_bollard', 60, 0, -66, .3)
+ put('lightning_rod', 64, 0, 52)
  for (const [id, x, z, turn, time] of cast) put(id, x, 0, z, turn, time)
  put('dirigible_whale', -22, 72, 60, 1.06, .6)
  put('letter_wren', -164, 62, 10, 1, .1, 'fly')

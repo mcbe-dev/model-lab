@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Herb Goat BP",
+    "description": "Bamboo Teahouse • Herb Goat",
+    "uuid": "8652f89b-416b-4cc0-84bb-09c764c7da0a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cc41eefe-8f6e-472f-8155-169977b33f65",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5aaac1b7-cf88-46d6-85ee-cd6320432aea",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

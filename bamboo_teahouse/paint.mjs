@@ -872,6 +872,198 @@ Object.assign(styles, {
  }
 })
 
+// Third wave. Coats keep one ramp with soft two-texel clusters; markings sit in a few deliberate places.
+// Rings run across the length of a tail segment and stay centered so they line up on every side.
+function ringed(f, name, base, dark, darkTone) {
+ const {x, y, W, H, side} = f, along = side === 0 || side === 2 ? x : side > 3 ? y : -1
+ const length = side === 0 || side === 2 ? W : H
+ if (along >= 0 && Math.abs(along + .5 - length / 2) < 1.5) return grain(dark, darkTone, f, .2)
+ return shade(name, base, f, {grain: .22})
+}
+Object.assign(styles, {
+ corgi(f) {
+  if (f.side === 5) return grain('dough', 4, f, .2)
+  if (f.side < 4 && f.y >= f.H - 1 && f.H > 4) return ramps.dough[4]
+  return shade('orange', 2, f, {grain: .22})
+ },
+ corgicream: solid('dough', 4, {grain: .2}),
+ // Corgi face: a cream blaze up the middle and cream cheeks under the eyes.
+ corgihead(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 && (center(f) < 1 || y >= H - 3 && (x < 2 || x > W - 3))) return grain('dough', 4, f, .2)
+  if (side === 4 && center(f) < 1 && y > H - 3) return ramps.dough[4]
+  return shade('orange', 2, f, {grain: .2})
+ },
+ corgiear: f => f.side === 1 && f.x > 0 && f.x < f.W - 1 && f.y > 0 ? ramps.pink[f.y > 2 ? 2 : 3] : shade('orange', 2, f),
+ corgileg: f => f.side < 4 && f.y >= f.H - 2 || f.side === 5 ? grain('dough', 5, f, .25) : grain('dough', 4, f, .25),
+ // Gift box: red lacquer with a gold ribbon crossing the lid and running down the sides.
+ giftbox(f) {
+  const {y, H, side} = f
+  if (side === 5) return grain('scarlet', 1, f, .25)
+  if (center(f) < 1) return ramps.gold[side === 4 ? 4 : 3]
+  if (side === 4 && Math.abs(y + .5 - H / 2) < 1) return ramps.gold[4]
+  if (side < 4 && y === 0) return ramps.scarlet[4]
+  return shade('scarlet', 3, f, {grain: .25})
+ },
+ // Mooncake: baked rim, a pressed blossom on the lid.
+ mooncake(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return ramps.gold[(x + y + side) % 3 ? 2 : 1]
+  if (side === 5) return ramps.gold[1]
+  if (rim(f) === 0) return ramps.gold[2]
+  return blossom(x, y, W, H) ? ramps.gold[4] : grain('gold', 3, f, .2)
+ },
+ dachs: solid('bay', 3, {grain: .22}),
+ dachscream: solid('bay', 5, {grain: .2}),
+ dachshead: f => f.side === 1 && f.y >= f.H - 2 ? grain('bay', 4, f, .2) : shade('bay', 3, f, {grain: .22}),
+ dachsear: f => f.side < 4 && f.y >= f.H - 1 ? ramps.bay[1] : shade('bay', 2, f, {grain: .25}),
+ dachsleg: f => f.y >= f.H - 1 || f.side === 5 ? ramps.bay[1] : grain('bay', 2, f, .25),
+ // Noodles: wavy gold strands with scallion flecks.
+ noodles(f) {
+  const {x, y, side} = f
+  if (side !== 4) return grain('linen', 4, f, .2)
+  if ((x * 5 + y * 3) % 11 === 0) return ramps.stalk[4]
+  return ramps.gold[(x + (y >> 1)) % 3 === 0 ? 2 : y % 2 ? 3 : 4]
+ },
+ pupfur: solid('dough', 3, {grain: .25}),
+ pupleg: f => f.side < 4 && f.y >= f.H - 2 || f.side === 5 ? grain('dough', 5, f, .25) : shade('dough', 3, f, {grain: .25}),
+ // Lion dance head: gold brow ridge above the eyes, a white fur lip and a gold crest down the crown.
+ lionmask(f) {
+  const {x, y, H, side} = f
+  if (side === 1) {
+   if (y === 0) return ramps.gold[x % 2 ? 4 : 3]
+   if (y === 1 && center(f) < 4) return ramps.gold[center(f) < 1 ? 4 : 3]
+   if (y >= H - 2) return grain('linen', 4, f, .3)
+  }
+  if (side === 4 && center(f) < 1) return ramps.gold[y % 2 ? 3 : 4]
+  if (side < 4 && side !== 1 && y === 0) return ramps.gold[3]
+  return shade('scarlet', 3, f, {grain: .26})
+ },
+ lionjaw(f) {
+  if (f.side === 1 && f.y === 0) return f.x % 2 ? ramps.linen[5] : ramps.scarlet[2]
+  if (f.side === 4) return grain('scarlet', 1, f, .3)
+  return shade('scarlet', 2, f, {grain: .25})
+ },
+ lionfur(f) {
+  if (f.side < 4 && f.y === f.H - 1 && f.x % 2) return ramps.linen[2]
+  return shade('linen', 4, f, {grain: .4})
+ },
+ lionhorn: solid('gold', 4, {grain: .2}),
+ lionfringe: f => f.x % 2 ? ramps.gold[f.y ? 3 : 4] : ramps.scarlet[f.y ? 2 : 3],
+ // Lion dance cloth: scarlet with rows of gold scales.
+ lioncloth(f) {
+  const {x, y, side} = f
+  if (side === 5) return grain('scarlet', 1, f, .2)
+  if (y % 2 === 0 && (x + (y >> 1) % 2 * 2) % 4 === 0) return ramps.gold[3]
+  return shade('scarlet', 3, f, {grain: .2})
+ },
+ redpanda(f) {
+  if (f.side === 5) return grain('ink', 2, f, .25)
+  if (f.side < 4 && f.y >= f.H - 2) return grain('ink', 2, f, .25)
+  return shade('bay', 4, f, {grain: .22})
+ },
+ // Red panda face: white brows and cheeks, dark tear marks running down from the eyes.
+ redpandahead(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1) {
+   if (y === 1 && (x === 1 || x === W - 2)) return ramps.linen[5]
+   if (y >= H - 3 && (x < 2 || x > W - 3)) return grain('linen', 4, f, .2)
+   if (y >= H - 3 && (x === 2 || x === W - 3)) return ramps.bay[1]
+  }
+  return shade('bay', 4, f, {grain: .2})
+ },
+ redpandamuzzle: solid('linen', 4, {grain: .2}),
+ // Ears: russet backs, a white rim along the top and a dark inside.
+ redpandaear: f => f.side === 1 && f.y === 0 ? ramps.linen[5] : f.side === 1 ? ramps.ink[f.x === 1 ? 1 : 2] : shade('bay', 4, f),
+ redpandaleg: solid('ink', 2, {grain: .22}),
+ ringtail: f => ringed(f, 'bay', 4, 'bay', 1),
+ pangolinskin: solid('hide', 4, {grain: .22}),
+ pangolinleg: f => f.y >= f.H - 1 ? ramps.hide[1] : shade('hide', 3, f, {grain: .22}),
+ // Porcelain spoon scale: white glaze with a jade rim and a pale highlight on the bowl.
+ spoonscale(f) {
+  const {x, y, side} = f
+  if (side === 5) return grain('linen', 2, f, .2)
+  if (side === 4) {
+   if (rim(f) === 0) return ramps.jade[(x + y) % 3 ? 3 : 4]
+   if (rim(f) === 1 && x < f.W / 2 && y === 1) return ramps.linen[5]
+   return grain('linen', 4, f, .25)
+  }
+  return y === 0 ? ramps.linen[4] : grain('linen', 3, f, .25)
+ },
+ tanuki(f) {
+  if (f.side === 5) return grain('ink', 3, f, .25)
+  if (f.side < 4 && f.y >= f.H - 2) return grain('ink', 3, f, .25)
+  return shade('wood', 4, f, {grain: .25})
+ },
+ // Tanuki face: a dark mask across the eyes with a pale bridge above the nose.
+ tanukihead(f) {
+  const {y, side} = f
+  if (side === 1 && (y === 2 || y === 3) && center(f) >= 1) return grain('ink', 2, f, .2)
+  if (side === 1 && y >= 5) return grain('dough', 3, f, .2)
+  return shade('wood', 4, f, {grain: .25})
+ },
+ tanukimuzzle: solid('dough', 3, {grain: .22}),
+ tanukiear: f => f.side === 1 && f.y > 0 ? ramps.ink[1] : grain('ink', 3, f, .2),
+ tanukileg: solid('ink', 2, {grain: .22}),
+ tanukitail: f => ringed(f, 'wood', 4, 'ink', 2),
+ // Ladle bowl: polished iron with a bright rim and a darker hollow.
+ ladlebowl(f) {
+  if (f.side === 4) return rim(f) === 0 ? ramps.iron[4] : grain('iron', 1, f, .3)
+  return f.y === 0 ? ramps.iron[4] : grain('iron', 3, f, .3)
+ },
+ goat: solid('linen', 4, {grain: .26}),
+ goathead: solid('linen', 4, {grain: .2}),
+ goatmuzzle: f => f.side === 1 && f.y === 0 && (f.x === 0 || f.x === f.W - 1) ? ramps.pink[0] : shade('linen', 3, f, {grain: .2}),
+ goatbeard: f => ramps.linen[(f.x + f.y) % 2 ? 2 : 3],
+ goatear: f => f.side === 5 ? ramps.pink[3] : grain('linen', 4, f, .2),
+ goatleg: f => f.y >= f.H - 2 ? grain('linen', 3, f, .3) : shade('linen', 4, f, {grain: .22}),
+ horn: f => grain('bamboo', f.y === 0 ? 4 : 3, f, .3),
+ rooster(f) {
+  if (f.side === 5) return grain('dough', 3, f, .2)
+  if (f.side < 4 && f.y < 2) return grain('gold', 3, f, .25)
+  return shade('bay', 4, f, {grain: .25})
+ },
+ roosterchest: f => grain('bay', f.y < 2 ? 3 : 2, f, .3),
+ // Hackles: gold feathers that darken toward the shoulders.
+ roosterhead: f => f.side === 5 ? grain('gold', 2, f, .3) : grain('gold', f.y < 2 ? 4 : 3, f, .3),
+ roosterwing(f) {
+  if (f.side !== 0 && f.side !== 2) return grain('bay', 3, f, .2)
+  if (f.y >= f.H - 2) return ramps.jade[(f.x % 2) + 1]
+  return (f.x + f.y) % 4 === 0 ? ramps.bay[2] : grain('bay', f.y < 2 ? 5 : 4, f, .2)
+ },
+ // Sickle feathers: dark ink with a jade sheen every few texels.
+ roostertail: f => f.y % 4 === 1 && f.side < 4 ? ramps.jade[3] : grain('ink', 2, f, .3),
+ comb: solid('scarlet', 4, {grain: .25}),
+ roosterbeak: f => grain('gold', f.side === 4 ? 4 : 3, f, .2),
+ roosterleg: f => grain('gold', 2, f, .15),
+ buffalo: solid('ink', 4, {grain: .26}),
+ buffalohead: f => f.side === 1 && f.y >= f.H - 3 ? grain('ink', 5, f, .25) : shade('ink', 4, f, {grain: .24}),
+ buffalonose: f => f.side === 1 && f.y === 1 && (f.x === 1 || f.x === f.W - 2) ? ramps.ink[0] : shade('ink', 2, f, {grain: .22}),
+ buffaloleg: f => f.y >= f.H - 3 ? grain('ink', 2, f, .25) : shade('ink', 4, f, {grain: .24}),
+ // Rice sheaf: straw stalks, a scarlet tie at the waist and heavy gold heads on top.
+ ricesheaf(f) {
+  const {x, y, H, side} = f
+  if (side === 4) return grain('gold', 3, f, .35)
+  if (side === 5) return grain('bamboo', 3, f, .2)
+  if (y < 2) return ramps.gold[(x + y) % 2 ? 4 : 3]
+  if (Math.abs(y + .5 - H / 2) < 1) return ramps.scarlet[3]
+  return ramps.bamboo[x % 2 ? 5 : 4]
+ },
+ swallowback: f => f.side === 5 ? grain('linen', 4, f, .2) : shade('iron', 3, f, {grain: .25}),
+ swallowhead: f => f.side === 1 && f.y >= 1 ? grain('scarlet', 3, f, .2) : f.side === 5 ? ramps.linen[4] : shade('iron', 3, f, {grain: .25}),
+ // Kite wing: a bamboo spar along the middle, gold binding on the edge and red paper.
+ kitewing(f) {
+  const {y, H, side} = f
+  if (side < 4) return grain('bamboo', 4, f, .2)
+  if (side === 5) return grain('linen', 3, f, .25)
+  if (rim(f) === 0) return ramps.gold[3]
+  if (y === H >> 1) return ramps.bamboo[5]
+  return grain('scarlet', 3, f, .25)
+ },
+ swallowtail: solid('iron', 2, {grain: .25}),
+ tailribbon: f => ramps.scarlet[f.y % 3 ? 3 : 4 - f.x % 2]
+})
+
 // Lacquer panel: a light bamboo frame, a dark inner line, gold corner brackets and one hard diagonal sheen on a quiet field.
 function frame(f, name) {
  const {x, y, W, H, side} = f

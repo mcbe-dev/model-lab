@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mooncake Corgi RP",
+    "description": "Bamboo Teahouse • Mooncake Corgi",
+    "uuid": "02578d33-10dc-4603-830b-a6b8e8bfde93",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a31cfd1e-76c8-4bec-8552-98055077f904",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

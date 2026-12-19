@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Abacus Tanuki BP",
+    "description": "Bamboo Teahouse • Abacus Tanuki",
+    "uuid": "8e9d2620-2727-4bd2-82f2-609270c827cf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5f1a67c0-7c39-46e8-834d-e20cd80e48fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "48a9f649-277d-4330-8bac-d6b233abbb83",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

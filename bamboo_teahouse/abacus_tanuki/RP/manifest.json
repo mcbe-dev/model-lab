@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Abacus Tanuki RP",
+    "description": "Bamboo Teahouse • Abacus Tanuki",
+    "uuid": "48a9f649-277d-4330-8bac-d6b233abbb83",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "57b76cdf-af1f-4eae-835b-6c3f20df119c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

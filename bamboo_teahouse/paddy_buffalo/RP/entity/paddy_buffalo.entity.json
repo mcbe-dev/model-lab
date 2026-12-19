@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:paddy_buffalo",
+      "geometry": {
+        "default": "geometry.modelling.paddy_buffalo"
+      },
+      "textures": {
+        "default": "textures/entity/paddy_buffalo",
+        "dim1": "textures/entity/paddy_buffalo_dim1",
+        "dim2": "textures/entity/paddy_buffalo_dim2",
+        "dim3": "textures/entity/paddy_buffalo_dim3",
+        "dim4": "textures/entity/paddy_buffalo_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.paddy_buffalo.idle",
+        "walk": "animation.modelling.paddy_buffalo.walk",
+        "graze": "animation.modelling.paddy_buffalo.graze",
+        "hit": "animation.modelling.paddy_buffalo.hit",
+        "death": "animation.modelling.paddy_buffalo.death",
+        "state": "controller.animation.modelling.paddy_buffalo"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.paddy_buffalo"
+      ],
+      "spawn_egg": {
+        "base_color": "#443e4e",
+        "overlay_color": "#f0be68"
+      }
+    }
+  }
+}

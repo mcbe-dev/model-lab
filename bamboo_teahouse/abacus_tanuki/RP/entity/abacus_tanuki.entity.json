@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:abacus_tanuki",
+      "geometry": {
+        "default": "geometry.modelling.abacus_tanuki"
+      },
+      "textures": {
+        "default": "textures/entity/abacus_tanuki",
+        "dim1": "textures/entity/abacus_tanuki_dim1",
+        "dim2": "textures/entity/abacus_tanuki_dim2",
+        "dim3": "textures/entity/abacus_tanuki_dim3",
+        "dim4": "textures/entity/abacus_tanuki_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.abacus_tanuki.idle",
+        "walk": "animation.modelling.abacus_tanuki.walk",
+        "tally": "animation.modelling.abacus_tanuki.tally",
+        "hit": "animation.modelling.abacus_tanuki.hit",
+        "death": "animation.modelling.abacus_tanuki.death",
+        "state": "controller.animation.modelling.abacus_tanuki"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.abacus_tanuki"
+      ],
+      "spawn_egg": {
+        "base_color": "#a06c3c",
+        "overlay_color": "#27232e"
+      }
+    }
+  }
+}

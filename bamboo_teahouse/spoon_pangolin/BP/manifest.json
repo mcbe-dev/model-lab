@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spoon Pangolin BP",
+    "description": "Bamboo Teahouse • Spoon Pangolin",
+    "uuid": "9483fae1-9302-4cc2-808f-0d313e3d8e89",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "33f21c8e-1950-4ba3-8384-9d12fe668e0e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "631c34b6-b622-4189-8fa0-1648492b7906",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

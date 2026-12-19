@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lion Dance Pup BP",
+    "description": "Bamboo Teahouse • Lion Dance Pup",
+    "uuid": "6ddf4ce4-954c-4d25-8508-dde731e9c32a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "165b87d9-00a8-431a-83e2-a16e5a77f342",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bbf23e2b-81cd-445e-80ce-ee66c3b9f7d9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

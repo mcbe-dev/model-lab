@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paddy Buffalo BP",
+    "description": "Bamboo Teahouse • Paddy Buffalo",
+    "uuid": "4995cf60-b2b0-4a0e-86dc-ed41a0f7d1a6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9be998d6-71f0-4bb5-8ba5-215806cdd8a3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "965538d6-6ce5-48ae-8102-0a1ebc44a397",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

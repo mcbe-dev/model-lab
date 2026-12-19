@@ -1,6 +1,6 @@
 # Bamboo Teahouse art and animation guide
 
-Use this guide for new members of the kitchen. The [gallery](README.md) shows the twenty creatures, fifteen blocks and five items that set the style.
+Use this guide for new members of the kitchen. The [gallery](README.md) shows the thirty creatures, fifteen blocks and five items that set the style.
 
 ## Shape and rig
 

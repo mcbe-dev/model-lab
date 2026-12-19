@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dawn Rooster RP",
+    "description": "Bamboo Teahouse • Dawn Rooster",
+    "uuid": "5e84f43b-bf8a-4f1b-8572-ca11eb74f164",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "065795f5-e453-4db2-8ada-89f7a403c425",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

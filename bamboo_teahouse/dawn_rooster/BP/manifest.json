@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dawn Rooster BP",
+    "description": "Bamboo Teahouse • Dawn Rooster",
+    "uuid": "47fff68d-f4ec-445a-8518-6c188ea05ed3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7120812c-f208-474f-80ce-8b81ec5aa683",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5e84f43b-bf8a-4f1b-8572-ca11eb74f164",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -105,7 +105,11 @@ const eggs = {
  tea_whisk_hedgehog: ['#daa860', '#62a842'], lantern_shiba: ['#cc6c18', '#ff6438'], mandarin_duck: ['#dc9e4c', '#24745a'],
  tea_picker_cat: ['#ee8e24', '#eac27c'], lantern_moth: ['#ec3c28', '#f6ede6'], tea_horse: ['#954f2a', '#b4282c'],
  chopstick_mantis: ['#488e32', '#c68e4a'], sesame_hamster: ['#f0be68', '#fff8ea'], teacup_piglet: ['#e4949a', '#24745a'],
- fan_pekingese: ['#fad88c', '#b4282c']
+ fan_pekingese: ['#fad88c', '#b4282c'],
+ mooncake_corgi: ['#ee8e24', '#b4282c'], noodle_dachshund: ['#773a20', '#f0be68'], lion_dance_pup: ['#b4282c', '#f0be68'],
+ ladle_red_panda: ['#ae6634', '#27232e'], spoon_pangolin: ['#84524a', '#e8dcd4'], abacus_tanuki: ['#a06c3c', '#27232e'],
+ herb_goat: ['#f6ede6', '#62a842'], dawn_rooster: ['#ae6634', '#e2524a'], paddy_buffalo: ['#443e4e', '#f0be68'],
+ kite_swallow: ['#24262e', '#cc3836']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

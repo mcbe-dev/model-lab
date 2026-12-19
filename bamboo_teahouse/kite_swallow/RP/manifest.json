@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kite Swallow RP",
+    "description": "Bamboo Teahouse • Kite Swallow",
+    "uuid": "1a84425d-4a47-4684-8b27-3641efa04206",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3fb143e9-2cae-40fa-8f88-9b0b9d415bdf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

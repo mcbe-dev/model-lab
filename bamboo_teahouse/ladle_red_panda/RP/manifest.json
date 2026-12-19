@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ladle Red Panda RP",
+    "description": "Bamboo Teahouse • Ladle Red Panda",
+    "uuid": "eff67336-1161-443c-8d01-c6ce1756058f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c4db8e8f-bd9c-46c5-8f70-3273157e6155",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

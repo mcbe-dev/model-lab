@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:kite_swallow",
+      "geometry": {
+        "default": "geometry.modelling.kite_swallow"
+      },
+      "textures": {
+        "default": "textures/entity/kite_swallow",
+        "dim1": "textures/entity/kite_swallow_dim1",
+        "dim2": "textures/entity/kite_swallow_dim2",
+        "dim3": "textures/entity/kite_swallow_dim3",
+        "dim4": "textures/entity/kite_swallow_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.kite_swallow.idle",
+        "fly": "animation.modelling.kite_swallow.fly",
+        "loop": "animation.modelling.kite_swallow.loop",
+        "hit": "animation.modelling.kite_swallow.hit",
+        "death": "animation.modelling.kite_swallow.death",
+        "state": "controller.animation.modelling.kite_swallow"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.kite_swallow"
+      ],
+      "spawn_egg": {
+        "base_color": "#24262e",
+        "overlay_color": "#cc3836"
+      }
+    }
+  }
+}

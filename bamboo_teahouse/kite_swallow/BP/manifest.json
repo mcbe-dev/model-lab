@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kite Swallow BP",
+    "description": "Bamboo Teahouse • Kite Swallow",
+    "uuid": "28bbc0a6-892d-4dee-8679-be39a85f8037",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8762c381-bc1d-4746-8cea-321abc2204bc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1a84425d-4a47-4684-8b27-3641efa04206",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

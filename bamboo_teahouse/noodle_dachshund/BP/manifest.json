@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Noodle Dachshund BP",
+    "description": "Bamboo Teahouse • Noodle Dachshund",
+    "uuid": "1ddf5af0-984c-405f-8588-98638bf46b9c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5ac83139-1352-43d7-8442-f173b2d66517",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d71151d1-4ac7-4c99-8ec0-d9e329ff402e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

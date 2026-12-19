@@ -1294,12 +1294,493 @@ const peke = {
  }
 }
 
+// Third wave of guests.
+function earFlick(p, u, at, amount = 10) {
+ p.turn('ear_left', 0, 0, amount * bounce(u, at, .03))
+ p.turn('ear_right', 0, 0, -amount * bounce(u, at + .3, .03))
+}
+function wag(p, u, amount, cycles, bone = 'tail') {
+ p.turn(bone, 0, amount * wave(u, 0, cycles))
+}
+const corgiHips = hipsAt(-4, 7)
+const corgi = {
+ clips: [
+  {key: 'idle', length: 3.4, loop: true}, {key: 'walk', length: .6, loop: true, settle: ['heart']},
+  {key: 'beg', length: 3, gesture: true, settle: ['heart']}, hit(), death(2.2)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .3 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 8 * wave(u, .25), 3 * wave(u, .4))
+  p.turn('parcel', 0, 0, 1.2 * wave(u, .3))
+  wag(p, u, 26 * hold(u, .5, .54, .7, .74), 14)
+  earFlick(p, u, .2)
+  p.blink(t, .9, 2.6)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 32, rise: .9})
+  p.turn('heart', 1.5 * wave(u, .25, 2), 0, 2 * wave(u))
+  p.turn('parcel', 2 * wave(u, .3, 2), 0, 3 * wave(u, .35))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  wag(p, u, 20, 2)
+  for (const s of sides) p.turn('ear_' + side(s), -8)
+ },
+ beg(p, u, t) {
+  const up = hold(u, .1, .28, .66, .82), paddle = up * wave(u, 0, 6)
+  bow(p, 30 * up, corgiHips)
+  for (const s of sides) p.turn('leg_front_' + side(s), 26 * up + s * 10 * paddle)
+  p.turn('head', -22 * up, 0, 8 * hold(u, .34, .4, .54, .6))
+  p.turn('parcel', -6 * up)
+  wag(p, u, 24 * up, 12)
+  for (const s of sides) p.turn('ear_' + side(s), 8 * up)
+  p.blink(t, 1.6)
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  p.turn('parcel', 6 * k, 0, 6 * k)
+  for (const s of sides) p.turn('ear_' + side(s), -16 * k)
+  p.turn('tail', -14 * k)
+ },
+ death(p, u) {
+  const {fall, limp} = topple(p, u)
+  p.turn('parcel', 0, 0, 10 * fall)
+  for (const s of sides) p.turn('ear_' + side(s), -14 * limp)
+  p.turn('tail', -20 * limp)
+ }
+}
+
+const dachsHips = hipsAt(-5, 9)
+const dachshund = {
+ clips: [
+  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: .6, loop: true, settle: ['heart']},
+  {key: 'sniff', length: 3, gesture: true, settle: ['heart']}, hit(), death(2.4)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .25 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 9 * wave(u, .2), 2 * wave(u, .35))
+  p.turn('bowl', 0, 0, wave(u, .3))
+  for (const s of sides) p.turn('ear_' + side(s), 4 * wave(u, s > 0 ? .1 : .3))
+  wag(p, u, 22 * hold(u, .6, .64, .78, .82), 12)
+  p.blink(t, 1.1, 2.9)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 34, rise: .8})
+  p.turn('heart', 1.2 * wave(u, .25, 2), 2 * wave(u), 1.5 * wave(u))
+  p.turn('bowl', 0, 0, -1.5 * wave(u))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  for (const s of sides) p.turn('ear_' + side(s), 10 * wave(u, .2, 2), 0, s * 6 * wave(u, .25))
+  wag(p, u, 18, 2)
+ },
+ sniff(p, u, t) {
+  const down = hold(u, .08, .22, .7, .86), sniff = down * max(0, wave(u, 0, 12))
+  bow(p, -7 * down, dachsHips)
+  p.turn('bowl', 7 * down)
+  p.turn('head', -20 * down + 3 * sniff, 14 * down * wave(u, .2, 2))
+  for (const s of sides) p.turn('ear_' + side(s), -14 * down)
+  wag(p, u, 26 * hold(u, .74, .78, .9, .96), 14)
+  p.blink(t, 2.4)
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  p.turn('bowl', 0, 0, 5 * k * wave(u, 0, 2))
+  for (const s of sides) p.turn('ear_' + side(s), 18 * k)
+  p.turn('tail', -12 * k)
+ },
+ death(p, u) {
+  const {fall, limp} = topple(p, u)
+  p.turn('bowl', 0, 0, 8 * fall)
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, s * 18 * limp)
+  p.turn('tail', -16 * limp)
+ }
+}
+
+function snap(p, amount) {
+ p.turn('jaw', -amount)
+}
+const lionPup = {
+ clips: [
+  {key: 'idle', length: 3, loop: true}, {key: 'walk', length: .6, loop: true, settle: ['heart']},
+  {key: 'shake', length: 2.8, gesture: true, settle: ['heart']}, hit(), death(2.2)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .3 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 7 * wave(u, .25), 3 * wave(u, .4))
+  snap(p, 14 * (bounce(u, .42, .04) + bounce(u, .52, .04)))
+  p.turn('cloth', 0, 0, 1.5 * wave(u, .3))
+  wag(p, u, 20 * hold(u, .7, .74, .86, .9), 12)
+  p.blink(t, .8, 2.2)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 28, rise: 1})
+  p.turn('heart', 1.5 * wave(u, .25, 2), 0, 2 * wave(u))
+  p.turn('head', 4 * wave(u, .1, 2), -4 * wave(u), 3 * wave(u, .2))
+  snap(p, 8 * max(0, wave(u, .3, 2)))
+  p.turn('cloth', 2 * wave(u, .3, 2), 0, 3 * wave(u, .35))
+  wag(p, u, 16, 2)
+ },
+ shake(p, u, t) {
+  const go = hold(u, .08, .18, .72, .86), hop = arc((u - .74) / .14)
+  p.squat(four, .7 * go)
+  p.move('heart', 0, 2 * hop)
+  p.turn('head', 8 * go, 10 * go * wave(u, .1, 3), 18 * go * wave(u, 0, 6))
+  snap(p, 22 * go * max(0, wave(u, .2, 6)) + 10 * hop)
+  p.turn('cloth', 4 * go, 0, 8 * go * wave(u, .1, 6))
+  wag(p, u, 30 * go, 10)
+  p.blink(t, 2.4)
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  snap(p, 18 * k)
+  p.turn('cloth', -6 * k, 0, 4 * k)
+  p.turn('tail', -14 * k)
+ },
+ death(p, u) {
+  const {fall, limp} = topple(p, u)
+  snap(p, 16 * limp)
+  p.turn('cloth', 0, 0, 6 * fall)
+  p.turn('tail', -18 * limp)
+ }
+}
+
+const redTail = ['tail_0', 'tail_1', 'tail_2']
+function brush(p, u, amount, cycles = 1) {
+ redTail.forEach((name, i) => p.turn(name, amount * wave(u, .1 * i, cycles), amount * (2 + i) * wave(u, .12 * i + .1, cycles)))
+}
+const redPandaHips = hipsAt(-3.5, 6)
+const redPanda = {
+ clips: [
+  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: .7, loop: true, settle: ['heart']},
+  {key: 'rear', length: 3, gesture: true, settle: ['heart']}, hit(), death(2.4)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .3 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 9 * wave(u, .25), 3 * wave(u, .4))
+  p.turn('ladle', 0, 0, 1.2 * wave(u, .3))
+  brush(p, u, 2)
+  earFlick(p, u, .35, 12)
+  p.blink(t, 1.2, 3.1)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 24, rise: 1.1})
+  p.turn('heart', 1.2 * wave(u, .25, 2), 2 * wave(u), 1.5 * wave(u))
+  p.turn('ladle', 2 * wave(u, .3, 2), 0, 2 * wave(u, .35))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  brush(p, u, 3)
+ },
+ rear(p, u, t) {
+  const up = hold(u, .08, .26, .64, .82), shake = up * wave(u, 0, 5)
+  bow(p, 34 * up, redPandaHips)
+  for (const s of sides) p.turn('leg_front_' + side(s), 30 * up + 6 * shake, 0, s * 34 * up)
+  p.turn('head', -26 * up, 0, 6 * shake)
+  p.turn('ladle', -4 * up)
+  redTail.forEach((name, i) => p.turn(name, -10 * up * (i + 1)))
+  for (const s of sides) p.turn('ear_' + side(s), 10 * up)
+  p.blink(t, 2.5)
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  p.turn('ladle', 5 * k, 0, 6 * k)
+  redTail.forEach((name, i) => p.turn(name, -6 * k * (i + 1)))
+ },
+ death(p, u) {
+  const {fall, limp} = topple(p, u)
+  p.turn('ladle', 0, 0, 8 * fall)
+  redTail.forEach((name, i) => p.turn(name, 6 * limp, 0, 0))
+  for (const s of sides) p.turn('ear_' + side(s), -12 * limp)
+ }
+}
+
+const spoonRows = Array.from({length: 5}, (_, i) => 'scale_' + i), spoonTail = ['tail_0', 'tail_1', 'tail_2']
+function rattle(p, u, amount, cycles) {
+ spoonRows.forEach((name, i) => p.turn(name, amount * max(0, wave(u, i * .12, cycles))))
+}
+const pangolinHips = hipsAt(-3, 6)
+const pangolin = {
+ clips: [
+  {key: 'idle', length: 3.4, loop: true}, {key: 'walk', length: .9, loop: true, settle: ['heart']},
+  {key: 'curl', length: 3.4, gesture: true, settle: ['heart']}, hit(), death(2.4)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .25 * breath(u))
+  p.turn('head', 2 * wave(u, .1) - 6 * hold(u, .4, .46, .56, .62), 8 * wave(u, .25))
+  rattle(p, u, 2 * breath(u), 1)
+  spoonTail.forEach((name, i) => p.turn(name, 0, 3 * wave(u, .1 * i)))
+  p.blink(t, .9, 2.5)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 22, rise: 1})
+  p.turn('heart', 1.2 * wave(u, .25, 2), 2 * wave(u), 2 * wave(u, .25))
+  p.turn('head', 2 * wave(u, .1, 2), -4 * wave(u))
+  rattle(p, u, 3, 2)
+  spoonTail.forEach((name, i) => p.turn(name, 2 * wave(u, .1 * i, 2), 6 * wave(u, .15 * i)))
+ },
+ curl(p, u, t) {
+  const roll = hold(u, .08, .3, .62, .84), peek = hold(u, .4, .46, .54, .6)
+  bow(p, -14 * roll, pangolinHips)
+  p.turn('head', -18 * roll + 12 * peek)
+  spoonTail.forEach((name, i) => p.turn(name, 12 * roll, 0, 0))
+  spoonRows.forEach((name, i) => p.turn(name, (i - 2) * -4 * roll))
+  rattle(p, u, 4 * hold(u, .84, .88, .92, .98), 8)
+  p.shut(roll * (1 - peek))
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  rattle(p, u, 6 * k, 3)
+  spoonTail.forEach(name => p.turn(name, 6 * k))
+ },
+ death(p, u) {
+  const {limp} = topple(p, u)
+  spoonTail.forEach(name => p.turn(name, 0, 8 * limp))
+  rattle(p, u, 5 * hold(u, .55, .6, .64, .72), 6)
+ }
+}
+
+const tanukiHips = hipsAt(-3.5, 6.5)
+const tanuki = {
+ clips: [
+  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: .7, loop: true, settle: ['heart']},
+  {key: 'tally', length: 3.2, gesture: true, settle: ['heart']}, hit(), death(2.4)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .3 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 8 * wave(u, .25), 3 * wave(u, .4))
+  p.turn('abacus', 0, 0, wave(u, .3))
+  p.move('beads_0', 1 * smooth((u - .3) / .04) * (1 - smooth((u - .8) / .04)))
+  p.turn('tail', 0, 10 * wave(u, .2))
+  earFlick(p, u, .5)
+  p.blink(t, 1, 2.7)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 24, rise: 1.1})
+  p.turn('heart', 1.2 * wave(u, .25, 2), 2 * wave(u), 1.5 * wave(u))
+  p.turn('abacus', 0, 0, 2 * wave(u, .3))
+  for (const [i, row] of ['beads_0', 'beads_1'].entries()) p.move(row, .4 * wave(u, .3 + i * .2))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  p.turn('tail', 0, 14 * wave(u, .15))
+ },
+ tally(p, u, t) {
+  const sit = hold(u, .06, .2, .74, .9), look = hold(u, .14, .26, .66, .78)
+  bow(p, 14 * sit, tanukiHips)
+  p.turn('head', 4 * sit + 4 * look, 20 * look, 8 * look)
+  const flick = (at, dir) => dir * smooth((u - at) / .03)
+  p.move('beads_0', flick(.3, 1) + flick(.42, -.5) + flick(.6, -.5))
+  p.move('beads_1', flick(.36, -1) + flick(.5, 1.8) + flick(.62, -.8))
+  p.turn('tail', 0, 20 * sit * wave(u, 0, 4))
+  p.blink(t, .9, 2.8)
+ },
+ hit(p, u) {
+  const k = flinch(p, u)
+  p.turn('abacus', 4 * k, 0, 6 * k)
+  for (const [i, row] of ['beads_0', 'beads_1'].entries()) p.move(row, (i ? -1 : 1) * k)
+  p.turn('tail', -14 * k)
+ },
+ death(p, u) {
+  const {fall, limp} = topple(p, u)
+  p.turn('abacus', 0, 0, 6 * fall)
+  for (const row of ['beads_0', 'beads_1']) p.move(row, -1.4 * fall)
+  p.turn('tail', -16 * limp)
+ }
+}
+
+const goatHips = hipsAt(-3.5, 6.5)
+const goat = {
+ clips: [
+  {key: 'idle', length: 3.8, loop: true}, {key: 'walk', length: .8, loop: true, settle: ['heart']},
+  {key: 'butt', length: 2.8, gesture: true, settle: ['heart']}, hit(), death(2.4)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .3 * breath(u))
+  p.turn('neck', 2 * wave(u, .1), 6 * wave(u, .25))
+  const chew = hold(u, .2, .24, .5, .54) * wave(u, 0, 10)
+  p.turn('head', 2 * wave(u, .2) + 3 * chew, 0, 2 * chew)
+  p.turn('herbs', 0, 6 * chew)
+  p.turn('bell', 4 * wave(u, .3), 0, 3 * wave(u, .45))
+  p.turn('tail', 0, 26 * hold(u, .7, .72, .78, .8) * wave(u, 0, 16))
+  p.blink(t, 1.3, 3.1)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 22, rise: 1.2})
+  p.turn('heart', 1.2 * wave(u, .25, 2), 1.5 * wave(u), 1.2 * wave(u, .25))
+  p.turn('neck', 4 * wave(u, .1, 2), -2 * wave(u))
+  p.turn('bell', 10 * wave(u, .3, 2), 0, 6 * wave(u, .4))
+  p.turn('herbs', 0, 4 * wave(u, .2, 2))
+  p.turn('tail', 0, 10 * wave(u, 0, 2))
+ },
+ butt(p, u, t) {
+  const rise = hold(u, .08, .3, .34, .42), dive = hold(u, .36, .44, .56, .78), shake = hold(u, .44, .48, .56, .64)
+  bow(p, 26 * rise - 6 * dive, goatHips)
+  p.turn('leg_front_right', 20 * rise)
+  p.turn('leg_front_left', 28 * rise)
+  p.turn('neck', -8 * rise - 18 * dive)
+  p.turn('head', -10 * rise - 10 * dive, 0, 10 * shake * wave(u, 0, 10))
+  p.turn('bell', 18 * dive * wave(u, 0, 8))
+  p.turn('herbs', 0, 12 * shake * wave(u, .2, 10))
+  p.blink(t, 2.2)
+ },
+ hit(p, u) {
+  const k = flinch(p, u, {head: 'neck'})
+  p.turn('head', -6 * k)
+  p.turn('bell', 16 * k)
+  p.turn('herbs', 0, 10 * k)
+ },
+ death(p, u) {
+  const kneel = hold(u, 0, .16, .22, .4)
+  bow(p, -8 * kneel, goatHips)
+  const {limp} = topple(p, u, {head: 'neck'})
+  p.turn('head', -8 * limp)
+  p.turn('bell', 24 * limp)
+  p.turn('herbs', 0, -10 * limp)
+ }
+}
+
+function strut(p, u, amount = 1) {
+ waddle(p, u, {swing: 24 * amount, rise: 1.3 * amount, roll: 5 * amount})
+ // The head holds still in space while the body passes under it, then snaps forward: a bird's walk.
+ const snapAt = v => smooth(((v % .5) + .5) % .5 / .14)
+ p.move('head', 0, .2 * lift(u, .1, 2), 1.4 * amount * (snapAt(u) - .5) * -1)
+}
+const rooster = {
+ clips: [
+  {key: 'idle', length: 3.2, loop: true}, {key: 'walk', length: .8, loop: true, settle: ['heart']},
+  {key: 'crow', length: 3, gesture: true, settle: ['heart']}, hit(), death(2.2)
+ ],
+ idle(p, u, t) {
+  p.squat(two, .3 * breath(u))
+  const peck = bounce(u, .5, .03) + bounce(u, .58, .03)
+  p.turn('heart', -8 * peck)
+  p.turn('head', 3 * wave(u, .1) - 22 * peck, 12 * hold(u, .1, .13, .28, .31) - 12 * hold(u, .74, .77, .9, .93))
+  p.turn('tail', 2 * wave(u, .2), 0, 3 * wave(u, .35))
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * 2 * breath(u))
+  p.blink(t, .8, 2.3)
+ },
+ walk(p, u) {
+  strut(p, u)
+  p.turn('tail', 4 * wave(u, .2, 2), 6 * wave(u, .15))
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * (3 + 2 * wave(u, .1, 2)))
+ },
+ crow(p, u, t) {
+  const puff = hold(u, .06, .2, .7, .84), call = hold(u, .26, .32, .6, .68), flap = hold(u, .1, .16, .28, .36)
+  p.turn('heart', 12 * puff)
+  for (const leg of two) p.turn(leg, -12 * puff)
+  p.turn('head', 26 * call - 6 * flap, 0, 3 * call * wave(u, 0, 8))
+  p.move('head', 0, 1.2 * call, .6 * call)
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * (40 * flap * (1 + wave(u, 0, 10)) / 2 + 6 * puff))
+  p.turn('tail', 14 * puff)
+  p.blink(t, 1.9)
+ },
+ hit(p, u) {
+  const k = flinch(p, u, {legs: two})
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * 26 * k)
+  p.turn('tail', 12 * k)
+ },
+ death(p, u) {
+  const {limp} = topple(p, u, {legs: two})
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * (30 * hold(u, 0, .15, .35, .55) + 8 * limp))
+  p.turn('tail', -10 * limp)
+ }
+}
+
+const buffaloHips = hipsAt(-6.5, 8)
+const buffalo = {
+ clips: [
+  {key: 'idle', length: 4.4, loop: true}, {key: 'walk', length: 1.4, loop: true, settle: ['heart']},
+  {key: 'graze', length: 3.6, gesture: true, settle: ['heart']}, hit(), death(2.8)
+ ],
+ idle(p, u, t) {
+  p.squat(four, .4 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 6 * wave(u, .25), 2 * wave(u, .4))
+  p.turn('load', 0, 0, wave(u, .3))
+  p.turn('tail', 0, 0, 18 * hold(u, .3, .34, .44, .48) * wave(u, 0, 10))
+  p.blink(t, 1.4, 3.6)
+ },
+ walk(p, u) {
+  trot(p, u, {swing: 16, rise: 1.2})
+  p.turn('heart', wave(u, .25, 2), 1.5 * wave(u), 1.5 * wave(u, .25))
+  p.turn('load', 0, 0, 2.5 * wave(u, .3))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  p.turn('tail', 0, 0, 8 * wave(u, .2))
+ },
+ graze(p, u, t) {
+  const down = hold(u, .08, .26, .7, .88), chew = down * wave(u, 0, 9)
+  bow(p, -5 * down, buffaloHips)
+  p.turn('head', -16 * down + 2 * chew, 6 * down * wave(u, .2, 2))
+  p.move('head', 0, -1.2 * down, -.8 * down)
+  p.turn('load', 0, 0, 2 * down * wave(u, .1, 2))
+  p.turn('tail', 0, 0, 20 * hold(u, .74, .78, .86, .9) * wave(u, 0, 12))
+  p.blink(t, .6, 3.1)
+ },
+ hit(p, u) {
+  const k = flinch(p, u, {depth: 1})
+  p.turn('load', 0, 0, 4 * k)
+  p.turn('tail', 0, 0, 14 * k)
+ },
+ death(p, u) {
+  const kneel = hold(u, 0, .16, .22, .4)
+  bow(p, -8 * kneel, buffaloHips)
+  const {limp} = topple(p, u)
+  p.turn('load', 0, 0, 6 * limp)
+  p.turn('tail', 0, 0, 12 * limp)
+ }
+}
+
+const swallow = {
+ clips: [
+  {key: 'idle', length: 2.4, loop: true}, {key: 'fly', length: .8, loop: true, travel: true},
+  {key: 'loop', length: 2.8, gesture: true}, hit(), {...death(2.2), settle: undefined, land: true}
+ ],
+ flap(p, u, cycles, amount, base) {
+  for (const s of sides) p.turn('wing_' + side(s), 0, s * 3 * wave(u, .2, cycles), s * (base + amount * wave(u, 0, cycles)))
+ },
+ trail(p, u, amount, cycles = 1) {
+  p.turn('tail', amount * .4 * wave(u, .1, cycles), amount * .3 * wave(u, .25, cycles))
+  p.turn('streamer', amount * wave(u, .3, cycles), amount * .6 * wave(u, .45, cycles))
+ },
+ idle(p, u, t) {
+  p.move('heart', 0, 10 + 1.2 * wave(u, .3, 2) + wave(u))
+  p.turn('heart', 2, 5 * wave(u, .1))
+  swallow.flap(p, u, 2, 12, 6)
+  swallow.trail(p, u, 10, 2)
+  p.turn('head', 2 * wave(u, .2), 10 * hold(u, .3, .34, .5, .54))
+  p.blink(t, .7, 1.9)
+ },
+ fly(p, u) {
+  p.move('heart', 0, 10 + wave(u, .3, 2))
+  p.turn('heart', -8, 0, 5 * wave(u))
+  swallow.flap(p, u, 2, 24, 4)
+  swallow.trail(p, u, 16, 2)
+ },
+ loop(p, u) {
+  const go = smooth((u - .2) / .5), rise = hold(u, .06, .22, .72, .9)
+  p.move('heart', 0, 10 + 6 * rise)
+  p.turn('heart', 6 * rise, 0, 360 * go)
+  swallow.flap(p, u, 6, 20, 8)
+  swallow.trail(p, u, 24 * rise, 3)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.move('heart', 0, 10 - 2 * k)
+  p.turn('heart', 12 * k, 0, 14 * k)
+  swallow.flap(p, u, 1, 20, 6)
+  swallow.trail(p, u, 18 * k)
+  p.shut(hold(u, 0, .2, .7, 1))
+ },
+ death(p, u) {
+  const limp = smooth(u / .5), fold = smooth((u - .45) / .3)
+  p.move('heart', 0, 10)
+  p.turn('heart', -12 * hold(u, .05, .3, .5, .72), 90 * smooth(u / .72), 10 * limp + 62 * smooth((u - .62) / .16) - 6 * bounce(u, .8, .05))
+  for (const s of sides) p.turn('wing_' + side(s), 0, 0, s * (26 * hold(u, 0, .2, .4, .7) - 6 * fold))
+  p.turn('streamer', 30 * limp)
+  p.shut(smooth((u - .4) / .14))
+ }
+}
+
 export const motions = {
  wok_panda: panda, steamer_boar: boar, noodle_sage: sage, silk_magpie: magpie,
  dumpling_trio: dumplings, bao_chick: chick, chili_gecko: gecko, teapot_tortoise: tortoise,
  oolong_shar_pei: sharPei, lotus_frog: frog,
  tea_whisk_hedgehog: hedgehog, lantern_shiba: shiba, mandarin_duck: duck, tea_picker_cat: cat, lantern_moth: moth,
- tea_horse: horse, chopstick_mantis: mantis, sesame_hamster: hamster, teacup_piglet: piglet, fan_pekingese: peke
+ tea_horse: horse, chopstick_mantis: mantis, sesame_hamster: hamster, teacup_piglet: piglet, fan_pekingese: peke,
+ mooncake_corgi: corgi, noodle_dachshund: dachshund, lion_dance_pup: lionPup, ladle_red_panda: redPanda, spoon_pangolin: pangolin,
+ abacus_tanuki: tanuki, herb_goat: goat, dawn_rooster: rooster, paddy_buffalo: buffalo, kite_swallow: swallow
 }
 export const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')

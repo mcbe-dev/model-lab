@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:dawn_rooster",
+      "geometry": {
+        "default": "geometry.modelling.dawn_rooster"
+      },
+      "textures": {
+        "default": "textures/entity/dawn_rooster",
+        "dim1": "textures/entity/dawn_rooster_dim1",
+        "dim2": "textures/entity/dawn_rooster_dim2",
+        "dim3": "textures/entity/dawn_rooster_dim3",
+        "dim4": "textures/entity/dawn_rooster_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.dawn_rooster.idle",
+        "walk": "animation.modelling.dawn_rooster.walk",
+        "crow": "animation.modelling.dawn_rooster.crow",
+        "hit": "animation.modelling.dawn_rooster.hit",
+        "death": "animation.modelling.dawn_rooster.death",
+        "state": "controller.animation.modelling.dawn_rooster"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.dawn_rooster"
+      ],
+      "spawn_egg": {
+        "base_color": "#ae6634",
+        "overlay_color": "#e2524a"
+      }
+    }
+  }
+}

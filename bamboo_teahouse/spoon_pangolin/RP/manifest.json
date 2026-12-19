@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spoon Pangolin RP",
+    "description": "Bamboo Teahouse • Spoon Pangolin",
+    "uuid": "631c34b6-b622-4189-8fa0-1648492b7906",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0dc8d61c-6c28-4a16-845c-52a3bd92af17",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

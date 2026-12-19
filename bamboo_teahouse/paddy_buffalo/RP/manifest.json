@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paddy Buffalo RP",
+    "description": "Bamboo Teahouse • Paddy Buffalo",
+    "uuid": "965538d6-6ce5-48ae-8102-0a1ebc44a397",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0e475c1f-7b79-4b49-816e-206ec555245e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

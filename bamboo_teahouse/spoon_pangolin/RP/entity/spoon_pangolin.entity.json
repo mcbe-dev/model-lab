@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:spoon_pangolin",
+      "geometry": {
+        "default": "geometry.modelling.spoon_pangolin"
+      },
+      "textures": {
+        "default": "textures/entity/spoon_pangolin",
+        "dim1": "textures/entity/spoon_pangolin_dim1",
+        "dim2": "textures/entity/spoon_pangolin_dim2",
+        "dim3": "textures/entity/spoon_pangolin_dim3",
+        "dim4": "textures/entity/spoon_pangolin_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.spoon_pangolin.idle",
+        "walk": "animation.modelling.spoon_pangolin.walk",
+        "curl": "animation.modelling.spoon_pangolin.curl",
+        "hit": "animation.modelling.spoon_pangolin.hit",
+        "death": "animation.modelling.spoon_pangolin.death",
+        "state": "controller.animation.modelling.spoon_pangolin"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.spoon_pangolin"
+      ],
+      "spawn_egg": {
+        "base_color": "#84524a",
+        "overlay_color": "#e8dcd4"
+      }
+    }
+  }
+}

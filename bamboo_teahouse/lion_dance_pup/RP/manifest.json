@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lion Dance Pup RP",
+    "description": "Bamboo Teahouse • Lion Dance Pup",
+    "uuid": "bbf23e2b-81cd-445e-80ce-ee66c3b9f7d9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1aa77c72-f3ee-4169-86b8-00f2747d8dbc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

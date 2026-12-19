@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:noodle_dachshund",
+      "geometry": {
+        "default": "geometry.modelling.noodle_dachshund"
+      },
+      "textures": {
+        "default": "textures/entity/noodle_dachshund",
+        "dim1": "textures/entity/noodle_dachshund_dim1",
+        "dim2": "textures/entity/noodle_dachshund_dim2",
+        "dim3": "textures/entity/noodle_dachshund_dim3",
+        "dim4": "textures/entity/noodle_dachshund_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.noodle_dachshund.idle",
+        "walk": "animation.modelling.noodle_dachshund.walk",
+        "sniff": "animation.modelling.noodle_dachshund.sniff",
+        "hit": "animation.modelling.noodle_dachshund.hit",
+        "death": "animation.modelling.noodle_dachshund.death",
+        "state": "controller.animation.modelling.noodle_dachshund"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.noodle_dachshund"
+      ],
+      "spawn_egg": {
+        "base_color": "#773a20",
+        "overlay_color": "#f0be68"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Herb Goat RP",
+    "description": "Bamboo Teahouse • Herb Goat",
+    "uuid": "5aaac1b7-cf88-46d6-85ee-cd6320432aea",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "27791189-a6c6-4213-82f5-57c4d2fcd40b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

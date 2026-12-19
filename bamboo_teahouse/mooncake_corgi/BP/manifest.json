@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mooncake Corgi BP",
+    "description": "Bamboo Teahouse • Mooncake Corgi",
+    "uuid": "00a0c484-eade-49b8-8c43-4513ccdff6cc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "32d68e70-c792-4587-8c6f-258051e25b29",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "02578d33-10dc-4603-830b-a6b8e8bfde93",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

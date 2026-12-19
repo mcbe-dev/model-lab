@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:herb_goat",
+      "geometry": {
+        "default": "geometry.modelling.herb_goat"
+      },
+      "textures": {
+        "default": "textures/entity/herb_goat",
+        "dim1": "textures/entity/herb_goat_dim1",
+        "dim2": "textures/entity/herb_goat_dim2",
+        "dim3": "textures/entity/herb_goat_dim3",
+        "dim4": "textures/entity/herb_goat_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.herb_goat.idle",
+        "walk": "animation.modelling.herb_goat.walk",
+        "butt": "animation.modelling.herb_goat.butt",
+        "hit": "animation.modelling.herb_goat.hit",
+        "death": "animation.modelling.herb_goat.death",
+        "state": "controller.animation.modelling.herb_goat"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.herb_goat"
+      ],
+      "spawn_egg": {
+        "base_color": "#f6ede6",
+        "overlay_color": "#62a842"
+      }
+    }
+  }
+}

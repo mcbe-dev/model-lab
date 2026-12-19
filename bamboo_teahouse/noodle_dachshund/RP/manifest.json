@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Noodle Dachshund RP",
+    "description": "Bamboo Teahouse • Noodle Dachshund",
+    "uuid": "d71151d1-4ac7-4c99-8ec0-d9e329ff402e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ff6717c4-ec7d-4c52-85c6-4bbe8aed0819",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

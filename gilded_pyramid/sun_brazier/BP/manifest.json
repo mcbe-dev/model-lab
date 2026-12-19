@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sun Brazier BP",
+    "description": "Gilded Pyramid • Sun Brazier",
+    "uuid": "bf75f69c-3f13-4e61-859e-1403d627622a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3f7ac9ca-dec4-4c4c-88af-92e695ef035a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e6d54c7e-b2b6-41cc-8a9a-afdfe26949fe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

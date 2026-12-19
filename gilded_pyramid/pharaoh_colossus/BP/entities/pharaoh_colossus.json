@@ -1,0 +1,371 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:pharaoh_colossus",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:roaming": {
+        "minecraft:movement": {
+          "value": 0.2
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 6,
+          "speed_multiplier": 0.8
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 8
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 7,
+          "look_distance": 12
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "gilded_pyramid"
+            }
+          }
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 32,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "gilded_pyramid"
+                  }
+                ]
+              },
+              "max_dist": 32
+            }
+          ]
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_once": false,
+          "track_target": true,
+          "require_complete_path": false,
+          "random_stop_interval": 0,
+          "reach_multiplier": 2.2,
+          "speed_multiplier": 1.15,
+          "attack_duration": 2,
+          "hit_delay_pct": 0.5
+        },
+        "minecraft:behavior.summon_entity": {
+          "priority": 2,
+          "summon_choices": [
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 3,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 3,
+                  "entity_type": "modelling:sha_stalker",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            },
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 3,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 2,
+                  "entity_type": "modelling:serket_scorpion",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            },
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 2,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 2,
+                  "entity_type": "modelling:babi_baboon",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            },
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 2,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 1,
+                  "entity_type": "modelling:apep_serpent",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            },
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 2,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 1,
+                  "entity_type": "modelling:ammit_devourer",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            },
+            {
+              "min_activation_range": 0,
+              "max_activation_range": 24,
+              "cooldown_time": 16,
+              "weight": 1,
+              "cast_duration": 3.2,
+              "particle_color": "#FF5EE8D4",
+              "start_sound_event": "cast.spell",
+              "sequence": [
+                {
+                  "shape": "circle",
+                  "target": "self",
+                  "base_delay": 1.6,
+                  "delay_per_summon": 0.25,
+                  "num_entities_spawned": 1,
+                  "entity_type": "modelling:sekhmet_lioness",
+                  "size": 4,
+                  "entity_lifespan": 60,
+                  "sound_event": "prepare.summon"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 3.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:body_rotation_blocked": {}
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "mob",
+          "gilded_pyramid",
+          "boss"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "total_supply": 15
+      },
+      "minecraft:health": {
+        "value": 320,
+        "max": 320
+      },
+      "minecraft:collision_box": {
+        "width": 2.4,
+        "height": 4.4
+      },
+      "minecraft:attack": {
+        "damage": 14
+      },
+      "minecraft:follow_range": {
+        "value": 32,
+        "max": 32
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "avoid_water": true,
+        "can_path_over_water": false
+      },
+      "minecraft:jump.static": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:boss": {
+        "name": "Pharaoh Colossus",
+        "hud_range": 48,
+        "should_darken_sky": false
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:fire_immune": true,
+      "minecraft:loot": {
+        "table": "loot_tables/entities/pharaoh_colossus.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "gilded_pyramid"
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "loot spawn ~ ~0.5 ~ loot \"entities/pharaoh_colossus\""
+          ]
+        }
+      }
+    }
+  }
+}

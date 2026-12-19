@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hieroglyph Wall RP",
+    "description": "Gilded Pyramid • Hieroglyph Wall",
+    "uuid": "6509227e-9f18-4b6b-8d0d-486c7f304539",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9b93a538-e973-4bae-8f1d-763070e82d83",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.bronze_khopesh","texture_width":64,"texture_height":8,"visible_bounds_width":2,"visible_bounds_height":2,"visible_bounds_offset":[0,0.5,0]},"bones":[{"name":"grip_root","pivot":[0,3,0],"binding":"q.item_slot_to_bone_name(c.item_slot)"},
+{"name":"model","parent":"grip_root","pivot":[0,3,0],"cubes":[{"origin":[-1,0,-1],"size":[2,1,2],"uv":[44,0]},
+{"origin":[-1,1,-1],"size":[2,4,2],"uv":[12,0]},
+{"origin":[-1,5,-2],"size":[2,1,4],"uv":[32,0]},
+{"origin":[-0.5,5.5,-1.25],"size":[1,5,2],"pivot":[0,8,-0.25],"rotation":[7.125016348901798,0,0],"inflate":0.24,"uv":[0,0]},
+{"origin":[-0.5,8.75,-2.75],"size":[1,5,2],"pivot":[0,11.25,-1.75],"rotation":[45,0,0],"inflate":-0.24,"uv":[6,0]},
+{"origin":[-0.5,10.75,-5.5],"size":[1,4,2],"pivot":[0,12.75,-4.5],"rotation":[80.53767779197439,0,0],"uv":[20,0]},
+{"origin":[-0.5,10,-8.25],"size":[1,4,2],"pivot":[0,12,-7.25],"rotation":[128.6598082540901,0,0],"inflate":0.24,"uv":[26,0]}]}]}]}

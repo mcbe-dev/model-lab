@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sekhmet Lioness BP",
+    "description": "Gilded Pyramid • Sekhmet Lioness",
+    "uuid": "860af2d8-4951-4b4c-8934-b85b5158762b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0e471bf7-6ec7-4e97-82cb-52d52ccc966b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "78675de4-8aad-4ec5-8baa-f73dcfd11460",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

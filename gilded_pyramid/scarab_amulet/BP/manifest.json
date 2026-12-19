@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scarab Amulet BP",
+    "description": "Gilded Pyramid • Scarab Amulet",
+    "uuid": "2dfe60d9-9f17-4e4d-84b7-1572636ed0fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d42b38af-07a3-4454-8518-178707d57dea",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bd9f11f2-3385-42a2-88fd-8b8a2254c54d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

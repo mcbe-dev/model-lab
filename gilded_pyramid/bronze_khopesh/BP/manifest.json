@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bronze Khopesh BP",
+    "description": "Gilded Pyramid • Bronze Khopesh",
+    "uuid": "3f387723-db12-4333-8c54-5e389e0e2e44",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "42bd7525-3244-46a6-8455-91d935a952ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5fbbca78-1460-474d-8586-f0a2faaf86a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

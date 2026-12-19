@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Apep Serpent BP",
+    "description": "Gilded Pyramid • Apep Serpent",
+    "uuid": "47f03233-48eb-49ee-8ab5-89821ea542e0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6b0e8b3f-f6f9-4507-83bf-59de9a2372af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "39006d8b-9960-4610-8c49-6f671ac718c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sha_stalker",
+      "geometry": {
+        "default": "geometry.modelling.sha_stalker"
+      },
+      "textures": {
+        "default": "textures/entity/sha_stalker"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sha_stalker.idle",
+        "walk": "animation.modelling.sha_stalker.walk",
+        "attack": "animation.modelling.sha_stalker.attack",
+        "hit": "animation.modelling.sha_stalker.hit",
+        "death": "animation.modelling.sha_stalker.death",
+        "state": "controller.animation.modelling.sha_stalker"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sha_stalker"
+      ],
+      "spawn_egg": {
+        "base_color": "#75171f",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

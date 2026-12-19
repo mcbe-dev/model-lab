@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Canopic Jar BP",
+    "description": "Gilded Pyramid • Canopic Jar",
+    "uuid": "ddf9c933-1e0e-456d-83db-9d6a6bc2a0c8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d846858c-5de3-4f89-8674-bd53c4936f89",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7214444f-5e90-42a1-89be-b68162a4e74f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Faience Tile RP",
+    "description": "Gilded Pyramid • Faience Tile",
+    "uuid": "0a81a041-1319-4f21-8075-f53674358203",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3e57460b-eed2-4350-8b6f-d27e39ebef05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

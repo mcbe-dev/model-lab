@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:babi_baboon",
+      "geometry": {
+        "default": "geometry.modelling.babi_baboon"
+      },
+      "textures": {
+        "default": "textures/entity/babi_baboon"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.babi_baboon.idle",
+        "walk": "animation.modelling.babi_baboon.walk",
+        "attack": "animation.modelling.babi_baboon.attack",
+        "hit": "animation.modelling.babi_baboon.hit",
+        "death": "animation.modelling.babi_baboon.death",
+        "state": "controller.animation.modelling.babi_baboon"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.babi_baboon"
+      ],
+      "spawn_egg": {
+        "base_color": "#836c75",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

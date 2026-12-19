@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Faience Tile BP",
+    "description": "Gilded Pyramid • Faience Tile",
+    "uuid": "30e7db99-c897-4053-8f20-be0dd546bdbd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "00cc91bf-4547-4b2c-8897-0324225a8590",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0a81a041-1319-4f21-8075-f53674358203",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

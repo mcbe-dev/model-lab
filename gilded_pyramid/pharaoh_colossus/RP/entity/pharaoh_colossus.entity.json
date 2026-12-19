@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pharaoh_colossus",
+      "geometry": {
+        "default": "geometry.modelling.pharaoh_colossus"
+      },
+      "textures": {
+        "default": "textures/entity/pharaoh_colossus"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pharaoh_colossus.idle",
+        "walk": "animation.modelling.pharaoh_colossus.walk",
+        "attack": "animation.modelling.pharaoh_colossus.attack",
+        "summon": "animation.modelling.pharaoh_colossus.summon",
+        "hit": "animation.modelling.pharaoh_colossus.hit",
+        "death": "animation.modelling.pharaoh_colossus.death",
+        "state": "controller.animation.modelling.pharaoh_colossus"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pharaoh_colossus"
+      ],
+      "spawn_egg": {
+        "base_color": "#c4925a",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

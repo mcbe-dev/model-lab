@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sun Brazier RP",
+    "description": "Gilded Pyramid • Sun Brazier",
+    "uuid": "e6d54c7e-b2b6-41cc-8a9a-afdfe26949fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a6d44840-c6f3-4a85-898a-8d14f4950fbb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

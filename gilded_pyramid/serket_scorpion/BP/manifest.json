@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Serket Scorpion BP",
+    "description": "Gilded Pyramid • Serket Scorpion",
+    "uuid": "658a89e9-2e8a-47ec-83da-c078c5ee2c0d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "371a3c14-7b89-4434-8789-c67752a0b5f9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "75e8ccc7-a7c7-45cf-8579-c5bc6de96be1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:apep_serpent",
+      "geometry": {
+        "default": "geometry.modelling.apep_serpent"
+      },
+      "textures": {
+        "default": "textures/entity/apep_serpent"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.apep_serpent.idle",
+        "walk": "animation.modelling.apep_serpent.walk",
+        "attack": "animation.modelling.apep_serpent.attack",
+        "hit": "animation.modelling.apep_serpent.hit",
+        "death": "animation.modelling.apep_serpent.death",
+        "state": "controller.animation.modelling.apep_serpent"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.apep_serpent"
+      ],
+      "spawn_egg": {
+        "base_color": "#211a27",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

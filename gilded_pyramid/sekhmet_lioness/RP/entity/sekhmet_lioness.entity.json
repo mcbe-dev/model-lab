@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sekhmet_lioness",
+      "geometry": {
+        "default": "geometry.modelling.sekhmet_lioness"
+      },
+      "textures": {
+        "default": "textures/entity/sekhmet_lioness"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sekhmet_lioness.idle",
+        "walk": "animation.modelling.sekhmet_lioness.walk",
+        "attack": "animation.modelling.sekhmet_lioness.attack",
+        "hit": "animation.modelling.sekhmet_lioness.hit",
+        "death": "animation.modelling.sekhmet_lioness.death",
+        "state": "controller.animation.modelling.sekhmet_lioness"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sekhmet_lioness"
+      ],
+      "spawn_egg": {
+        "base_color": "#c98839",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

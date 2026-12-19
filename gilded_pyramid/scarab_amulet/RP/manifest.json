@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Scarab Amulet RP",
+    "description": "Gilded Pyramid • Scarab Amulet",
+    "uuid": "bd9f11f2-3385-42a2-88fd-8b8a2254c54d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9b211f68-e0da-4b74-8266-64bf3bc320b7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

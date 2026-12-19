@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Apep Serpent RP",
+    "description": "Gilded Pyramid • Apep Serpent",
+    "uuid": "39006d8b-9960-4610-8c49-6f671ac718c1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "54ae7012-3e2b-41ed-86ae-244208899c0d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

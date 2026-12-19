@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sha Stalker BP",
+    "description": "Gilded Pyramid • Sha Stalker",
+    "uuid": "2afb4aa7-1ce9-48e7-86bb-fc9eadde8ff9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6169c881-b8d8-44ba-8a27-8d79edf4886f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2de88fb5-2d7f-4405-8f79-462c5b113e07",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

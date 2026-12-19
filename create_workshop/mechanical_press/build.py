@@ -10,7 +10,7 @@ def path(f):
     p=Path(f)
     p.parent.mkdir(parents=True,exist_ok=True)
     return p
-def save(f,d): path(f).write_text(json.dumps(d,indent=2)+'\n')
+def save(f,d): path(f).write_bytes((json.dumps(d,indent=2)+'\n').encode('utf-8'))
 def uid(s): return str(uuid.uuid5(uuid.NAMESPACE_URL,'workshop.mechanical_press/'+s))
 name='mechanical_press'
 id='workshop:'+name

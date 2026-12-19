@@ -9,7 +9,7 @@ import {lengths,summaries} from './death.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 function use(p){
- return {material:'Crafting material, stacks to '+p.stack,drink:'Drink, restores 4 hunger and can always be consumed',trinket:'Held trinket, carried upright like a tool and does not stack'}[p.kind]
+ return {material:'Crafting material, stacks to '+p.stack,drink:'Drink, restores 4 hunger and can always be consumed',trinket:'Held trinket that hangs from the hand and does not stack'}[p.kind]
 }
 function deathNotes(){
  return ['| Entity | Death | Length |','| --- | --- | --- |',...products.map(p=>'| ['+p.title+']('+p.id+'/) | '+summaries[p.id]+' | '+lengths[p.id]+' s |')].join('\n')
@@ -18,7 +18,7 @@ fs.writeFileSync('README.md',`# Meridian Vault
 
 ![The eleven custodians beneath the brass meridian arch](previews/meridian_vault.png)
 
-${collectionTable([...products,...blocks])}
+${collectionTable([...products,...blocks,...items])}
 
 [Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
@@ -49,11 +49,9 @@ The keeper and cantor attack visible Survival and Adventure players within ten b
 
 Face the walls with [Archive Marble](archive_marble/) and pave the clock gallery with [Gear Tile](gear_tile/). Stack [Meridian Column](meridian_column/) drums into a colonnade, line the reading rooms with the [Star Scroll Shelf](star_scroll_shelf/) and light them with the [Blue Fire Brazier](blue_fire_brazier/), which emits light level 14. Archive Marble and Gear Tile repeat without seams on every face. The blocks keep one fixed orientation, and the shelf opens to the north.
 
-## Items
+## Carrying the items
 
-| Item | Icon | Use |
-| --- | :---: | --- |
-${items.map(p=>'| ['+p.title+']('+p.id+'/) | !['+p.title+']('+p.id+'/previews/'+p.id+'-icon.png) | '+use(p)+' |').join('\n')}
+The five items are small brass, vellum and starglass props held in the hand as 3D models. Each one keeps a flat 16 px icon for the inventory. [Brass Cog](brass_cog/), [Star Chart Vellum](star_chart_vellum/) and [Starglass Shard](starglass_shard/) are crafting materials that stack to 64. [Hourglass Cordial](hourglass_cordial/) is a drink that restores 4 hunger and can always be consumed. [Pocket Astrolabe](pocket_astrolabe/) is a held trinket that hangs from the hand and does not stack.
 
 The items use vanilla components only. They have no crafting recipes, so take them from the creative inventory or with \`/give\`.
 
@@ -181,19 +179,60 @@ The icon is a separate gallery asset. The [collection tests](../check.mjs) cover
 `)
 }
 for(const p of items){
- const {id,title,story}=p
+ const {id,title,story,shape,pose,bones}=p
+ const img=(k,alt)=>'!['+alt+'](previews/'+id+'-'+k+'.png)'
+ const cubes=bones.flatMap(b=>b.cubes??[])
+ const size=[0,1,2].map(k=>Math.round(Math.max(...cubes.map(c=>c.origin[k]+c.size[k]+(c.inflate??0)))-Math.min(...cubes.map(c=>c.origin[k]-(c.inflate??0)))))
+ const tex=JSON.parse(fs.readFileSync(id+'/RP/models/entity/'+id+'.geo.json'))['minecraft:geometry'][0].description
  fs.writeFileSync(id+'/README.md',`# ${title}
 
-${story}
+${story} The model is ${shape}.
 
-![${title} icon](previews/${id}-icon.png)
+${img('3d','Three-quarter view of '+title)}
 
-[Standalone add-on](${id}.mcaddon) · [Meridian Vault](../)
+**${size[0]} wide × ${size[1]} high × ${size[2]} deep** · ${cubes.length} cubes · [Blockbench source](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Meridian Vault](../)
 
-Enable both packs and run \`/give @s modelling:${id}\`. ${use(p)}. The item sits in the ${p.category} tab of the creative inventory.
+${use(p)}. The item sits in the ${p.category} tab of the creative inventory.
 
-The preview enlarges the 16 px [inventory icon](RP/textures/items/${id}.png) sixteenfold with nearest-neighbour scaling. [Item definition](BP/items/${id}.json) · [Item atlas](RP/textures/item_texture.json)
+## Hand poses
 
-The [collection tests](../check.mjs) cover the exports and the icon. Live Bedrock testing is pending.
+The attachable binds the model to the hand and uses one fixed \`hold\` pose per perspective. It is ${pose}. Both previews center the model to show its rotation about the grip before the player arm transform. The orange ring marks the grip point, where the fist closes.
+
+| First person | Third person |
+|:---:|:---:|
+| ${img('hold-first','First-person grip')} | ${img('hold-third','Third-person grip')} |
+
+## Six views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ${img('front','Front')} | ${img('back','Back')} | ${img('left','Left')} |
+| **Right** | **Top** | **Bottom** |
+| ${img('right','Right')} | ${img('top','Top')} | ${img('bottom','Bottom')} |
+
+## Texture and icon
+
+| Model texture · ${tex.texture_width}×${tex.texture_height} | Inventory icon · 16×16 |
+|:---:|:---:|
+| ${img('texture','Enlarged model texture')} | ${img('icon','Enlarged icon')} |
+
+## Try it in a world
+
+Enable both packs and commands in a test world, then give yourself the item.
+
+\`\`\`mcfunction
+/give @s modelling:${id}
+\`\`\`
+
+The held model uses a fixed pose for each camera perspective. The previews are offline renders of the model and PNG. In-game behavior remains unverified.
+
+## Asset references
+
+| View | Files |
+| --- | --- |
+| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |
+| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [${tex.texture_width}×${tex.texture_height} texture](RP/textures/entity/${id}.png) |
+
+The [collection tests](../check.mjs) check the pack references, the grip binding, UVs and previews. Live Bedrock testing is pending.
 `)
 }

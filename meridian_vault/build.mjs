@@ -20,7 +20,7 @@ const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest(
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
  const fresh=[...blocks,...items].some(p=>p.id===id)
- const version=id==='meridian_vault'?[1,3,0]:fresh?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
+ const version=id==='meridian_vault'?[1,4,0]:items.some(p=>p.id===id)?[1,1,0]:fresh?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)
@@ -159,18 +159,45 @@ for(const p of blocks){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-// Items: a 16 px icon, an item atlas entry and an enlarged preview.
+// Items: a held model bound to the hand, a hold pose, a 16 px icon and an item atlas entry.
 for(const p of items){
- const files={}
+ const {id,title,bones}=p,files={}
+ separateFaces(id,bones.filter(b=>b.cubes))
+ const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
+ const elements=[],outliner=[],groups=new Map()
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,children=[]
+  const group={name:bone.name,origin:[-x,y,z],uuid:uuid(id+bone.name),children,...bone.binding?{bedrock_binding:bone.binding}:{}}
+  groups.set(bone.name,group)
+  if(bone.parent)groups.get(bone.parent).children.push(group)
+  else outliner.push(group)
+  for(const cube of bone.cubes??[]){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube,key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint.replace(/\W/g,'_')+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin:[-x,y,z],box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ // Visible bounds cover every corner around the hand, rounded up to whole blocks.
+ const ys=bones.flatMap(b=>b.cubes??[]).flatMap(c=>[c.origin[1],c.origin[1]+c.size[1]])
+ const low=Math.min(...ys),high=Math.max(...ys)
+ const description={identifier:'geometry.modelling.'+id,texture_width:width,texture_height:height,visible_bounds_width:2,visible_bounds_height:Math.ceil((high-low)/16+1),visible_bounds_offset:[0,+((low+high)/32).toFixed(2),0]}
+ files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
+ files['RP/textures/entity/'+id+'.png']=png
  itemFiles(p,files)
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,description.visible_bounds_height,description.visible_bounds_offset[1]],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
  const small=icon(p),big=new PNG({width:256,height:256})
  for(let y=0;y<256;y++)for(let x=0;x<256;x++){
   const c=small.data.readUInt32BE(4*((y>>4)*16+(x>>4)))
   big.data.writeUInt32BE(c&255?c:((x>>4^y>>4)&1?0x172431ff:0x1e303aff),4*(y*256+x))
  }
- write(p.id+'/previews/'+p.id+'-icon.png',PNG.sync.write(big))
+ write(id+'/previews/'+id+'-icon.png',PNG.sync.write(big))
  Object.assign(all,files)
- bundle(p.id,p.title,files,[p])
- console.log(p.id,'item')
+ bundle(id,title,files,[p])
+ console.log(id,width,height,elements.length)
 }
 bundle('meridian_vault','Meridian Vault',all,[...products,...blocks,...items])

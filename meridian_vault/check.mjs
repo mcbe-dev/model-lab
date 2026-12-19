@@ -340,6 +340,48 @@ for(const {id,bones} of products){
   assert(opaque>60&&opaque<256,id)
   const big=PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-icon.png'))
   assert.equal(big.width,256)
+  // The held model: attachable -> geometry, texture, hold pose and the hand binding.
+  const held=json(zip,'RP/attachables/'+id+'.json')['minecraft:attachable'].description
+  assert.equal(held.identifier,'modelling:'+id)
+  assert.deepEqual(held.materials,{default:'entity_alphatest',enchanted:'entity_alphatest_glint'})
+  assert.deepEqual(held.textures,{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'})
+  assert.deepEqual(held.render_controllers,['controller.render.item_default'])
+  assert.deepEqual(held.scripts.animate,['hold'])
+  const geo=json(zip,'RP/models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
+  assert.equal(held.geometry.default,geo.description.identifier)
+  assert.equal(geo.description.identifier,'geometry.modelling.'+id)
+  const [root,...rest]=geo.bones
+  assert.deepEqual([root.name,root.binding,root.parent],['grip_root','q.item_slot_to_bone_name(c.item_slot)',undefined])
+  const names=new Set([root.name])
+  for(const b of rest){assert(names.has(b.parent),b.name);assert(!b.binding);names.add(b.name)}
+  const clip=json(zip,'RP/animations/'+id+'.animation.json').animations[held.animations.hold]
+  assert.equal(held.animations.hold,'animation.modelling.'+id+'.hold')
+  assert.deepEqual(Object.keys(clip.bones),['grip_root'])
+  for(const track of Object.values(clip.bones.grip_root)){
+   assert.equal(track.length,3)
+   for(const v of track)assert.match(v,/^c\.is_first_person \? -?[\d.]+ : -?[\d.]+$/)
+  }
+  const tex=PNG.sync.read(Buffer.from(zip['RP/textures/entity/'+id+'.png']))
+  assert.deepEqual([geo.description.texture_width,geo.description.texture_height],[tex.width,tex.height])
+  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+  assert.deepEqual(PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64')).data,tex.data)
+  assert.equal(model.outliner[0].bedrock_binding,root.binding)
+  const cubes=rest.flatMap(b=>b.cubes),pixels=new Map()
+  assert(cubes.length>=5)
+  for(const {size:[w,h,d],uv:[u,v]} of cubes){
+   assert(u>=0&&v>=0&&u+2*(w+d)<=tex.width&&v+h+d<=tex.height)
+   const tile=[w,h,d,u,v].join()
+   for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
+    const k=y*tex.width+x
+    if(pixels.has(k))assert.equal(pixels.get(k),tile)
+    pixels.set(k,tile)
+   }
+  }
+  // Hand-held scale: between 4 and 14 units tall before inflation, with the grip inside the reach of the model.
+  const low=Math.min(...cubes.map(c=>c.origin[1])),high=Math.max(...cubes.map(c=>c.origin[1]+c.size[1]))
+  assert(high-low>=4&&high-low<=15.5,id+' height '+(high-low))
+  assert(low<=0&&high>=0,id+' grip outside the model')
+  for(const k of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])assert(fs.existsSync(id+'/previews/'+id+'-'+k+'.png'),k)
   console.log('PASS',id,'item')
  }
 }

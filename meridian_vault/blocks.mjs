@@ -74,13 +74,13 @@ block('gear_tile',{story:'Slate tile with a brass escapement wheel set into its 
 }
 
 // Hashes wrap at 16 so full-cube faces tile across neighbours.
-const hash=(x,y,s=0)=>{
+export const hash=(x,y,s=0)=>{
  let n=((x&15)*374761393+(y&15)*668265263+s*2246822519)>>>0
  n=Math.imul(n^n>>>13,1274126177)>>>0
  return ((n^n>>>16)>>>0)/4294967296
 }
-const pick=(r,t)=>r[Math.max(0,Math.min(r.length-1,Math.round(t)))]
-function metal(r,base,f){
+export const pick=(r,t)=>r[Math.max(0,Math.min(r.length-1,Math.round(t)))]
+export function metal(r,base,f){
  const {x,y,W,H,side}=f
  let t=base+(hash(x,y,side+7)<.25?-1:hash(x,y,side+3)>.9?1:0)
  if(y===0&&side<4)t=base+1
@@ -88,7 +88,7 @@ function metal(r,base,f){
  if((x===0||x===W-1)&&side>3)t=base-1
  return pick(r,t)
 }
-const styles={
+export const styles={
  marble(f){
   const {x,y,side}=f,course=y>>3,shift=(x+(course&1)*8)&15,stone=(course&1)*2+(((x+(course&1)*8)>>4)&1)
   if((y&7)===7||shift===15)return ivory[1]
@@ -229,7 +229,7 @@ function color(paint,face){
 // Identical boxes share one Box UV island, packed into the narrowest power of two.
 export function paintBlock({bones}){
  const islands=new Map()
- for(const c of bones.flatMap(b=>b.cubes)){
+ for(const c of bones.flatMap(b=>b.cubes??[])){
   const key=c.paint+c.size
   if(!islands.has(key))islands.set(key,{paint:c.paint,size:c.size,uv:[]})
   c.uv=islands.get(key).uv

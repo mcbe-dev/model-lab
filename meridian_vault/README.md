@@ -20,6 +20,11 @@
 | [Star Scroll Shelf](star_scroll_shelf/) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) |
 | [Blue Fire Brazier](blue_fire_brazier/) | ![Blue Fire Brazier](blue_fire_brazier/previews/blue_fire_brazier-3d.png) | ![Blue Fire Brazier](blue_fire_brazier/previews/blue_fire_brazier-3d.png) |
 | [Meridian Column](meridian_column/) | ![Meridian Column](meridian_column/previews/meridian_column-3d.png) | ![Meridian Column](meridian_column/previews/meridian_column-3d.png) |
+| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) |
+| [Star Chart Vellum](star_chart_vellum/) | ![Star Chart Vellum](star_chart_vellum/previews/star_chart_vellum-3d.png) | ![Star Chart Vellum](star_chart_vellum/previews/star_chart_vellum-3d.png) |
+| [Starglass Shard](starglass_shard/) | ![Starglass Shard](starglass_shard/previews/starglass_shard-3d.png) | ![Starglass Shard](starglass_shard/previews/starglass_shard-3d.png) |
+| [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) |
+| [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) |
 
 [Download all eleven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
@@ -81,15 +86,9 @@ The keeper and cantor attack visible Survival and Adventure players within ten b
 
 Face the walls with [Archive Marble](archive_marble/) and pave the clock gallery with [Gear Tile](gear_tile/). Stack [Meridian Column](meridian_column/) drums into a colonnade, line the reading rooms with the [Star Scroll Shelf](star_scroll_shelf/) and light them with the [Blue Fire Brazier](blue_fire_brazier/), which emits light level 14. Archive Marble and Gear Tile repeat without seams on every face. The blocks keep one fixed orientation, and the shelf opens to the north.
 
-## Items
+## Carrying the items
 
-| Item | Icon | Use |
-| --- | :---: | --- |
-| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-icon.png) | Crafting material, stacks to 64 |
-| [Star Chart Vellum](star_chart_vellum/) | ![Star Chart Vellum](star_chart_vellum/previews/star_chart_vellum-icon.png) | Crafting material, stacks to 64 |
-| [Starglass Shard](starglass_shard/) | ![Starglass Shard](starglass_shard/previews/starglass_shard-icon.png) | Crafting material, stacks to 64 |
-| [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-icon.png) | Drink, restores 4 hunger and can always be consumed |
-| [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-icon.png) | Held trinket, carried upright like a tool and does not stack |
+The five items are small brass, vellum and starglass props held in the hand as 3D models. Each one keeps a flat 16 px icon for the inventory. [Brass Cog](brass_cog/), [Star Chart Vellum](star_chart_vellum/) and [Starglass Shard](starglass_shard/) are crafting materials that stack to 64. [Hourglass Cordial](hourglass_cordial/) is a drink that restores 4 hunger and can always be consumed. [Pocket Astrolabe](pocket_astrolabe/) is a held trinket that hangs from the hand and does not stack.
 
 The items use vanilla components only. They have no crafting recipes, so take them from the creative inventory or with `/give`.
 

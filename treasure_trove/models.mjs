@@ -225,11 +225,11 @@ start('lacquer_treasure_box','bamboo_teahouse','A red lacquer box from the mount
  {shell:'lacquer',trim:'gold',band:'jade',dark:'soot'},{lid:'peak',hue:'#b5232a',spot:'#7fe0a0'})
 use('body')
 box('gold',0,6,-6.3,5,5,1)
-box('jade',0,6,-6.7,3,3,1)
+box('gemjade',0,6,-6.7,3,3,1)
 box('lacquer',0,6,-7.1,1,1,1)
-for(const x of [-4.5,4.5])box('jade',x,6,-5.8,1,1,1)
+for(const x of [-4.5,4.5])box('gemjade',x,6,-5.8,1,1,1)
 use('lid')
-for(const x of sides)box('jade',x*3,14.5,-2.8,1,1,1)
+for(const x of sides)box('gemjade',x*3,14.5,-2.8,1,1,1)
 topper(22)
 gem('lacquer',0,23,0,4)
 box('gold',0,23,0,2,2,5)
@@ -240,7 +240,7 @@ box('gold',0,15.2,0,3,1,3)
 use('loot')
 for(const [x,z] of [[-3.5,-1],[3.5,1]])box('gold',x,4,z,5,2,3)
 for(const s of sides)box('gold',s*3.5,5.5,s,3,1,3)
-for(const [x,y,z,t] of [[0,6,-2,0],[-2,7.5,2,30],[2,8.5,0,60]])box('jade',x,y,z,4,1,4,0,0,t)
+for(const [x,y,z,t] of [[0,6,-2,0],[-2,7.5,2,30],[2,8.5,0,60]])box('gemjade',x,y,z,4,1,4,0,0,t)
 
 start('airmail_strongbox','stormpost_quay','A postal strongbox for sky couriers. Airmail stripes run around the lid, feathered wings beat at its sides, a propeller beacon spins up and letters fly out around a bottled bolt.',
  {shell:'postal',trim:'brass',band:'signal',dark:'abyss'},{hue:'#244a8a',spot:'#ffe85a'})
@@ -316,12 +316,12 @@ start('emerald_jackpot','treasure_trove','An emerald strongbox for the biggest p
  {shell:'emerald',trim:'gold',band:'gold',dark:'abyss'},{lid:'flat',hue:'#1d8a50',spot:'#8affb0'})
 use('body')
 box('gold',0,6,-6.3,5,5,1)
-gem('emerald',0,6,-6.9,2)
+gem('gememerald',0,6,-6.9,2)
 for(const x of sides)box('gold',x*4,5,-5.8,2,2,1,45)
 use('lid')
 for(const x of [-4,0,4])coin('gold',x,13.6,1,x*10)
 topper(22)
-gem('emerald',0,22,0,4)
+gem('gememerald',0,22,0,4)
 spinner('ring_a',[0,22,0],'topper','z',1)
 for(let i=0;i<4;i++){const a=i*90*rad;box('gold',4*Math.sin(a),22+4*Math.cos(a),0,1,3,1,-i*90)}
 use('loot')
@@ -329,9 +329,9 @@ for(let i=0;i<9;i++){
  const a=i*40*rad
  coin('gold',3.5*Math.sin(a),3.5+i*.65,3*Math.cos(a)*.8,i*20)
 }
-gem('emerald',0,6,0,3)
-gem('emerald',-3,8,1,2)
-gem('emerald',3,8,-1,2)
+gem('gememerald',0,6,0,3)
+gem('gememerald',-3,8,1,2)
+gem('gememerald',3,8,-1,2)
 // Short labels for the collection table.
 const labels={
  tidelock_coffer:['Pearls, coral and coins','Clam that opens on a pearl'],
@@ -355,9 +355,9 @@ const keys={
  tidelock_coffer:['ring','pearl','Tidelock Key'],astral_reliquary:['star','azure','Astral Key'],
  rift_casket:['diamond','violet','Rift Key'],lotus_jewel_box:['ring','moon','Lotus Key'],
  forge_strongbox:['ring','ember','Forge Key'],glacier_chest:['star','aurora','Glacier Key'],
- lacquer_treasure_box:['diamond','jade','Lacquer Key'],airmail_strongbox:['ring','lemon','Airmail Key'],
+ lacquer_treasure_box:['diamond','gemjade','Lacquer Key'],airmail_strongbox:['ring','lemon','Airmail Key'],
  geode_chest:['diamond','amethyst','Geode Key'],royal_regalia_chest:['crown','ruby','Royal Key'],
- heartwing_chest:['heart','rose','Heartwing Key'],emerald_jackpot:['star','emerald','Jackpot Key']
+ heartwing_chest:['heart','rose','Heartwing Key'],emerald_jackpot:['star','gememerald','Jackpot Key']
 }
 export const keyhole=[0,5.5,-6.5]
 for(p of products){

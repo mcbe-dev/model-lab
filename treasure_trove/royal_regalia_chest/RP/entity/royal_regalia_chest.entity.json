@@ -22,6 +22,9 @@
         "state": "controller.animation.modelling.royal_regalia_chest"
       },
       "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
         "animate": [
           "state"
         ]

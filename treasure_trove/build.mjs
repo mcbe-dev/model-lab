@@ -74,8 +74,10 @@ for(const p of products){
    for(const [bone,tracks] of Object.entries(clip.bones)){
     const keyframes=[]
     animators[uuid(id+bone)]={name:bone,type:'bone',keyframes}
-    for(const [channel,track] of Object.entries(tracks))for(const [time,v] of Object.entries(track)){
-     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
+    // Expression tracks become one Blockbench keyframe with the same MoLang.
+    const neg=v=>typeof v!=='string'?String(-v):v==='0'?'0':v.includes('; return -')?v.replace('; return -','; return '):v.includes('; return ')?v.replace('; return ','; return -'):v.startsWith('-')?v.slice(1):'-'+v
+    for(const [channel,track] of Object.entries(tracks))for(const [time,v] of Array.isArray(track)?[['0',track]]:Object.entries(track)){
+     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:channel==='scale'?String(v[0]):neg(v[0]),y:channel==='rotation'?neg(v[1]):String(v[1]),z:String(v[2])}]})
     }
    }
    animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
@@ -86,17 +88,20 @@ for(const p of products){
  const done=next=>({[next]:'q.all_animations_finished'})
  // The behavior pack sets modelling:open on interaction and clears it eight seconds later.
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],...blend,transitions:[{unlock:opened},{hit:'q.hurt_time > 0'}]},
+  idle:{animations:['idle'],...blend,transitions:[{unlock:opened},{hit:'v.hurt'}]},
   unlock:{animations:['unlock'],...blend,transitions:[done('open')]},
   open:{animations:['open'],blend_transition:.05,blend_via_shortest_path:true,transitions:[done('opened')]},
   opened:{animations:['opened'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{close:'!'+opened}]},
   close:{animations:['close'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{unlock:opened+' && q.all_animations_finished'},done('idle')]},
-  hit:{animations:['hit'],transitions:[{unlock:opened},{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  hit:{animations:['hit'],transitions:[{unlock:opened},done('idle')]}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
-  animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
+  animations:{...aliases,state:ctl},scripts:{
+   // q.hurt_time stays at 0 for these entities in Bedrock 1.26.71.1, so a drop in synced health marks a hit.
+   pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],
+   animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:p.spot}
  }}}
  // Only the matching key opens the chest, and the interaction uses it up.

@@ -78,6 +78,10 @@ for(const {id} of products){
  assert.deepEqual(bp.events['modelling:close'].set_property,{'modelling:open':false})
  assert(bp.component_groups['modelling:opened']['minecraft:timer'].time_down_event.event==='modelling:close')
  assert(ctl.states.idle.transitions.some(t=>t.unlock?.includes("q.property('modelling:open')")))
+ // Hits come from a health drop, since q.hurt_time stays 0 in game.
+ assert(ctl.states.idle.transitions.some(t=>t.hit==='v.hurt'))
+ assert(client.scripts.pre_animation[0].includes('v.hp = q.health'))
+ assert(!JSON.stringify(ctl).includes('hurt_time'))
  assert.deepEqual(Object.keys(ctl.states.unlock.transitions[0]),['open'])
  // The matching key item is required, consumed and drawn in the atlas.
  const interaction=bp.components['minecraft:interact'].interactions[0]
@@ -106,7 +110,8 @@ for(const {id} of products){
    assert(names.has(bone))
    const keys=anim.animators[groups.get(bone).uuid].keyframes
    for(const [channel,track] of Object.entries(tracks)){
-    assert.equal(keys.filter(k=>k.channel===channel).length,Object.keys(track).length)
+    assert.equal(keys.filter(k=>k.channel===channel).length,Array.isArray(track)?1:Object.keys(track).length)
+    if(Array.isArray(track))continue
     if(clip.loop===true){
      const [a,z]=[Object.values(track)[0],Object.values(track).at(-1)]
      a.forEach((v,k)=>assert(channel==='rotation'?Math.abs(((z[k]-v)%360+540)%360-180)<1e-6:z[k]===v,name+' '+bone+' loop seam'))

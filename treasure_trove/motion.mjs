@@ -12,13 +12,31 @@ const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
 const span=(t,a,b)=>clamp((t-a)/(b-a))
 const bump=(t,a,b)=>Math.sin(Math.PI*span(t,a,b))
 export const LID=108,RISE=9,LIFT=8,GROW=1.25,TURN=90,DRAW=6
-// Spinners turn continuously. Each clip starts where the previous one stops,
-// and the close ends on a multiple of 1080 degrees so a blend to rest stays on
-// whole turns.
-export function spinPlan(turns){
- const idle=360*turns,unlock=idle+180*turns,open=unlock+720*turns,opened=open+720*turns
- const close=Math.ceil((opened+180*turns)/1080)*1080
- return {idle:[0,idle],unlock:[idle,unlock],open:[unlock,open],opened:[open,opened],close:[opened,close]}
+// Spinners turn with the entity clock plus a per-clip offset. Every offset
+// starts at zero and ends on whole turns, so a state blend never has to
+// unwind a ring or a propeller. The base turns 150 degrees a second per turn.
+const ramps={
+ idle:{length:2.4,turns:0,f:'0',js:()=>0},
+ unlock:{length:1.5,turns:1,f:'math.pow(t.u, 2)',js:u=>u*u},
+ open:{length:1.4,turns:2,f:'t.u * t.u * (3 - 2 * t.u)',js:u=>u*u*(3-2*u)},
+ opened:{length:2,turns:2,f:'t.u',js:u=>u},
+ close:{length:.9,turns:1,f:'1 - math.pow(1 - t.u, 3)',js:u=>1-(1-u)**3},
+ hit:{length:.45,turns:0,f:'0',js:()=>0}
+}
+export const SPIN=150
+export function spinExpr(clip,turns,sign=1){
+ const {length,turns:n,f}=ramps[clip]
+ const base='math.mod(q.life_time * '+SPIN*turns+', 360)'
+ const k=sign<0?'-':''
+ if(!n)return k+base
+ return 't.u = math.clamp(q.anim_time / '+length+', 0, 1); return '+k+'('+base+' + '+360*n*turns+' * ('+f+'));'
+}
+// The offline renderer adds the clock separately and keeps each offset in
+// (-180, 180] so blends between clips take the short way, as in game.
+export function spinOffset(clip,turns,time){
+ const {length,turns:n,js}=ramps[clip]??ramps.idle
+ const a=360*n*turns*js(Math.max(0,Math.min(1,time/length)))
+ return ((a%360)+540)%360-180
 }
 export const clipNames=['idle','unlock','open','opened','close','hit']
 export function animate(p){
@@ -26,20 +44,23 @@ export function animate(p){
  const add=(name,n,loop='hold_on_last_frame')=>{
   const bones={}
   clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones}
-  return (bone,f,channel='rotation')=>{
+  const key=(bone,f,channel='rotation')=>{
    const target=bones[bone]??={}
    target[channel]=times(n,t=>{
     const v=f(t)
     return channel==='rotation'?[-v[0],v[1],-v[2]]:v
    })
   }
+  key.raw=(bone,channel,v)=>{(bones[bone]??={})[channel]=v}
+  return key
  }
  const joints=Object.entries(p.joints)
  const each=(kind,fn)=>{for(const [name,j] of joints)if(j.kind===kind)fn(name,j)}
  const axis=(a,v)=>a==='x'?[v,0,0]:a==='y'?[0,v,0]:[0,0,v]
- const spin=(key,clip,f=x=>x)=>each('spin',(name,{axis:a,turns})=>{
-  const [from,to]=spinPlan(turns)[clip]
-  key(name,t=>axis(a,from+(to-from)*f(t)))
+ const spin=(key,clip)=>each('spin',(name,{axis:a,turns})=>{
+  // Bedrock negates X and Z rotations, as in add() below.
+  const sign=spinExpr(clip,turns,a==='y'?1:-1)
+  key.raw(name,'rotation',a==='x'?[sign,'0','0']:a==='y'?['0',sign,'0']:['0','0',sign])
  })
  const hidden=key=>{key('key',()=>[0,0,0],'scale')}
  const held=key=>{key('key',()=>[1,1,1],'scale');key('key',()=>[0,0,TURN])}
@@ -70,7 +91,7 @@ export function animate(p){
  each('wing',(name,{side,floating})=>unlock(name,t=>[0,0,side*(floating?26*Math.sin(6*Math.PI*span(t,.72,1)):20*bump(t,.66,.8)-8*bump(t,.8,.95))]))
  each('sway',name=>unlock(name,t=>[0,0,16*Math.sin(3*Math.PI*span(t,.68,1))*(1-span(t,.68,1))]))
  each('petal',(name,{open})=>unlock(name,t=>mul(open,.12*bump(t,.72,1))))
- spin(unlock,'unlock',t=>t*t)
+ spin(unlock,'unlock')
 
  const open=add('open',28)
  // Squash, pop, then the lid swings past its stop and settles.
@@ -90,7 +111,7 @@ export function animate(p){
  each('petal',(name,{open:o})=>open(name,t=>mul(o,back(span(t,.42,.95)))))
  each('sway',name=>open(name,t=>[14*Math.sin(Math.PI*2.5*t)*(1-t),0,-10*Math.sin(Math.PI*3*t)*(1-t)]))
  held(open)
- spin(open,'open',t=>t*t*(3-2*t))
+ spin(open,'open')
 
  const opened=add('opened',40,true)
  opened('lid',t=>[LID+2.5*wave(t,1,.5),0,0])
@@ -123,7 +144,7 @@ export function animate(p){
  each('wing',(name,{side,floating})=>close(name,t=>[0,0,side*(floating?20*Math.sin(Math.PI*6*t)*(1-t):24*Math.sin(Math.PI*4*t)*(1-t))]))
  each('petal',(name,{open:o})=>close(name,t=>mul(o,1-ease(span(t,0,.55)))))
  each('sway',name=>close(name,t=>[0,0,12*Math.sin(Math.PI*3*t)*(1-t)]))
- spin(close,'close',out)
+ spin(close,'close')
 
  const hit=add('hit',9)
  hit('body',t=>mul([-10,0,-8],Math.sin(Math.PI*t**.6)))
@@ -131,5 +152,6 @@ export function animate(p){
  hit('lid',t=>[12*Math.sin(Math.PI*t),0,0])
  hit('topper',t=>[0,0,14*bump(t,.2,1)])
  hidden(hit)
+ spin(hit,'hit')
  return clips
 }

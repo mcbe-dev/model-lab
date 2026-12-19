@@ -40,11 +40,13 @@ const colors={
  ruby:'5a0716 8c0c22 c0122f e8304a ff6d84 ffb3c0',
  pink:'8a2c5a b8457b dc6699 f28bb6 ffb3cf ffdcea',
  emerald:'063a22 0b5a34 12804a 1fa860 49d085 8af0b0',
+ gemjade:'0e5038 166f50 229663 3cbb7c 72dca0 b2f4c8',
+ gememerald:'05402a 0a6038 128a50 20b066 4ed88c 90f4b6',
  lemon:'a1ae1b cada22 f7fa37 ffff72 ffffaa fffff0'
 }
 for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))
 // Lights glow through emissive alpha. They do not light nearby blocks.
-export const glowing=['lemon','azure','violet','ember','aurora','moon']
+export const glowing=['lemon','azure','violet','ember','aurora','moon','amethyst','ruby','gemjade','gememerald']
 const planks=new Set(['reef','pine','lacquer','postal']),stones=new Set(['slate','obsidian','iron','soot']),quilt=new Set(['crimson','pink'])
 export const materials=Object.keys(colors)
 export function paint(p){

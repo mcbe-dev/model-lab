@@ -22,6 +22,9 @@
         "state": "controller.animation.modelling.lacquer_treasure_box"
       },
       "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
         "animate": [
           "state"
         ]

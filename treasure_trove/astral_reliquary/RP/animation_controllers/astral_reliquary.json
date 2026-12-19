@@ -15,7 +15,7 @@
               "unlock": "q.property('modelling:open')"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             }
           ]
         },
@@ -79,7 +79,7 @@
               "unlock": "q.property('modelling:open')"
             },
             {
-              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+              "idle": "q.all_animations_finished"
             }
           ]
         }

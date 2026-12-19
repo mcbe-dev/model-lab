@@ -5,6 +5,7 @@ import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
 import {renderScene} from './scene.mjs'
+import {spinOffset,SPIN} from './motion.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
 const {sin,cos,PI}=Math
@@ -34,9 +35,21 @@ for(const p of products){
 function pose(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
-  return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
+  const spin=p.joints?.[b.name]?.kind==='spin'?p.joints[b.name]:null
+  let rotation=spin?null:sample(track?.rotation,t)
+  // Spinner tracks are MoLang. Draw their clip offset here and the clock in clock().
+  if(spin)rotation=['x','y','z'].map(a=>a===spin.axis?spinOffset(clip,spin.turns,t):0)
+  return [b.name,{position:sample(track?.position,t),rotation,scale:sample(track?.scale,t,1)}]
  }))
  return result
+}
+// Adds the entity clock to every spinner, as q.life_time does in game.
+function clock(p,poses,life){
+ for(const [name,{kind,axis,turns}] of Object.entries(p.joints??{}))if(kind==='spin'){
+  const k='xyz'.indexOf(axis)
+  poses[name].rotation=poses[name].rotation.map((v,i)=>i===k?v+SPIN*turns*life:v)
+ }
+ return poses
 }
 function enlarge(src,n){
  const im=new PNG({width:src.width*n,height:src.height*n})
@@ -191,9 +204,9 @@ function animateGif(file,count,get){
 if(!process.argv.includes('--still'))for(const p of selected){
  const draw=(key,t,rig)=>render(rig,352,p.yaw,p.pitch,key,t,'hero',margin(p))
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
-   (reelPose,key,t)=>draw(key,t,{...p,reelPose}))
+   (reelPose,key,t,i)=>draw(key,t,{...p,reelPose:clock(p,reelPose,i/20)}))
  if(!reelsOnly)for(const [key,clip] of Object.entries(p.clips))
-  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>draw(key,t,p))
+  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>draw(key,t,{...p,reelPose:clock(p,pose(p,key,t),t)}))
 }
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Telescope Meerkat BP",
+    "description": "Meridian Vault • Telescope Meerkat",
+    "uuid": "783767b2-56b5-411c-8c51-01d361664cfc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3942569a-9065-4ca2-8473-907412a28981",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ed853591-5bd5-4c47-84f0-ff8b1834e33b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

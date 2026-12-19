@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:telescope_meerkat",
+      "geometry": {
+        "default": "geometry.modelling.telescope_meerkat"
+      },
+      "textures": {
+        "default": "textures/entity/telescope_meerkat"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.telescope_meerkat.idle",
+        "walk": "animation.modelling.telescope_meerkat.walk",
+        "lookout": "animation.modelling.telescope_meerkat.lookout",
+        "hit": "animation.modelling.telescope_meerkat.hit",
+        "death": "animation.modelling.telescope_meerkat.death",
+        "state": "controller.animation.modelling.telescope_meerkat"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.telescope_meerkat"
+      ],
+      "spawn_egg": {
+        "base_color": "#d6bf86",
+        "overlay_color": "#865134"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:orbit_lemur",
+      "geometry": {
+        "default": "geometry.modelling.orbit_lemur"
+      },
+      "textures": {
+        "default": "textures/entity/orbit_lemur"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.orbit_lemur.idle",
+        "walk": "animation.modelling.orbit_lemur.walk",
+        "salute": "animation.modelling.orbit_lemur.salute",
+        "hit": "animation.modelling.orbit_lemur.hit",
+        "death": "animation.modelling.orbit_lemur.death",
+        "state": "controller.animation.modelling.orbit_lemur"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.orbit_lemur"
+      ],
+      "spawn_egg": {
+        "base_color": "#aaa987",
+        "overlay_color": "#e2a95a"
+      }
+    }
+  }
+}

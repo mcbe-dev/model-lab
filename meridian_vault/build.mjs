@@ -20,7 +20,7 @@ const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest(
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
  const fresh=[...blocks,...items].some(p=>p.id===id)
- const version=id==='meridian_vault'?[1,5,0]:items.some(p=>p.id===id)?[1,1,0]:fresh||products.some(p=>p.id===id&&p.menagerie)?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
+ const version=id==='meridian_vault'?[1,6,0]:items.some(p=>p.id===id)?[1,1,0]:fresh||products.some(p=>p.id===id&&p.menagerie)?[1,0,0]:['aeon_spindle','brass_carillon','seraph_lens','archive_scribe'].includes(id)?[1,1,1]:id==='escapement_crab'?[1,0,0]:['zenith_keeper','vigil_cantor'].includes(id)?[1,1,1]:[1,1,0],lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
   if(p.mob)lang.push('entity.'+ns+'.name='+p.title,'item.spawn_egg.entity.'+ns+'.name=Spawn '+p.title)

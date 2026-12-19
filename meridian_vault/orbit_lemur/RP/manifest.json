@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Orbit Lemur RP",
+    "description": "Meridian Vault • Orbit Lemur",
+    "uuid": "919e10b2-d94d-40e9-80ac-607d7b4de5f7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b1f14411-67b4-4dfd-8699-d24d13b73f75",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

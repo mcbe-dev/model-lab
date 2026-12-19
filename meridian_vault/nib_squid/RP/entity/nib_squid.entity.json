@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:nib_squid",
+      "geometry": {
+        "default": "geometry.modelling.nib_squid"
+      },
+      "textures": {
+        "default": "textures/entity/nib_squid"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.nib_squid.idle",
+        "walk": "animation.modelling.nib_squid.walk",
+        "scribe": "animation.modelling.nib_squid.scribe",
+        "hit": "animation.modelling.nib_squid.hit",
+        "death": "animation.modelling.nib_squid.death",
+        "state": "controller.animation.modelling.nib_squid"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.nib_squid"
+      ],
+      "spawn_egg": {
+        "base_color": "#243249",
+        "overlay_color": "#f8d78c"
+      }
+    }
+  }
+}

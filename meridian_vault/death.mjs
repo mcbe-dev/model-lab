@@ -1,5 +1,6 @@
 import {radians} from '../_build/sides.mjs'
 import {hover} from './motion.mjs'
+import {deaths} from './keepers.mjs'
 
 // Each custodian runs down once and keeps its final pose until the entity is removed.
 const {sin,cos,PI,max,min,abs,exp}=Math
@@ -15,7 +16,8 @@ const sides=[-1,1]
 export const lengths={zenith_keeper:2.4,solstice_hart:2.2,escapement_crab:2,equinox_ray:2.4,vellum_hare:2,
  vigil_cantor:2.4,vesper_arbiter:2.4,aeon_spindle:2.4,brass_carillon:2.2,seraph_lens:2.2,archive_scribe:2.2,
  orrery_hound:2.2,sundial_tortoise:2.2,inkwell_owl:2.2,comet_moth:2.4,metronome_fox:2.2,lantern_jelly:2.4,
- gnomon_beetle:2,chart_ferret:2.2,brass_ibis:2.4,cog_hedgehog:2}
+ gnomon_beetle:2,chart_ferret:2.2,brass_ibis:2.4,cog_hedgehog:2,
+ ...Object.fromEntries(Object.entries(deaths).map(([id,[length]])=>[id,length]))}
 
 // The collection README lists these beside each clip length.
 export const summaries={
@@ -39,7 +41,8 @@ export const summaries={
  gnomon_beetle:'The beetle flips onto its back, kicks twice and curls its legs.',
  chart_ferret:'The ferret startles, drops onto its side and lets the tail fall. The rolled chart stays strapped to its back.',
  brass_ibis:'The brass legs fold beneath the ibis. It sits down and lays its neck along the floor.',
- cog_hedgehog:'The hedgehog curls into its cog shell and tips onto its side.'
+ cog_hedgehog:'The hedgehog curls into its cog shell and tips onto its side.',
+ ...Object.fromEntries(Object.entries(deaths).map(([id,[,summary]])=>[id,summary]))
 }
 
 const corners=[-1,1].flatMap(x=>[-1,1].flatMap(y=>[-1,1].map(z=>[x,y,z])))
@@ -330,6 +333,8 @@ const motions={
   p.land(sink)
  }
 }
+
+for(const [id,[,,motion]] of Object.entries(deaths))motions[id]=motion
 
 // Start from the first idle frame so the blend into the collapse stays short.
 export function death(p,idle){

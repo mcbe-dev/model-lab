@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Windup Bear RP",
+    "description": "Meridian Vault • Windup Bear",
+    "uuid": "20dde1bd-4349-49c6-8a31-84106805c382",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0d949105-a3ef-4ae6-8806-7191b51b859e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

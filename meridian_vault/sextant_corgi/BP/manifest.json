@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sextant Corgi BP",
+    "description": "Meridian Vault • Sextant Corgi",
+    "uuid": "1a01e573-1607-4abe-861e-4b4e1c09f562",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "16794b02-3d2e-498e-8e66-d87ca42f982d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7dc9bb39-9a29-4b5c-8652-617416a207d4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

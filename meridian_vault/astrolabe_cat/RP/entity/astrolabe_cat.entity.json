@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:astrolabe_cat",
+      "geometry": {
+        "default": "geometry.modelling.astrolabe_cat"
+      },
+      "textures": {
+        "default": "textures/entity/astrolabe_cat"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.astrolabe_cat.idle",
+        "walk": "animation.modelling.astrolabe_cat.walk",
+        "bat": "animation.modelling.astrolabe_cat.bat",
+        "hit": "animation.modelling.astrolabe_cat.hit",
+        "death": "animation.modelling.astrolabe_cat.death",
+        "state": "controller.animation.modelling.astrolabe_cat"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.astrolabe_cat"
+      ],
+      "spawn_egg": {
+        "base_color": "#ece0bc",
+        "overlay_color": "#1e192e"
+      }
+    }
+  }
+}

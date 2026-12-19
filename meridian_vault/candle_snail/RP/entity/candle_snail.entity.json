@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:candle_snail",
+      "geometry": {
+        "default": "geometry.modelling.candle_snail"
+      },
+      "textures": {
+        "default": "textures/entity/candle_snail"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.candle_snail.idle",
+        "walk": "animation.modelling.candle_snail.walk",
+        "snuff": "animation.modelling.candle_snail.snuff",
+        "hit": "animation.modelling.candle_snail.hit",
+        "death": "animation.modelling.candle_snail.death",
+        "state": "controller.animation.modelling.candle_snail"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.candle_snail"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0d89c",
+        "overlay_color": "#16c7aa"
+      }
+    }
+  }
+}

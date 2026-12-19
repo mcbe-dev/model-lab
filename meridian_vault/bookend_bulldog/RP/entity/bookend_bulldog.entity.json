@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bookend_bulldog",
+      "geometry": {
+        "default": "geometry.modelling.bookend_bulldog"
+      },
+      "textures": {
+        "default": "textures/entity/bookend_bulldog"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bookend_bulldog.idle",
+        "walk": "animation.modelling.bookend_bulldog.walk",
+        "brace": "animation.modelling.bookend_bulldog.brace",
+        "hit": "animation.modelling.bookend_bulldog.hit",
+        "death": "animation.modelling.bookend_bulldog.death",
+        "state": "controller.animation.modelling.bookend_bulldog"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bookend_bulldog"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0d89c",
+        "overlay_color": "#865134"
+      }
+    }
+  }
+}

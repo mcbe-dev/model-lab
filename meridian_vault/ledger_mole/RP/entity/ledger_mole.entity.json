@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ledger_mole",
+      "geometry": {
+        "default": "geometry.modelling.ledger_mole"
+      },
+      "textures": {
+        "default": "textures/entity/ledger_mole"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ledger_mole.idle",
+        "walk": "animation.modelling.ledger_mole.walk",
+        "dig": "animation.modelling.ledger_mole.dig",
+        "hit": "animation.modelling.ledger_mole.hit",
+        "death": "animation.modelling.ledger_mole.death",
+        "state": "controller.animation.modelling.ledger_mole"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ledger_mole"
+      ],
+      "spawn_egg": {
+        "base_color": "#243249",
+        "overlay_color": "#f0d89c"
+      }
+    }
+  }
+}

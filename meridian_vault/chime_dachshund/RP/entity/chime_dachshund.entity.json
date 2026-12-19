@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:chime_dachshund",
+      "geometry": {
+        "default": "geometry.modelling.chime_dachshund"
+      },
+      "textures": {
+        "default": "textures/entity/chime_dachshund"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.chime_dachshund.idle",
+        "walk": "animation.modelling.chime_dachshund.walk",
+        "ring": "animation.modelling.chime_dachshund.ring",
+        "hit": "animation.modelling.chime_dachshund.hit",
+        "death": "animation.modelling.chime_dachshund.death",
+        "state": "controller.animation.modelling.chime_dachshund"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.chime_dachshund"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b243b",
+        "overlay_color": "#e2a95a"
+      }
+    }
+  }
+}

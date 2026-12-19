@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bookend Bulldog RP",
+    "description": "Meridian Vault • Bookend Bulldog",
+    "uuid": "f5992e83-d066-4d24-89ca-d342fe7cf20f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ca61ca65-e671-4336-8c7e-433eb394e960",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

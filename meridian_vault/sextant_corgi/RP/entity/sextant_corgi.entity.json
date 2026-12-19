@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sextant_corgi",
+      "geometry": {
+        "default": "geometry.modelling.sextant_corgi"
+      },
+      "textures": {
+        "default": "textures/entity/sextant_corgi"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sextant_corgi.idle",
+        "walk": "animation.modelling.sextant_corgi.walk",
+        "sight": "animation.modelling.sextant_corgi.sight",
+        "hit": "animation.modelling.sextant_corgi.hit",
+        "death": "animation.modelling.sextant_corgi.death",
+        "state": "controller.animation.modelling.sextant_corgi"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sextant_corgi"
+      ],
+      "spawn_egg": {
+        "base_color": "#c8692f",
+        "overlay_color": "#fff4d5"
+      }
+    }
+  }
+}

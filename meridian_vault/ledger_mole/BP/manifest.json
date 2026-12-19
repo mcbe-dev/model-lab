@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ledger Mole BP",
+    "description": "Meridian Vault • Ledger Mole",
+    "uuid": "b62fbe67-ea5e-46db-86d8-7a8adb1828ab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bedbe78f-4033-436c-8c3e-a9e5900ffe0f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "415a5be8-7562-4eaf-84a4-d83718271ed8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

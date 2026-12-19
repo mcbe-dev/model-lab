@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:windup_bear",
+      "geometry": {
+        "default": "geometry.modelling.windup_bear"
+      },
+      "textures": {
+        "default": "textures/entity/windup_bear"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.windup_bear.idle",
+        "walk": "animation.modelling.windup_bear.walk",
+        "wind": "animation.modelling.windup_bear.wind",
+        "hit": "animation.modelling.windup_bear.hit",
+        "death": "animation.modelling.windup_bear.death",
+        "state": "controller.animation.modelling.windup_bear"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.windup_bear"
+      ],
+      "spawn_egg": {
+        "base_color": "#98643e",
+        "overlay_color": "#fff1bb"
+      }
+    }
+  }
+}

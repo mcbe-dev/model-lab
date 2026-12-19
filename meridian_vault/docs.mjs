@@ -20,13 +20,15 @@ fs.writeFileSync('README.md',`# Meridian Vault
 
 ${collectionTable([...products,...blocks,...items])}
 
-[Download all twenty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all thirty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
 During that minute the second watch awakens. The lens finds the lost star, the arbiter weighs its light, and the spindle turns the hourglass. The scribe adds a line to the ledger before the carillon rings the vault back into time.
 
 Between watches the menagerie keeps the stacks. A hound with a planet on its tail howls at returning stars, and a tortoise carries the sundial. An owl in brass spectacles reads two shelves at once while a comet moth dusts the ceiling. A fox keeps time with its metronome tail and a lantern jelly lights the deep aisles. A beetle opens its wing cases on the hour dial, a ferret unrolls star charts, an ibis sounds the floor for hidden drawers, and a cog hedgehog rolls away when startled.
+
+The stack keepers walk the lower galleries. A corgi sights the lamps with the sextant on its saddle, a dachshund rings the bells along its back and a bulldog braces the end of every shelf. A cat bats the astrolabe ring that hangs from its tail, a mole digs out lost ledgers and a candle snail carries the night's hour on its shell. A meerkat watches the dark aisles through its telescope, a lemur greets the morning lamps beneath three orbit rings, a squid with a gold nib writes the night log in the air and a wind-up bear marches in place until its key is wound.
 
 ## Playing in Bedrock
 
@@ -45,7 +47,7 @@ Every custodian accepts the \`modelling:death\` event. It plays the full death c
 
 ${deathNotes()}
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other nineteen entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other twenty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 
 ## Building with the blocks
 

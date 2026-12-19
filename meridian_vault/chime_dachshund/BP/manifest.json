@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chime Dachshund BP",
+    "description": "Meridian Vault • Chime Dachshund",
+    "uuid": "5e99e3a2-8b48-4707-8324-5fa0f4a226e3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "10eabc6d-566f-407b-8651-4db718ffdf73",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ca137ad1-2974-4561-8ae1-0406625c3090",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -8,7 +8,7 @@ A hedgehog grows a new crystal quill for every shard it carries home. The oldest
 
 [Blockbench project](quill_hedgehog.bbmodel) · [Individual add-on](quill_hedgehog.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-60 cubes · 49 bones · 256×256 atlas · [32×32 gallery icon](quill_hedgehog.png)
+62 cubes · 49 bones · 256×256 atlas · [32×32 gallery icon](quill_hedgehog.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

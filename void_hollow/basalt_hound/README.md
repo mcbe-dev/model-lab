@@ -8,7 +8,7 @@ The hound walks the shrine paths every night. The crystal tag on its collar ring
 
 [Blockbench project](basalt_hound.bbmodel) · [Individual add-on](basalt_hound.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](basalt_hound.png)
+56 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](basalt_hound.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

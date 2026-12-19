@@ -8,7 +8,7 @@ Crows pick loose shards out of the old basalt walls and stack them on the column
 
 [Blockbench project](shard_crow.bbmodel) · [Individual add-on](shard_crow.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-48 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shard_crow.png)
+50 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shard_crow.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

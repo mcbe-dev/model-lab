@@ -21,9 +21,11 @@ export function addKin(product,products){
    'The hound drops its chest, flattens its ears and lunges with a snap of the muzzle.',
    'A loose trot turns into a stretched gallop. The long ears swing a beat behind the head.',.8,1.3)
   const head=bone('head',0,12,-6)
-  head(0,9,-8,12,10,9,'iris')
-  head(0,6,-11,6,3,5,'armor')
-  head(0,6,-14,2,2,1,'bone')
+  head(0,8,-8,11,11,9,'rock')
+  head(0,10,-12.75,8,8,1,'iris')
+  head(0,7,-14,6,3,6,'armor')
+  head(0,9,-17.5,2,1,1,'bone')
+  head(0,6,-13,4,1,4,'bone')
   for(const s of sides){
    const ear=bone('ear_'+side(s),s*6,18,-7)
    ear(s*7,10,-7,2,9,4,'petal')
@@ -44,9 +46,11 @@ export function addKin(product,products){
    'The corgi wiggles backwards, then bowls forward with its chest and big ears leading.',
    'Short legs paddle quickly while the long body stays level. The stub tail wags on every step.',.85,.95)
   const head=bone('head',0,10,-8)
-  head(0,6,-10,12,10,9,'iris')
-  head(0,4,-13,6,3,4,'armor')
-  head(0,4,-15.5,2,2,1,'bone')
+  head(0,6,-10,12,10,9,'rock')
+  head(0,7,-14.75,8,8,1,'iris')
+  head(0,4,-16,6,3,4,'armor')
+  head(0,7,-18.25,2,1,1,'bone')
+  for(const s of sides)head(s*5.5,6,-13,1,3,2,'petal')
   for(const s of sides){
    const ear=bone('ear_'+side(s),s*4,16,-9)
    ear(s*4,16,-9,4,5,3,'petal')
@@ -64,8 +68,10 @@ export function addKin(product,products){
    'The newt rears on its forelegs and whips the long tail forward over its back.',
    'The feet step in diagonal pairs while the body and tail swing from side to side.',.8,.6)
   const head=bone('head',0,5,-8)
-  head(0,2,-10,10,8,7,'iris')
-  head(0,10,-10,2,2,4,'crystal')
+  head(0,2,-10,10,9,7,'scalehide')
+  head(0,2.5,-13.75,8,8,1,'iris')
+  head(0,1,-13,8,1,5,'armor')
+  head(0,11,-10,2,2,4,'crystal')
   const body=bone('body',0,4,0)
   body(0,1,0,8,6,13,'scalehide')
   for(const z of [-3,2])body(0,7,z,2,2,2,'crystal')
@@ -81,9 +87,14 @@ export function addKin(product,products){
    'The beetle lowers its horn, scrapes the ground and charges in a short straight line.',
    'Six legs step in alternating tripods. The shell rocks only slightly.',1,.85)
   const head=bone('head',0,5,-6)
-  head(0,1,-8,10,8,4,'iris')
-  head(0,9,-8,2,4,2,'crystal')
-  head(0,13,-8,2,3,2,'pink')
+  head(0,1,-8,10,9,4,'armor')
+  head(0,1.5,-10.25,8,8,1,'iris')
+  head(0,10,-8,2,4,2,'crystal')
+  head(0,14,-8,2,3,2,'pink')
+  for(const s of sides){
+   head(s*3.5,0,-11.5,2,1,3,'bone')
+   head(s*2.5,0,-13.5,1,1,2,'ivory')
+  }
   const body=bone('body',0,5,2)
   body(0,2,2,12,6,12,'armor')
   body(0,8,2,10,3,10,'tile')
@@ -97,7 +108,8 @@ export function addKin(product,products){
    'The bell squeezes shut and darts forward, trailing its streamers like a whip.',
    'The bell contracts and relaxes in a slow beat. The streamers lag behind each pulse.',1,1.6,{airborne:true,slow:true})
   const head=bone('head',0,19,0)
-  head(0,14,0,14,10,14,'iris')
+  head(0,14,0,14,10,14,'rock')
+  head(0,15,-7.25,8,8,1,'iris')
   head(0,24,0,10,3,10,'brim')
   head(0,27,0,4,1,4,'crystal')
   head(0,12,0,16,2,16,'trim')
@@ -115,7 +127,9 @@ export function addKin(product,products){
    'The bat folds its wings, drops toward the target and flares open at the last moment.',
    'Quick wingbeats with a short glide between them. The ears flick back on each downstroke.',.8,1.2,{airborne:true})
   const head=bone('head',0,14,-1)
-  head(0,10,-2,12,10,9,'iris')
+  head(0,10,-2,12,10,9,'rock')
+  head(0,11,-6.75,8,8,1,'iris')
+  for(const s of sides)head(s*2,9,-6,1,2,1,'ivory')
   for(const s of sides){
    const ear=bone('ear_'+side(s),s*4,20,-2)
    ear(s*4,20,-2,3,5,3,'petal')
@@ -136,8 +150,10 @@ export function addKin(product,products){
    'The hedgehog curls into a ball and rolls forward in one quick tumble.',
    'Tiny feet patter under the round body. The quills bounce a little behind every step.',.7,.75)
   const head=bone('head',0,5,-6)
-  head(0,2,-8,9,8,6,'iris')
-  head(0,1,-11.5,3,2,2,'bone')
+  head(0,1,-8,10,10,6,'rock')
+  head(0,2.5,-11.25,8,8,1,'iris')
+  head(0,0.5,-12.5,3,2,2,'bone')
+  head(0,1.5,-13.75,1,1,1,'pink')
   const body=bone('body',0,5,1)
   body(0,1,1,12,8,11,'rock')
   for(const [x,z,h] of [[-4,-3,2],[0,-3,3],[4,-3,2],[-4,1,3],[0,1,4],[4,1,3],[-2,5,2],[2,5,2]]){
@@ -151,8 +167,10 @@ export function addKin(product,products){
    'The toad puffs its throat, crouches on its hind legs and leaps into a belly slam.',
    'Short hops land on the front feet first. The heavy hind legs gather under the body for the next push.',1,.9)
   const head=bone('head',0,7,-4)
-  head(0,4,-6,14,9,10,'iris')
+  head(0,4,-6,14,9,10,'rock')
+  head(0,4.5,-11.25,8,8,1,'iris')
   head(0,1,-9,8,3,4,'amethyst')
+  for(const s of sides)head(s*5.5,12,-7,3,2,4,'armor')
   const body=bone('body',0,5,3)
   body(0,1,4,14,6,10,'rock')
   for(const [x,z] of [[-4,3],[3,6],[0,8]])body(x,7,z,2,1,2,'crystal')
@@ -166,7 +184,8 @@ export function addKin(product,products){
    'The ray lifts its wingtips, then folds them down in a heavy slap.',
    'The cape wings ripple from root to tip in a slow wave. The tail trails straight behind.',1.6,.8,{airborne:true,slow:true})
   const head=bone('head',0,10,-4)
-  head(0,6,-7,12,8,6,'iris')
+  head(0,6,-7,12,9,6,'armor')
+  head(0,6.5,-10.25,8,8,1,'iris')
   for(const s of sides)head(s*7,5,-9,2,4,2,'bone')
   const body=bone('body',0,8,2)
   body(0,6,3,12,4,12,'armor')
@@ -185,8 +204,10 @@ export function addKin(product,products){
    'The crow hops twice, spreads its wings and stabs down with its beak.',
    'Two-legged strut. The head pushes forward and pulls back on every step while the wings stay folded.',.7,1.3,{bird:true})
   const head=bone('head',0,14,-3)
-  head(0,10,-4,10,9,9,'iris')
-  head(0,9,-10,3,2,4,'bone')
+  head(0,10,-4,10,10,9,'armor')
+  head(0,11,-8.75,8,8,1,'iris')
+  head(0,9,-11,2,2,4,'tusk')
+  head(0,9,-13.5,1,1,1,'ivory')
   head(0,19,-3,2,3,4,'crystal')
   const body=bone('body',0,8,1)
   body(0,4,1,9,8,10,'armor')

@@ -8,7 +8,7 @@ The ray glides across the island edge where the dark is deepest. Its cape catche
 
 [Blockbench project](veil_ray.bbmodel) · [Individual add-on](veil_ray.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-48 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](veil_ray.png)
+49 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](veil_ray.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

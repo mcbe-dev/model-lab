@@ -8,7 +8,7 @@ Prism Beetles polish their horns against Rift Clusters. A beetle that catches th
 
 [Blockbench project](prism_beetle.bbmodel) · [Individual add-on](prism_beetle.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-49 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](prism_beetle.png)
+54 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](prism_beetle.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

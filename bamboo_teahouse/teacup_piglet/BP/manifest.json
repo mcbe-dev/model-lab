@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Teacup Piglet BP",
+    "description": "Bamboo Teahouse • Teacup Piglet",
+    "uuid": "4a0750d6-b52d-4f90-8c87-28eefdf26ead",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6a71bf87-ecdd-40db-8b5f-0c2795dba809",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7fafa298-1030-4f3d-8b95-39a083bea0f5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

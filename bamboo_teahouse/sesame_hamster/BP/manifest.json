@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sesame Hamster BP",
+    "description": "Bamboo Teahouse • Sesame Hamster",
+    "uuid": "4f1efaf6-9622-4b9a-8610-d39a7907e089",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d8172d63-7045-419d-84c3-ee8cf0ce04ba",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "22319e1f-fba5-4a8a-8b0f-5417e7c1bc8c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

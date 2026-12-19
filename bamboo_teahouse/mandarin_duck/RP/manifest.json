@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mandarin Duck RP",
+    "description": "Bamboo Teahouse • Mandarin Duck",
+    "uuid": "e9c41432-f74a-4018-855a-2cf768761bc6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "79cbcf11-6e8c-401b-84f8-123f2dcc0db9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

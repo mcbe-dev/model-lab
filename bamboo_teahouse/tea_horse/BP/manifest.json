@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Horse BP",
+    "description": "Bamboo Teahouse • Tea Horse",
+    "uuid": "d42c4b5c-d10a-48ca-87e2-e057ca4474e3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2c31630a-a3ed-4b09-8a9f-c142f1e9edad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "668bda19-e68c-4d94-8c78-e9524a6945da",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

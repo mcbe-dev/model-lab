@@ -1,6 +1,6 @@
 # Bamboo Teahouse art and animation guide
 
-Use this guide for new members of the kitchen. The [gallery](README.md) shows the ten creatures, fifteen blocks and five items that set the style.
+Use this guide for new members of the kitchen. The [gallery](README.md) shows the twenty creatures, fifteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -31,6 +31,7 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 | Ink | `121016 1c1921 27232e 332e3c 443e4e 5a5366` | Black fur and the shar pei's tongue |
 | Iron | `0e0f14 181a20 24262e 31343e 424652` | Wok, masks and lantern caps |
 | Hide | `301a1a 432524 583230 6e403c 84524a 9c685c` | Boar |
+| Bay | `3c1c12 58291a 773a20 954f2a ae6634 c4823f` | Tea horse |
 | Turtle | `28481e 3a6428 4e8034 689c44 88b85a acd07c` | Tortoise, lotus leaves and the rice parcel |
 | Orange | `a44a10 cc6c18 ee8e24 fcae3c ffcc66` | Carrots, beaks and yolk |
 | Pink | `8e3e4c b45a66 cf7680 e4949a f4b4b4` | Cheeks, snout, mouths and the lotus bud |

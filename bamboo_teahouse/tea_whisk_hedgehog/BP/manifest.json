@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Whisk Hedgehog BP",
+    "description": "Bamboo Teahouse • Tea Whisk Hedgehog",
+    "uuid": "c87398b4-1a0b-4e8a-8544-b5fee1db0402",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "81b581e4-ac56-4131-8a95-21703872a14c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "49caddc4-b148-4a65-8f58-bc1a4317044b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

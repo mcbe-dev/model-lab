@@ -15,6 +15,7 @@ export const ramps = {
  ink: ramp('121016 1c1921 27232e 332e3c 443e4e 5a5366'),
  iron: ramp('0e0f14 181a20 24262e 31343e 424652'),
  hide: ramp('301a1a 432524 583230 6e403c 84524a 9c685c'),
+ bay: ramp('3c1c12 58291a 773a20 954f2a ae6634 c4823f'),
  pink: ramp('8e3e4c b45a66 cf7680 e4949a f4b4b4'),
  turtle: ramp('28481e 3a6428 4e8034 689c44 88b85a acd07c'),
  orange: ramp('a44a10 cc6c18 ee8e24 fcae3c ffcc66'),
@@ -585,6 +586,196 @@ Object.assign(styles, {
  cord: f => ramps.scarlet[(f.x + f.y + f.side) % 2 ? 3 : 4],
  knot: f => f.side === 1 || f.side === 3 ? ramps.scarlet[f.x === f.y ? 5 : (f.x + f.y) % 2 ? 2 : 3] : ramps.scarlet[2],
  tassel: f => f.side > 3 ? ramps.scarlet[2] : f.y === f.H - 1 && f.x % 2 ? ramps.scarlet[1] : ramps.scarlet[(f.x + f.side) % 2 ? 3 : 4]
+})
+
+// Second wave of guests. Each coat keeps one ramp and puts its markings in two or three clusters.
+const center = ({x, W}) => Math.abs(x + .5 - W / 2)
+Object.assign(styles, {
+ hedgebelly: solid('dough', 3, {grain: .2}),
+ hedgeface(f) {
+  if (f.side === 1 && f.y >= f.H - 2 && center(f) < 2) return ramps.dough[4]
+  return shade('dough', 2, f, {grain: .16})
+ },
+ hedgeear: solid('pink', 2),
+ hedgepaw: solid('hide', 2),
+ // Whisk tines: light and dark strips run down every face and darken toward the tips.
+ tines(f) {
+  const {x, y, H, side} = f
+  if (side > 3) return ramps.bamboo[3]
+  if (y >= H - 2) return ramps.bamboo[x % 2 ? 2 : 3]
+  return ramps.bamboo[x % 2 ? (y < 2 ? 5 : 4) : (y < 3 ? 6 : 5)]
+ },
+ whiskcore(f) {
+  if (f.side !== 4) return ramps.bamboo[f.x % 2 ? 2 : 3]
+  const r = Math.hypot(f.x + .5 - f.W / 2, f.y + .5 - f.H / 2)
+  return ramps.bamboo[r < 1.5 ? 2 : Math.floor(r) % 2 ? 4 : 5]
+ },
+ shiba: solid('orange', 1, {grain: .18}),
+ shibacream: solid('dough', 4, {grain: .15}),
+ // Shiba face: cream cheeks below the eyes and the two pale brow spots.
+ shibahead(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1) {
+   if (y >= H - 3 && (x < 2 || x > W - 3)) return ramps.dough[4]
+   if (y === 1 && (x === 2 || x === W - 3)) return ramps.dough[5]
+  }
+  if ((side === 0 || side === 2) && y >= H - 2) return ramps.dough[3]
+  return shade('orange', 1, f, {grain: .18})
+ },
+ shibaear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[3] : f.side === 1 && f.y === f.H - 1 ? ramps.dough[4] : shade('orange', 1, f),
+ shibaleg: f => f.side < 4 && f.y >= f.H - 3 || f.side === 5 ? shade('dough', 4, {...f, H: 99}) : shade('orange', 1, f, {grain: .18}),
+ duckflank(f) {
+  return shade('gold', 2, f, {grain: .25})
+ },
+ duckchest: solid('scarlet', 1, {grain: .25}),
+ duckback: solid('ink', 2),
+ ducktail: solid('hide', 3),
+ sail(f) {
+  if (f.side < 4 && f.y === 0) return ramps.orange[4]
+  if ((f.side === 1 || f.side === 3) && f.x === f.W - 1) return ramps.ink[2]
+  return f.side === 0 || f.side === 2 ? ramps.orange[f.x % 2 ? 2 : 3] : ramps.orange[2]
+ },
+ // Mandarin head: jade crown, a long pale stripe from the eye backward and an orange ruff below.
+ duckhead(f) {
+  const {y, H, side} = f
+  if (side === 4) return shade('jade', 3, f)
+  if (side === 5) return ramps.orange[(f.x + y) % 3 ? 2 : 1]
+  if (y < 2) return ramps.jade[y ? 3 : 4]
+  if ((side === 0 || side === 2) && y === 2) return ramps.linen[5]
+  if (y >= H - 2) return ramps.orange[y === H - 1 ? 2 : 3]
+  return side === 1 ? ramps.linen[4] : ramps.linen[3]
+ },
+ duckcrest: f => f.side > 3 ? ramps.jade[(f.x + f.y) % 3 ? 4 : 3] : f.y === 0 ? ramps.jade[4] : f.y < 2 ? ramps.jade[3] : ramps.scarlet[3],
+ bill: f => f.side === 4 && f.y === f.H - 1 ? ramps.linen[5] : shade('scarlet', 4, f),
+ duckleg: solid('orange', 2, {grain: .1}),
+ duckwing(f) {
+  if (f.side === 0 || f.side === 2) {
+   return (f.x + f.y) % 4 === 0 ? ramps.hide[3] : ramps.hide[f.y < 2 ? 5 : 4]
+  }
+  return ramps.hide[3]
+ },
+ // Ginger tabby: dark stripes across the back and sides, cream along the belly.
+ tabby(f) {
+  const {x, y, H, side} = f
+  if (side === 5) return ramps.dough[(x + y) % 3 ? 4 : 3]
+  if (side < 4 && y === H - 1 && H > 4) return ramps.dough[4]
+  const along = side === 4 ? y : x
+  if ((side === 0 || side === 2 || side === 4) && along % 4 === 1 && (side === 4 || y < H - 2)) return ramps.orange[0]
+  return shade('orange', 2, f, {grain: .16})
+ },
+ tabbyhead(f) {
+  const {x, y, W, side} = f
+  if (side === 1 && y < 2 && (x === (W >> 1) || x === (W >> 1) - 2 || x === (W >> 1) + 2)) return ramps.orange[0]
+  if ((side === 0 || side === 2) && y % 3 === 1 && x > 1) return ramps.orange[0]
+  return shade('orange', 2, f, {grain: .16})
+ },
+ tabbycream: solid('dough', 4, {grain: .12}),
+ tabbyear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[3] : shade('orange', 2, f),
+ tabbyleg: f => f.side < 4 && f.y >= f.H - 2 || f.side === 5 ? ramps.dough[4] : shade('orange', 2, f, {grain: .16}),
+ catnose: solid('pink', 3, {grain: 0}),
+ // Woven straw hat: rings of light and shadow on the crown, a darker underside.
+ straw(f) {
+  const {x, y, side} = f
+  if (side === 5) return ramps.bamboo[(x + y) % 3 ? 2 : 3]
+  if (side < 4) return ramps.bamboo[x % 2 ? 4 : 5]
+  return shade('bamboo', 5, f, {grain: .1})
+ },
+ tealeafpile: solid('stalk', 4, {grain: .4}),
+ mothfur: solid('linen', 4, {grain: .35}),
+ // Silk wings: scarlet margin, a pale field and a gold blossom eyespot on the upper face.
+ mothwing(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return ramps.scarlet[2]
+  if (rim(f) === 0) return ramps.scarlet[side === 4 ? 3 : 2]
+  if (side === 4 && blossom(x, y, W, H, 5)) return ramps.gold[4]
+  return shade('linen', side === 4 ? 4 : 3, f, {grain: .26})
+ },
+ hindwing(f) {
+  if (f.side < 4 || rim(f) === 0) return ramps.scarlet[2]
+  return shade('gold', f.side === 4 ? 4 : 3, f, {grain: .26})
+ },
+ antenna: solid('gold', 2),
+ feather: f => ramps.gold[f.y % 2 ? 4 : 3],
+ horse: solid('bay', 3, {grain: .2}),
+ horsehead: f => f.side === 1 && center(f) < 1 || f.side === 4 && center(f) < 1 && f.y < 3 ? ramps.linen[4] : shade('bay', 3, f, {grain: .2}),
+ horsenose(f) {
+  if (f.side === 1 && f.y === 1 && center(f) > 1 && center(f) < 2) return ramps.ink[1]
+  return shade('bay', 1, f, {grain: .2})
+ },
+ horseleg: f => f.side < 4 && f.y >= f.H - 3 ? ramps.linen[f.y === f.H - 1 ? 3 : 4] : shade('bay', 3, f, {grain: .2}),
+ hoof: solid('ink', 3),
+ horseear: f => f.side === 1 && rim(f) > 0 ? ramps.bay[1] : shade('bay', 3, f),
+ blanket(f) {
+  if (rim(f) === 0) return gold(f)
+  if (f.side === 4 && blossom(f.x, f.y, f.W, f.H, 6)) return ramps.gold[4]
+  return scarlet(f)
+ },
+ // Bamboo leaf wrapper around seven tea cakes, tied with red cord; the ends show the paper.
+ tong(f) {
+  const {x, y, side} = f
+  if (side === 1 || side === 3) return rim(f) === 0 ? ramps.bamboo[3] : ramps.linen[(x + y) % 3 ? 4 : 3]
+  const along = side === 4 || side === 5 ? y : x
+  if (along % 5 === 2) return ramps.scarlet[3]
+  return shade('bamboo', 4, f, {grain: .3})
+ },
+ puercake(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return ramps.linen[f.y ? 3 : 4]
+  if (Math.abs(x + .5 - W / 2) < 1.5 && Math.abs(y + .5 - H / 2) < 1.5) return ramps.scarlet[3]
+  return ramps.linen[rim(f) === 0 ? 3 : 5]
+ },
+ packframe: planks,
+ mantis: f => f.side < 4 && f.x % 3 === 2 && f.W > 6 ? ramps.stalk[2] : shade('stalk', 3, f, {grain: .25}),
+ mantishead: f => f.side === 1 && f.y === f.H - 1 ? ramps.stalk[2] : shade('stalk', 4, f, {grain: .2}),
+ mantisleg: solid('stalk', 2, {grain: .2}),
+ lacquer: solid('scarlet', 3, {grain: .2}),
+ hamster(f) {
+  if (f.side === 5) return ramps.dough[(f.x + f.y) % 3 ? 5 : 4]
+  if (f.side < 4 && f.y >= f.H - 2) return ramps.dough[5]
+  return shade('gold', 3, f, {grain: .2})
+ },
+ hamstercream: solid('dough', 5, {grain: .12}),
+ hamsterear: solid('pink', 3, {grain: 0}),
+ hamsterpaw: solid('pink', 3, {grain: 0}),
+ // Fried sesame ball: golden crust with sparse white seeds.
+ sesame(f) {
+  const {x, y, side} = f
+  if ((x * 3 + y * 5 + side) % 7 === 0) return ramps.dough[5]
+  return shade('gold', side === 4 ? 2 : 1, f, {grain: .3})
+ },
+ piglet: solid('pink', 3, {grain: .2}),
+ pigsnout: f => f.side === 1 && f.y === 1 && (f.x === 1 || f.x === f.W - 2) ? ramps.pink[0] : ramps.pink[f.side === 1 ? 2 : 3],
+ pigear: solid('pink', 2),
+ trotter: solid('pink', 1),
+ // Teacup wall: bright lip, a jade band and plain porcelain below.
+ cupside(f) {
+  const {x, y, side} = f
+  if (side > 3) return ramps.linen[5]
+  if (y === 0) return ramps.linen[5]
+  if (y === 1) return ramps.jade[3 + x % 2]
+  if (y === 2) return ramps.jade[2]
+  return shade('linen', 4, {...f, H: 99}, {grain: .16})
+ },
+ cupbase: solid('linen', 3),
+ peke: solid('gold', 4, {grain: .3}),
+ pekeskirt: f => f.side < 4 ? ramps.gold[f.x % 2 ? 2 : 3] : ramps.gold[(f.x + f.y) % 3 ? 3 : 2],
+ pekemane(f) {
+  if (f.side < 4 && f.y === f.H - 1 && f.x % 2) return ramps.gold[2]
+  return shade('gold', 4, f, {grain: .38})
+ },
+ pekehead: solid('gold', 4, {grain: .2}),
+ pekemask: solid('ink', 2, {grain: .2}),
+ pekeear: f => f.side < 4 && f.y >= f.H - 2 && f.x % 2 ? ramps.bamboo[3] : shade('bamboo', 4, f, {grain: .3}),
+ pekeleg: solid('gold', 3, {grain: .2}),
+ // Folding fan leaf: gold rib on one edge, scarlet paper that lightens toward the outer rim.
+ fanleaf(f) {
+  const {x, y, H, side} = f
+  if (side !== 1 && side !== 3) return ramps.gold[2]
+  if (x === 0) return ramps.gold[3]
+  if (y === 0) return ramps.gold[4]
+  if (y === 2 && x === 2) return ramps.gold[4]
+  return ramps.scarlet[y < 4 ? 4 : y > H - 3 ? 2 : 3]
+ }
 })
 
 function frame(f, name) {

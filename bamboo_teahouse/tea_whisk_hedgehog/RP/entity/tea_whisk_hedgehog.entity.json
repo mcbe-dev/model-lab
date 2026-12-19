@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tea_whisk_hedgehog",
+      "geometry": {
+        "default": "geometry.modelling.tea_whisk_hedgehog"
+      },
+      "textures": {
+        "default": "textures/entity/tea_whisk_hedgehog",
+        "dim1": "textures/entity/tea_whisk_hedgehog_dim1",
+        "dim2": "textures/entity/tea_whisk_hedgehog_dim2",
+        "dim3": "textures/entity/tea_whisk_hedgehog_dim3",
+        "dim4": "textures/entity/tea_whisk_hedgehog_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tea_whisk_hedgehog.idle",
+        "walk": "animation.modelling.tea_whisk_hedgehog.walk",
+        "whisk": "animation.modelling.tea_whisk_hedgehog.whisk",
+        "hit": "animation.modelling.tea_whisk_hedgehog.hit",
+        "death": "animation.modelling.tea_whisk_hedgehog.death",
+        "state": "controller.animation.modelling.tea_whisk_hedgehog"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tea_whisk_hedgehog"
+      ],
+      "spawn_egg": {
+        "base_color": "#daa860",
+        "overlay_color": "#62a842"
+      }
+    }
+  }
+}

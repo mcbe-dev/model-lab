@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sesame Hamster RP",
+    "description": "Bamboo Teahouse • Sesame Hamster",
+    "uuid": "22319e1f-fba5-4a8a-8b0f-5417e7c1bc8c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "722944ca-dbc7-431f-8a34-68dab14d45a6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

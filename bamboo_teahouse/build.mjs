@@ -101,7 +101,11 @@ const eggs = {
  wok_panda: ['#27232e', '#e8dcd4'], steamer_boar: ['#6e403c', '#daa860'], noodle_sage: ['#f6ede6', '#b4282c'],
  silk_magpie: ['#b4282c', '#24262e'], dumpling_trio: ['#faecd4', '#62a842'], bao_chick: ['#fff8ea', '#ee8e24'],
  chili_gecko: ['#cc3836', '#fcae3c'], teapot_tortoise: ['#689c44', '#b4282c'],
- oolong_shar_pei: ['#daa860', '#b4282c'], lotus_frog: ['#488e32', '#e4949a']
+ oolong_shar_pei: ['#daa860', '#b4282c'], lotus_frog: ['#488e32', '#e4949a'],
+ tea_whisk_hedgehog: ['#daa860', '#62a842'], lantern_shiba: ['#cc6c18', '#ff6438'], mandarin_duck: ['#dc9e4c', '#24745a'],
+ tea_picker_cat: ['#ee8e24', '#eac27c'], lantern_moth: ['#ec3c28', '#f6ede6'], tea_horse: ['#954f2a', '#b4282c'],
+ chopstick_mantis: ['#488e32', '#c68e4a'], sesame_hamster: ['#f0be68', '#fff8ea'], teacup_piglet: ['#e4949a', '#24745a'],
+ fan_pekingese: ['#fad88c', '#b4282c']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

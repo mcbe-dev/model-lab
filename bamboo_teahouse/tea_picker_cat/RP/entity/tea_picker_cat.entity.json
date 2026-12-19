@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tea_picker_cat",
+      "geometry": {
+        "default": "geometry.modelling.tea_picker_cat"
+      },
+      "textures": {
+        "default": "textures/entity/tea_picker_cat",
+        "dim1": "textures/entity/tea_picker_cat_dim1",
+        "dim2": "textures/entity/tea_picker_cat_dim2",
+        "dim3": "textures/entity/tea_picker_cat_dim3",
+        "dim4": "textures/entity/tea_picker_cat_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tea_picker_cat.idle",
+        "walk": "animation.modelling.tea_picker_cat.walk",
+        "groom": "animation.modelling.tea_picker_cat.groom",
+        "hit": "animation.modelling.tea_picker_cat.hit",
+        "death": "animation.modelling.tea_picker_cat.death",
+        "state": "controller.animation.modelling.tea_picker_cat"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tea_picker_cat"
+      ],
+      "spawn_egg": {
+        "base_color": "#ee8e24",
+        "overlay_color": "#eac27c"
+      }
+    }
+  }
+}

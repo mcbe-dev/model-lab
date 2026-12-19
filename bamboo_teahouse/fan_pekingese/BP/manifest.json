@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fan Pekingese BP",
+    "description": "Bamboo Teahouse • Fan Pekingese",
+    "uuid": "6a13f884-1e20-4e45-87f3-1ea40fe3ddab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "908cdf19-46d3-4f98-88bc-6ceeacf1c1d0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c11a513a-4ab5-4a15-809f-1b164362440b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

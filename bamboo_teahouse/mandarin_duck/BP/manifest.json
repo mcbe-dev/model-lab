@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mandarin Duck BP",
+    "description": "Bamboo Teahouse • Mandarin Duck",
+    "uuid": "d5245df5-b329-4290-881d-627cb1302e3c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6000b04f-f58b-415b-8ab9-9503cc2e31df",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e9c41432-f74a-4018-855a-2cf768761bc6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

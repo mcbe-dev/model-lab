@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tea Picker Cat BP",
+    "description": "Bamboo Teahouse • Tea Picker Cat",
+    "uuid": "fd8963fe-7dc3-4456-8f17-561aabcb45db",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2b0008c1-fe71-427b-8198-9c992f30e8f7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e6491598-f704-412c-8f4c-b870cb82aca8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

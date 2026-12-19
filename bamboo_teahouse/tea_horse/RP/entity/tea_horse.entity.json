@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tea_horse",
+      "geometry": {
+        "default": "geometry.modelling.tea_horse"
+      },
+      "textures": {
+        "default": "textures/entity/tea_horse",
+        "dim1": "textures/entity/tea_horse_dim1",
+        "dim2": "textures/entity/tea_horse_dim2",
+        "dim3": "textures/entity/tea_horse_dim3",
+        "dim4": "textures/entity/tea_horse_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tea_horse.idle",
+        "walk": "animation.modelling.tea_horse.walk",
+        "stamp": "animation.modelling.tea_horse.stamp",
+        "hit": "animation.modelling.tea_horse.hit",
+        "death": "animation.modelling.tea_horse.death",
+        "state": "controller.animation.modelling.tea_horse"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tea_horse"
+      ],
+      "spawn_egg": {
+        "base_color": "#954f2a",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

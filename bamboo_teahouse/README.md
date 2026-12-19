@@ -1,6 +1,6 @@
 # Bamboo Teahouse
 
-![A panda chef, nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, nineteen kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -14,6 +14,16 @@
 | [Teapot Tortoise](teapot_tortoise/) | ![Teapot Tortoise](teapot_tortoise/previews/teapot_tortoise-3d.png) | ![Teapot Tortoise full animation](teapot_tortoise/previews/teapot_tortoise-all.gif) |
 | [Oolong Shar Pei](oolong_shar_pei/) | ![Oolong Shar Pei](oolong_shar_pei/previews/oolong_shar_pei-3d.png) | ![Oolong Shar Pei full animation](oolong_shar_pei/previews/oolong_shar_pei-all.gif) |
 | [Lotus Frog](lotus_frog/) | ![Lotus Frog](lotus_frog/previews/lotus_frog-3d.png) | ![Lotus Frog full animation](lotus_frog/previews/lotus_frog-all.gif) |
+| [Tea Whisk Hedgehog](tea_whisk_hedgehog/) | ![Tea Whisk Hedgehog](tea_whisk_hedgehog/previews/tea_whisk_hedgehog-3d.png) | ![Tea Whisk Hedgehog full animation](tea_whisk_hedgehog/previews/tea_whisk_hedgehog-all.gif) |
+| [Lantern Shiba](lantern_shiba/) | ![Lantern Shiba](lantern_shiba/previews/lantern_shiba-3d.png) | ![Lantern Shiba full animation](lantern_shiba/previews/lantern_shiba-all.gif) |
+| [Mandarin Duck](mandarin_duck/) | ![Mandarin Duck](mandarin_duck/previews/mandarin_duck-3d.png) | ![Mandarin Duck full animation](mandarin_duck/previews/mandarin_duck-all.gif) |
+| [Tea Picker Cat](tea_picker_cat/) | ![Tea Picker Cat](tea_picker_cat/previews/tea_picker_cat-3d.png) | ![Tea Picker Cat full animation](tea_picker_cat/previews/tea_picker_cat-all.gif) |
+| [Lantern Moth](lantern_moth/) | ![Lantern Moth](lantern_moth/previews/lantern_moth-3d.png) | ![Lantern Moth full animation](lantern_moth/previews/lantern_moth-all.gif) |
+| [Tea Horse](tea_horse/) | ![Tea Horse](tea_horse/previews/tea_horse-3d.png) | ![Tea Horse full animation](tea_horse/previews/tea_horse-all.gif) |
+| [Chopstick Mantis](chopstick_mantis/) | ![Chopstick Mantis](chopstick_mantis/previews/chopstick_mantis-3d.png) | ![Chopstick Mantis full animation](chopstick_mantis/previews/chopstick_mantis-all.gif) |
+| [Sesame Hamster](sesame_hamster/) | ![Sesame Hamster](sesame_hamster/previews/sesame_hamster-3d.png) | ![Sesame Hamster full animation](sesame_hamster/previews/sesame_hamster-all.gif) |
+| [Teacup Piglet](teacup_piglet/) | ![Teacup Piglet](teacup_piglet/previews/teacup_piglet-3d.png) | ![Teacup Piglet full animation](teacup_piglet/previews/teacup_piglet-all.gif) |
+| [Fan Pekingese](fan_pekingese/) | ![Fan Pekingese](fan_pekingese/previews/fan_pekingese-3d.png) | ![Fan Pekingese full animation](fan_pekingese/previews/fan_pekingese-all.gif) |
 | [Steamer Stack](steamer_stack/) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) |
 | [Scallion Pot](scallion_pot/) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) |
 | [Bamboo Stalk](bamboo_stalk/) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) |
@@ -35,11 +45,13 @@
 | [Kitchen Cleaver](kitchen_cleaver/) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) |
 | [Blossom Charm](blossom_charm/) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) |
 
-[Download all thirty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all forty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
 Smaller guests came with the groceries. Three dumplings left their basket, a chick hatched in a steamer and a gecko moved into the spice drawer. The tortoise was there before the building and brings its own tea. A wrinkled shar pei carries the teapot from table to table without spilling a drop, and a frog from the lotus pond brings sticky rice wrapped in leaves.
+
+The second wave of guests arrived with the spring tea. A packhorse brings pressed tea cakes up the old road, a shiba lights the way home with a lantern on its harness and a tabby picks leaves under a hat twice her width. A hedgehog with whisk tines froths the matcha, a mandarin drake waddles between the tables and a mantis offers dumplings with its chopsticks. A hamster guards a stolen sesame ball, a piglet sleeps in a teacup, a pekingese opens its fan for anyone who admires it and a moth wakes whenever the lanterns are lit.
 
 ## Playing in Bedrock
 
@@ -56,6 +68,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:teapot_tortoise ~ ~ ~
 /summon modelling:oolong_shar_pei ~ ~ ~
 /summon modelling:lotus_frog ~ ~ ~
+/summon modelling:tea_whisk_hedgehog ~ ~ ~
+/summon modelling:lantern_shiba ~ ~ ~
+/summon modelling:mandarin_duck ~ ~ ~
+/summon modelling:tea_picker_cat ~ ~ ~
+/summon modelling:lantern_moth ~ ~ ~
+/summon modelling:tea_horse ~ ~ ~
+/summon modelling:chopstick_mantis ~ ~ ~
+/summon modelling:sesame_hamster ~ ~ ~
+/summon modelling:teacup_piglet ~ ~ ~
+/summon modelling:fan_pekingese ~ ~ ~
 /give @s modelling:steamer_stack
 /give @s modelling:scallion_pot
 /give @s modelling:bamboo_stalk
@@ -78,7 +100,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:blossom_charm
 ```
 
-All ten creatures are passive. Silk Magpie moves with ground navigation while its model hovers. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
+All twenty creatures are passive. Silk Magpie and Lantern Moth move with ground navigation while their models hover. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:wok_panda,c=1] modelling:slam

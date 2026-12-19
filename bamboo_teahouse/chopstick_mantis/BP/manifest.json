@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chopstick Mantis BP",
+    "description": "Bamboo Teahouse • Chopstick Mantis",
+    "uuid": "a2e41bd2-3aab-49be-8dbf-7d8c45b78b9f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c690858d-7bbf-4f55-8835-75e237b978af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a96e1dda-4aa2-4f32-8965-c2ca97767ba0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.modelling.lantern_shiba": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.glow": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2",
+            "Texture.dim3",
+            "Texture.dim4"
+          ]
+        }
+      },
+      "textures": [
+        "Array.glow[math.min(4.0, math.floor(v.fade / 0.2))]"
+      ]
+    }
+  }
+}

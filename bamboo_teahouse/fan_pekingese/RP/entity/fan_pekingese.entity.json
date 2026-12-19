@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:fan_pekingese",
+      "geometry": {
+        "default": "geometry.modelling.fan_pekingese"
+      },
+      "textures": {
+        "default": "textures/entity/fan_pekingese",
+        "dim1": "textures/entity/fan_pekingese_dim1",
+        "dim2": "textures/entity/fan_pekingese_dim2",
+        "dim3": "textures/entity/fan_pekingese_dim3",
+        "dim4": "textures/entity/fan_pekingese_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.fan_pekingese.idle",
+        "walk": "animation.modelling.fan_pekingese.walk",
+        "flourish": "animation.modelling.fan_pekingese.flourish",
+        "hit": "animation.modelling.fan_pekingese.hit",
+        "death": "animation.modelling.fan_pekingese.death",
+        "state": "controller.animation.modelling.fan_pekingese"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.fan_pekingese"
+      ],
+      "spawn_egg": {
+        "base_color": "#fad88c",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

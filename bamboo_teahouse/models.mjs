@@ -488,4 +488,323 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .5, pit
  }
 }
 
+{
+ const {bone, box, drum, wall, gaze} = creature('tea_whisk_hedgehog', {
+  story: 'A hedgehog whose spines grew in like the tines of a bamboo tea whisk. It froths a bowl of matcha by shaking itself, and nobody else is allowed to try.',
+  role: 'Creature', health: 12, collision: {width: .8, height: .9}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 5, 0, null)
+ box('hedgebelly', 0, 6.5, 1, 10, 6, 13)
+ drum('whiskcore', 0, 8.5, 1.5, 11, 7)
+ wall('tines', 0, 4, 1, 7.5, 8, 1, -22)
+ bone('handle', 0, 12, 1.5)
+ box('node', 0, 12.5, 1.5, 5, 1, 5)
+ box('cane', 0, 14.5, 1.5, 3, 4, 3)
+ box('gold', 0, 16.8, 1.5, 2, 1, 2)
+
+ bone('head', 0, 7, -5)
+ box('hedgeface', 0, 7.5, -8, 7, 5, 6)
+ box('hedgeface', 0, 6.5, -12, 3, 3, 3)
+ box('nose', 0, 7.5, -13.8, 1, 1, 1)
+ for (const s of sides) box('hedgeear', s * 3, 10.5, -7, 2, 2, 1)
+ gaze('head', 2, 8.5, -10.5, {eye: 'bead', lid: 'hedgeface', w: 1, h: 2})
+ for (const s of sides) for (const [name, z] of [['front', -3], ['rear', 5]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.5, 4, z)
+  box('hedgepaw', s * 3.5, 2, z - .5, 3, 4, 3)
+ }
+}
+
+{
+ const {bone, box, gaze} = creature('lantern_shiba', {
+  story: 'A shiba who walks the night guests down the mountain path. The lantern on its harness swings a little behind every step, so the light never quite stays put.',
+  role: 'Creature', health: 20, collision: {width: .8, height: 1.4}, yaw: .62, pitch: .22
+ })
+ bone('heart', 0, 10, 0, null)
+ box('shiba', 0, 13, 1.5, 9, 8, 16)
+ box('shibacream', 0, 12, -7, 7, 6, 1)
+ box('collar', 0, 13.5, -3, 10, 9, 2)
+ bone('pole', 0, 17, -2)
+ box('chopstick', 0, 24.5, -1.5, 2, 15, 2, {pitch: 8})
+ box('chopstick', 0, 32.5, 2, 2, 2, 7)
+ bone('lantern', 0, 31.5, 3.5, 'pole')
+ box('iron', 0, 30.5, 3.5, 1, 2, 1)
+ box('iron', 0, 29, 3.5, 4, 1, 4)
+ box('lantern', 0, 25.5, 3.5, 6, 6, 6)
+ box('iron', 0, 22, 3.5, 4, 1, 4)
+ box('fringe', 0, 19.5, 3.5, 3, 4, 0)
+
+ bone('head', 0, 16, -6)
+ box('shibahead', 0, 18, -10, 9, 8, 7)
+ box('shibacream', 0, 16, -15, 5, 4, 3)
+ box('nose', 0, 17.5, -16.9, 2, 1, 1)
+ gaze('head', 2.5, 19, -13.5, {eye: 'bead', lid: 'shibahead', w: 1, h: 2})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2.8, 22, -10, 'head')
+  box('shibaear', s * 2.8, 23.5, -10, 3, 3, 2, {roll: -s * 8, pivot: [s * 2.8, 22, -10]})
+  box('shibaear', s * 2.8, 25.5, -10, 1, 1, 2, {roll: -s * 8, pivot: [s * 2.8, 22, -10]})
+ }
+ for (const s of sides) for (const [name, z] of [['front', -3.5], ['rear', 6.5]]) {
+  bone('leg_' + name + '_' + side(s), s * 2.6, 10, z)
+  box('shibaleg', s * 2.6, 5, z, 3, 10, 3)
+ }
+ bone('tail', 0, 16, 9)
+ box('shiba', 0, 18.5, 9.5, 3, 5, 3, {pitch: -15})
+ box('shibacream', 0, 21.5, 8.5, 3, 3, 3)
+}
+
+{
+ const {bone, box, sideGaze} = creature('mandarin_duck', {
+  story: 'A mandarin drake who waddles between the tables with his sails raised. He is only polite to the teapot.',
+  role: 'Creature', health: 10, collision: {width: .7, height: 1.2}, yaw: .7, pitch: .24
+ })
+ bone('heart', 0, 6, 1, null)
+ box('duckflank', 0, 9, 2, 9, 7, 14)
+ box('duckchest', 0, 9, -5.5, 7, 6, 3)
+ box('duckback', 0, 12.8, 3, 7, 1, 10)
+ for (const s of sides) box('sail', s * 2.5, 15, 5, 1, 5, 5, {roll: -s * 12})
+ bone('head', 0, 12, -4)
+ box('duckchest', 0, 13, -6, 4, 4, 4)
+ box('duckhead', 0, 17, -6.5, 6, 6, 6)
+ box('duckcrest', 0, 19.5, -2.5, 4, 3, 4, {pitch: -20})
+ box('bill', 0, 15.5, -10.5, 2, 2, 3)
+ sideGaze('head', 3, 17.5, -7.5, {eye: 'bead', lid: 'duckhead', h: 2, d: 1})
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 4.5, 12, -2)
+  box('duckwing', s * 5, 10, 2.5, 1, 4, 9, {pitch: 8, roll: -s * 6})
+ }
+ bone('tail', 0, 10, 8.5)
+ box('ducktail', 0, 11, 10.5, 5, 2, 4, {pitch: 20})
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 2.5, 6, 2)
+  box('duckleg', s * 2.5, 3.5, 2, 1, 5, 1)
+  box('duckleg', s * 2.5, .5, .5, 3, 1, 4)
+ }
+}
+
+{
+ const {bone, box, drum, gaze} = creature('tea_picker_cat', {
+  story: 'A ginger tabby who picks the first leaves of spring under a hat twice as wide as she is. The basket on her back is always half full.',
+  role: 'Creature', health: 16, collision: {width: .8, height: 1.5}, yaw: .6, pitch: .24
+ })
+ bone('heart', 0, 9, 0, null)
+ box('tabby', 0, 11.5, 1, 8, 7, 14)
+ box('tabbycream', 0, 11, -6.5, 6, 5, 1)
+ for (const s of sides) box('jade', s * 4.2, 12, 1, 1, 6, 2)
+ bone('basket', 0, 15, 3)
+ box('weave', 0, 17.5, 3, 7, 5, 6)
+ box('tealeafpile', 0, 20.5, 3, 6, 1, 5)
+ box('tealeafpile', -1, 21.5, 2, 3, 1, 3, {yaw: 20})
+
+ bone('head', 0, 14, -6)
+ box('tabbyhead', 0, 15.5, -9.5, 9, 7, 7)
+ box('tabbycream', 0, 13.5, -13.5, 4, 3, 1)
+ box('catnose', 0, 15, -14.2, 2, 1, 1)
+ for (const s of sides) box('scarlet', s * 4.7, 16.5, -9.5, 1, 5, 1)
+ gaze('head', 2.5, 16, -13, {eye: 'ember', lid: 'tabbyhead', w: 2, h: 2})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 3.5, 18, -9.5, 'head')
+  box('tabbyear', s * 4.4, 19, -9.5, 3, 3, 2, {roll: -s * 25})
+ }
+ bone('hat', 0, 19, -9.5, 'head')
+ drum('straw', 0, 20.5, -9.5, 19, 1)
+ drum('straw', 0, 21.5, -9.5, 13, 1)
+ drum('straw', 0, 22.5, -9.5, 7, 1)
+ box('straw', 0, 23.5, -9.5, 3, 1, 3)
+
+ for (const s of sides) for (const [name, z] of [['front', -3.5], ['rear', 5.5]]) {
+  bone('leg_' + name + '_' + side(s), s * 2.5, 9, z)
+  box('tabbyleg', s * 2.5, 4.5, z, 3, 9, 3)
+ }
+ let z = 7.5, y = 12.5
+ ;[-20, -45, -70, -100].forEach((pitch, i) => {
+  const a = pitch * Math.PI / 180, d = 4
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box(i === 3 ? 'tabbycream' : 'tabby', 0, y - Math.sin(a) * d / 2, z + Math.cos(a) * d / 2, 2, 2, d + 1, {pitch})
+  y -= Math.sin(a) * d
+  z += Math.cos(a) * d
+ })
+}
+
+{
+ const {bone, box, gaze} = creature('lantern_moth', {
+  story: 'A moth that sleeps folded inside the paper lanterns and wakes when they are lit. It hums around the eaves until the last guest leaves.',
+  role: 'Creature', health: 8, collision: {width: .8, height: .9}, yaw: .5, pitch: .3, floats: true
+ })
+ bone('heart', 0, 12, 0, null)
+ box('lantern', 0, 12, 0, 6, 7, 6)
+ box('iron', 0, 16, 0, 4, 1, 4)
+ box('iron', 0, 8, 0, 4, 1, 4)
+ bone('head', 0, 16.5, -1)
+ box('mothfur', 0, 18.5, -1.5, 5, 4, 5)
+ gaze('head', 1.5, 18.5, -4, {eye: 'eye', lid: 'mothfur', w: 2, h: 2})
+ for (const s of sides) {
+  bone('antenna_' + side(s), s * 1.5, 20.5, -2, 'head')
+  box('antenna', s * 2.6, 23, -2.5, 1, 5, 1, {roll: -s * 25, pivot: [s * 1.5, 20.5, -2.5]})
+  box('feather', s * 3.6, 23.5, -2.5, 3, 4, 0, {roll: -s * 25, pivot: [s * 1.5, 20.5, -2.5]})
+ }
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 3, 13.5, -.5)
+  box('mothwing', s * 9, 14, -1, 12, 1, 9)
+  box('hindwing', s * 7.5, 13, 5, 9, 1, 6, {yaw: -s * 15})
+ }
+ bone('tassel', 0, 7.5, 0)
+ box('fringe', 0, 5.5, 0, 3, 4, 0)
+ box('fringe', 0, 5.5, 0, 0, 4, 3)
+}
+
+{
+ const {bone, box, drum, sideGaze} = creature('tea_horse', {
+  story: 'A packhorse from the old tea road. It carries pressed tea cakes wrapped in bamboo leaves, and the bell under its chin tells the kitchen it is home.',
+  role: 'Creature', health: 50, collision: {width: 1.3, height: 2.3}, yaw: .66, pitch: .2
+ })
+ bone('heart', 0, 14, 1, null)
+ box('horse', 0, 18.5, 1, 10, 10, 20)
+ bone('pack', 0, 23.5, 1)
+ box('blanket', 0, 23.5, 1, 12, 1, 12)
+ for (const s of sides) {
+  box('blanket', s * 6, 20.5, 1, 1, 6, 12)
+  box('tong', s * 8.5, 21, 1, 4, 5, 14)
+ }
+ box('packframe', 0, 25, 1, 8, 2, 10)
+ drum('puercake', 0, 27, 1, 9, 2)
+
+ bone('neck', 0, 21, -7)
+ box('horse', 0, 25.5, -10, 6, 10, 6, {pitch: -20})
+ box('mane', 0, 27, -7.2, 2, 10, 3, {pitch: -20})
+ box('collar', 0, 22.5, -10.5, 7, 2, 6, {pitch: -20})
+ bone('bell', 0, 21.5, -13.5, 'neck')
+ box('gold', 0, 20, -13.5, 3, 3, 3)
+ box('iron', 0, 18, -13.5, 1, 1, 1)
+ bone('head', 0, 30, -12, 'neck')
+ box('horsehead', 0, 31, -16, 6, 6, 9)
+ box('horsenose', 0, 30, -21.5, 5, 4, 3)
+ box('mane', 0, 34.5, -14, 3, 1, 3)
+ box('scarlet', 0, 35, -12.5, 2, 2, 2)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2, 34, -12.5, 'head')
+  box('horseear', s * 2.2, 35.5, -12.5, 2, 3, 1, {roll: -s * 10})
+ }
+ sideGaze('head', 3, 32, -15.5, {eye: 'bead', lid: 'horsehead', h: 2, d: 2})
+ for (const s of sides) for (const [name, z] of [['front', -5.5], ['rear', 7.5]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 14, z)
+  box('horseleg', s * 3, 8, z, 3, 13, 3)
+  box('hoof', s * 3, 1, z - .3, 4, 2, 4)
+ }
+ bone('tail', 0, 22, 11)
+ box('mane', 0, 17.5, 12, 3, 10, 2, {pitch: -12})
+}
+
+{
+ const {bone, box, sideGaze} = creature('chopstick_mantis', {
+  story: 'A mantis that took up chopsticks and never put them down. It will hand a dumpling to anyone who waits patiently, and to no one who reaches for it.',
+  role: 'Creature', health: 10, collision: {width: .8, height: 1.2}, yaw: .9, pitch: .26
+ })
+ bone('heart', 0, 8, 2, null)
+ box('mantis', 0, 9, 7, 5, 4, 11, {pitch: 10})
+ box('mantis', 0, 12, -2, 3, 3, 7, {pitch: 35})
+ bone('head', 0, 14.5, -5)
+ box('mantishead', 0, 16, -5.5, 6, 4, 3)
+ box('mantis', 0, 13.5, -6, 2, 2, 2)
+ for (const s of sides) box('mantisleg', s * 1.4, 19.6, -5.5, 1, 4, 1, {roll: -s * 22})
+ sideGaze('head', 3, 16.5, -5.5, {eye: 'eye', lid: 'mantishead', h: 3, d: 3})
+ for (const s of sides) {
+  const elbow = [s * 2, 14.5, -9.5]
+  bone('arm_' + side(s), s * 2, 13, -4)
+  box('mantis', s * 2, 13.6, -6.8, 2, 2, 6, {pitch: 25})
+  box('chopstick', s * 2, 14.5, -15.5, 1, 1, 12, {pitch: -12, pivot: elbow})
+  box('lacquer', s * 2, 14.5, -11, 1, 1, 3, {pitch: -12, pivot: elbow})
+ }
+ bone('morsel', 0, 12, -19.5, 'arm_right')
+ box('dough', 0, 12, -19.8, 3, 3, 3)
+ box('scallion', 0, 13.8, -19.8, 1, 1, 1)
+ for (const s of sides) for (const [name, z] of [['front', 1], ['rear', 6]]) {
+  bone('leg_' + name + '_' + side(s), s * 1.5, 8, z)
+  box('mantisleg', s * 4, 8.5, z, 5, 1, 1, {roll: -s * 35})
+  box('mantisleg', s * 6.5, 3.5, z, 1, 7, 1)
+ }
+}
+
+{
+ const {bone, box, drum, gaze} = creature('sesame_hamster', {
+  story: 'A hamster who stole one sesame ball and has been carrying it ever since. It stuffs its cheeks whenever anyone looks at the ball.',
+  role: 'Juvenile', health: 8, collision: {width: .6, height: .8}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 4, 0, null)
+ box('hamster', 0, 6.5, 1.5, 10, 8, 11)
+ box('scarlet', 0, 10.8, 3, 11, 1, 2)
+ bone('ball', 0, 10, 3)
+ drum('sesame', 0, 11, 3, 5, 1)
+ drum('sesame', 0, 14, 3, 8, 5)
+ drum('sesame', 0, 17, 3, 5, 1)
+ bone('head', 0, 7, -4)
+ box('hamster', 0, 8, -6.5, 9, 7, 5)
+ box('hamstercream', 0, 6.5, -9.3, 4, 3, 1)
+ box('catnose', 0, 7.5, -9.9, 1, 1, 1)
+ gaze('head', 2.5, 9, -9, {eye: 'bead', lid: 'hamster', w: 1, h: 2})
+ for (const s of sides) box('hamsterear', s * 3, 12, -5.5, 2, 2, 1)
+ for (const s of sides) {
+  bone('cheek_' + side(s), s * 3.5, 6.5, -7, 'head')
+  box('hamstercream', s * 4.5, 6.5, -7, 3, 4, 4)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 5]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 3, z)
+  box('hamsterpaw', s * 3, 1.5, z, 2, 3, 2)
+ }
+}
+
+{
+ const {bone, box, drum, wall, gaze} = creature('teacup_piglet', {
+  story: 'A piglet small enough to sleep in a teacup, and it insists on doing so. It hops the cup across the floor rather than climb out.',
+  role: 'Juvenile', health: 8, collision: {width: .7, height: .9}, yaw: .5, pitch: .3
+ })
+ bone('heart', 0, 0, 0, null)
+ drum('cupbase', 0, .5, 0, 9, 1)
+ wall('cupside', 0, 1, 0, 5.5, 7, 1, 12)
+ box('porcelain', 8, 5, 0, 1, 4, 2)
+ for (const y of [3, 7]) box('porcelain', 7.2, y, 0, 2, 1, 2)
+ bone('piglet', 0, 6, 0)
+ box('piglet', 0, 9.5, 0, 6, 6, 6)
+ box('pigsnout', 0, 9, -3.5, 4, 3, 1)
+ gaze('piglet', 2, 11.5, -3, {eye: 'bead', lid: 'piglet', w: 1, h: 2})
+ box('leafblade', -1, 13, .5, 3, 1, 4, {yaw: 20, roll: 10})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 2, 12.5, 0, 'piglet')
+  box('pigear', s * 3, 13, 0, 2, 1, 3, {roll: -s * 25})
+  bone('hand_' + side(s), s * 2, 9.5, -3, 'piglet')
+  box('trotter', s * 2, 9, -6.3, 2, 2, 2)
+ }
+ bone('tail', 0, 10, 3, 'piglet')
+ box('piglet', 0, 11, 3.5, 1, 2, 1)
+}
+
+{
+ const {bone, box, gaze} = creature('fan_pekingese', {
+  story: 'A pekingese who carries a red folding fan where its tail should be. It opens the fan with a snap whenever a guest admires it, and sometimes when nobody does.',
+  role: 'Creature', health: 16, collision: {width: .8, height: 1.2}, yaw: .6, pitch: .24
+ })
+ bone('heart', 0, 6, 1, null)
+ box('peke', 0, 8.5, 2, 9, 6, 14)
+ box('pekeskirt', 0, 5.5, 2, 10, 2, 14)
+ box('pekemane', 0, 10, -4, 12, 9, 5)
+ bone('head', 0, 10, -5)
+ box('pekehead', 0, 11.5, -8.5, 9, 7, 4)
+ box('pekemask', 0, 10.5, -10.8, 4, 2, 1)
+ box('nose', 0, 11, -11.5, 2, 1, 1)
+ box('scarlet', 0, 15.5, -8, 3, 1, 2)
+ gaze('head', 3, 13, -10.5, {eye: 'bead', lid: 'pekehead', w: 1, h: 2})
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 4.2, 14, -8, 'head')
+  box('pekeear', s * 5.5, 11, -8, 2, 7, 4)
+ }
+ bone('fan', 0, 11, 8)
+ ;[-63, -42, -21, 0, 21, 42, 63].forEach((roll, i) => {
+  bone('fan_' + i, 0, 11, 8, 'fan')
+  box('fanleaf', 0, 16, 8 + i * .3, 4, 10, 1, {roll, pivot: [0, 11, 8 + i * .3]})
+ })
+ for (const s of sides) for (const [name, z] of [['front', -3], ['rear', 6]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 5.5, z)
+  box('pekeleg', s * 3, 2.5, z, 3, 5, 3)
+ }
+}
+
 addBlocks(products)

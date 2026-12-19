@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Shiba BP",
+    "description": "Bamboo Teahouse • Lantern Shiba",
+    "uuid": "646cf33c-1617-4d03-8121-b24fbca27b89",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b8c31588-c823-44c4-8e53-18ae3c64f7cc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f941f912-6ad8-43b7-8cab-379d60131d27",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

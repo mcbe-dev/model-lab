@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sesame_hamster",
+      "geometry": {
+        "default": "geometry.modelling.sesame_hamster"
+      },
+      "textures": {
+        "default": "textures/entity/sesame_hamster",
+        "dim1": "textures/entity/sesame_hamster_dim1",
+        "dim2": "textures/entity/sesame_hamster_dim2",
+        "dim3": "textures/entity/sesame_hamster_dim3",
+        "dim4": "textures/entity/sesame_hamster_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sesame_hamster.idle",
+        "walk": "animation.modelling.sesame_hamster.walk",
+        "stuff": "animation.modelling.sesame_hamster.stuff",
+        "hit": "animation.modelling.sesame_hamster.hit",
+        "death": "animation.modelling.sesame_hamster.death",
+        "state": "controller.animation.modelling.sesame_hamster"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sesame_hamster"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0be68",
+        "overlay_color": "#fff8ea"
+      }
+    }
+  }
+}

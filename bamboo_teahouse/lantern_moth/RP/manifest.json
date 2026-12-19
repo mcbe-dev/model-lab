@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Moth RP",
+    "description": "Bamboo Teahouse • Lantern Moth",
+    "uuid": "6e48ab54-23eb-42e0-863b-55b770e38741",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "305f9a92-c50c-4327-8217-1d364818f1a6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

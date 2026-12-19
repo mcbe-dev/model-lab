@@ -31,7 +31,10 @@ export function renderScene(models) {
  const cast = [
   ['wok_panda', 2, 0, 22, -.12, .4, 34, 12], ['steamer_boar', -92, 0, 16, -.75, .4, 40, 16], ['noodle_sage', 96, 0, 8, .2, .6, 26, 9],
   ['chili_gecko', -98, 0, -62, -1.05, .5, 24, 8], ['bao_chick', -34, 0, -64, -.12, .3, 18, 7], ['teapot_tortoise', 40, 0, -54, .72, .5, 30, 12],
-  ['oolong_shar_pei', 118, 0, -40, .55, .4, 18, 10], ['lotus_frog', 2, 0, -72, .15, .4, 20, 9]
+  ['oolong_shar_pei', 118, 0, -40, .55, .4, 18, 10], ['lotus_frog', 2, 0, -72, .15, .4, 20, 9],
+  ['tea_horse', -50, 0, 46, -.5, .6, 30, 14], ['lantern_shiba', 52, 0, 44, .5, .3, 18, 8], ['tea_picker_cat', -12, 0, -36, .25, .9, 16, 8],
+  ['tea_whisk_hedgehog', -136, 0, -64, -.7, .7, 12, 7], ['mandarin_duck', 82, 0, -72, .4, .2, 12, 7], ['sesame_hamster', -66, 0, -74, -.3, .5, 10, 6],
+  ['teacup_piglet', 136, 0, -76, .6, .4, 10, 6], ['chopstick_mantis', -116, 0, -26, -1, .8, 14, 6], ['fan_pekingese', 140, 0, -14, .9, .5, 14, 7]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const s of sides) view.shadow([s * 146, 0, 46], 14, 6, .5)
@@ -51,6 +54,7 @@ export function renderScene(models) {
  for (let i = -3; i <= 3; i++) put('blossom_banner', i * 18, 121, 76)
  for (const [id, x, y, z, turn, time] of cast) put(id, x, y, z, turn, time)
  put('silk_magpie', -62, 78, 10, -1.05, .05)
+ put('lantern_moth', 104, 96, 34, .7, .6)
  put('dumpling_trio', 62, 78, 6, -.1, .3, 'hop')
  view.halo(3.6, .45)
  return view.finish()

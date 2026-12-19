@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Moth BP",
+    "description": "Bamboo Teahouse • Lantern Moth",
+    "uuid": "6c692c48-9f76-43c6-8ae3-ac0ccbe8f658",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6cdc3808-7983-4f48-8978-e804f21812bc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6e48ab54-23eb-42e0-863b-55b770e38741",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

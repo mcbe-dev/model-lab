@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_moth",
+      "geometry": {
+        "default": "geometry.modelling.lantern_moth"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_moth",
+        "dim1": "textures/entity/lantern_moth_dim1",
+        "dim2": "textures/entity/lantern_moth_dim2",
+        "dim3": "textures/entity/lantern_moth_dim3",
+        "dim4": "textures/entity/lantern_moth_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_moth.idle",
+        "fly": "animation.modelling.lantern_moth.fly",
+        "twirl": "animation.modelling.lantern_moth.twirl",
+        "hit": "animation.modelling.lantern_moth.hit",
+        "death": "animation.modelling.lantern_moth.death",
+        "state": "controller.animation.modelling.lantern_moth"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_moth"
+      ],
+      "spawn_egg": {
+        "base_color": "#ec3c28",
+        "overlay_color": "#f6ede6"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:teacup_piglet",
+      "geometry": {
+        "default": "geometry.modelling.teacup_piglet"
+      },
+      "textures": {
+        "default": "textures/entity/teacup_piglet",
+        "dim1": "textures/entity/teacup_piglet_dim1",
+        "dim2": "textures/entity/teacup_piglet_dim2",
+        "dim3": "textures/entity/teacup_piglet_dim3",
+        "dim4": "textures/entity/teacup_piglet_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.teacup_piglet.idle",
+        "hop": "animation.modelling.teacup_piglet.hop",
+        "dunk": "animation.modelling.teacup_piglet.dunk",
+        "hit": "animation.modelling.teacup_piglet.hit",
+        "death": "animation.modelling.teacup_piglet.death",
+        "state": "controller.animation.modelling.teacup_piglet"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.teacup_piglet"
+      ],
+      "spawn_egg": {
+        "base_color": "#e4949a",
+        "overlay_color": "#24745a"
+      }
+    }
+  }
+}

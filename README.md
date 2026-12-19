@@ -1,6 +1,6 @@
 # Minecraft Bedrock modeling and textures
 
-Browse nine themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+Browse nine themed add-ons and four [individual projects](etc/). Open a collection for its models, animation reels and summon commands.
 
 ### [Create Workshop](create_workshop/)
 
@@ -51,11 +51,15 @@ Browse nine themed add-ons and three [standalone packs](etc/). Open a collection
 
 </details>
 
-## [Etc · Standalone packs](etc/)
+## [Etc · Individual projects](etc/)
 
 | [GitHub Octocat](etc/github_octocat/) | [Moss Mage](etc/moss_mage/) | [Tide Lantern](etc/tide_lantern/) |
 |:---:|:---:|:---:|
 | ![GitHub Octocat](etc/github_octocat/previews/github_octocat-3d.png) | ![Moss Mage](etc/moss_mage/previews/moss_mage-3d.png) | ![Tide Lantern](etc/tide_lantern/previews/tide-3d.png) |
+
+### [SkyGear Sieve](etc/skygear_sieve/)
+
+![SkyGear Sieve](etc/skygear_sieve/previews/skygear_sieve-3d.png)
 
 ## Working with the models
 

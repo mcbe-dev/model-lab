@@ -6,7 +6,7 @@ A chow from the temple kitchens with a cobalt tongue, as if it once drank the gl
 
 [Standalone add-on](temple_chow.mcaddon) · [Blockbench project](temple_chow.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:temple_chow ~ ~ ~`. This creature rig has 8 bones and 30 cubes. The entity has 30 health. It plays `growl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:temple_chow ~ ~ ~`. This creature rig has 8 bones and 34 cubes. The entity has 30 health. It plays `growl` every twelve seconds at rest.
 
 <!-- clips:start -->
 

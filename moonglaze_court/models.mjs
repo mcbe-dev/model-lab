@@ -578,7 +578,8 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  lotus(0, 23, -8)
  for (const s of sides) {
   bone('ear_' + side(s), s * 5.5, 19, -7, 'head')
-  box('drape', s * 7, 14.5, -7, 2, 9, 5, {roll: -s * 6})
+  box('marble', s * 7, 14.5, -7, 2, 9, 5, {roll: -s * 6})
+  box('glaze', s * 7.2, 10.5, -7, 2, 1, 4, {roll: -s * 6, pivot: [s * 5.5, 19, -7]})
   box('ivory', s * 7.3, 9.5, -7, 2, 2, 4, {roll: -s * 6})
  }
 
@@ -615,6 +616,9 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('eye', s * 3.6, 25, -17.8, 3, 3, 1)
   box('marble', s * 3.6, 26.8, -17.4, 4, 1, 2)
   box('marble', s * 4.5, 30.5, -11, 3, 4, 3, {roll: s * 8})
+  // A chow's ruff stands out past the cheeks and breaks the square head.
+  box('ivory', s * 7.6, 22, -12, 3, 10, 6, {roll: s * 12})
+  box('marble', s * 6.6, 28, -12, 3, 3, 5, {roll: s * 24})
  }
  bone('tongue', 0, 18, -21, 'head')
  box('glaze', 0, 16.5, -21.5, 3, 3, 1)

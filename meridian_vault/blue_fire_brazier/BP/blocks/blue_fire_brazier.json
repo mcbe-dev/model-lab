@@ -12,7 +12,7 @@
       "minecraft:material_instances": {
         "*": {
           "texture": "modelling_blue_fire_brazier",
-          "render_method": "opaque"
+          "render_method": "alpha_test"
         }
       },
       "minecraft:light_emission": 14,

@@ -1,10 +1,10 @@
 # Brass Cog
 
-A spare escapement wheel from the vault clocks. Crabs trade them like coins. The model is an octagonal brass rim with eight teeth, two crossed spokes and a jade hub stone.
+A spare escapement wheel from the vault clocks. Crabs trade them like coins. The model is a stepped brass disc with eight teeth, four spokes over recessed windows and a jade hub stone.
 
 ![Three-quarter view of Brass Cog](previews/brass_cog-3d.png)
 
-**13 wide × 13 high × 4 deep** · 20 cubes · [Blockbench source](brass_cog.bbmodel) · [Standalone add-on](brass_cog.mcaddon) · [Meridian Vault](../)
+**14 wide × 14 high × 4 deep** · 13 cubes · [Blockbench source](brass_cog.bbmodel) · [Standalone add-on](brass_cog.mcaddon) · [Meridian Vault](../)
 
 Crafting material, stacks to 64. The item sits in the items tab of the creative inventory.
 

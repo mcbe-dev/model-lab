@@ -6,7 +6,7 @@ A brass bowl that holds the cold blue fire of the reading rooms. It gives light 
 
 [Standalone add-on](blue_fire_brazier.mcaddon) · [Blockbench project](blue_fire_brazier.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/give @s modelling:blue_fire_brazier`. The block sits in the items tab of the creative inventory. The model has 16 cubes. The block emits light level 14 and has a collision box of 12 × 10 × 12 pixels.
+Enable both packs and run `/give @s modelling:blue_fire_brazier`. The block sits in the items tab of the creative inventory. The model has 13 cubes. The block emits light level 14 and has a collision box of 12 × 10 × 12 pixels.
 
 ## Orthographic views
 

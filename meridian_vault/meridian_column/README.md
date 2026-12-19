@@ -6,7 +6,7 @@ One drum of the meridian colonnade. Brass collars clamp the fluted marble, so th
 
 [Standalone add-on](meridian_column.mcaddon) · [Blockbench project](meridian_column.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/give @s modelling:meridian_column`. The block sits in the construction tab of the creative inventory. The model has 5 cubes. The block emits no light and has a collision box of 14 × 16 × 14 pixels.
+Enable both packs and run `/give @s modelling:meridian_column`. The block sits in the construction tab of the creative inventory. The model has 3 cubes. The block emits no light and has a collision box of 14 × 16 × 14 pixels.
 
 ## Orthographic views
 

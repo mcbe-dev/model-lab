@@ -4,7 +4,7 @@ A brass astrolabe on a suspension ring. Hold it up to find true north and the ho
 
 ![Three-quarter view of Pocket Astrolabe](previews/pocket_astrolabe-3d.png)
 
-**11 wide × 14 high × 4 deep** · 18 cubes · [Blockbench source](pocket_astrolabe.bbmodel) · [Standalone add-on](pocket_astrolabe.mcaddon) · [Meridian Vault](../)
+**10 wide × 15 high × 5 deep** · 12 cubes · [Blockbench source](pocket_astrolabe.bbmodel) · [Standalone add-on](pocket_astrolabe.mcaddon) · [Meridian Vault](../)
 
 Held trinket that hangs from the hand and does not stack. The item sits in the equipment tab of the creative inventory.
 

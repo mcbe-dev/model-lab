@@ -2,10 +2,12 @@ import {PNG} from 'pngjs'
 import {palette,styles,metal,hash,pick} from './blocks.mjs'
 // Held props of the vault. Each item is a small Box UV model bound to the
 // hand through a grip_root bone, painted with the block styles, plus a 16 px
-// inventory icon drawn as a filled mask with a one-pixel ink outline.
+// inventory icon drawn as a filled mask with a one-pixel outline in a dark
+// tone of the item's own hue.
 const {ink,robe,gold,bronze,ivory,wax,teal,jade,star}=palette
 const outline='1e192e',seal='b74932',sealDark='963b33',sealLight='d85637'
 const {hypot,atan2,cos,sin,abs,round,PI}=Math
+const x0=v=>round(v+4.5)
 export const binding='q.item_slot_to_bone_name(c.item_slot)'
 export const items=[]
 // grip: the point held in the fist, in model coordinates before the shift.
@@ -26,17 +28,24 @@ function item(id,story,options,model,draw){
 // side 1 faces north (the front), 4 is the top and 5 the bottom.
 Object.assign(styles,{
  brass:f=>metal(gold,3,f),
- rim(f){
-  const {x,y,W,H,side}=f
-  if(side===1||side===3)return y===0?(x===0||x===W-1?gold[3]:gold[4]):x===0||x===W-1?gold[2]:(x+side)%3===0?gold[3]:gold[2]
-  return metal(gold,side===4?3:side===5?1:2,f)
- },
+ cogface:f=>face(f,(px,py,r)=>{
+  // Four spokes over dark recessed windows around a jade hub.
+  if(r<1)return px<0&&py<0?jade[4]:jade[3]
+  if(r<1.6)return px+py<0?bronze[4]:bronze[2]
+  if(abs(px)<1||abs(py)<1)return px<0||py<0?gold[4]:gold[3]
+  return bronze[0]
+ }),
+ astroface:f=>face(f,(px,py,r)=>{
+  // The tympan: a navy sky engraved with the tropic and a few stars.
+  if([[-1.5,-.5],[1.5,-2.5],[.5,1.5],[-2.5,1.5]].some(([a,b])=>a===px&&b===py))return star[1]
+  if(abs(r-2.3)<.5)return teal[2]
+  return hash(x0(px),x0(py),81)<.2?robe[3]:robe[2]
+ }),
  tooth(f){
   const {x,y,W,H,side}=f
   if(side===1||side===3)return y===0?gold[4]:y===H-1?gold[2]:x===0?gold[4]:gold[3]
   return side===4?gold[5]:metal(gold,2,f)
  },
- spoke:f=>metal(bronze,3,f),
  hub(f){
   const {x,y,W,H,side}=f
   if(side===1||side===3){
@@ -77,7 +86,7 @@ Object.assign(styles,{
    const joined=[[3,1],[3,2],[5,2],[7,2],[3,5],[3,6],[5,6],[6,6]]
    if(joined.some(([a,b])=>a===x&&b===y))return teal[1]
    if(y===4)return x%2?bronze[3]:bronze[4]
-   return pick(wax,4-(hash(x,y,51)<.18?1:0)-(y===0?1:0))
+   return pick(wax,4-(hash(x>>1,y,51)<.1?1:0)-(y===0?1:0))
   }
   if(side===3)return pick(wax,2+(hash(x,y,53)<.3?1:0)-(y===H-1?1:0))
   return pick(wax,1+(hash(x,y,side+55)<.4?1:0))
@@ -143,22 +152,6 @@ Object.assign(styles,{
   if(y%3===1)return gold[5]
   return side===1||side===0?gold[3]:gold[2]
  },
- plate(f){
-  const {x,y,W,H,side}=f
-  if(side===1){
-   // The tympan: a navy sky disc engraved with the tropic and a few stars.
-   const r=hypot(x-(W-1)/2,y-(H-1)/2)
-   if([[1,2],[5,1],[4,5],[2,4]].some(([a,b])=>a===x&&b===y))return star[1]
-   if(abs(r-2.3)<.5)return teal[2]
-   if(r>3.2)return gold[2]
-   return hash(x,y,81)<.2?robe[3]:robe[2]
-  }
-  if(side===3){
-   if(x===(W-1)/2||y===(H-1)/2)return gold[4]
-   return (x+y)%2?gold[2]:gold[3]
-  }
-  return metal(gold,2,f)
- },
  rete:f=>f.side===1?(f.y%3===0?gold[5]:gold[4]):metal(gold,3,f),
  point(f){
   return f.side===1?star[2]:f.side===4?jade[5]:jade[3]
@@ -173,25 +166,38 @@ function sprite(rows,colors){
  if(rows.length!==16||rows.some(r=>r.length!==16))throw Error('Sprites are 16 by 16')
  return (x,y)=>{const c=rows[y][x];return c==='.'?null:c==='o'?outline:colors[c]}
 }
-const octagon=(box,paint,cx,cy,apothem,[w,h,d],offset=0,z=0)=>{
- for(let k=0;k<8;k++){
-  const a=(k*45+offset)*PI/180
-  box(paint,cx+apothem*cos(a),cy+apothem*sin(a),z,w,h,d+k%2,{roll:k*45+offset-90})
- }
+// A round brass face as three stacked boxes (10x4, 8x8, 4x10) with visible
+// stepped corners. Every box paints from the shared centre, so the overlaps
+// carry the same texels.
+const disc=(box,paint,cx,cy,z=0)=>{
+ for(const [w,h] of [[10,4],[8,8],[4,10]])box(paint,cx,cy,z,w,h,2)
+}
+const within=(px,py)=>{
+ const ax=abs(px)+.5,ay=abs(py)+.5
+ return ax<=5&&ay<=2||ax<=4&&ay<=4||ax<=2&&ay<=5
+}
+// Rim shading for a disc face: lit upper-left edge, dark lower-right edge.
+function face(f,inner){
+ const {x,y,W,H,side}=f
+ if(side!==1&&side!==3)return metal(gold,2,f)
+ const px=x-(W-1)/2,py=y-(H-1)/2,r=hypot(px,py)
+ if(!within(px,py-1)||!within(px-1,py))return px+py<-4?gold[5]:gold[4]
+ if(!within(px,py+1)||!within(px+1,py))return gold[2]
+ if(r>=3.4)return gold[3]
+ return inner(px,py,r)
 }
 
 item('brass_cog','A spare escapement wheel from the vault clocks. Crabs trade them like coins.',{
- kind:'material',category:'items',stack:64,grip:[0,1.4,0],span:20,center:6.8,yaw:.4,
+ ink:gold[0],kind:'material',category:'items',stack:64,grip:[0,1.4,0],span:20,center:6.8,yaw:.4,
  hold:{first:[[-3,1,-2],[0,-35,-15]],third:[[0,-1,1],[0,0,0]]},
- shape:'an octagonal brass rim with eight teeth, two crossed spokes and a jade hub stone',
+ shape:'a stepped brass disc with eight teeth, four spokes over recessed windows and a jade hub stone',
  pose:'pinched upright by its lowest tooth, with the rim facing forward'
 },box=>{
  const c=7.8
- octagon(box,'rim',0,c,4,[4,2,2],22.5)
- for(let k=0;k<8;k++)box('tooth',5.6*cos(k*PI/4),c+5.6*sin(k*PI/4),0,2,2,1,{roll:k*45-90})
- for(const roll of [45,-45])box('spoke',0,c,0,1,7,1,{roll})
- box('hub',0,c,0,3,3,3,{roll:45})
- box('gem',0,c,-1.6,1,1,1,{roll:45})
+ disc(box,'cogface',0,c)
+ for(let k=0;k<8;k++)box('tooth',5.8*cos(k*PI/4),c+5.8*sin(k*PI/4),0,2,2,1,{roll:k*45-90})
+ box('hub',0,c,-1.5,2,2,1)
+ box('gem',0,c,-2.3,1,1,1,{roll:45})
 },(x,y)=>{
  // Eight teeth around an octagonal rim, dark windows, crossed spokes and the jade hub.
  const mask=['......####......','..##..####..##..','.####.####.####.','.##############.','..############..','..############..','################','################',
@@ -206,7 +212,7 @@ item('brass_cog','A spare escapement wheel from the vault clocks. Crabs trade th
 })
 
 item('star_chart_vellum','A sheet of vellum pricked with the positions of the summer stars. Scribes copy it into new ledgers.',{
- kind:'material',category:'items',stack:64,grip:[0,11,0],span:21,center:-4.6,yaw:.45,
+ ink:bronze[0],kind:'material',category:'items',stack:64,grip:[0,11,0],span:21,center:-4.6,yaw:.45,
  hold:{first:[[-4,2,-3],[0,-35,0]],third:[[0,-1,1],[0,0,0]]},
  shape:'a hanging vellum chart between two rollers with brass finials, tied with a red ribbon and wax seal',
  pose:'held by the top roller, so the chart hangs below the hand'
@@ -237,7 +243,7 @@ item('star_chart_vellum','A sheet of vellum pricked with the positions of the su
 })
 
 item('starglass_shard','A splinter of the lens that focuses the blue fire. It stays cool and faintly bright.',{
- kind:'material',category:'items',stack:64,grip:[0,1,0],span:20,center:7,
+ ink:teal[0],kind:'material',category:'items',stack:64,grip:[0,1,0],span:20,center:7,
  hold:{first:[[-4,0,-2],[10,-60,-20]],third:[[0,-1,1],[0,0,0]]},
  shape:'a cluster of three starglass crystals rising from a brass claw mount',
  pose:'gripped by the brass mount with the crystals pointing up'
@@ -270,7 +276,7 @@ item('starglass_shard','A splinter of the lens that focuses the blue fire. It st
 ],{S:star[2],A:jade[4],B:jade[3],C:jade[2],D:teal[3],E:teal[2],M:gold[4],N:teal[4],K:gold[2]}))
 
 item('hourglass_cordial','A phial of the tea the custodians pour at the turning of the year. It tastes of cold brass and mint.',{
- kind:'drink',category:'equipment',stack:16,grip:[0,5.6,0],span:19,center:1.6,
+ ink:gold[0],kind:'drink',category:'equipment',stack:16,grip:[0,5.6,0],span:19,center:1.6,
  hold:{first:[[-4,0,-2],[0,-45,-10]],third:[[0,-1,1],[0,0,0]]},
  shape:'an hourglass phial in a four-post brass cradle, mint cordial settled in the lower bulb, corked and beaded',
  pose:'held upright around its narrow waist'
@@ -303,20 +309,19 @@ item('hourglass_cordial','A phial of the tea the custodians pour at the turning 
 ],{j:jade[4],c:bronze[3],G:gold[4],g:gold[2],P:gold[3],d:robe[1],I:ivory[5],i:ivory[4],s:ivory[3],L:jade[4],l:jade[3],m:jade[2],t:star[2]}))
 
 item('pocket_astrolabe','A brass astrolabe on a suspension ring. Hold it up to find true north and the hour of the vault.',{
- kind:'trinket',category:'equipment',stack:1,hand:true,grip:[0,15,0],span:19,center:-8.2,yaw:.4,
+ ink:gold[0],kind:'trinket',category:'equipment',stack:1,hand:true,grip:[0,15,0],span:19,center:-8.2,yaw:.4,
  hold:{first:[[-4,2,-3],[0,-35,0]],third:[[0,-1,1],[0,0,0]]},
  shape:'a brass astrolabe with a navy tympan, an open rete with a jade star pointer, an alidade on the back and a suspension ring',
  pose:'hung from its suspension ring below the fist, face forward'
 },box=>{
  const c=6
- octagon(box,'rim',0,c,4,[4,2,2],22.5)
- box('plate',0,c,.2,7,7,1)
+ disc(box,'astroface',0,c)
  // The rete: one pointer bar with a jade star at its tip, pinned at the hub.
- box('rete',0,c,-.6,1,6,1,{roll:-35})
- box('point',1.75,c+2.5,-1.1,1,1,1,{roll:45})
- box('hub',0,c,-.7,2,2,1,{roll:45})
- box('gem',0,c,-1.4,1,1,1,{roll:45})
- box('alidade',0,c,1.1,1,8,1,{roll:-20})
+ box('rete',0,c,-1.5,1,6,1,{roll:-35})
+ box('point',1.75,c+2.5,-1.9,1,1,1,{roll:45})
+ box('hub',0,c,-1.7,2,2,1,{roll:45})
+ box('gem',0,c,-2.5,1,1,1,{roll:45})
+ box('alidade',0,c,1.5,1,8,1,{roll:-20})
  // The throne and an open suspension ring.
  box('brass',0,c+5.6,0,4,2,2)
  box('brass',0,c+9,0,2,1,1)
@@ -340,7 +345,8 @@ item('pocket_astrolabe','A brass astrolabe on a suspension ring. Hold it up to f
  return (x*5+y)%7===0?robe[3]:robe[2]
 })
 
-export function icon({draw}){
+// The closed outline is a dark tone of the item's own hue, not a shared ink.
+export function icon({draw,ink:line=outline}){
  const im=new PNG({width:16,height:16}),fill=[]
  for(let y=0;y<16;y++)for(let x=0;x<16;x++)fill.push(draw(x,y))
  const at=(x,y)=>x>=0&&y>=0&&x<16&&y<16?fill[y*16+x]:null
@@ -348,7 +354,7 @@ export function icon({draw}){
   const hex=at(x,y)
   if(!hex)continue
   const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>!at(x+a,y+b))
-  im.data.writeUInt32BE(parseInt((edge?outline:hex)+'ff',16),4*(y*16+x))
+  im.data.writeUInt32BE(parseInt((edge||hex===outline?line:hex)+'ff',16),4*(y*16+x))
  }
  return im
 }

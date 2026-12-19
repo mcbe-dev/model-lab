@@ -148,7 +148,7 @@ for(const p of blocks){
   description:{identifier:'modelling:'+id,menu_category:{category}},
   components:{
    'minecraft:geometry':'geometry.modelling.'+id,
-   'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:'opaque'}},
+   'minecraft:material_instances':{'*':{texture:'modelling_'+id,render_method:p.render??'opaque'}},
    'minecraft:light_emission':light,'minecraft:light_dampening':solid.size.every(n=>n===16)?15:0,
    'minecraft:selection_box':pick??solid,'minecraft:collision_box':solid,
    'minecraft:destructible_by_mining':{seconds_to_destroy:1.5}

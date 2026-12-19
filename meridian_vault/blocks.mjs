@@ -49,7 +49,7 @@ block('gear_tile',{story:'Slate tile with a brass escapement wheel set into its 
 {
  const box=block('blue_fire_brazier',{
   story:'A brass bowl that holds the cold blue fire of the reading rooms. It gives light without heat, so the charts never scorch.',
-  category:'items',light:14,solid:{origin:[-6,0,-6],size:[12,10,12]},pick:{origin:[-6,0,-6],size:[12,16,12]}
+  category:'items',light:14,render:'alpha_test',solid:{origin:[-6,0,-6],size:[12,10,12]},pick:{origin:[-6,0,-6],size:[12,16,12]}
  })
  box('plinth',0,.5,0,12,1,12)
  for(const x of sides)for(const z of sides)box('bronze',x*4,3.5,z*4,2,5,2)
@@ -57,20 +57,21 @@ block('gear_tile',{story:'Slate tile with a brass escapement wheel set into its 
  box('bowl',0,8,0,12,2,12)
  box('bowl',0,9.5,0,10,1,10)
  box('coal',0,10.2,0,9,1,9)
- box('flame',0,11.5,0,6,3,6,{yaw:45})
- box('flame',0,13.5,0,4,3,4)
- box('flame',.5,15,-.5,2,2,2,{yaw:45})
- for(const [x,z,h] of [[-2.4,1.4,3],[2.4,1.6,2],[-1.2,-2.6,2],[2.2,-2,3]])box('flame',x,12+h/2,z,2,h,2)
+ // Blue fire is two pairs of crossed planes with jagged alpha tips, so it
+ // reads as flame from every side instead of a stack of glowing boxes.
+ for(const yaw of [45,-45])box('flame:'+(yaw>0?0:1),0,13,0,10,6,0,{yaw})
+ for(const yaw of [0,90])box('flame:2',0,13,0,6,6,0,{yaw})
 }
 {
  const box=block('meridian_column',{
   story:'One drum of the meridian colonnade. Brass collars clamp the fluted marble, so the drums stack into columns of any height.',
   solid:{origin:[-7,0,-7],size:[14,16,14]}
  })
+ // The shaft runs the full height so stacked drums join on the same profile.
+ // A heavy base band and a thin collar clamp every joint in pairs.
+ box('flute',0,8,0,12,16,12)
  box('band',0,1,0,14,2,14)
- box('flute',0,8,0,10,12,10)
- box('band',0,15,0,14,2,14)
- for(const y of [4,12])box('collar',0,y,0,11,1,11)
+ box('collar',0,14.5,0,13,1,13)
 }
 
 // Hashes wrap at 16 so full-cube faces tile across neighbours.
@@ -88,53 +89,84 @@ export function metal(r,base,f){
  if((x===0||x===W-1)&&side>3)t=base-1
  return pick(r,t)
 }
+const wheel=[
+ '....##....',
+ '.#.####.#.',
+ '..######..',
+ '.##oooo##.',
+ '###ohho###',
+ '###ohho###',
+ '.##oooo##.',
+ '..######..',
+ '.#.####.#.',
+ '....##....']
 export const styles={
  marble(f){
-  const {x,y,side}=f,course=y>>3,shift=(x+(course&1)*8)&15,stone=(course&1)*2+(((x+(course&1)*8)>>4)&1)
-  if((y&7)===7||shift===15)return ivory[1]
-  const row=y&7,seed=side*5+stone
-  // A carved four-point star sits in every third stone.
-  const cx=shift-7,cy=row-3,engraved=hash(stone,course,side)<.4
-  if(engraved&&(Math.abs(cx)+Math.abs(cy)<=2&&(cx===0||cy===0)))return cx===0&&cy===0?ivory[2]:Math.abs(cy)===2||cx===-2||cy===-1&&cx===0?ivory[1]:ivory[2]
-  if(engraved&&(cx===1&&cy===1||cx===3&&cy===0||cx===0&&cy===3))return ivory[5]
-  const vein=((x+2*y+((y>>2)&1)*3+side*5)&15)
-  let t=3+(hash(stone,seed,1)<.5?0:1)
-  if(row===0||shift===0)t+=1
-  if(row===6)t-=1
-  if(vein===0||vein===1&&hash(x,y,seed)<.5)t=2
-  else if(hash(x>>1,y,seed+11)<.05)t-=1
-  return pick(ivory,t)
+  // Ashlar in two eight-row courses. Stones are 16 long and staggered by 8,
+  // so the joints wrap around corners and tile across neighbours.
+  const {x,y,side}=f,course=y>>3,row=y&7,run=x+(course&1)*8,u=run&15
+  const stone=side*4+course*2+((run>>4)&1),seed=stone*7
+  if(row===7||u===15)return ivory[1]
+  const b=hash(stone,course,side+40)<.4?4:3
+  // Chipped arrises at a few corners, a crack from the upper edge in some stones.
+  const corner=(row===0||row===6)&&(u===0||u===14)
+  if(corner&&hash(u,row,seed+1)<.45)return ivory[2]
+  const c0=3+Math.floor(hash(stone,1,side+50)*9)
+  if(hash(stone,2,side+51)<.22&&(row===1&&u===c0||row===2&&u===c0+1||row===3&&u===c0+1))return ivory[2]
+  // A small carved star in about one stone in five: the custodians' course mark.
+  if(hash(stone,3,side+52)<.2){
+   const cx=u-7,cy=row-3
+   if(Math.abs(cx)+Math.abs(cy)===1||cx===0&&cy===0)return ivory[2]
+   if(cx===1&&cy===1)return ivory[5]
+  }
+  if(row===0)return pick(ivory,b+1)
+  if(row===6||u===14)return pick(ivory,b-1)
+  // Broad low-contrast patches, three to four texels across.
+  return hash((u>>2)+stone*3,(row/3|0)+course*3,side+60)<.3?pick(ivory,b===3?4:3):pick(ivory,b)
  },
  gear(f){
-  const {x,y,side}=f
-  if(x===0||y===0)return hash(x,y,side)<.2?bronze[3]:bronze[2]
-  if(x===1||y===1)return robe[1]
-  const dx=x-8.5,dy=y-8.5,r=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
-  const reach=4.4+(Math.cos(8*a+Math.PI/8)>0?1.7:0)
-  if(r<=reach){
-   if(r<1.5)return dx+dy<0?jade[4]:jade[2]
-   if(r<2.3)return bronze[1]
-   let t=dx+dy<-1?4:dx+dy>2?2:3
-   if(r<3.1)t=dx+dy<0?3:2
-   if(r>reach-.9)t=dx+dy<-1?5:t-1
-   return pick(gold,t)
+  // Slate tile: light brass outer frame, dark inner line, quiet field.
+  const {x,y,side}=f,edge=Math.min(x,y,15-x,15-y)
+  if(edge===0)return x===15||y===15?bronze[2]:bronze[4]
+  if(edge===1)return robe[0]
+  const slate=(x,y)=>hash(x>>2,y>>2,side+20)<.25?robe[3]:hash(x>>1,y,side+21)<.06?robe[1]:robe[2]
+  if(side<4){
+   // Sides: plain slate held by four brass rivets with their drop shadows.
+   const rx=x===3||x===12,ry=y===3||y===12
+   if(rx&&ry)return gold[4]
+   if((x===4||x===13)&&(y===4||y===13))return robe[0]
+   return slate(x,y)
   }
-  if(r<=reach+.9)return robe[1]
-  return pick(robe,2+(hash(x,y,side+20)<.3?1:0)+(hash(x>>1,y>>1,side)<.15?-1:0))
+  // Top and bottom carry a ten-texel escapement wheel, clear of the frame by
+  // a texel, lit from the upper left with a one-texel shadow to the lower right.
+  const at=(x,y)=>x<3||y<3||x>12||y>12?'.':wheel[y-3][x-3]
+  const c=at(x,y)
+  if(c==='.')return at(x-1,y-1)==='#'?robe[0]:slate(x,y)
+  if(c==='h')return x===7&&y===7?jade[4]:jade[3]
+  if(c==='o')return bronze[1]
+  if(at(x,y-1)==='.'||at(x-1,y)==='.')return x+y<12?gold[5]:gold[4]
+  if(at(x,y+1)==='.'||at(x+1,y)==='.')return gold[2]
+  return gold[3]
  },
  wood(f){
-  const {x,y,W,H,side}=f
-  if(W<=2)return y%5===side%5?bronze[1]:x?bronze[2]:bronze[3]
-  if(side>3)return metal(bronze,2,{...f,side:side+2})
-  if(x===0||x===W-1)return bronze[1]
-  if(y===0||y===H-1)return bronze[3]
-  return pick(bronze,(hash(x,0,side)<.3?1:2)+(hash(x,y>>2,side+4)<.06?-1:0))
+  // Walnut planks four rows deep: a light upper edge, a dark seam, long grain
+  // clusters and a few 1x2 nicks. Rows continue around every corner.
+  const {x,y,side}=f
+  if(side>3)return x===0?bronze[4]:hash(x,y>>2,side+4)<.3?bronze[2]:bronze[3]
+  const r=y&3,plank=y>>2,narrow=f.W<=2
+  if(r===0)return narrow?bronze[3]:bronze[4]
+  if(r===3)return narrow?bronze[2]:bronze[1]
+  if(r===1&&hash(x>>1,plank,side+6)<.06)return bronze[1]
+  const b=hash(plank,side,8)<.5?3:2
+  return hash(x>>3,y,side+9)<.3?pick(bronze,b===3?2:3):pick(bronze,b)
  },
  board(f){
-  const {x,y,W,side}=f
-  if(side===1)return y===0?gold[3]:x%5===2?bronze[2]:bronze[3]
-  if(side===4)return x%4===0?bronze[2]:pick(bronze,3+(hash(x,y,9)<.15?-1:0))
-  return metal(bronze,2,f)
+  const {x,y,side}=f
+  // A brass nosing on the front edge and a contact shadow underneath.
+  if(side===1)return y===0?gold[4]:gold[2]
+  if(side===5)return hash(x>>2,y>>2,12)<.3?bronze[2]:bronze[1]
+  if(side===4)return (x&3)===3?bronze[2]:y===0?bronze[4]:hash(x>>2,y>>3,9)<.3?bronze[2]:bronze[3]
+  return styles.wood(f)
  },
  backing(f){
   const {x,y,W,H,side}=f
@@ -151,8 +183,8 @@ export const styles={
   const {x,y,W,H,side}=f
   if(W===3&&H===3&&(side===1||side===3)){
    // Dark corners round off the end and a dark core shows the roll.
-   if(x!==1&&y!==1)return x+y<2?wax[3]:wax[2]
-   return x===1&&y===1?bronze[3]:x+y<2?wax[5]:wax[4]
+   if(x!==1&&y!==1)return wax[2]
+   return x===1&&y===1?wax[1]:x+y<2?wax[5]:wax[4]
   }
   const along=side>3?y:x,length=side>3?H:W
   if(Math.abs(along-Math.floor(length/2))<1)return tie?seal:teal[3]
@@ -186,17 +218,19 @@ export const styles={
  },
  coal(f){
   const {x,y,side}=f
-  if(side===4&&hash(x,y,5)<.35)return hash(x,y,6)<.5?jade[2]:teal[4]
+  if(side===4&&hash(x,y,5)<.14)return hash(x,y,6)<.5?jade[2]:teal[4]
   return pick(ink,1+(hash(x,y,side)<.4?1:0))
  },
- flame(f){
-  const {x,y,W,H,side}=f
-  if(side===5)return (x+y)%3?jade[2]:teal[5]
-  const edge=Math.min(x,W-1-x)
-  if(side===4)return edge===0?jade[3]:star[1]
-  let t=(H-1-y)/(H-1||1)*2+edge*.8
-  if(hash(x,y,W+side)<.2)t-=1
-  return t>2.5?star[2]:t>1.5?jade[4]:t>.6?jade[3]:teal[5]
+ flame(f,shape){
+  // Planes only show their front and back. Columns end in jagged tips over a
+  // pale core, and the second pair is mirrored so the tips never line up.
+  const {x,y,W,H}=f
+  const tips=[[1,3,5,4,6,5,6,4,3,1],[2,3,5,6,4,6,5,4,2,1],[2,4,5,5,3,1]][shape]
+  const c=shape===1?W-1-x:x,top=tips[c],b=H-1-y
+  if(b>=top)return null
+  if(b===top-1)return teal[4]
+  if(b<=1&&c>0&&c<W-1)return shape===2?jade[5]:star[1]
+  return b===top-2?jade[3]:jade[4]
  },
  band(f){
   const {x,y,W,H,side}=f
@@ -206,17 +240,28 @@ export const styles={
   return metal(gold,3,f)
  },
  collar(f){
-  const {x,side}=f
-  if(side<4&&x%5===2)return teal[4]
+  const {x,W,side}=f
+  // One teal stud at the middle of each face.
+  if(side<4&&x===(W-1)/2)return teal[4]
+  if(side<4&&Math.abs(x-(W-1)/2)===1)return gold[2]
   return metal(gold,3,f)
  },
  flute(f){
-  const {x,y,W,side}=f
-  if(side>3)return pick(ivory,3+(hash(x,y,side)<.3?1:0))
+  const {x,y,W,H,side}=f
+  if(side>3){
+   // A brass dowel in the bed joint so the drums lock when stacked.
+   const cx=x-(W-1)/2,cy=y-(H-1)/2
+   if(Math.abs(cx)<1&&Math.abs(cy)<1)return cx+cy<0?gold[4]:gold[2]
+   if(Math.abs(cx)<2&&Math.abs(cy)<2)return ivory[2]
+   if(x===0||y===0||x===W-1||y===H-1)return (x+y)%3===1?ivory[2]:ivory[4]
+   return hash(x>>2,y>>2,side)<.3?ivory[4]:ivory[3]
+  }
+  // Three-texel flutes: lit arris, dark groove, mid return.
   const k=x%3
-  let t=k===0?2:k===1?4:3
-  if(x===0||x===W-1)t-=1
-  if(((x*2+y+side*3)%11)===0)t-=1
+  let t=k===0?4:k===1?2:3
+  // Contact shadow under the collar and above the base band.
+  if(y===2||y===13)t-=1
+  if(k!==1&&hash(x,y>>2,side+30)<.08)t-=1
   return pick(ivory,t)
  }
 }
@@ -260,6 +305,8 @@ export function paintBlock({bones}){
   faces.forEach(([left,top,W,H],side)=>{
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const hex=color(paint,{side,x,y,W,H})
+    // null leaves a texel clear for alpha-tested planes.
+    if(hex===null)continue
     if(!hex)throw Error('No color for '+[paint,side,x,y,W,H])
     image.data.writeUInt32BE(parseInt(hex+'ff',16),4*((v+top+y)*width+u+left+x))
    }

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ration Wolverine BP",
+    "description": "Aurora Caravan: Ration Wolverine",
+    "uuid": "ae7675fc-9e98-4dd8-8ec6-b958a40b6dee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "08a9b05f-d410-47d1-81fb-8f28d6e470f1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b3e7bcf-7851-4bad-80e3-ac9045eb44ae",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

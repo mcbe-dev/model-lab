@@ -1,6 +1,6 @@
 # Aurora Caravan art and animation guide
 
-Use this guide for new members of the caravan. The [gallery](README.md) shows the twenty creatures, thirteen blocks and five items that set the style.
+Use this guide for new members of the caravan. The [gallery](README.md) shows the thirty creatures, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 

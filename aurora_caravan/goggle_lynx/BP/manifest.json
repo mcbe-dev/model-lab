@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Goggle Lynx BP",
+    "description": "Aurora Caravan: Goggle Lynx",
+    "uuid": "ab887837-6549-4346-8e21-8fac3e038652",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "83df6198-16b0-43c1-856b-65f3c324bb30",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3bec5939-3d8c-4437-8ab0-ccd887a3105f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

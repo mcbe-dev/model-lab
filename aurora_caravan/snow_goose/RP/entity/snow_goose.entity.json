@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:snow_goose",
+      "geometry": {
+        "default": "geometry.modelling.snow_goose"
+      },
+      "textures": {
+        "default": "textures/entity/snow_goose",
+        "dim1": "textures/entity/snow_goose_dim1",
+        "dim2": "textures/entity/snow_goose_dim2",
+        "dim3": "textures/entity/snow_goose_dim3",
+        "dim4": "textures/entity/snow_goose_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.snow_goose.idle",
+        "walk": "animation.modelling.snow_goose.walk",
+        "honk": "animation.modelling.snow_goose.honk",
+        "hit": "animation.modelling.snow_goose.hit",
+        "death": "animation.modelling.snow_goose.death",
+        "state": "controller.animation.modelling.snow_goose"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.snow_goose"
+      ],
+      "spawn_egg": {
+        "base_color": "#faf4ea",
+        "overlay_color": "#d4748a"
+      }
+    }
+  }
+}

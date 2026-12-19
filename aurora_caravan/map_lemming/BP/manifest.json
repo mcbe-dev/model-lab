@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Map Lemming BP",
+    "description": "Aurora Caravan: Map Lemming",
+    "uuid": "aa64a266-66f9-472f-8945-63ba0ad0334e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "85b12c33-d949-436b-8316-cef4b6fa84e4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "66dd6641-d471-40b8-8f4f-fbb1e1e8e723",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

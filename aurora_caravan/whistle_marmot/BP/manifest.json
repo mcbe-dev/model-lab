@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Whistle Marmot BP",
+    "description": "Aurora Caravan: Whistle Marmot",
+    "uuid": "7cfc41da-f0bd-49cc-8d41-c1a31aacaa86",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "73bf30df-8b7a-4912-8d1c-f88b553d1bf5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a76f1a7f-c7da-4f95-8260-332b464f09a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

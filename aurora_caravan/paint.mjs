@@ -128,6 +128,64 @@ const styles = {
   return tone('walrus', 3 + (n > .72 ? 1 : n < .22 ? -1 : 0) - (side === 5 ? 2 : 0) - (side < 4 && y === f.H - 1 && f.H > 2 ? 1 : 0))
  },
  walhide: solid('walrus', 2),
+ tan: strands('ruff', 2, 9),
+ tanear(f) {
+  const {x, y, W, H, side} = f
+  if (side < 5 && y < 2 + (x + side) % 2) return tone('ruff', 1 + (y === 0 ? 0 : 1))
+  if (side === 1 && W > 2 && x > 0 && x < W - 1 && y > 2 && y < H - 1) return tone('blush', y < H / 2 ? 2 : 1)
+  return styles.tan(f)
+ },
+ wolfear(f) {
+  const {x, y, W, H, side} = f
+  if (side === 1 && W > 2 && x > 0 && x < W - 1 && y > 1) return tone('fur', 5 - (y === H - 1 ? 1 : 0))
+  return tone('pelt', 1 + (y === 0 ? 1 : 0) + (cluster(f, 3) > .6 ? 1 : 0))
+ },
+ // Buff fur with clustered dark spots, kept off the belly.
+ lynx(f) {
+  const n = cluster(f, 12)
+  if (f.side !== 5 && n > .84 && noise(f.x, f.y, 3) > .3) return tone('deer', 1 + (f.side === 4 ? 1 : 0))
+  return strands('deer', 4, 12)(f)
+ },
+ lynxear(f) {
+  if (f.y < 2 || f.side === 4) return tone('black', 2 + (f.y === 0 ? 1 : 0))
+  if (f.side === 1 && f.x > 0 && f.x < f.W - 1) return tone('fur', 5)
+  return styles.lynx(f)
+ },
+ brown: f => f.side === 5 ? tone('deer', cluster(f, 14) > .5 ? 1 : 0) : strands('deer', 1, 14)(f),
+ // Dark coat with the pale side band that runs from shoulder to rump.
+ wolverine(f) {
+  const {x, y, H, side} = f
+  const band = (side === 0 || side === 2) && H > 5 && Math.abs(y - H * .45 - (noise(Math.floor(x / 2), side, 5) - .5) * 1.6) < 1
+  if (band) return tone('ruff', 1 + (cluster(f, 4) > .6 ? 1 : 0))
+  return styles.brown(f)
+ },
+ lemming(f) {
+  if (f.side === 4 || f.side < 4 && f.y + noise(f.x, f.side, 2) * 1.5 < f.H * .35) return strands('deer', 2, 21)(f)
+  return strands('ruff', 2, 22)(f)
+ },
+ marmot(f) {
+  if (f.side === 4 && cluster(f, 6) > .7) return tone('fur', 3)
+  return strands('deer', 3, 17)(f)
+ },
+ // Puffin bill: a grey base, a pale ridge and an orange tip, banded along its length.
+ puffbill(f) {
+  const {x, y, W, side} = f
+  if (side === 0 || side === 2) {
+   const along = side === 2 ? x : W - 1 - x
+   if (along === 0) return tone('black', 3 + (y % 2))
+   if (along === 1) return tone('lamp', 1 + (y === 0 ? 1 : 0))
+   return tone('cloth', 4 + (y === 0 ? 1 : 0) - (y > 2 ? 1 : 0))
+  }
+  if (side === 1) return tone('cloth', 4 + (y === 0 ? 1 : 0) - (y > 2 ? 1 : 0))
+  return tone('cloth', 3 + runs(f))
+ },
+ tin(f, part) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (part === 'lid') return tone('brass', side === 4 ? 3 + ((x + y) % 5 === 0 ? 1 : 0) : 2 + runs(f))
+  if (side < 4 && W > 4 && H > 2 && edge > 0 && snowflake(W, H, 1)(x, y)) return tone('fur', 6)
+  if (side < 4 && W > 4 && edge > 0) return tone('cloth', 2 + (cluster(f) > .6 ? 1 : 0))
+  return styles.brass(f)
+ },
  tooth: solid('fur', 5),
  antler: solid('antler', 3),
  ruff: f => tone('ruff', 3 + (cluster(f, 1) > .6 ? 1 : 0) - (f.side < 4 && f.y === f.H - 1 ? 2 : 0) - (f.side === 5 ? 2 : 0) - (noise(f.x, f.y, 4) > .84 ? 1 : 0)),

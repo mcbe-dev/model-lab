@@ -1,6 +1,6 @@
 # Aurora Caravan
 
-![Twenty polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Thirty polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -24,6 +24,16 @@
 | [Lamp Ermine](lamp_ermine/) | ![Lamp Ermine](lamp_ermine/previews/lamp_ermine-3d.png) | ![Lamp Ermine full animation](lamp_ermine/previews/lamp_ermine-all.gif) |
 | [Signal Tern](signal_tern/) | ![Signal Tern](signal_tern/previews/signal_tern-3d.png) | ![Signal Tern full animation](signal_tern/previews/signal_tern-all.gif) |
 | [Sledge Strider](sledge_strider/) | ![Sledge Strider](sledge_strider/previews/sledge_strider-3d.png) | ![Sledge Strider full animation](sledge_strider/previews/sledge_strider-all.gif) |
+| [Cairn Malamute](cairn_malamute/) | ![Cairn Malamute](cairn_malamute/previews/cairn_malamute-3d.png) | ![Cairn Malamute full animation](cairn_malamute/previews/cairn_malamute-all.gif) |
+| [Parka Corgi](parka_corgi/) | ![Parka Corgi](parka_corgi/previews/parka_corgi-3d.png) | ![Parka Corgi full animation](parka_corgi/previews/parka_corgi-all.gif) |
+| [Tundra Wolf](tundra_wolf/) | ![Tundra Wolf](tundra_wolf/previews/tundra_wolf-3d.png) | ![Tundra Wolf full animation](tundra_wolf/previews/tundra_wolf-all.gif) |
+| [Goggle Lynx](goggle_lynx/) | ![Goggle Lynx](goggle_lynx/previews/goggle_lynx-3d.png) | ![Goggle Lynx full animation](goggle_lynx/previews/goggle_lynx-all.gif) |
+| [Ration Wolverine](ration_wolverine/) | ![Ration Wolverine](ration_wolverine/previews/ration_wolverine-3d.png) | ![Ration Wolverine full animation](ration_wolverine/previews/ration_wolverine-all.gif) |
+| [Map Lemming](map_lemming/) | ![Map Lemming](map_lemming/previews/map_lemming-3d.png) | ![Map Lemming full animation](map_lemming/previews/map_lemming-all.gif) |
+| [Beacon Puffin](beacon_puffin/) | ![Beacon Puffin](beacon_puffin/previews/beacon_puffin-3d.png) | ![Beacon Puffin full animation](beacon_puffin/previews/beacon_puffin-all.gif) |
+| [Snow Goose](snow_goose/) | ![Snow Goose](snow_goose/previews/snow_goose-3d.png) | ![Snow Goose full animation](snow_goose/previews/snow_goose-all.gif) |
+| [Lantern Beluga](lantern_beluga/) | ![Lantern Beluga](lantern_beluga/previews/lantern_beluga-3d.png) | ![Lantern Beluga full animation](lantern_beluga/previews/lantern_beluga-all.gif) |
+| [Whistle Marmot](whistle_marmot/) | ![Whistle Marmot](whistle_marmot/previews/whistle_marmot-3d.png) | ![Whistle Marmot full animation](whistle_marmot/previews/whistle_marmot-all.gif) |
 | [Supply Crate](supply_crate/) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) |
 | [Crystal Crate](crystal_crate/) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) |
 | [Camp Post](camp_post/) | ![Camp Post](camp_post/previews/camp_post-3d.png) | ![Camp Post](camp_post/previews/camp_post-3d.png) |
@@ -43,13 +53,15 @@
 | [Glacier Compass](glacier_compass/) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) |
 | [Ice Axe](ice_axe/) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) |
 
-[Download all thirty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all forty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
 On the ground a penguin cuts the steps and a husky counts the party. A calf carries the mail. A seal in a knitted scarf waits for them at the breathing hole. A hare runs ahead with the trail markers, and a narwhal swims through the aurora overhead with the spare bedrolls.
 
 The second wave joined on the long crossing. A samoyed in orange booties leads the sled team and a reindeer rings the bells on the last mile. A musk ox breaks the wind at the back, a walrus brews tea on its kettle, and a polar cub follows for the cocoa. A fox listens for mouse tunnels, an ermine checks the snow tunnels with a tiny lantern, and a ptarmigan walks the mail between them. A tern carries the messages overhead, and a brass walker on skis hauls the heavy crates.
+
+The third wave met the caravan at the edge of the ice. A malamute builds a cairn at every turn and a grey wolf keeps the night watch. A corgi in a parka herds the stragglers, a lynx in snow goggles watches the ridges, and a wolverine guards the biscuit tin it stole. A lemming reads the old map, a marmot whistles when snow is coming, and a goose takes the roll call. A puffin bows the caravan across the ice with its lamp, and a beluga sings overhead with a lantern on a rod.
 
 ## Playing in Bedrock
 
@@ -76,6 +88,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:lamp_ermine ~ ~ ~
 /summon modelling:signal_tern ~ ~ ~
 /summon modelling:sledge_strider ~ ~ ~
+/summon modelling:cairn_malamute ~ ~ ~
+/summon modelling:parka_corgi ~ ~ ~
+/summon modelling:tundra_wolf ~ ~ ~
+/summon modelling:goggle_lynx ~ ~ ~
+/summon modelling:ration_wolverine ~ ~ ~
+/summon modelling:map_lemming ~ ~ ~
+/summon modelling:beacon_puffin ~ ~ ~
+/summon modelling:snow_goose ~ ~ ~
+/summon modelling:lantern_beluga ~ ~ ~
+/summon modelling:whistle_marmot ~ ~ ~
 /give @s modelling:supply_crate
 /give @s modelling:crystal_crate
 /give @s modelling:camp_post
@@ -96,7 +118,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:ice_axe
 ```
 
-All twenty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All thirty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 ```text
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:stomp

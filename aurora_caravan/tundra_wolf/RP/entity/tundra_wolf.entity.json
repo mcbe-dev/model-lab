@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tundra_wolf",
+      "geometry": {
+        "default": "geometry.modelling.tundra_wolf"
+      },
+      "textures": {
+        "default": "textures/entity/tundra_wolf",
+        "dim1": "textures/entity/tundra_wolf_dim1",
+        "dim2": "textures/entity/tundra_wolf_dim2",
+        "dim3": "textures/entity/tundra_wolf_dim3",
+        "dim4": "textures/entity/tundra_wolf_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tundra_wolf.idle",
+        "walk": "animation.modelling.tundra_wolf.walk",
+        "howl": "animation.modelling.tundra_wolf.howl",
+        "hit": "animation.modelling.tundra_wolf.hit",
+        "death": "animation.modelling.tundra_wolf.death",
+        "state": "controller.animation.modelling.tundra_wolf"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tundra_wolf"
+      ],
+      "spawn_egg": {
+        "base_color": "#4e5260",
+        "overlay_color": "#d65c14"
+      }
+    }
+  }
+}

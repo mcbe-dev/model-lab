@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Goose BP",
+    "description": "Aurora Caravan: Snow Goose",
+    "uuid": "4d467bed-2e37-4c86-8c63-3b7765a60a6a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "026c673c-6c3a-40ed-88fa-49ffc8ab0e29",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6163192f-8d79-426f-86b2-2875a0460a2c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

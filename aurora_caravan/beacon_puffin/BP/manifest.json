@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Puffin BP",
+    "description": "Aurora Caravan: Beacon Puffin",
+    "uuid": "502cf996-674e-485c-86f9-3ec61edf2310",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a6c05c7f-36c8-48f2-85a1-41da50231708",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5f5519d5-0944-433c-833f-09152df3b0b6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

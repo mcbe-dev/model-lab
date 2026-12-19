@@ -40,7 +40,12 @@ export function renderScene(models) {
   ['bell_reindeer', 172, 0, 36, -.8, .6, 20, 10], ['sledge_strider', 168, 0, -40, -.6, .4, 18, 10],
   ['frost_fox', -126, 0, -94, .5, .7, 12, 6], ['polar_cub', -72, 0, -96, .2, .5, 14, 8],
   ['trail_ptarmigan', -28, 0, -100, .4, .3, 8, 5], ['lamp_ermine', 52, 0, -98, -.5, .6, 12, 5],
-  ['sled_samoyed', 120, 0, -94, -.4, .5, 16, 8]
+  ['sled_samoyed', 120, 0, -94, -.4, .5, 16, 8],
+  ['cairn_malamute', -62, 0, 66, .6, .4, 20, 9], ['tundra_wolf', 104, 0, 66, -.7, .6, 18, 8],
+  ['goggle_lynx', -150, 0, 66, .5, .3, 16, 7], ['whistle_marmot', 150, 0, 70, -.4, .5, 12, 6],
+  ['parka_corgi', -52, 0, -26, .4, .3, 12, 6], ['ration_wolverine', 72, 0, -24, -.5, .5, 12, 6],
+  ['map_lemming', -10, 0, -34, .3, .4, 6, 3], ['beacon_puffin', -84, 0, -70, .2, .6, 6, 4],
+  ['snow_goose', 82, 0, -70, -.3, .4, 8, 5]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const [x, z] of [[-138, 4], [-98, 24], [112, 24], [138, 4]]) {
@@ -61,6 +66,7 @@ export function renderScene(models) {
  put('balloon_scout', 122, 64, 20, .16, .5)
  put('drift_narwhal', -8, 106, 10, -1.2, .7)
  put('signal_tern', 70, 118, 6, -.5, .3)
+ put('lantern_beluga', 34, 136, 50, -1.4, .4)
  view.halo(4.2, .45)
  return view.finish()
 }

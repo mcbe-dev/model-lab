@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:whistle_marmot",
+      "geometry": {
+        "default": "geometry.modelling.whistle_marmot"
+      },
+      "textures": {
+        "default": "textures/entity/whistle_marmot",
+        "dim1": "textures/entity/whistle_marmot_dim1",
+        "dim2": "textures/entity/whistle_marmot_dim2",
+        "dim3": "textures/entity/whistle_marmot_dim3",
+        "dim4": "textures/entity/whistle_marmot_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.whistle_marmot.idle",
+        "walk": "animation.modelling.whistle_marmot.walk",
+        "whistle": "animation.modelling.whistle_marmot.whistle",
+        "hit": "animation.modelling.whistle_marmot.hit",
+        "death": "animation.modelling.whistle_marmot.death",
+        "state": "controller.animation.modelling.whistle_marmot"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.whistle_marmot"
+      ],
+      "spawn_egg": {
+        "base_color": "#88735f",
+        "overlay_color": "#e2d5c6"
+      }
+    }
+  }
+}

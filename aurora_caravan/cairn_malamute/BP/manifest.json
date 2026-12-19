@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cairn Malamute BP",
+    "description": "Aurora Caravan: Cairn Malamute",
+    "uuid": "6f288a1f-5c57-48bc-8f6a-4135bde57a80",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9443032b-b170-499c-8034-14fde354b2c5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f8c93266-606d-4c36-8d17-6d92a9ab5507",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

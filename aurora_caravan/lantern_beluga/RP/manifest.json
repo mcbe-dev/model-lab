@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Beluga RP",
+    "description": "Aurora Caravan: Lantern Beluga",
+    "uuid": "398c3188-dfd8-4460-89ab-e3113cf6087b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e71a3a00-4a58-4dd1-866b-2b4382d1ea93",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

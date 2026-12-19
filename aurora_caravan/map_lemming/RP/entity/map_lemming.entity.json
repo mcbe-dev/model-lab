@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:map_lemming",
+      "geometry": {
+        "default": "geometry.modelling.map_lemming"
+      },
+      "textures": {
+        "default": "textures/entity/map_lemming",
+        "dim1": "textures/entity/map_lemming_dim1",
+        "dim2": "textures/entity/map_lemming_dim2",
+        "dim3": "textures/entity/map_lemming_dim3",
+        "dim4": "textures/entity/map_lemming_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.map_lemming.idle",
+        "scurry": "animation.modelling.map_lemming.scurry",
+        "read": "animation.modelling.map_lemming.read",
+        "hit": "animation.modelling.map_lemming.hit",
+        "death": "animation.modelling.map_lemming.death",
+        "state": "controller.animation.modelling.map_lemming"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.map_lemming"
+      ],
+      "spawn_egg": {
+        "base_color": "#88735f",
+        "overlay_color": "#cfa054"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Parka Corgi RP",
+    "description": "Aurora Caravan: Parka Corgi",
+    "uuid": "dd06d08c-3bb6-4c7b-8a71-e35368785a16",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "bcaa8d13-ad9b-4a12-8d4f-36de3b6995e3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

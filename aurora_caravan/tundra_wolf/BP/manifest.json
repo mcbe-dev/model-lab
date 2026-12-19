@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tundra Wolf BP",
+    "description": "Aurora Caravan: Tundra Wolf",
+    "uuid": "fb36b4c2-2dff-497c-8bf1-2dfa0ffaec25",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "003e67d5-2a2e-4c79-8575-9033a7467d90",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ef6beab5-9d94-4deb-8f5c-5d3a69beb070",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

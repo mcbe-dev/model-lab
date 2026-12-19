@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:parka_corgi",
+      "geometry": {
+        "default": "geometry.modelling.parka_corgi"
+      },
+      "textures": {
+        "default": "textures/entity/parka_corgi",
+        "dim1": "textures/entity/parka_corgi_dim1",
+        "dim2": "textures/entity/parka_corgi_dim2",
+        "dim3": "textures/entity/parka_corgi_dim3",
+        "dim4": "textures/entity/parka_corgi_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.parka_corgi.idle",
+        "walk": "animation.modelling.parka_corgi.walk",
+        "wiggle": "animation.modelling.parka_corgi.wiggle",
+        "hit": "animation.modelling.parka_corgi.hit",
+        "death": "animation.modelling.parka_corgi.death",
+        "state": "controller.animation.modelling.parka_corgi"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.parka_corgi"
+      ],
+      "spawn_egg": {
+        "base_color": "#cfa054",
+        "overlay_color": "#ea7420"
+      }
+    }
+  }
+}

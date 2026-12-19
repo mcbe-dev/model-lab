@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cairn_malamute",
+      "geometry": {
+        "default": "geometry.modelling.cairn_malamute"
+      },
+      "textures": {
+        "default": "textures/entity/cairn_malamute",
+        "dim1": "textures/entity/cairn_malamute_dim1",
+        "dim2": "textures/entity/cairn_malamute_dim2",
+        "dim3": "textures/entity/cairn_malamute_dim3",
+        "dim4": "textures/entity/cairn_malamute_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cairn_malamute.idle",
+        "walk": "animation.modelling.cairn_malamute.walk",
+        "dig": "animation.modelling.cairn_malamute.dig",
+        "hit": "animation.modelling.cairn_malamute.hit",
+        "death": "animation.modelling.cairn_malamute.death",
+        "state": "controller.animation.modelling.cairn_malamute"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cairn_malamute"
+      ],
+      "spawn_egg": {
+        "base_color": "#3b3e4b",
+        "overlay_color": "#bcd8de"
+      }
+    }
+  }
+}

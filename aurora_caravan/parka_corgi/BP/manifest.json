@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Parka Corgi BP",
+    "description": "Aurora Caravan: Parka Corgi",
+    "uuid": "0324586c-8661-43ee-8391-40998b3e3489",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e2463ffe-41cf-4946-8d4b-76972607eb13",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dd06d08c-3bb6-4c7b-8a71-e35368785a16",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

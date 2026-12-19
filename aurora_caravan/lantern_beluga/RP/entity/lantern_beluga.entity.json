@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_beluga",
+      "geometry": {
+        "default": "geometry.modelling.lantern_beluga"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_beluga",
+        "dim1": "textures/entity/lantern_beluga_dim1",
+        "dim2": "textures/entity/lantern_beluga_dim2",
+        "dim3": "textures/entity/lantern_beluga_dim3",
+        "dim4": "textures/entity/lantern_beluga_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_beluga.idle",
+        "swim": "animation.modelling.lantern_beluga.swim",
+        "sing": "animation.modelling.lantern_beluga.sing",
+        "hit": "animation.modelling.lantern_beluga.hit",
+        "death": "animation.modelling.lantern_beluga.death",
+        "state": "controller.animation.modelling.lantern_beluga"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_beluga"
+      ],
+      "spawn_egg": {
+        "base_color": "#f0e6d8",
+        "overlay_color": "#2edcae"
+      }
+    }
+  }
+}

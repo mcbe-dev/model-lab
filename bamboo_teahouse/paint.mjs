@@ -396,6 +396,82 @@ const styles = {
   return seam ? ramps.slate[(x + y) % 4 ? 0 : 1] : shade('slate', 3, {...f, y: y % 8 + 1, H: 99}, {grain: .28})
  }
 }
+// Seamless noise for full-cube blocks: it depends only on the texel position modulo the block.
+function wrapNoise(x, y, seed = 0) {
+ const n = Math.sin(((x % 16) + 16) % 16 * 12.9898 + (((y % 16) + 16) % 16) * 78.233 + seed * 37.719) * 43758.5453
+ return n - Math.floor(n)
+}
+const tone = (name, base, n, spread = .2) => ramps[name][clamp(base + (n > 1 - spread ? 1 : n < spread ? -1 : 0), ramps[name].length - 1)]
+Object.assign(styles, {
+ // Upright canes, four texels each, with staggered nodes so stacked blocks read as one wall.
+ slats(f) {
+  const {x, y, side} = f
+  if (side > 3) {
+   const u = x % 4, v = y % 4, edge = u === 0 || u === 3 || v === 0 || v === 3
+   const corner = (u === 0 || u === 3) && (v === 0 || v === 3)
+   if (corner) return ramps.wood[1]
+   if (edge) return ramps.bamboo[u === 0 || v === 0 ? 5 : 3]
+   return ramps.bamboo[(u + v) % 2 ? 2 : 1]
+  }
+  const column = Math.floor(x / 4) + side * 4, u = x % 4, node = (column * 7 + 3) % 16
+  if (u === 3) return ramps.wood[2 + (wrapNoise(x, Math.floor(y / 3), side) > .7 ? 1 : 0)]
+  if (y === node) return ramps.bamboo[2]
+  if (y === (node + 1) % 16) return ramps.bamboo[u === 2 ? 5 : 6]
+  if (u === 0) return ramps.bamboo[5]
+  return tone('bamboo', u === 2 ? 3 : 4, wrapNoise(x, Math.floor(y / 4) + column, side), .16)
+ },
+ // Rows of barrel tiles: each course ends in a lit lip over a dark shadow line.
+ rooftile(f) {
+  const {x, y, side} = f
+  const column = Math.floor(x / 4), u = x % 4, v = y % 8
+  const n = wrapNoise(column, Math.floor(y / 8), side)
+  if (v === 7) return ramps.ink[u === 0 ? 0 : 1]
+  if (v === 0) return ramps.ink[u === 0 ? 2 : u === 2 ? 5 : 4]
+  if (u === 0) return ramps.ink[1]
+  if (u === 2) return ramps.ink[v < 4 ? 4 : 3 + (n > .6 ? 1 : 0)]
+  return ramps.ink[u === 1 ? 3 : 2 + (v > 4 && n < .3 ? -1 : 0)]
+ },
+ // Shoji lattice in a three by three grid with the house blossom in the middle pane.
+ paper(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1 && side !== 3) return ramps.bamboo[(x + y) % 3 ? 3 : 2]
+  if (x % 4 === 3 && x < W - 1 || y % 4 === 3 && y < H - 1) return ramps.bamboo[(x + y) % 4 ? 2 : 3]
+  if (blossom(x - 4, y - 4, 3, 3, 3) && x > 3 && x < 7 && y > 3 && y < 7) return ramps.scarlet[3]
+  return ramps.linen[(x * 3 + y * 5) % 7 ? 4 : 3]
+ },
+ tin(f) {
+  const {y, H, side} = f
+  if (side === 4) return rim(f) === 0 ? ramps.gold[3] : ramps.scarlet[(f.x + y) % 3 ? 3 : 4]
+  if (side === 5) return ramps.scarlet[(f.x + y) % 3 ? 1 : 0]
+  if (y === 0) return ramps.gold[4]
+  if (y === H - 1) return ramps.gold[2]
+  if (y === 1 && H > 3) return ramps.gold[3]
+  return shade('scarlet', 3, {...f, H: 99}, {grain: .3})
+ },
+ // Pressed tea cakes in paper wrappers with a red maker's print.
+ teacake(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return Math.abs(x + .5 - W / 2) < 1 && Math.abs(y + .5 - H / 2) < 1.5 ? ramps.scarlet[y % 2 ? 3 : 4] : ramps.dough[(x + y) % 3 ? 4 : 3]
+  if (side === 5) return ramps.hide[(x + y) % 3 ? 2 : 1]
+  return ramps.dough[y === 0 ? 4 : (x + side) % 3 ? 3 : 2]
+ },
+ brazier(f) {
+  const {x, y, H, side} = f
+  if (side > 3) return ramps.iron[(x + y) % 3 ? 1 : 2]
+  if (y === 0) return ramps.iron[4]
+  const vent = y >= 2 && y <= H - 3 && (x === 2 || x === 3)
+  if (vent) return ramps.lamp[y === 2 ? 4 : 3]
+  return ramps.iron[y === H - 1 ? 0 : (x * 5 + y * 3 + side) % 7 ? 2 : 3]
+ },
+ coals(f) {
+  const {x, y, side} = f
+  if (side === 5) return ramps.iron[(f.x + f.y) % 3 ? 0 : 1]
+  const n = cluster(x, y, f.W, f.H, side + 11, 1)
+  if (side < 4) return y === 0 && n > .4 ? ramps.lamp[2] : ramps.iron[n > .7 ? 2 : 1]
+  return n > .9 ? ramps.lamp[5] : n > .72 ? ramps.lamp[3] : n > .6 ? ramps.lamp[1] : ramps.iron[n > .3 ? 2 : n > .12 ? 1 : 3]
+ }
+})
+
 function frame(f, name) {
  const {x, y, W, H, side} = f
  if (side > 3) return planks(f)

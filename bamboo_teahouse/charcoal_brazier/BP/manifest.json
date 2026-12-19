@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Charcoal Brazier BP",
+    "description": "Bamboo Teahouse • Charcoal Brazier",
+    "uuid": "83bce188-3376-4452-8d21-c9f5800905f1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2c114ae0-74e8-40a4-8c55-e711feccd2f1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2ce6fe78-8330-4467-8f21-1c6772e5ea53",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

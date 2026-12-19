@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Jade Tea RP",
+    "description": "Bamboo Teahouse • Jade Tea",
+    "uuid": "abf7733b-53bf-41cd-8277-6753b60dc3e4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c4e64dd7-11a4-42e5-8474-17b3cbe301cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

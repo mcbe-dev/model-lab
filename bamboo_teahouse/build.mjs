@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {items, itemFiles, itemIcon} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'bamboo_teahouse', collectionTitle = 'Bamboo Teahouse', version = [1, 0, 0]
@@ -22,8 +23,12 @@ function write(file, bytes) {
 function bundle(id, title, files, members) {
  const names = members.flatMap(p => p.mob
   ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
-  : ['tile.modelling:' + p.id + '.name=' + p.title])
- const blocks = members.filter(p => !p.mob)
+  : [(p.art ? 'item' : 'tile') + '.modelling:' + p.id + '.name=' + p.title])
+ const blocks = members.filter(p => !p.mob && !p.art), loose = members.filter(p => p.art)
+ if (loose.length) files['RP/textures/item_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.items',
+  texture_data: Object.fromEntries(loose.map(p => ['modelling_' + p.id, {textures: 'textures/items/' + p.id}]))
+ }
  if (blocks.length) files['RP/textures/terrain_texture.json'] = {
   resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
   texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
@@ -253,4 +258,12 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-bundle(collection, collectionTitle, combined, products)
+for (const item of items) {
+ const files = {}
+ itemFiles(item, files)
+ write(item.id + '/previews/' + item.id + '-icon.png', PNG.sync.write(itemIcon(item, 16)))
+ Object.assign(combined, files)
+ bundle(item.id, item.title, files, [item])
+ console.log(item.id, '16x16 item')
+}
+bundle(collection, collectionTitle, combined, [...products, ...items])

@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {items} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -195,4 +196,28 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+
+const combinedLang = Buffer.from(combined['RP/texts/en_US.lang']).toString()
+for (const {id, title, components} of items) {
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const item = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(item.description.identifier, 'modelling:' + id)
+ assert.deepEqual(item.components, {'minecraft:icon': 'modelling_' + id, 'minecraft:display_name': {value: 'item.modelling:' + id + '.name'}, ...components})
+ for (const pack of [zip, combined]) {
+  const {textures} = json(pack['RP/textures/item_texture.json']).texture_data['modelling_' + id]
+  const icon = PNG.sync.read(Buffer.from(pack['RP/' + textures + '.png']))
+  assert.deepEqual([icon.width, icon.height], [16, 16], id)
+  for (let i = 3; i < icon.data.length; i += 4) assert(icon.data[i] === 0 || icon.data[i] === 255, id + ' icon alpha')
+ }
+ assert(combinedLang.includes('item.modelling:' + id + '.name=' + title), id)
+ const food = components['minecraft:food']
+ if (food) assert(components['minecraft:use_animation'] && components['minecraft:use_modifiers'].use_duration > 0, id)
+ const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-icon.png'))
+ assert.deepEqual([preview.width, preview.height], [256, 256], id)
+ console.log('PASS', id, 'item')
 }

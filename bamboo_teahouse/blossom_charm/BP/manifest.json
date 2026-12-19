@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blossom Charm BP",
+    "description": "Bamboo Teahouse • Blossom Charm",
+    "uuid": "eecec3b5-f312-4613-8c63-335474dc253f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2923d3c3-be32-46a2-8b8d-a77edefe1fbe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4a2b02d5-25eb-4a5f-8aea-853c51eccc36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

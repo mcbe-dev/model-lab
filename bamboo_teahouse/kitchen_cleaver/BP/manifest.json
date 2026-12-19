@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kitchen Cleaver BP",
+    "description": "Bamboo Teahouse • Kitchen Cleaver",
+    "uuid": "20f101cb-a2bb-4cf0-8179-ed200ab83af2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e60ad381-b937-4794-8646-9fd75c587993",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b8a1f5b3-2cd2-4935-8a0f-4dfe389802e5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

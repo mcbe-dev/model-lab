@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bamboo Slats RP",
+    "description": "Bamboo Teahouse • Bamboo Slats",
+    "uuid": "c5d7e819-7a05-4152-8658-8de5c0ee9187",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aadf5a1c-ab16-4feb-879a-25390308fde8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blossom Charm RP",
+    "description": "Bamboo Teahouse • Blossom Charm",
+    "uuid": "4a2b02d5-25eb-4a5f-8aea-853c51eccc36",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "610a8dbd-a56a-4234-8fbd-d4e51e737447",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

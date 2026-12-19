@@ -170,15 +170,20 @@ const tilted = (box, hinge, rotation) => (paint, x, y, z, w, h, d) => {
  box('rivet', -3, 2.5, -2, 1, 1, 1)
  box('rivet', -3, 2.5, 2, 1, 1, 1)
  box('plating', -1, 2.5, 3.5, 8, 1, 2)
+ // Torn teeth along the ripped front edge.
+ for (const [x, z] of [[-4, -5], [-1.5, -5], [.5, -5.5]]) box('scrap', x, 1.5, z, 1, 1, 1)
 }
 {
- const box = item('hardtack', 'Two square ship\'s biscuits tied with twine, baked hard enough to survive a wreck. Soak them before biting.', 'Food', {
+ const box = item('hardtack', 'Two square ship\'s biscuits tied with twine, baked hard enough to survive a wreck. Someone has already bitten a corner off the top one.', 'Food', {
   'minecraft:food': {nutrition: 4, saturation_modifier: .6, can_always_eat: false},
   'minecraft:use_animation': 'eat',
   'minecraft:use_modifiers': {use_duration: 1.6, movement_modifier: .35}
  }, [0, 2, 6.5], {first: {position: [0, 0, 0], rotation: [-10, 15, 0]}, third: {position: [0, 0, 0], rotation: [10, 0, 0]}})
  box('biscuit', 0, 1.5, 0, 9, 3, 9)
- box('biscuit', .5, 4.5, -.5, 9, 3, 9)
+ // Someone has already bitten a corner off the top biscuit.
+ box('biscuit', -.5, 4.5, -.5, 7, 3, 9)
+ box('biscuit', 4, 4.5, .5, 2, 3, 7)
+ box('biscuit', 3.5, 4, -3.5, 1, 2, 1)
  box('twine', 0, 3, -.25, 2, 7, 10)
  box('twine', 0, 6.5, -.25, 4, 1, 2)
  box('twine', 1.5, 6.5, -2, 1, 1, 2)
@@ -295,8 +300,8 @@ icons.hardtack = grid([
  '',
  '',
  '',
- '....rsssSssr',
- '...rsqssTsqsr',
+ '....rsssSsr',
+ '...rsqssTsr',
  '...ssssSTssss',
  '...rsqsSTsqsr',
  '...qrrrSTrrrq',

@@ -1,6 +1,6 @@
 # Coral Ledge
 
-A half block of reef stone crusted with barnacles. Rose coral and a yellow tube sponge grow on top.
+A half block of reef stone crusted with barnacles. Rose coral, a sea fan and a yellow tube sponge grow on top.
 
 ![Coral Ledge 3d](previews/coral_ledge-3d.png)
 
@@ -8,7 +8,7 @@ A half block of reef stone crusted with barnacles. Rose coral and a yellow tube 
 
 ## In the world
 
-Enable both packs and run `/give @s modelling:coral_ledge`. The model has 12 cubes in one bone. The block emits no light. Its collision box is 16 × 8 × 16 pixels and the selection box also covers the coral. It keeps one fixed orientation.
+Enable both packs and run `/give @s modelling:coral_ledge`. The model has 15 cubes in one bone. The block emits no light. Its collision box is 16 × 8 × 16 pixels and the selection box also covers the coral. It keeps one fixed orientation.
 
 ## Orthographic views
 

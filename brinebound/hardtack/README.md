@@ -1,10 +1,10 @@
 # Hardtack
 
-Two square ship's biscuits tied with twine, baked hard enough to survive a wreck. Soak them before biting.
+Two square ship's biscuits tied with twine, baked hard enough to survive a wreck. Someone has already bitten a corner off the top one.
 
 ![Three-quarter view of Hardtack](previews/hardtack-3d.png)
 
-**10 wide × 8 high × 10 deep** · 5 cubes · [Blockbench source](hardtack.bbmodel) · [Standalone add-on](hardtack.mcaddon) · [Brinebound](../README.md)
+**10 wide × 8 high × 10 deep** · 7 cubes · [Blockbench source](hardtack.bbmodel) · [Standalone add-on](hardtack.mcaddon) · [Brinebound](../README.md)
 
 ## Hand poses
 

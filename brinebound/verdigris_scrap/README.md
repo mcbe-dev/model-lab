@@ -4,7 +4,7 @@ A torn and buckled sheet of copper plating with two rivets left. Salvagers melt 
 
 ![Three-quarter view of Verdigris Scrap](previews/verdigris_scrap-3d.png)
 
-**16 wide × 6 high × 10 deep** · 9 cubes · [Blockbench source](verdigris_scrap.bbmodel) · [Standalone add-on](verdigris_scrap.mcaddon) · [Brinebound](../README.md)
+**16 wide × 6 high × 11 deep** · 12 cubes · [Blockbench source](verdigris_scrap.bbmodel) · [Standalone add-on](verdigris_scrap.mcaddon) · [Brinebound](../README.md)
 
 ## Hand poses
 

@@ -181,7 +181,7 @@ function block(id, story, {light = 0, solid = {origin: [-8, 0, -8], size: [16, 1
 block('verdigris_plating', 'Copper sheets riveted over the drowned gate. Sixty tides have turned the seams green.')('plating', 0, 8, 0, 16, 16, 16)
 block('wreck_planks', 'Hull boards pried from the old wrecks. The copper nails went green long before the salvagers came.')('planks', 0, 8, 0, 16, 16, 16)
 {
- const box = block('coral_ledge', 'A half block of reef stone crusted with barnacles. Rose coral and a yellow tube sponge grow on top.', {
+ const box = block('coral_ledge', 'A half block of reef stone crusted with barnacles. Rose coral, a sea fan and a yellow tube sponge grow on top.', {
   solid: {origin: [-8, 0, -8], size: [16, 8, 16]}, pick: {origin: [-8, 0, -8], size: [16, 15, 16]}
  })
  box('reefstone', 0, 4, 0, 16, 8, 16)
@@ -195,17 +195,26 @@ block('wreck_planks', 'Hull boards pried from the old wrecks. The copper nails w
  box('coral', 5.5, 14, 3, 1, 2, 1)
  box('coral', 1, 10.5, 3, 2, 1, 2)
  box('coral', .5, 12, 3, 1, 2, 1)
+ // A sea fan rises behind the sprigs and gives the ledge a broad, flat outline from the side.
+ box('coral', -4, 9, 5.5, 1, 2, 1)
+ box('coral', -4, 12, 5.5, 5, 4, 1)
+ box('coral', -4, 14.5, 5.5, 3, 1, 1)
  box('sponge', 4.5, 9.5, -4.5, 3, 3, 3)
  box('sponge', 6.5, 9, -2.5, 1, 2, 1)
 }
 {
- const box = block('diving_lantern', 'A salvager\'s lantern with a copper cage and a verdigris cap. It hangs from the diving lines at the gate.', {
+ const box = block('diving_lantern', 'A salvager\'s lantern with a barred copper cage and a verdigris cap. It hangs from the diving lines at the gate.', {
   light: 14, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}, span: 30
  })
  box('bronze', 0, 1, 0, 12, 2, 12)
  box('patina', 0, 2.5, 0, 10, 1, 10)
  box('glass', 0, 7, 0, 8, 8, 8)
  for (const x of [-1, 1]) for (const z of [-1, 1]) box('bronze', x * 5, 7, z * 5, 2, 8, 2)
+ // Two cage bars on each pane frame the wick flame between them.
+ for (const a of [-2.5, 2.5]) for (const s of [-1, 1]) {
+  box('bronze', a, 7, s * 4.4, 1, 7, 1)
+  box('bronze', s * 4.4, 7, a, 1, 7, 1)
+ }
  box('patina', 0, 12, 0, 12, 2, 12)
  box('bronze', 0, 13.5, 0, 8, 1, 8)
  box('bronze', 0, 14.5, 0, 2, 1, 2)

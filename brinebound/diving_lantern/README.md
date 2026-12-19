@@ -1,6 +1,6 @@
 # Diving Lantern
 
-A salvager's lantern with a copper cage and a verdigris cap. It hangs from the diving lines at the gate.
+A salvager's lantern with a barred copper cage and a verdigris cap. It hangs from the diving lines at the gate.
 
 ![Diving Lantern 3d](previews/diving_lantern-3d.png)
 
@@ -8,7 +8,7 @@ A salvager's lantern with a copper cage and a verdigris cap. It hangs from the d
 
 ## In the world
 
-Enable both packs and run `/give @s modelling:diving_lantern`. The model has 13 cubes in one bone. The block emits light level 14. Its collision box is 12 × 16 × 12 pixels. It keeps one fixed orientation.
+Enable both packs and run `/give @s modelling:diving_lantern`. The model has 21 cubes in one bone. The block emits light level 14. Its collision box is 12 × 16 × 12 pixels. It keeps one fixed orientation.
 
 ## Orthographic views
 
@@ -20,7 +20,7 @@ Enable both packs and run `/give @s modelling:diving_lantern`. The model has 13 
 
 ## Surface and silhouette
 
-| Box UV · 128 × 32 | Preview icon · 32 × 32 |
+| Box UV · 128 × 64 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Diving Lantern texture](previews/diving_lantern-texture.png) | ![Diving Lantern icon](previews/diving_lantern-icon.png) |
 

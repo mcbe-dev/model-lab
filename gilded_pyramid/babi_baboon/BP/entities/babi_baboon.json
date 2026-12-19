@@ -117,7 +117,7 @@
       },
       "minecraft:collision_box": {
         "width": 1.2,
-        "height": 1.9
+        "height": 1.7
       },
       "minecraft:attack": {
         "damage": 6

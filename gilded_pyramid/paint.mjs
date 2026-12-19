@@ -19,6 +19,7 @@ for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))
 const glow=new Set([...colors.light,...colors.blaze])
 // Banded materials paint stripes along the cube height so headcloths and collars need no extra cubes.
 const bands={nemes:['gold','lapis',2],collar:['turq','gold','lapis',1],wrap:['linen','linen','gold',1]}
+const hash=(x,y)=>{const n=Math.sin(x*12.9898+y*78.233)*43758.5453;return n-Math.floor(n)}
 export function paint(p){
  const boxes=p.bones.flatMap(b=>b.cubes).sort((a,b)=>b.size[1]+b.size[2]-a.size[1]-a.size[2])
  let width=64,height
@@ -37,34 +38,37 @@ export function paint(p){
   function face(a,b,W,H,top=0){
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const X=x+a+u,Y=y+b+v
-    const wave=Math.sin(X*.89+Math.floor(Y/2)*1.2)+Math.cos(Y*1.7+Math.floor(X/3))
-    let mat=paint,tone=2+top+(wave>.78?1:wave<-.98?-1:0)
+    // Smooth surfaces: a soft light-to-shade gradient down each side and sparse single grains.
+    const grain=hash(X,Y)
+    let mat=paint,tone=2+top
     if(bands[mat]){
      const list=bands[mat],step=list.at(-1),names=list.slice(0,-1)
      mat=top?names[0]:names[Math.floor(y/step)%names.length]
-     if(paint==='wrap')tone=2+top+((x+2*y)%5===0?-1:(x+y)%3===0?1:0)
     }
+    if(!top&&H>=5)tone+=y<H*.3?.6:y>H*.75?-.6:0
     if(mat==='sand'){
-     // Coursed blocks: a dark mortar line every four rows and staggered joints.
-     if(!top&&H>4&&y%4===3)tone=1
-     else if(!top&&W>4&&(x+(Math.floor(y/4)%2)*3)%6===5)tone--
-     if(wave< -1.5)tone--
-    }
-    if(mat==='hide'||mat==='croc'||mat==='hippo'||mat==='red'){
-     if((x*3+y*5)%7===0)tone--
-     if(mat==='croc'&&!top&&x%3===1&&y%3===1)tone++
-    }
-    if(!y&&H>1)tone+=mat==='gold'?2:1
-    if(y===H-1&&H>2)tone--
-    if(!x&&W>1)tone++
-    if(x===W-1&&W>2)tone--
+     // Packed sand: fine grains and a few slipping streaks that run downward.
+     if(grain>.9)tone+=1
+     else if(grain<.07)tone-=1
+     if(!top&&H>=6&&hash(X,0)>.82&&y>=H*.4)tone-=.6
+    }else if(mat==='gold'||mat==='lapis'||mat==='turq'){
+     if(grain>.94)tone+=1
+    }else if(grain>.95)tone+=.6
+    else if(grain<.04)tone-=.6
+    tone=Math.round(tone)
+    if(!y&&H>1&&!top)tone+=mat==='gold'?2:1
+    // Caps keep a light front edge on top and a dark rim below so even small faces read as solid.
+    if(top>0&&(x===0||y===0))tone+=1
+    if(top<0&&(x===W-1||y===H-1))tone-=1
+    if(!top&&x===W-1&&W>2)tone-=.6
+    if(y===H-1&&H>2&&!top)tone--
     if(mat==='light'||mat==='blaze'){
      const length=Math.max(W,H),along=W>H?x:y
      const edge=Math.min(along,length-1-along)
      if(Math.min(W,H)<=2&&length>=4)tone=2+top+Math.min(2,edge)
      else tone=2+top+(x&&y&&x<W-1&&y<H-1?2:0)
     }
-    im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,tone))],4*(Y*width+X))
+    im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,Math.round(tone)))],4*(Y*width+X))
    }
   }
   face(d,0,w,d,1);face(d+w,0,w,d,-1)

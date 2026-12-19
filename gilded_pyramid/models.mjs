@@ -11,11 +11,12 @@ function start(id,o){
  joint('root',[0,0,0],null)
  joint('body',[0,o.hip,0],'root')
 }
-// wave sets the idle sway, or the stride for gait joints. Gait joints hold still at rest.
-function joint(name,pivot,parent='body',{wave=[0,0,0],phase=0,gait=false}={}){
+// wave sets the idle sway, or the stride for gait joints. Gait joints hold still at rest. flex bends a
+// lower limb only while its leg swings forward, so the foot clears the floor.
+function joint(name,pivot,parent='body',{wave=[0,0,0],phase=0,gait=false,flex}={}){
  b={name,pivot,cubes:[],...(parent?{parent}:{})}
  p.bones.push(b)
- if(parent&&name!=='body')p.joints[name]={wave,phase,gait}
+ if(parent&&name!=='body')p.joints[name]={wave,phase,gait,...flex?{flex}:{}}
 }
 function use(name){b=p.bones.find(v=>v.name===name)}
 function box(paint,x,y,z,w,h,d,rz=0,rx=0,ry=0,inflate=0){
@@ -58,8 +59,6 @@ box('sand',0,35,0,14,6,12)
 box('sand',0,44.5,0,24,13,16)
 for(const s of sides){
  box('sand',s*5.5,45,-8.4,9,6,1)
- box('light',s*4,41,-8.3,1,4,1,s*30)
- box('light',s*9,47,7.8,1,5,1,-s*25)
 }
 box('gold',0,51.5,0,24,2,17)
 box('collar',0,48.5,-8.6,20,4,2)
@@ -108,20 +107,20 @@ for(const s of sides){
  box('sand',s*16.5,47,0,9,9,11)
  box('nemes',s*16.5,52,0,10,2,12)
  box('sand',s*17,38,0,8,10,9)
- box('light',s*20.6,39,-1,1,5,1,s*20)
  joint('forearm_'+side(s),[s*17,33,0],'arm_'+side(s),{wave:[-12,0,0],phase:s<0?.1:.6,gait:true})
  box('sand',s*17,28,0,8,10,9)
  box('gold',s*17,27,0,9,5,10)
  box('lapis',s*17,27,0,10,1,11)
  box('sand',s*17,19,-.5,10,8,10)
- box('light',s*17,18,-5.6,6,1,1)
+ // Sand runs out between the knuckles in thin streams.
+ for(const [x,z,n] of [[-2,-3,3],[2,1,2],[0,-1,4]])for(let k=0;k<n;k++)box('sand',s*17+x,14-k*2.2,z,1,2,1)
  joint('leg_'+side(s),[s*7,26,0],'body',{wave:[26,0,0],phase:s<0?.5:0,gait:true})
  box('sand',s*7,20.5,0,9,11,10)
  box('gold',s*7,15.5,0,9,2,10)
  box('sand',s*7,9.5,0,9,10,10)
  box('gold',s*7,5,0,11,2,11)
  box('sand',s*7,2,-1.5,10,4,13)
- box('light',s*7,10,-5.1,1,4,1)
+ box('sand',s*7,.5,-1.5,13,1,15)
 }
 
 // ── Apep Serpent ─────────────────────────────────────────────────────────────────────────────────
@@ -133,7 +132,7 @@ let parent='body'
 const coil=Array.from({length:9},(_,i)=>{const a=(-90+i*42)*rad,r=8-i*.35;return [r*Math.cos(a),r*Math.sin(a)+7]})
 for(let i=0;i<8;i++){
  const [x,z]=coil[i],[X,Z]=coil[i+1],w=7-i*.6|0,h=Math.max(2,6-(i*.6|0))
- joint('tail'+i,[x,h/2,z],parent,{wave:[0,8,0],phase:i*.1})
+ joint('tail'+i,[x,h/2,z],parent,{wave:[0,1.5,0],phase:i*.1})
  flat('dark',[x,h/2,z],[X,h/2,Z],w,h)
  flat('red',[x,.5,z],[X,.5,Z],Math.max(1,w-2),1)
  if(i%2===0)box('gold',x,h/2,z,w+1,h+1,2,0,0,Math.atan2(X-x,Z-z)/rad)
@@ -172,39 +171,41 @@ box('blaze',0,22.7,-9,3,1,5)
 for(const s of sides)box('linen',s*1.8,21.5,-12.3,1,3,1)
 
 // ── Sha Stalker ──────────────────────────────────────────────────────────────────────────────────
-// The Set animal: a gaunt red hound with a curved snout, square-tipped ears and a stiff forked tail.
-start('sha_stalker',{hip:15,span:62,center:15,width:1,height:1.6,color:'#75171f',yaw:.7,pitch:.24,
+// The Set animal: a deep-chested red hound with a curved snout, square-tipped ears and a stiff forked tail.
+start('sha_stalker',{hip:14,span:62,center:14,width:1.1,height:1.6,color:'#75171f',yaw:.7,pitch:.24,
  action:'attack',story:'The beast of Set, god of storms and the red desert. Nobody knows what animal it is. It runs ahead of the sandstorm and howls the colossus awake.'})
-box('red',0,16,0,6,6,16)
-box('red',0,17,-5,7,7,6)
-box('gold',0,17,-8.5,8,4,2)
-box('red',0,15.5,6.5,6,5,4)
+box('red',0,15,1,8,7,15)
+box('red',0,15.5,-4.5,10,9,7)
+box('red',0,12.5,-4,8,3,6)
+box('collar',0,17,-8.6,10,5,2)
+box('red',0,15.5,7.5,8,6,4)
+box('dark',0,19.1,2,4,1,12)
+box('gold',0,19.3,-3,5,1,3)
 for(const s of sides){
- box('dark',s*3.2,16,0,1,4,10)
- const legs=[[-5,'f'],[5.5,'h']]
- for(const [z,k] of legs){
-  const name='leg_'+k+side(s)
-  joint(name,[s*2.5,14,z],'body',{wave:[30,0,0],phase:(k==='f')===(s<0)?0:.5,gait:true})
-  box('red',s*2.5,10,z,2,8,3)
-  box('red',s*2.5,4,z+(k==='h'?.5:0),2,6,2)
-  box('gold',s*2.5,7,z,3,1,3)
-  box('dark',s*2.5,.5,z-.5,2,1,3)
+ for(const [z,k] of [[-5,'f'],[6,'h']]){
+  const name='leg_'+k+side(s),y=13
+  joint(name,[s*3,y,z],'body',{wave:[28,0,0],phase:(k==='f')===(s<0)?0:.5,gait:true})
+  box('red',s*3.5,9.5,z,3,7,k==='h'?5:4)
+  joint('shin_'+k+side(s),[s*3.5,6,z],name,{phase:(k==='f')===(s<0)?0:.5,gait:true,flex:[k==='f'?-40:-30,0,0]})
+  box('red',s*3.5,3.5,z+(k==='h'?1:0),2,5,3)
+  box('gold',s*3.5,5.5,z+(k==='h'?1:0),3,1,4)
+  box('dark',s*3.5,.5,z-.5+(k==='h'?1:0),3,1,4)
  }
 }
-joint('tail',[0,18,8],'body',{wave:[0,0,8],phase:.3})
-box('red',0,22,9,2,9,2,0,-10)
-for(const s of sides)box('dark',s*1.5,27.5,10,1,3,2,-s*25)
+joint('tail',[0,17,9],'body',{wave:[0,0,8],phase:.3})
+box('red',0,21,10,2,9,2,0,-10)
+for(const s of sides)box('dark',s*1.5,26.5,11,1,3,2,-s*25)
 joint('head',[0,19,-8],'body',{wave:[5,10,0],phase:.15})
-box('red',0,21,-10,5,6,5)
-box('red',0,20,-14,3,3,5,0,-15)
-box('red',0,18.5,-17,2,2,3,0,-35)
+box('red',0,21,-10.5,6,6,6)
+box('red',0,20,-15,4,4,5,0,-15)
+box('red',0,18.5,-18,3,2,3,0,-35)
 for(const s of sides){
- box('blaze',s*2,22,-12.6,1,1,1)
- box('red',s*1.5,26,-9,2,5,1,-s*6)
- box('dark',s*1.7,29,-9,3,2,1,-s*6)
+ box('blaze',s*2.4,22,-13.6,1,1,1)
+ box('red',s*2,26,-9,2,5,2,-s*6)
+ box('dark',s*2.2,29,-9,3,2,2,-s*6)
 }
-joint('jaw',[0,18.5,-11],'head',{wave:[2,0,0]})
-box('red',0,17.5,-14,2,1,6,0,-8)
+joint('jaw',[0,18.5,-12],'head',{wave:[2,0,0]})
+box('red',0,17.5,-15,3,1,6,0,-8)
 
 // ── Ammit Devourer ───────────────────────────────────────────────────────────────────────────────
 // Crocodile head, lion mane and forelegs, hippopotamus hindquarters.
@@ -299,13 +300,16 @@ box('gold',0,8.5,0,8,1,11)
 for(const z of [-3,1,5])box('dark',0,9.2,z,9,1,2)
 box('dark',0,6,-8,8,4,4)
 for(const s of sides){
+ use('body')
  box('turq',s*2,7,-10.1,1,1,1)
+ // Four legs per side fan from front to back, five pixels apart at the body and wider at the feet.
  for(let i=0;i<4;i++){
-  const z=-4+i*3.2,name='leg'+side(s)+i
-  joint(name,[s*5,5,z],'body',{wave:[0,s*18,s*10],phase:(i%2===0)===(s<0)?0:.5,gait:true})
-  box('dark',s*8,6,z,6,2,2,s*25,0,-s*(i-1.5)*14)
-  box('dark',s*12,3,z,2,6,2,s*-20,0,0)
-  box('gold',s*10.3,5,z,1,2,2,s*25)
+  const z=-5+i*4,fan=(i-1.5)*16,name='leg'+side(s)+i
+  joint(name,[s*5,5,z],'body',{wave:[0,s*14,0],phase:(i%2===0)===(s<0)?0:.5,gait:true,flex:[0,0,s*16]})
+  const at=d=>[s*5+s*Math.cos(fan*rad)*d,z+Math.sin(fan*rad)*d]
+  box('dark',at(3.5)[0],6.5,at(3.5)[1],6,2,2,s*20,0,-s*fan)
+  box('gold',at(4)[0],7.1,at(4)[1],2,1,2,s*20,0,-s*fan)
+  box('dark',at(7)[0],3,at(7)[1],2,6,2,-s*12,0,-s*fan)
  }
  joint('claw_'+side(s),[s*4,6,-9],'body',{wave:[0,s*6,0],phase:s<0?.1:.4})
  box('dark',s*6,6,-12,3,3,7,0,0,-s*25)
@@ -331,44 +335,49 @@ box('light',0,21,1,1,3,1,0,-30)
 box('light',0,19.5,-.2,1,2,1,0,-60)
 
 // ── Babi Baboon ──────────────────────────────────────────────────────────────────────────────────
-// The bull of the baboons who devours the unworthy. A silver cape of mane, a red muzzle and long gilded arms.
-start('babi_baboon',{hip:14,span:66,center:15,width:1.2,height:1.9,color:'#836c75',yaw:.62,pitch:.22,
- action:'attack',story:'Babi, the bull of the baboons, guards the dark of the underworld and feeds on the unworthy. He knuckle-walks through the tomb and pounds the floor when something living comes near.'})
-// The back slopes down from the caped shoulders to the hips.
-box('hippo',0,15,5,9,8,9,0,-12)
-box('linen',0,19.5,-2,14,11,10,0,-8)
-box('linen',0,22,4,10,5,7,0,-20)
-box('red',0,13,9.3,5,4,1)
-box('gold',0,15.5,-1.5,13,2,11,0,-8)
-joint('tail',[0,15,9],'body',{wave:[0,0,10],phase:.3})
-box('hippo',0,15,12.5,2,2,7,0,-35)
-box('hippo',0,19.5,15,2,2,2)
-joint('head',[0,22,-7],'body',{wave:[4,10,0],phase:.1})
-box('hippo',0,22.5,-9,7,7,5)
-box('linen',0,25.5,-8,9,2,5)
-box('red',0,21,-13,5,4,5)
-box('red',0,20.5,-16,4,3,2)
-box('dark',0,21.5,-17.1,2,1,1)
+// The bull of the baboons who devours the unworthy. He walks on all fours on flat palms with the shoulders
+// carried higher than the hips, a silver cape of mane and a tail that arches up before it hangs.
+start('babi_baboon',{hip:15,span:66,center:14,width:1.2,height:1.7,color:'#836c75',yaw:.62,pitch:.22,roll:3,
+ action:'attack',story:'Babi, the bull of the baboons, guards the dark of the underworld and feeds on the unworthy. He prowls the tomb on all fours and pounds the floor when something living comes near.'})
+box('hippo',0,15.5,5,9,7,10,0,-8)
+box('linen',0,18.5,-3,13,10,10,0,-6)
+box('linen',0,21.5,2,10,4,7,0,-14)
+box('red',0,14.5,10.3,5,4,1,0,-8)
+box('gold',0,15.5,-2.5,13,2,11,0,-6)
+joint('tail',[0,17,10],'body',{wave:[6,0,8],phase:.3})
+box('hippo',0,19,11.5,2,5,2,0,-30)
+box('hippo',0,20,15,2,2,5,0,20)
+box('hippo',0,17.5,18,2,5,2,0,20)
+joint('head',[0,21,-8],'body',{wave:[4,10,0],phase:.1})
+box('hippo',0,21.5,-10,7,7,5)
+box('linen',0,24.5,-9,9,2,5)
+box('red',0,20,-14,5,4,5)
+box('red',0,19.5,-17,4,3,2)
+box('dark',0,20.5,-18.1,2,1,1)
 for(const s of sides){
- box('blaze',s*1.8,23.5,-11.6,2,1,1)
- box('hippo',s*1.8,24.6,-11.4,3,1,2)
- box('linen',s*4.5,22,-8,2,6,4)
- box('linen',s*1.5,18.5,-14.5,1,2,1)
+ box('blaze',s*1.8,22.5,-12.6,2,1,1)
+ box('hippo',s*1.8,23.6,-12.4,3,1,2)
+ box('linen',s*4.5,21,-9,2,6,4)
 }
-joint('jaw',[0,19.5,-11],'head',{wave:[2,0,0],phase:.2})
-box('red',0,18.5,-14,4,2,5)
+joint('jaw',[0,18.5,-12],'head',{wave:[2,0,0],phase:.2})
+box('red',0,17.5,-15,4,2,5)
 for(const s of sides){
- joint('arm_'+side(s),[s*7,23,-4],'body',{wave:[26,0,0],phase:s<0?0:.5,gait:true})
- box('linen',s*8,19,-4,5,8,6)
- box('gold',s*8,14,-4,5,2,5)
- box('hippo',s*8,9,-4,4,9,4)
- box('gold',s*8,5,-4,5,1,5)
- box('hippo',s*8,2,-5,5,4,6)
- for(const x of [-1.5,0,1.5])box('dark',s*8+x,.5,-8.4,1,1,1)
- joint('leg_'+side(s),[s*3.5,13,7],'body',{wave:[24,0,0],phase:s<0?.5:0,gait:true})
- box('hippo',s*3.5,9.5,7.5,4,7,6)
- box('hippo',s*3.5,4,8,3,6,3)
- box('hippo',s*3.5,.5,6.5,4,1,7)
+ // Diagonal pairs move together. The elbow and knee fold on the forward swing so the palm clears the floor.
+ const front=s<0?0:.5,back=s<0?.5:0
+ joint('arm_'+side(s),[s*6.5,20,-5],'body',{wave:[24,0,s*4],phase:front,gait:true})
+ box('linen',s*7.5,17,-5,5,7,6)
+ box('gold',s*7.5,12.5,-5,5,2,5)
+ box('hippo',s*7.5,12,-5,4,4,4)
+ joint('forearm_'+side(s),[s*7.5,10,-5],'arm_'+side(s),{phase:front,gait:true,flex:[-50,0,0]})
+ box('hippo',s*7.5,6,-5,4,8,4)
+ box('gold',s*7.5,3,-5,5,1,5)
+ box('hippo',s*7.5,1,-6,5,2,6)
+ for(const x of [-1.5,0,1.5])box('dark',s*7.5+x,.5,-9.4,1,1,1)
+ joint('leg_'+side(s),[s*4,13,6],'body',{wave:[26,0,0],phase:back,gait:true})
+ box('hippo',s*4.5,10.5,7,4,6,6)
+ joint('shin_'+side(s),[s*4.5,7.5,7],'leg_'+side(s),{phase:back,gait:true,flex:[-40,0,0]})
+ box('hippo',s*4.5,4.5,8,3,6,3)
+ box('hippo',s*4.5,1,6.5,4,2,7)
 }
 
 // Combat stats. strike is the fraction of the attack clip where the hit lands.

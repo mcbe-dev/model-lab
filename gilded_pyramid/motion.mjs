@@ -30,11 +30,13 @@ export function animate(p){
   const key=add(moving?'walk':'idle',moving?p.stride??20:52,true)
   // Legged rigs bob twice per stride. The serpent sways instead.
   key('body',t=>[0,moving&&!slither?.7*Math.abs(wave(t)):.25*wave(t),0],'position')
-  key('body',t=>slither?[0,(moving?7:3)*wave(t),(moving?3:1)*wave(t-.25)]:[moving?1.5*wave(2*t):1.2*wave(t),(moving?2:1.5)*wave(t),(moving?2.5:.8)*wave(t)])
-  for(const [name,{wave:w,phase,gait}] of Object.entries(p.joints)){
+  key('body',t=>slither?[0,(moving?5:2)*wave(t),(moving?2:.6)*wave(t-.25)]:[moving?1.5*wave(2*t):1.2*wave(t),(moving?2:1.5)*wave(t),(moving?2.5+(p.roll??0):.8)*wave(t)])
+  for(const [name,{wave:w,phase,gait,flex}] of Object.entries(p.joints)){
    const k=gait?(moving?1:.05):(moving?1.4:1)
-   if(w.every(v=>!v))continue
-   key(name,t=>mul(w,wave(t-phase)*k))
+   if(w.every(v=>!v)&&!flex)continue
+   // The swing half of the stride is where the limb angle rises.
+   const lift=t=>moving&&flex?Math.max(0,Math.cos(2*Math.PI*(t-phase))):0
+   key(name,t=>w.map((v,i)=>v*wave(t-phase)*k+(flex?.[i]??0)*lift(t)))
   }
  }
  for(const [name,[length,,move]] of Object.entries(actions[p.id]))move(add(name,length*20),p)
@@ -199,7 +201,7 @@ export const deaths={
   for(let i=0;i<4;i++)k('neck'+i,t=>[(i===0?-70:-12)*land(t,.25+i*.05,.7+i*.04)+10*shudder(t,.3,5),6*shudder(t,.35,4),0])
   k('head',t=>[-10*ramp(t,.4,.8),30*ramp(t,.5,.9),0])
   k('jaw',t=>[-30*ramp(t,.1,.4),0,0])
-  for(let i=0;i<6;i++)k('tail'+i,t=>[0,24*shudder(t,.5,3)*(i%2?1:-1),0])
+  for(let i=0;i<8;i++)k('tail'+i,t=>[0,4*shudder(t,.5,3)*(i%2?1:-1),0])
  },.62],
  sha_stalker:[2,'The death clip buckles the legs and drops the hound on its side with the tail flat.',(k,p)=>{
   k('body',t=>[0,0,88*land(t,.25,.7)])

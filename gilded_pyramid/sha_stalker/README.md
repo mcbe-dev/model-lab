@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:sha_stalker,c=1] modelling:death
 ```
 
-The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 22 health. The collision box measures 1 blocks across and 1.6 blocks high. The attack crouches on the hind legs, lunges and snaps the long jaw shut. The delayed attack deals 4 damage 42 percent of the way through the clip. The death clip buckles the legs and drops the hound on its side with the tail flat. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 22 health. The collision box measures 1.1 blocks across and 1.6 blocks high. The attack crouches on the hind legs, lunges and snaps the long jaw shut. The delayed attack deals 4 damage 42 percent of the way through the clip. The death clip buckles the legs and drops the hound on its side with the tail flat. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Sha Stalker texture](previews/sha_stalker-texture.png) | ![Sha Stalker icon](previews/sha_stalker-icon.png) |
 
-The editable project contains 35 cubes. Inspect the [geometry](RP/models/entity/sha_stalker.geo.json), [texture](RP/textures/entity/sha_stalker.png), [clips](RP/animations/sha_stalker.animation.json), [controller](RP/animation_controllers/sha_stalker.json) and [behavior](BP/entities/sha_stalker.json) and [loot](BP/loot_tables/entities/sha_stalker.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 36 cubes. Inspect the [geometry](RP/models/entity/sha_stalker.geo.json), [texture](RP/textures/entity/sha_stalker.png), [clips](RP/animations/sha_stalker.animation.json), [controller](RP/animation_controllers/sha_stalker.json) and [behavior](BP/entities/sha_stalker.json) and [loot](BP/loot_tables/entities/sha_stalker.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

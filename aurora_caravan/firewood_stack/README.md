@@ -6,7 +6,7 @@ Split birch stacked on two old sled runners. Every log was carried up the glacie
 
 Download the [standalone add-on](firewood_stack.mcaddon), open the [Blockbench project](firewood_stack.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/give @s modelling:firewood_stack`. The model has 12 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:firewood_stack`. The model has 14 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

@@ -6,7 +6,7 @@ A tarred post marks the safe edge of the ice. Two brass rings take the rope.
 
 Download the [standalone add-on](camp_post.mcaddon), open the [Blockbench project](camp_post.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/give @s modelling:camp_post`. The model has 5 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:camp_post`. The model has 9 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

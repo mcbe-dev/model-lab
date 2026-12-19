@@ -44,6 +44,10 @@ export function addBlocks(products) {
    box('brass', 0, y, 0, 7, 2, 7)
    box('brass', 0, y + 1, -3.8, 3, 2, 2)
   }
+  // A rope lashing between the rings and an iron hook for a lantern.
+  for (const y of [6.5, 8.5]) box('rope', 0, y, 0, 7, 1, 7)
+  box('iron', 3.8, 9.5, 0, 2, 1, 1)
+  box('iron', 4.3, 8.5, 0, 1, 2, 1)
  }
  {
   const {box, beam} = block('pennant_line', {story: 'Three orange pennants on a rope. A crew hangs one for every night spent on the ice.', solid: false, pick: {origin: [-8, 2, -2], size: [16, 14, 4]}, cutout: true})
@@ -86,7 +90,7 @@ export function addBlocks(products) {
   box('sled', 0, 8, 0, 16, 16, 16)
  }
  {
-  const {box} = block('firewood_stack', {story: 'Split birch stacked on two old sled runners. Every log was carried up the glacier, so nobody burns one without asking.', solid: {origin: [-8, 0, -7], size: [16, 15, 14]}})
+  const {box, beam} = block('firewood_stack', {story: 'Split birch stacked on two old sled runners. Every log was carried up the glacier, so nobody burns one without asking.', solid: {origin: [-8, 0, -7], size: [16, 15, 14]}})
   for (const z of [-5, 5]) box('plank', 0, 1, z, 16, 2, 3)
   // Logs are cut to slightly different lengths and pushed in by hand, so the ends never line up.
   const reach = [[0, 14], [1, 12], [-1, 14], [0, 13], [1, 14], [-1, 12], [0, 14], [1, 13], [0, 12]]
@@ -96,15 +100,21 @@ export function addBlocks(products) {
    box('log', x, y, z, 4, 4, d, y === 12 && x > 0 ? {yaw: -6} : {})
   }
   box('snow', -1, 14.5, 0, 6, 1, 10)
+  // A hatchet left bitten into the top log.
+  box('steel', 3, 15.5, 3, 1, 4, 5, {roll: -18, pivot: [3, 14, 3]})
+  beam('shaft', [3.4, 16, 3], [8, 21.5, 4], 1, 1)
  }
  {
-  const {box} = block('map_table', {story: 'A folding table with the route chart pinned flat. The orange dots mark every camp since the coast.', solid: {origin: [-8, 0, -8], size: [16, 15, 16]}})
+  const {box, beam} = block('map_table', {story: 'A folding table with the route chart pinned flat. The orange dots mark every camp since the coast.', solid: {origin: [-8, 0, -8], size: [16, 15, 16]}})
   for (const s of sides) for (const e of sides) box('wood', s * 6.5, 6, e * 6.5, 2, 12, 2)
   for (const s of sides) box('plank', 0, 4, s * 6.5, 11, 2, 1)
   box('plank', 0, 13, 0, 16, 2, 16)
   box('map', -1, 14.5, .5, 12, 1, 11)
   box('chart', 6, 15, 1, 2, 2, 10, {yaw: 7})
   box('compass', -5, 15.5, -4, 3, 1, 3, {yaw: 18})
+  // An ink pot and a quill to add the next camp.
+  box('iron', 5.5, 15, -5.5, 2, 2, 2)
+  beam('feather', [5.5, 15.5, -5.5], [7, 20, -3.5], 1, 1)
  }
  {
   const {box} = block('camp_stove', {story: 'A riveted iron stove that melts snow for tea. The firebox glows through the grate all night.', light: 12, solid: {origin: [-6, 0, -6], size: [12, 16, 12]}})
@@ -112,7 +122,10 @@ export function addBlocks(products) {
   box('stove', 0, 7, 0, 12, 10, 12)
   box('grate', 0, 6, -6.5, 6, 4, 1)
   box('iron', 0, 12.5, 0, 13, 1, 13)
-  box('pole', 3, 15, 3, 3, 4, 3)
+  box('pole', 3, 17, 3, 3, 8, 3)
+  box('iron', 3, 21.5, 3, 5, 1, 5)
+  box('pole', 3, 22.5, 3, 3, 1, 3)
+  box('brass', 4.9, 16, 3, 1, 1, 1)
   box('pot', -2, 14.5, -2, 6, 3, 6)
  }
 }

@@ -6,7 +6,7 @@ A riveted iron stove that melts snow for tea. The firebox glows through the grat
 
 Download the [standalone add-on](camp_stove.mcaddon), open the [Blockbench project](camp_stove.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/give @s modelling:camp_stove`. The model has 9 cubes. The block emits light level 12 and has a solid collision box.
+Enable both packs and run `/give @s modelling:camp_stove`. The model has 12 cubes. The block emits light level 12 and has a solid collision box.
 
 ## Orthographic views
 

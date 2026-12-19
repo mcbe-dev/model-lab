@@ -6,7 +6,7 @@ A folding table with the route chart pinned flat. The orange dots mark every cam
 
 Download the [standalone add-on](map_table.mcaddon), open the [Blockbench project](map_table.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/give @s modelling:map_table`. The model has 10 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:map_table`. The model has 12 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

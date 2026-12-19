@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.thunder_ram","texture_width":256,"texture_height":80,"visible_bounds_width":7,"visible_bounds_height":5,"visible_bounds_offset":[0,1.86,0]},"bones":[{"name":"heart","pivot":[0,24,2],"cubes":[{"origin":[-12,14,-12],"size":[24,18,30],"inflate":0.48,"uv":[0,0]}]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.thunder_ram","texture_width":256,"texture_height":80,"visible_bounds_width":7,"visible_bounds_height":5,"visible_bounds_offset":[0,1.7,0]},"bones":[{"name":"heart","pivot":[0,24,2],"cubes":[{"origin":[-12,14,-12],"size":[24,18,30],"inflate":0.48,"uv":[0,0]}]},
 {"name":"fleece","pivot":[0,24,3],"cubes":[{"origin":[-12,14.7646,-13.8801],"size":[6,7,8],"inflate":-0.48,"uv":[108,28]},
 {"origin":[-14.6979,12.6007,-5.3758],"size":[8,8,8],"uv":[216,0]},
 {"origin":[-15.0008,14.7262,0.8455],"size":[7,7,8],"uv":[216,32]},

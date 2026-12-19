@@ -144,6 +144,17 @@ function entityFiles(p, clips, files) {
  const timer = (key, time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
  const length = key => clips['animation.modelling.' + id + '.' + key].animation_length
  const groups = commands.map(key => 'modelling:' + key)
+ // A fatal hit starts the scripted death instead of the vanilla one, so the body
+ // never tips onto its side and the whole clip plays before the despawn timer.
+ const doomed = {test: 'bool_property', domain: 'modelling:dying', value: true}
+ const guard = [
+  {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, {...doomed, operator: '!='}]}, event: 'modelling:death'}, deals_damage: 'no'},
+  {on_damage: {filters: doomed}, deals_damage: 'no'}
+ ]
+ const living = {
+  'minecraft:behavior.random_stroll': {priority: 3, speed_multiplier: 1},
+  'minecraft:behavior.random_look_around': {priority: 5}
+ }
  files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
   description: {
    identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
@@ -154,25 +165,26 @@ function entityFiles(p, clips, files) {
   },
   component_groups: {
    ...Object.fromEntries(commands.map(key => ['modelling:' + key, {...timer(key, length(key), 'modelling:reset'), 'minecraft:movement': {value: 0}}])),
-   'modelling:fading': {...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0}},
+   'modelling:alive': living,
+   'modelling:fading': {...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0}, 'minecraft:body_rotation_blocked': {}},
    'modelling:gone': {'minecraft:instant_despawn': {}}
   },
   components: {
    'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
    'minecraft:movement': {value: p.role === 'Boss' ? .14 : .17}, 'minecraft:movement.basic': {},
    'minecraft:navigation.walk': {avoid_water: true}, 'minecraft:jump.static': {},
-   'minecraft:behavior.random_stroll': {priority: 3, speed_multiplier: 1},
-   'minecraft:behavior.random_look_around': {priority: 5},
+   'minecraft:damage_sensor': {triggers: guard},
    'minecraft:pushable': {is_pushable: p.role !== 'Boss', is_pushable_by_piston: p.role !== 'Boss'},
    ...(p.role === 'Boss' ? {'minecraft:knockback_resistance': {value: 1}} : {})
   },
   events: {
+   'minecraft:entity_spawned': {add: {component_groups: ['modelling:alive']}},
    ...Object.fromEntries(commands.map((key, i) => ['modelling:' + key, {
     remove: {component_groups: groups.filter(g => g !== 'modelling:' + key)},
     add: {component_groups: ['modelling:' + key]}, set_property: {'modelling:action': i + 1}
    }])),
    ...(commands.length ? {'modelling:reset': {remove: {component_groups: groups}, set_property: {'modelling:action': 0}}} : {}),
-   'modelling:death': {remove: {component_groups: groups}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true}},
+   'modelling:death': {remove: {component_groups: [...groups, 'modelling:alive']}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true}},
    'modelling:remove': {add: {component_groups: ['modelling:gone']}}
   }
  }}

@@ -320,16 +320,7 @@ for(const s of sides){
 }
 start('cannon_eel','lunge','A moray has made its den in a sunken bronze cannon. Its banded head sways from the muzzle, then lunges out with the jaw wide before slipping back inside.',54,10,.9,1.1,'#a8622f',.7,.24,true)
 box('oak',0,4,2,12,3,18)
-for(const s of sides){
- box('oak',s*5,8,3,2,6,15)
- for(const z of [-5,8]){
-  box('dark',s*7,4,z,2,7,5)
-  box('dark',s*7,4,z,2,5,7)
-  box('oak',s*7.6,4,z,1,5,1)
-  box('oak',s*7.6,4,z,1,1,5)
-  box('bronze',s*8.2,4,z,1,2,2)
- }
-}
+for(const s of sides)box('oak',s*5,8,3,2,6,15)
 box('bronze',0,11,0,8,8,20)
 box('bronze',0,11,0,10,6,20)
 box('bronze',0,11,0,6,10,20)
@@ -355,3 +346,16 @@ for(const x of [-1.5,1.5])box('pearl',x,10,-24.4,1,1,1)
 joint('jaw',[0,10.5,-19],'head',[4,0,0],[-34,0,0],.2)
 box('reef',0,9.5,-22,4,2,6)
 for(const x of [-1.5,1.5])box('pearl',x,11,-24,1,1,1)
+// Each wheel turns on its own axle so the carriage can roll. The rim rests on the seabed.
+for(const s of sides)for(const [i,z] of [-5,8].entries()){
+ const y=3.5
+ joint('wheel_'+(s<0?'l':'r')+i,[s*7,y,z],'body')
+ // Three stacked rims keep the corners within a third of a pixel of the radius, so the rolling wheel never bobs.
+ box('dark',s*7,y,z,2,7,3)
+ box('dark',s*7,y,z,2,3,7)
+ box('dark',s*7,y,z,2,5,5)
+ box('oak',s*7.6,y,z,1,5,1)
+ box('oak',s*7.6,y,z,1,1,5)
+ box('bronze',s*8.2,y,z,1,2,2)
+}
+p.wheel=3.5

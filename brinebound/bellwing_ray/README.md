@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:bellwing_ray,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 0.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip falters through two weak wingbeats, glides down to the seabed and lays the bell on its side. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
+Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 0.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip falters through two weak wingbeats, glides down to the seabed and lays the bell on its side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 

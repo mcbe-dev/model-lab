@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:abyssal_keymaster,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 2.1 blocks across and 2.2 blocks high. The `unlock` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip shudders through the mantle, lowers the gate key, tips the anchor over and lets the helmet slump as the arms settle flat on the seabed. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
+Give this passive rig room on the seabed. The collision box measures 2.1 blocks across and 2.2 blocks high. The `unlock` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip shudders through the mantle, lowers the gate key, tips the anchor over and lets the helmet slump as the arms settle flat on the seabed. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 

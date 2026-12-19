@@ -40,7 +40,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:archive_scribe ~ ~ ~
 ```
 
-Every custodian accepts the `modelling:death` event. It plays the full death clip, stops any spell in progress and then removes the entity. A death from damage starts the same clip, but Bedrock removes the body after about one second.
+Every custodian accepts the `modelling:death` event. It plays the full death clip, stops any spell in progress and then removes the entity. A fatal hit or `/kill` triggers the same event through a damage sensor, so health never reaches zero. The custodian never tips onto its side like a vanilla mob. It stops moving, wandering and casting, ignores further damage and plays the whole clip before it disappears. The body rests on the floor in its final pose.
 
 ```text
 /event entity @e[type=modelling:zenith_keeper,c=1] modelling:death

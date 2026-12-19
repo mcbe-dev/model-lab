@@ -10,7 +10,7 @@ import {products} from './models.mjs'
 import {spells,emitSpell,gem,shapes} from './spells.mjs'
 import './simulate.mjs'
 import {flames} from './fire.mjs'
-import {dying} from './death.mjs'
+import {dying,sensor} from './death.mjs'
 process.chdir(import.meta.dirname)
 const uuids=new Set()
 function pack(file){
@@ -97,7 +97,20 @@ for(const {id,bones} of products){
  assert.equal(entity.events['modelling:death'].set_property['modelling:dying'],true)
  assert.equal(entity.component_groups['modelling:fading']['minecraft:timer'].time,fall.animation_length+.5)
  assert.equal(entity.events['modelling:remove'].add.component_groups[0],'modelling:gone')
- if(spells[id])assert.deepEqual(entity.events['modelling:death'].remove.component_groups,['modelling:roam','modelling:locked'])
+ assert.deepEqual(entity.events['modelling:death'].remove.component_groups,spells[id]?['modelling:roam','modelling:locked']:['modelling:roam'])
+ // Fatal damage starts the death event and a dying body takes no damage, so vanilla death never runs.
+ assert.deepEqual(entity.components['minecraft:damage_sensor'].triggers.slice(0,2),sensor)
+ assert.equal(sensor[0].on_damage.event,'modelling:death')
+ assert(sensor.every(t=>t.deals_damage==='no'))
+ // Nothing that moves, wanders or casts stays on a dying body or can be added back.
+ for(const key of ['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around','minecraft:behavior.nearest_attackable_target','minecraft:behavior.melee_attack'])
+  assert(!entity.components[key],key)
+ assert(entity.component_groups['modelling:roam']['minecraft:behavior.random_stroll'])
+ assert.equal(entity.component_groups['modelling:fading']['minecraft:movement'].value,0)
+ for(const [name,event] of Object.entries(entity.events))if(event.sequence||name==='minecraft:entity_spawned'){
+  assert.deepEqual(event.sequence[0].filters,{test:'bool_property',domain:'modelling:dying',operator:'!=',value:true},name)
+ }
+ for(const event of ['modelling:resume','modelling:anchor'])if(spells[id])assert(entity.events[event].sequence,event)
  const walk=clips[client.animations.walk].bones
  const ritual=controllers[client.animations.state].states.ritual.animations[0]
  const action=clips[client.animations[ritual]].bones

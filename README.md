@@ -1,6 +1,6 @@
 # Minecraft Bedrock modeling and textures
 
-Browse nine themed add-ons and four [individual projects](etc/). Open a collection for its models, animation reels and summon commands.
+Browse nine themed add-ons and five [individual projects](etc/). Open a collection for its models, animation reels and summon commands.
 
 ### [Create Workshop](create_workshop/)
 
@@ -60,6 +60,10 @@ Browse nine themed add-ons and four [individual projects](etc/). Open a collecti
 ### [SkyGear Sieve](etc/skygear_sieve/)
 
 ![SkyGear Sieve](etc/skygear_sieve/previews/skygear_sieve-3d.png)
+
+### [SkyGear Essence Extractor](etc/skygear_essence_extractor/)
+
+![SkyGear Essence Extractor](etc/skygear_essence_extractor/previews/skygear_essence_extractor-3d.png)
 
 ## Working with the models
 

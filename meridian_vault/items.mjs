@@ -33,7 +33,7 @@ Object.assign(styles,{
   if(r<1)return px<0&&py<0?jade[4]:jade[3]
   if(r<1.6)return px+py<0?bronze[4]:bronze[2]
   if(abs(px)<1||abs(py)<1)return px<0||py<0?gold[4]:gold[3]
-  return bronze[0]
+  return hash(x0(px),x0(py),83)<.25?bronze[1]:bronze[0]
  }),
  astroface:f=>face(f,(px,py,r)=>{
   // The tympan: a navy sky engraved with the tropic and a few stars.
@@ -183,7 +183,8 @@ function face(f,inner){
  const px=x-(W-1)/2,py=y-(H-1)/2,r=hypot(px,py)
  if(!within(px,py-1)||!within(px-1,py))return px+py<-4?gold[5]:gold[4]
  if(!within(px,py+1)||!within(px+1,py))return gold[2]
- if(r>=3.4)return gold[3]
+ // Brushed brass: scattered darker and brighter 1-2 texel marks on the rim.
+ if(r>=3.4)return pick(gold,3+(hash(x,y,side+90)<.22?-1:hash(x,y,side+91)<.12?1:0))
  return inner(px,py,r)
 }
 

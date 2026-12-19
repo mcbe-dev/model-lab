@@ -121,23 +121,28 @@ export const styles={
   }
   if(row===0)return pick(ivory,b+1)
   if(row===6||u===14)return pick(ivory,b-1)
-  // Broad low-contrast patches, three to four texels across.
-  return hash((u>>2)+stone*3,(row/3|0)+course*3,side+60)<.3?pick(ivory,b===3?4:3):pick(ivory,b)
+  // Broad low-contrast patches, three to four texels across, crossed by
+  // faint diagonal veins and 2x1 specks so large faces keep their grain.
+  let t=hash((u>>2)+stone*3,(row/3|0)+course*3,side+60)<.3?(b===3?4:3):b
+  const vein=(x+2*y+((y>>2)&1)*3+side*5)&15
+  if(vein===0||vein===1&&hash(x,y,seed)<.5)t=Math.min(t,b)-1
+  else if(hash(x>>1,y,seed+11)<.08)t-=1
+  else if(hash(x>>1,y,seed+13)<.06)t+=1
+  return pick(ivory,t)
  },
  gear(f){
   // Slate tile: light brass outer frame, dark inner line, quiet field.
   const {x,y,side}=f,edge=Math.min(x,y,15-x,15-y)
   if(edge===0)return x===15||y===15?bronze[2]:bronze[4]
   if(edge===1)return robe[0]
-  const slate=(x,y)=>hash(x>>2,y>>2,side+20)<.25?robe[3]:hash(x>>1,y,side+21)<.06?robe[1]:robe[2]
-  if(side<4){
-   // Sides: plain slate held by four brass rivets with their drop shadows.
-   const rx=x===3||x===12,ry=y===3||y===12
-   if(rx&&ry)return gold[4]
-   if((x===4||x===13)&&(y===4||y===13))return robe[0]
-   return slate(x,y)
+  // Slate keeps a fine grain: 2x1 lighter flecks, a few dark pits and soft patches.
+  const slate=(x,y)=>{
+   let t=2+(hash(x>>2,y>>2,side+20)<.25?1:0)
+   if(hash(x>>1,y,side+22)<.22)t+=1
+   else if(hash(x,y,side+21)<.1)t-=1
+   return pick(robe,Math.min(t,4))
   }
-  // Top and bottom carry a ten-texel escapement wheel, clear of the frame by
+  // Every face carries a ten-texel escapement wheel, clear of the frame by
   // a texel, lit from the upper left with a one-texel shadow to the lower right.
   const at=(x,y)=>x<3||y<3||x>12||y>12?'.':wheel[y-3][x-3]
   const c=at(x,y)
@@ -152,20 +157,21 @@ export const styles={
   // Walnut planks four rows deep: a light upper edge, a dark seam, long grain
   // clusters and a few 1x2 nicks. Rows continue around every corner.
   const {x,y,side}=f
-  if(side>3)return x===0?bronze[4]:hash(x,y>>2,side+4)<.3?bronze[2]:bronze[3]
+  if(side>3)return x===0?bronze[4]:hash(x,y>>1,side+4)<.3?bronze[2]:hash(x,y>>1,side+5)<.15?bronze[4]:bronze[3]
   const r=y&3,plank=y>>2,narrow=f.W<=2
-  if(r===0)return narrow?bronze[3]:bronze[4]
+  if(r===0)return narrow||hash(x>>2,plank,side+7)<.3?bronze[3]:bronze[4]
   if(r===3)return narrow?bronze[2]:bronze[1]
   if(r===1&&hash(x>>1,plank,side+6)<.06)return bronze[1]
   const b=hash(plank,side,8)<.5?3:2
-  return hash(x>>3,y,side+9)<.3?pick(bronze,b===3?2:3):pick(bronze,b)
+  if(hash(x>>1,y,side+10)<.12)return pick(bronze,b+1)
+  return hash(x>>2,y,side+9)<.35?pick(bronze,b===3?2:3):pick(bronze,b)
  },
  board(f){
   const {x,y,side}=f
   // A brass nosing on the front edge and a contact shadow underneath.
-  if(side===1)return y===0?gold[4]:gold[2]
+  if(side===1)return y===0?(hash(x,0,14)<.2?gold[3]:gold[4]):hash(x,y,15)<.25?gold[3]:gold[2]
   if(side===5)return hash(x>>2,y>>2,12)<.3?bronze[2]:bronze[1]
-  if(side===4)return (x&3)===3?bronze[2]:y===0?bronze[4]:hash(x>>2,y>>3,9)<.3?bronze[2]:bronze[3]
+  if(side===4)return (x&3)===3?bronze[2]:y===0?bronze[4]:hash(x,y>>1,9)<.3?bronze[2]:hash(x,y>>1,10)<.12?bronze[4]:bronze[3]
   return styles.wood(f)
  },
  backing(f){
@@ -218,7 +224,7 @@ export const styles={
  },
  coal(f){
   const {x,y,side}=f
-  if(side===4&&hash(x,y,5)<.14)return hash(x,y,6)<.5?jade[2]:teal[4]
+  if(side===4&&hash(x,y,5)<.25)return hash(x,y,6)<.5?jade[2]:teal[4]
   return pick(ink,1+(hash(x,y,side)<.4?1:0))
  },
  flame(f,shape){
@@ -261,7 +267,9 @@ export const styles={
   let t=k===0?4:k===1?2:3
   // Contact shadow under the collar and above the base band.
   if(y===2||y===13)t-=1
-  if(k!==1&&hash(x,y>>2,side+30)<.08)t-=1
+  if(((x*2+y+side*3)%11)===0)t-=1
+  else if(k!==1&&hash(x,y>>1,side+30)<.18)t-=1
+  else if(k===2&&hash(x,y>>1,side+32)<.15)t+=1
   return pick(ivory,t)
  }
 }

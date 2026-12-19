@@ -212,6 +212,45 @@ for (const {id, components} of items) {
   }
   assert(opaque > 40, id + ' icon is too small')
  }
+ // The held model: one grip bone bound to the hand slot, with the prop beneath it.
+ const geometry = json(zip['RP/models/entity/' + id + '.geo.json'])
+ assert(Number(geometry.format_version.split('.')[1]) >= 16 && geometry.format_version.startsWith('1.'), id + ' geometry format')
+ const {description, bones} = geometry['minecraft:geometry'][0]
+ assert.equal(description.identifier, 'geometry.modelling.' + id)
+ const roots = bones.filter(b => !b.parent)
+ assert.equal(roots.length, 1, id + ' needs a single top-level bone')
+ assert.deepEqual(roots[0], {name: 'grip_root', pivot: roots[0].pivot, binding: 'q.item_slot_to_bone_name(c.item_slot)'}, id + ' grip binding')
+ const seen = new Set()
+ for (const {name, parent} of bones) {
+  assert(!seen.has(name) && (!parent || seen.has(parent)), name)
+  seen.add(name)
+ }
+ const project = json(fs.readFileSync(id + '/' + id + '.bbmodel'))
+ const atlas = PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64'))
+ const texture = PNG.sync.read(Buffer.from(zip['RP/textures/entity/' + id + '.png']))
+ assert.deepEqual([description.texture_width, description.texture_height], [texture.width, texture.height])
+ assert(texture.data.equals(atlas.data), id + ' texture differs from the project')
+ assert.equal(project.elements.length, bones.flatMap(b => b.cubes ?? []).length)
+ checkAtlas({bones: bones.map(b => ({cubes: [], ...b}))}, atlas)
+ const {low, high} = bounds(vertices(bones.map(b => ({cubes: [], ...b}))))
+ const extent = high.map((v, i) => v - low[i])
+ assert(Math.max(...extent) >= 4 && Math.max(...extent) <= 16, id + ' is not hand-sized: ' + extent)
+ const attachable = json(zip['RP/attachables/' + id + '.json'])['minecraft:attachable'].description
+ assert.equal(attachable.identifier, item.description.identifier)
+ assert.deepEqual(attachable.geometry, {default: description.identifier})
+ assert.deepEqual(attachable.materials, {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'})
+ assert.deepEqual(attachable.textures, {default: 'textures/entity/' + id, enchanted: 'textures/misc/enchanted_item_glint'})
+ assert(zip['RP/' + attachable.textures.default + '.png'], id + ' attachable texture')
+ assert.deepEqual(attachable.render_controllers, ['controller.render.item_default'])
+ assert.deepEqual(attachable.scripts.animate, ['hold'])
+ const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+ const hold = clips[attachable.animations.hold]
+ assert(hold && hold.loop === true, id + ' hold pose')
+ assert.deepEqual(Object.keys(hold.bones), ['grip_root'])
+ assert(Object.values(hold.bones.grip_root).flat().some(v => String(v).includes('c.is_first_person')), id + ' needs a first-person branch')
+ for (const key of ['3d', 'front', 'back', 'left', 'right', 'top', 'bottom', 'texture', 'hold-first', 'hold-third']) {
+  assert(fs.existsSync(id + '/previews/' + id + '-' + key + '.png'), id + ' preview ' + key)
+ }
  const food = item.components['minecraft:food']
  if (food) assert(item.components['minecraft:use_animation'] && item.components['minecraft:use_modifiers'], id + ' food needs use components')
  const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-icon.png'))

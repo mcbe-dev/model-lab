@@ -1,8 +1,8 @@
 import {PNG} from 'pngjs'
 import {ramps} from './paint.mjs'
+import {product} from './kit.mjs'
 
 const {iron, slate, steel, red, ivory, copper, wood, smoke, lava, gold} = ramps
-const title = id => id.split('_').map(word => word[0].toUpperCase() + word.slice(1)).join(' ')
 
 // Each icon is a 16x16 grid. A dot is transparent; the build traces a 1 px iron outline around the shape.
 // Keys listed in bare, such as steam, stay unoutlined.
@@ -68,7 +68,7 @@ const icons = {
 ................`
  },
  forge_hammer: {
-  keys: {a: slate[5], b: slate[4], c: slate[3], d: slate[2], e: slate[1], s: steel[4], h: wood[4], i: wood[3], j: wood[2]},
+  keys: {a: slate[5], b: slate[4], c: slate[3], d: slate[2], e: slate[1], s: steel[4], h: ivory[3], i: ivory[2], r: red[4], q: red[2], k: iron[3]},
   paint(x, y) {
    const d1 = x - y, d2 = x + y
    if (d1 >= 4 && d1 <= 8 && d2 >= 9 && d2 <= 21) {
@@ -76,14 +76,19 @@ const icons = {
     if (d2 >= 20) return 'e'
     return d1 === 4 ? 'a' : d1 === 8 ? 'e' : d1 === 5 ? 'b' : d1 === 7 ? 'd' : 'c'
    }
-   if (d1 >= -11 && d1 < 4 && (d2 === 15 || d2 === 16)) return d2 === 15 ? (d1 % 4 === 0 ? 'i' : 'h') : d1 < -8 ? 'j' : 'i'
+   if (d1 >= -11 && d1 < 4 && (d2 === 15 || d2 === 16)) {
+    if (d1 < -10) return 'k'
+    if (d1 < -5) return d2 === 15 ? (d1 % 2 ? 'r' : 'q') : 'q'
+    return d2 === 15 ? 'h' : 'i'
+   }
    return '.'
   }
  },
  shift_token: {
-  keys: {a: gold[5], b: gold[4], c: gold[3], d: gold[2], e: gold[1], f: gold[0], m: copper[1]},
+  keys: {a: gold[5], b: gold[4], c: gold[3], d: gold[2], e: gold[1], f: gold[0], s: steel[4]},
   paint(x, y) {
    const r = Math.hypot(x - 7.5, y - 8.5)
+   if (y <= 2 && r > 6.6) return (y === 0 && x >= 6 && x <= 9) || (y > 0 && (x === 6 || x === 9)) ? 's' : '.'
    if (r > 6.6) return '.'
    if (Math.hypot(x - 7.5, y - 4.5) < 1.2) return '.'
    if (Math.hypot(x - 7.5, y - 4.5) < 2) return 'f'
@@ -98,38 +103,97 @@ const icons = {
  }
 }
 
-export const items = [
- {
-  id: 'steel_ingot', category: 'items',
+// Every item is a held model. The prop hangs from a grip_root bone whose pivot sits in the fist.
+// hold gives the grip_root pose for each camera: rotation in degrees, then position in units.
+export const items = []
+const item = (id, options) => {
+ const kit = product(items, id, {item: true, yaw: .62, pitch: .36, ...options})
+ kit.bone('grip_root', 0, 0, 0, null)
+ kit.bone('body', 0, 0, 0, 'grip_root')
+ return kit
+}
+{
+ const {box} = item('steel_ingot', {
+  category: 'items',
   story: 'A bar of cooled foundry steel with the stamp of the night shift. The armadillo will trade one for a warm spot by the furnace.',
-  components: {'minecraft:max_stack_size': 64}
- },
- {
-  id: 'ember_coal', category: 'items',
+  components: {'minecraft:max_stack_size': 64},
+  hold: {third: {rotation: [-15, 0, 0], position: [0, 0, 0]}, first: {rotation: [-5, 25, 10], position: [-1, 1, 0]}}
+ })
+ // The fist closes around the back third of the bar.
+ box('steel', 0, 0, -3.5, 7, 3, 12)
+ box('stamp', 0, 2, -3.5, 5, 1, 10)
+}
+{
+ const {box} = item('ember_coal', {
+  category: 'items',
   story: 'A lump of coal that never quite went out. It still burns in a furnace for twice as long as the ordinary kind.',
-  components: {'minecraft:max_stack_size': 64, 'minecraft:fuel': {duration: 160}}
- },
- {
-  id: 'foundry_tea', category: 'items',
+  components: {'minecraft:max_stack_size': 64, 'minecraft:fuel': {duration: 160}},
+  hold: {third: {rotation: [0, 20, 0], position: [0, -1, -3]}, first: {rotation: [10, 20, 0], position: [-2, 1, -2]}}
+ })
+ box('ember', 0, -.5, -3, 7, 6, 7)
+ box('ember', .5, 0, -3.5, 5, 7, 5, {yaw: 45, pitch: 15})
+ box('ember', -2.5, 1.5, -2, 4, 3, 4, {roll: 25, yaw: 20})
+ box('ember', 2.5, -2, -1, 4, 3, 5, {roll: -20})
+}
+{
+ const {box} = item('foundry_tea', {
+  category: 'items',
   story: 'Strong black tea in a chipped enamel mug, brewed on the lid of the pouring furnace. It is always hot and can be drunk at any time.',
   components: {
    'minecraft:max_stack_size': 16,
    'minecraft:food': {nutrition: 3, saturation_modifier: 0.6, can_always_eat: true},
    'minecraft:use_animation': 'drink',
    'minecraft:use_modifiers': {use_duration: 1.6, movement_modifier: 0.35}
-  }
- },
- {
-  id: 'forge_hammer', category: 'equipment',
-  story: 'A smith\'s cross-peen hammer with a slate head and a worn ash handle. It is held like a tool and hits a little harder than a fist.',
-  components: {'minecraft:max_stack_size': 1, 'minecraft:hand_equipped': true, 'minecraft:damage': 5}
- },
- {
-  id: 'shift_token', category: 'items',
-  story: 'A brass clocking-in token punched for its hook. Number nine has not been collected since the owners left.',
-  components: {'minecraft:max_stack_size': 16}
+  },
+  hold: {third: {rotation: [0, -90, 0], position: [0, 0, 0]}, first: {rotation: [0, -120, 0], position: [-1, 1, 0]}}
+ })
+ // The handle sits at the origin so the fist closes around it.
+ box('ivory', -6, -4, 0, 6, 1, 6)
+ box('enamel', -6, -0.5, 0, 7, 6, 7)
+ for (const s of [-1, 1]) {
+  box('ivory', -6, 3, s * 3, 7, 1, 1)
+  box('ivory', -6 + s * 3, 3, 0, 1, 1, 5)
  }
-].map(item => ({...item, title: title(item.id), item: true}))
+ box('red', -1.5, 2, 0, 2, 1, 2)
+ box('red', -1.5, -2.5, 0, 2, 1, 2)
+ box('red', 0, 0, 0, 1, 5, 2)
+ box('smoke', -7, 6, 0, 2, 2, 2)
+ box('smoke', -5, 8, -1, 2, 2, 2)
+ box('smoke', -6.5, 10, 0, 1, 1, 1)
+}
+{
+ const {box} = item('forge_hammer', {
+  category: 'equipment',
+  story: 'A smith\'s cross-peen hammer with a slate head and a worn ash handle. It is held like a tool and hits a little harder than a fist.',
+  components: {'minecraft:max_stack_size': 1, 'minecraft:hand_equipped': true, 'minecraft:damage': 5},
+  hold: {third: {rotation: [-75, 0, 0], position: [0, 0, 0]}, first: {rotation: [-45, 20, 10], position: [-1, 0, 0]}}
+ })
+ box('iron', 0, -3, 0, 3, 1, 3)
+ box('wrap', 0, -1, 0, 3, 3, 3)
+ box('ash', 0, 3, 0, 2, 7, 2)
+ box('iron', 0, 6, 0, 3, 2, 3)
+ box('slate', 0, 8.5, 0, 4, 4, 7)
+ box('steel', 0, 8.5, -4, 5, 5, 1)
+ box('steel', 0, 8.5, 4.5, 4, 2, 2)
+}
+{
+ const {box} = item('shift_token', {
+  category: 'items',
+  story: 'A brass clocking-in token punched for its hook. Number nine has not been collected since the owners left.',
+  components: {'minecraft:max_stack_size': 16},
+  hold: {third: {rotation: [-60, 0, 0], position: [0, 0, 0]}, first: {rotation: [-45, 0, 15], position: [-1, 0, 0]}}
+ })
+ // The fingers pinch the lower rim, so the stamped face stays in view.
+ const c = 4.5
+ box('token', 0, c, 0, 7, 7, 1)
+ for (const s of [-1, 1]) {
+  box('gold', 0, c + s * 4, 0, 5, 1, 2)
+  box('gold', s * 4, c, 0, 1, 5, 2)
+  for (const t of [-1, 1]) box('gold', s * 3, c + t * 3, 0, 1, 1, 2)
+ }
+ box('steel', 0, c + 6, 0, 3, 1, 1)
+ for (const s of [-1, 1]) box('steel', s * 1.5, c + 5, 0, 1, 2, 1)
+}
 
 // Fill the grid, then trace an outline on every empty pixel that touches the shape.
 export function icon(id) {

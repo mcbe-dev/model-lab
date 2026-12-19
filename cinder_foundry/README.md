@@ -28,16 +28,11 @@
 | [Tool Rack](tool_rack/) | ![Tool Rack](tool_rack/previews/tool_rack-3d.png) | ![Tool Rack](tool_rack/previews/tool_rack-3d.png) |
 | [Coal Bunker](coal_bunker/) | ![Coal Bunker](coal_bunker/previews/coal_bunker-3d.png) | ![Coal Bunker](coal_bunker/previews/coal_bunker-3d.png) |
 | [Chain Hoist](chain_hoist/) | ![Chain Hoist](chain_hoist/previews/chain_hoist-3d.png) | ![Chain Hoist](chain_hoist/previews/chain_hoist-3d.png) |
-
-### Items
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-| [Steel Ingot](steel_ingot/) | ![Steel Ingot](steel_ingot/previews/steel_ingot-icon.png) | ![Steel Ingot](steel_ingot/previews/steel_ingot-icon.png) |
-| [Ember Coal](ember_coal/) | ![Ember Coal](ember_coal/previews/ember_coal-icon.png) | ![Ember Coal](ember_coal/previews/ember_coal-icon.png) |
-| [Foundry Tea](foundry_tea/) | ![Foundry Tea](foundry_tea/previews/foundry_tea-icon.png) | ![Foundry Tea](foundry_tea/previews/foundry_tea-icon.png) |
-| [Forge Hammer](forge_hammer/) | ![Forge Hammer](forge_hammer/previews/forge_hammer-icon.png) | ![Forge Hammer](forge_hammer/previews/forge_hammer-icon.png) |
-| [Shift Token](shift_token/) | ![Shift Token](shift_token/previews/shift_token-icon.png) | ![Shift Token](shift_token/previews/shift_token-icon.png) |
+| [Steel Ingot](steel_ingot/) | ![Steel Ingot](steel_ingot/previews/steel_ingot-3d.png) | ![Steel Ingot](steel_ingot/previews/steel_ingot-3d.png) |
+| [Ember Coal](ember_coal/) | ![Ember Coal](ember_coal/previews/ember_coal-3d.png) | ![Ember Coal](ember_coal/previews/ember_coal-3d.png) |
+| [Foundry Tea](foundry_tea/) | ![Foundry Tea](foundry_tea/previews/foundry_tea-3d.png) | ![Foundry Tea](foundry_tea/previews/foundry_tea-3d.png) |
+| [Forge Hammer](forge_hammer/) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) |
+| [Shift Token](shift_token/) | ![Shift Token](shift_token/previews/shift_token-3d.png) | ![Shift Token](shift_token/previews/shift_token-3d.png) |
 
 [Download all twenty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -99,7 +94,7 @@ Stack [Furnace Stacks](furnace_stack/) into a chimney beside the [Pouring Furnac
 
 ## Items
 
-The foundry also hands out five plain items. [Steel Ingot](steel_ingot/) and [Ember Coal](ember_coal/) are materials, and Ember Coal burns twice as long as coal in a furnace. [Foundry Tea](foundry_tea/) is a drink that can be taken at any time. The [Forge Hammer](forge_hammer/) is held like a tool and deals 5 damage. The [Shift Token](shift_token/) is a keepsake. The items use vanilla components and no scripts.
+The foundry also hands out five held items. Each one is a small 3D model that the player carries in the hand, with a flat 16 px icon for the inventory. [Steel Ingot](steel_ingot/) and [Ember Coal](ember_coal/) are materials, and Ember Coal burns twice as long as coal in a furnace. [Foundry Tea](foundry_tea/) is an enamel mug of tea that can be drunk at any time. The [Forge Hammer](forge_hammer/) is held like a tool and deals 5 damage. The [Shift Token](shift_token/) is a brass keepsake. The items use vanilla components, an attachable with one hold pose per camera and no scripts.
 
 ## Source and checks
 

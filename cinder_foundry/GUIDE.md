@@ -11,6 +11,7 @@ Use this guide for new members of the foundry. The [gallery](README.md) shows th
 - Leave a gap between plates that move past each other. Connect them with a narrow neck or wrist that stays buried in both parts.
 - Name a bone `smoke_*` or `ember_*` when it holds a drifting cube. The ground and clearance checks skip these bones.
 - Keep block models within 30 units on each axis and on a single bone.
+- Model a held item at 4 to 16 units in [items.mjs](items.mjs). Put the grip point at the origin. The build exports it under a single `grip_root` bone bound to the hand slot. Set its first- and third-person `hold` pose in the item entry.
 
 ## Pixel art
 

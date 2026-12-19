@@ -225,6 +225,49 @@ const styles = {
   if (fleck > .94) return smoke[3]
   return pick(slate, Math.max(0, tone))
  },
+ // Held items. Each one keeps to the creature and block ramps.
+ stamp(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 4 || W < 5 || H < 8) return metal(steel, 3, f)
+  const cx = Math.floor(W / 2), top = Math.floor(H / 2) - 2
+  if (y === top && Math.abs(x - cx) <= 1 || x === cx && y > top && y <= top + 3) return steel[1]
+  if (y === top + 1 && Math.abs(x - cx) === 1 || x === cx + 1 && y > top + 1 && y <= top + 4) return steel[5]
+  return metal(steel, 3, f)
+ },
+ ember(f) {
+  const {x, y, side} = f
+  const n = noise(x, y, f, side + 31, 2), m = noise(x, y, f, side + 7, 1)
+  if (n > .84) return pick(lava, 2.5 + m * 3.5)
+  if (n > .76) return lava[m > .5 ? 1 : 0]
+  return iron[Math.round(m * 2.2 + (side === 4 ? 1 : 0))]
+ },
+ enamel(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return rim(f) === 0 ? ivory[3] : pick(wood, 2 + noise(x, y, f, 4, 1) * 1.4 + ((x + y) % 4 === 0 ? 1 : 0))
+  const chip = noise(x, y, f, side + 13, 1)
+  if (side < 4 && chip > .95) return iron[1]
+  if (side < 4 && chip > .9) return ivory[4]
+  if (side === 1 && x === 1 && y === 1 && W > 4 && H > 4) return red[5]
+  return metal(red, 3, f)
+ },
+ // Pale ash with a grain line every other column and darker end grain.
+ ash(f) {
+  const {x, y, side} = f
+  if (side > 3) return pick(ivory, 1 + noise(x, y, f, 9, 1))
+  return pick(ivory, 2 + (x % 2 ? -1 : 0) + (noise(x, y, f, side + 9, 1) > .7 ? 1 : 0))
+ },
+ wrap: f => f.side < 4 && (f.x + f.y) % 3 === 0 ? red[1] : metal(red, 3, f),
+ token(f) {
+  const {x, y, W, H, side} = f
+  if ((side !== 1 && side !== 3) || W < 7 || H < 7) return styles.gold(f)
+  const cx = Math.floor(W / 2)
+  if (x === cx && y === 0) return iron[0]
+  if (side === 3) return rim(f) === 0 ? gold[1] : pick(gold, 1.6 + noise(x, y, f, 3, 1) * 1.2)
+  const digit = ['111', '1.1', '111', '..1', '111'], gx = x - cx + 1, gy = y - 1
+  if (gx >= 0 && gx < 3 && gy >= 0 && gy < 5 && digit[gy][gx] === '1') return gold[5]
+  if (gx >= 1 && gx < 4 && gy >= 1 && gy < 6 && digit[gy - 1][gx - 1] === '1') return gold[0]
+  return rim(f) === 0 ? gold[1] : pick(gold, 1.6 + noise(x, y, f, 3, 1) * 1.2)
+ },
  coal(f) {
   const {x, y, side} = f
   const n = noise(x, y, f, side + 21, 1), m = noise(x, y, f, side + 5, 2)

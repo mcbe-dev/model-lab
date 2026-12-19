@@ -105,7 +105,11 @@ const eggs = {
  cinder_hound: ['#38313c', '#a53e36'], spark_pup: ['#474049', '#fdb626'], ladle_pelican: ['#96939a', '#e0802a'],
  bolt_beetle: ['#8a2e2c', '#b0adb2'], tipper_cart: ['#a53e36', '#fa8e16'], sprue_salamander: ['#2b252f', '#fed84a'],
  ember_moth: ['#c69e6c', '#ee660c'], flywheel_tortoise: ['#5d5662', '#96939a'], mold_toad: ['#4b4450', '#fdb626'],
- kiln_bear: ['#2b252f', '#b86e3a']
+ kiln_bear: ['#2b252f', '#b86e3a'],
+ bellows_bulldog: ['#38313c', '#704428'], clinker_dachshund: ['#2b252f', '#c05648'], hoist_giraffe: ['#96939a', '#fdb626'],
+ coke_ram: ['#201b24', '#b86e3a'], rivet_squirrel: ['#8a2e2c', '#fed84a'], spanner_crow: ['#201b24', '#b0adb2'],
+ gauge_owl: ['#474049', '#d0cdce'], smelter_mole: ['#2b252f', '#fdb626'], pipe_serpent: ['#38313c', '#d8924e'],
+ billet_rhino: ['#5d5662', '#fcc844']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

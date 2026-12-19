@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Billet Rhino BP",
+    "description": "Cinder Foundry • Billet Rhino",
+    "uuid": "28a39923-cb7b-4ac5-8fd9-6482a8357270",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "09b9bd39-8128-4da7-8233-226c419bb692",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f4093ada-7a8f-407e-862d-d1ae882615d3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

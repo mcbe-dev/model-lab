@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:gauge_owl",
+      "geometry": {
+        "default": "geometry.modelling.gauge_owl"
+      },
+      "textures": {
+        "default": "textures/entity/gauge_owl",
+        "dim1": "textures/entity/gauge_owl_dim1",
+        "dim2": "textures/entity/gauge_owl_dim2",
+        "dim3": "textures/entity/gauge_owl_dim3",
+        "dim4": "textures/entity/gauge_owl_dim4",
+        "dim5": "textures/entity/gauge_owl_dim5",
+        "dim6": "textures/entity/gauge_owl_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.gauge_owl.idle",
+        "walk": "animation.modelling.gauge_owl.walk",
+        "swivel": "animation.modelling.gauge_owl.swivel",
+        "hit": "animation.modelling.gauge_owl.hit",
+        "death": "animation.modelling.gauge_owl.death",
+        "state": "controller.animation.modelling.gauge_owl"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.gauge_owl"
+      ],
+      "spawn_egg": {
+        "base_color": "#474049",
+        "overlay_color": "#d0cdce"
+      }
+    }
+  }
+}

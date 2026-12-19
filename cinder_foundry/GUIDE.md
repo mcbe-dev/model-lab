@@ -1,6 +1,6 @@
 # Cinder Foundry art and animation guide
 
-Use this guide for new members of the foundry. The [gallery](README.md) shows the twenty creatures, fourteen blocks and five items that set the style.
+Use this guide for new members of the foundry. The [gallery](README.md) shows the thirty creatures, fourteen blocks and five items that set the style.
 
 ## Shape and rig
 

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rivet Squirrel BP",
+    "description": "Cinder Foundry • Rivet Squirrel",
+    "uuid": "54ed19f4-4703-4778-87d1-718007539659",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "340ef5d8-b005-4485-87bf-98f56d638fbf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9c885d45-779f-494a-8eb0-1a0d9b89fa31",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

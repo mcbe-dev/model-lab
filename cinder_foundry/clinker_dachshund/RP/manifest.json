@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Clinker Dachshund RP",
+    "description": "Cinder Foundry • Clinker Dachshund",
+    "uuid": "ce412ecc-4474-4e88-8a09-bb692a1db710",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5bdcb6e3-b2ba-4834-8e3d-0bc4d646be8b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellows Bulldog BP",
+    "description": "Cinder Foundry • Bellows Bulldog",
+    "uuid": "d590c27d-2949-4ebc-8e8a-6bb6c52212ca",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3efcab86-3ae0-43e4-8027-f06141f1e6a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e1df6015-77c2-4512-8db2-50cd707f7354",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

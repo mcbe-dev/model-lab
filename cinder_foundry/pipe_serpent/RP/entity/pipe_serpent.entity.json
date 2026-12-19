@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pipe_serpent",
+      "geometry": {
+        "default": "geometry.modelling.pipe_serpent"
+      },
+      "textures": {
+        "default": "textures/entity/pipe_serpent",
+        "dim1": "textures/entity/pipe_serpent_dim1",
+        "dim2": "textures/entity/pipe_serpent_dim2",
+        "dim3": "textures/entity/pipe_serpent_dim3",
+        "dim4": "textures/entity/pipe_serpent_dim4",
+        "dim5": "textures/entity/pipe_serpent_dim5",
+        "dim6": "textures/entity/pipe_serpent_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pipe_serpent.idle",
+        "slither": "animation.modelling.pipe_serpent.slither",
+        "hiss": "animation.modelling.pipe_serpent.hiss",
+        "hit": "animation.modelling.pipe_serpent.hit",
+        "death": "animation.modelling.pipe_serpent.death",
+        "state": "controller.animation.modelling.pipe_serpent"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pipe_serpent"
+      ],
+      "spawn_egg": {
+        "base_color": "#38313c",
+        "overlay_color": "#d8924e"
+      }
+    }
+  }
+}

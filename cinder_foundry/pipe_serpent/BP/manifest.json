@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pipe Serpent BP",
+    "description": "Cinder Foundry • Pipe Serpent",
+    "uuid": "64b65b01-4b03-48e0-8d96-02db956ee9cd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e4f99def-f731-4023-8ffb-97e498be8032",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f82dea80-4723-4290-8e74-9e1930707976",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

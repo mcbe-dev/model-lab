@@ -39,7 +39,12 @@ export function renderScene(models) {
   ['cinder_hound', -22, 0, -30, .35, .3, 14, 9], ['spark_pup', -54, 0, -36, .7, .2, 9, 6],
   ['ladle_pelican', -128, 0, -34, .9, .5, 10, 8], ['bolt_beetle', -76, 0, -68, .6, .3, 14, 9],
   ['tipper_cart', 132, 0, 34, -.9, .4, 12, 12], ['sprue_salamander', -126, 0, 6, .2, .5, 8, 20],
-  ['mold_toad', -12, 0, -66, .2, .3, 10, 8]
+  ['mold_toad', -12, 0, -66, .2, .3, 10, 8],
+  ['hoist_giraffe', -100, 0, 22, .55, .5, 12, 12], ['billet_rhino', 40, 0, 62, -.4, .3, 18, 16],
+  ['bellows_bulldog', 100, 0, -34, -.6, .4, 12, 10], ['clinker_dachshund', -100, 0, -62, .8, .2, 8, 14],
+  ['coke_ram', 104, 0, 66, -.7, .6, 14, 12], ['rivet_squirrel', 52, 0, -46, -.2, .5, 6, 6],
+  ['spanner_crow', 6, 0, -40, .3, .3, 6, 6], ['gauge_owl', 140, 0, 6, -.9, .4, 8, 8],
+  ['smelter_mole', -40, 0, -6, .4, .3, 10, 10], ['pipe_serpent', 100, 0, -70, -.9, .3, 8, 16]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .55)
  for (let i = -wide + 1; i < wide; i++) put('slag_channel', i * tile, -7, channelRow * tile, Math.PI / 2)

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coke Ram RP",
+    "description": "Cinder Foundry • Coke Ram",
+    "uuid": "5b5fdf24-6846-47bc-87d8-3c1cd82d4857",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d5b174b2-10ff-4b71-8b43-f0a8be14a2af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spanner Crow RP",
+    "description": "Cinder Foundry • Spanner Crow",
+    "uuid": "e00875bb-e7e5-4649-8860-08b314003408",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "bb3cca3d-539a-428e-8d27-83544963f49f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

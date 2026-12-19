@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gauge Owl BP",
+    "description": "Cinder Foundry • Gauge Owl",
+    "uuid": "5b3454e8-d767-4300-8868-c5b2e676b188",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "18b3bb72-1b67-400f-82e4-7e0be2611bb3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "fb0beeac-12bc-4a50-84a8-0217e1cb20d8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

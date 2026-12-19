@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:billet_rhino",
+      "geometry": {
+        "default": "geometry.modelling.billet_rhino"
+      },
+      "textures": {
+        "default": "textures/entity/billet_rhino",
+        "dim1": "textures/entity/billet_rhino_dim1",
+        "dim2": "textures/entity/billet_rhino_dim2",
+        "dim3": "textures/entity/billet_rhino_dim3",
+        "dim4": "textures/entity/billet_rhino_dim4",
+        "dim5": "textures/entity/billet_rhino_dim5",
+        "dim6": "textures/entity/billet_rhino_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.billet_rhino.idle",
+        "walk": "animation.modelling.billet_rhino.walk",
+        "paw": "animation.modelling.billet_rhino.paw",
+        "hit": "animation.modelling.billet_rhino.hit",
+        "death": "animation.modelling.billet_rhino.death",
+        "state": "controller.animation.modelling.billet_rhino"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.billet_rhino"
+      ],
+      "spawn_egg": {
+        "base_color": "#5d5662",
+        "overlay_color": "#fcc844"
+      }
+    }
+  }
+}

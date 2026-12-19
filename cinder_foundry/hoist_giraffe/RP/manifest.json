@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hoist Giraffe RP",
+    "description": "Cinder Foundry • Hoist Giraffe",
+    "uuid": "0942927d-8ab1-4b9a-81b3-78cd596dd072",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "dc7a60fd-e195-4feb-81e3-b027d1a50d62",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

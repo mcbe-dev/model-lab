@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Clinker Dachshund BP",
+    "description": "Cinder Foundry • Clinker Dachshund",
+    "uuid": "a9ec7dd4-0c15-4923-8ea8-089824d28362",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e4866a08-2e92-4b3f-860e-00d62cced67a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ce412ecc-4474-4e88-8a09-bb692a1db710",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

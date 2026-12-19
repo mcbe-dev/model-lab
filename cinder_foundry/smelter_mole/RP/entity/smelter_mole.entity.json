@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:smelter_mole",
+      "geometry": {
+        "default": "geometry.modelling.smelter_mole"
+      },
+      "textures": {
+        "default": "textures/entity/smelter_mole",
+        "dim1": "textures/entity/smelter_mole_dim1",
+        "dim2": "textures/entity/smelter_mole_dim2",
+        "dim3": "textures/entity/smelter_mole_dim3",
+        "dim4": "textures/entity/smelter_mole_dim4",
+        "dim5": "textures/entity/smelter_mole_dim5",
+        "dim6": "textures/entity/smelter_mole_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.smelter_mole.idle",
+        "walk": "animation.modelling.smelter_mole.walk",
+        "bore": "animation.modelling.smelter_mole.bore",
+        "hit": "animation.modelling.smelter_mole.hit",
+        "death": "animation.modelling.smelter_mole.death",
+        "state": "controller.animation.modelling.smelter_mole"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.smelter_mole"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b252f",
+        "overlay_color": "#fdb626"
+      }
+    }
+  }
+}

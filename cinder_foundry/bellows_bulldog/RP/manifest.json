@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bellows Bulldog RP",
+    "description": "Cinder Foundry • Bellows Bulldog",
+    "uuid": "e1df6015-77c2-4512-8db2-50cd707f7354",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "47993b62-43ad-4e63-8bd8-001cf3ba0ac5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

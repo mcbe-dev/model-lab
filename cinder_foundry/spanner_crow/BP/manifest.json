@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spanner Crow BP",
+    "description": "Cinder Foundry • Spanner Crow",
+    "uuid": "e85f63e6-f228-4a5f-8dcf-3103c30bf7b3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a4fee4fa-33d8-4fbd-8d63-1e07107003c8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e00875bb-e7e5-4649-8860-08b314003408",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

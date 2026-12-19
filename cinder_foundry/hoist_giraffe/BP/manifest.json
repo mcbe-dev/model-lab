@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hoist Giraffe BP",
+    "description": "Cinder Foundry • Hoist Giraffe",
+    "uuid": "fbab2663-fb63-444f-86da-df41efa18a4c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5f31de14-4b15-4150-84cb-02ad4876a232",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0942927d-8ab1-4b9a-81b3-78cd596dd072",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

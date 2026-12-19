@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coke Ram BP",
+    "description": "Cinder Foundry • Coke Ram",
+    "uuid": "b8e6625a-45f3-47ac-8fa0-2d694b480d9b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5c57e442-cc76-4788-8317-4177872e797a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b5fdf24-6846-47bc-87d8-3c1cd82d4857",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

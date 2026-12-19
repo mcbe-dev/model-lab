@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:coke_ram",
+      "geometry": {
+        "default": "geometry.modelling.coke_ram"
+      },
+      "textures": {
+        "default": "textures/entity/coke_ram",
+        "dim1": "textures/entity/coke_ram_dim1",
+        "dim2": "textures/entity/coke_ram_dim2",
+        "dim3": "textures/entity/coke_ram_dim3",
+        "dim4": "textures/entity/coke_ram_dim4",
+        "dim5": "textures/entity/coke_ram_dim5",
+        "dim6": "textures/entity/coke_ram_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.coke_ram.idle",
+        "walk": "animation.modelling.coke_ram.walk",
+        "butt": "animation.modelling.coke_ram.butt",
+        "hit": "animation.modelling.coke_ram.hit",
+        "death": "animation.modelling.coke_ram.death",
+        "state": "controller.animation.modelling.coke_ram"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.coke_ram"
+      ],
+      "spawn_egg": {
+        "base_color": "#201b24",
+        "overlay_color": "#b86e3a"
+      }
+    }
+  }
+}

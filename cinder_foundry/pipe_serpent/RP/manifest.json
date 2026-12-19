@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pipe Serpent RP",
+    "description": "Cinder Foundry • Pipe Serpent",
+    "uuid": "f82dea80-4723-4290-8e74-9e1930707976",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1eab190f-f54a-4a51-8225-f7bd0c2e5c54",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

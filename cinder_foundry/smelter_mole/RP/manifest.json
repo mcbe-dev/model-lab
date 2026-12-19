@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Smelter Mole RP",
+    "description": "Cinder Foundry • Smelter Mole",
+    "uuid": "c05c8478-be8d-4345-88e0-77c61d2744ed",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "84a8f358-f26f-4a37-8c30-99b9260d1c66",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

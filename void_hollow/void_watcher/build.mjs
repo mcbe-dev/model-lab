@@ -6,6 +6,7 @@ import {reserve,paintFrames,frameKeys,energy,installLight,timerScripts} from '..
 import {locomotion} from '../../_motion/gaits.mjs'
 import {installDust} from './dust.mjs'
 import {animate,durations} from './motion.mjs'
+import {sensor,living,grounded} from '../sensor-build.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
@@ -166,14 +167,14 @@ const timer=(time,event)=>({'minecraft:timer':{looping:false,time,time_down_even
 const sync={type:'bool',default:false,client_sync:true}
 json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{[flag]:sync,[dying]:sync}},
- components:{'minecraft:collision_box':{width:1,height:1.65},'minecraft:physics':{has_gravity:false,has_collision:true},'minecraft:health':{value:20,max:20}},
- component_groups:{'modelling:charge':timer(durations.attack,'modelling:reset'),'modelling:fade':timer(durations.death+.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}},
- events:{
+ components:sensor({'minecraft:collision_box':{width:1,height:1.65},'minecraft:physics':{has_gravity:false,has_collision:true},'minecraft:health':{value:20,max:20}}),
+ component_groups:{'modelling:charge':timer(durations.attack,'modelling:reset'),'modelling:fade':{...timer(durations.death+.25,'modelling:remove'),...grounded},'modelling:gone':{'minecraft:instant_despawn':{}}},
+ events:living({
   'modelling:attack':{add:{component_groups:['modelling:charge']},set_property:{[flag]:true}},
   'modelling:reset':{remove:{component_groups:['modelling:charge']},set_property:{[flag]:false}},
   'modelling:death':{remove:{component_groups:['modelling:charge']},add:{component_groups:['modelling:fade']},set_property:{[flag]:false,[dying]:true}},
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
- }
+ })
 }})
 const version=[1,9,0],pack={}
 for(const p of ['BP','RP']){

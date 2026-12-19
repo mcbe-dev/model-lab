@@ -120,7 +120,7 @@ Run each command separately. Use the damage command while the orb grows to test 
 /event entity @e[type=modelling:void_watcher,c=1] modelling:death
 ```
 
-The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](RP/animations/void_watcher.animation.json) using synchronized properties and the hurt and alive queries. The manual death event allows the entire clip to play before despawning. Natural death can be limited by the engine's removal timing. Test both cases separately.
+The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](RP/animations/void_watcher.animation.json) using synchronized properties and the hurt and alive queries. The manual death event and a natural kill both play the entire clip before despawning. A damage sensor turns the fatal hit into the death event, so the vanilla sideways fall and red flash never happen. The watcher ignores further damage and cannot attack while it dies. It regains gravity, so a watcher hovering above the floor drops onto it before sinking into the portal.
 
 ## Six views at rest
 

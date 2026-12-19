@@ -16,6 +16,7 @@ import {separateFaces} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {paint} from './paint.mjs'
 import {animate} from './motion.mjs'
+import {sensor,living,grounded} from './sensor-build.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='void_hollow'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
@@ -131,18 +132,18 @@ for(const p of products){
   if(id==='eclipse_engine')drive(clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':sync,'modelling:ranged':sync,'modelling:dying':sync}},
-   components:{...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}},
+   components:sensor({...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}}),
    component_groups:{
     'modelling:action':timer(duration('attack')),'modelling:cast':timer(duration('ranged')),
-    'modelling:fade':timer(duration('death')+.25,'modelling:remove'),'modelling:gone':{'minecraft:instant_despawn':{}}
+    'modelling:fade':{...timer(duration('death')+.25,'modelling:remove'),...grounded},'modelling:gone':{'minecraft:instant_despawn':{}}
    },
-   events:{
+   events:living({
     'modelling:attack':{remove:{component_groups:['modelling:cast']},add:{component_groups:['modelling:action']},set_property:{...reset,'modelling:attacking':true}},
     'modelling:ranged':{remove:{component_groups:['modelling:action']},add:{component_groups:['modelling:cast']},set_property:{...reset,'modelling:ranged':true}},
     'modelling:reset':{remove:{component_groups:['modelling:action','modelling:cast']},set_property:reset},
     'modelling:death':{remove:{component_groups:['modelling:action','modelling:cast']},add:{component_groups:['modelling:fade']},set_property:{...reset,'modelling:dying':true}},
     'modelling:remove':{add:{component_groups:['modelling:gone']}}
-   }
+   })
   }}
  }else{
   files['BP/blocks/'+id+'.json']={format_version:'1.21.90','minecraft:block':{description:{identifier:ns,menu_category:{category:'nature'}},components:{

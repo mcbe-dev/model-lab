@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hieroglyph Wall BP",
+    "description": "Gilded Pyramid • Hieroglyph Wall",
+    "uuid": "50073830-9152-4529-81c3-938ec8f35e92",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2b10b864-3689-4097-8499-0bce69355399",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6509227e-9f18-4b6b-8d0d-486c7f304539",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

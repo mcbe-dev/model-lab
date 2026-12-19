@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ammit Devourer BP",
+    "description": "Gilded Pyramid • Ammit Devourer",
+    "uuid": "528caf66-c983-4b5e-8b06-9358ada7117c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e9fe4c29-b639-488e-8e63-c67f4d84414c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0718b021-f070-4644-8fbc-8fab660b18f0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

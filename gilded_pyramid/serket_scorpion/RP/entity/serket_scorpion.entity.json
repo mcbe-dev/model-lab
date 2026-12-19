@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:serket_scorpion",
+      "geometry": {
+        "default": "geometry.modelling.serket_scorpion"
+      },
+      "textures": {
+        "default": "textures/entity/serket_scorpion"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.serket_scorpion.idle",
+        "walk": "animation.modelling.serket_scorpion.walk",
+        "attack": "animation.modelling.serket_scorpion.attack",
+        "hit": "animation.modelling.serket_scorpion.hit",
+        "death": "animation.modelling.serket_scorpion.death",
+        "state": "controller.animation.modelling.serket_scorpion"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.serket_scorpion"
+      ],
+      "spawn_egg": {
+        "base_color": "#2f2535",
+        "overlay_color": "#f3c234"
+      }
+    }
+  }
+}

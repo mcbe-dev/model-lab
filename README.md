@@ -1,6 +1,6 @@
 # Minecraft Bedrock modeling and textures
 
-Browse nine themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+Browse ten themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
 
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|
@@ -22,10 +22,10 @@ Browse nine themed add-ons and three [standalone packs](etc/). Open a collection
 | ![Bamboo Teahouse](bamboo_teahouse/previews/bamboo_teahouse.png) | ![Stormpost Quay](stormpost_quay/previews/stormpost_quay.png) |
 | Ten kitchen creatures, fifteen blocks and five items from a mountain teahouse. | Eleven sky couriers, thirteen blocks and five items from a landing above the clouds. |
 
-| [Treasure Trove](treasure_trove/) · [Download](treasure_trove/treasure_trove.mcaddon) |
-|:---:|
-| ![Treasure Trove](treasure_trove/previews/treasure_trove.png) |
-| Twelve animated reward chests that open on interaction, one in the style of each collection and four originals. |
+| [Treasure Trove](treasure_trove/) · [Download](treasure_trove/treasure_trove.mcaddon) | [Gilded Pyramid](gilded_pyramid/) · [Download](gilded_pyramid/gilded_pyramid.mcaddon) |
+|:---:|:---:|
+| ![Treasure Trove](treasure_trove/previews/treasure_trove.png) | ![Gilded Pyramid](gilded_pyramid/previews/gilded_pyramid.png) |
+| Twelve animated reward chests that open on interaction, one in the style of each collection and four originals. | A sandstone pharaoh colossus boss, six summoned gods of chaos, five blocks and five items from a sealed tomb. |
 
 <details>
 <summary>Browse all models by theme</summary>
@@ -47,6 +47,8 @@ Browse nine themed add-ons and three [standalone packs](etc/). Open a collection
 **Stormpost Quay** · [Dirigible Whale](stormpost_quay/dirigible_whale/) · [Courier Stork](stormpost_quay/courier_stork/) · [Thunder Ram](stormpost_quay/thunder_ram/) · [Copilot Corgi](stormpost_quay/copilot_corgi/) · [Postbox Strider](stormpost_quay/postbox_strider/) · [Parcel Mouse](stormpost_quay/parcel_mouse/) · [Letter Wren](stormpost_quay/letter_wren/) · [Tempest Ray](stormpost_quay/tempest_ray/) · [Balloon Octopus](stormpost_quay/balloon_octopus/) · [Beacon Tortoise](stormpost_quay/beacon_tortoise/) · [Dynamo Beetle](stormpost_quay/dynamo_beetle/) · [Storm Crate](stormpost_quay/storm_crate/) · [Airmail Parcel](stormpost_quay/airmail_parcel/) · [Letter Stack](stormpost_quay/letter_stack/) · [Quay Deck](stormpost_quay/quay_deck/) · [Quay Railing](stormpost_quay/quay_railing/) · [Mooring Post](stormpost_quay/mooring_post/) · [Storm Lantern](stormpost_quay/storm_lantern/) · [Windsock](stormpost_quay/windsock/) · [Cloudstone Pavers](stormpost_quay/cloudstone_pavers/) · [Hull Plate](stormpost_quay/hull_plate/) · [Sorting Cabinet](stormpost_quay/sorting_cabinet/) · [Rope Bollard](stormpost_quay/rope_bollard/) · [Lightning Rod](stormpost_quay/lightning_rod/) · [Brass Cog](stormpost_quay/brass_cog/) · [Storm Shard](stormpost_quay/storm_shard/) · [Airmail Letter](stormpost_quay/airmail_letter/) · [Courier Cocoa](stormpost_quay/courier_cocoa/) · [Postmark Stamp](stormpost_quay/postmark_stamp/)
 
 **Treasure Trove** · [Tidelock Coffer](treasure_trove/tidelock_coffer/) · [Astral Reliquary](treasure_trove/astral_reliquary/) · [Rift Casket](treasure_trove/rift_casket/) · [Lotus Jewel Box](treasure_trove/lotus_jewel_box/) · [Forge Strongbox](treasure_trove/forge_strongbox/) · [Glacier Chest](treasure_trove/glacier_chest/) · [Lacquer Treasure Box](treasure_trove/lacquer_treasure_box/) · [Airmail Strongbox](treasure_trove/airmail_strongbox/) · [Geode Chest](treasure_trove/geode_chest/) · [Royal Regalia Chest](treasure_trove/royal_regalia_chest/) · [Heartwing Chest](treasure_trove/heartwing_chest/) · [Emerald Jackpot](treasure_trove/emerald_jackpot/)
+
+**Gilded Pyramid** · [Pharaoh Colossus](gilded_pyramid/pharaoh_colossus/) · [Apep Serpent](gilded_pyramid/apep_serpent/) · [Sha Stalker](gilded_pyramid/sha_stalker/) · [Ammit Devourer](gilded_pyramid/ammit_devourer/) · [Sekhmet Lioness](gilded_pyramid/sekhmet_lioness/) · [Serket Scorpion](gilded_pyramid/serket_scorpion/) · [Babi Baboon](gilded_pyramid/babi_baboon/) · [Pyramid Sandstone](gilded_pyramid/pyramid_sandstone/) · [Hieroglyph Wall](gilded_pyramid/hieroglyph_wall/) · [Faience Tile](gilded_pyramid/faience_tile/) · [Lotus Column](gilded_pyramid/lotus_column/) · [Sun Brazier](gilded_pyramid/sun_brazier/) · [Golden Ankh](gilded_pyramid/golden_ankh/) · [Scarab Amulet](gilded_pyramid/scarab_amulet/) · [Canopic Jar](gilded_pyramid/canopic_jar/) · [Date Flatbread](gilded_pyramid/date_flatbread/) · [Bronze Khopesh](gilded_pyramid/bronze_khopesh/)
 
 </details>
 

@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:golden_ankh",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_golden_ankh",
+      "minecraft:display_name": {
+        "value": "item.modelling:golden_ankh.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

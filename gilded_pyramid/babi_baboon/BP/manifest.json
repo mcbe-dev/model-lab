@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Babi Baboon BP",
+    "description": "Gilded Pyramid • Babi Baboon",
+    "uuid": "18c7e640-fb23-4edb-84f7-0e6c0e565dc2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6085dd17-70f7-47f8-833c-4e26e78762e9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "93b7ae1a-36ef-4df4-8762-ba4446c01b5f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

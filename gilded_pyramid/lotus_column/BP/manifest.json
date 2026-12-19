@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Column BP",
+    "description": "Gilded Pyramid • Lotus Column",
+    "uuid": "1ccd2a10-1f51-4257-875a-24bbbaeb9de7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "66a04399-6001-4679-8f42-15799df93d5f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d7cd1de0-3380-4f3f-86e4-d46a894d1c16",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

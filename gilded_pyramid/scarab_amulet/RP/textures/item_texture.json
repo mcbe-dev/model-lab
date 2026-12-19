@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "scarab_amulet",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_scarab_amulet": {
+      "textures": "textures/items/scarab_amulet"
+    }
+  }
+}

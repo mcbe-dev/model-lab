@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "bronze_khopesh",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_bronze_khopesh": {
+      "textures": "textures/items/bronze_khopesh"
+    }
+  }
+}

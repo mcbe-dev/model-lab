@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Date Flatbread BP",
+    "description": "Gilded Pyramid • Date Flatbread",
+    "uuid": "c379cfe9-b2a3-4c2c-8349-40c7913829f1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ef587dd7-c372-4510-8f2b-7629f27bb3d2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "64a4f6ab-7ec4-465f-8b8c-f9bd4e736eaa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

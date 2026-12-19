@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pyramid Sandstone RP",
+    "description": "Gilded Pyramid • Pyramid Sandstone",
+    "uuid": "ed399379-5f78-4120-8265-70b36764b267",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aabf33eb-f7f4-441c-807c-2f38900b9055",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Golden Ankh BP",
+    "description": "Gilded Pyramid • Golden Ankh",
+    "uuid": "8e1c2972-6c47-4439-809a-6dc0cd26ae1a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "95350bee-c43f-49e3-815a-2aa4f5c40c47",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1225b92e-a7ba-4f8f-81ec-185ef7d384a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

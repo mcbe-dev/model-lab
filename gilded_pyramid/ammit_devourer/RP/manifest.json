@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ammit Devourer RP",
+    "description": "Gilded Pyramid • Ammit Devourer",
+    "uuid": "0718b021-f070-4644-8fbc-8fab660b18f0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "132d1bb2-f7f1-4f3c-8733-b0dfdcfd272c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

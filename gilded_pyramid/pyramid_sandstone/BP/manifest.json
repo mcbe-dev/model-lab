@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pyramid Sandstone BP",
+    "description": "Gilded Pyramid • Pyramid Sandstone",
+    "uuid": "cdb2ac3e-d00c-4abe-8bc8-91d84ce5487a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2fc3ff15-d959-418d-8d0f-a25d1ae039b1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ed399379-5f78-4120-8265-70b36764b267",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

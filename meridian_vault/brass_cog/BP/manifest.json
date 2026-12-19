@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Brass Cog BP",
+    "description": "Meridian Vault • Brass Cog",
+    "uuid": "575974d6-ab5b-4a1b-8772-cff1e6ab0aa2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "99c103cc-c7de-4977-8f4e-c945a197160e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cb51393c-172c-4034-848c-d5b2efffdc3c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

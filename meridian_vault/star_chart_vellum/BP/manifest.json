@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Star Chart Vellum BP",
+    "description": "Meridian Vault • Star Chart Vellum",
+    "uuid": "fdf6e5e0-c466-4191-8333-e822dfb76ad0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dbbb37f2-7791-4877-8692-8e49e3a244ef",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6e7e875e-be02-4237-8bd9-d0525edbb522",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

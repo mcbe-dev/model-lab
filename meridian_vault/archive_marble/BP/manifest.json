@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Archive Marble BP",
+    "description": "Meridian Vault • Archive Marble",
+    "uuid": "639b80d2-a5cd-497f-81e4-285a9b778c75",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "76d6ce47-be95-4548-810e-ef71e43f614d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "83614d5e-4254-401d-8804-113b91a03b69",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

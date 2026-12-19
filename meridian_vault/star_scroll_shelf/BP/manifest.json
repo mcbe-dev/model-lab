@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Star Scroll Shelf BP",
+    "description": "Meridian Vault • Star Scroll Shelf",
+    "uuid": "9cbc5e72-5580-40ae-80b4-50a7ff5282fe",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "55885452-b95f-4b49-8b47-b30daabf620c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0c984d12-9527-40a6-8a72-fee791924f7e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

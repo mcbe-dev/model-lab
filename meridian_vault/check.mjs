@@ -283,3 +283,63 @@ for(const {id,bones} of products){
  }
  console.log('PASS',id,names.size,'bones')
 }
+// Blocks and items: exports match the archives, atlases resolve and previews exist.
+{
+ const {blocks}=await import('./blocks.mjs')
+ const {items}=await import('./items.mjs')
+ const json=(zip,key)=>JSON.parse(Buffer.from(zip[key]))
+ const terrain=json(all,'RP/textures/terrain_texture.json').texture_data,atlas=json(all,'RP/textures/item_texture.json').texture_data
+ const lang=Buffer.from(all['RP/texts/en_US.lang']).toString()
+ for(const {id,title,light,solid} of blocks){
+  const zip=pack(id+'/'+id)
+  for(const [key,bytes] of Object.entries(zip)){
+   assert(fs.readFileSync(id+'/'+key).equals(bytes),key)
+   if(!key.endsWith('manifest.json')&&!key.includes('/texts/')&&!key.endsWith('terrain_texture.json'))assert.deepEqual(bytes,all[key],key)
+  }
+  const block=json(zip,'BP/blocks/'+id+'.json')['minecraft:block'],c=block.components
+  assert.equal(block.description.identifier,'modelling:'+id)
+  assert.equal(c['minecraft:material_instances']['*'].texture,'modelling_'+id)
+  assert.equal(terrain['modelling_'+id].textures,'textures/blocks/'+id)
+  assert.equal(c['minecraft:light_emission'],light)
+  assert.deepEqual(c['minecraft:collision_box'],solid)
+  assert(lang.includes('tile.modelling:'+id+'.name='+title))
+  const geo=json(zip,'RP/models/blocks/'+id+'.geo.json')['minecraft:geometry'][0]
+  assert.equal(c['minecraft:geometry'],geo.description.identifier)
+  assert.equal(geo.bones.length,1)
+  const tex=PNG.sync.read(Buffer.from(zip['RP/textures/blocks/'+id+'.png']))
+  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+  assert.deepEqual(PNG.sync.read(Buffer.from(model.textures[0].source.split(',')[1],'base64')).data,tex.data)
+  assert.deepEqual([geo.description.texture_width,geo.description.texture_height],[tex.width,tex.height])
+  for(const {origin,size:[w,h,d],uv:[u,v],inflate=0} of geo.bones[0].cubes){
+   assert(u+2*(w+d)<=tex.width&&v+h+d<=tex.height)
+   // Every block stays inside its own cell.
+   assert(origin.every((o,i)=>o-inflate>=(i===1?0:-8)-1e-6&&o+[w,h,d][i]+inflate<=(i===1?16:8)+1e-6),id)
+  }
+  for(const k of ['3d','front','back','left','right','top','bottom','texture','icon'])assert(fs.existsSync(id+'/previews/'+id+'-'+k+'.png'),k)
+  console.log('PASS',id,'block')
+ }
+ for(const {id,title,kind,stack,category} of items){
+  const zip=pack(id+'/'+id)
+  for(const [key,bytes] of Object.entries(zip)){
+   assert(fs.readFileSync(id+'/'+key).equals(bytes),key)
+   if(!key.endsWith('manifest.json')&&!key.includes('/texts/')&&!key.endsWith('item_texture.json'))assert.deepEqual(bytes,all[key],key)
+  }
+  const item=json(zip,'BP/items/'+id+'.json')['minecraft:item'],c=item.components
+  assert.equal(item.description.identifier,'modelling:'+id)
+  assert.equal(item.description.menu_category.category,category)
+  assert.equal(c['minecraft:icon'],'modelling_'+id)
+  assert.equal(atlas['modelling_'+id].textures,'textures/items/'+id)
+  assert.equal(c['minecraft:max_stack_size'],stack)
+  assert(lang.includes('item.modelling:'+id+'.name='+title))
+  if(kind==='drink')assert(c['minecraft:food'].can_always_eat&&c['minecraft:use_animation']==='drink'&&c['minecraft:use_modifiers'].use_duration>0)
+  if(kind==='trinket')assert(c['minecraft:hand_equipped']&&stack===1)
+  const icon=PNG.sync.read(Buffer.from(zip['RP/textures/items/'+id+'.png']))
+  assert.deepEqual([icon.width,icon.height],[16,16])
+  let opaque=0
+  for(let i=3;i<icon.data.length;i+=4){assert([0,255].includes(icon.data[i]));if(icon.data[i])opaque++}
+  assert(opaque>60&&opaque<256,id)
+  const big=PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-icon.png'))
+  assert.equal(big.width,256)
+  console.log('PASS',id,'item')
+ }
+}

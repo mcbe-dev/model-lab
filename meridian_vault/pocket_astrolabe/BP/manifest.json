@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pocket Astrolabe BP",
+    "description": "Meridian Vault • Pocket Astrolabe",
+    "uuid": "a6f41320-5bf4-4265-8de8-bed75d49364a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c7b53a7c-0aa5-451d-8934-38e456cbb056",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4e012d42-1531-470d-813a-fc3740d36b52",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

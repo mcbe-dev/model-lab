@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Strongbox BP",
+    "description": "Treasure Trove • Airmail Strongbox",
+    "uuid": "4a343f41-4acd-4840-8f49-5035aa1f9b49",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4fd047ee-40b5-46fc-86fc-a868b73383de",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "85c1a3dd-3462-4e4e-83b0-330c8bea5147",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

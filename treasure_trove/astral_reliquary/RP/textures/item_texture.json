@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Astral Reliquary",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_astral_reliquary_key": {
+      "textures": "textures/items/astral_reliquary_key"
+    }
+  }
+}

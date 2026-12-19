@@ -1,0 +1,18 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:item": {
+    "description": {
+      "identifier": "modelling:geode_chest_key",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:icon": "modelling_geode_chest_key",
+      "minecraft:display_name": {
+        "value": "item.modelling:geode_chest_key.name"
+      },
+      "minecraft:max_stack_size": 16
+    }
+  }
+}

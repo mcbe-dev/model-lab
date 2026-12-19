@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rift_casket",
+      "geometry": {
+        "default": "geometry.modelling.rift_casket"
+      },
+      "textures": {
+        "default": "textures/entity/rift_casket"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rift_casket.idle",
+        "unlock": "animation.modelling.rift_casket.unlock",
+        "open": "animation.modelling.rift_casket.open",
+        "opened": "animation.modelling.rift_casket.opened",
+        "close": "animation.modelling.rift_casket.close",
+        "hit": "animation.modelling.rift_casket.hit",
+        "state": "controller.animation.modelling.rift_casket"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rift_casket"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a1838",
+        "overlay_color": "#c86bff"
+      }
+    }
+  }
+}

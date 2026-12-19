@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:heartwing_chest",
+      "geometry": {
+        "default": "geometry.modelling.heartwing_chest"
+      },
+      "textures": {
+        "default": "textures/entity/heartwing_chest"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.heartwing_chest.idle",
+        "unlock": "animation.modelling.heartwing_chest.unlock",
+        "open": "animation.modelling.heartwing_chest.open",
+        "opened": "animation.modelling.heartwing_chest.opened",
+        "close": "animation.modelling.heartwing_chest.close",
+        "hit": "animation.modelling.heartwing_chest.hit",
+        "state": "controller.animation.modelling.heartwing_chest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.heartwing_chest"
+      ],
+      "spawn_egg": {
+        "base_color": "#f06aa6",
+        "overlay_color": "#ffd1e8"
+      }
+    }
+  }
+}

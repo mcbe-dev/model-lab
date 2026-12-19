@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:airmail_strongbox",
+      "geometry": {
+        "default": "geometry.modelling.airmail_strongbox"
+      },
+      "textures": {
+        "default": "textures/entity/airmail_strongbox"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.airmail_strongbox.idle",
+        "unlock": "animation.modelling.airmail_strongbox.unlock",
+        "open": "animation.modelling.airmail_strongbox.open",
+        "opened": "animation.modelling.airmail_strongbox.opened",
+        "close": "animation.modelling.airmail_strongbox.close",
+        "hit": "animation.modelling.airmail_strongbox.hit",
+        "state": "controller.animation.modelling.airmail_strongbox"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.airmail_strongbox"
+      ],
+      "spawn_egg": {
+        "base_color": "#244a8a",
+        "overlay_color": "#ffe85a"
+      }
+    }
+  }
+}

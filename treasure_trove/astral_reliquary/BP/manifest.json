@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Astral Reliquary BP",
+    "description": "Treasure Trove • Astral Reliquary",
+    "uuid": "061a9b66-6b90-40fc-88df-0a43661a1be7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bf8c0017-899d-4de0-8eba-984f266d0cc0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c56abcc1-6d53-4cea-8d63-61f18ea58123",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

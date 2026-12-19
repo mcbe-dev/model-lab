@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emerald Jackpot BP",
+    "description": "Treasure Trove • Emerald Jackpot",
+    "uuid": "d755911f-6343-4c8c-863d-0bce3016a155",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f527c9b1-5b06-4d57-8fd0-5d768f368181",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "038b7e9d-87b6-4a43-80f9-e9dbd5771998",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

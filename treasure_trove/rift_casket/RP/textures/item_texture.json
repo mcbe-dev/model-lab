@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Rift Casket",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_rift_casket_key": {
+      "textures": "textures/items/rift_casket_key"
+    }
+  }
+}

@@ -98,7 +98,7 @@
         "ready": {
           "transitions": [
             {
-              "hit": "q.hurt_time > 0 && !(!q.is_alive || q.property('modelling:dying'))"
+              "hit": "v.hurt && !(!q.is_alive || q.property('modelling:dying'))"
             }
           ]
         },
@@ -116,7 +116,7 @@
               "ready": "!q.is_alive || q.property('modelling:dying')"
             },
             {
-              "ready": "q.all_animations_finished && q.hurt_time <= 0"
+              "ready": "q.all_animations_finished"
             }
           ]
         }

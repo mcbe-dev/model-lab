@@ -24,7 +24,7 @@
               "trident": "q.property('modelling:cast') == 3"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "walk": "q.ground_speed > 0.08"
@@ -57,7 +57,7 @@
               "trident": "q.property('modelling:cast') == 3"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.ground_speed < 0.03"
@@ -87,7 +87,7 @@
               "trident": "q.property('modelling:cast') == 3"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.all_animations_finished"
@@ -115,7 +115,7 @@
               "trident": "q.property('modelling:cast') == 3"
             },
             {
-              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+              "idle": "q.all_animations_finished"
             }
           ],
           "on_entry": [

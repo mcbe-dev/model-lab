@@ -181,8 +181,8 @@ states.death={animations:['death']}
 const movement=locomotion(id,{transitions:[{stop:'!q.is_alive'}]})
 movement.stop={}
 const reaction={
- ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
- hurt:{animations:['hit'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+ ready:{transitions:[{hurt:'v.hurt && q.is_alive'}]},
+ hurt:{animations:['hit'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || q.all_animations_finished'}]}
 }
 json('RP/models/entity/moss_mage.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:96,visible_bounds_width:6,visible_bounds_height:3,visible_bounds_offset:[0,1,-.75]},bones}]})
 json('RP/animations/moss_mage.animation.json',{format_version:'1.8.0',animations})
@@ -194,7 +194,7 @@ json('RP/animation_controllers/moss_mage.json',{format_version:'1.10.0',animatio
 }})
 json('RP/entity/moss_mage.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
  identifier:ns,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},
- animations:{...aliases,state:ctl,movement:ctl+'.movement',reaction:ctl+'.reaction'},scripts:{animate:['state','movement','reaction']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#463478',overlay_color:'#fbd43a'}
+ animations:{...aliases,state:ctl,movement:ctl+'.movement',reaction:ctl+'.reaction'},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state','movement','reaction']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#463478',overlay_color:'#fbd43a'}
 }}})
 json('BP/entities/moss_mage.json',{format_version:'1.21.90','minecraft:entity':{
  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:spell':{type:'int',range:[0,spells.length-1],default:0,client_sync:true}}},

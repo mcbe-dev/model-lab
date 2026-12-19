@@ -68,7 +68,7 @@ for(const name of props){
  for(const clip of ['idle','attack','hit','death'])assert.equal(single(clip,0)[name].scale[0],0)
 }
 assert.deepEqual(simulate(70,t=>({'query.is_delayed_attacking':+(t>=68)})),[[0,'summon'],[3.4,'attack']])
-const scenarios=(end=200)=>simulate(148,t=>({'query.is_alive':+(t<end),'query.hurt_time':+(t===80),'query.is_delayed_attacking':+(t>=73&&t<93||t>=100&&t<120)}))
+const scenarios=(end=200)=>simulate(148,t=>({'query.is_alive':+(t<end),'variable.hurt':+(t===80),'query.is_delayed_attacking':+(t>=73&&t<93||t>=100&&t<120)}))
 assert.deepEqual(scenarios().map(e=>e[1]),['summon','idle','attack','hit','idle','attack','idle'])
 for(const t of [1,21,43,69,75,81,112]){
  const path=scenarios(t)

@@ -23,6 +23,9 @@
       "scripts": {
         "animate": [
           "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },
       "render_controllers": [

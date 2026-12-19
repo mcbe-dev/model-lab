@@ -15,7 +15,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "attack": "query.is_delayed_attacking"
@@ -36,7 +36,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "attack": "query.is_delayed_attacking"
@@ -63,7 +63,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "idle": "query.all_animations_finished && !query.is_delayed_attacking"
@@ -81,7 +81,7 @@
               "death": "!query.is_alive"
             },
             {
-              "idle": "query.all_animations_finished && query.hurt_time <= 0 && !query.is_delayed_attacking"
+              "idle": "query.all_animations_finished && !query.is_delayed_attacking"
             }
           ]
         },
@@ -101,7 +101,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "attack": "query.is_delayed_attacking"
@@ -128,7 +128,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "attack": "query.is_delayed_attacking"
@@ -155,7 +155,7 @@
               "death": "!query.is_alive"
             },
             {
-              "hit": "query.hurt_time > 0"
+              "hit": "variable.hurt"
             },
             {
               "attack": "query.is_delayed_attacking"

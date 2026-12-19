@@ -130,7 +130,8 @@ for(const file of files.filter(f=>f.endsWith('.bbmodel'))){
    }
    if(before!==removed+constants)changedClips++
   }
-  if(file.startsWith('brinebound/')){
+  // Held item geometry has no client entity and no clip envelope.
+  if(file.startsWith('brinebound/')&&fs.existsSync(file.replace(/[^/]+\.bbmodel$/,'RP/entity'))){
    const model=anim.replace('/animations/','/models/entity/').replace('.animation.json','.geo.json')
    const source=read(model),geo=JSON.parse(source)
    if(file.endsWith('/lantern_maw.bbmodel'))trimMaw(bb,geo)

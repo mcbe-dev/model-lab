@@ -4,7 +4,8 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
-import {blocks} from './blocks.mjs'
+import {blocks,paintBlock} from './blocks.mjs'
+import {items,arm,styles,orient} from './items.mjs'
 import {renderScene} from './scene.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
@@ -23,9 +24,17 @@ function sample(track,t,v=0){
  }
  return x
 }
-const members=[...products,...blocks]
+// Items frame themselves around their model bounds.
+for(const p of items){
+ const pts=p.bones.flatMap(b=>b.cubes).flatMap(c=>[c.origin,c.origin.map((v,i)=>v+c.size[i])])
+ const lo=[0,1,2].map(i=>Math.min(...pts.map(q=>q[i]))),hi=[0,1,2].map(i=>Math.max(...pts.map(q=>q[i])))
+ p.span=Math.max(14,1.5*Math.hypot(...hi.map((v,i)=>v-lo[i])))
+ p.center=(lo[1]+hi[1])/2
+}
+arm.tex=paintBlock(arm,styles)
+const members=[...products,...blocks,...items]
 for(const p of members){
- const {id,mob}=p,k=mob?'entity':'blocks',dir=id+'/'
+ const {id,mob}=p,k=mob||p.item?'entity':'blocks',dir=id+'/'
  p.dir=dir
  p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
@@ -68,7 +77,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const {bones,tex}=p,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   const transforms={}
-  for(const {name,pivot,parent,cubes} of bones){
+  for(const {name,pivot,parent,cubes=[]} of bones){
    const {rotation,position,scale:size}=poses[name]
    const rot=rotation.map((x,i)=>x*(i===1?1:-1)*PI/180)
    const [a,b,c]=rot
@@ -166,6 +175,10 @@ if(wanted('scene')&&(sceneOnly||!reelsOnly&&!process.argv.includes('--only')))
  save('previews/brinebound',renderScene(camera,products))
 for(const p of selected){
  const {yaw,pitch}=p
+ if(p.item){
+  if(!reelsOnly&&(wanted('stills',p.id)||wanted('hold',p.id)))item(p)
+  continue
+ }
  if(reelsOnly||!wanted('stills',p.id))continue
  for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
  save(p.out+'3d',render(p,720,yaw,pitch,p.action==='reveal'?'reveal':'idle',p.action==='reveal'?.8:0))
@@ -174,6 +187,28 @@ for(const p of selected){
  const icon=render(p,32,yaw*.6,pitch,'',0,'icon')
  save(p.dir+p.id,icon)
  save(p.out+'icon',enlarge(icon,10))
+}
+// Hold previews pose grip_root as the attachable does and draw a plain arm around the grip point.
+// The arm hangs along +y from the fist, as the hand slot bone does before the player arm swings.
+function item(p){
+ const {yaw,pitch,grip,hold}=p
+ for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
+ save(p.out+'3d',render(p,720,yaw,pitch))
+ save(p.out+'texture',enlarge(p.tex,Math.max(2,Math.floor(768/p.tex.width))))
+ for(const [view,[a,e]] of Object.entries({third:[1.05,.28],first:[PI+.55,.62]})){
+  const {position,rotation}=hold[view]
+  const rig={...p,reelPose:{grip_root:{position,rotation,scale:[1,1,1]},model:{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}}}
+  // Frame the fist and the posed item together.
+  const pts=p.bones[1].cubes.flatMap(c=>[c.origin,c.origin.map((v,i)=>v+c.size[i])])
+  const mid=[0,1,2].map(i=>(Math.min(...pts.map(q=>q[i]))+Math.max(...pts.map(q=>q[i])))/2)
+  const held=orient(rotation,mid.map((v,i)=>v-grip[i])).map((v,i)=>v+grip[i]+position[i])
+  const center=held.map((v,i)=>(v+grip[i]+(i===1?4:0))/2),shift=[-center[0],0,-center[2]]
+  const c=camera(480,480,a,e,32,center[1])
+  const fist={...arm,reelPose:{arm:{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}}}
+  c.place(fist,'',0,grip.map((v,i)=>v+shift[i]))
+  c.place(rig,'',0,shift)
+  save(p.out+'hold-'+view,c.im)
+ }
 }
 function pngFromModel(p){
  return PNG.sync.read(Buffer.from(read(p.dir+p.id+'.bbmodel').textures[0].source.split(',')[1],'base64'))

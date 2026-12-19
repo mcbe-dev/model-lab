@@ -7,7 +7,8 @@ import {PNG} from 'pngjs'
 import omggif from 'omggif'
 import {products} from './models.mjs'
 import {emissive} from './paint.mjs'
-import {blocks,items} from './blocks.mjs'
+import {blocks} from './blocks.mjs'
+import {items} from './items.mjs'
 process.chdir(import.meta.dirname)
 const read=f=>JSON.parse(fs.readFileSync(f))
 const ids=new Set()
@@ -180,7 +181,54 @@ for(const {id,title,kind} of items){
  }
  const big=PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-icon.png'))
  assert.deepEqual([big.width,big.height],[256,256])
- console.log('PASS',id,'item')
+ // The held model: attachable, bound geometry, texture and hold pose.
+ const att=read(id+'/RP/attachables/'+id+'.json')['minecraft:attachable'].description
+ assert.equal(att.identifier,'modelling:'+id)
+ assert.deepEqual(att.materials,{default:'entity_alphatest',enchanted:'entity_alphatest_glint'})
+ assert.deepEqual(att.textures,{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'})
+ assert.deepEqual(att.render_controllers,['controller.render.item_default'])
+ assert.deepEqual(att.scripts.animate,Object.keys(att.animations))
+ const geo=read(id+'/RP/models/entity/'+id+'.geo.json')
+ assert(Number(geo.format_version.split('.')[1])>=16)
+ const {description,bones}=geo['minecraft:geometry'][0]
+ assert.equal(description.identifier,att.geometry.default)
+ assert.equal(description.identifier,'geometry.modelling.'+id)
+ const roots=bones.filter(b=>!b.parent)
+ assert.equal(roots.length,1)
+ assert.equal(roots[0].name,'grip_root')
+ assert.equal(roots[0].binding,'q.item_slot_to_bone_name(c.item_slot)')
+ assert(!roots[0].cubes)
+ assert(bones.slice(1).every(b=>b.parent==='grip_root'&&b.cubes.length))
+ const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
+ assert.deepEqual(Object.keys(clips),Object.values(att.animations))
+ for(const clip of Object.values(clips)){
+  assert.equal(clip.loop,true)
+  assert.deepEqual(Object.keys(clip.bones),['grip_root'])
+  const tracks=Object.values(clip.bones.grip_root)
+  assert(tracks.length&&tracks.every(t=>t.length===3))
+  assert(tracks.flat().some(v=>typeof v==='string'&&v.startsWith('c.is_first_person ? ')),id+' needs a first-person branch')
+ }
+ const bb=read(id+'/'+id+'.bbmodel')
+ const atlas=PNG.sync.read(Buffer.from(bb.textures[0].source.split(',')[1],'base64'))
+ const texture=PNG.sync.read(fs.readFileSync(id+'/RP/'+att.textures.default+'.png'))
+ assert(texture.data.equals(atlas.data))
+ assert.deepEqual([atlas.width,atlas.height],[description.texture_width,description.texture_height])
+ const cubes=bones.flatMap(b=>b.cubes??[]),used=new Set()
+ assert.equal(cubes.length,bb.elements.length)
+ const lo=[0,1,2].map(i=>Math.min(...cubes.map(c=>c.origin[i]))),hi=[0,1,2].map(i=>Math.max(...cubes.map(c=>c.origin[i]+c.size[i])))
+ assert(hi[1]-lo[1]>=4&&Math.max(...hi.map((v,i)=>v-lo[i]))<=16,id+' is not hand sized')
+ cubes.forEach((c,i)=>{
+  assert.deepEqual(bb.elements[i].uv_offset,c.uv)
+  const [u,v]=c.uv,[w,h,d]=c.size
+  assert([w,h,d].every(n=>n>0&&Number.isInteger(n)))
+  for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
+   const k=y*atlas.width+x
+   assert(!used.has(k));used.add(k)
+   if(y>=v+d||x>=u+d&&x<u+d+2*w)assert.equal(atlas.data[4*k+3],255)
+  }
+ })
+ for(const view of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])assert(fs.existsSync(id+'/previews/'+id+'-'+view+'.png'))
+ console.log('PASS',id,cubes.length,'cubes held item')
 }
 for(const args of [['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
  execFileSync(process.execPath,args,{stdio:'inherit'})

@@ -19,18 +19,15 @@
 | [Coral Ledge](coral_ledge/) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) |
 | [Diving Lantern](diving_lantern/) | ![Diving Lantern](diving_lantern/previews/diving_lantern-3d.png) | ![Diving Lantern](diving_lantern/previews/diving_lantern-3d.png) |
 | [Salvage Crate](salvage_crate/) | ![Salvage Crate](salvage_crate/previews/salvage_crate-3d.png) | ![Salvage Crate](salvage_crate/previews/salvage_crate-3d.png) |
-
-| Item | Icon | Kind |
-| --- | :---: | --- |
-| [Sea Pearl](sea_pearl/) | ![Sea Pearl icon](sea_pearl/previews/sea_pearl-icon.png) | Material |
-| [Tarnished Doubloon](tarnished_doubloon/) | ![Tarnished Doubloon icon](tarnished_doubloon/previews/tarnished_doubloon-icon.png) | Trinket |
-| [Verdigris Scrap](verdigris_scrap/) | ![Verdigris Scrap icon](verdigris_scrap/previews/verdigris_scrap-icon.png) | Material |
-| [Hardtack](hardtack/) | ![Hardtack icon](hardtack/previews/hardtack-icon.png) | Food |
-| [Salvage Hook](salvage_hook/) | ![Salvage Hook icon](salvage_hook/previews/salvage_hook-icon.png) | Tool |
+| [Sea Pearl](sea_pearl/) | ![Sea Pearl](sea_pearl/previews/sea_pearl-3d.png) | ![Sea Pearl](sea_pearl/previews/sea_pearl-3d.png) |
+| [Tarnished Doubloon](tarnished_doubloon/) | ![Tarnished Doubloon](tarnished_doubloon/previews/tarnished_doubloon-3d.png) | ![Tarnished Doubloon](tarnished_doubloon/previews/tarnished_doubloon-3d.png) |
+| [Verdigris Scrap](verdigris_scrap/) | ![Verdigris Scrap](verdigris_scrap/previews/verdigris_scrap-3d.png) | ![Verdigris Scrap](verdigris_scrap/previews/verdigris_scrap-3d.png) |
+| [Hardtack](hardtack/) | ![Hardtack](hardtack/previews/hardtack-3d.png) | ![Hardtack](hardtack/previews/hardtack-3d.png) |
+| [Salvage Hook](salvage_hook/) | ![Salvage Hook](salvage_hook/previews/salvage_hook-3d.png) | ![Salvage Hook](salvage_hook/previews/salvage_hook-3d.png) |
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds ten creatures, five building blocks and five inventory items.
+The collection holds ten creatures, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -62,7 +59,7 @@ These are passive showcase entities. They breathe in water and air and use groun
 
 Clad the gate in [Verdigris Plating](verdigris_plating/) and lay a deck of [Wreck Planks](wreck_planks/). Edge the seabed with [Coral Ledges](coral_ledge/), stack a [Salvage Crate](salvage_crate/) or two on the deck and hang a [Diving Lantern](diving_lantern/) by the lock. The plating and planks are full cubes that tile on every side. The ledge is a half-height slab with coral that does not collide. The lantern emits light level 14. The blocks keep one fixed orientation.
 
-The salvagers carry [Sea Pearls](sea_pearl/), [Tarnished Doubloons](tarnished_doubloon/) and [Verdigris Scrap](verdigris_scrap/) as trade goods, eat [Hardtack](hardtack/) on long shifts and haul wreckage with the [Salvage Hook](salvage_hook/). The items use vanilla components only.
+The salvagers carry [Sea Pearls](sea_pearl/), [Tarnished Doubloons](tarnished_doubloon/) and [Verdigris Scrap](verdigris_scrap/) as trade goods, eat [Hardtack](hardtack/) on long shifts and haul wreckage with the [Salvage Hook](salvage_hook/). The items use vanilla components only. Each one is a small box model that the hand holds through an attachable, with a 16 × 16 icon for the inventory.
 
 ```text
 /give @s modelling:verdigris_plating
@@ -87,6 +84,6 @@ npm run build
 npm test
 ```
 
-[Models](models.mjs) defines the silhouettes and joints. [Blocks](blocks.mjs) defines the block geometry, their tiling surface patterns and the item icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
+[Models](models.mjs) defines the silhouettes and joints. [Blocks](blocks.mjs) defines the block geometry and their tiling surface patterns. [Items](items.mjs) defines the held models, their hold poses and icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Meridian Vault tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, framing and GIF playback.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

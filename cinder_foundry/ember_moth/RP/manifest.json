@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Moth RP",
+    "description": "Cinder Foundry • Ember Moth",
+    "uuid": "0e7288e7-fb7b-406f-80c0-9fa4d21218ee",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "28028f20-9b98-4843-8c8b-b428d5169026",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

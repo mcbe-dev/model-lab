@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mold Toad RP",
+    "description": "Cinder Foundry • Mold Toad",
+    "uuid": "43af2522-9da7-4e09-88f4-3dbe7ab80b2f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1d6e9cfa-4165-4587-85db-52b0e61d5da8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

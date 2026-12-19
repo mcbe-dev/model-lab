@@ -225,6 +225,20 @@ const styles = {
   if (fleck > .94) return smoke[3]
   return pick(slate, Math.max(0, tone))
  },
+ // Moth wing: enamel plate with a hot eye spot and an ember edge on the top and bottom faces.
+ moth(f) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return pick(red, 1 + (x + y) % 2)
+  const edge = rim(f)
+  if (edge === 0) return molten(f, 1.2 + noise(x, y, f, side + 4) * 1.4)
+  if (W < 8 || H < 6) return metal(red, 3, f)
+  const r = Math.hypot(x + .5 - W / 2, y + .5 - H / 2)
+  if (r < 1.3) return lava[5]
+  if (r < 2.4) return lava[2]
+  if (r < 3.2) return iron[1]
+  if (r < 4.1) return ivory[4]
+  return metal(red, 3, f)
+ },
  // Held items. Each one keeps to the creature and block ramps.
  stamp(f) {
   const {x, y, W, H, side} = f

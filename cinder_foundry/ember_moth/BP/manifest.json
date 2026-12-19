@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Moth BP",
+    "description": "Cinder Foundry • Ember Moth",
+    "uuid": "15e0ce99-efec-4732-853b-e234d833f04c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4c702d9c-6ac0-4b8a-85fd-84f536fa4d58",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0e7288e7-fb7b-406f-80c0-9fa4d21218ee",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

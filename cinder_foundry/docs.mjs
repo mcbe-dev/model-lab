@@ -11,15 +11,17 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Cinder Foundry
 
-![Ten foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Twenty foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all twenty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all thirty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
 The animals came in for the warmth and put on whatever scrap they found. The boar wears boiler plate, the armadillo hoards ingots and the snail lives under a lid. A crab carries a cracked crucible, and a heron with a hammer for a beak wades in the quench trough. The chick hatched in the coal bin.
+
+The second shift brought more. A hound with a firebox in its chest walks the furnace line, and its pup chases the sparks. A pelican carries molten metal in a ladle bill, a beetle wears a hex bolt for a horn and a salamander sleeps in the sprue channels. A runaway coal tub rolls itself to the hearth. A moth with hot eye spots circles the lamps, an old tortoise turns a flywheel on its shell, a toad wears an ingot mold and a bear carries a lit kiln on its back.
 
 ## Playing in Bedrock
 
@@ -31,7 +33,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All ten creatures are passive. Bellows Bat and Ember Rotor hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All twenty creatures are passive. Bellows Bat, Ember Rotor and Ember Moth hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

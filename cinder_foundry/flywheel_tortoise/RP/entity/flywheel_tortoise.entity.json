@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:flywheel_tortoise",
+      "geometry": {
+        "default": "geometry.modelling.flywheel_tortoise"
+      },
+      "textures": {
+        "default": "textures/entity/flywheel_tortoise",
+        "dim1": "textures/entity/flywheel_tortoise_dim1",
+        "dim2": "textures/entity/flywheel_tortoise_dim2",
+        "dim3": "textures/entity/flywheel_tortoise_dim3",
+        "dim4": "textures/entity/flywheel_tortoise_dim4",
+        "dim5": "textures/entity/flywheel_tortoise_dim5",
+        "dim6": "textures/entity/flywheel_tortoise_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.flywheel_tortoise.idle",
+        "walk": "animation.modelling.flywheel_tortoise.walk",
+        "spin": "animation.modelling.flywheel_tortoise.spin",
+        "hit": "animation.modelling.flywheel_tortoise.hit",
+        "death": "animation.modelling.flywheel_tortoise.death",
+        "state": "controller.animation.modelling.flywheel_tortoise"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.flywheel_tortoise"
+      ],
+      "spawn_egg": {
+        "base_color": "#5d5662",
+        "overlay_color": "#96939a"
+      }
+    }
+  }
+}

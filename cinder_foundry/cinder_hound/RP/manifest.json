@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cinder Hound RP",
+    "description": "Cinder Foundry • Cinder Hound",
+    "uuid": "126391e7-5472-4094-8aeb-2b7cbbe76d9b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d23d4cf0-1388-4d37-848d-ab0b28965db6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

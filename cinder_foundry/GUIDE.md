@@ -1,6 +1,6 @@
 # Cinder Foundry art and animation guide
 
-Use this guide for new members of the foundry. The [gallery](README.md) shows the ten creatures, fourteen blocks and five items that set the style.
+Use this guide for new members of the foundry. The [gallery](README.md) shows the twenty creatures, fourteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -33,7 +33,7 @@ Use this guide for new members of the foundry. The [gallery](README.md) shows th
 | Water | `1c5c98 2c88c8 54bcec 9ce4fa d8f8ff` | The quench barrel alone |
 | Smoke | `4a3a46 5e4c58 745f6b 8c7680` | Chimney puffs |
 
-Use `plate` and `guard` for riveted steel and enamel. Use `hazard` for a red plate with a striped window, `stripes` for a bare striped band and `grate` for fire behind bars. Stripes lean the same way on every panel. Reserve blue for water.
+Use `plate` and `guard` for riveted steel and enamel. Use `hazard` for a red plate with a striped window, `stripes` for a bare striped band, `grate` for fire behind bars and `moth` for an enamel wing with a hot eye spot. Stripes lean the same way on every panel. Reserve blue for water.
 
 ## Emission and cooling
 

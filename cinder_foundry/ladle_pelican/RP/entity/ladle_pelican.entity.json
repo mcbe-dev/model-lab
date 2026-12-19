@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ladle_pelican",
+      "geometry": {
+        "default": "geometry.modelling.ladle_pelican"
+      },
+      "textures": {
+        "default": "textures/entity/ladle_pelican",
+        "dim1": "textures/entity/ladle_pelican_dim1",
+        "dim2": "textures/entity/ladle_pelican_dim2",
+        "dim3": "textures/entity/ladle_pelican_dim3",
+        "dim4": "textures/entity/ladle_pelican_dim4",
+        "dim5": "textures/entity/ladle_pelican_dim5",
+        "dim6": "textures/entity/ladle_pelican_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ladle_pelican.idle",
+        "walk": "animation.modelling.ladle_pelican.walk",
+        "pour": "animation.modelling.ladle_pelican.pour",
+        "hit": "animation.modelling.ladle_pelican.hit",
+        "death": "animation.modelling.ladle_pelican.death",
+        "state": "controller.animation.modelling.ladle_pelican"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ladle_pelican"
+      ],
+      "spawn_egg": {
+        "base_color": "#96939a",
+        "overlay_color": "#e0802a"
+      }
+    }
+  }
+}

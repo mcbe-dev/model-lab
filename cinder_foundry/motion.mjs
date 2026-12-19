@@ -736,10 +736,561 @@ const heron = {
  }
 }
 
+function dogEars(p, swing, spread = 0) {
+ for (const s of sides) p.turn('ear_' + side(s), swing, 0, s * spread)
+}
+const hound = {
+ clips: [
+  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: .8, loop: true},
+  {key: 'shake', length: 2.2, gesture: true}, hit, death(2)
+ ],
+ tail(p, pitch, wag) {
+  p.turn('tail_0', pitch, wag)
+  p.turn('tail_1', pitch * .6, wag * 1.3)
+ },
+ idle(p, u) {
+  p.move('heart', 0, -.3 * breath(u))
+  for (const {bone} of pairs) p.move(bone, 0, .3 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 14 * hold(u, .1, .2, .4, .5) - 10 * hold(u, .55, .65, .8, .9))
+  dogEars(p, 2 * wave(u, .15), 3 * breath(u - .1))
+  hound.tail(p, 2 * wave(u), 22 * hold(u, .6, .64, .76, .82) * wave(u, 0, 10))
+ },
+ walk(p, u) {
+  trot(p, u, 22, 1.4)
+  p.turn('heart', 1.5 * wave(u, .2, 2))
+  p.turn('head', 3 * wave(u, .1, 2), -3 * wave(u))
+  dogEars(p, -6 + 8 * wave(u, .3, 2), 4 * breath(2 * u - .3))
+  hound.tail(p, 6, 14 * wave(u, .1))
+  p.land(1, /leg_/)
+ },
+ shake(p, u) {
+  const k = hold(u, .06, .2, .78, .94), shiver = k * wave(u, 0, 9)
+  p.turn('heart', 0, 0, 7 * shiver)
+  for (const {bone} of pairs) p.turn(bone, 0, 0, -7 * shiver)
+  p.turn('head', -3 * k, 0, 14 * k * wave(u, .08, 9))
+  dogEars(p, -4 * k, 11 * k * (1 + wave(u, .18, 9)))
+  hound.tail(p, 10 * k, 18 * k * wave(u, .25, 9))
+  p.land(1, /leg_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('head', 8 * k, 10 * k)
+  p.move('heart', 0, 0, 1.6 * k)
+  dogEars(p, 18 * k, 12 * k)
+  hound.tail(p, -18 * k, 0)
+ },
+ death(p, u) {
+  const sag = hold(u, 0, .14, .22, .4), fall = drop((u - .18) / .34), rest = smooth((u - .48) / .3)
+  p.turn('heart', -5 * sag, 0, 8 * sag - 84 * fall + 5 * bounce(u, .59, .07))
+  p.move('heart', -6 * fall)
+  p.turn('head', -8 * sag + 6 * rest, 6 * rest)
+  dogEars(p, 6 * rest, 10 * rest)
+  for (const {bone, e, s} of pairs) p.turn(bone, 5 * sag + e * 12 * rest * (s > 0 ? 1 : .5))
+  hound.tail(p, -12 * rest, 10 * rest)
+  p.land()
+ }
+}
+
+const pup = {
+ clips: [
+  {key: 'idle', length: 2.4, loop: true}, {key: 'walk', length: .5, loop: true},
+  {key: 'pounce', length: 2.2, gesture: true}, hit, death(1.6)
+ ],
+ idle(p, u) {
+  p.move('heart', 0, -.2 * breath(2 * u))
+  for (const {bone} of pairs) p.move(bone, 0, .2 * breath(2 * u))
+  p.turn('head', 3 * wave(u, .1), 0, 12 * hold(u, .3, .38, .56, .64))
+  dogEars(p, 3 * wave(u, .2), 4 * breath(2 * u))
+  p.turn('tail', 0, 24 * wave(u, 0, 4))
+ },
+ walk(p, u) {
+  trot(p, u, 26, 1)
+  p.turn('heart', 2 * wave(u, .2, 2))
+  p.turn('head', 3 * wave(u, .1, 2))
+  dogEars(p, -8 + 10 * wave(u, .3, 2), 6 * breath(2 * u))
+  p.turn('tail', 10, 20 * wave(u, 0, 2))
+  p.land(1, /leg_/)
+ },
+ pounce(p, u) {
+  const crouch = hold(u, .04, .22, .44, .5), wiggle = crouch * wave(u, 0, 10)
+  const leap = hold(u, .46, .56, .64, .76), splat = hold(u, .7, .76, .86, .98)
+  p.turn('heart', 10 * crouch - 12 * leap + 4 * splat, 0, 3 * wiggle)
+  for (const {bone, e} of pairs) p.turn(bone, -10 * crouch + 12 * leap - 4 * splat + e * 30 * leap)
+  p.move('heart', 0, 7 * sin(PI * smooth((u - .48) / .26)), -6 * smooth((u - .48) / .26) * (1 - smooth((u - .82) / .16)))
+  p.turn('head', -6 * crouch + 14 * splat)
+  dogEars(p, -12 * leap + 10 * splat, 8 * crouch)
+  p.turn('tail', 20 * crouch, 30 * wiggle)
+  p.land(1 - leap, /leg_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('head', 10 * k, 12 * k)
+  p.move('heart', 0, 0, 1.4 * k)
+  dogEars(p, 22 * k, 14 * k)
+  p.turn('tail', -16 * k)
+ },
+ death(p, u) {
+  const hop = hold(u, 0, .12, .16, .3), fall = drop((u - .14) / .32), rest = smooth((u - .45) / .3)
+  p.turn('heart', 4 * hop, 0, 86 * fall - 6 * bounce(u, .55, .08))
+  p.turn('head', 0, 0, -10 * rest)
+  dogEars(p, 0, 16 * rest)
+  for (const {bone, e, s} of pairs) p.turn(bone, e * (s > 0 ? 18 : 8) * rest)
+  p.turn('tail', 0, -14 * rest)
+  p.land()
+ }
+}
+
+const pelican = {
+ clips: [
+  {key: 'idle', length: 3.4, loop: true}, {key: 'walk', length: 1, loop: true},
+  {key: 'pour', length: 2.6, gesture: true}, hit, death(2)
+ ],
+ wings(p, roll, pitch = 0) {
+  for (const s of sides) p.turn('wing_' + side(s), pitch, 0, s * roll)
+ },
+ stance(p, pitch) {
+  p.turn('heart', pitch)
+  for (const s of sides) p.turn('leg_' + side(s), -pitch)
+ },
+ idle(p, u) {
+  p.move('heart', 0, -.25 * breath(u))
+  for (const s of sides) p.move('leg_' + side(s), 0, .25 * breath(u))
+  p.turn('neck', 2 * wave(u, .1), 8 * hold(u, .1, .2, .42, .5) - 8 * hold(u, .56, .66, .84, .92))
+  p.turn('head', -2 * wave(u, .15))
+  p.turn('pouch', -3 * lift(u, .3, 2) ** 3)
+  pelican.wings(p, 2 * breath(u) + 16 * hold(u, .7, .74, .78, .84))
+ },
+ walk(p, u) {
+  for (const s of sides) {
+   const delay = s > 0 ? 0 : .5
+   p.turn('leg_' + side(s), 24 * wave(u, delay) + 4 * lift(u, delay))
+   p.turn('shin_' + side(s), -26 * lift(u, delay + .1))
+   p.turn('foot_' + side(s), 22 * lift(u, delay + .15) - 6 * wave(u, delay))
+  }
+  p.turn('heart', 2 * wave(u, .1, 2), 5 * wave(u), 5 * wave(u, .25))
+  p.move('neck', 0, 0, -1.2 * wave(u, .1, 2))
+  p.turn('neck', -4 + 5 * wave(u, .1, 2))
+  p.turn('head', 4 - 5 * wave(u, .1, 2))
+  pelican.wings(p, 6 + 4 * wave(u, .2, 2))
+  p.land(1, /foot_|shin_/)
+ },
+ pour(p, u) {
+  const k = hold(u, .06, .26, .74, .94), tip = k * hold(u, .3, .4, .62, .7)
+  pelican.stance(p, -14 * k)
+  p.turn('neck', -16 * k)
+  p.turn('head', -10 * k - 26 * tip, 0, 4 * tip * wave(u, 0, 6))
+  p.turn('pouch', -8 * tip)
+  pelican.wings(p, 10 * k + 6 * tip)
+  p.land(1, /foot_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  pelican.stance(p, 10 * k)
+  p.turn('neck', 16 * k, 10 * k)
+  p.turn('head', -8 * k)
+  p.turn('pouch', -10 * k)
+  pelican.wings(p, 40 * k)
+  p.land(1, /foot_/)
+ },
+ death(p, u) {
+  const sway = hold(u, 0, .12, .2, .34), knees = drop((u - .14) / .26), fall = drop((u - .32) / .3), rest = smooth((u - .58) / .3)
+  p.turn('heart', 6 * sway - 8 * knees, 0, 80 * fall - 4 * bounce(u, .64, .07))
+  for (const s of sides) {
+   p.turn('leg_' + side(s), 8 * sway + 30 * knees - (s > 0 ? 18 : 8) * rest)
+   p.turn('shin_' + side(s), -60 * knees + 26 * rest)
+  }
+  p.turn('neck', 10 * sway - 8 * knees + 6 * rest, 0, -6 * rest)
+  p.turn('head', -8 * sway + 10 * rest, -10 * rest)
+  p.turn('pouch', -12 * rest)
+  pelican.wings(p, 30 * hold(u, .1, .25, .4, .6) + 10 * rest)
+  p.land()
+ }
+}
+
+const beetleLegs = sides.flatMap(s => [0, 1, 2].map(i => ({bone: 'leg_' + i + '_' + side(s), s, i})))
+const beetle = {
+ clips: [
+  {key: 'idle', length: 3, loop: true}, {key: 'scuttle', length: .7, loop: true, travel: true},
+  {key: 'vent', length: 2.6, gesture: true}, hit, death(2)
+ ],
+ cases(p, open, flap = 0) {
+  for (const s of sides) p.turn('case_' + side(s), 0, 0, s * (open + flap))
+ },
+ idle(p, u) {
+  p.move('heart', 0, .25 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 6 * wave(u))
+  p.turn('horn', 3 * lift(u, .4, 1) ** 6)
+  beetle.cases(p, 3 * hold(u, .6, .64, .7, .76))
+  for (const {bone, s, i} of beetleLegs) p.turn(bone, 0, 0, s * 2 * wave(u, i * .2))
+ },
+ scuttle(p, u) {
+  for (const {bone, s, i} of beetleLegs) {
+   const delay = (i + (s > 0 ? 0 : 1)) % 2 ? .5 : 0
+   p.turn(bone, 0, 14 * wave(u, delay), -s * 12 * lift(u, delay))
+  }
+  p.turn('heart', 0, 2 * wave(u, .25, 2), 2 * wave(u, .25, 2))
+  p.turn('head', 2 * wave(u, .1, 2), -3 * wave(u))
+  p.land(1, /leg_/)
+ },
+ vent(p, u) {
+  const k = hold(u, .06, .24, .76, .94), buzz = k * wave(u, 0, 16)
+  beetle.cases(p, 46 * k, 4 * buzz)
+  p.turn('heart', -5 * k)
+  for (const {bone, s} of beetleLegs) p.turn(bone, 0, 0, s * 4 * k)
+  p.turn('head', 6 * k)
+  p.turn('horn', 6 * k)
+  p.land(1, /leg_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 8 * k, 0, 5 * k)
+  p.move('heart', 0, 0, 1.4 * k)
+  p.turn('head', 10 * k)
+  beetle.cases(p, 14 * k)
+  for (const {bone, s} of beetleLegs) p.turn(bone, 0, 0, -s * 10 * k)
+  p.land(1, /leg_/)
+ },
+ death(p, u) {
+  const rear = hold(u, 0, .14, .2, .32), flip = smooth((u - .2) / .34), rest = smooth((u - .5) / .3)
+  p.turn('heart', 10 * rear, 0, 92 * flip - 5 * bounce(u, .58, .07))
+  for (const {bone, s, i} of beetleLegs) p.turn(bone, 0, (i - 1) * 10 * rest, s * (10 * rear + 24 * rest * (1 + .2 * wave(u, i * .3, 3) * (1 - rest))))
+  beetle.cases(p, 12 * rear)
+  p.turn('head', -14 * rest)
+  p.land()
+ }
+}
+
+const wheels = sides.flatMap(s => ['front', 'rear'].map(name => 'wheel_' + name + '_' + side(s)))
+const cart = {
+ clips: [
+  {key: 'idle', length: 2.8, loop: true}, {key: 'roll', length: .8, loop: true, travel: true},
+  {key: 'tip', length: 2.8, gesture: true}, hit, death(2)
+ ],
+ spin(p, angle) {
+  for (const name of wheels) p.turn(name, angle)
+ },
+ idle(p, u) {
+  p.turn('bucket', -1.2 * breath(u))
+  cart.spin(p, 4 * wave(u))
+  p.turn('heart', 0, 0, .8 * wave(u, .2))
+ },
+ roll(p, u) {
+  cart.spin(p, -360 * u)
+  p.turn('bucket', .8 * wave(u, 0, 4))
+ },
+ tip(p, u) {
+  const k = hold(u, .08, .34, .66, .9), jolt = bounce(u, .36, .05)
+  p.turn('bucket', 52 * k + 3 * jolt)
+  p.turn('heart', -1.5 * k)
+  cart.spin(p, -12 * hold(u, 0, .08, .1, .2) + 12 * hold(u, .88, .94, .96, 1))
+  p.land(1, /wheel_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 5 * k)
+  p.move('heart', 0, 0, 2 * k)
+  p.turn('bucket', 10 * k)
+  cart.spin(p, 30 * k)
+  p.land(1, /wheel_/)
+ },
+ death(p, u) {
+  const rock = hold(u, 0, .1, .16, .28), fall = drop((u - .2) / .32), rest = smooth((u - .5) / .3)
+  p.turn('heart', 4 * rock, 0, -6 * rock + 88 * fall - 4 * bounce(u, .6, .07))
+  p.turn('bucket', 12 * rest)
+  cart.spin(p, -40 * smooth(u / .6) - 20 * rest)
+  p.land()
+ }
+}
+
+const lizardLegs = pairs
+const salamander = {
+ clips: [
+  {key: 'idle', length: 3.4, loop: true}, {key: 'crawl', length: .9, loop: true, travel: true},
+  {key: 'bask', length: 2.8, gesture: true}, hit, death(2)
+ ],
+ tail(p, yaw, pitch = 0) {
+  p.turn('tail_0', pitch, yaw)
+  p.turn('tail_1', pitch * .5, yaw * 1.2)
+  p.turn('tail_2', 0, yaw * 1.5)
+ },
+ flick(p, k) {
+  p.move('tongue', 0, 0, -3.5 * k)
+ },
+ idle(p, u) {
+  p.move('heart', 0, .15 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 10 * hold(u, .1, .2, .36, .46) - 6 * hold(u, .6, .68, .8, .9))
+  salamander.flick(p, hold(u, .5, .53, .56, .6))
+  salamander.tail(p, 6 * wave(u, .2))
+ },
+ crawl(p, u) {
+  for (const {bone, s, e} of lizardLegs) {
+   const delay = s * e > 0 ? 0 : .5
+   p.turn(bone, 0, -s * 26 * wave(u, delay), -s * 12 * lift(u, delay))
+  }
+  p.turn('heart', 0, 8 * wave(u, .25))
+  p.turn('head', 0, -8 * wave(u, .25))
+  salamander.tail(p, -10 * wave(u, .4))
+  p.land(1, /leg_/)
+ },
+ bask(p, u) {
+  const k = hold(u, .06, .26, .74, .94)
+  p.turn('heart', 12 * k)
+  for (const {bone, e, s} of lizardLegs) p.turn(bone, e > 0 ? -12 * k : -12 * k, 0, e > 0 ? -s * 10 * k : 0)
+  p.turn('head', 8 * k, 6 * k * wave(u, .1))
+  salamander.flick(p, k * hold(u, .4, .44, .48, .52) + k * hold(u, .58, .62, .66, .7))
+  salamander.tail(p, 18 * k * wave(u, 0, 2), -10 * k)
+  p.land(1, /leg_rear|tail_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 0, 10 * k)
+  p.turn('head', 10 * k, -12 * k)
+  salamander.tail(p, 20 * k, 6 * k)
+  p.land(1, /leg_/)
+ },
+ death(p, u) {
+  const rise = hold(u, 0, .14, .2, .34), fall = drop((u - .2) / .32), rest = smooth((u - .5) / .3)
+  p.turn('heart', 8 * rise, 0, 84 * fall - 5 * bounce(u, .6, .07))
+  p.turn('head', -6 * rest, 10 * rest)
+  for (const {bone, e, s} of lizardLegs) p.turn(bone, 0, e * 14 * rest, -s * 10 * rest)
+  salamander.tail(p, -24 * rest)
+  p.land()
+ }
+}
+
+const moth = {
+ clips: [
+  {key: 'idle', length: 2, loop: true}, {key: 'fly', length: .6, loop: true, travel: true},
+  {key: 'dust', length: 2.4, gesture: true}, hit, death(2)
+ ],
+ wings(p, u, cycles, reach, base) {
+  for (const s of sides) {
+   p.turn('forewing_' + side(s), 0, 0, s * (base + reach * wave(u, 0, cycles)))
+   p.turn('hindwing_' + side(s), 0, 0, s * (base * .8 + reach * .8 * wave(u, .1, cycles)))
+  }
+ },
+ antennae(p, pitch, spread) {
+  for (const s of sides) p.turn('antenna_' + side(s), pitch, 0, -s * spread)
+ },
+ sparks(p, u, cycles, strength) {
+  puffs(p, embers, u, {cycles, strength, travel: [0, -14, 6]})
+ },
+ idle(p, u) {
+  p.move('heart', 0, 1 - 1.4 * wave(u, .12, 2))
+  moth.wings(p, u, 4, 16, 14)
+  p.turn('heart', 2 * wave(u, .3))
+  p.turn('head', 2 * wave(u, .1), 8 * wave(u))
+  moth.antennae(p, 4 * wave(u, .2, 2), 4 * wave(u, .1))
+  moth.sparks(p, u, 1, .8)
+ },
+ fly(p, u) {
+  p.turn('heart', -10)
+  p.move('heart', 0, 1 - 1.6 * wave(u, .1, 1))
+  moth.wings(p, u, 2, 26, 12)
+  moth.antennae(p, -12, 6)
+  moth.sparks(p, u, 1, 1)
+ },
+ dust(p, u) {
+  const k = hold(u, .04, .2, .8, .96), clap = k * lift(u, 0, 3) ** 4
+  p.turn('heart', 10 * k)
+  p.move('heart', 0, 2 * k)
+  moth.wings(p, u, 6, 8 * (1 - k), 14 + 50 * clap - 6 * k)
+  moth.antennae(p, 10 * k, 12 * clap)
+  moth.sparks(p, u, 3, 1.2 * k)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 14 * k, 0, 12 * k)
+  p.move('heart', 0, 0, 2 * k)
+  moth.wings(p, u, 1, 10 * (1 - k), 14 + 30 * k)
+  moth.antennae(p, 20 * k, 14 * k)
+ },
+ death(p, u) {
+  const fall = drop(u / .55), rest = smooth((u - .5) / .3), flutter = (1 - rest) * wave(u, 0, 6)
+  p.turn('heart', 10 * hold(u, 0, .2, .35, .5), 30 * fall, 6 * flutter)
+  for (const s of sides) {
+   p.turn('forewing_' + side(s), 0, 0, s * (14 + 26 * flutter * (1 - fall) - 18 * rest))
+   p.turn('hindwing_' + side(s), 0, 0, s * (11 + 20 * flutter * (1 - fall) - 14 * rest))
+  }
+  moth.antennae(p, 20 * rest, 10 * rest)
+  p.land(fall)
+ }
+}
+
+const tortoise = {
+ clips: [
+  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: 1.6, loop: true},
+  {key: 'spin', length: 2.4, gesture: true}, hit, death(2.4)
+ ],
+ tuck(p, k) {
+  p.move('head', 0, -.3 * k, 2.2 * k)
+  p.turn('head', -6 * k)
+ },
+ idle(p, u) {
+  p.turn('wheel', -360 * u)
+  p.turn('head', 3 * wave(u, .1), 12 * hold(u, .1, .2, .4, .5) - 10 * hold(u, .56, .66, .84, .94))
+  p.move('heart', 0, .2 * breath(u))
+  p.turn('tail', 0, 6 * wave(u, .3))
+ },
+ walk(p, u) {
+  trot(p, u, 14, 1.2)
+  p.turn('wheel', -360 * u)
+  p.turn('heart', 0, 2 * wave(u), 1.5 * wave(u, .25))
+  p.turn('head', 2 * wave(u, .1, 2), -3 * wave(u))
+  p.turn('tail', 0, 8 * wave(u, .2))
+  p.land(1, /leg_/)
+ },
+ spin(p, u) {
+  const k = hold(u, .06, .2, .8, .94)
+  p.turn('wheel', -360 * (3 * smooth(u)))
+  tortoise.tuck(p, k)
+  p.turn('heart', 0, 0, 1.5 * k * wave(u, 0, 12))
+  for (const {bone} of pairs) p.turn(bone, 0, 0, -1.5 * k * wave(u, 0, 12))
+  p.land(1, /leg_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  tortoise.tuck(p, k)
+  p.turn('wheel', 24 * k)
+  p.turn('heart', 3 * k)
+  p.land(1, /leg_/)
+ },
+ death(p, u) {
+  const slow = 1 - (1 - min(1, u / .7)) ** 2, rest = smooth((u - .3) / .4)
+  p.turn('wheel', -200 * slow)
+  tortoise.tuck(p, hold(u, 0, .12, .2, .35))
+  p.turn('head', -12 * rest, 14 * rest)
+  p.move('head', 0, -1.2 * rest, -1 * rest)
+  for (const {bone, s} of pairs) p.turn(bone, 0, 0, s * 34 * rest)
+  p.turn('heart', 0, 0, 3 * bounce(u, .6, .1))
+  p.land()
+ }
+}
+
+const toad = {
+ clips: [
+  {key: 'idle', length: 3.2, loop: true}, {key: 'hop', length: .9, loop: true, travel: true},
+  {key: 'croak', length: 2.6, gesture: true}, hit, death(1.8)
+ ],
+ throat(p, k) {
+  p.grow('throat', 1 + .45 * k, 1 + .6 * k, 1 + .4 * k)
+  p.move('throat', 0, -.4 * k)
+ },
+ legs(p, front, rear, foot) {
+  for (const s of sides) {
+   p.turn('leg_front_' + side(s), front)
+   p.turn('leg_rear_' + side(s), rear)
+   p.turn('foot_rear_' + side(s), foot)
+  }
+ },
+ idle(p, u) {
+  p.move('heart', 0, -.2 * breath(2 * u))
+  toad.throat(p, .3 * breath(2 * u))
+  p.turn('head', 1.5 * wave(u, .1), 6 * hold(u, .2, .3, .5, .6))
+  p.turn('jaw', -2 * hold(u, .75, .78, .82, .86))
+ },
+ hop(p, u) {
+  const air = sin(PI * smooth(u / .7)), push = hold(u, 0, .12, .3, .5), reach = hold(u, .2, .4, .6, .8)
+  p.turn('heart', 14 * push - 12 * reach)
+  p.move('heart', 0, 6 * air)
+  toad.legs(p, 30 * reach - 6 * push, -40 * push + 20 * reach, 50 * push - 10 * reach)
+  p.turn('head', -6 * push + 6 * reach)
+  p.land(1 - air, /leg_|foot_/)
+ },
+ croak(p, u) {
+  const k = hold(u, .04, .14, .86, .96), call = k * lift(u, .1, 3) ** 2
+  p.turn('heart', -6 * k)
+  p.turn('head', -8 * k)
+  toad.throat(p, call)
+  p.turn('jaw', -3 * call)
+  toad.legs(p, 8 * k, 0, 0)
+  p.land(1, /leg_|foot_/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 8 * k, 0, 6 * k)
+  p.turn('jaw', -8 * k)
+  toad.throat(p, .5 * k)
+  toad.legs(p, 10 * k, -10 * k, 10 * k)
+  p.land(1, /leg_|foot_/)
+ },
+ death(p, u) {
+  const hop = hold(u, 0, .12, .16, .3), fall = drop((u - .16) / .3), rest = smooth((u - .4) / .3)
+  p.turn('heart', 10 * hop, 0, 160 * fall - 6 * bounce(u, .5, .08))
+  p.turn('head', -8 * rest)
+  p.turn('jaw', -10 * rest)
+  for (const s of sides) {
+   p.turn('leg_front_' + side(s), 20 * rest, 0, -s * 30 * rest)
+   p.turn('leg_rear_' + side(s), -10 * rest, 0, -s * 24 * rest)
+   p.turn('foot_rear_' + side(s), 30 * rest)
+  }
+  toad.throat(p, .3 * hop)
+  p.land()
+ }
+}
+
+const bearSmoke = [0, 1, 2].map(i => 'smoke_' + i)
+const bear = {
+ clips: [
+  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: 1.4, loop: true},
+  {key: 'rear', length: 3.2, gesture: true}, hit, death(2.4)
+ ],
+ smoke(p, u, cycles, strength = 1, rise = 16) {
+  puffs(p, bearSmoke, u, {cycles, strength, travel: [3, rise, 6]})
+ },
+ idle(p, u) {
+  p.move('heart', 0, -.4 * breath(u))
+  for (const {bone} of pairs) p.move(bone, 0, .4 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 10 * hold(u, .12, .22, .42, .52) - 8 * hold(u, .6, .7, .86, .94))
+  p.move('chimney', 0, .3 * breath(u - .1))
+  bear.smoke(p, u, 2)
+ },
+ walk(p, u) {
+  trot(p, u, 13, 2)
+  p.turn('heart', 1.5 * wave(u, .2, 2), 3 * wave(u), 2 * wave(u, .25))
+  p.turn('head', 3 * wave(u, .1, 2), -4 * wave(u))
+  p.turn('chimney', 0, 0, -3 * wave(u, .3))
+  bear.smoke(p, u, 1, 1, 12)
+  p.land(1, /leg_/)
+ },
+ rear(p, u) {
+  const k = hold(u, .08, .32, .68, .92), roar = k * hold(u, .34, .42, .6, .66)
+  p.turn('heart', 52 * k)
+  for (const s of sides) {
+   p.turn('leg_rear_' + side(s), -44 * k)
+   p.turn('leg_front_' + side(s), 16 * k + 12 * roar * wave(u, 0, 4), 0, s * 10 * k)
+  }
+  p.turn('head', -14 * k - 6 * roar, 0, 4 * roar * wave(u, 0, 6))
+  p.turn('chimney', -20 * k)
+  bear.smoke(p, u, 3, 1 + .6 * roar, 16 + 10 * roar)
+  p.land(1, /leg_rear/)
+ },
+ hit(p, u) {
+  const k = recoil(u)
+  p.turn('heart', 4 * k, -4 * k)
+  for (const {bone} of pairs) p.turn(bone, -4 * k)
+  p.turn('head', 8 * k, 10 * k)
+  p.turn('chimney', 0, 0, 8 * k)
+  bear.smoke(p, u, 1)
+  p.land(1, /leg_/)
+ },
+ death(p, u) {
+  const sag = hold(u, 0, .14, .22, .4), fall = drop((u - .2) / .34), rest = smooth((u - .5) / .3)
+  p.turn('heart', -6 * sag, 0, 6 * sag - 84 * fall + 4 * bounce(u, .6, .07))
+  p.move('heart', -8 * fall)
+  p.turn('head', -8 * sag + 6 * rest, 8 * rest)
+  for (const {bone, e, s} of pairs) p.turn(bone, 5 * sag + e * 14 * rest * (s > 0 ? 1 : .5))
+  bear.smoke(p, u, 2, 1 - smooth(u / .5))
+  p.land()
+ }
+}
+
 export const motions = {
  furnace_titan: titan, bellows_bat: bat, ember_rotor: rotor, tongs_smith: smith,
  rivet_boar: boar, ingot_armadillo: armadillo, coal_chick: chick, slag_snail: snail,
- crucible_crab: crab, hammer_heron: heron
+ crucible_crab: crab, hammer_heron: heron,
+ cinder_hound: hound, spark_pup: pup, ladle_pelican: pelican, bolt_beetle: beetle, tipper_cart: cart,
+ sprue_salamander: salamander, ember_moth: moth, flywheel_tortoise: tortoise, mold_toad: toad, kiln_bear: bear
 }
 const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Spark Pup BP",
+    "description": "Cinder Foundry • Spark Pup",
+    "uuid": "66cb0e24-7a84-4a4d-8a19-b986480e9f96",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "46522e1e-5037-489c-8921-1166591a7144",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e3f6b2da-60a4-472f-8f92-68cb62960bd4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

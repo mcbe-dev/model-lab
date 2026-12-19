@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sprue_salamander",
+      "geometry": {
+        "default": "geometry.modelling.sprue_salamander"
+      },
+      "textures": {
+        "default": "textures/entity/sprue_salamander",
+        "dim1": "textures/entity/sprue_salamander_dim1",
+        "dim2": "textures/entity/sprue_salamander_dim2",
+        "dim3": "textures/entity/sprue_salamander_dim3",
+        "dim4": "textures/entity/sprue_salamander_dim4",
+        "dim5": "textures/entity/sprue_salamander_dim5",
+        "dim6": "textures/entity/sprue_salamander_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sprue_salamander.idle",
+        "crawl": "animation.modelling.sprue_salamander.crawl",
+        "bask": "animation.modelling.sprue_salamander.bask",
+        "hit": "animation.modelling.sprue_salamander.hit",
+        "death": "animation.modelling.sprue_salamander.death",
+        "state": "controller.animation.modelling.sprue_salamander"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sprue_salamander"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b252f",
+        "overlay_color": "#fed84a"
+      }
+    }
+  }
+}

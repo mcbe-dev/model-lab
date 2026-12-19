@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kiln Bear BP",
+    "description": "Cinder Foundry • Kiln Bear",
+    "uuid": "b7104344-5c78-4f05-8c3c-cd0452198d29",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f127ce0f-a7b8-496a-8787-4b963feb3c48",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7922bc92-c541-4ded-81fa-d75374758983",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

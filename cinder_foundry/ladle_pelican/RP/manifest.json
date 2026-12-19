@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ladle Pelican RP",
+    "description": "Cinder Foundry • Ladle Pelican",
+    "uuid": "3dc3435a-a9ef-42db-8aa2-f454e18d7900",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7a59852c-97bf-4f1c-8264-a7905aac07fd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

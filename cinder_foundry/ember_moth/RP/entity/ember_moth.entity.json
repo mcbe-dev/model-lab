@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ember_moth",
+      "geometry": {
+        "default": "geometry.modelling.ember_moth"
+      },
+      "textures": {
+        "default": "textures/entity/ember_moth",
+        "dim1": "textures/entity/ember_moth_dim1",
+        "dim2": "textures/entity/ember_moth_dim2",
+        "dim3": "textures/entity/ember_moth_dim3",
+        "dim4": "textures/entity/ember_moth_dim4",
+        "dim5": "textures/entity/ember_moth_dim5",
+        "dim6": "textures/entity/ember_moth_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ember_moth.idle",
+        "fly": "animation.modelling.ember_moth.fly",
+        "dust": "animation.modelling.ember_moth.dust",
+        "hit": "animation.modelling.ember_moth.hit",
+        "death": "animation.modelling.ember_moth.death",
+        "state": "controller.animation.modelling.ember_moth"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ember_moth"
+      ],
+      "spawn_egg": {
+        "base_color": "#c69e6c",
+        "overlay_color": "#ee660c"
+      }
+    }
+  }
+}

@@ -34,7 +34,12 @@ export function renderScene(models) {
   ['furnace_titan', 4, 0, 30, .22, .6, 52, 18], ['rivet_boar', -84, 0, -6, -.72, .5, 34, 11],
   ['tongs_smith', 98, 0, -8, -.5, 1, 16, 7], ['ingot_armadillo', -40, 0, -64, .9, .4, 22, 8],
   ['coal_chick', 14, 0, -64, .25, 0, 12, 5], ['slag_snail', 74, 0, -66, .8, .8, 22, 8],
-  ['crucible_crab', 36, 0, -22, -.3, .3, 22, 9], ['hammer_heron', 124, 0, -50, .7, .4, 12, 6]
+  ['crucible_crab', 36, 0, -22, -.3, .3, 22, 9], ['hammer_heron', 124, 0, -50, .7, .4, 12, 6],
+  ['kiln_bear', -62, 0, 50, .5, .4, 22, 14], ['flywheel_tortoise', 80, 0, 46, -.6, .5, 16, 12],
+  ['cinder_hound', -22, 0, -30, .35, .3, 14, 9], ['spark_pup', -54, 0, -36, .7, .2, 9, 6],
+  ['ladle_pelican', -128, 0, -34, .9, .5, 10, 8], ['bolt_beetle', -76, 0, -68, .6, .3, 14, 9],
+  ['tipper_cart', 132, 0, 34, -.9, .4, 12, 12], ['sprue_salamander', -126, 0, 6, .2, .5, 8, 20],
+  ['mold_toad', -12, 0, -66, .2, .3, 10, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .55)
  for (let i = -wide + 1; i < wide; i++) put('slag_channel', i * tile, -7, channelRow * tile, Math.PI / 2)
@@ -52,6 +57,7 @@ export function renderScene(models) {
  for (const [id, x, y, z, turn, time] of cast) put(id, x, y, z, turn, time)
  put('bellows_bat', -84, 74, 10, -.35, .25)
  put('ember_rotor', 92, 78, 10, .45, .3)
+ put('ember_moth', -26, 84, 4, .3, .4)
  view.halo(4, .45)
  return view.finish()
 }

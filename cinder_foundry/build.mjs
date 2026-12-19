@@ -101,7 +101,11 @@ const eggs = {
  furnace_titan: ['#38313c', '#fa8e16'], bellows_bat: ['#8a2e2c', '#ee660c'], ember_rotor: ['#b0adb2', '#a53e36'],
  tongs_smith: ['#5d5662', '#e2c08c'], rivet_boar: ['#7b7880', '#a53e36'], ingot_armadillo: ['#96939a', '#fcc844'],
  coal_chick: ['#2b252f', '#e0802a'], slag_snail: ['#a53e36', '#fdb626'],
- crucible_crab: ['#4b4450', '#fa8e16'], hammer_heron: ['#7b7880', '#c05648']
+ crucible_crab: ['#4b4450', '#fa8e16'], hammer_heron: ['#7b7880', '#c05648'],
+ cinder_hound: ['#38313c', '#a53e36'], spark_pup: ['#474049', '#fdb626'], ladle_pelican: ['#96939a', '#e0802a'],
+ bolt_beetle: ['#8a2e2c', '#b0adb2'], tipper_cart: ['#a53e36', '#fa8e16'], sprue_salamander: ['#2b252f', '#fed84a'],
+ ember_moth: ['#c69e6c', '#ee660c'], flywheel_tortoise: ['#5d5662', '#96939a'], mold_toad: ['#4b4450', '#fdb626'],
+ kiln_bear: ['#2b252f', '#b86e3a']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

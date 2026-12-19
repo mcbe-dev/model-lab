@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cinder Hound BP",
+    "description": "Cinder Foundry • Cinder Hound",
+    "uuid": "d31a5c7e-5997-42d2-8d74-07a093ca7d30",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6621b929-5daa-4966-8b20-73f34afaf624",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "126391e7-5472-4094-8aeb-2b7cbbe76d9b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

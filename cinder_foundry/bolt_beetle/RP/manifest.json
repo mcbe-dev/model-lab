@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bolt Beetle RP",
+    "description": "Cinder Foundry • Bolt Beetle",
+    "uuid": "c81d16af-23e8-442d-8193-e358d635bff1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5d8eda91-f0c1-455e-89c0-4c64d442114b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

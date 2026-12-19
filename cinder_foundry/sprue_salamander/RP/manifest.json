@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sprue Salamander RP",
+    "description": "Cinder Foundry • Sprue Salamander",
+    "uuid": "c7278c84-1166-411d-8f71-bac07e0d16a3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7d191d37-1e67-41ef-8fb7-4f90678e413b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

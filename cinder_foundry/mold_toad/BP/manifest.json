@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mold Toad BP",
+    "description": "Cinder Foundry • Mold Toad",
+    "uuid": "d29dc5ac-110e-4e81-8178-ddfe7d4be166",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "070a8071-0421-4266-85b9-7ab991e58cbb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "43af2522-9da7-4e09-88f4-3dbe7ab80b2f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

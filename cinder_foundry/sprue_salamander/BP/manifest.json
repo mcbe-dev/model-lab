@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sprue Salamander BP",
+    "description": "Cinder Foundry • Sprue Salamander",
+    "uuid": "42b9af04-55c8-42e2-8454-ae65a677f2c5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "03f1a82e-4ecd-4d62-884b-c456e2abbb9e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c7278c84-1166-411d-8f71-bac07e0d16a3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

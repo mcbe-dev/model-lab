@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ladle Pelican BP",
+    "description": "Cinder Foundry • Ladle Pelican",
+    "uuid": "8801770c-399d-440a-8b28-3c33d645a2a4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "20b6b5f5-8438-4605-804d-3acc3a699537",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3dc3435a-a9ef-42db-8aa2-f454e18d7900",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

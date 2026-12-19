@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bolt_beetle",
+      "geometry": {
+        "default": "geometry.modelling.bolt_beetle"
+      },
+      "textures": {
+        "default": "textures/entity/bolt_beetle",
+        "dim1": "textures/entity/bolt_beetle_dim1",
+        "dim2": "textures/entity/bolt_beetle_dim2",
+        "dim3": "textures/entity/bolt_beetle_dim3",
+        "dim4": "textures/entity/bolt_beetle_dim4",
+        "dim5": "textures/entity/bolt_beetle_dim5",
+        "dim6": "textures/entity/bolt_beetle_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bolt_beetle.idle",
+        "scuttle": "animation.modelling.bolt_beetle.scuttle",
+        "vent": "animation.modelling.bolt_beetle.vent",
+        "hit": "animation.modelling.bolt_beetle.hit",
+        "death": "animation.modelling.bolt_beetle.death",
+        "state": "controller.animation.modelling.bolt_beetle"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bolt_beetle"
+      ],
+      "spawn_egg": {
+        "base_color": "#8a2e2c",
+        "overlay_color": "#b0adb2"
+      }
+    }
+  }
+}

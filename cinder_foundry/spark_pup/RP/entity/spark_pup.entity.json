@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:spark_pup",
+      "geometry": {
+        "default": "geometry.modelling.spark_pup"
+      },
+      "textures": {
+        "default": "textures/entity/spark_pup",
+        "dim1": "textures/entity/spark_pup_dim1",
+        "dim2": "textures/entity/spark_pup_dim2",
+        "dim3": "textures/entity/spark_pup_dim3",
+        "dim4": "textures/entity/spark_pup_dim4",
+        "dim5": "textures/entity/spark_pup_dim5",
+        "dim6": "textures/entity/spark_pup_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.spark_pup.idle",
+        "walk": "animation.modelling.spark_pup.walk",
+        "pounce": "animation.modelling.spark_pup.pounce",
+        "hit": "animation.modelling.spark_pup.hit",
+        "death": "animation.modelling.spark_pup.death",
+        "state": "controller.animation.modelling.spark_pup"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.spark_pup"
+      ],
+      "spawn_egg": {
+        "base_color": "#474049",
+        "overlay_color": "#fdb626"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bolt Beetle BP",
+    "description": "Cinder Foundry • Bolt Beetle",
+    "uuid": "f7c131c5-8f27-420e-834d-3aade63f5d49",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ccf59e53-08c8-45a4-8124-a91b1f3f6e7e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c81d16af-23e8-442d-8193-e358d635bff1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

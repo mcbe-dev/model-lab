@@ -22,8 +22,13 @@
 | [Trail Ice](trail_ice/) | ![Trail Ice](trail_ice/previews/trail_ice-3d.png) | ![Trail Ice](trail_ice/previews/trail_ice-3d.png) |
 | [Glacier Fissure](glacier_fissure/) | ![Glacier Fissure](glacier_fissure/previews/glacier_fissure-3d.png) | ![Glacier Fissure](glacier_fissure/previews/glacier_fissure-3d.png) |
 | [Camp Lantern](camp_lantern/) | ![Camp Lantern](camp_lantern/previews/camp_lantern-3d.png) | ![Camp Lantern](camp_lantern/previews/camp_lantern-3d.png) |
+| [Snow Bricks](snow_bricks/) | ![Snow Bricks](snow_bricks/previews/snow_bricks-3d.png) | ![Snow Bricks](snow_bricks/previews/snow_bricks-3d.png) |
+| [Sled Planks](sled_planks/) | ![Sled Planks](sled_planks/previews/sled_planks-3d.png) | ![Sled Planks](sled_planks/previews/sled_planks-3d.png) |
+| [Firewood Stack](firewood_stack/) | ![Firewood Stack](firewood_stack/previews/firewood_stack-3d.png) | ![Firewood Stack](firewood_stack/previews/firewood_stack-3d.png) |
+| [Map Table](map_table/) | ![Map Table](map_table/previews/map_table-3d.png) | ![Map Table](map_table/previews/map_table-3d.png) |
+| [Camp Stove](camp_stove/) | ![Camp Stove](camp_stove/previews/camp_stove-3d.png) | ![Camp Stove](camp_stove/previews/camp_stove-3d.png) |
 
-[Download all eighteen members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all twenty-three members and five items](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -52,6 +57,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:trail_ice
 /give @s modelling:glacier_fissure
 /give @s modelling:camp_lantern
+/give @s modelling:snow_bricks
+/give @s modelling:sled_planks
+/give @s modelling:firewood_stack
+/give @s modelling:map_table
+/give @s modelling:camp_stove
+/give @s modelling:aurora_shard
+/give @s modelling:mammoth_wool
+/give @s modelling:camp_cocoa
+/give @s modelling:glacier_compass
+/give @s modelling:ice_axe
 ```
 
 All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky flees at a higher speed when hurt, and its controller switches to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
@@ -71,6 +86,20 @@ Every creature accepts the `modelling:death` event, which plays the full death c
 ## Building with the blocks
 
 Lay [Trail Ice](trail_ice/) for the camp floor and line its rim with [Glacier Ice](glacier_ice/). Run [Glacier Fissure](glacier_fissure/) through both to light the edge. Stack three [Camp Posts](camp_post/) at each end of a [Pennant Line](pennant_line/). Pile [Supply Crates](supply_crate/) beside a [Crystal Crate](crystal_crate/) and set a [Camp Lantern](camp_lantern/) by the tent.
+
+Wall the camp with [Snow Bricks](snow_bricks/) and floor the tents with [Sled Planks](sled_planks/). Put a [Camp Stove](camp_stove/) inside with a [Firewood Stack](firewood_stack/) beside it, and plan the next leg at the [Map Table](map_table/).
+
+## Items
+
+The caravan also carries five plain inventory items. They use vanilla item components only.
+
+| Item | Icon | Use |
+| --- | :---: | --- |
+| [Aurora Shard](aurora_shard/) | ![Aurora Shard icon](aurora_shard/previews/aurora_shard-icon.png) | Aurora Shard is a crafting material that shimmers in the inventory. It stacks to 64. |
+| [Mammoth Wool](mammoth_wool/) | ![Mammoth Wool icon](mammoth_wool/previews/mammoth_wool-icon.png) | Mammoth Wool is a crafting material. It stacks to 64. |
+| [Camp Cocoa](camp_cocoa/) | ![Camp Cocoa icon](camp_cocoa/previews/camp_cocoa-icon.png) | Camp Cocoa is a drink that restores 4 hunger and can be drunk at any time. It stacks to 16. |
+| [Glacier Compass](glacier_compass/) | ![Glacier Compass icon](glacier_compass/previews/glacier_compass-icon.png) | Glacier Compass is a trinket that does not stack. |
+| [Ice Axe](ice_axe/) | ![Ice Axe icon](ice_axe/previews/ice_axe-icon.png) | Ice Axe is a hand-held tool that does not stack. |
 
 ## Source and checks
 

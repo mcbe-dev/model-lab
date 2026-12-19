@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ice Axe RP",
+    "description": "Aurora Caravan: Ice Axe",
+    "uuid": "9ba250d4-ea04-4409-81ac-6cfccd885932",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5eb38b92-1de2-4cf0-820a-6d8275d5dd5f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

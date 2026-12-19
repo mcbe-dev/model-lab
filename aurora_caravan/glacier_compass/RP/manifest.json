@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Compass RP",
+    "description": "Aurora Caravan: Glacier Compass",
+    "uuid": "553ba9ad-ebe3-453b-8492-27ee41aa2c43",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a4ae1e25-bc4e-4f02-86a1-8e52a1d52cb4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

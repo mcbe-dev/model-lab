@@ -7,6 +7,7 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
+import {items, icon, enlarge, itemFiles} from './items.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
@@ -20,13 +21,17 @@ function write(file, bytes) {
 }
 
 function bundle(id, title, files, members) {
- const names = members.flatMap(p => p.mob
+ const names = members.flatMap(p => p.item ? ['item.modelling:' + p.id + '.name=' + p.title] : p.mob
   ? ['entity.modelling:' + p.id + '.name=' + p.title, 'item.spawn_egg.entity.modelling:' + p.id + '.name=Spawn ' + p.title]
   : ['tile.modelling:' + p.id + '.name=' + p.title])
- const blocks = members.filter(p => !p.mob)
+ const blocks = members.filter(p => !p.mob && !p.item), tools = members.filter(p => p.item)
  if (blocks.length) files['RP/textures/terrain_texture.json'] = {
   resource_pack_name: id, texture_name: 'atlas.terrain', padding: 8, num_mip_levels: 4,
   texture_data: Object.fromEntries(blocks.map(p => ['modelling_' + p.id, {textures: 'textures/blocks/' + p.id}]))
+ }
+ if (tools.length) files['RP/textures/item_texture.json'] = {
+  resource_pack_name: id, texture_name: 'atlas.items',
+  texture_data: Object.fromEntries(tools.map(p => ['modelling_' + p.id, {textures: 'textures/items/' + p.id}]))
  }
  for (const side of ['BP', 'RP']) {
   files[side + '/manifest.json'] = {
@@ -236,4 +241,13 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
-bundle(collection, collectionTitle, combined, products)
+for (const item of items) {
+ const files = {}, image = icon(item)
+ itemFiles(item, files)
+ files['RP/textures/items/' + item.id + '.png'] = PNG.sync.write(image)
+ write(item.id + '/previews/' + item.id + '-icon.png', PNG.sync.write(enlarge(image)))
+ Object.assign(combined, files)
+ bundle(item.id, item.title, files, [{...item, item: true}])
+ console.log(item.id, 'item')
+}
+bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])

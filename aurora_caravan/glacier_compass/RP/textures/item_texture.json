@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "glacier_compass",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_glacier_compass": {
+      "textures": "textures/items/glacier_compass"
+    }
+  }
+}

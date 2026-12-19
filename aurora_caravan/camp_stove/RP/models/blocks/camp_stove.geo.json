@@ -1,0 +1,9 @@
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.camp_stove","texture_width":128,"texture_height":32},"bones":[{"name":"block","pivot":[0,0,0],"cubes":[{"origin":[-5.5,0,-5.5],"size":[2,2,2],"uv":[48,14]},
+{"origin":[-5.5,0,3.5],"size":[2,2,2],"uv":[48,14]},
+{"origin":[3.5,0,-5.5],"size":[2,2,2],"uv":[48,14]},
+{"origin":[3.5,0,3.5],"size":[2,2,2],"uv":[48,14]},
+{"origin":[-6,2,-6],"size":[12,10,12],"uv":[0,0]},
+{"origin":[-3,4,-7],"size":[6,4,1],"uv":[112,9]},
+{"origin":[-6.5,12,-6.5],"size":[13,1,13],"uv":[48,0]},
+{"origin":[1.5,13,1.5],"size":[3,4,3],"uv":[100,9]},
+{"origin":[-5,13,-5],"size":[6,3,6],"uv":[100,0]}]}]}]}

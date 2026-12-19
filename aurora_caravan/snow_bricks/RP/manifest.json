@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Bricks RP",
+    "description": "Aurora Caravan: Snow Bricks",
+    "uuid": "efffb9d1-c2b4-4276-8a34-026bed6cedec",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "83c58751-a408-4ac4-8e0d-4b21706975c2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
+import {items} from './items.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
@@ -183,4 +184,24 @@ for (const {id, mob} of products) {
   for (const axis of [0, 1, 2]) assert(high[axis] - low[axis] <= 30 && low[axis] >= -14 && high[axis] <= 30, id + ' exceeds the block limit')
  }
  console.log('PASS', id, bones.length, 'bones')
+}
+for (const {id} of items) {
+ const zip = openPack(id + '/' + id + '.mcaddon')
+ for (const [key, bytes] of Object.entries(zip)) {
+  assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
+  if (!/manifest|\/texts\/|item_texture/.test(key)) assert.deepEqual(bytes, combined[key], key)
+ }
+ const item = json(zip['BP/items/' + id + '.json'])['minecraft:item']
+ assert.equal(item.description.identifier, 'modelling:' + id)
+ const key = item.components['minecraft:icon']
+ for (const pack of [zip, combined]) {
+  const {textures} = json(pack['RP/textures/item_texture.json']).texture_data[key]
+  const icon = PNG.sync.read(Buffer.from(pack['RP/' + textures + '.png']))
+  assert.deepEqual([icon.width, icon.height], [16, 16])
+  assert(json(pack['RP/textures/item_texture.json']).texture_name === 'atlas.items')
+  assert(Buffer.from(pack['RP/texts/en_US.lang']).toString().includes('item.modelling:' + id + '.name='), id + ' needs a name')
+ }
+ const preview = PNG.sync.read(fs.readFileSync(id + '/previews/' + id + '-icon.png'))
+ assert.deepEqual([preview.width, preview.height], [256, 256])
+ console.log('PASS', id, 'item')
 }

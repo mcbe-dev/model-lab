@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Bricks BP",
+    "description": "Aurora Caravan: Snow Bricks",
+    "uuid": "c50428e5-452f-49f5-81a3-ae734b53ac7a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e3825e9c-28f4-477d-8bf9-81c82303a2a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "efffb9d1-c2b4-4276-8a34-026bed6cedec",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sled Planks BP",
+    "description": "Aurora Caravan: Sled Planks",
+    "uuid": "041c6c2c-2c36-48ff-806b-5ffec3c51e13",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7de2dccb-f1ad-4830-869e-2670c08fafbb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "544a2365-a075-40b9-83ff-f5cf4721c77a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

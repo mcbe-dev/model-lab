@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aurora Shard BP",
+    "description": "Aurora Caravan: Aurora Shard",
+    "uuid": "b71ea5c2-7dde-4541-8e48-3c5223f3e63e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "68b5c123-581c-48c8-875d-b8b3e3983d6b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7a42967c-3963-4d45-83e7-be14410fb5f5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

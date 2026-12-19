@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mammoth Wool RP",
+    "description": "Aurora Caravan: Mammoth Wool",
+    "uuid": "4addf4ba-3bac-4a52-8408-8fa58bd2fa63",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "085329b8-2b93-4b31-85ce-6d73b9868736",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

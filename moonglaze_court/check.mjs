@@ -86,6 +86,13 @@ function checkStates(id, client, server, controller, clips) {
   const timer = group['minecraft:timer']
   if (timer) assert(events[timer.time_down_event.event])
  }
+ const [fatal, corpse] = server.components['minecraft:damage_sensor'].triggers
+ assert.deepEqual(fatal.on_damage.filters.all_of[0], {test: 'has_damage', value: 'fatal'}, id)
+ assert.equal(fatal.on_damage.event, 'modelling:death', id)
+ assert.equal(fatal.deals_damage, 'no', id)
+ assert.deepEqual(corpse.on_damage.filters, {test: 'bool_property', domain: 'modelling:dying', value: true}, id)
+ assert.equal(corpse.deals_damage, 'no', id)
+ assert.equal(component_groups['modelling:fading']['minecraft:movement'].value, 0, id)
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }
@@ -94,6 +101,7 @@ function checkMotion({id, bones}, clips, view) {
  const reach = view.visible_bounds_width * 8
  const floor = (view.visible_bounds_offset[1] - view.visible_bounds_height / 2) * 16
  const roof = floor + view.visible_bounds_height * 16
+ const rest = bounds(vertices(bones)).low[1]
  for (const [name, clip] of Object.entries(clips)) {
   for (const [bone, channels] of Object.entries(clip.bones)) {
    assert(names.has(bone), bone)
@@ -111,6 +119,7 @@ function checkMotion({id, bones}, clips, view) {
   for (let i = 0; i <= clip.animation_length * 20; i++) {
    const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20)))
    assert(low[1] > -1.5, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
+   if (name.endsWith('.death') && i === Math.round(clip.animation_length * 20)) assert(low[1] <= .5 && low[1] >= Math.min(0, rest) - .5, name + ' ends off the floor: ' + low[1])
    assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
    for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')
   }

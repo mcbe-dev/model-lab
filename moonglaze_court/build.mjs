@@ -144,6 +144,12 @@ function entityFiles(p, clips, files) {
  const timer = (key, time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
  const length = key => clips['animation.modelling.' + id + '.' + key].animation_length
  const groups = commands.map(key => 'modelling:' + key)
+ // Fatal damage starts the death clip instead of the vanilla flop; the body ignores damage until it despawns.
+ const isDying = value => ({test: 'bool_property', domain: 'modelling:dying', ...(value ? {} : {operator: '!='}), value: true})
+ const lastStand = [
+  {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, isDying(false)]}, event: 'modelling:death'}, deals_damage: 'no'},
+  {on_damage: {filters: isDying(true)}, deals_damage: 'no'}
+ ]
  files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
   description: {
    identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
@@ -154,11 +160,15 @@ function entityFiles(p, clips, files) {
   },
   component_groups: {
    ...Object.fromEntries(commands.map(key => ['modelling:' + key, {...timer(key, length(key), 'modelling:reset'), 'minecraft:movement': {value: 0}}])),
-   'modelling:fading': {...timer('death', length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0}},
+   'modelling:fading': {
+    ...timer('death', length('death') + .5, 'modelling:remove'),
+    'minecraft:movement': {value: 0}, 'minecraft:body_rotation_blocked': {}
+   },
    'modelling:gone': {'minecraft:instant_despawn': {}}
   },
   components: {
    'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:damage_sensor': {triggers: lastStand},
    'minecraft:movement': {value: p.role === 'Boss' ? .14 : .17}, 'minecraft:movement.basic': {},
    'minecraft:navigation.walk': {avoid_water: true}, 'minecraft:jump.static': {},
    'minecraft:behavior.random_stroll': {priority: 3, speed_multiplier: 1},

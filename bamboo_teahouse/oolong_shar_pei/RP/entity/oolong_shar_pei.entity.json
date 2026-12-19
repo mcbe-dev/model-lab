@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:oolong_shar_pei",
+      "geometry": {
+        "default": "geometry.modelling.oolong_shar_pei"
+      },
+      "textures": {
+        "default": "textures/entity/oolong_shar_pei",
+        "dim1": "textures/entity/oolong_shar_pei_dim1",
+        "dim2": "textures/entity/oolong_shar_pei_dim2",
+        "dim3": "textures/entity/oolong_shar_pei_dim3",
+        "dim4": "textures/entity/oolong_shar_pei_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.oolong_shar_pei.idle",
+        "walk": "animation.modelling.oolong_shar_pei.walk",
+        "serve": "animation.modelling.oolong_shar_pei.serve",
+        "hit": "animation.modelling.oolong_shar_pei.hit",
+        "death": "animation.modelling.oolong_shar_pei.death",
+        "state": "controller.animation.modelling.oolong_shar_pei"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.oolong_shar_pei"
+      ],
+      "spawn_egg": {
+        "base_color": "#daa860",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

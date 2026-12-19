@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Oolong Shar Pei BP",
+    "description": "Bamboo Teahouse • Oolong Shar Pei",
+    "uuid": "ef5cfd25-2706-4a71-8988-035be24f7094",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c376fded-dcf3-464b-8618-30d2d998f9b6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "535b3dcf-5cf5-4e86-8c75-7111f0523854",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

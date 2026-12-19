@@ -17,21 +17,21 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 
 | Region | Ramp | Placement |
 | --- | --- | --- |
-| Bamboo | `6e4220 8c5a2c ac7438 c68e4a daa860 eac27c f6da9c` | Steamers, poles, chopsticks and hats |
+| Bamboo | `6e4220 8c5a2c ac7438 c68e4a daa860 eac27c f6da9c` | Steamers, poles, chopsticks, hats and the shar pei's coat |
 | Wood | `3a2016 50301e 6a4126 85542e a06c3c ba864e` | Counters, frames and satchels |
 | Stalk | `1c4418 285a1e 367426 488e32 62a842 86c45a` | Living bamboo, scallions, the gecko's leaves and the frog |
-| Jade | `0c3428 124638 1a5c48 24745a 34906e 58ac88` | Robes, straps and ribbons |
+| Jade | `0c3428 124638 1a5c48 24745a 34906e 58ac88` | Robes, straps, ribbons and the serving saddle |
 | Slate | `1a322c 223f37 2c4e43 365d50 426e5e` | Floor tiles |
 | Scarlet | `56101a 741722 941e26 b4282c cc3836 e2524a` | Lacquer, jackets and headbands |
 | Gold | `9a5c24 be7c34 dc9e4c f0be68 fad88c ffecb4` | Trim, buckles, blossoms and noodles |
 | Dough | `b08e6a ccac86 e2c8a2 f0dcbc faecd4 fff8ea` | Dumplings, buns, hooves and tusks |
 | Linen | `9c8a88 bcaba6 d4c6be e8dcd4 f6ede6 fffaf6` | White fur, hat, porcelain and feathers |
-| Ink | `121016 1c1921 27232e 332e3c 443e4e 5a5366` | Black fur |
-| Iron | `0e0f14 181a20 24262e 31343e 424652` | Wok, masks, lantern caps and the mortar |
+| Ink | `121016 1c1921 27232e 332e3c 443e4e 5a5366` | Black fur and the shar pei's tongue |
+| Iron | `0e0f14 181a20 24262e 31343e 424652` | Wok, masks and lantern caps |
 | Hide | `301a1a 432524 583230 6e403c 84524a 9c685c` | Boar |
 | Turtle | `28481e 3a6428 4e8034 689c44 88b85a acd07c` | Tortoise, lotus leaves and the rice parcel |
 | Orange | `a44a10 cc6c18 ee8e24 fcae3c ffcc66` | Carrots, beaks and yolk |
-| Pink | `8e3e4c b45a66 cf7680 e4949a f4b4b4` | Cheeks, snout, mouths, rabbit ears and the lotus bud |
+| Pink | `8e3e4c b45a66 cf7680 e4949a f4b4b4` | Cheeks, snout, mouths and the lotus bud |
 | Glow | `58e89c 84f8b4 acffd0 d8ffe8` | Mint eyes |
 | Ember | `f0c43c ffdc64 fff09c fffad0` | Yellow eyes |
 | Lamp | `a81818 cc2420 ec3c28 ff6438 ffb454 ffe890 fffbd8` | Lantern silk |

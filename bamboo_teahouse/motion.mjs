@@ -622,77 +622,104 @@ const tortoise = {
  }
 }
 
-function grip(p, pitch = 0, rise = 0) {
- p.turn('arm_right', pitch)
- p.turn('pestle', -pitch)
- p.move('pestle', 0, rise)
+const cups = ['cup_front', 'cup_rear']
+const hipZ = leg => leg.includes('front') ? -4 : 6.5
+// Pitch the body about the heart while the legs stay upright and the feet stay on the ground.
+function lean(p, pitch) {
+ const drop = k => hipZ(k) * sin(pitch * PI / 180), front = max(0, ...four.map(drop))
+ p.turn('heart', pitch)
+ p.move('heart', 0, front)
+ for (const leg of four) {
+  p.turn(leg, -pitch)
+  p.move(leg, 0, drop(leg) - front)
+ }
 }
-function ears(p, pitch, roll = 0) {
+// The tray counters the body so the tea stays level.
+function level(p, pitch, roll = 0) {
+ p.turn('tray', -pitch, 0, -roll)
+}
+function floppy(p, pitch, roll = 0) {
  for (const s of sides) p.turn('ear_' + side(s), pitch, 0, s * roll)
 }
-const strikes = [.34, .5, .66]
-const rabbit = {
+const sharPei = {
  clips: [
-  {key: 'idle', length: 3.2, loop: true}, {key: 'hop', length: .8, loop: true, travel: true},
-  {key: 'pound', length: 2.8, gesture: true}, hit(), death(2)
+  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: .8, loop: true, settle: ['heart']},
+  {key: 'serve', length: 3.4, gesture: true, settle: ['heart']}, hit(), death(2.4)
  ],
  idle(p, u, t) {
-  p.squat(two, .4 * breath(u))
-  p.turn('head', 1.5 * wave(u, .1), 6 * wave(u, .2), 1.5 * wave(u))
-  for (const s of sides) p.turn('ear_' + side(s), 3 * wave(u, s > 0 ? 0 : .15), 0, s * (2 * wave(u, .2) + 14 * bounce(u, s > 0 ? .3 : .76, .03)))
-  p.turn('tail', 0, 12 * bounce(u, .52, .04))
-  p.turn('sprig', 0, 0, 4 * wave(u, .3))
-  grip(p, 3 * breath(u), .5 * breath(u))
-  p.turn('arm_left', 0, 0, -1.5 * wave(u, .25))
-  p.turn('mortar', 0, 0, 1.5 * wave(u, .25))
-  p.blink(t, .8, 2.2, 2.45)
+  p.squat(four, .4 * breath(u))
+  p.turn('head', 2 * wave(u, .1), 8 * wave(u, .2), 2 * wave(u, .35))
+  p.turn('jaw', -3 * breath(4 * u))
+  p.move('tongue', 0, 0, -.4 * breath(4 * u))
+  p.turn('tail', 0, 10 * wave(u, 0, 3))
+  floppy(p, 2 * wave(u, .3), 10 * bounce(u, .46, .03))
+  p.turn('bell', 4 * wave(u, .4))
+  p.blink(t, .9, 2.6)
  },
- hop(p, u) {
-  const air = arc((u - .12) / .62), crouch = bounce(u, .06, .08) + bounce(u, .82, .1)
-  p.move('heart', 0, 6 * air)
-  p.squat(two, 1.2 * crouch)
-  p.turn('heart', 6 * air * wave(u, .15))
-  for (const leg of two) p.turn(leg, -26 * air * (1 - (u - .12) / .62 * .4))
-  ears(p, 18 * air - 6 * crouch, 6 * air)
-  p.turn('tail', 10 * air)
-  grip(p, -4 * air, 0)
-  p.turn('arm_left', -4 * air)
-  p.turn('mortar', 4 * air)
-  p.turn('head', -5 * air + 3 * crouch)
+ walk(p, u) {
+  for (const leg of four) {
+   p.turn(leg, 20 * wave(u, diagonal(leg)))
+   p.move(leg, 0, 1.4 * lift(u, diagonal(leg)))
+  }
+  p.turn('heart', 1.5 * wave(u, .25, 2), 0, 1.5 * wave(u))
+  level(p, 1.5 * wave(u, .3, 2), 1.5 * wave(u, .05))
+  cups.forEach((cup, i) => p.move(cup, 0, .3 * lift(u, .15 + i * .2, 2)))
+  p.turn('teapot', 0, 0, 1.5 * wave(u, .1, 2))
+  p.turn('head', 3 * wave(u, .1, 2), 4 * wave(u))
+  p.turn('jaw', -5 - 2 * wave(u, 0, 2))
+  p.move('tongue', 0, 0, -.6)
+  floppy(p, 8 * wave(u, .2, 2))
+  p.turn('tail', 0, 14 * wave(u))
+  p.turn('bell', 10 * wave(u, .2, 2))
  },
- pound(p, u, t) {
-  const ready = hold(u, .04, .2, .74, .9), strike = strikes.reduce((sum, at) => sum + bounce(u, at, .06), 0)
-  const raise = ready * (1 - strike)
-  grip(p, 16 * raise - 20 * strike)
-  p.turn('arm_left', 4 * strike)
-  p.turn('mortar', -4 * strike)
-  p.squat(two, .8 * strike)
-  p.turn('heart', 4 * strike)
-  p.turn('head', 6 * ready - 4 * strike, -6 * hold(u, .1, .3, .7, .9))
-  ears(p, -8 * strike, 4 * strike)
-  p.turn('tail', 0, 14 * bounce(u, .82, .05))
-  p.blink(t, .5, 2.4)
+ serve(p, u, t) {
+  const down = hold(u, .1, .3, .56, .74), clink = bounce(u, .31, .035)
+  const paw = hold(u, .64, .72, .82, .9), proud = hold(u, .62, .72, .86, .98)
+  lean(p, -14 * down)
+  level(p, -14 * down)
+  p.turn('head', -16 * down + 8 * proud, 0, 4 * proud)
+  floppy(p, -10 * down + 6 * proud)
+  cups.forEach((cup, i) => p.move(cup, 0, .9 * bounce(u, .31 + i * .02, .035)))
+  p.turn('teapot', 0, 0, 3 * clink)
+  p.turn('leg_front_right', 38 * paw)
+  p.move('leg_front_right', 0, -.6 * paw, -1.8 * paw)
+  p.turn('jaw', -10 * proud)
+  p.move('tongue', 0, 0, -.8 * proud)
+  p.turn('tail', 0, 20 * wave(u, 0, 10) * hold(u, .3, .4, .88, .98))
+  p.turn('bell', 12 * bounce(u, .74, .06) * wave(u, 0, 8))
+  p.shut(hold(u, .22, .28, .5, .56))
  },
  hit(p, u) {
   const k = breath(u)
-  p.squat(two, .6 * k)
-  p.turn('heart', -4 * k)
-  p.turn('head', 5 * k, 7 * k)
-  ears(p, 20 * k, 10 * k)
-  grip(p, 10 * k)
-  p.turn('arm_left', 6 * k)
-  p.turn('mortar', -6 * k)
+  p.squat(four, .8 * k)
+  p.turn('head', 6 * k, 10 * k)
+  floppy(p, 14 * k, 6 * k)
+  p.move('tray', 0, 1.2 * arc(u))
+  cups.forEach((cup, i) => p.move(cup, 0, .8 * arc((u - .1 - i * .05) / .8)))
+  p.turn('tail', 0, 0, 10 * k)
   p.shut(hold(u, 0, .2, .7, 1))
  },
  death(p, u) {
-  const sway = hold(u, 0, .16, .2, .32), fall = unit((u - .18) / .34) ** 2, thud = bounce(u, .58, .06), limp = smooth((u - .5) / .25)
-  p.turn('heart', -6 * sway, 0, 86 * fall - 6 * thud)
-  p.turn('head', -4 * sway, 0, 6 * limp)
-  ears(p, 10 * limp, -12 * limp)
-  grip(p, 8 * fall)
-  p.turn('arm_left', -6 * fall)
-  for (const leg of two) p.turn(leg, 10 * limp)
-  p.turn('tail', 0, 0, -10 * limp)
+  const stagger = hold(u, 0, .1, .14, .26), fall = unit((u - .2) / .3) ** 2, thud = bounce(u, .52, .05), limp = smooth((u - .5) / .3)
+  const tip = smooth((u - .52) / .12)
+  p.turn('heart', -4 * fall + 3 * thud, 0, 4 * stagger * wave(u, 0, 4))
+  for (const leg of four) {
+   const front = leg.includes('front')
+   p.turn(leg, front ? 78 * fall : -80 * fall, 0, (leg.endsWith('right') ? 1 : -1) * 6 * limp)
+   p.move(leg, 0, -1.5 * fall, (front ? -2.4 : 2.4) * fall)
+  }
+  p.turn('head', -12 * limp - 4 * fall, 10 * limp, 8 * limp)
+  p.move('head', 0, -.6 * limp, -1.4 * limp)
+  floppy(p, -16 * limp, 8 * limp)
+  p.turn('jaw', -5 * limp)
+  p.move('tongue', 0, 0, -.6 * limp)
+  p.turn('tail', 70 * limp)
+  p.move('tray', 0, .8 * thud)
+  p.turn('cup_front', 0, 0, -86 * tip)
+  p.move('cup_front', 0, 2 * tip)
+  p.turn('cup_rear', 0, 30 * tip, 0)
+  p.turn('teapot', 0, 0, 6 * tip)
+  p.turn('bell', 24 * thud)
   p.shut(smooth((u - .44) / .14))
  }
 }
@@ -761,7 +788,7 @@ const frog = {
 export const motions = {
  wok_panda: panda, steamer_boar: boar, noodle_sage: sage, silk_magpie: magpie,
  dumpling_trio: dumplings, bao_chick: chick, chili_gecko: gecko, teapot_tortoise: tortoise,
- pestle_rabbit: rabbit, lotus_frog: frog
+ oolong_shar_pei: sharPei, lotus_frog: frog
 }
 export const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')

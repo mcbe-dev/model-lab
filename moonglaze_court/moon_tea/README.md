@@ -4,7 +4,7 @@ Pale tea brewed with water from the pool. It glows faintly in a blue-and-white c
 
 ![Moon Tea three-quarter view](previews/moon_tea-3d.png)
 
-**10 wide × 12 high × 10 deep** · 12 cubes · [Standalone add-on](moon_tea.mcaddon) · [Blockbench project](moon_tea.bbmodel) · [Moonglaze Court](../)
+**12 wide × 12 high × 10 deep** · 15 cubes · [Standalone add-on](moon_tea.mcaddon) · [Blockbench project](moon_tea.bbmodel) · [Moonglaze Court](../)
 
 Enable both packs and run `/give @s modelling:moon_tea`. Drink. It restores 2 hunger and can be drunk at any time. It stacks to 16.
 

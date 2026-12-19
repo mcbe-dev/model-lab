@@ -129,6 +129,11 @@ export function addBlocks(products) {
    box('barrel', x, 6.5, .5, 3, 3, 15)
    box('cap', x, 6.5, -7.5, 3, 3, 1)
   }
+  // Drip tiles hang from the eave between the round caps and point the rain off the wall.
+  for (const x of [-4.5, -.5, 3.5]) {
+   box('glaze', x, 4.5, -8.4, 2, 2, 1)
+   box('glaze', x, 3, -8.4, 1, 1, 1)
+  }
  }
  {
   const {box} = block('lattice_screen', {

@@ -190,6 +190,11 @@ const models = {
    box('glaze', 0, 8, s * 3.5, 9, 1, 2)
    box('glaze', s * 3.5, 8, 0, 2, 1, 5)
   }
+  // The bowl's lid leans on the saucer rim, knob out, the way a gaiwan rests between sips.
+  const lean = {roll: 5, pivot: [5, -2, 0]}
+  box('glaze', 5, 1.5, 0, 1, 7, 7, lean)
+  box('stamp', 5.8, 1.5, 0, 1, 5, 5, lean)
+  box('marble', 6.6, 1.5, 0, 1, 2, 2, lean)
  },
  glaze_brush({box}) {
   // A court painting brush: banded porcelain handle, gold ferrule and a cobalt-dipped tip.

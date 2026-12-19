@@ -6,7 +6,7 @@ A slab of cobalt barrel tiles with white eave caps. Lay rows of them on pavilion
 
 [Standalone add-on](glazed_roof_tiles.mcaddon) · [Blockbench project](glazed_roof_tiles.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/give @s modelling:glazed_roof_tiles`. The model has 9 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:glazed_roof_tiles`. The model has 15 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

@@ -549,7 +549,7 @@
 "2.00":[-1.763,715.674,1.902]},"scale":{"0.00":[1.2,1.2,1.2],
 "2.00":[1.2,1.2,1.2]}},"key":{"scale":{"0.00":[1,1,1],
 "2.00":[1,1,1]},"rotation":{"0.00":[0,0,-90],
-"2.00":[0,0,-90]}},"ring_a":{"rotation":["0","0","t.u = math.clamp(q.anim_time / 2, 0, 1); return -(math.mod(q.life_time * 150, 360) + 720 * (t.u));"]}}},"animation.modelling.emerald_jackpot.close":{"animation_length":0.9,"loop":"hold_on_last_frame","bones":{"key":{"scale":{"0.00":[1,1,1],
+"2.00":[0,0,-90]}},"ring_a":{"rotation":["0","0","-math.mod(q.life_time * 150, 360)"]}}},"animation.modelling.emerald_jackpot.close":{"animation_length":0.9,"loop":"hold_on_last_frame","bones":{"key":{"scale":{"0.00":[1,1,1],
 "0.05":[0.906,0.906,0.906],
 "0.10":[0.659,0.659,0.659],
 "0.15":[0.353,0.353,0.353],

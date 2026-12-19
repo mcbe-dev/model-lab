@@ -19,7 +19,8 @@ const ramps={
  idle:{length:2.4,turns:0,f:'0',js:()=>0},
  unlock:{length:1.5,turns:1,f:'math.pow(t.u, 2)',js:u=>u*u},
  open:{length:1.4,turns:2,f:'t.u * t.u * (3 - 2 * t.u)',js:u=>u*u*(3-2*u)},
- opened:{length:2,turns:2,f:'t.u',js:u=>u},
+ // No extra turns while open: a late close would otherwise start mid-turn.
+ opened:{length:2,turns:0,f:'0',js:()=>0},
  close:{length:.9,turns:1,f:'1 - math.pow(1 - t.u, 3)',js:u=>1-(1-u)**3},
  hit:{length:.45,turns:0,f:'0',js:()=>0}
 }

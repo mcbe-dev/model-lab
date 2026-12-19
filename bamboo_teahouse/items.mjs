@@ -111,7 +111,7 @@ export const items = [
    round(box, 'teacup', 0, 4.5, 0, 5, [[6, 8], [1, 6]])
    round(box, 'teacup', 0, 7.5, 0, 1, [[7, 9], [1, 7]])
   },
-  colors: {o: ramps.ink[2], T: ramps.jade[3], t: ramps.turtle[5], W: ramps.linen[4], H: ramps.linen[5], D: ramps.linen[2], J: ramps.jade[3], j: ramps.jade[1]},
+  colors: {o: ramps.jade[0], T: ramps.jade[3], t: ramps.turtle[5], W: ramps.linen[4], H: ramps.linen[5], D: ramps.linen[2], J: ramps.jade[3], j: ramps.jade[1]},
   art: grid(`
    ................
    ................
@@ -144,7 +144,7 @@ export const items = [
    box('blade', 0, 11, -2, 1, 8, 6)
    box('edge', 0, 11, -5.5, 1, 8, 1)
   },
-  colors: {o: ramps.ink[0], S: ramps.iron[3], I: ramps.linen[0], i: ramps.linen[1], E: ramps.linen[4], k: ramps.iron[0], r: ramps.scarlet[3], P: ramps.scarlet[3], R: ramps.scarlet[1], G: ramps.gold[3], B: ramps.bamboo[5], b: ramps.bamboo[3]},
+  colors: {o: ramps.iron[0], S: ramps.iron[3], I: ramps.linen[0], i: ramps.linen[1], E: ramps.linen[4], k: ramps.iron[0], r: ramps.scarlet[3], P: ramps.scarlet[3], R: ramps.scarlet[1], G: ramps.gold[3], B: ramps.bamboo[5], b: ramps.bamboo[3]},
   art: grid(`
    ................
    ................
@@ -182,7 +182,7 @@ export const items = [
    box('knot', 0, 14, 0, 2, 2, 1, {roll: 45})
    box('cord', 0, 16, 0, 1, 1, 1)
   },
-  colors: {o: ramps.ink[1], R: ramps.scarlet[3], r: ramps.scarlet[5], d: ramps.scarlet[1], J: ramps.jade[3], j: ramps.jade[5], D: ramps.jade[1], Y: ramps.gold[4], y: ramps.gold[2]},
+  colors: {o: ramps.jade[0], R: ramps.scarlet[3], r: ramps.scarlet[5], d: ramps.scarlet[1], J: ramps.jade[3], j: ramps.jade[5], D: ramps.jade[1], Y: ramps.gold[4], y: ramps.gold[2]},
   art: grid(`
    ......oRRo......
    .....orRRdo.....

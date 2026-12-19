@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cobalt Magpie BP",
+    "description": "Moonglaze Court • Cobalt Magpie",
+    "uuid": "26288a00-cab1-4a7a-8282-25fbfe9cdb07",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9046d4c2-2e63-475d-8d4f-96d8f53d0845",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9a2e9456-141d-4b78-88da-45e55f2172ab",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

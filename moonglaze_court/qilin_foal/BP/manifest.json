@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Qilin Foal BP",
+    "description": "Moonglaze Court • Qilin Foal",
+    "uuid": "b0777c61-5cfe-410d-8dba-da0634e486b4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fad285b9-7682-4e5d-8c87-33c9fecb58fb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7498a391-3449-479f-8492-92ebe27124c1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:topknot_shih_tzu",
+      "geometry": {
+        "default": "geometry.modelling.topknot_shih_tzu"
+      },
+      "textures": {
+        "default": "textures/entity/topknot_shih_tzu",
+        "dim1": "textures/entity/topknot_shih_tzu_dim1",
+        "dim2": "textures/entity/topknot_shih_tzu_dim2",
+        "dim3": "textures/entity/topknot_shih_tzu_dim3",
+        "dim4": "textures/entity/topknot_shih_tzu_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.topknot_shih_tzu.idle",
+        "walk": "animation.modelling.topknot_shih_tzu.walk",
+        "shake": "animation.modelling.topknot_shih_tzu.shake",
+        "hit": "animation.modelling.topknot_shih_tzu.hit",
+        "death": "animation.modelling.topknot_shih_tzu.death",
+        "state": "controller.animation.modelling.topknot_shih_tzu"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.topknot_shih_tzu"
+      ],
+      "spawn_egg": {
+        "base_color": "#f3e7da",
+        "overlay_color": "#3649b6"
+      }
+    }
+  }
+}

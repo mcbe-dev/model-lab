@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:chime_pug",
+      "geometry": {
+        "default": "geometry.modelling.chime_pug"
+      },
+      "textures": {
+        "default": "textures/entity/chime_pug",
+        "dim1": "textures/entity/chime_pug_dim1",
+        "dim2": "textures/entity/chime_pug_dim2",
+        "dim3": "textures/entity/chime_pug_dim3",
+        "dim4": "textures/entity/chime_pug_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.chime_pug.idle",
+        "walk": "animation.modelling.chime_pug.walk",
+        "tilt": "animation.modelling.chime_pug.tilt",
+        "hit": "animation.modelling.chime_pug.hit",
+        "death": "animation.modelling.chime_pug.death",
+        "state": "controller.animation.modelling.chime_pug"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.chime_pug"
+      ],
+      "spawn_egg": {
+        "base_color": "#d6c8c2",
+        "overlay_color": "#18246c"
+      }
+    }
+  }
+}

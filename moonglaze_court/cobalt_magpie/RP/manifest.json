@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cobalt Magpie RP",
+    "description": "Moonglaze Court • Cobalt Magpie",
+    "uuid": "9a2e9456-141d-4b78-88da-45e55f2172ab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7fd06b32-d338-4222-8e72-905023221b77",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

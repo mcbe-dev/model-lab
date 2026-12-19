@@ -48,7 +48,12 @@ export function renderScene(models) {
   ['frill_axolotl', -24, 0, -112, .4, .6, 13, 7], ['pearl_otter', 34, 0, -110, .6, 1.4, 12, 6],
   ['vase_hopper', 90, 0, -108, .3, .4, 9, 8], ['moon_fox', 150, 0, -64, .9, 1.2, 12, 5],
   ['temple_chow', 150, 0, 50, .7, 1.4, 16, 9], ['lotus_deer', -46, 0, 74, -.4, 2.1, 14, 6],
-  ['glaze_peacock', -154, 0, 52, -.8, 1.2, 16, 8]
+  ['glaze_peacock', -154, 0, 52, -.8, 1.2, 16, 8],
+  ['topknot_shih_tzu', -124, 0, -130, -.4, .7, 10, 6], ['tile_pangolin', -4, 0, -138, .2, 1.1, 12, 7],
+  ['chime_pug', 60, 0, -136, .5, .9, 10, 6], ['beckon_cat', 124, 0, -124, .7, 1.4, 8, 5],
+  ['porcelain_panda', 146, 0, -4, .8, .6, 15, 9], ['moon_saluki', -104, 0, 88, -.6, .9, 16, 6],
+  ['qilin_foal', 98, 0, 86, .6, 1.4, 14, 6], ['cobalt_magpie', -92, 0, 58, -.3, .5, 6, 4],
+  ['lotus_swan', 6, -3, -36, .9, 1.6, 12, 7]
  ]
  for (const [, x, , z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (const s of sides) {
@@ -69,6 +74,7 @@ export function renderScene(models) {
  put('ribbon_koi', -62, 82, 10, 1.1, .7)
  put('glaze_darter', 50, 88, 0, .85, .3)
  put('moon_moth', -6, 104, 40, .5, 1.1)
+ put('lantern_bat', -150, 96, 10, -.4, .5)
  view.halo(4.2, .5)
  return view.finish()
 }

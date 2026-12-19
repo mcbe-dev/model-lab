@@ -1,6 +1,6 @@
 # Moonglaze Court
 
-![Twenty porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Thirty porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -24,6 +24,16 @@
 | [Pearl Otter](pearl_otter/) | ![Pearl Otter](pearl_otter/previews/pearl_otter-3d.png) | ![Pearl Otter full animation](pearl_otter/previews/pearl_otter-all.gif) |
 | [Lotus Deer](lotus_deer/) | ![Lotus Deer](lotus_deer/previews/lotus_deer-3d.png) | ![Lotus Deer full animation](lotus_deer/previews/lotus_deer-all.gif) |
 | [Frill Axolotl](frill_axolotl/) | ![Frill Axolotl](frill_axolotl/previews/frill_axolotl-3d.png) | ![Frill Axolotl full animation](frill_axolotl/previews/frill_axolotl-all.gif) |
+| [Topknot Shih Tzu](topknot_shih_tzu/) | ![Topknot Shih Tzu](topknot_shih_tzu/previews/topknot_shih_tzu-3d.png) | ![Topknot Shih Tzu full animation](topknot_shih_tzu/previews/topknot_shih_tzu-all.gif) |
+| [Moon Saluki](moon_saluki/) | ![Moon Saluki](moon_saluki/previews/moon_saluki-3d.png) | ![Moon Saluki full animation](moon_saluki/previews/moon_saluki-all.gif) |
+| [Chime Pug](chime_pug/) | ![Chime Pug](chime_pug/previews/chime_pug-3d.png) | ![Chime Pug full animation](chime_pug/previews/chime_pug-all.gif) |
+| [Tile Pangolin](tile_pangolin/) | ![Tile Pangolin](tile_pangolin/previews/tile_pangolin-3d.png) | ![Tile Pangolin full animation](tile_pangolin/previews/tile_pangolin-all.gif) |
+| [Qilin Foal](qilin_foal/) | ![Qilin Foal](qilin_foal/previews/qilin_foal-3d.png) | ![Qilin Foal full animation](qilin_foal/previews/qilin_foal-all.gif) |
+| [Cobalt Magpie](cobalt_magpie/) | ![Cobalt Magpie](cobalt_magpie/previews/cobalt_magpie-3d.png) | ![Cobalt Magpie full animation](cobalt_magpie/previews/cobalt_magpie-all.gif) |
+| [Lotus Swan](lotus_swan/) | ![Lotus Swan](lotus_swan/previews/lotus_swan-3d.png) | ![Lotus Swan full animation](lotus_swan/previews/lotus_swan-all.gif) |
+| [Lantern Bat](lantern_bat/) | ![Lantern Bat](lantern_bat/previews/lantern_bat-3d.png) | ![Lantern Bat full animation](lantern_bat/previews/lantern_bat-all.gif) |
+| [Porcelain Panda](porcelain_panda/) | ![Porcelain Panda](porcelain_panda/previews/porcelain_panda-3d.png) | ![Porcelain Panda full animation](porcelain_panda/previews/porcelain_panda-all.gif) |
+| [Beckon Cat](beckon_cat/) | ![Beckon Cat](beckon_cat/previews/beckon_cat-3d.png) | ![Beckon Cat full animation](beckon_cat/previews/beckon_cat-all.gif) |
 | [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
 | [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
 | [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
@@ -41,13 +51,15 @@
 | [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) |
 | [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) |
 
-[Download all thirty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all forty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
 The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise. The last gate lion guards the terrace steps, and a hare from the moon grinds fallen moonlight into fresh glaze.
 
 Ten newer residents arrived with the night tide. A Pekingese and a cobalt-tongued chow keep the court kitchens, a peacock and a lotus-antlered fawn walk the back terrace, and a fox hides a drop of moonlight in its tail. A moth fans the lanterns, a terrapin wears a rice bowl for a shell, an otter guards its favorite pearl, an axolotl breathes through glass petals under the lily pads, and a plum vase hops after anyone who passes.
+
+The latest ten came with the lantern keepers. A topknotted Shih Tzu sweeps the terrace in its coat, a saluki races the moon along the rim and a pug snores under a porcelain wind chime. A pangolin wears fallen roof tiles for scales, a qilin foal walks the lotus without crushing it and a shrine cat waves visitors in. A cobalt magpie guards its hoard of shards, a swan carries a bloom between its wings, a panda cub chews stolen lotus stems and a fruit bat carries lantern light on its belly.
 
 ## Playing in Bedrock
 
@@ -74,6 +86,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:pearl_otter ~ ~ ~
 /summon modelling:lotus_deer ~ ~ ~
 /summon modelling:frill_axolotl ~ ~ ~
+/summon modelling:topknot_shih_tzu ~ ~ ~
+/summon modelling:moon_saluki ~ ~ ~
+/summon modelling:chime_pug ~ ~ ~
+/summon modelling:tile_pangolin ~ ~ ~
+/summon modelling:qilin_foal ~ ~ ~
+/summon modelling:cobalt_magpie ~ ~ ~
+/summon modelling:lotus_swan ~ ~ ~
+/summon modelling:lantern_bat ~ ~ ~
+/summon modelling:porcelain_panda ~ ~ ~
+/summon modelling:beckon_cat ~ ~ ~
 /give @s modelling:lotus_lantern
 /give @s modelling:moon_lotus
 /give @s modelling:lotus_frieze
@@ -92,7 +114,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:glaze_brush
 ```
 
-All twenty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
+All thirty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:beckon_cat",
+      "geometry": {
+        "default": "geometry.modelling.beckon_cat"
+      },
+      "textures": {
+        "default": "textures/entity/beckon_cat",
+        "dim1": "textures/entity/beckon_cat_dim1",
+        "dim2": "textures/entity/beckon_cat_dim2",
+        "dim3": "textures/entity/beckon_cat_dim3",
+        "dim4": "textures/entity/beckon_cat_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.beckon_cat.idle",
+        "walk": "animation.modelling.beckon_cat.walk",
+        "beckon": "animation.modelling.beckon_cat.beckon",
+        "hit": "animation.modelling.beckon_cat.hit",
+        "death": "animation.modelling.beckon_cat.death",
+        "state": "controller.animation.modelling.beckon_cat"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.beckon_cat"
+      ],
+      "spawn_egg": {
+        "base_color": "#f3e7da",
+        "overlay_color": "#3cccf8"
+      }
+    }
+  }
+}

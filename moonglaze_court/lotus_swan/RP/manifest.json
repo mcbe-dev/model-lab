@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Swan RP",
+    "description": "Moonglaze Court • Lotus Swan",
+    "uuid": "dc2e66e4-153d-4d9a-8996-54f90b384d5b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9fc52f2b-4bd6-472a-88aa-a0868c99cb36",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

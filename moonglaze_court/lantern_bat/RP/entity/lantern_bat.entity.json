@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_bat",
+      "geometry": {
+        "default": "geometry.modelling.lantern_bat"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_bat",
+        "dim1": "textures/entity/lantern_bat_dim1",
+        "dim2": "textures/entity/lantern_bat_dim2",
+        "dim3": "textures/entity/lantern_bat_dim3",
+        "dim4": "textures/entity/lantern_bat_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_bat.idle",
+        "fly": "animation.modelling.lantern_bat.fly",
+        "loop": "animation.modelling.lantern_bat.loop",
+        "hit": "animation.modelling.lantern_bat.hit",
+        "death": "animation.modelling.lantern_bat.death",
+        "state": "controller.animation.modelling.lantern_bat"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_bat"
+      ],
+      "spawn_egg": {
+        "base_color": "#c2b3b3",
+        "overlay_color": "#74ecfe"
+      }
+    }
+  }
+}

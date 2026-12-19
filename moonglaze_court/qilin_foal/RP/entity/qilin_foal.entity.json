@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:qilin_foal",
+      "geometry": {
+        "default": "geometry.modelling.qilin_foal"
+      },
+      "textures": {
+        "default": "textures/entity/qilin_foal",
+        "dim1": "textures/entity/qilin_foal_dim1",
+        "dim2": "textures/entity/qilin_foal_dim2",
+        "dim3": "textures/entity/qilin_foal_dim3",
+        "dim4": "textures/entity/qilin_foal_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.qilin_foal.idle",
+        "walk": "animation.modelling.qilin_foal.walk",
+        "prance": "animation.modelling.qilin_foal.prance",
+        "hit": "animation.modelling.qilin_foal.hit",
+        "death": "animation.modelling.qilin_foal.death",
+        "state": "controller.animation.modelling.qilin_foal"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.qilin_foal"
+      ],
+      "spawn_egg": {
+        "base_color": "#fffaf0",
+        "overlay_color": "#4468ee"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Bat RP",
+    "description": "Moonglaze Court • Lantern Bat",
+    "uuid": "e44aacb3-1985-44e7-8a2a-922ca88427b1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "eb237a05-b27d-41b6-8fd1-8ee8916bbac4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

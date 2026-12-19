@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Topknot Shih Tzu RP",
+    "description": "Moonglaze Court • Topknot Shih Tzu",
+    "uuid": "dd74f2c1-f104-4830-8623-8a4dfb9f8f25",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "cb72a4b3-7f27-4eca-88c0-085c5b1faef7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

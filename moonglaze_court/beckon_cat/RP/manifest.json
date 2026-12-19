@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beckon Cat RP",
+    "description": "Moonglaze Court • Beckon Cat",
+    "uuid": "1196a710-1d4f-4cbd-80e4-cf88d615dc6f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ef0b1f68-1afd-4316-8372-9813dfb70b73",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

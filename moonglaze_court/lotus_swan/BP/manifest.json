@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Swan BP",
+    "description": "Moonglaze Court • Lotus Swan",
+    "uuid": "27decf65-d814-4b79-8d52-440e9c1ecd4b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "70b8c26b-9da9-4133-8f46-66ed959748d4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dc2e66e4-153d-4d9a-8996-54f90b384d5b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

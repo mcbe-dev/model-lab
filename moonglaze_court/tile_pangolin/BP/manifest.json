@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tile Pangolin BP",
+    "description": "Moonglaze Court • Tile Pangolin",
+    "uuid": "e7f430bf-2fef-4bf1-8a7b-9a0b36f49fc5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cbd880fc-95c2-4640-86c7-3bb751dc2495",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b43ef4ba-3081-4841-825f-755f86d3e8f3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

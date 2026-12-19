@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tile Pangolin RP",
+    "description": "Moonglaze Court • Tile Pangolin",
+    "uuid": "b43ef4ba-3081-4841-825f-755f86d3e8f3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8b06205f-d440-47ed-8ae8-6ffd6a08e8fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

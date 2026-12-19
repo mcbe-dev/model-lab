@@ -105,7 +105,11 @@ const eggs = {
  lotus_pekingese: ['#f3e7da', '#94b4fe'], temple_chow: ['#e6d8cc', '#18246c'], moon_moth: ['#b4d4fe', '#3cccf8'],
  pool_terrapin: ['#2a3a9c', '#fffaf0'], glaze_peacock: ['#222e84', '#74ecfe'], moon_fox: ['#d6c8c2', '#a8f8ff'],
  vase_hopper: ['#fffaf0', '#2a3a9c'], pearl_otter: ['#a99a9f', '#dcfeff'], lotus_deer: ['#e6d8cc', '#2c66bc'],
- frill_axolotl: ['#f3e7da', '#6c90fc']
+ frill_axolotl: ['#f3e7da', '#6c90fc'],
+ topknot_shih_tzu: ['#f3e7da', '#3649b6'], moon_saluki: ['#e6d8cc', '#a8f8ff'], chime_pug: ['#d6c8c2', '#18246c'],
+ tile_pangolin: ['#2a3a9c', '#e6d8cc'], qilin_foal: ['#fffaf0', '#4468ee'], cobalt_magpie: ['#101a54', '#fffaf0'],
+ lotus_swan: ['#fffaf0', '#94b4fe'], lantern_bat: ['#c2b3b3', '#74ecfe'], porcelain_panda: ['#fffaf0', '#222e84'],
+ beckon_cat: ['#f3e7da', '#3cccf8']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

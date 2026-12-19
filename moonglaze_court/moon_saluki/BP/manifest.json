@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Saluki BP",
+    "description": "Moonglaze Court • Moon Saluki",
+    "uuid": "03bcd831-a4e7-48c2-8cb8-7d4687efa47c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "16937700-8c85-4e9d-8af3-af524b6afca0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ef83c4ba-a1ba-4ba8-85dd-65b9f3210421",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Bat BP",
+    "description": "Moonglaze Court • Lantern Bat",
+    "uuid": "e4e7bfa6-c4ff-4de3-8458-75464bd29e75",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3349585a-6aae-4376-8681-136c81da2e8e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e44aacb3-1985-44e7-8a2a-922ca88427b1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

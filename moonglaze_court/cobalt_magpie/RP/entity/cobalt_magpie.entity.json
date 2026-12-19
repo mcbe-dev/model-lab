@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cobalt_magpie",
+      "geometry": {
+        "default": "geometry.modelling.cobalt_magpie"
+      },
+      "textures": {
+        "default": "textures/entity/cobalt_magpie",
+        "dim1": "textures/entity/cobalt_magpie_dim1",
+        "dim2": "textures/entity/cobalt_magpie_dim2",
+        "dim3": "textures/entity/cobalt_magpie_dim3",
+        "dim4": "textures/entity/cobalt_magpie_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cobalt_magpie.idle",
+        "walk": "animation.modelling.cobalt_magpie.walk",
+        "peck": "animation.modelling.cobalt_magpie.peck",
+        "hit": "animation.modelling.cobalt_magpie.hit",
+        "death": "animation.modelling.cobalt_magpie.death",
+        "state": "controller.animation.modelling.cobalt_magpie"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cobalt_magpie"
+      ],
+      "spawn_egg": {
+        "base_color": "#101a54",
+        "overlay_color": "#fffaf0"
+      }
+    }
+  }
+}

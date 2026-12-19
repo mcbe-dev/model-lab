@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Porcelain Panda RP",
+    "description": "Moonglaze Court • Porcelain Panda",
+    "uuid": "beca2796-2814-4391-8f4c-77f65012ea27",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5cda0c8a-6aa9-4916-8017-213ae18ae611",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

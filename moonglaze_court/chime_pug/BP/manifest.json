@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chime Pug BP",
+    "description": "Moonglaze Court • Chime Pug",
+    "uuid": "cb6565a2-c0e9-40f5-8827-940c7953b957",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "61a57bcb-eb71-482a-8411-ad8bdd836c8d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "de534a5a-441e-41cd-8cb1-1800c8d006d0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

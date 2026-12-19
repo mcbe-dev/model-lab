@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:porcelain_panda",
+      "geometry": {
+        "default": "geometry.modelling.porcelain_panda"
+      },
+      "textures": {
+        "default": "textures/entity/porcelain_panda",
+        "dim1": "textures/entity/porcelain_panda_dim1",
+        "dim2": "textures/entity/porcelain_panda_dim2",
+        "dim3": "textures/entity/porcelain_panda_dim3",
+        "dim4": "textures/entity/porcelain_panda_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.porcelain_panda.idle",
+        "walk": "animation.modelling.porcelain_panda.walk",
+        "munch": "animation.modelling.porcelain_panda.munch",
+        "hit": "animation.modelling.porcelain_panda.hit",
+        "death": "animation.modelling.porcelain_panda.death",
+        "state": "controller.animation.modelling.porcelain_panda"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.porcelain_panda"
+      ],
+      "spawn_egg": {
+        "base_color": "#fffaf0",
+        "overlay_color": "#222e84"
+      }
+    }
+  }
+}

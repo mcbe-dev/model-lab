@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chime Pug RP",
+    "description": "Moonglaze Court • Chime Pug",
+    "uuid": "de534a5a-441e-41cd-8cb1-1800c8d006d0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c91114c7-a523-46a4-8c06-07e5a12faa75",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

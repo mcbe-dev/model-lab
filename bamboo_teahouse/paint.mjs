@@ -31,6 +31,11 @@ function cluster(x, y, W, H, seed = 0, cell = 2) {
 }
 const clamp = (n, max) => Math.max(0, Math.min(max, Math.round(n)))
 const rim = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+// Material texture: two-texel clusters one step above or below the base tone, so no face reads as one flat color.
+function grain(name, base, f, spread = .22, cell = 2, seed = 0) {
+ const n = cluster(f.x, f.y, f.W, f.H, f.side * 7 + seed, cell), last = ramps[name].length - 1
+ return ramps[name][clamp(base + (n > 1 - spread ? 1 : n < spread ? -1 : 0), last)]
+}
 
 function shade(name, base, f, {lift = 0, grain = .22} = {}) {
  const {x, y, W, H, side} = f, colors = ramps[name]
@@ -90,11 +95,10 @@ function planks(f) {
 function boards(f) {
  const {x, y, side} = f
  const row = Math.floor(y / 4), v = y % 4
- if (v === 3) return ramps.wood[1]
- if (v === 0) return ramps.wood[4]
+ if (v === 3) return ramps.wood[(x + row * 3) % 7 === 0 ? 2 : 1]
+ if (v === 0) return grain('wood', 4, f, .26, 2, row)
  if ((x * 7 + row * 5 + side) % 13 === 0) return ramps.wood[2]
- const n = cluster(x + row * 5, row, 64, 64, side, 3)
- return ramps.wood[n > .78 ? 4 : n < .2 ? 2 : 3]
+ return grain('wood', 3, {...f, x: x + row * 5}, .3, 2, row)
 }
 
 const styles = {
@@ -315,7 +319,7 @@ const styles = {
   if (blossom(x - 1, y - 1, W, H, 6)) return ramps.scarlet[1]
   if (y === 0) return ramps.scarlet[1]
   const fold = x % 5
-  return ramps.scarlet[fold === 4 ? 2 : fold === 0 ? 4 : 3]
+  return grain('scarlet', fold === 4 ? 2 : fold === 0 ? 4 : 3, f, .2)
  },
  sharpei: f => crease(f, 5, 4),
  skinfold: f => crease(f, 3, 4),
@@ -402,19 +406,19 @@ const styles = {
   const {x, y, W, H, side} = f
   if (side > 3) return boards(f)
   const edge = rim(f)
-  if (edge === 0) return ramps.wood[1]
-  if (edge === 1) return ramps.wood[x === 1 || y === 1 ? 4 : 3]
+  if (edge === 0) return grain('wood', 1, f, .2)
+  if (edge === 1) return grain('wood', x === 1 || y === 1 ? 4 : 3, f, .22)
   if (blossom(x, y, W, H, 6)) return ramps.gold[y < 6 ? 4 : 3]
   if (blossom(x - 1, y - 1, W, H, 6) || edge === 2 && (x === 2 || y === 2)) return ramps.scarlet[1]
-  return ramps.scarlet[x + y < W ? 4 : 3]
+  return grain('scarlet', x + y < W ? 4 : 3, f, .2, 3)
  },
  tile(f) {
   const {x, y, side} = f
   const seam = side < 4 ? y % 8 === 7 || x === (y < 8 ? 15 : 7) : y % 8 === 7 || x === (y < 8 ? 15 : 7)
   if (seam) return ramps.slate[0]
   const left = x === (y < 8 ? 0 : 8)
-  if (y % 8 === 0 || left) return ramps.slate[4]
-  return tone('slate', 3, wrapNoise(Math.floor(x / 3), Math.floor(y / 3), side), .14)
+  if (y % 8 === 0 || left) return grain('slate', 4, f, .24)
+  return tone('slate', 3, wrapNoise(Math.floor(x / 2), Math.floor(y / 2) + (x >> 2), side), .26)
  }
 }
 // Seamless noise for full-cube blocks: it depends only on the texel position modulo the block.
@@ -459,8 +463,8 @@ Object.assign(styles, {
   const bar = x % 4 === 3 && x < W - 1, rail = y % 4 === 3 && y < H - 1
   if (bar || rail) return ramps.bamboo[bar && rail ? 4 : 3]
   if (blossom(x - 4, y - 4, 3, 3, 3) && x > 3 && x < 7 && y > 3 && y < 7) return ramps.scarlet[3]
-  if (y % 4 === 0 && y > 0) return ramps.linen[3]
-  return ramps.linen[x % 4 === 0 && y % 4 === 1 ? 5 : 4]
+  if (y % 4 === 0 && y > 0) return grain('linen', 3, f, .18)
+  return grain('linen', x % 4 === 0 && y % 4 === 1 ? 5 : 4, f, .2)
  },
  tin(f) {
   const {y, H, side} = f
@@ -480,13 +484,13 @@ Object.assign(styles, {
  },
  brazier(f) {
   const {x, y, H, side} = f
-  if (side > 3) return ramps.iron[rim(f) === 0 ? 2 : 1]
+  if (side > 3) return rim(f) === 0 ? ramps.iron[2] : grain('iron', 1, f, .24)
   if (y === 0) return ramps.iron[4]
   const vent = y >= 2 && y <= H - 3 && (x === 2 || x === 3)
   if (vent) return ramps.lamp[y === 2 ? 4 : 3]
-  if (y === H - 1) return ramps.iron[0]
+  if (y === H - 1) return grain('iron', 0, f, .24)
   if (x === 0 && y < 3) return ramps.iron[4]
-  return ramps.iron[y === 1 ? 3 : 2]
+  return grain('iron', y === 1 ? 3 : 2, f, .26)
  },
  coals(f) {
   const {x, y, side} = f
@@ -505,12 +509,12 @@ Object.assign(styles, {
  basket(f) {
   const {x, y, H, side} = f
   if (side > 3) return styles.twill(f)
-  if (H < 3) return ramps.bamboo[5]
-  if (y === 0) return ramps.bamboo[6]
-  if (y === H - 1) return ramps.bamboo[2]
-  if (y === 1) return ramps.bamboo[5]
+  if (H < 3) return grain('bamboo', 5, f, .22)
+  if (y === 0) return grain('bamboo', 6, f, .2)
+  if (y === H - 1) return grain('bamboo', 2, f, .2)
+  if (y === 1) return grain('bamboo', 5, f, .22)
   if (H > 5 && y === H >> 1) return ramps.bamboo[x % 2 ? 3 : 5]
-  return ramps.bamboo[x % 4 === 3 ? 3 : 4]
+  return x % 4 === 3 ? grain('bamboo', 3, f, .16) : grain('bamboo', 4, {...f, H: 99}, .3)
  },
  // Lid weave in diagonal two-texel bands, light and mid only.
  twill(f) {
@@ -518,7 +522,7 @@ Object.assign(styles, {
   if (side === 5) return cap('bamboo', 2, 1)(f)
   if (side < 4) return styles.basket(f)
   if (rim(f) === 0) return ramps.bamboo[4]
-  return ramps.bamboo[Math.floor((x + y) / 2) % 2 ? 5 : 4]
+  return grain('bamboo', Math.floor((x + y) / 2) % 2 ? 5 : 4, f, .2)
  },
  // Scallion: white bulb at the soil, pale neck, then green with a lit stripe; the cut top shows the hollow.
  chive(f) {
@@ -527,20 +531,20 @@ Object.assign(styles, {
   if (side === 5) return ramps.linen[3]
   if (y >= H - 2) return ramps.linen[y === H - 1 ? 3 : 4]
   if (y === H - 3) return ramps.turtle[5]
-  return ramps.stalk[x === 0 ? 5 : x === 2 ? 3 : 4]
+  return grain('stalk', x === 0 ? 5 : x === 2 ? 3 : 4, {...f, H: 99}, .24)
  },
  // Living culm: a lit column, two mid columns and a shadow column on every facet.
  culm(f) {
   const {x, side} = f
   if (side > 3) return cap('stalk', 2, 1)(f)
   const u = x % 4
-  return ramps.stalk[u === 0 ? 4 : u === 3 ? 1 : 3 - (x >> 2) % 2]
+  return grain('stalk', u === 0 ? 4 : u === 3 ? 1 : 3 - (x >> 2) % 2, {...f, H: 99}, .26)
  },
  culmnode(f) {
   const {y, H, side} = f
   if (side === 4) return cap('stalk', 3, 1)(f)
   if (side === 5) return cap('stalk', 1, 1)(f)
-  return ramps.stalk[y === 0 ? 5 : y === H - 1 ? 2 : 4]
+  return grain('stalk', y === 0 ? 5 : y === H - 1 ? 2 : 4, f, .24)
  },
  // Bamboo leaf: lit upper edge, pale midrib, darker underside.
  frond(f) {
@@ -556,7 +560,7 @@ Object.assign(styles, {
   const along = H > W ? y : x, across = H > W ? x : y, span = H > W ? W : H
   if (along % 7 === 6) return ramps.bamboo[3]
   if (along % 7 === 0 && along) return ramps.bamboo[6]
-  return ramps.bamboo[across === 0 ? 5 : across === span - 1 && span > 2 ? 3 : 4]
+  return grain('bamboo', across === 0 ? 5 : across === span - 1 && span > 2 ? 3 : 4, {...f, H: 99}, .28)
  }
 })
 
@@ -598,7 +602,7 @@ Object.assign(styles, {
   if (y === H - 1 && H > 1) return ramps.dough[2]
   if (y === H - 2 && H > 2) return ramps.dough[3]
   if (x % 3 === 2) return ramps.dough[3]
-  return ramps.dough[y === 0 || outer ? 4 : 5]
+  return grain('dough', y === 0 || outer ? 4 : 5, {...f, H: 99}, .18)
  },
  // Pinched crown with radial pleats and the red pork dot.
  crown(f, outer) {
@@ -873,13 +877,13 @@ function frame(f, name) {
  const {x, y, W, H, side} = f
  if (side > 3) return boards(f)
  const edge = rim(f)
- if (edge === 0) return ramps.bamboo[x === 0 || y === 0 ? 6 : 4]
- if (edge === 1) return ramps.bamboo[(x === 8 || y === 8) ? 2 : x === 1 || y === 1 ? 5 : 3]
+ if (edge === 0) return grain('bamboo', x === 0 || y === 0 ? 5 : 4, f, .22)
+ if (edge === 1) return (x === 8 || y === 8) ? ramps.bamboo[2] : grain('bamboo', x === 1 || y === 1 ? 5 : 3, f, .2)
  if (edge === 2) return ramps[name][1]
  const X = Math.min(x, W - 1 - x), Y = Math.min(y, H - 1 - y)
  if (X === 3 && Y < 6 || Y === 3 && X < 6) return ramps.gold[x < W / 2 && y < H / 2 ? 4 : 3]
  if (X === 4 && Y > 3 && Y < 6 || Y === 4 && X > 3 && X < 6) return ramps[name][1]
- return ramps[name][x + y < W - 1 ? 4 : 3]
+ return grain(name, x + y < W - 1 ? 4 : 3, f, .22, 3)
 }
 function dumpling(f, i) {
  const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)

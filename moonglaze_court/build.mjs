@@ -101,7 +101,11 @@ const eggs = {
  ziggurat_maw: ['#e6d8cc', '#222e84'], tassel_crane: ['#f3e7da', '#3649b6'], ribbon_koi: ['#2a3a9c', '#b4d4fe'],
  glaze_darter: ['#6c90fc', '#101a54'], lotus_oracle: ['#18246c', '#74ecfe'], lilypad_toad: ['#e6d8cc', '#5c8e4a'],
  kiln_hatchling: ['#d6c8c2', '#4a62d8'], scroll_snail: ['#2a3a9c', '#f3e7da'],
- gate_lion: ['#e6d8cc', '#3cccf8'], mortar_hare: ['#fffaf0', '#4468ee']
+ gate_lion: ['#e6d8cc', '#3cccf8'], mortar_hare: ['#fffaf0', '#4468ee'],
+ lotus_pekingese: ['#f3e7da', '#94b4fe'], temple_chow: ['#e6d8cc', '#18246c'], moon_moth: ['#b4d4fe', '#3cccf8'],
+ pool_terrapin: ['#2a3a9c', '#fffaf0'], glaze_peacock: ['#222e84', '#74ecfe'], moon_fox: ['#d6c8c2', '#a8f8ff'],
+ vase_hopper: ['#fffaf0', '#2a3a9c'], pearl_otter: ['#a99a9f', '#dcfeff'], lotus_deer: ['#e6d8cc', '#2c66bc'],
+ frill_axolotl: ['#f3e7da', '#6c90fc']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

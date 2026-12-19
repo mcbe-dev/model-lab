@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pool_terrapin",
+      "geometry": {
+        "default": "geometry.modelling.pool_terrapin"
+      },
+      "textures": {
+        "default": "textures/entity/pool_terrapin",
+        "dim1": "textures/entity/pool_terrapin_dim1",
+        "dim2": "textures/entity/pool_terrapin_dim2",
+        "dim3": "textures/entity/pool_terrapin_dim3",
+        "dim4": "textures/entity/pool_terrapin_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pool_terrapin.idle",
+        "walk": "animation.modelling.pool_terrapin.walk",
+        "tuck": "animation.modelling.pool_terrapin.tuck",
+        "hit": "animation.modelling.pool_terrapin.hit",
+        "death": "animation.modelling.pool_terrapin.death",
+        "state": "controller.animation.modelling.pool_terrapin"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pool_terrapin"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a3a9c",
+        "overlay_color": "#fffaf0"
+      }
+    }
+  }
+}

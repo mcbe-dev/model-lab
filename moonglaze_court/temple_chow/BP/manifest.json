@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Temple Chow BP",
+    "description": "Moonglaze Court • Temple Chow",
+    "uuid": "8acf2254-f341-4ad9-8e99-b6a0ab65ca60",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d48b87c7-2267-45a9-860a-ef958cfd2d9e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c568ead1-62bf-4dbb-8c44-a1c7002c7d12",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

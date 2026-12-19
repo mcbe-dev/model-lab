@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Frill Axolotl BP",
+    "description": "Moonglaze Court • Frill Axolotl",
+    "uuid": "da35f2c3-9a67-4193-8a01-7db846c61630",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e712762f-9586-4cc8-85b2-d1d9ae99f5b4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "68bbcd9c-0b0e-4ca6-86d0-cdf3fb520480",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

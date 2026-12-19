@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Fox RP",
+    "description": "Moonglaze Court • Moon Fox",
+    "uuid": "54ef3436-082b-45ef-8cb6-248f07a10e8e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0138590d-127a-4ff8-8e70-4f23a5ae18b3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

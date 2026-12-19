@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_deer",
+      "geometry": {
+        "default": "geometry.modelling.lotus_deer"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_deer",
+        "dim1": "textures/entity/lotus_deer_dim1",
+        "dim2": "textures/entity/lotus_deer_dim2",
+        "dim3": "textures/entity/lotus_deer_dim3",
+        "dim4": "textures/entity/lotus_deer_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_deer.idle",
+        "walk": "animation.modelling.lotus_deer.walk",
+        "graze": "animation.modelling.lotus_deer.graze",
+        "hit": "animation.modelling.lotus_deer.hit",
+        "death": "animation.modelling.lotus_deer.death",
+        "state": "controller.animation.modelling.lotus_deer"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_deer"
+      ],
+      "spawn_egg": {
+        "base_color": "#e6d8cc",
+        "overlay_color": "#2c66bc"
+      }
+    }
+  }
+}

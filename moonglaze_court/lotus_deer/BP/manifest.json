@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Deer BP",
+    "description": "Moonglaze Court • Lotus Deer",
+    "uuid": "fc6b55f1-f4aa-4d32-87dc-57bc01965a6b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "de38e1d1-23af-47dd-89ae-a3376b391961",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3b502e2b-f0fa-4b12-8288-939e3bd46361",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

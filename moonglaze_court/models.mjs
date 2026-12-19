@@ -556,4 +556,374 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('glaze', ...reach(12.5), 3, 3, 3, {roll: tilt, pivot: foot})
 }
 
+{
+ const {bone, box, lotus} = creature('lotus_pekingese', {
+  story: 'A lapdog of the old court, small enough to sleep in a tea bowl. It carries its lotus like a crown and its plumed tail like a banner.',
+  role: 'Companion', health: 12, collision: {width: .7, height: 1.1}, yaw: .7, pitch: .22
+ })
+ bone('heart', 0, 8, 2, null)
+ box('marble', 0, 8, 3, 10, 8, 14)
+ box('glaze', 0, 12.5, 4, 8, 2, 11)
+ box('ivory', 0, 5, 1, 8, 3, 10)
+ box('crest', 0, 10, -4, 14, 8, 5)
+
+ bone('head', 0, 12, -5)
+ box('marble', 0, 15, -8, 12, 10, 8)
+ box('glaze', 0, 20.5, -8, 9, 2, 7)
+ box('muzzle', 0, 13, -12.5, 7, 4, 2)
+ box('glaze', 0, 14.6, -13.8, 2, 1, 1)
+ box('maw', 0, 11.6, -12.8, 3, 1, 1)
+ for (const s of sides) box('eye', s * 3.4, 16.5, -11.8, 3, 3, 2)
+ box('marble', 0, 22.3, -8, 6, 2, 6)
+ lotus(0, 23, -8)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 5.5, 19, -7, 'head')
+  box('drape', s * 7, 14.5, -7, 2, 9, 5, {roll: -s * 6})
+  box('ivory', s * 7.3, 9.5, -7, 2, 2, 4, {roll: -s * 6})
+ }
+
+ bone('tail', 0, 11, 9)
+ box('marble', 0, 14, 10, 4, 6, 4, {pitch: -20})
+ box('ivory', 0, 17.5, 8, 8, 4, 8, {pitch: 10})
+ box('glaze', 0, 19.3, 5, 6, 3, 6, {pitch: 22})
+ box('ivory', 0, 18.5, 1.5, 4, 2, 4, {pitch: 30})
+
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 7]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.5, 6, z)
+  box('marble', s * 3.5, 3.5, z, 3, 5, 3)
+  box('ivory', s * 3.5, 1, z - .5, 4, 2, 4)
+ }
+}
+
+{
+ const {bone, box} = creature('temple_chow', {
+  story: 'A chow from the temple kitchens with a cobalt tongue, as if it once drank the glaze. It walks the terrace on stiff legs and growls at nothing.',
+  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.9}, yaw: .72, pitch: .22
+ })
+ bone('heart', 0, 13, 2, null)
+ box('marble', 0, 13, 4, 14, 10, 20)
+ box('glaze', 0, 18.5, 5, 11, 3, 16)
+ box('stamp', 0, 13, 5, 15, 7, 12)
+ box('ivory', 0, 18, -6, 18, 12, 8)
+
+ bone('head', 0, 20, -9)
+ box('marble', 0, 23, -13, 13, 11, 9)
+ box('glaze', 0, 29, -12.5, 10, 2, 7)
+ box('ivory', 0, 20.5, -19.5, 8, 6, 5)
+ box('glaze', 0, 22.7, -22.3, 3, 2, 1)
+ for (const s of sides) {
+  box('eye', s * 3.6, 25, -17.8, 3, 3, 1)
+  box('marble', s * 3.6, 26.8, -17.4, 4, 1, 2)
+  box('marble', s * 4.5, 30.5, -11, 3, 4, 3, {roll: s * 8})
+ }
+ bone('tongue', 0, 18, -21, 'head')
+ box('glaze', 0, 16.5, -21.5, 3, 3, 1)
+
+ bone('tail', 0, 18, 12)
+ box('ivory', 0, 21, 12.5, 7, 6, 6, {pitch: -20})
+ box('marble', 0, 24, 9, 6, 4, 6, {pitch: 10})
+ box('glaze', 0, 24.5, 5.5, 4, 3, 3)
+
+ for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 10]]) {
+  bone('leg_' + name + '_' + side(s), s * 4.5, 10, z)
+  box('marble', s * 4.5, 5.5, z, 5, 9, 5)
+  box('cuff', s * 4.5, 3, z, 6, 3, 6)
+  box('ivory', s * 4.5, 1, z - .5, 6, 2, 7)
+ }
+}
+
+{
+ const {bone, box} = creature('moon_moth', {
+  story: 'A moth that only flies when the moon sits in the pool. It fans the lanterns with four pale wings and never lands on a lit one.',
+  role: 'Creature', health: 8, collision: {width: .8, height: .8}, yaw: .62, pitch: .5, floats: true
+ })
+ bone('heart', 0, 22, 0, null)
+ box('ivory', 0, 22, -1, 6, 6, 7)
+ box('glaze', 0, 25, -1, 5, 1, 6)
+ box('marble', 0, 21.5, 6, 5, 5, 8)
+ box('banded', 0, 21, 11, 3, 3, 4)
+
+ bone('head', 0, 22, -4)
+ box('ivory', 0, 22, -6.5, 5, 5, 4)
+ for (const s of sides) {
+  box('eye', s * 2.4, 22.5, -8, 3, 3, 2)
+  bone('antenna_' + side(s), s * 1.5, 24, -7, 'head')
+  box('ivory', s * 2.5, 27.5, -9, 1, 7, 1, {pitch: 30, roll: -s * 20, pivot: [s * 1.5, 24, -7]})
+  box('fin', s * 4, 28.5, -10.5, 4, 6, 0, {pitch: 30, roll: -s * 20, pivot: [s * 1.5, 24, -7]})
+ }
+
+ for (const s of sides) for (const [name, z, w, d, sweep] of [['fore', -2, 16, 11, -10], ['hind', 4, 12, 9, 18]]) {
+  bone('wing_' + name + '_' + side(s), s * 2.5, 24, z)
+  const turn = {yaw: s * sweep, pivot: [s * 2.5, 24, z]}
+  box('plume', s * (2.5 + w / 2), 24, z + d / 2 - 2, w, 0, d, turn)
+  if (name === 'hind') box('plume', s * 8, 24, z + d + 4, 3, 0, 10, turn)
+ }
+ for (const s of sides) for (let i = 0; i < 2; i++) {
+  bone('leg_' + side(s) + '_' + i, s * 2, 19.5, i * 3 - 3)
+  box('ivory', s * 3.5, 17, i * 3 - 3, 1, 5, 1, {roll: -s * 24})
+ }
+}
+
+{
+ const {bone, box, lotus} = creature('pool_terrapin', {
+  story: 'A terrapin wearing an upturned rice bowl for a shell. It suns itself on the pool rim and keeps a lotus growing from the foot of the bowl.',
+  role: 'Creature', health: 20, collision: {width: 1, height: .9}, yaw: .74, pitch: .3
+ })
+ bone('heart', 0, 6, 1, null)
+ box('ivory', 0, 4, 1, 12, 3, 16)
+ box('marble', 0, 6, 1, 18, 2, 20)
+ box('stamp', 0, 9, 1, 16, 5, 18)
+ box('glaze', 0, 12.5, 1, 12, 2, 14)
+ box('marble', 0, 14, 1, 8, 1, 8)
+ box('cuff', 0, 15, 1, 6, 2, 6)
+ lotus(0, 16, 1)
+
+ bone('head', 0, 6, -8)
+ box('marble', 0, 6, -10.5, 4, 4, 5)
+ box('marble', 0, 7.5, -14, 6, 5, 6)
+ box('glaze', 0, 10.3, -14, 5, 1, 5)
+ box('maw', 0, 6, -17.1, 4, 1, 1)
+ for (const s of sides) box('eye', s * 2.6, 8.5, -16.2, 3, 3, 2)
+
+ bone('tail', 0, 5, 10)
+ box('marble', 0, 4.5, 12, 3, 2, 4, {pitch: -10})
+
+ for (const s of sides) for (const [name, z] of [['front', -6], ['rear', 7]]) {
+  bone('leg_' + name + '_' + side(s), s * 6, 5, z)
+  box('marble', s * 7, 2.5, z, 4, 5, 4)
+  box('glaze', s * 7.2, 4, z, 5, 1, 5)
+  box('ivory', s * 7.5, 1, z - 1, 4, 2, 5)
+ }
+}
+
+{
+ const {bone, box} = creature('glaze_peacock', {
+  story: 'A peacock painted in a single breath of cobalt. Its train carries the eyes of every lantern in the court, and it opens them all at once to stare down the moon.',
+  role: 'Creature', health: 18, collision: {width: .8, height: 2}, yaw: .5, pitch: .18
+ })
+ bone('heart', 0, 16, 1, null)
+ box('glaze', 0, 17, 1, 9, 9, 13)
+ box('marble', 0, 15, -1, 7, 5, 8)
+ box('glaze', 0, 21, -4, 7, 4, 5, {pitch: 20})
+ box('glaze', 0, 17, 10, 6, 5, 6, {pitch: -16})
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 4.5, 20, -2)
+  box('crest', s * 5, 17, 2, 2, 8, 12, {pitch: 10})
+  box('marble', s * 5, 15, 9, 1, 4, 6, {pitch: 20})
+ }
+
+ bone('neck', 0, 21, -5)
+ box('glaze', 0, 25, -6, 4, 9, 4, {pitch: 10})
+ bone('head', 0, 29, -7, 'neck')
+ box('glaze', 0, 31, -8, 6, 5, 6)
+ box('ivory', 0, 30.5, -12, 2, 2, 3)
+ for (const s of sides) box('eye', s * 3.1, 31.5, -9, 1, 3, 3)
+ for (const [x, roll] of [[-1.5, 16], [0, 0], [1.5, -16]]) {
+  box('ivory', x, 36, -8, 1, 4, 1, {roll, pivot: [x, 34, -8]})
+  box('pearl', x - Math.sin(roll * Math.PI / 180) * 3, 38.5, -8, 2, 2, 1, {roll, pivot: [x, 34, -8]})
+ }
+
+ bone('fan', 0, 20, 10)
+ for (let i = -3; i <= 3; i++) {
+  box('plume', 0, 30, 11 + Math.abs(i) * .3, 6, 22, 0, {roll: i * 22, pitch: 16, pivot: [0, 20, 11]})
+ }
+
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 2.5, 14, 2)
+  box('marble', s * 2.5, 12.5, 2, 4, 5, 5)
+  bone('shin_' + side(s), s * 2.5, 10, 2, 'leg_' + side(s))
+  box('banded', s * 2.5, 5.5, 2, 2, 9, 2)
+  bone('foot_' + side(s), s * 2.5, 1, 2, 'shin_' + side(s))
+  box('ivory', s * 2.5, .5, 1, 2, 1, 4)
+  for (const a of [-30, 30]) box('ivory', s * 2.5 - Math.sin(a * Math.PI / 180) * 2.5, .5, -.2, 1, 1, 4, {yaw: a})
+  box('ivory', s * 2.5, .5, 4.5, 1, 1, 3)
+ }
+}
+
+{
+ const {bone, box} = creature('moon_fox', {
+  story: 'A fox that stole a drop of moonlight from the pool and hid it in the tip of its tail. The court has let it keep the light.',
+  role: 'Creature', health: 16, collision: {width: .7, height: 1.2}, yaw: .8, pitch: .22
+ })
+ bone('heart', 0, 10, 2, null)
+ box('marble', 0, 10, 3, 8, 7, 14)
+ box('glaze', 0, 14, 4, 6, 2, 11)
+ box('ivory', 0, 8, -3, 7, 6, 4)
+
+ bone('head', 0, 13, -4)
+ box('marble', 0, 15, -7.5, 8, 7, 7)
+ box('glaze', 0, 19, -7, 6, 2, 5)
+ box('ivory', 0, 13.5, -13, 4, 3, 5)
+ box('glaze', 0, 14.6, -15.8, 2, 1, 1)
+ for (const s of sides) {
+  box('eye', s * 2.6, 16.5, -11, 3, 3, 1)
+  box('ivory', s * 4.2, 13, -8, 1, 3, 4)
+  bone('ear_' + side(s), s * 2.8, 18, -6, 'head')
+  box('marble', s * 3, 20.5, -6, 4, 5, 2, {roll: -s * 10, pivot: [s * 2.8, 18, -6]})
+  box('marble', s * 3.4, 23.5, -6, 2, 2, 2, {roll: -s * 10, pivot: [s * 2.8, 18, -6]})
+  box('petal:2:10:90', s * 3, 20.5, -7.2, 2, 3, 1, {roll: -s * 10, pivot: [s * 2.8, 18, -6]})
+ }
+
+ // The brush rises behind the fox: each segment starts inside the last.
+ let at = [12, 9]
+ for (const [i, [length, w, rise]] of [[7, 5, 24], [8, 7, 42], [6, 6, 62]].entries()) {
+  const a = rise * Math.PI / 180, dy = Math.sin(a), dz = Math.cos(a)
+  bone('tail_' + i, 0, at[0], at[1], i ? 'tail_' + (i - 1) : 'heart')
+  box(i === 2 ? 'ivory' : 'marble', 0, at[0] + dy * length / 2, at[1] + dz * length / 2, w, w, length + 1, {pitch: -rise})
+  if (i === 1) box('glaze', 0, at[0] + dy * length / 2 + dz * w / 2, at[1] + dz * length / 2 - dy * w / 2, w - 2, 1, length - 2, {pitch: -rise})
+  if (i === 2) box('pearl', 0, at[0] + dy * (length + 2), at[1] + dz * (length + 2), 4, 4, 4, {pitch: -rise})
+  at = [at[0] + dy * length * .8, at[1] + dz * length * .8]
+ }
+
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 8]]) {
+  bone('leg_' + name + '_' + side(s), s * 2.8, 8, z)
+  box('marble', s * 2.8, 5, z, 3, 6, 3)
+  box('glaze', s * 2.8, 2.5, z, 3, 1, 3)
+  box('ivory', s * 2.8, 1, z - .5, 3, 2, 4)
+ }
+}
+
+{
+ const {bone, box, lotus} = creature('vase_hopper', {
+  story: 'A plum vase that woke when the moon fell into the pool. It hops after visitors, and its lid rattles every time it lands.',
+  role: 'Creature', health: 22, collision: {width: .9, height: 1.9}, yaw: .62, pitch: .2
+ })
+ bone('heart', 0, 2, 0, null)
+ box('ivory', 0, 1, 0, 8, 2, 8)
+ box('cuff', 0, 4, 0, 10, 4, 10)
+ box('stamp', 0, 11, 0, 14, 10, 14)
+ box('glaze', 0, 17, 0, 12, 2, 12)
+ box('marble', 0, 19, 0, 9, 2, 9)
+ box('banded', 0, 22.5, 0, 6, 5, 6)
+ box('marble', 0, 25.5, 0, 8, 1, 8)
+ for (const s of sides) box('eye', s * 3, 12.5, -7.1, 3, 3, 1)
+ box('maw', 0, 9.5, -7.1, 4, 1, 1)
+
+ bone('lid', 0, 26, 0)
+ box('glaze', 0, 27, 0, 9, 2, 9)
+ box('marble', 0, 28.5, 0, 5, 1, 5)
+ lotus(0, 29, 0)
+
+ for (const s of sides) {
+  bone('handle_' + side(s), s * 5, 21, 0)
+  box('glaze', s * 6.5, 21.5, 0, 3, 2, 2)
+  box('ivory', s * 8, 19.5, 0, 2, 4, 2)
+ }
+}
+
+{
+ const {bone, box, lotus} = creature('pearl_otter', {
+  story: 'An otter that dives for the pearls the moon left in the pool. It keeps the best one on its belly and rolls it from paw to paw.',
+  role: 'Creature', health: 16, collision: {width: .7, height: .8}, yaw: .74, pitch: .26
+ })
+ bone('heart', 0, 7, 2, null)
+ box('marble', 0, 7, 3, 8, 7, 16)
+ box('glaze', 0, 11, 4, 6, 2, 13)
+ box('ivory', 0, 4.5, 1, 6, 2, 10)
+
+ bone('head', 0, 9, -5)
+ box('marble', 0, 10, -8.5, 7, 6, 6)
+ box('glaze', 0, 13.5, -8, 5, 1, 4)
+ box('ivory', 0, 9, -12.5, 5, 3, 3)
+ box('glaze', 0, 10.4, -14.2, 2, 1, 1)
+ for (const s of sides) {
+  box('eye', s * 2.4, 11.6, -11.3, 3, 3, 1)
+  box('marble', s * 3.4, 13.5, -7, 2, 2, 2)
+  box('ivory', s * 3.6, 9, -13, 2, 1, 1, {yaw: -s * 20})
+ }
+
+ bone('pearl', 0, 5, -5)
+ box('pearl', 0, 5, -7.5, 3, 3, 3)
+
+ bone('tail_0', 0, 7, 10)
+ box('marble', 0, 6.5, 13, 5, 4, 6, {pitch: 8})
+ bone('tail_1', 0, 6, 15.5, 'tail_0')
+ box('glaze', 0, 5.5, 19, 5, 2, 7, {pitch: 6})
+
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 8]]) {
+  bone('leg_' + name + '_' + side(s), s * 3, 5, z)
+  box('marble', s * 3.6, 3, z, 3, 4, 3)
+  box('ivory', s * 3.6, 1, z - .5, 3, 2, 4)
+ }
+}
+
+{
+ const {bone, box} = creature('lotus_deer', {
+  story: 'A fawn whose antlers grew as lotus stems. Buds open at the tips each spring, and it lowers its head to let the moths drink.',
+  role: 'Creature', health: 20, collision: {width: .8, height: 2.1}, yaw: .74, pitch: .18
+ })
+ bone('heart', 0, 17, 2, null)
+ box('marble', 0, 17, 3, 8, 8, 15)
+ box('glaze', 0, 21.5, 4, 6, 1, 12)
+ box('stamp', 0, 17, 4, 9, 6, 9)
+ box('ivory', 0, 13.5, 3, 6, 1, 10)
+ bone('tail', 0, 20, 10)
+ box('ivory', 0, 19, 11, 3, 3, 2, {pitch: -20})
+
+ bone('neck', 0, 20, -3)
+ box('marble', 0, 24, -5, 4, 9, 4, {pitch: 18})
+ box('glaze', 0, 21.5, -5.5, 5, 3, 5, {pitch: 18})
+ bone('head', 0, 28, -7, 'neck')
+ box('marble', 0, 29.5, -8.5, 6, 5, 6)
+ box('ivory', 0, 28.5, -13, 4, 3, 4)
+ box('glaze', 0, 29.5, -15.2, 2, 1, 1)
+ for (const s of sides) {
+  box('eye', s * 3.1, 30.3, -10, 1, 3, 3)
+  bone('ear_' + side(s), s * 3, 31, -7, 'head')
+  box('marble', s * 5, 31.5, -7, 4, 2, 1, {roll: s * 20, pivot: [s * 3, 31, -7]})
+  box('petal:2:10:90', s * 5, 31.5, -7.6, 3, 1, 1, {roll: s * 20, pivot: [s * 3, 31, -7]})
+  const base = [s * 2, 32, -8]
+  box('vine', s * 2.5, 35, -8, 1, 6, 1, {roll: -s * 12, pivot: base})
+  box('vine', s * 4.3, 36.5, -8, 1, 4, 1, {roll: -s * 52, pivot: base})
+  box('petal:2:0:100', s * 2.9, 39, -8, 2, 3, 2, {roll: -s * 12, pivot: base})
+  box('petal:2:0:100', s * 7, 37.3, -8, 2, 3, 2, {roll: -s * 52, pivot: base})
+ }
+
+ for (const s of sides) for (const [name, z] of [['front', -3], ['rear', 9]]) {
+  bone('leg_' + name + '_' + side(s), s * 2.8, 15, z)
+  box('marble', s * 2.8, 11, z, 3, 7, 3)
+  box('ivory', s * 2.8, 5, z, 2, 7, 2)
+  box('glaze', s * 2.8, 1, z - .5, 3, 2, 3)
+ }
+}
+
+{
+ const {bone, box} = creature('frill_axolotl', {
+  story: 'An axolotl that lives under the lily pads and breathes through six glass petals. They glow brighter whenever someone drops a coin in the pool.',
+  role: 'Creature', health: 12, collision: {width: .9, height: .6}, yaw: .74, pitch: .32
+ })
+ bone('heart', 0, 5, 2, null)
+ box('marble', 0, 5, 3, 10, 6, 14)
+ box('glaze', 0, 8.5, 3, 4, 1, 12)
+ box('ivory', 0, 2.5, 3, 8, 1, 12)
+
+ bone('head', 0, 5, -4)
+ box('marble', 0, 6, -8.5, 12, 6, 9)
+ box('ivory', 0, 4, -12.5, 10, 2, 2)
+ box('maw', 0, 5.5, -13.1, 6, 1, 1)
+ for (const s of sides) box('eye', s * 3.8, 8, -12.9, 3, 3, 2)
+ for (const s of sides) {
+  bone('gill_' + side(s), s * 5.5, 8, -7, 'head')
+  for (const [i, z] of [-10, -7, -4].entries()) {
+   const pivot = [s * 5.5, 8 - i, z]
+   box('petal:3:0:100', s * 5.5, 12 - i, z, 1, 8, 2, {roll: -s * (28 + i * 28), yaw: s * (i - 1) * 14, pivot})
+  }
+ }
+
+ let z = 10, y = 5
+ for (let i = 0; i < 3; i++) {
+  const w = [6, 4, 2][i], h = [5, 4, 3][i]
+  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
+  box('marble', 0, y, z + 2.5, w, h, 6)
+  box('fin', 0, y + h / 2 + 1, z + 2.5, 1, 3, 6)
+  z += 5.5
+ }
+
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 7]]) {
+  bone('leg_' + name + '_' + side(s), s * 4.5, 4, z)
+  box('marble', s * 6.5, 2.5, z, 4, 3, 3)
+  box('ivory', s * 8, 1, z - .5, 3, 2, 4)
+ }
+}
+
 addBlocks(products)

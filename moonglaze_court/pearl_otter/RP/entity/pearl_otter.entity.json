@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pearl_otter",
+      "geometry": {
+        "default": "geometry.modelling.pearl_otter"
+      },
+      "textures": {
+        "default": "textures/entity/pearl_otter",
+        "dim1": "textures/entity/pearl_otter_dim1",
+        "dim2": "textures/entity/pearl_otter_dim2",
+        "dim3": "textures/entity/pearl_otter_dim3",
+        "dim4": "textures/entity/pearl_otter_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pearl_otter.idle",
+        "walk": "animation.modelling.pearl_otter.walk",
+        "juggle": "animation.modelling.pearl_otter.juggle",
+        "hit": "animation.modelling.pearl_otter.hit",
+        "death": "animation.modelling.pearl_otter.death",
+        "state": "controller.animation.modelling.pearl_otter"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pearl_otter"
+      ],
+      "spawn_egg": {
+        "base_color": "#a99a9f",
+        "overlay_color": "#dcfeff"
+      }
+    }
+  }
+}

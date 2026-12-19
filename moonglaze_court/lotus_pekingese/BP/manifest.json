@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Pekingese BP",
+    "description": "Moonglaze Court • Lotus Pekingese",
+    "uuid": "f9bc5a2d-eb27-4a7e-82c1-cbe302f1e75f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "caa88e49-caf4-44f9-898e-ff267a6b923a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d818b44c-3df3-4012-897c-631fd8ee90a0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

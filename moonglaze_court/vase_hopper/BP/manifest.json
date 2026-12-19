@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Vase Hopper BP",
+    "description": "Moonglaze Court • Vase Hopper",
+    "uuid": "53bb3120-46ee-495b-8c54-b78635481d54",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1d54396b-f021-44f0-8583-89d916e66fda",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "afe30aa2-c7ef-4116-8ad8-95770d13736f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

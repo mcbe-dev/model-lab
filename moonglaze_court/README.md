@@ -1,6 +1,6 @@
 # Moonglaze Court
 
-![Ten porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Twenty porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -14,6 +14,16 @@
 | [Scroll Snail](scroll_snail/) | ![Scroll Snail](scroll_snail/previews/scroll_snail-3d.png) | ![Scroll Snail full animation](scroll_snail/previews/scroll_snail-all.gif) |
 | [Gate Lion](gate_lion/) | ![Gate Lion](gate_lion/previews/gate_lion-3d.png) | ![Gate Lion full animation](gate_lion/previews/gate_lion-all.gif) |
 | [Mortar Hare](mortar_hare/) | ![Mortar Hare](mortar_hare/previews/mortar_hare-3d.png) | ![Mortar Hare full animation](mortar_hare/previews/mortar_hare-all.gif) |
+| [Lotus Pekingese](lotus_pekingese/) | ![Lotus Pekingese](lotus_pekingese/previews/lotus_pekingese-3d.png) | ![Lotus Pekingese full animation](lotus_pekingese/previews/lotus_pekingese-all.gif) |
+| [Temple Chow](temple_chow/) | ![Temple Chow](temple_chow/previews/temple_chow-3d.png) | ![Temple Chow full animation](temple_chow/previews/temple_chow-all.gif) |
+| [Moon Moth](moon_moth/) | ![Moon Moth](moon_moth/previews/moon_moth-3d.png) | ![Moon Moth full animation](moon_moth/previews/moon_moth-all.gif) |
+| [Pool Terrapin](pool_terrapin/) | ![Pool Terrapin](pool_terrapin/previews/pool_terrapin-3d.png) | ![Pool Terrapin full animation](pool_terrapin/previews/pool_terrapin-all.gif) |
+| [Glaze Peacock](glaze_peacock/) | ![Glaze Peacock](glaze_peacock/previews/glaze_peacock-3d.png) | ![Glaze Peacock full animation](glaze_peacock/previews/glaze_peacock-all.gif) |
+| [Moon Fox](moon_fox/) | ![Moon Fox](moon_fox/previews/moon_fox-3d.png) | ![Moon Fox full animation](moon_fox/previews/moon_fox-all.gif) |
+| [Vase Hopper](vase_hopper/) | ![Vase Hopper](vase_hopper/previews/vase_hopper-3d.png) | ![Vase Hopper full animation](vase_hopper/previews/vase_hopper-all.gif) |
+| [Pearl Otter](pearl_otter/) | ![Pearl Otter](pearl_otter/previews/pearl_otter-3d.png) | ![Pearl Otter full animation](pearl_otter/previews/pearl_otter-all.gif) |
+| [Lotus Deer](lotus_deer/) | ![Lotus Deer](lotus_deer/previews/lotus_deer-3d.png) | ![Lotus Deer full animation](lotus_deer/previews/lotus_deer-all.gif) |
+| [Frill Axolotl](frill_axolotl/) | ![Frill Axolotl](frill_axolotl/previews/frill_axolotl-3d.png) | ![Frill Axolotl full animation](frill_axolotl/previews/frill_axolotl-all.gif) |
 | [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
 | [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
 | [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
@@ -31,11 +41,13 @@
 | [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) |
 | [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) |
 
-[Download all twenty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all thirty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
 The oracle wakes in the oldest flower and listens at the pool. A toad, a snail and a young maw keep it company until sunrise. The last gate lion guards the terrace steps, and a hare from the moon grinds fallen moonlight into fresh glaze.
+
+Ten newer residents arrived with the night tide. A Pekingese and a cobalt-tongued chow keep the court kitchens, a peacock and a lotus-antlered fawn walk the back terrace, and a fox hides a drop of moonlight in its tail. A moth fans the lanterns, a terrapin wears a rice bowl for a shell, an otter guards its favorite pearl, an axolotl breathes through glass petals under the lily pads, and a plum vase hops after anyone who passes.
 
 ## Playing in Bedrock
 
@@ -52,6 +64,16 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:scroll_snail ~ ~ ~
 /summon modelling:gate_lion ~ ~ ~
 /summon modelling:mortar_hare ~ ~ ~
+/summon modelling:lotus_pekingese ~ ~ ~
+/summon modelling:temple_chow ~ ~ ~
+/summon modelling:moon_moth ~ ~ ~
+/summon modelling:pool_terrapin ~ ~ ~
+/summon modelling:glaze_peacock ~ ~ ~
+/summon modelling:moon_fox ~ ~ ~
+/summon modelling:vase_hopper ~ ~ ~
+/summon modelling:pearl_otter ~ ~ ~
+/summon modelling:lotus_deer ~ ~ ~
+/summon modelling:frill_axolotl ~ ~ ~
 /give @s modelling:lotus_lantern
 /give @s modelling:moon_lotus
 /give @s modelling:lotus_frieze
@@ -70,7 +92,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:glaze_brush
 ```
 
-All ten creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
+All twenty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite

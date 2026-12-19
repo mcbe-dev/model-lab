@@ -1,10 +1,10 @@
 # Moonglaze Court art and animation guide
 
-Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the ten creatures, eleven blocks and five items that set the style.
+Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the twenty creatures, eleven blocks and five items that set the style.
 
 ## Shape and rig
 
-- Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Seven creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. Mortar Hare carries its lotus on its back below its ears. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings.
+- Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Seven creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. Mortar Hare carries its lotus on its back below its ears. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings. Among the newer ten, Lotus Pekingese, Pool Terrapin and Vase Hopper wear a lotus. The others carry the glow in one exaggerated feature instead: the peacock train, the moth wings, the fox tail tip, the deer's antler buds, the otter's pearl and the axolotl's gills. Temple Chow carries its color in a cobalt tongue.
 - Work in Bedrock units, 16 per block, with whole-number box sizes. Build petals and curves from stepped boxes. [kit.mjs](kit.mjs) supplies `box`, `petal`, `ring`, `lotus` and `tassel`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
@@ -29,6 +29,8 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 | Flame | `c8805c eeb684 fcdca8 fff2cc ffffff` | The lantern window |
 | Maw | `0a1038 121a4c 1c2660` | Open mouths and the oracle's face |
 
+Paint feathers and wings with the `plume` style. It runs the petal ramp from a dark root to a pale rim around one glowing eye, and works on both upright and flat zero-thickness planes.
+
 Draw the lotus emblem from [motifs.mjs](motifs.mjs). It holds separate drawings for small and large panels, and for odd and even widths, so the center petal always lands on whole pixels. Use `crest` for a framed emblem, `stamp` for cobalt on bare marble and `cuff` for a repeated band. Reserve the glow ramp for eyes, lamps and pearls. Use leaf green on the lily pads alone and warm flame color inside the lantern alone.
 
 ## Emission
@@ -46,7 +48,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `bite`, `sweep`, `banish` and `pounce` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
-| Death | Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
+| Death | Four-legged animals use `lie` in [motion.mjs](motion.mjs): the legs fold before the body drops, so the paws never sweep through the floor. Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
 
 Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Turn limbs away from the body and keep the amplitude low near the root of a tail.
 

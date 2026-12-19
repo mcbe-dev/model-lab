@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Fox BP",
+    "description": "Moonglaze Court • Moon Fox",
+    "uuid": "1e18feea-3dd8-4559-8ac1-951db29ae826",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e1238195-2595-4171-8250-27782c41255b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "54ef3436-082b-45ef-8cb6-248f07a10e8e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

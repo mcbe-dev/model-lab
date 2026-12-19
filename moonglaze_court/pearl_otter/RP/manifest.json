@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pearl Otter RP",
+    "description": "Moonglaze Court • Pearl Otter",
+    "uuid": "14299e90-19fe-4690-87be-7fd16fdefe82",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "4e22ca4f-4d24-44e8-8eac-d6294c27c22a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

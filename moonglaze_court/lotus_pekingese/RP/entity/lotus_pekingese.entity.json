@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_pekingese",
+      "geometry": {
+        "default": "geometry.modelling.lotus_pekingese"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_pekingese",
+        "dim1": "textures/entity/lotus_pekingese_dim1",
+        "dim2": "textures/entity/lotus_pekingese_dim2",
+        "dim3": "textures/entity/lotus_pekingese_dim3",
+        "dim4": "textures/entity/lotus_pekingese_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_pekingese.idle",
+        "walk": "animation.modelling.lotus_pekingese.walk",
+        "beg": "animation.modelling.lotus_pekingese.beg",
+        "hit": "animation.modelling.lotus_pekingese.hit",
+        "death": "animation.modelling.lotus_pekingese.death",
+        "state": "controller.animation.modelling.lotus_pekingese"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_pekingese"
+      ],
+      "spawn_egg": {
+        "base_color": "#f3e7da",
+        "overlay_color": "#94b4fe"
+      }
+    }
+  }
+}

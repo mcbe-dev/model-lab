@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:vase_hopper",
+      "geometry": {
+        "default": "geometry.modelling.vase_hopper"
+      },
+      "textures": {
+        "default": "textures/entity/vase_hopper",
+        "dim1": "textures/entity/vase_hopper_dim1",
+        "dim2": "textures/entity/vase_hopper_dim2",
+        "dim3": "textures/entity/vase_hopper_dim3",
+        "dim4": "textures/entity/vase_hopper_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.vase_hopper.idle",
+        "hop": "animation.modelling.vase_hopper.hop",
+        "spin": "animation.modelling.vase_hopper.spin",
+        "hit": "animation.modelling.vase_hopper.hit",
+        "death": "animation.modelling.vase_hopper.death",
+        "state": "controller.animation.modelling.vase_hopper"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.vase_hopper"
+      ],
+      "spawn_egg": {
+        "base_color": "#fffaf0",
+        "overlay_color": "#2a3a9c"
+      }
+    }
+  }
+}

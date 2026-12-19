@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:moon_fox",
+      "geometry": {
+        "default": "geometry.modelling.moon_fox"
+      },
+      "textures": {
+        "default": "textures/entity/moon_fox",
+        "dim1": "textures/entity/moon_fox_dim1",
+        "dim2": "textures/entity/moon_fox_dim2",
+        "dim3": "textures/entity/moon_fox_dim3",
+        "dim4": "textures/entity/moon_fox_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.moon_fox.idle",
+        "walk": "animation.modelling.moon_fox.walk",
+        "pounce": "animation.modelling.moon_fox.pounce",
+        "hit": "animation.modelling.moon_fox.hit",
+        "death": "animation.modelling.moon_fox.death",
+        "state": "controller.animation.modelling.moon_fox"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.moon_fox"
+      ],
+      "spawn_egg": {
+        "base_color": "#d6c8c2",
+        "overlay_color": "#a8f8ff"
+      }
+    }
+  }
+}

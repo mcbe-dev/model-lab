@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pool Terrapin BP",
+    "description": "Moonglaze Court • Pool Terrapin",
+    "uuid": "1641df67-dcc7-427d-8a24-5555982176f2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8ba517ae-72a7-4276-866b-707cdaa54da5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8fb2bddf-f10a-4fb7-8394-738391bb4cf8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

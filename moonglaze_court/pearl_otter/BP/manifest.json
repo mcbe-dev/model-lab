@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pearl Otter BP",
+    "description": "Moonglaze Court • Pearl Otter",
+    "uuid": "798bb580-cd32-494b-8cb8-5df331956b2d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4a47bbf4-148b-4266-8b17-71aa658ffc74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "14299e90-19fe-4690-87be-7fd16fdefe82",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

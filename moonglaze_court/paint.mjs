@@ -308,6 +308,24 @@ Object.assign(styles, {
  }
 })
 
+// Feather and wing planes: petal ramp from a dark root to a pale rim around one glowing eye.
+Object.assign(styles, {
+ plume(f) {
+  const {x, y, W, H, side} = f
+  const n = cluster(x, y, W, H, side + 23)
+  if (W < 4 || H < 4) return ramps.petal[clamp(4 + (x + y) % 2 + (n > .7 ? 1 : 0), 8)]
+  const under = side === 5 || side === 3
+  const [cx, cy] = side < 4 ? [W / 2, H * .28] : [W * .58, H * .5]
+  const r = Math.hypot((x + .5 - cx) / Math.max(1, W / 6), (y + .5 - cy) / Math.max(1, H / 8))
+  if (!under && r < 1) return ramps.glow[r < .5 ? 4 : 2]
+  if (!under && r < 1.7) return ramps.cobalt[r < 1.35 ? 1 : 3]
+  const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
+  if (edge === 0) return ramps.petal[under ? 5 : 7]
+  const reach = side < 4 ? 1 - y / H : 1 - Math.abs(y + .5 - H / 2) / H
+  return ramps.petal[clamp((under ? 2 : 3) + reach * 3 + (n > .75 ? 1 : n < .2 ? -1 : 0), 8)]
+ }
+})
+
 function traceSpiral() {
  const corners = [[0, 0], [16, 0], [16, 16], [0, 16], [0, 4], [12, 4], [12, 12], [4, 12], [4, 8], [8, 8]]
  const cells = new Set()

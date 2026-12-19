@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Peacock RP",
+    "description": "Moonglaze Court • Glaze Peacock",
+    "uuid": "1a76547b-9429-4988-8568-0b124d640abf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "81514998-d98a-463c-849d-924b098df368",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Moth BP",
+    "description": "Moonglaze Court • Moon Moth",
+    "uuid": "1174c400-e788-4009-8dcf-5b845210fb37",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7deb031f-c2d0-4ba7-8039-d2e5a8e87757",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7c99b2d5-72ac-4463-880c-e2165c1fac6e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

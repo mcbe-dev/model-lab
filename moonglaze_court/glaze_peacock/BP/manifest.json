@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glaze Peacock BP",
+    "description": "Moonglaze Court • Glaze Peacock",
+    "uuid": "645f1b68-fb9d-4522-80bf-7a7d7574f217",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "293a17f9-94ff-4388-8815-6e80d9322180",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1a76547b-9429-4988-8568-0b124d640abf",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

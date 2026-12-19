@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:coffer_crab ~ ~ ~
+/event entity @e[type=modelling:coffer_crab,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.35 blocks across and 1.4 blocks high. The `reveal` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 1.35 blocks across and 1.4 blocks high. The `reveal` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip drops the shell onto the seabed, splays the legs and claws and lets the lid fall open over the treasure. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.55 s
 
 ![coffer_crab full animation reel](previews/coffer_crab-all.gif)
 
-idle → walk ×3 → reveal → hit
+idle → walk ×3 → reveal → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Reveal](previews/coffer_crab-reveal.gif) · 1.6 s · hold | [Hit](previews/coffer_crab-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![coffer_crab reveal](previews/coffer_crab-reveal.gif) | ![coffer_crab hit](previews/coffer_crab-hit.gif) |
+
+[Death](previews/coffer_crab-death.gif) · 2 s · hold
+
+![coffer_crab death](previews/coffer_crab-death.gif)
 
 <!-- clips:end -->
 

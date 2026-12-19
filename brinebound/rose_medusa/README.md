@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:rose_medusa ~ ~ ~
+/event entity @e[type=modelling:rose_medusa,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.85 blocks across and 1.4 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 0.85 blocks across and 1.4 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives two weakening pulses before the bell flares open and the filaments splay across the seabed. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.55 s
 
 ![rose_medusa full animation reel](previews/rose_medusa-all.gif)
 
-idle → walk ×3 → pulse → hit
+idle → walk ×3 → pulse → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · hold | [Hit](previews/rose_medusa-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![rose_medusa pulse](previews/rose_medusa-pulse.gif) | ![rose_medusa hit](previews/rose_medusa-hit.gif) |
+
+[Death](previews/rose_medusa-death.gif) · 2 s · hold
+
+![rose_medusa death](previews/rose_medusa-death.gif)
 
 <!-- clips:end -->
 

@@ -5,7 +5,32 @@
       "identifier": "modelling:tide_mine",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 2.5,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
     },
     "components": {
       "minecraft:physics": {},
@@ -39,6 +64,25 @@
       },
       "minecraft:pushable": {
         "is_pushable": true
+      }
+    },
+    "events": {
+      "modelling:death": {
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        }
       }
     }
   }

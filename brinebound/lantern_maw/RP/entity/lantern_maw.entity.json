@@ -17,6 +17,7 @@
         "walk": "animation.modelling.lantern_maw.walk",
         "bite": "animation.modelling.lantern_maw.bite",
         "hit": "animation.modelling.lantern_maw.hit",
+        "death": "animation.modelling.lantern_maw.death",
         "state": "controller.animation.modelling.lantern_maw"
       },
       "scripts": {

@@ -38,9 +38,10 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:bellwing_ray ~ ~ ~
 /summon modelling:keel_turtle ~ ~ ~
 /summon modelling:cannon_eel ~ ~ ~
+/event entity @e[type=modelling:keel_turtle,c=1] modelling:death
 ```
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. The bite, lunge, bell, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow switches the controller to a held death clip, although Minecraft removes a slain mob after about a second. Every creature also accepts the `modelling:death` event, which plays the full clip, holds the final pose briefly and then removes the entity. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards and the others slump where they stand. The bite, lunge, bell, mine and treasure animations are visual only.
 
 ## Rebuild and review
 

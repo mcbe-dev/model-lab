@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:cannon_eel ~ ~ ~
+/event entity @e[type=modelling:cannon_eel,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 1.1 blocks high. The `lunge` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 1.1 blocks high. The `lunge` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip slides the moray out of the muzzle until its head rests on the seabed with the jaw ajar. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.55 s
 
 ![cannon_eel full animation reel](previews/cannon_eel-all.gif)
 
-idle → walk ×3 → lunge → hit
+idle → walk ×3 → lunge → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Lunge](previews/cannon_eel-lunge.gif) · 1.6 s · hold | [Hit](previews/cannon_eel-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![cannon_eel lunge](previews/cannon_eel-lunge.gif) | ![cannon_eel hit](previews/cannon_eel-hit.gif) |
+
+[Death](previews/cannon_eel-death.gif) · 2 s · hold
+
+![cannon_eel death](previews/cannon_eel-death.gif)
 
 <!-- clips:end -->
 

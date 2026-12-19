@@ -17,6 +17,7 @@
         "walk": "animation.modelling.abyssal_keymaster.walk",
         "unlock": "animation.modelling.abyssal_keymaster.unlock",
         "hit": "animation.modelling.abyssal_keymaster.hit",
+        "death": "animation.modelling.abyssal_keymaster.death",
         "state": "controller.animation.modelling.abyssal_keymaster"
       },
       "scripts": {

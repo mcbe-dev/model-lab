@@ -17,6 +17,7 @@
         "walk": "animation.modelling.bellwing_ray.walk",
         "toll": "animation.modelling.bellwing_ray.toll",
         "hit": "animation.modelling.bellwing_ray.hit",
+        "death": "animation.modelling.bellwing_ray.death",
         "state": "controller.animation.modelling.bellwing_ray"
       },
       "scripts": {

@@ -17,6 +17,7 @@
         "walk": "animation.modelling.keel_turtle.walk",
         "tuck": "animation.modelling.keel_turtle.tuck",
         "hit": "animation.modelling.keel_turtle.hit",
+        "death": "animation.modelling.keel_turtle.death",
         "state": "controller.animation.modelling.keel_turtle"
       },
       "scripts": {

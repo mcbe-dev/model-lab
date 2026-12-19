@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:abyssal_keymaster ~ ~ ~
+/event entity @e[type=modelling:abyssal_keymaster,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 2.1 blocks across and 2.2 blocks high. The `unlock` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 2.1 blocks across and 2.2 blocks high. The `unlock` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip shudders through the mantle, lowers the gate key, tips the anchor over and lets the helmet slump as the arms settle flat on the seabed. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.95 s
 
 ![abyssal_keymaster full animation reel](previews/abyssal_keymaster-all.gif)
 
-idle → walk ×3 → unlock → hit
+idle → walk ×3 → unlock → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Unlock](previews/abyssal_keymaster-unlock.gif) · 1.6 s · hold | [Hit](previews/abyssal_keymaster-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![abyssal_keymaster unlock](previews/abyssal_keymaster-unlock.gif) | ![abyssal_keymaster hit](previews/abyssal_keymaster-hit.gif) |
+
+[Death](previews/abyssal_keymaster-death.gif) · 2.4 s · hold
+
+![abyssal_keymaster death](previews/abyssal_keymaster-death.gif)
 
 <!-- clips:end -->
 

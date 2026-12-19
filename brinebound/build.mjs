@@ -75,12 +75,15 @@ for(const p of products){
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
+ // Death comes first so a fatal blow skips the recoil. The clip holds its last pose.
+ const dead={death:"!q.is_alive || q.property('modelling:dying')"}
  const hurt={hit:'q.hurt_time > 0'},done={idle:'q.all_animations_finished'}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
-  walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
-  ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[hurt,done]},
-  hit:{animations:['hit'],transitions:[{idle:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
+  walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{idle:'q.ground_speed < 0.03'}]},
+  ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[dead,hurt,done]},
+  hit:{animations:['hit'],transitions:[dead,{idle:'q.all_animations_finished && q.hurt_time <= 0'}]},
+  death:{animations:['death'],blend_transition:.15,blend_via_shortest_path:true}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
@@ -89,11 +92,21 @@ for(const p of products){
   spawn_egg:{base_color:p.color,overlay_color:'#eeff59'}
  }}}
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
-  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},
+  description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,
+   properties:{'modelling:dying':{type:'bool',default:false,client_sync:true}}},
+  // The death event plays the full clip on a living rig, then removes it.
+  component_groups:{
+   'modelling:fading':{'minecraft:timer':{time:clips['animation.modelling.'+id+'.death'].animation_length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},'minecraft:movement':{value:0}},
+   'modelling:gone':{'minecraft:instant_despawn':{}}
+  },
   components:{'minecraft:physics':{},'minecraft:breathable':{breathes_air:true,breathes_water:true,total_supply:15},'minecraft:health':{value:30,max:30},'minecraft:collision_box':p.collision,
    'minecraft:movement':{value:.17},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:false},
    'minecraft:jump.static':{},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
-   'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}}
+   'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}},
+  events:{
+   'modelling:death':{add:{component_groups:['modelling:fading']},set_property:{'modelling:dying':true}},
+   'modelling:remove':{add:{component_groups:['modelling:gone']}}
+  }
  }}
 
  write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))

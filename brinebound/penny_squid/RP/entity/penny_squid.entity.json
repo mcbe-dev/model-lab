@@ -17,6 +17,7 @@
         "walk": "animation.modelling.penny_squid.walk",
         "jet": "animation.modelling.penny_squid.jet",
         "hit": "animation.modelling.penny_squid.hit",
+        "death": "animation.modelling.penny_squid.death",
         "state": "controller.animation.modelling.penny_squid"
       },
       "scripts": {

@@ -17,6 +17,7 @@
         "walk": "animation.modelling.coffer_crab.walk",
         "reveal": "animation.modelling.coffer_crab.reveal",
         "hit": "animation.modelling.coffer_crab.hit",
+        "death": "animation.modelling.coffer_crab.death",
         "state": "controller.animation.modelling.coffer_crab"
       },
       "scripts": {

@@ -12,19 +12,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:bellwing_ray ~ ~ ~
+/event entity @e[type=modelling:bellwing_ray,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 0.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.
+Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 0.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip falters through two weak wingbeats, glides down to the seabed and lays the bell on its side. A fatal blow starts the same clip, but Minecraft removes a slain mob after about a second. The `modelling:death` event plays the full clip, holds the final pose briefly and then removes the entity.
 
 <!-- clips:start -->
 
-## Animation gallery · 4 clips
+## Animation gallery · 5 clips
 
-### All animations · 8.4 s
+### All animations · 10.75 s
 
 ![bellwing_ray full animation reel](previews/bellwing_ray-all.gif)
 
-idle → walk ×3 → toll → hit
+idle → walk ×3 → toll → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -39,6 +40,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 | [Toll](previews/bellwing_ray-toll.gif) · 1.6 s · hold | [Hit](previews/bellwing_ray-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![bellwing_ray toll](previews/bellwing_ray-toll.gif) | ![bellwing_ray hit](previews/bellwing_ray-hit.gif) |
+
+[Death](previews/bellwing_ray-death.gif) · 2.2 s · hold
+
+![bellwing_ray death](previews/bellwing_ray-death.gif)
 
 <!-- clips:end -->
 

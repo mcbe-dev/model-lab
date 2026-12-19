@@ -6,7 +6,7 @@ Two rails between short posts. It keeps parcels on the quay when the wind turns.
 
 [Standalone add-on](quay_railing.mcaddon) · [Blockbench project](quay_railing.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:quay_railing`. The model has 8 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
+Enable both packs and run `/give @s modelling:quay_railing`. The model has 9 cubes. The block emits no light and has a solid collision box. It turns with the direction the player faces when placing it.
 
 ## Orthographic views
 

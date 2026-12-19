@@ -6,7 +6,7 @@ A brass rod on three porcelain insulators. It catches the storm that keeps the l
 
 [Standalone add-on](lightning_rod.mcaddon) · [Blockbench project](lightning_rod.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/give @s modelling:lightning_rod`. The model has 13 cubes. The block emits light level 10 and has a solid collision box.
+Enable both packs and run `/give @s modelling:lightning_rod`. The model has 16 cubes. The block emits light level 10 and has a solid collision box.
 
 ## Orthographic views
 

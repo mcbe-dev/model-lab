@@ -71,6 +71,8 @@ export function addBlocks(products) {
   }
   box('timber', 0, 11, 0, 16, 3, 2)
   box('timber', 0, 5.5, 0, 16, 2, 2)
+  // A centre baluster ties the rails together, set back so its faces clear theirs.
+  box('timber', 0, 8, 0, 2, 5, 1)
  }
  {
   const {box, within, drum} = block('mooring_post', {
@@ -115,7 +117,18 @@ export function addBlocks(products) {
   within([4.5, 9, 0], {roll: -8}, () => {
    box('red', 1, 0, 0, 3, 13, 13)
    box('ink+grate:0', .2, 0, 0, 2, 9, 9)
-   for (const [i, size] of [12, 11, 10, 9, 8].entries()) box(i % 2 ? 'red' : 'cream', i < 4 ? 4 + i * 3 : 15.5, 0, 0, i < 4 ? 3 : 2, size, size)
+   // Each band droops a little further than the last, so the sock sags toward its tail.
+   let x = 2, y = 0, turn = 0
+   for (const [i, size] of [12, 11, 10, 9, 8].entries()) {
+    const length = i < 4 ? 3 : 2
+    turn -= 5
+    const a = turn * Math.PI / 180
+    x += Math.cos(a) * length / 2
+    y += Math.sin(a) * length / 2
+    box(i % 2 ? 'red' : 'cream', x, y, 0, length, size, size, {roll: turn})
+    x += Math.cos(a) * length / 2
+    y += Math.sin(a) * length / 2
+   }
   })
  }
  {
@@ -173,7 +186,11 @@ export function addBlocks(products) {
   box('navy', 0, 1, 0, 8, 2, 8)
   box('navy', 0, 2.5, 0, 6, 1, 6)
   box('gold', 0, 7, 0, 2, 8, 2)
-  for (const y of [4.5, 7, 9.5]) box('cream', 0, y, 0, 5, 1, 5)
+  // Stepped porcelain insulators: a wide skirt over a narrower neck.
+  for (const y of [4.5, 7, 9.5]) {
+   box('cream', 0, y, 0, 5, 1, 5)
+   box('cream', 0, y - 1, 0, 3, 1, 3)
+  }
   box('gold', 0, 11.5, 0, 4, 1, 4)
   box('glow', 0, 13.5, 0, 3, 3, 3)
   for (const s of sides) {

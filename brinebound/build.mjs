@@ -77,18 +77,18 @@ for(const p of products){
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
  // Death comes first so a fatal blow skips the recoil. The clip holds its last pose.
  const dead={death:"!q.is_alive || q.property('modelling:dying')"}
- const hurt={hit:'q.hurt_time > 0'},done={idle:'q.all_animations_finished'}
+ const hurt={hit:'v.hurt'},done={idle:'q.all_animations_finished'}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
   idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
   walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{idle:'q.ground_speed < 0.03'}]},
   ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[dead,hurt,done]},
-  hit:{animations:['hit'],transitions:[dead,{idle:'q.all_animations_finished && q.hurt_time <= 0'}]},
+  hit:{animations:['hit'],transitions:[dead,{idle:'q.all_animations_finished'}]},
   death:{animations:['death'],blend_transition:.15,blend_via_shortest_path:true}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
-  animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
+  animations:{...aliases,state:ctl},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:'#eeff59'}
  }}}
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{

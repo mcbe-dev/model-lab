@@ -149,8 +149,8 @@ json('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_c
   death:{animations:['death']}
  }},
  [flinch]:{initial_state:'ready',states:{
-  ready:{transitions:[{hit:'q.hurt_time > 0 && !('+dead+')'}]},
-  hit:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{ready:dead},{ready:'q.all_animations_finished && q.hurt_time <= 0'}]}
+  ready:{transitions:[{hit:'v.hurt && !('+dead+')'}]},
+  hit:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.1,blend_via_shortest_path:true,transitions:[{ready:dead},{ready:'q.all_animations_finished'}]}
  }}
 }})
 const fx=energy(atlas,bones,id,save)

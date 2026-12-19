@@ -21,7 +21,7 @@
               "roar": "q.property('modelling:action') == 2"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "walk": "q.ground_speed > 0.08"
@@ -48,7 +48,7 @@
               "roar": "q.property('modelling:action') == 2"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.ground_speed < 0.03"
@@ -72,7 +72,7 @@
               "roar": "q.property('modelling:action') == 2"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.all_animations_finished"
@@ -126,7 +126,7 @@
               "roar": "q.property('modelling:action') == 2"
             },
             {
-              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+              "idle": "q.all_animations_finished"
             }
           ]
         },

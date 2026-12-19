@@ -30,6 +30,9 @@
         "reaction": "controller.animation.modelling.moss_mage.reaction"
       },
       "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
         "animate": [
           "state",
           "movement",

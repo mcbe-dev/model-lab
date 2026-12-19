@@ -129,7 +129,7 @@
         "ready": {
           "transitions": [
             {
-              "hurt": "q.hurt_time > 0 && q.is_alive"
+              "hurt": "v.hurt && q.is_alive"
             }
           ]
         },
@@ -144,7 +144,7 @@
           "blend_via_shortest_path": true,
           "transitions": [
             {
-              "ready": "!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)"
+              "ready": "!q.is_alive || q.all_animations_finished"
             }
           ]
         }

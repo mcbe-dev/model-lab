@@ -15,7 +15,7 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "walk": "q.ground_speed > 0.08"
@@ -36,7 +36,7 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.ground_speed < 0.03"
@@ -54,7 +54,7 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.all_animations_finished"
@@ -70,7 +70,7 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
-              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+              "idle": "q.all_animations_finished"
             }
           ]
         },

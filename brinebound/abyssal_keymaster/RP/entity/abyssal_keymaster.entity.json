@@ -21,6 +21,9 @@
         "state": "controller.animation.modelling.abyssal_keymaster"
       },
       "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
         "animate": [
           "state"
         ]

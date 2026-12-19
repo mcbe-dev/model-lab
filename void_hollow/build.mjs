@@ -118,8 +118,8 @@ for(const p of products){
     death:{animations:['death']}
    }},
    [ctl+'.reaction']:{initial_state:'ready',states:{
-    ready:{transitions:[{hurt:'q.hurt_time > 0 && q.is_alive'}]},
-    hurt:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || (q.all_animations_finished && q.hurt_time <= 0)'}]}
+    ready:{transitions:[{hurt:'v.hurt && q.is_alive'}]},
+    hurt:{animations:['hit'],on_exit:['v.void_hit = 0.0;'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || q.all_animations_finished'}]}
    }}
   }}
   const rc='controller.render.modelling.'+id,fx=energy(im,bones,id,(k,v)=>files[k]=v)

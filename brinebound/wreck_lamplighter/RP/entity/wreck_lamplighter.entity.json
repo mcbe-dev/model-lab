@@ -21,6 +21,9 @@
         "state": "controller.animation.modelling.wreck_lamplighter"
       },
       "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
         "animate": [
           "state"
         ]

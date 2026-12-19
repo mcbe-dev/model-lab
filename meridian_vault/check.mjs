@@ -239,7 +239,7 @@ for(const {id,bones} of products){
   assert(wraps>=4)
   // The rotor slows to a stop during the death clip.
   assert.equal(states.death.on_entry[0],'v.rate_drop = v.rate / '+settle+';')
-  assert.equal(client.scripts.pre_animation.at(-1),'v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);')
+  assert.equal(client.scripts.pre_animation.filter(s=>!s.startsWith('v.hurt =')).at(-1),'v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);')
   const name=client.animations.death
   const frames=Object.values(model.animations.find(a=>a.name===name).animators).find(a=>a.name===rotor.bone).keyframes
   for(const frame of frames){

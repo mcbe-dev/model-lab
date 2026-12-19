@@ -33,7 +33,8 @@
         ],
         "pre_animation": [
           "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);",
-          "v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);"
+          "v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);",
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },
       "render_controllers": [

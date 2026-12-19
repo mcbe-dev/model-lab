@@ -213,18 +213,18 @@ motion('jump',.5,'hold_on_last_frame',(bone,i)=>{
 save('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 save(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,5,1],resolution:{width:128,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 const controller='controller.animation.modelling.'+id
-const die={death:'!query.is_alive'},hurt={hit:'query.hurt_time > 0'},strike={attack:'query.is_delayed_attacking'},done={idle:'query.all_animations_finished'}
+const die={death:'!query.is_alive'},hurt={hit:'variable.hurt'},strike={attack:'query.is_delayed_attacking'},done={idle:'query.all_animations_finished'}
 const states={}
 for(const [key,transitions] of Object.entries({
  summon:[die,hurt,strike,done],idle:[die,hurt,strike],attack:[die,hurt,{idle:'query.all_animations_finished && !query.is_delayed_attacking'}],
- hit:[die,{idle:'query.all_animations_finished && query.hurt_time <= 0 && !query.is_delayed_attacking'}],death:[]
+ hit:[die,{idle:'query.all_animations_finished && !query.is_delayed_attacking'}],death:[]
 }))states[key]={animations:[key],blend_transition:key==='summon'?0:.05,blend_via_shortest_path:true,...(transitions.length?{transitions}:{})}
 Object.assign(states,locomotion(id,states.idle))
 save('RP/animation_controllers/'+id+'.json',{format_version:'1.10.0',animation_controllers:{[controller]:{initial_state:'summon',states}}})
 for(const pet of [true,false]){
  const key=id+(pet?'_pet':'_monster'),identifier='modelling:'+key
  save('RP/entity/'+key+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
- identifier,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},animations:{...aliases,motion:controller},scripts:{animate:['motion']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#292942',overlay_color:pet?'#81ffdb':'#ff884c'}
+ identifier,materials:{default:'entity_alphatest'},textures:{default:'textures/entity/'+id},geometry:{default:geo},animations:{...aliases,motion:controller},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['motion']},render_controllers:['controller.render.default'],spawn_egg:{base_color:'#292942',overlay_color:pet?'#81ffdb':'#ff884c'}
  }}})
  const components={
  'minecraft:type_family':{family:[pet?'merge_pet':'monster','mob']},

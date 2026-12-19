@@ -119,7 +119,7 @@ function entityFiles(p, clips, files) {
   {death: dying},
   ...commands.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))
  ]
- const hurt = {hit: 'q.hurt_time > 0'}
+ const hurt = {hit: 'v.hurt'}
  files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
   initial_state: 'idle',
   states: {
@@ -128,7 +128,7 @@ function entityFiles(p, clips, files) {
    ...runs ? {run: {animations: ['run'], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {[move]: 'q.ground_speed < 3.2'}]}} : {},
    [idleAction]: {animations: [idleAction], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {idle: 'q.all_animations_finished'}]},
    ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, blend_via_shortest_path: true, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
-   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, {idle: 'q.all_animations_finished && q.hurt_time <= 0'}]},
+   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, {idle: 'q.all_animations_finished'}]},
    death: {animations: ['death']}
   }
  }}}
@@ -143,7 +143,7 @@ function entityFiles(p, clips, files) {
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
   scripts: {
    initialize: ['v.caravan_fade = 0.0;'],
-   pre_animation: ['v.caravan_fade = (' + dying + ') ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;'],
+   pre_animation: ['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;', 'v.caravan_fade = (' + dying + ') ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;'],
    animate: ['state']
   },
   render_controllers: [render],

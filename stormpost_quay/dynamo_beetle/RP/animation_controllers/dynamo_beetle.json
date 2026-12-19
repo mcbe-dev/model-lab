@@ -18,7 +18,7 @@
               "gore": "q.property('modelling:action') == 1"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "scuttle": "q.ground_speed > 0.08"
@@ -42,7 +42,7 @@
               "gore": "q.property('modelling:action') == 1"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.ground_speed < 0.03"
@@ -63,7 +63,7 @@
               "gore": "q.property('modelling:action') == 1"
             },
             {
-              "hit": "q.hurt_time > 0"
+              "hit": "v.hurt"
             },
             {
               "idle": "q.all_animations_finished"
@@ -99,7 +99,7 @@
               "gore": "q.property('modelling:action') == 1"
             },
             {
-              "idle": "q.all_animations_finished && q.hurt_time <= 0"
+              "idle": "q.all_animations_finished"
             }
           ]
         },

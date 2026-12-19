@@ -4,7 +4,7 @@ A splinter of the lens that focuses the blue fire. It stays cool and faintly bri
 
 ![Three-quarter view of Starglass Shard](previews/starglass_shard-3d.png)
 
-**6 wide × 14 high × 5 deep** · 11 cubes · [Blockbench source](starglass_shard.bbmodel) · [Standalone add-on](starglass_shard.mcaddon) · [Meridian Vault](../)
+**6 wide × 14 high × 6 deep** · 13 cubes · [Blockbench source](starglass_shard.bbmodel) · [Standalone add-on](starglass_shard.mcaddon) · [Meridian Vault](../)
 
 Crafting material, stacks to 64. The item sits in the items tab of the creative inventory.
 

@@ -39,7 +39,8 @@ block('gear_tile',{story:'Slate tile with a brass escapement wheel set into its 
  box('board',0,8,-1,12,1,14)
  box('board',0,15,-1,12,2,14)
  // Lower bay: four scrolls with two stacked on top.
- for(const [i,x] of [-4.5,-1.5,1.5,4.5].entries())box('scroll:'+(i%2),x,3.5,-.5+(i%3)*.5,3,3,11)
+ // The front ends are staggered so the rolls read as separate scrolls from the aisle.
+ for(const [i,x] of [-4.5,-1.5,1.5,4.5].entries())box('scroll:'+(i%2),x,3.5,[-2,-.5,-1.5,0][i],3,3,11)
  for(const [i,x] of [-3,3].entries())box('scroll:'+(i?0:1),x,6.5,0,3,3,10)
  // Upper bay: a brass map case and three more scrolls.
  box('case',-3.5,11,0,5,5,12)
@@ -52,11 +53,20 @@ block('gear_tile',{story:'Slate tile with a brass escapement wheel set into its 
   category:'items',light:14,render:'alpha_test',solid:{origin:[-6,0,-6],size:[12,10,12]},pick:{origin:[-6,0,-6],size:[12,16,12]}
  })
  box('plinth',0,.5,0,12,1,12)
- for(const x of sides)for(const z of sides)box('bronze',x*4,3.5,z*4,2,5,2)
+ for(const x of sides)for(const z of sides){
+  box('bronze',x*4,3.5,z*4,2,5,2)
+  // A brass shoe clamps each leg to the plinth.
+  box('ring',x*4,1.5,z*4,3,1,3)
+ }
  box('ring',0,6.5,0,8,1,8)
  box('bowl',0,8,0,12,2,12)
  box('bowl',0,9.5,0,10,1,10)
  box('coal',0,10.2,0,9,1,9)
+ // Two carrying loops on the east and west rim.
+ for(const s of sides){
+  for(const z of sides)box('ring',s*6.5,8.5,z*1.5,1,2,1)
+  box('ring',s*7.5,9,0,1,1,4)
+ }
  // Blue fire is two pairs of crossed planes with jagged alpha tips, so it
  // reads as flame from every side instead of a stack of glowing boxes.
  for(const yaw of [45,-45])box('flame:'+(yaw>0?0:1),0,13,0,10,6,0,{yaw})

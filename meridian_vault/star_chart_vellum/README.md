@@ -4,7 +4,7 @@ A sheet of vellum pricked with the positions of the summer stars. Scribes copy i
 
 ![Three-quarter view of Star Chart Vellum](previews/star_chart_vellum-3d.png)
 
-**14 wide × 13 high × 3 deep** · 9 cubes · [Blockbench source](star_chart_vellum.bbmodel) · [Standalone add-on](star_chart_vellum.mcaddon) · [Meridian Vault](../)
+**14 wide × 13 high × 3 deep** · 11 cubes · [Blockbench source](star_chart_vellum.bbmodel) · [Standalone add-on](star_chart_vellum.mcaddon) · [Meridian Vault](../)
 
 Crafting material, stacks to 64. The item sits in the items tab of the creative inventory.
 

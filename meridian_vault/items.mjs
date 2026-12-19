@@ -196,9 +196,13 @@ item('brass_cog','A spare escapement wheel from the vault clocks. Crabs trade th
 },box=>{
  const c=7.8
  disc(box,'cogface',0,c)
- for(let k=0;k<8;k++)box('tooth',5.8*cos(k*PI/4),c+5.8*sin(k*PI/4),0,2,2,1,{roll:k*45-90})
+ // Each tooth is rooted one unit deep in the rim so the diagonal teeth do not float off the stepped corners.
+ for(let k=0;k<8;k++){const r=k%2?5.4:5.3;box('tooth',r*cos(k*PI/4),c+r*sin(k*PI/4),0,2,3,1,{roll:k*45-90})}
  box('hub',0,c,-1.5,2,2,1)
  box('gem',0,c,-2.3,1,1,1,{roll:45})
+ // The arbor: a boss on the back face and the pivot pin through the wheel.
+ box('hub',0,c,1.5,3,3,1)
+ box('brass',0,c,2.5,1,1,1)
 },(x,y)=>{
  // Eight teeth around an octagonal rim, dark windows, crossed spokes and the jade hub.
  const mask=['......####......','..##..####..##..','.####.####.####.','.##############.','..############..','..############..','################','################',
@@ -225,6 +229,8 @@ item('star_chart_vellum','A sheet of vellum pricked with the positions of the su
  for(const s of [-1,1])box('knob',s*5.5,1.5,0,1,3,3)
  box('ribbon',3,8,-.9,1,4,1)
  box('seal',3,5.6,-1.2,2,2,1)
+ // The ribbon tails hang below the seal.
+ for(const s of [-1,1])box('ribbon',3+s*.5,3.6,-.9,1,2,1,{roll:s*12})
 },(x,y)=>{
  if(y===2||y===13){
   if(x===0||x===15)return y===2?gold[4]:gold[3]
@@ -257,6 +263,9 @@ item('starglass_shard','A splinter of the lens that focuses the blue fire. It st
  box('crystal',0,12.9,0,1,2,1,{yaw:45})
  box('crystal',-2.1,5.4,.3,2,5,2,{yaw:45,roll:26})
  box('crystal',2.1,4.8,-.4,2,4,2,{yaw:45,roll:-30,pitch:-10})
+ // Two chips that broke off with the shard still sit in the claw.
+ box('crystal',-1.2,4,-2.2,2,3,2,{yaw:45,pitch:24,roll:10})
+ box('crystal',1.3,3.6,2,1,2,1,{yaw:45,pitch:-26})
 },sprite([
  '.......oo.......',
  '......oSAo......',

@@ -4,7 +4,7 @@ A spare escapement wheel from the vault clocks. Crabs trade them like coins. The
 
 ![Three-quarter view of Brass Cog](previews/brass_cog-3d.png)
 
-**14 wide × 14 high × 4 deep** · 13 cubes · [Blockbench source](brass_cog.bbmodel) · [Standalone add-on](brass_cog.mcaddon) · [Meridian Vault](../)
+**13 wide × 14 high × 6 deep** · 15 cubes · [Blockbench source](brass_cog.bbmodel) · [Standalone add-on](brass_cog.mcaddon) · [Meridian Vault](../)
 
 Crafting material, stacks to 64. The item sits in the items tab of the creative inventory.
 

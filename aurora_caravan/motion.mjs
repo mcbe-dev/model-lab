@@ -145,6 +145,7 @@ const mammoth = {
  death(p, u) {
   const kneel = ramp(u, .08, .46), sink = ramp(u, .14, .52), droop = ramp(u, .45, .85)
   mammothLegs.fold(p, 82 * kneel, 82 * sink)
+  p.move('root', 0, .3 * sink)
   p.move('heart', 0, .9 * bump(u, .56, .05))
   p.move('head', 0, 0, -2 * droop)
   p.turn('head', 5 * hold(u, 0, .12, .2, .45) - 4 * droop, 5 * droop)
@@ -433,7 +434,7 @@ const wisp = {
   p.move('heart', 0, 8 - 9.4 * sink)
   p.turn('heart', -5 * hold(u, .5, .7, .9, 2))
   p.turn('wick', 4 * wave(u, 0, 3) * (1 - sink))
-  p.move('lantern', 1.5 * set, 7.6 * sink, -8 * set)
+  p.move('lantern', 1.5 * set, 8.56 * sink, -8 * set)
   p.turn('lantern', 5 * hold(u, .5, .7, .9, 2))
   puffs.forEach(([x, y], i) => {
    const start = .06 + (3 - i) * .08, t = (u - start) / .3, floor = 2.5 - y - 8

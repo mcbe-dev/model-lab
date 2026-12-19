@@ -10,6 +10,7 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
 - Use flat planes for ribbons, bibs, banners and fringes. Keep hands and paws as plain blocks. Give shoulder armor a bone of its own beside the arm so that it stays still while the arm turns.
 - Keep block models within 30 units on each axis and on a single bone.
+- Model items as hand props between 4 and 18 units tall in [items.mjs](items.mjs). Start each with a `grip_root` bone at the point the hand holds; the build binds it to the hand and writes the attachable and its first- and third-person `hold` pose. Build round props such as cups and buns from stepped slabs that do not overlap, so their outlines stay crisp at hand scale.
 - Build blocks from the kitchen's own materials: cured bamboo, dark wood, red lacquer, jade glaze, porcelain, charcoal tile and iron. Keep faces and creature silhouettes on the creatures. Full cubes such as Bamboo Slats and Roof Tile use `wrapNoise` in [paint.mjs](paint.mjs) so their patterns repeat across neighboring blocks.
 
 ## Pixel art

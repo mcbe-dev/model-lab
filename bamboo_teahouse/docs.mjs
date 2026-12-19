@@ -3,22 +3,17 @@ import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
 import {items} from './items.mjs'
+import {vertices, bounds} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
 const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
 const list = rows => rows.join('\n')
-const itemTable = list(['| Name | Static image | Full animation GIF |', '| --- | :---: | :---: |',
- ...items.map(({id, title}) => '| [' + title + '](' + id + '/) | ![' + title + '](' + id + '/previews/' + id + '-icon.png) | ![' + title + '](' + id + '/previews/' + id + '-icon.png) |')])
 
 fs.writeFileSync('README.md', `# Bamboo Teahouse
 
 ![A panda chef, nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
-${collectionTable(products)}
-
-Five inventory items come from the same kitchen. They have no model, so both columns show the enlarged icon.
-
-${itemTable}
+${collectionTable([...products, ...items])}
 
 [Download all thirty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -53,13 +48,13 @@ Raise the walls in [Bamboo Slats](bamboo_slats/) and cover them with [Roof Tiles
 
 ## Items
 
-[Tea Leaves](tea_leaves/) are a stackable material. A [Steamed Bun](steamed_bun/) restores six hunger points. [Jade Tea](jade_tea/) restores two and can be drunk on a full stomach. The [Kitchen Cleaver](kitchen_cleaver/) is held like a tool and deals four damage. The [Blossom Charm](blossom_charm/) is a keepsake that stacks to one. All five use vanilla item components only.
+[Tea Leaves](tea_leaves/) are a stackable material. A [Steamed Bun](steamed_bun/) restores six hunger points. [Jade Tea](jade_tea/) restores two and can be drunk on a full stomach. The [Kitchen Cleaver](kitchen_cleaver/) is held like a tool and deals four damage. The [Blossom Charm](blossom_charm/) is a keepsake that stacks to one. All five use vanilla item components only. Each keeps a 16 by 16 inventory icon and is held as a 3D model through an attachable with one hand pose per camera perspective.
 
 ## Source and checks
 
 Run \`npm ci\` at the repository root. Run \`npm run build\` and \`npm test\` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run \`node check-textures.mjs\`, \`node _motion/reels.mjs --check\` and \`node check-docs.mjs\` from the repository root.
 
-The tests compare every export with its archive and check UV islands, emission, item icons and item components. They sample each clip at 20 fps for ground contact, visible bounds and parts that sink into each other. Live gameplay, material brightness, block rotation and collision behavior remain unverified.
+The tests compare every export with its archive and check UV islands, emission, item icons, item components and the held-item attachables. They sample each clip at 20 fps for ground contact, visible bounds and parts that sink into each other. Live gameplay, material brightness, block rotation, collision behavior and the in-game hand placement of the items remain unverified.
 `)
 
 for (const p of products) {
@@ -96,7 +91,19 @@ for (const p of products) {
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
 }
 
-for (const {id, title, story, kind, category, components} of items) {
+const poses = {
+ tea_leaves: 'The hand closes on the red thread, and the leaves lean forward over the fingers like a sprig.',
+ steamed_bun: 'The fingers pinch the back edge of the steamer paper, so the bun sits upright in front of the hand like a small plate.',
+ jade_tea: 'The fingers wrap the back of the cup and keep it upright on its saucer.',
+ kitchen_cleaver: 'The hand closes on the bamboo handle. The blade points forward and up with the edge facing down.',
+ blossom_charm: 'The hand pinches the top cord and the disc hangs below it.'
+}
+for (const item of items) {
+ const {id, title, story, kind, category, components, bones} = item
+ const {low, high} = bounds(vertices(bones))
+ const [w, h, d] = [0, 1, 2].map(i => +(high[i] - low[i]).toFixed(1))
+ const cubes = bones.flatMap(b => b.cubes).length
+ const image = (key, alt) => '![' + alt + '](previews/' + id + '-' + key + '.png)'
  const traits = [
   components['minecraft:food'] && (components['minecraft:use_animation'] === 'drink' ? 'Drinking' : 'Eating') + ' it restores ' + components['minecraft:food'].nutrition + ' hunger points' + (components['minecraft:food'].can_always_eat ? ', even when the hunger bar is full' : '') + '.',
   components['minecraft:hand_equipped'] && 'It is held like a tool and deals ' + components['minecraft:damage'] + ' damage.',
@@ -105,12 +112,26 @@ for (const {id, title, story, kind, category, components} of items) {
  const sections = [
   '# ' + title,
   story,
-  '![' + title + ' icon](previews/' + id + '-icon.png)',
-  `[Standalone add-on](${id}.mcaddon) · [Bamboo Teahouse](../)`,
+  image('3d', 'Three-quarter view of ' + title),
+  `**${w} wide × ${h} high × ${d} deep** · ${cubes} cubes · [Blockbench project](${id}.bbmodel) · [Standalone add-on](${id}.mcaddon) · [Bamboo Teahouse](../)`,
+  '## Hand poses',
+  poses[id] + ' The attachable binds the `grip_root` bone to the hand and plays one fixed `hold` pose for each camera perspective. In the previews a plain fist and sleeve mark the hand bone before the player arm transform.',
+  list(['| First person | Third person |', '|:---:|:---:|', '| ' + image('hold-first', 'First-person grip') + ' | ' + image('hold-third', 'Third-person grip') + ' |']),
+  '## Six views',
+  list(['| Front | Back | Left |', '|:---:|:---:|:---:|',
+   '| ' + ['front', 'back', 'left'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |',
+   '| **Right** | **Top** | **Bottom** |',
+   '| ' + ['right', 'top', 'bottom'].map(k => image(k, k[0].toUpperCase() + k.slice(1))).join(' | ') + ' |']),
+  '## Texture and icon',
+  list(['| Model texture | Inventory icon · 16×16 |', '|:---:|:---:|', '| ' + image('texture', 'Enlarged model texture') + ' | ' + image('icon', 'Enlarged inventory icon') + ' |']),
+  'The icon is a hand-drawn 16 by 16 picture of the model in the collection palette, shown at 16 times its size.',
+  '## Try it in a world',
   `Enable both packs and run \`/give @s modelling:${id}\`. ${kind} item. ${traits.join(' ')}`,
-  'The icon is a 16 by 16 drawing in the collection palette, shown here at 16 times its size. It has no model.',
-  `[Item](BP/items/${id}.json) · [Icon](RP/textures/items/${id}.png) · [Item atlas](RP/textures/item_texture.json)`,
-  'The [collection tests](../check.mjs) cover the item components and the icon. Live Bedrock testing is pending.'
+  '## Asset references',
+  list(['| View | Files |', '| --- | --- |',
+   `| Inventory | [Item](BP/items/${id}.json) → \`minecraft:icon\` → \`modelling_${id}\` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/${id}.png) |`,
+   `| Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [Texture](RP/textures/entity/${id}.png) |`]),
+  'The [collection tests](../check.mjs) cover the item components, the icon, the attachable, the geometry binding and the UV layout. The previews are offline renders. In-game hand placement remains unverified.'
  ]
  fs.writeFileSync(id + '/README.md', sections.join('\n\n') + '\n')
 }

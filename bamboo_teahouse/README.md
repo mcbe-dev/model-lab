@@ -29,16 +29,11 @@
 | [Paper Screen](paper_screen/) | ![Paper Screen](paper_screen/previews/paper_screen-3d.png) | ![Paper Screen](paper_screen/previews/paper_screen-3d.png) |
 | [Tea Shelf](tea_shelf/) | ![Tea Shelf](tea_shelf/previews/tea_shelf-3d.png) | ![Tea Shelf](tea_shelf/previews/tea_shelf-3d.png) |
 | [Charcoal Brazier](charcoal_brazier/) | ![Charcoal Brazier](charcoal_brazier/previews/charcoal_brazier-3d.png) | ![Charcoal Brazier](charcoal_brazier/previews/charcoal_brazier-3d.png) |
-
-Five inventory items come from the same kitchen. They have no model, so both columns show the enlarged icon.
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-| [Tea Leaves](tea_leaves/) | ![Tea Leaves](tea_leaves/previews/tea_leaves-icon.png) | ![Tea Leaves](tea_leaves/previews/tea_leaves-icon.png) |
-| [Steamed Bun](steamed_bun/) | ![Steamed Bun](steamed_bun/previews/steamed_bun-icon.png) | ![Steamed Bun](steamed_bun/previews/steamed_bun-icon.png) |
-| [Jade Tea](jade_tea/) | ![Jade Tea](jade_tea/previews/jade_tea-icon.png) | ![Jade Tea](jade_tea/previews/jade_tea-icon.png) |
-| [Kitchen Cleaver](kitchen_cleaver/) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-icon.png) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-icon.png) |
-| [Blossom Charm](blossom_charm/) | ![Blossom Charm](blossom_charm/previews/blossom_charm-icon.png) | ![Blossom Charm](blossom_charm/previews/blossom_charm-icon.png) |
+| [Tea Leaves](tea_leaves/) | ![Tea Leaves](tea_leaves/previews/tea_leaves-3d.png) | ![Tea Leaves](tea_leaves/previews/tea_leaves-3d.png) |
+| [Steamed Bun](steamed_bun/) | ![Steamed Bun](steamed_bun/previews/steamed_bun-3d.png) | ![Steamed Bun](steamed_bun/previews/steamed_bun-3d.png) |
+| [Jade Tea](jade_tea/) | ![Jade Tea](jade_tea/previews/jade_tea-3d.png) | ![Jade Tea](jade_tea/previews/jade_tea-3d.png) |
+| [Kitchen Cleaver](kitchen_cleaver/) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) |
+| [Blossom Charm](blossom_charm/) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) |
 
 [Download all thirty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -103,10 +98,10 @@ Raise the walls in [Bamboo Slats](bamboo_slats/) and cover them with [Roof Tiles
 
 ## Items
 
-[Tea Leaves](tea_leaves/) are a stackable material. A [Steamed Bun](steamed_bun/) restores six hunger points. [Jade Tea](jade_tea/) restores two and can be drunk on a full stomach. The [Kitchen Cleaver](kitchen_cleaver/) is held like a tool and deals four damage. The [Blossom Charm](blossom_charm/) is a keepsake that stacks to one. All five use vanilla item components only.
+[Tea Leaves](tea_leaves/) are a stackable material. A [Steamed Bun](steamed_bun/) restores six hunger points. [Jade Tea](jade_tea/) restores two and can be drunk on a full stomach. The [Kitchen Cleaver](kitchen_cleaver/) is held like a tool and deals four damage. The [Blossom Charm](blossom_charm/) is a keepsake that stacks to one. All five use vanilla item components only. Each keeps a 16 by 16 inventory icon and is held as a 3D model through an attachable with one hand pose per camera perspective.
 
 ## Source and checks
 
 Run `npm ci` at the repository root. Run `npm run build` and `npm test` here with Node 24. The build replaces generated projects, exports and previews. Save manual edits separately. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 
-The tests compare every export with its archive and check UV islands, emission, item icons and item components. They sample each clip at 20 fps for ground contact, visible bounds and parts that sink into each other. Live gameplay, material brightness, block rotation and collision behavior remain unverified.
+The tests compare every export with its archive and check UV islands, emission, item icons, item components and the held-item attachables. They sample each clip at 20 fps for ground contact, visible bounds and parts that sink into each other. Live gameplay, material brightness, block rotation, collision behavior and the in-game hand placement of the items remain unverified.

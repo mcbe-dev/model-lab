@@ -258,12 +258,57 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
+// Each camera perspective gets its own grip offset; equal values stay plain numbers.
+const perspective = (first, third) => first.map((v, i) => v === third[i] ? v : 'c.is_first_person ? ' + v + ' : ' + third[i])
+const binding = 'q.item_slot_to_bone_name(c.item_slot)'
+function heldFiles({id, hold}, bones, width, height, files) {
+ const {low, high} = bounds(vertices(bones))
+ const reach = Math.max(...[0, 2].flatMap(i => [-low[i], high[i]]))
+ files['RP/models/entity/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
+  description: {
+   identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height,
+   visible_bounds_width: Math.ceil(reach / 8) + 1, visible_bounds_height: Math.ceil((high[1] - low[1]) / 16) + 1,
+   visible_bounds_offset: [0, +((high[1] + low[1]) / 32).toFixed(2), 0]
+  },
+  bones: bones.map(bone => bone.name === 'grip_root' ? {name: bone.name, pivot: bone.pivot, binding} : bone)
+ }]}
+ const hand = 'animation.modelling.' + id + '.hold'
+ files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: {[hand]: {loop: true, bones: {grip_root: {
+  position: perspective(hold.first.position, hold.third.position),
+  rotation: perspective(hold.first.rotation, hold.third.rotation)
+ }}}}}
+ files['RP/attachables/' + id + '.json'] = {format_version: '1.10.0', 'minecraft:attachable': {description: {
+  identifier: 'modelling:' + id,
+  materials: {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'},
+  textures: {default: 'textures/entity/' + id, enchanted: 'textures/misc/enchanted_item_glint'},
+  geometry: {default: 'geometry.modelling.' + id},
+  render_controllers: ['controller.render.item_default'],
+  animations: {hold: hand},
+  scripts: {animate: ['hold']}
+ }}}
+}
 for (const item of items) {
- const files = {}
+ const {id, title, bones} = item, files = {}
+ separateFaces(id, bones, {block: false})
+ const image = paint(item), {width, height} = image, png = PNG.sync.write(image)
+ const tree = editorTree(item)
+ tree.outliner[0].bedrock_binding = binding
+ for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
+ heldFiles(item, bones, width, height, files)
+ files['RP/textures/entity/' + id + '.png'] = png
  itemFiles(item, files)
- write(item.id + '/previews/' + item.id + '-icon.png', PNG.sync.write(itemIcon(item, 16)))
+ const {visible_bounds_width, visible_bounds_height, visible_bounds_offset} = files['RP/models/entity/' + id + '.geo.json']['minecraft:geometry'][0].description
+ write(id + '/' + id + '.bbmodel', encode({
+  meta: {format_version: '4.10', model_format: 'bedrock', box_uv: true},
+  name: id, model_identifier: 'modelling.' + id,
+  visible_box: [visible_bounds_width, visible_bounds_height, visible_bounds_offset[1]],
+  resolution: {width, height}, ...tree,
+  textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
+  animations: []
+ }))
+ write(id + '/previews/' + id + '-icon.png', PNG.sync.write(itemIcon(item, 16)))
  Object.assign(combined, files)
- bundle(item.id, item.title, files, [item])
- console.log(item.id, '16x16 item')
+ bundle(id, title, files, [item])
+ console.log(id, width + 'x' + height, tree.elements.length, 'cubes held item')
 }
 bundle(collection, collectionTitle, combined, [...products, ...items])

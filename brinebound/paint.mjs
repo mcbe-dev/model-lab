@@ -10,7 +10,10 @@ export const colors={
  oak:'291e2c 422535 673937 96533c be7342 eb9e5c',
  cloth:'181929 252638 393543 514756 796369 a88879',
  pearl:'8a5051 b37952 d7a871 f4d69c fff1c6 fffff3',
- pink:'8a2053 bd2664 ee3972 ff5d8e ff94a2 ffcbaf'
+ pink:'8a2053 bd2664 ee3972 ff5d8e ff94a2 ffcbaf',
+ fur:'2e1a1f 4a2a26 6b402f 8e5a3b b07a4c d4a066',
+ foam:'34445a 4f6479 74899b 9fb2bf cbd9de eef5f2',
+ shine:'d8e4e6 eef4f2 ffffff ffffff ffffff ffffff'
 }
 for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))
 export function paint(p){

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bilge Rat BP",
+    "description": "Brinebound • Bilge Rat",
+    "uuid": "40b712c5-6f72-4029-888a-83ee714b32e7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0b7a5dba-c732-40e8-869b-072911186656",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7a9741d1-9c9b-43a8-8d0f-beee4a36eee3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

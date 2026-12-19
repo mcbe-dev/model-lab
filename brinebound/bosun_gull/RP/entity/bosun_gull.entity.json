@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bosun_gull",
+      "geometry": {
+        "default": "geometry.modelling.bosun_gull"
+      },
+      "textures": {
+        "default": "textures/entity/bosun_gull"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bosun_gull.idle",
+        "walk": "animation.modelling.bosun_gull.walk",
+        "call": "animation.modelling.bosun_gull.call",
+        "hit": "animation.modelling.bosun_gull.hit",
+        "death": "animation.modelling.bosun_gull.death",
+        "state": "controller.animation.modelling.bosun_gull"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bosun_gull"
+      ],
+      "spawn_egg": {
+        "base_color": "#dfe9ea",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

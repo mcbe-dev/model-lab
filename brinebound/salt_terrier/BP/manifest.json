@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salt Terrier BP",
+    "description": "Brinebound • Salt Terrier",
+    "uuid": "2474f943-89dd-4edf-83f7-53c6db34ca36",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1fc5f02c-60d8-4d77-8cb1-89e319fae806",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9d065d46-5ca0-4ee5-8c69-da85b0c6eb9d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

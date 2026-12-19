@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:porthole_puffer",
+      "geometry": {
+        "default": "geometry.modelling.porthole_puffer"
+      },
+      "textures": {
+        "default": "textures/entity/porthole_puffer"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.porthole_puffer.idle",
+        "walk": "animation.modelling.porthole_puffer.walk",
+        "puff": "animation.modelling.porthole_puffer.puff",
+        "hit": "animation.modelling.porthole_puffer.hit",
+        "death": "animation.modelling.porthole_puffer.death",
+        "state": "controller.animation.modelling.porthole_puffer"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.porthole_puffer"
+      ],
+      "spawn_egg": {
+        "base_color": "#ffdb37",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

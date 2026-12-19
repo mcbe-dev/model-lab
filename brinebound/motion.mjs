@@ -22,9 +22,14 @@ export function animate(p){
   const carriage=p.wheel?0:1
   key('body',t=>[0,carriage*(p.ground?(moving?.7:.2)*Math.abs(wave(t)):(moving?1.6:1)*wave(t)),0],'position')
   key('body',t=>[moving&&!p.ground?-9:1.6*wave(t),3*wave(t),wave(t)*(moving?4:1.6)].map(v=>v*carriage))
-  for(const [name,{wave:w,phase}] of Object.entries(p.joints)){
+  for(const [name,{wave:w,phase,gait}] of Object.entries(p.joints)){
    if(name==='lid'||p.wheel&&name.startsWith('wheel_'))continue
-   key(name,t=>mul(w,wave(t-phase)*(moving?(name.startsWith('boot')?4:p.wheel?.6:1.55):name.startsWith('boot')?.04:1)))
+   // Boots and stride legs swing only while walking. Gait adds a faster travel offset, such as a bird's head bob.
+   const leg=name.startsWith('boot')||name.startsWith('stride'),rate=moving&&gait?.rate||1
+   key(name,t=>mul(w,wave(rate*t-phase)*(moving?(leg?4:p.wheel?.6:1.55):leg?.04:1)))
+   if(moving&&gait)key(name,t=>mul(gait.position,wave(gait.rate*t-phase)),'position')
+   // Eyes close for three frames once per idle loop.
+   if(!moving&&name.startsWith('blink'))key(name,t=>[1,{31:.45,32:.1,33:.45}[Math.round(t*52)]??1,1],'scale')
   }
   if(p.wheel&&moving){
    // Each turn rolls the rim 2πr, about 1.37 blocks for a 3.5 px wheel. Two turns per one-second cycle
@@ -35,7 +40,8 @@ export function animate(p){
  const act=add(p.action,32)
  const drive=t=>ease((t-.16)/.29)-ease((t-.68)/.32)
  const strike=t=>p.action==='bite'?ease(t/.34)-1.35*ease((t-.34)/.1)+.35*ease((t-.59)/.41):drive(t)
- act('body',t=>[p.action==='bite'?-6*strike(t):4*wave(t),-8*wave(t),0])
+ act('body',t=>[p.action==='bite'?-6*strike(t):4*wave(t),-8*wave(t),p.action==='shake'?16*Math.sin(10*Math.PI*t)*drive(t):0])
+ if(p.action==='puff')act('body',t=>{const s=+(1+.3*drive(t)).toFixed(3);return [s,s,s]},'scale')
  act('body',t=>[0,p.ground?0:(p.action==='jet'?4:1.4)*drive(t),p.action==='bite'?-4*drive(t):0],'position')
  for(const [name,{accent,phase}] of Object.entries(p.joints)){
   if(name.startsWith('pin')){
@@ -196,3 +202,96 @@ export const deaths={
   k('jaw',t=>[-30*Math.sin(Math.PI*ramp(t,0,.3))-10*ramp(t,.6,.95),0,0])
  }]
 }
+const legs=(p,f)=>Object.keys(p.joints).filter(n=>n.startsWith('stride')).forEach(n=>f(n,joint(p,n).pivot))
+const side=n=>n.endsWith('l')||/l\d$/.test(n)?-1:1
+Object.assign(deaths,{
+ salt_terrier:[2.2,'The death clip gives one last shake, folds the legs and lays the terrier down on its belly with the chin and hat sunk onto its paws.',(k,p)=>{
+  k('body',t=>[0,-4.5*land(t,.25,.7),0],'position')
+  k('body',t=>[3*shudder(t)+3*ramp(t,.3,.8),5*shudder(t,.25,4),10*Math.sin(6*Math.PI*ramp(t,0,.3))*fade(t,.15,.3)+5*ramp(t,.35,.8)])
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?70:-70)*land(t,.2,.65),0,0]))
+  k('head',t=>[8*Math.sin(Math.PI*ramp(t,0,.3))-16*ramp(t,.4,.9),12*ramp(t,.4,.9),0])
+  for(const s of [-1,1])k('ear_'+(s<0?'l':'r'),t=>[-15*ramp(t,.4,.85),0,-s*12*shudder(t,.3,5)])
+  k('hat',t=>[-14*ramp(t,.45,.9),0,8*ramp(t,.5,.95)])
+  k('tail',t=>[25*ramp(t,.35,.8),20*shudder(t,.3,4),0])
+ },.7],
+ bosun_gull:[2.2,'The death clip ruffles the wings, folds the legs and settles the gull onto its breast with the head laid to one side.',(k,p)=>{
+  k('body',t=>[0,-5.5*land(t,.25,.7),0],'position')
+  k('body',t=>[-6*ramp(t,.25,.7)+4*shudder(t),6*shudder(t,.2,4),5*ramp(t,.4,.9)])
+  legs(p,n=>k(n,t=>[-80*land(t,.2,.6),0,0]))
+  for(const s of [-1,1])k('wing_'+(s<0?'l':'r'),t=>[0,0,s*(34*Math.sin(Math.PI*ramp(t,0,.35))+8*ramp(t,.5,.9))])
+  k('neck',t=>[-30*ramp(t,.35,.85),35*ramp(t,.4,.9),-10*ramp(t,.45,.9)])
+  k('jaw',t=>[-12*ramp(t,.5,.9),0,0])
+  k('tail',t=>[8*ramp(t,.4,.8),0,0])
+ },.7],
+ keg_hermit:[2,'The death clip rocks the keg, lets the crab slump halfway out with its claws on the seabed and droops the eyestalks.',(k,p)=>{
+  k('body',t=>[0,0,0],'position')
+  k('body',t=>[0,0,6*Math.sin(4*Math.PI*ramp(t,0,.5))*fade(t,.2,.6)])
+  k('crab',t=>[0,-1*land(t,.3,.7),-1.5*land(t,.3,.7)],'position')
+  k('crab',t=>[-8*ramp(t,.3,.75),0,0])
+  for(const s of [-1,1])k('stalk_'+(s<0?'l':'r'),t=>[-35*ramp(t,.35,.85),0,-s*25*ramp(t,.4,.9)])
+  k('claw_r',t=>[18*Math.sin(Math.PI*ramp(t,0,.3))-12*ramp(t,.35,.8),0,0])
+  k('claw_l',t=>[-10*ramp(t,.35,.8),0,0])
+  legs(p,n=>k(n,t=>[0,0,side(n)*15*land(t,.3,.75)]))
+ },.6],
+ anchor_seahorse:[2.4,'The death clip loosens the tail, lets the anchor drop to the seabed and lays the seahorse down on its side beside it.',(k,p)=>{
+  k('body',t=>[0,-8*land(t,.25,.8),0],'position')
+  k('body',t=>[6*shudder(t),0,80*land(t,.3,.8)])
+  k('head',t=>[-10*ramp(t,.4,.9),0,0])
+  ;[10,15,25].forEach((d,i)=>k('tail'+i,t=>[-d*ramp(t,.2+i*.05,.6+i*.05),0,0]))
+  k('anchor',t=>[0,0,-70*land(t,.2,.7)])
+  k('fin',t=>[0,30*shudder(t,.4,4),0])
+ },.8],
+ compass_starfish:[2,'The death clip spins the needle down to a stop, curls the arm tips up in a last twitch and lets them settle flat.',(k,p)=>{
+  k('needle',t=>[0,250*ramp(t,0,.7),0])
+  k('body',t=>[0,.8*Math.sin(Math.PI*ramp(t,0,.3)),0],'position')
+  k('body',t=>[2*shudder(t),0,0])
+  legs(p,(n,pivot)=>{const i=+n.slice(6);k(n,t=>lift(pivot,30*Math.sin(Math.PI*ramp(t,.05+i*.04,.6+i*.04))))})
+ },.6],
+ porthole_puffer:[2.2,'The death clip lets the swollen body sag, rolls the puffer belly up and sinks it onto the seabed with the spines laid flat.',(k,p)=>{
+  k('body',t=>{const s=+(1+.25*Math.sin(Math.PI*ramp(t,0,.35))).toFixed(3);return [s,s,s]},'scale')
+  k('body',t=>[0,1.5*Math.sin(Math.PI*ramp(t,0,.35))-10*land(t,.35,.85),0],'position')
+  k('body',t=>[8*shudder(t,.35,5),20*ramp(t,.3,.9),170*land(t,.35,.85)])
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4
+   k('pin'+i,t=>mul([Math.sin(a),Math.cos(a),0],2.5*Math.sin(Math.PI*ramp(t,0,.35))-1.5*ramp(t,.4,.8)),'position')
+  }
+  k('tail',t=>[0,25*shudder(t,.5,3),0])
+  for(const s of [-1,1])k('fin_'+(s<0?'l':'r'),t=>[0,0,-s*30*ramp(t,.4,.85)])
+ },.85],
+ sextant_otter:[2.4,'The death clip sits the otter down, tips it onto its back like a floating otter and lays the sextant on its chest with the paws in the air.',(k,p)=>{
+  const fall=t=>land(t,.35,.8,.95)
+  k('body',t=>[85*fall(t),4*shudder(t,.3,3),0])
+  k('body',t=>[0,-2*ramp(t,.1,.35),0],'position')
+  legs(p,n=>k(n,t=>[-20*ramp(t,.1,.35)*fade(t,.4,.6)+40*ramp(t,.5,.95),0,0]))
+  for(const s of [-1,1])k('arm_'+(s<0?'l':'r'),t=>[60*ramp(t,.4,.9),0,-s*10*ramp(t,.5,.9)])
+  k('sextant',t=>[-40*ramp(t,.5,.9),0,0])
+  k('head',t=>[-15*ramp(t,.5,.9),0,10*ramp(t,.55,.95)])
+  k('tail',t=>[85*ramp(t,.35,.8),0,0])
+ },.8],
+ harbor_walrus:[2.4,'The death clip lets one last bellow fade, sags the head onto the dock and splays the flippers.',(k,p)=>{
+  k('head',t=>[14*Math.sin(Math.PI*ramp(t,0,.35))-8*ramp(t,.4,.85),18*ramp(t,.45,.9),-10*ramp(t,.45,.9)])
+  k('jaw',t=>[-14*Math.sin(Math.PI*ramp(t,0,.35))-6*ramp(t,.6,.9),0,0])
+  k('body',t=>[0,-1*land(t,.3,.75),0],'position')
+  k('body',t=>[2*shudder(t),0,-5*ramp(t,.4,.9)])
+  legs(p,n=>k(n,t=>[0,-side(n)*25*ramp(t,.35,.85),0]))
+  k('tail',t=>[-5*ramp(t,.4,.85),0,0])
+ },.75],
+ pearl_clam:[2,'The death clip snaps the shell shut, closes the eyes, lets the lid fall wide open and rolls the pearl out onto the seabed.',(k,p)=>{
+  k('lid',t=>[(t<.25?25*Math.sin(Math.PI*ramp(t,0,.25)):0)+105*land(t,.35,.75),0,0])
+  k('body',t=>[0,0,0],'position')
+  k('body',t=>[0,0,4*shudder(t,.35,6)])
+  for(const s of ['l','r'])k('blink_'+s,t=>[1,+(1-.9*ramp(t,.2,.35)).toFixed(3),1],'scale')
+  k('pearl',t=>[0,1.6*Math.sin(Math.PI*ramp(t,.5,.75))-4*ramp(t,.65,.9),-11*ramp(t,.5,.9)],'position')
+  k('pearl',t=>[-360*ramp(t,.5,.9),0,0])
+ },.5],
+ bilge_rat:[2,'The death clip twitches the whiskers, curls the rat up with its nose on its paws and wraps the tail around the bottle.',(k,p)=>{
+  k('body',t=>[0,-2*land(t,.25,.7),0],'position')
+  k('body',t=>[3*shudder(t),6*shudder(t,.25,4),0])
+  legs(p,(n,[,,z])=>k(n,t=>[(z<0?60:-60)*land(t,.2,.65),0,0]))
+  k('head',t=>[-18*ramp(t,.3,.8),20*ramp(t,.35,.85),0])
+  for(const s of [-1,1])k('ear_'+(s<0?'l':'r'),t=>[-20*ramp(t,.4,.85),0,s*15*ramp(t,.4,.85)])
+  k('tail0',t=>[0,40*ramp(t,.3,.8),0])
+  k('tail1',t=>[0,50*ramp(t,.35,.85),0])
+  k('bottle',t=>[0,0,-12*land(t,.4,.85)])
+ },.7]
+})

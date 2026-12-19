@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pearl Clam BP",
+    "description": "Brinebound • Pearl Clam",
+    "uuid": "f9ef9655-3b53-420c-8119-69cd507a261e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e0cdddc1-1bce-4410-8b43-4f246c761619",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6a1cddda-e380-4312-882b-233ce26ecf23",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

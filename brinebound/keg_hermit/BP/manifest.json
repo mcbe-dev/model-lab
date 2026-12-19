@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Keg Hermit BP",
+    "description": "Brinebound • Keg Hermit",
+    "uuid": "ee013938-461b-43a8-8adc-29210976658f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a3b62c9f-d7b5-402b-8f8f-b64c10fba83b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bd7ada7c-a505-40a1-88d4-6def7a85f624",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

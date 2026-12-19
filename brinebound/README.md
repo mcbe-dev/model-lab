@@ -14,6 +14,16 @@
 | [Bellwing Ray](bellwing_ray/) | ![Bellwing Ray](bellwing_ray/previews/bellwing_ray-3d.png) | ![Bellwing Ray full animation](bellwing_ray/previews/bellwing_ray-all.gif) |
 | [Keel Turtle](keel_turtle/) | ![Keel Turtle](keel_turtle/previews/keel_turtle-3d.png) | ![Keel Turtle full animation](keel_turtle/previews/keel_turtle-all.gif) |
 | [Cannon Eel](cannon_eel/) | ![Cannon Eel](cannon_eel/previews/cannon_eel-3d.png) | ![Cannon Eel full animation](cannon_eel/previews/cannon_eel-all.gif) |
+| [Salt Terrier](salt_terrier/) | ![Salt Terrier](salt_terrier/previews/salt_terrier-3d.png) | ![Salt Terrier full animation](salt_terrier/previews/salt_terrier-all.gif) |
+| [Bosun Gull](bosun_gull/) | ![Bosun Gull](bosun_gull/previews/bosun_gull-3d.png) | ![Bosun Gull full animation](bosun_gull/previews/bosun_gull-all.gif) |
+| [Keg Hermit](keg_hermit/) | ![Keg Hermit](keg_hermit/previews/keg_hermit-3d.png) | ![Keg Hermit full animation](keg_hermit/previews/keg_hermit-all.gif) |
+| [Anchor Seahorse](anchor_seahorse/) | ![Anchor Seahorse](anchor_seahorse/previews/anchor_seahorse-3d.png) | ![Anchor Seahorse full animation](anchor_seahorse/previews/anchor_seahorse-all.gif) |
+| [Compass Starfish](compass_starfish/) | ![Compass Starfish](compass_starfish/previews/compass_starfish-3d.png) | ![Compass Starfish full animation](compass_starfish/previews/compass_starfish-all.gif) |
+| [Porthole Puffer](porthole_puffer/) | ![Porthole Puffer](porthole_puffer/previews/porthole_puffer-3d.png) | ![Porthole Puffer full animation](porthole_puffer/previews/porthole_puffer-all.gif) |
+| [Sextant Otter](sextant_otter/) | ![Sextant Otter](sextant_otter/previews/sextant_otter-3d.png) | ![Sextant Otter full animation](sextant_otter/previews/sextant_otter-all.gif) |
+| [Harbor Walrus](harbor_walrus/) | ![Harbor Walrus](harbor_walrus/previews/harbor_walrus-3d.png) | ![Harbor Walrus full animation](harbor_walrus/previews/harbor_walrus-all.gif) |
+| [Pearl Clam](pearl_clam/) | ![Pearl Clam](pearl_clam/previews/pearl_clam-3d.png) | ![Pearl Clam full animation](pearl_clam/previews/pearl_clam-all.gif) |
+| [Bilge Rat](bilge_rat/) | ![Bilge Rat](bilge_rat/previews/bilge_rat-3d.png) | ![Bilge Rat full animation](bilge_rat/previews/bilge_rat-all.gif) |
 | [Verdigris Plating](verdigris_plating/) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) |
 | [Wreck Planks](wreck_planks/) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) |
 | [Coral Ledge](coral_ledge/) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) |
@@ -27,13 +37,15 @@
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds ten creatures, five building blocks and five modeled items.
+The collection holds twenty creatures, five building blocks and five modeled items.
 
 ## The last lock
 
 The salvage crew has found the gate to a drowned port. The lamplighter signals the keymaster while a little squid carries the reply. A crab guards the toll, an old turtle shelters under a dinghy hull and a moray keeps watch from a sunken cannon. A manta ray rings the hour with the bell on its tail, and the lights beyond the gate could be jellyfish, mines or the teeth of an anglerfish.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all ten creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
+A second crew keeps the dock running. A terrier in a sou'wester stands watch, a gull bosun calls the shifts and an otter takes sightings with a brass sextant. A rat hauls messages in a corked bottle, a hermit crab lives in a rum keg and an old walrus guards the slipway with brass-capped tusks. A giant clam keeps the best pearl, a starfish carries the compass, a seahorse tows a spare anchor and a pufferfish keeps watch through a porthole monocle.
+
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all twenty creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -50,10 +62,20 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:bellwing_ray ~ ~ ~
 /summon modelling:keel_turtle ~ ~ ~
 /summon modelling:cannon_eel ~ ~ ~
+/summon modelling:salt_terrier ~ ~ ~
+/summon modelling:bosun_gull ~ ~ ~
+/summon modelling:keg_hermit ~ ~ ~
+/summon modelling:anchor_seahorse ~ ~ ~
+/summon modelling:compass_starfish ~ ~ ~
+/summon modelling:porthole_puffer ~ ~ ~
+/summon modelling:sextant_otter ~ ~ ~
+/summon modelling:harbor_walrus ~ ~ ~
+/summon modelling:pearl_clam ~ ~ ~
+/summon modelling:bilge_rat ~ ~ ~
 /event entity @e[type=modelling:keel_turtle,c=1] modelling:death
 ```
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The `modelling:death` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards and the others slump where they stand. The bite, lunge, bell, mine and treasure animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The `modelling:death` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl and sniff animations are visual only.
 
 ## Building the port
 

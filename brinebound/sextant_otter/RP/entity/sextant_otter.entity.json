@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sextant_otter",
+      "geometry": {
+        "default": "geometry.modelling.sextant_otter"
+      },
+      "textures": {
+        "default": "textures/entity/sextant_otter"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sextant_otter.idle",
+        "walk": "animation.modelling.sextant_otter.walk",
+        "sight": "animation.modelling.sextant_otter.sight",
+        "hit": "animation.modelling.sextant_otter.hit",
+        "death": "animation.modelling.sextant_otter.death",
+        "state": "controller.animation.modelling.sextant_otter"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sextant_otter"
+      ],
+      "spawn_egg": {
+        "base_color": "#8e5a3b",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

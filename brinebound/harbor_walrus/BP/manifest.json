@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harbor Walrus BP",
+    "description": "Brinebound • Harbor Walrus",
+    "uuid": "84066a39-f93b-4e9f-835d-859aced082ff",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5291add6-7e7d-4c43-8eb0-82e906d4789c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a6857fac-310e-4c8d-821c-2f8da9c88227",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

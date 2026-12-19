@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harbor Walrus RP",
+    "description": "Brinebound • Harbor Walrus",
+    "uuid": "a6857fac-310e-4c8d-821c-2f8da9c88227",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "fb6cb146-96de-4aee-8f24-f7e1e0f8d13b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

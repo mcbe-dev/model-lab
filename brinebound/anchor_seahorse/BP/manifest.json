@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Seahorse BP",
+    "description": "Brinebound • Anchor Seahorse",
+    "uuid": "e1b4c6f8-96c7-46a6-80b8-3c2a61d8989f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b05912f9-b8fa-4692-8bbe-2797a04668c6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "97b5ad06-ed6a-453a-8e04-a89b29bfd56b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:compass_starfish",
+      "geometry": {
+        "default": "geometry.modelling.compass_starfish"
+      },
+      "textures": {
+        "default": "textures/entity/compass_starfish"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.compass_starfish.idle",
+        "walk": "animation.modelling.compass_starfish.walk",
+        "point": "animation.modelling.compass_starfish.point",
+        "hit": "animation.modelling.compass_starfish.hit",
+        "death": "animation.modelling.compass_starfish.death",
+        "state": "controller.animation.modelling.compass_starfish"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.compass_starfish"
+      ],
+      "spawn_egg": {
+        "base_color": "#d83356",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

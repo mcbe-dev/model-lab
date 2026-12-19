@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:salt_terrier",
+      "geometry": {
+        "default": "geometry.modelling.salt_terrier"
+      },
+      "textures": {
+        "default": "textures/entity/salt_terrier"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.salt_terrier.idle",
+        "walk": "animation.modelling.salt_terrier.walk",
+        "shake": "animation.modelling.salt_terrier.shake",
+        "hit": "animation.modelling.salt_terrier.hit",
+        "death": "animation.modelling.salt_terrier.death",
+        "state": "controller.animation.modelling.salt_terrier"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.salt_terrier"
+      ],
+      "spawn_egg": {
+        "base_color": "#e3b26a",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

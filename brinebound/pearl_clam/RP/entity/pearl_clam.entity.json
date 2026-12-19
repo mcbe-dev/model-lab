@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pearl_clam",
+      "geometry": {
+        "default": "geometry.modelling.pearl_clam"
+      },
+      "textures": {
+        "default": "textures/entity/pearl_clam"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pearl_clam.idle",
+        "walk": "animation.modelling.pearl_clam.walk",
+        "reveal": "animation.modelling.pearl_clam.reveal",
+        "hit": "animation.modelling.pearl_clam.hit",
+        "death": "animation.modelling.pearl_clam.death",
+        "state": "controller.animation.modelling.pearl_clam"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pearl_clam"
+      ],
+      "spawn_egg": {
+        "base_color": "#509b7d",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

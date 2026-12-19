@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:anchor_seahorse",
+      "geometry": {
+        "default": "geometry.modelling.anchor_seahorse"
+      },
+      "textures": {
+        "default": "textures/entity/anchor_seahorse"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.anchor_seahorse.idle",
+        "walk": "animation.modelling.anchor_seahorse.walk",
+        "swing": "animation.modelling.anchor_seahorse.swing",
+        "hit": "animation.modelling.anchor_seahorse.hit",
+        "death": "animation.modelling.anchor_seahorse.death",
+        "state": "controller.animation.modelling.anchor_seahorse"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.anchor_seahorse"
+      ],
+      "spawn_egg": {
+        "base_color": "#e9ad25",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

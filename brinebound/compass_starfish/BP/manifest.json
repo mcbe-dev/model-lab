@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Compass Starfish BP",
+    "description": "Brinebound • Compass Starfish",
+    "uuid": "0e9fda60-0b7e-4766-8db8-34dbc7fcd3b5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fe2c5043-16fb-4720-879a-818e131c441b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "debd4c2f-bc4a-4fc4-8e0d-6770ea8e9e57",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

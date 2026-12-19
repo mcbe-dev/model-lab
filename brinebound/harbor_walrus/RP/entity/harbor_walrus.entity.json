@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:harbor_walrus",
+      "geometry": {
+        "default": "geometry.modelling.harbor_walrus"
+      },
+      "textures": {
+        "default": "textures/entity/harbor_walrus"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.harbor_walrus.idle",
+        "walk": "animation.modelling.harbor_walrus.walk",
+        "bellow": "animation.modelling.harbor_walrus.bellow",
+        "hit": "animation.modelling.harbor_walrus.hit",
+        "death": "animation.modelling.harbor_walrus.death",
+        "state": "controller.animation.modelling.harbor_walrus"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.harbor_walrus"
+      ],
+      "spawn_egg": {
+        "base_color": "#8e5a3b",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

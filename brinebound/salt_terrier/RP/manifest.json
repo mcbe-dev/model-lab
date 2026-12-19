@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Salt Terrier RP",
+    "description": "Brinebound • Salt Terrier",
+    "uuid": "9d065d46-5ca0-4ee5-8c69-da85b0c6eb9d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ba4b2838-cfbc-4940-821a-95193a93ee5f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

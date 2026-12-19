@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Seahorse RP",
+    "description": "Brinebound • Anchor Seahorse",
+    "uuid": "97b5ad06-ed6a-453a-8e04-a89b29bfd56b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c26c1f2a-0bf3-4fa9-8826-9f338d8d84aa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

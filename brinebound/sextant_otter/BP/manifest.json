@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sextant Otter BP",
+    "description": "Brinebound • Sextant Otter",
+    "uuid": "c4e184da-91f3-4ab5-80a8-483c57a3bea6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c559b54d-903c-4270-83ee-753e4af583a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "ecb9ecc3-c961-4a6d-84c4-8ba47cbc50f3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bosun Gull BP",
+    "description": "Brinebound • Bosun Gull",
+    "uuid": "032a2a02-09a5-41d1-824e-71f3e64d6ec6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "805542d3-99ba-47ab-8f23-1e023566e220",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5c92af5d-4b5b-4c34-8721-856c5ccd6f88",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sextant Otter RP",
+    "description": "Brinebound • Sextant Otter",
+    "uuid": "ecb9ecc3-c961-4a6d-84c4-8ba47cbc50f3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "71b614da-746d-43d3-8ac4-c180674bce44",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

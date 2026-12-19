@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Porthole Puffer BP",
+    "description": "Brinebound • Porthole Puffer",
+    "uuid": "af385e8e-bbd9-4637-8c54-e51e14f81d4a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "80c85dab-53ec-40c4-8ecc-ae6a06bdb5ff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f83f7fd3-c6ae-4306-8419-b4600f655a9a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

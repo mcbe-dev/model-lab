@@ -4,7 +4,7 @@ Glowing nectar that Gloom Moths sip from Duskcap gills, sealed in a glass vial i
 
 ![Gloom Nectar three-quarter view](previews/gloom_nectar-3d.png)
 
-**7 wide × 13 high × 7 deep** · 11 cubes · 64×64 texture · [Blockbench project](gloom_nectar.bbmodel) · [Individual add-on](gloom_nectar.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**7 wide × 14 high × 7 deep** · 12 cubes · 64×64 texture · [Blockbench project](gloom_nectar.bbmodel) · [Individual add-on](gloom_nectar.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 

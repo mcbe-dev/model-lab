@@ -4,7 +4,7 @@ Three Duskcap slices roasted on an ivory pick with a basalt grip until the gills
 
 ![Duskcap Skewer three-quarter view](previews/duskcap_skewer-3d.png)
 
-**7 wide × 16 high × 7 deep** · 10 cubes · 64×64 texture · [Blockbench project](duskcap_skewer.bbmodel) · [Individual add-on](duskcap_skewer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**6 wide × 17 high × 6 deep** · 10 cubes · 64×64 texture · [Blockbench project](duskcap_skewer.bbmodel) · [Individual add-on](duskcap_skewer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 

@@ -179,7 +179,11 @@ export function addBlocks(product){
   const [b]=block('crystal_lantern','A cut star crystal held between four basalt posts under a stepped cap. Owlets roost on these lanterns along the garden paths.',13)
   b(0,0,0,12,2,12,'ledge')
   b(0,2,0,10,1,10,'ashlar')
-  b(0,3.5,0,6,8,6,'crystal')
+  // A stepped bipyramid reads as a cut gem rather than a glowing slab.
+  b(0,3,0,4,2,4,'crystal')
+  b(0,5,0,6,4,6,'crystal')
+  b(0,9,0,4,2,4,'crystal')
+  b(0,11,0,2,1,2,'pink')
   for(const x of [-4,4])for(const z of [-4,4])b(x,3,z,2,9,2,'ashlar')
   b(0,12,0,12,2,12,'ledge')
   b(0,14,0,7,1,7,'ashlar')

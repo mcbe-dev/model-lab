@@ -56,7 +56,8 @@ export const models={
   box(0,0,0,1,3,1,'bone')
   box(0,3,0,1,12,2,'ivory')
   // The trailing vane is wider, as on a real flight feather.
-  for(const [y,h,left,right,paint] of [[3,2,1,2,'wing'],[5,3,2,3,'wing'],[8,3,3,4,'wing'],[11,2,2,3,'amethyst'],[13,2,1,2,'pink']]){
+  // The vane swells, narrows to a point and carries one split notch on the trailing side.
+  for(const [y,h,left,right,paint] of [[3,1,1,1,'wing'],[4,2,2,2,'wing'],[6,2,2,3,'wing'],[8,1,3,2,'wing'],[9,2,3,4,'wing'],[11,2,2,3,'amethyst'],[13,1,1,2,'pink'],[14,1,1,1,'pink']]){
    box(-0.5-left/2,y,0,left,h,1,paint)
    box(0.5+right/2,y,0,right,h,1,paint)
   }
@@ -66,15 +67,16 @@ export const models={
  duskcap_skewer(){
   // Three roasted Duskcap slices threaded on an ivory pick with a basalt grip.
   const {box,bones}=kit([0,1.5,0])
-  box(0,0,0,1,15,1,'stem')
+  box(0,0,0,1,16,1,'stem')
   box(0,0,0,2,3,2,'ashlar')
   box(0,3,0,3,1,3,'ledge')
-  for(const [y,turn] of [[4.5,15],[8,-20],[11.5,30]]){
+  // Slices shrink towards the tip and leave a little of the pick showing between them.
+  for(const [y,turn,size] of [[4,15,5],[8,-20,5],[12,30,4]]){
    box(0,y,0,3,1,3,'amethyst',[0,turn,0])
-   box(0,y+1,0,5,2,5,'cap',[0,turn,0])
+   box(0,y+1,0,size,2,size,'cap',[0,turn,0])
   }
-  box(0,15,0,1,1,1,'ivory')
-  return {bones,hold:tool,span:20,center:7,grip:'basalt grip below the first slice'}
+  box(0,16,0,1,1,1,'ivory')
+  return {bones,hold:tool,span:20,center:7.5,grip:'basalt grip below the first slice'}
  },
  gloom_nectar(){
   // A basalt cage around a glass vial of glowing nectar, stoppered in ivory.
@@ -84,9 +86,11 @@ export const models={
   box(0,5,0,6,2,6,'amethyst')
   for(const x of [-3,3])for(const z of [-3,3])box(x,1,z,1,6,1,'ashlar')
   box(0,7,0,7,1,7,'ledge')
-  box(0,8,0,3,2,3,'ashlar')
-  box(0,10,0,5,1,5,'ivory')
-  box(0,11,0,2,2,2,'bone')
+  // A stepped shoulder narrows the cage into the neck.
+  box(0,8,0,5,1,5,'ashlar')
+  box(0,9,0,3,2,3,'ashlar')
+  box(0,11,0,5,1,5,'ivory')
+  box(0,12,0,2,2,2,'bone')
   return {bones,hold:upright,span:18,center:6.5,grip:'middle of the caged vial'}
  },
  crystal_tuning_fork(){
@@ -97,9 +101,10 @@ export const models={
   box(0,3,0,3,2,3,'crystal',[0,45,0])
   box(0,7,0,4,1,3,'ashlar')
   box(0,8,0,6,2,2,'ivory')
+  // The tines thin towards their tips.
   for(const x of [-2.5,2.5]){
    box(x,10,0,1,4,2,'bone')
-   box(x,14,0,1,1,2,'ivory')
+   box(x,14,0,1,2,1,'ivory')
   }
   return {bones,hold:tool,span:20,center:7.5,grip:'crystal on the basalt grip'}
  }

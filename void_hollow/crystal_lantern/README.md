@@ -8,7 +8,7 @@ Lantern Kits refill these lanterns with fresh shards each dusk. A lit row of the
 
 [Blockbench project](crystal_lantern.bbmodel) · [Individual add-on](crystal_lantern.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-10 cubes · 1 bone · 64×64 atlas · [32×32 gallery icon](crystal_lantern.png)
+13 cubes · 1 bone · 64×64 atlas · [32×32 gallery icon](crystal_lantern.png)
 
 ## Test in Bedrock
 

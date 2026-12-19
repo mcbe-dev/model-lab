@@ -17,6 +17,7 @@ import {clearance,lift} from './spacing.mjs'
 import {paint} from './paint.mjs'
 import {repaint,blockRules,items,itemIcon,enlargeIcon} from './blocks.mjs'
 import {animate} from './motion.mjs'
+import {models} from './held.mjs'
 import {sensor,living,grounded} from './sensor-build.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='void_hollow'?'.':id
@@ -52,6 +53,28 @@ function bundle(id,title,files,entries){
  }
  write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
 }
+// Blockbench elements and groups mirror the exported X axis.
+function outline(id,bones){
+ const elements=[],outliner=[]
+ for(const bone of bones){
+  const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
+  const group={name:bone.name,origin,uuid:uuid(id+bone.name),children}
+  if(bone.parent)outliner.find(b=>b.name===bone.parent).children.push(group)
+  else outliner.push(group)
+  for(const cube of bone.cubes??[]){
+   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
+   const key=uuid(id+'cube'+elements.length)
+   children.push(key)
+   elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
+   if(cube.rotation){
+    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
+    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
+   }
+   delete cube.paint
+  }
+ }
+ return {elements,outliner}
+}
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
@@ -65,24 +88,7 @@ for(const p of products){
  if(mob)paintFx(im,fx)
  else repaint(im,p)
  const png=PNG.sync.write(im),{width,height}=im
- const elements=[],outliner=[],animations=[],files={}
- for(const bone of bones){
-  const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
-  const group={name:bone.name,origin,uuid:uuid(id+bone.name),children}
-  if(bone.parent)outliner.find(b=>b.name===bone.parent).children.push(group)
-  else outliner.push(group)
-  for(const cube of bone.cubes){
-   const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
-   const key=uuid(id+'cube'+elements.length)
-   children.push(key)
-   elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
-   if(cube.rotation){
-    const [rx,ry,rz]=cube.rotation,[cx,cy,cz]=cube.pivot
-    Object.assign(elements.at(-1),{origin:[-cx,cy,cz],rotation:[-rx,-ry,rz]})
-   }
-   delete cube.paint
-  }
- }
+ const animations=[],files={},{elements,outliner}=outline(id,bones)
  const description={identifier:geo,texture_width:width,texture_height:height}
  if(mob)Object.assign(description,{visible_bounds_width:p.boss?36:12,visible_bounds_height:p.boss?18:6,visible_bounds_offset:[0,1,0]})
  files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
@@ -167,17 +173,36 @@ for(const p of products){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-// Plain inventory items carry a 16x16 icon and vanilla components only.
+// Items keep their 16x16 inventory icon and hold a modeled prop through an attachable.
 for(const item of items){
- const {id,title}=item,ns='modelling:'+id,icon=itemIcon(item)
+ const {id,title}=item,ns='modelling:'+id,icon=itemIcon(item),geo='geometry.modelling.'+id
+ const {bones,hold}=models[id](),body=bones.filter(b=>b.cubes)
+ separateFaces(id,body,{step:clearance(id)})
+ const im=paint({bones:body}),png=PNG.sync.write(im),{width,height}=im
+ const {elements,outliner}=outline(id,bones)
  const components={'minecraft:icon':'modelling_'+id,'minecraft:display_name':{value:'item.'+ns+'.name'},'minecraft:max_stack_size':item.stack}
  if(item.hand)components['minecraft:hand_equipped']=true
  if(item.food)Object.assign(components,{'minecraft:food':item.food,'minecraft:use_animation':item.anim,'minecraft:use_modifiers':{use_duration:1.6,movement_modifier:.35}})
- const files={['BP/items/'+id+'.json']:{format_version:'1.21.90','minecraft:item':{description:{identifier:ns,menu_category:{category:item.category}},components}},['RP/textures/items/'+id+'.png']:PNG.sync.write(icon)}
+ // Bedrock evaluates each Molang channel once per frame. The branch picks the camera pose.
+ const branch=k=>[0,1,2].map(i=>'c.is_first_person ? '+hold.first[k][i]+' : '+hold.third[k][i])
+ const files={
+  ['BP/items/'+id+'.json']:{format_version:'1.21.90','minecraft:item':{description:{identifier:ns,menu_category:{category:item.category}},components}},
+  ['RP/textures/items/'+id+'.png']:PNG.sync.write(icon),
+  ['RP/textures/entity/'+id+'.png']:png,
+  ['RP/models/entity/'+id+'.geo.json']:{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:width,texture_height:height,visible_bounds_width:2,visible_bounds_height:2,visible_bounds_offset:[0,.5,0]},bones}]},
+  ['RP/animations/'+id+'.animation.json']:{format_version:'1.10.0',animations:{['animation.modelling.'+id+'.hold']:{loop:true,bones:{grip_root:{position:{'0.0':branch(0)},rotation:{'0.0':branch(1)}}}}}},
+  ['RP/attachables/'+id+'.json']:{format_version:'1.10.0','minecraft:attachable':{description:{
+   identifier:ns,materials:{default:'entity_alphatest',enchanted:'entity_alphatest_glint'},
+   textures:{default:'textures/entity/'+id,enchanted:'textures/misc/enchanted_item_glint'},
+   geometry:{default:geo},render_controllers:['controller.render.item_default'],
+   animations:{hold:'animation.modelling.'+id+'.hold'},scripts:{animate:['hold']}
+  }}}
+ }
  write(id+'/previews/'+id+'-icon.png',PNG.sync.write(enlargeIcon(icon)))
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[2,2,.5],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:[]}))
  Object.assign(all,files)
  bundle(id,title,files,[{...item,item:true}])
- console.log(id,'item')
+ console.log(id,'item',width,height,elements.length)
 }
 // Rebuild the standalone rig first. Only the collection owns manifests and language tables.
 execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})

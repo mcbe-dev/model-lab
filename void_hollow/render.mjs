@@ -9,6 +9,8 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
+import {items} from './blocks.mjs'
+import {models} from './held.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
@@ -183,6 +185,36 @@ for(const p of products){
  save(p.dir+p.id,icon)
  const big=enlarge(icon,12)
  save(p.out+'icon',big)
+}
+// Held items: a three-quarter render, six views, the texture and both hold poses.
+// The hold previews apply only the attachable's grip rotation, before the arm transform.
+for(const {id} of items){
+ if(!wanted('stills',id)||reelsOnly||process.env.HOLLOW_RIG&&!process.env.HOLLOW_RIG.split(',').includes(id))continue
+ const dir=id+'/',out=dir+'previews/'+id+'-',{span,center}=models[id]()
+ const bones=read(dir+'RP/models/entity/'+id+'.geo.json')['minecraft:geometry'][0].bones.map(b=>({cubes:[],...b}))
+ const p={id,bones,tex:png(dir+'RP/textures/entity/'+id+'.png'),clips:{},span,center}
+ for(const [label,a,e] of views)save(out+label,render(p,480,a,e))
+ save(out+'3d',render(p,720,.46,.26))
+ // Enlarge only the used corner of the 64×64 sheet, rounded up to whole 8-texel tiles.
+ let used=[8,8]
+ for(let y=0;y<p.tex.height;y++)for(let x=0;x<p.tex.width;x++)if(p.tex.data[4*(y*p.tex.width+x)+3])used=[Math.max(used[0],8*Math.ceil((x+1)/8)),Math.max(used[1],8*Math.ceil((y+1)/8))]
+ const crop=new PNG({width:used[0],height:used[1]})
+ PNG.bitblt(p.tex,crop,0,0,used[0],used[1],0,0)
+ save(out+'texture',enlarge(crop,Math.floor(768/Math.max(...used))))
+ const hold=read(dir+'RP/animations/'+id+'.animation.json').animations['animation.modelling.'+id+'.hold'].bones.grip_root
+ const grip=bones.find(b=>b.name==='grip_root').pivot,still={position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}
+ for(const first of [true,false]){
+  const rotation=Object.values(hold.rotation)[0].map(v=>Number(v.split('?')[1].split(':')[first?0:1]))
+  const reelPose={grip_root:{...still,rotation},body:still}
+  // Turn the prop's middle about the grip as place() does, then frame that point.
+  const [a,b,c]=radians(rotation)
+  let [x,y,z]=[0,center-grip[1],0]
+  ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
+  ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
+  ;[x,y]=[x*cos(c)-y*sin(c),x*sin(c)+y*cos(c)]
+  // First person looks past the grip from behind the player. Third person looks from the side to show the forward tilt.
+  save(out+'hold-'+(first?'first':'third'),render({...p,reelPose,center:grip[1]},480,first?PI+.42:1.15,first?.32:.22,'',0,'held',1,[-x,-y,-z]))
+ }
 }
 fs.mkdirSync('previews',{recursive:true})
 function animateGif(file,count,get){

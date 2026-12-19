@@ -39,24 +39,21 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 | [Duskmoss Soil](duskmoss_soil/) | ![Duskmoss Soil](duskmoss_soil/previews/duskmoss_soil-3d.png) | ![Duskmoss Soil](duskmoss_soil/previews/duskmoss_soil-3d.png) |
 | [Crystal Lantern](crystal_lantern/) | ![Crystal Lantern](crystal_lantern/previews/crystal_lantern-3d.png) | ![Crystal Lantern](crystal_lantern/previews/crystal_lantern-3d.png) |
 | [Basalt Planter](basalt_planter/) | ![Basalt Planter](basalt_planter/previews/basalt_planter-3d.png) | ![Basalt Planter](basalt_planter/previews/basalt_planter-3d.png) |
+| [Star Shard](star_shard/) | ![Star Shard](star_shard/previews/star_shard-3d.png) | ![Star Shard](star_shard/previews/star_shard-3d.png) |
+| [Owlet Feather](owlet_feather/) | ![Owlet Feather](owlet_feather/previews/owlet_feather-3d.png) | ![Owlet Feather](owlet_feather/previews/owlet_feather-3d.png) |
+| [Duskcap Skewer](duskcap_skewer/) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-3d.png) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-3d.png) |
+| [Gloom Nectar](gloom_nectar/) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-3d.png) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-3d.png) |
+| [Crystal Tuning Fork](crystal_tuning_fork/) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-3d.png) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-3d.png) |
 
-Open a name for its story, editable model, individual clips and test commands. Blocks show the same still in both columns. The island and its lighting belong to the concept scene.
+Open a name for its story, editable model, individual clips and test commands. Blocks and items show the same still in both columns. The island and its lighting belong to the concept scene.
 
 ## Building the Hollow
 
 Hollow Basalt Bricks, Starvein Basalt and Duskmoss Soil are full building blocks whose faces tile seamlessly. Crystal Lantern and Basalt Planter dress paths and terraces. All five use the same basalt, violet crystal and ivory ramps as the creatures.
 
-## Items
+## Held items
 
-Inventory items carry 16×16 icons and vanilla components only. Static icons fill both columns.
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-| [Star Shard](star_shard/) | ![Star Shard](star_shard/previews/star_shard-icon.png) | ![Star Shard](star_shard/previews/star_shard-icon.png) |
-| [Owlet Feather](owlet_feather/) | ![Owlet Feather](owlet_feather/previews/owlet_feather-icon.png) | ![Owlet Feather](owlet_feather/previews/owlet_feather-icon.png) |
-| [Duskcap Skewer](duskcap_skewer/) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-icon.png) | ![Duskcap Skewer](duskcap_skewer/previews/duskcap_skewer-icon.png) |
-| [Gloom Nectar](gloom_nectar/) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-icon.png) | ![Gloom Nectar](gloom_nectar/previews/gloom_nectar-icon.png) |
-| [Crystal Tuning Fork](crystal_tuning_fork/) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-icon.png) | ![Crystal Tuning Fork](crystal_tuning_fork/previews/crystal_tuning_fork-icon.png) |
+The five items keep 16×16 inventory icons and vanilla components. In the hand each one shows a modeled prop through an attachable: Star Shard, Owlet Feather, Duskcap Skewer, Gloom Nectar and Crystal Tuning Fork.
 
 ## Set up a test world
 
@@ -97,7 +94,7 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 
 Use an open area with at least 16 blocks of overhead clearance. The dragon spans about 14 blocks across its wings. The engine measures about 7.4 blocks across its outer teeth. Use the individual pages for both attack commands and the full timed death event.
 
-The story describes the garden. The add-on provides summonable animation studies and placeable blocks. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
+The story describes the garden. The add-on provides summonable animation studies, placeable blocks and held items. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.
 
 ## Rebuild and verification
 

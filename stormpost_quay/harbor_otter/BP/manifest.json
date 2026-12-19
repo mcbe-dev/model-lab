@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Harbor Otter BP",
+    "description": "Stormpost Quay • Harbor Otter",
+    "uuid": "e56062a5-bee3-4a34-8272-3979e0cbc178",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c94af8cf-0e45-4c20-81d9-3307abe5e001",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "df26fed7-a675-4a89-8a13-51d2c73e32dc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

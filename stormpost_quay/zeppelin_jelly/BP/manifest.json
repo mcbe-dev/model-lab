@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Zeppelin Jelly BP",
+    "description": "Stormpost Quay • Zeppelin Jelly",
+    "uuid": "f298a08b-d6de-4cb0-8f03-c35117020c0f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "31c8c6c5-167d-4954-82dc-e446342fc6d7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9d86e8ba-20ae-4b31-8045-de62ca97807a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

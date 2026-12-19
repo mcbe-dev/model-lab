@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cloud Samoyed BP",
+    "description": "Stormpost Quay • Cloud Samoyed",
+    "uuid": "0a5a2914-2426-49f8-8eb7-18bd639e638e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c948a655-d4a0-4c00-8674-ffb55c138dfe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1daa4784-2ad2-47c1-8b2b-c5abd75ae2f3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

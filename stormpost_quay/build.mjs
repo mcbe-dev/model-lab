@@ -101,7 +101,11 @@ const eggs = {
  dirigible_whale: ['#b82e2e', '#ece0cb'], courier_stork: ['#ece0cb', '#29596f'], thunder_ram: ['#cecde0', '#fcc01c'],
  copilot_corgi: ['#e48a34', '#ece0cb'], postbox_strider: ['#b82e2e', '#1f475e'], parcel_mouse: ['#dad3d1', '#ee9ca3'],
  letter_wren: ['#5c3927', '#c93a35'], tempest_ray: ['#29596f', '#eeb02e'],
- balloon_octopus: ['#c93a35', '#ece0cb'], beacon_tortoise: ['#34697f', '#ffdc44'], dynamo_beetle: ['#b82e2e', '#352b3f']
+ balloon_octopus: ['#c93a35', '#ece0cb'], beacon_tortoise: ['#34697f', '#ffdc44'], dynamo_beetle: ['#b82e2e', '#352b3f'],
+ mailbag_basset: ['#e48a34', '#b82e2e'], cloud_samoyed: ['#eae5e0', '#c93a35'], homing_pigeon: ['#6e7789', '#467d36'],
+ stamp_frog: ['#67983a', '#ece0cb'], anchor_crab: ['#b82e2e', '#eeb02e'], zeppelin_jelly: ['#aa84bc', '#eeb02e'],
+ harbor_otter: ['#6d4428', '#1f475e'], tally_raccoon: ['#6e7789', '#15111b'], rotor_dragonfly: ['#1f475e', '#acd0f6'],
+ semaphore_fox: ['#e48a34', '#fcc01c']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

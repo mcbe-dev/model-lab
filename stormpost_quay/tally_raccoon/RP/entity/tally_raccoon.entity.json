@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:tally_raccoon",
+      "geometry": {
+        "default": "geometry.modelling.tally_raccoon"
+      },
+      "textures": {
+        "default": "textures/entity/tally_raccoon",
+        "dim1": "textures/entity/tally_raccoon_dim1",
+        "dim2": "textures/entity/tally_raccoon_dim2",
+        "dim3": "textures/entity/tally_raccoon_dim3",
+        "dim4": "textures/entity/tally_raccoon_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.tally_raccoon.idle",
+        "walk": "animation.modelling.tally_raccoon.walk",
+        "tally": "animation.modelling.tally_raccoon.tally",
+        "hit": "animation.modelling.tally_raccoon.hit",
+        "death": "animation.modelling.tally_raccoon.death",
+        "state": "controller.animation.modelling.tally_raccoon"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.tally_raccoon"
+      ],
+      "spawn_egg": {
+        "base_color": "#6e7789",
+        "overlay_color": "#15111b"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mailbag Basset BP",
+    "description": "Stormpost Quay • Mailbag Basset",
+    "uuid": "27bbf3fb-dd59-4790-88d3-5aadcb6863e2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8a89ef33-7d68-4d2c-8e9d-414ce120dff7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "08d71180-2702-4479-86f0-ad367d6691f5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rotor Dragonfly BP",
+    "description": "Stormpost Quay • Rotor Dragonfly",
+    "uuid": "1dd43433-de95-4696-8570-8d793558e82a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b5057559-0d41-4262-81d9-b1c0e65ddbd3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "54bdd7f8-c43f-4094-810d-1d0b54763d42",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

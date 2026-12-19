@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hull Cog RP",
+    "description": "Stormpost Quay • Hull Cog",
+    "uuid": "d155dd2a-f3ff-45a9-844d-1873cf7f017c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f14bc7c8-257b-40cb-8d8f-447fb6b0bc57",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

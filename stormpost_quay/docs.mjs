@@ -11,15 +11,17 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Stormpost Quay
 
-![Eleven couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Twenty-one couriers around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all twenty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all thirty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
 The lamps run on lightning. A ram brings it down in its fleece, and a beetle with a dynamo under its shell keeps the current steady. On foggy nights a tortoise walks the lighthouse to the edge of the landing. The corgi has a pilot's licence. Nobody has asked to see it.
+
+The ground crew came later. A basset hound hauls the second-class bags, a samoyed in a leather cap scouts the weather, and a fox with two flags on its harness waves the airships in. An otter ties them to the bollards and a crab with a brass anchor makes sure they stay. A raccoon counts the parcels at the counter, where a frog licks the stamps. A pigeon flies the regular island run, a dragonfly with a nose propeller takes the urgent telegrams, and a jellyfish full of warm air carries the night post.
 
 ## Playing in Bedrock
 
@@ -31,7 +33,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All eleven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
+All twenty-one creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
@@ -48,7 +50,7 @@ Pave the ground behind the landing with [Cloudstone Pavers](cloudstone_pavers/) 
 
 ## Items
 
-[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. Each one is held as a small 3D model through an attachable and keeps a 16 px icon in the inventory. They use vanilla item components only.
+[Hull Cogs](hull_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. Each one is held as a small 3D model through an attachable and keeps a 16 px icon in the inventory. They use vanilla item components only.
 
 ## Source and checks
 

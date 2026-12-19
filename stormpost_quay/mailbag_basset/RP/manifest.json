@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mailbag Basset RP",
+    "description": "Stormpost Quay • Mailbag Basset",
+    "uuid": "08d71180-2702-4479-86f0-ad367d6691f5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "74d70c01-8006-47c0-8382-954b39356a84",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

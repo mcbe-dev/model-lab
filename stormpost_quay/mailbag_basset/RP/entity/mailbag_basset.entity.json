@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:mailbag_basset",
+      "geometry": {
+        "default": "geometry.modelling.mailbag_basset"
+      },
+      "textures": {
+        "default": "textures/entity/mailbag_basset",
+        "dim1": "textures/entity/mailbag_basset_dim1",
+        "dim2": "textures/entity/mailbag_basset_dim2",
+        "dim3": "textures/entity/mailbag_basset_dim3",
+        "dim4": "textures/entity/mailbag_basset_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.mailbag_basset.idle",
+        "waddle": "animation.modelling.mailbag_basset.waddle",
+        "sniff": "animation.modelling.mailbag_basset.sniff",
+        "hit": "animation.modelling.mailbag_basset.hit",
+        "death": "animation.modelling.mailbag_basset.death",
+        "state": "controller.animation.modelling.mailbag_basset"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.mailbag_basset"
+      ],
+      "spawn_egg": {
+        "base_color": "#e48a34",
+        "overlay_color": "#b82e2e"
+      }
+    }
+  }
+}

@@ -29,7 +29,11 @@ export function renderScene(models) {
   ['courier_stork', -132, -10, .95, .4, 13, 6], ['thunder_ram', -84, 16, .5, .9, 25, 10],
   ['copilot_corgi', -62, -50, .62, .55, 15, 6], ['postbox_strider', -22, 6, .42, .5, 17, 7],
   ['parcel_mouse', -8, -56, .72, .3, 12, 5], ['beacon_tortoise', 36, 22, .56, .4, 30, 12],
-  ['dynamo_beetle', 88, -48, .86, .5, 30, 12]
+  ['dynamo_beetle', 88, -48, .86, .5, 30, 12],
+  ['mailbag_basset', -104, -36, .7, .3, 14, 6], ['homing_pigeon', -36, -30, .9, .2, 6, 4],
+  ['cloud_samoyed', 6, -14, .5, .5, 14, 6], ['stamp_frog', 18, -66, .6, .4, 9, 5],
+  ['harbor_otter', 40, -72, .4, .6, 12, 5], ['semaphore_fox', -46, -74, .5, .2, 12, 5],
+  ['anchor_crab', 124, -58, .8, .5, 16, 8], ['tally_raccoon', -150, -72, .8, .9, 10, 5]
  ]
  for (const [, x, z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (let i = -reach; i <= reach; i++) put('quay_railing', i * tile, 0, far * tile)
@@ -54,6 +58,8 @@ export function renderScene(models) {
  put('letter_wren', -164, 62, 10, 1, .1, 'fly')
  put('balloon_octopus', -120, 98, 40, .5, .8)
  put('tempest_ray', 122, 84, 30, .62, 1)
+ put('zeppelin_jelly', 92, 50, -40, .5, .4)
+ put('rotor_dragonfly', -70, 44, -50, .9, .3)
  view.halo(3.4, .45)
  return view.finish()
 }

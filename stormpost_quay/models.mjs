@@ -782,4 +782,397 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 }
 
+{
+ const {bone, box, within} = creature('mailbag_basset', {
+  story: 'A basset hound carries the heavy second-class bags. It walks slowly and has never lost a letter, because it can smell every address.',
+  role: 'Creature', health: 22, collision: {width: .9, height: 1.4}, yaw: .7, pitch: .2
+ })
+ bone('heart', 0, 9, 2, null)
+ box('orange', 0, 10, 3, 11, 9, 24)
+ box('leather', 0, 15, 4, 9, 1, 16)
+ box('cream', 0, 8.5, -8.5, 9, 6, 4)
+ box('cream', 0, 5.5, 3, 7, 1, 18)
+ box('navy', 0, 15.5, 2, 12, 1, 6)
+ bone('bags', 0, 15, 2)
+ for (const s of sides) {
+  box('red+bolt:02', s * 7, 11, 2, 3, 7, 9)
+  box('red', s * 7.2, 14, 2, 4, 2, 10)
+  box('gold', s * 8.8, 13, 2, 1, 2, 2)
+ }
+ bone('head', 0, 14, -9)
+ box('orange', 0, 17, -14, 9, 8, 9)
+ box('cream+blaze:1', 0, 17.5, -18.6, 7, 6, 1)
+ box('cream', 0, 14.5, -20.5, 6, 5, 6)
+ box('ink', 0, 16.5, -23.8, 3, 2, 1)
+ box('pink', 0, 12.4, -21, 3, 1, 3)
+ for (const s of sides) box('ink+glint:1', s * 2.6, 18.5, -19.2, 2, 2, 1)
+ box('navy', 0, 22, -14, 8, 2, 7)
+ box('navy', 0, 21.5, -18.5, 8, 1, 3)
+ box('gold', 0, 22.2, -17.8, 2, 2, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 4.5, 19.5, -13, 'head')
+  box('leather', s * 5.5, 14.5, -13, 1, 10, 5)
+  box('leather', s * 5.5, 9.5, -13, 1, 1, 3)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -6], ['rear', 11]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.8, 6, z)
+  box('orange', s * 3.8, 4, z, 4, 4, 4)
+  box('cream+toes:1', s * 3.8, 1, z - .6, 5, 2, 5)
+ }
+ bone('tail', 0, 13, 15)
+ within([0, 13, 15], {pitch: 35}, () => {
+  box('orange', 0, 0, 3, 2, 2, 6)
+  box('cream', 0, 0, 7, 2, 2, 2)
+ })
+}
+
+{
+ const {bone, box, within, goggle} = creature('cloud_samoyed', {
+  story: 'A samoyed flies weather reconnaissance in a leather cap. Pilots trust its reports because it only smiles at good ones.',
+  role: 'Creature', health: 22, collision: {width: 1, height: 1.9}, yaw: .66, pitch: .2
+ })
+ bone('heart', 0, 12, 2, null)
+ box('fur', 0, 13, 3, 13, 11, 20)
+ box('fur', 0, 15, -7, 15, 12, 5)
+ box('cream', 0, 7.5, 3, 9, 1, 16)
+ box('red+bolt:02', 0, 13.5, 1, 14, 9, 5)
+ box('leather', 0, 18.6, 1, 6, 1, 7)
+ box('gold', 0, 18.6, 1, 2, 2, 2)
+ bone('scarf', 0, 16, -10)
+ box('knit', 0, 16.5, -10, 12, 3, 2)
+ box('knit', 3, 12, -10.6, 4, 7, 2)
+
+ bone('head', 0, 19, -8)
+ box('fur', 0, 23, -12, 12, 10, 10)
+ box('fur', 0, 20.5, -19, 6, 4, 5)
+ box('ink', 0, 22, -21.6, 2, 2, 1)
+ box('ink', 0, 19.6, -21.6, 3, 1, 1)
+ for (const s of sides) {
+  box('ink+glint:1', s * 3, 24, -17.4, 2, 2, 1)
+  box('fur', s * 6.5, 21.5, -12, 2, 6, 8)
+ }
+ box('leather', 0, 28.6, -11.5, 11, 2, 9)
+ box('leather', 0, 27.6, -16.6, 12, 2, 1)
+ for (const s of sides) goggle([s * 3.2, 28.6, -17.6], {pitch: 20, yaw: -s * 8}, 5, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 4, 29, -10, 'head')
+  box('fur', s * 4.5, 31.5, -10, 4, 5, 3)
+  box('pink', s * 4.5, 31.5, -11.6, 2, 3, 1)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 10]]) {
+  bone('leg_' + name + '_' + side(s), s * 4.3, 9, z)
+  box('fur', s * 4.3, 6, z, 5, 7, 5)
+  box('cream+toes:1', s * 4.3, 1.5, z - .5, 5, 3, 6)
+ }
+ bone('tail', 0, 17, 12)
+ within([0, 17, 12], {pitch: 40}, () => {
+  box('fur', 0, 1, 3, 6, 5, 6)
+  box('fur', 0, 3, 7, 5, 4, 4)
+ })
+}
+
+{
+ const {bone, box, within} = creature('homing_pigeon', {
+  story: 'A pigeon flies the same route between two islands every day. It brings the reply back in a brass tube on its ankle.',
+  role: 'Creature', health: 8, collision: {width: .6, height: .9}, yaw: .78, pitch: .24
+ })
+ bone('heart', 0, 9, 1, null)
+ box('slate', 0, 10, 1, 8, 8, 11)
+ box('moss', 0, 13, -4, 7, 5, 3)
+ box('slate', 0, 8, -4, 6, 4, 2)
+ for (const s of sides) {
+  bone('wing_' + side(s), s * 4, 13, -1)
+  box('slate', s * 4.6, 10.5, 2, 2, 6, 10)
+  box('navy', s * 4.8, 10, 4, 2, 2, 6)
+  box('ink', s * 4.6, 9.5, 8, 2, 3, 3)
+ }
+ bone('tail', 0, 11, 6)
+ within([0, 11, 6], {pitch: 10}, () => {
+  box('slate', 0, 0, 3.5, 6, 1, 7)
+  box('ink', 0, 0, 7.5, 6, 1, 1)
+ })
+ bone('head', 0, 14, -4)
+ box('moss', 0, 15.5, -5, 5, 4, 4)
+ box('slate', 0, 19, -6, 5, 5, 5)
+ for (const s of sides) box('ink+glint:02', s * 2.6, 19.5, -6.5, 1, 2, 2)
+ box('ink', 0, 18.5, -9.5, 2, 1, 2)
+ box('cream', 0, 19.5, -9, 2, 1, 1)
+ box('red', 0, 22, -6, 5, 1, 5)
+ box('red', 0, 21.6, -9, 4, 1, 2)
+ box('gold', 0, 22.6, -6, 3, 1, 3)
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 2, 6, 1)
+  box('pink', s * 2, 3.5, 1, 1, 5, 1)
+  box('pink', s * 2, .5, 0, 3, 1, 4)
+  if (s > 0) {
+   box('gold', s * 2, 4, 1, 2, 3, 2)
+   box('red', s * 2, 5.8, 1, 2, 1, 2)
+  }
+ }
+}
+
+{
+ const {bone, box} = creature('stamp_frog', {
+  story: 'A frog licks every stamp at the counter. It keeps one on its back for luck, and the glue has never run out.',
+  role: 'Creature', health: 10, collision: {width: .8, height: .8}, yaw: .7, pitch: .32
+ })
+ bone('heart', 0, 5, 1, null)
+ box('moss', 0, 5.5, 1, 12, 7, 12)
+ box('cream', 0, 2.5, 0, 10, 1, 10)
+ box('cream+airmail:4+bolt:4:2', 0, 9.3, 2, 8, 1, 8)
+ box('leather', 0, 6, -2.5, 13, 2, 2)
+ bone('head', 0, 8, -4)
+ box('moss', 0, 10, -7, 12, 4, 6)
+ for (const s of sides) {
+  box('moss', s * 4, 12.5, -6.5, 4, 3, 4)
+  box('ink+glint:1', s * 4, 13, -8.6, 2, 2, 1)
+ }
+ box('navy', 0, 13, -5, 4, 2, 4)
+ box('gold', 0, 13, -7.1, 2, 1, 1)
+ bone('jaw', 0, 8, -4, 'head')
+ box('cream', 0, 7.5, -7.5, 11, 2, 6)
+ box('pink', 0, 8.3, -8, 8, 1, 4)
+ bone('tongue', 0, 8, -6, 'jaw')
+ box('pink', 0, 8, -8, 2, 1, 4)
+ box('pink', 0, 8, -10.5, 3, 1, 1)
+ for (const s of sides) {
+  bone('leg_front_' + side(s), s * 4.5, 4, -4)
+  box('moss', s * 5, 2.5, -5, 3, 4, 3)
+  box('moss', s * 5.5, .5, -6.5, 4, 1, 4)
+  bone('leg_rear_' + side(s), s * 6, 5, 4)
+  box('moss', s * 7, 3.5, 4.5, 3, 4, 7)
+  box('moss', s * 7.5, .5, 1.5, 4, 1, 6)
+ }
+}
+
+{
+ const {bone, box, within} = creature('anchor_crab', {
+  story: 'A crab guards the spare anchor of the quay. It drops it on any airship that tries to leave without signing out.',
+  role: 'Creature', health: 18, collision: {width: 1.4, height: 1}, yaw: .6, pitch: .3
+ })
+ bone('heart', 0, 8, 0, null)
+ box('red', 0, 9, 0, 16, 6, 12)
+ box('red', 0, 12.5, 0, 12, 1, 9)
+ box('cream', 0, 6, 0, 13, 1, 10)
+ box('navy', 0, 13, 1, 6, 1, 5)
+ box('gold', 0, 13.5, 1, 4, 1, 3)
+ bone('eyes', 0, 12, -5)
+ for (const s of sides) {
+  box('red', s * 2.5, 14, -5, 1, 4, 1)
+  box('ink+glint:1', s * 2.5, 16.5, -5.2, 2, 2, 2)
+ }
+ for (const s of sides) for (const [i, z] of [-3, 1, 5].entries()) {
+  bone('leg_' + i + '_' + side(s), s * 7, 8, z)
+  within([s * 7, 8, z], {roll: -s * 30, yaw: s * (i - 1) * 14}, () => box('red', s * 3, 0, 0, 7, 2, 2))
+  box('red', s * 12.6 , 3.5, z + (i - 1) * 1.4, 2, 7, 2)
+  box('ink', s * 12.6, .5, z + (i - 1) * 1.4, 2, 1, 2)
+ }
+ for (const s of sides) {
+  const big = s > 0
+  bone('claw_' + side(s), s * 6, 9, -5)
+  box('red', s * 7.5, 9, -8, 2, 2, 5)
+  box('red', s * 8, 9.5, -12, big ? 5 : 4, big ? 5 : 4, 4)
+  box('cream', s * 8, 9.5, -14.6, big ? 4 : 3, 1, 1)
+  if (big) {
+   box('gold', 8, 15, -12, 2, 8, 2)
+   box('gold', 8, 20, -12, 4, 2, 2)
+   box('gold', 8, 17, -12, 6, 1, 2)
+   box('gold', 8, 11, -12, 8, 2, 2)
+   for (const e of sides) box('gold', 8 + e * 4, 12.5, -12, 2, 3, 2)
+  }
+ }
+}
+
+{
+ const {bone, box, drum} = creature('zeppelin_jelly', {
+  story: 'A jellyfish filled itself with warm air and joined the night post. Its basket is waterproof, which it mentions often.',
+  role: 'Creature', health: 14, collision: {width: 1.1, height: 1.6}, yaw: .62, pitch: .24, floats: true
+ })
+ bone('heart', 0, 26, 0, null)
+ drum('jelly', [0, 30, 0], 16, 8)
+ drum('jelly', [0, 35.5, 0], 12, 3)
+ drum('jelly', [0, 38, 0], 6, 2)
+ drum('gold', [0, 26.5, 0], 17, 1)
+ box('pink', 0, 25.5, 0, 10, 1, 10)
+ box('jelly', 0, 30, -8.2, 8, 5, 1)
+ for (const s of sides) box('ink+glint:1', s * 2.2, 30.5, -9, 2, 2, 1)
+ box('pink', 0, 28.5, -8.9, 2, 1, 1)
+ for (let i = 0; i < 6; i++) {
+  const a = (i + .5) * Math.PI / 3, x = +(5.5 * Math.sin(a)).toFixed(2), z = +(5.5 * Math.cos(a)).toFixed(2)
+  bone('tentacle_' + i, x, 25, z)
+  box('jelly', x, 21, z, 2, 8, 2)
+  bone('tip_' + i, x, 17, z, 'tentacle_' + i)
+  box('pink', x, 13.5, z, 1, 7, 1)
+ }
+ bone('basket', 0, 25, 0)
+ for (const s of sides) box('ink', s * 2.5, 21.5, 0, 1, 5, 1)
+ box('leather', 0, 16.5, 0, 6, 5, 6)
+ box('gold', 0, 19.2, 0, 7, 1, 7)
+ box('cream+envelope:13', -1, 19.5, 0, 3, 3, 1)
+ box('cream+airmail', 1.5, 20, .5, 2, 3, 2)
+}
+
+{
+ const {bone, box, within, drum} = creature('harbor_otter', {
+  story: 'An otter ties every airship to the quay with a knot from its grandmother. Nobody else can untie it, including the otter.',
+  role: 'Creature', health: 14, collision: {width: .8, height: .9}, yaw: .66, pitch: .26
+ })
+ bone('heart', 0, 7, 3, null)
+ box('wood', 0, 8, 3, 9, 8, 22)
+ box('cream', 0, 4, 1, 7, 1, 16)
+ box('navy', 0, 9, -6.5, 11, 7, 3)
+ box('cream', 0, 12.6, -6.5, 11, 1, 3)
+ box('red', 0, 6.6, -8.2, 3, 3, 1)
+ bone('coil', 0, 12, 5)
+ drum('rope', [0, 13.5, 5], 8, 3)
+ box('ink', 0, 15.1, 5, 4, 1, 4)
+ bone('head', 0, 10, -8)
+ box('wood', 0, 12, -12, 8, 7, 8)
+ box('cream', 0, 10.5, -16.5, 6, 4, 3)
+ box('ink', 0, 12.2, -18.4, 3, 2, 1)
+ for (const s of sides) {
+  box('ink+glint:1', s * 2.4, 13.4, -16.4, 2, 2, 1)
+  box('wood', s * 3.5, 16, -10, 2, 2, 2)
+  for (const e of sides) box('cream', s * 4, 10.4 + e * .6, -17.2, 4, 0, 1, {roll: s * e * 10})
+ }
+ box('navy', 0, 16.4, -11.5, 7, 2, 6)
+ box('ink', 0, 16.4, -8, 7, 2, 1)
+ for (const s of sides) for (const [name, z] of [['front', -5], ['rear', 11]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.5, 4.5, z)
+  box('wood', s * 3.5, 2.5, z, 3, 4, 4)
+  box('leather', s * 3.5, .5, z - .5, 4, 1, 5)
+ }
+ bone('tail_0', 0, 8, 14)
+ box('wood', 0, 8, 17, 5, 3, 7)
+ bone('tail_1', 0, 8, 20, 'tail_0')
+ within([0, 8, 20], {pitch: -4}, () => {
+  box('wood', 0, -.5, 3.5, 4, 2, 7)
+  box('leather', 0, -.5, 7.5, 3, 2, 2)
+ })
+}
+
+{
+ const {bone, box, within} = creature('tally_raccoon', {
+  story: 'A raccoon counts every parcel twice and the stamps three times. It washes its paws before it signs anything.',
+  role: 'Creature', health: 14, collision: {width: .8, height: 1.3}, yaw: .68, pitch: .22
+ })
+ bone('heart', 0, 9, 3, null)
+ box('slate', 0, 10, 3, 11, 9, 16)
+ box('cream', 0, 5.5, 2, 8, 1, 12)
+ box('navy', 0, 10.5, -.5, 12, 8, 7)
+ box('gold', 0, 9.5, -4.2, 1, 4, 1)
+ box('cream', 0, 12.5, -4.2, 4, 2, 1)
+ bone('head', 0, 13, -5)
+ box('slate', 0, 15, -9, 10, 8, 8)
+ box('ink', 0, 16, -13.2, 10, 3, 1)
+ box('cream', 0, 18, -13.2, 8, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2.5, 16, -13.9, 2, 2, 1)
+ box('cream', 0, 13.5, -15, 5, 3, 4)
+ box('ink', 0, 14.6, -17.4, 2, 1, 1)
+ box('moss', 0, 19.6, -9.5, 11, 1, 8)
+ box('moss', 0, 19.4, -14.5, 9, 1, 3, {pitch: 12})
+ box('bill', 5.6, 18, -7.5, 1, 1, 6, {pitch: -10})
+ box('pink', 5.6, 18.5, -4.5, 1, 1, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 4, 19, -7, 'head')
+  box('slate', s * 4, 21, -7, 3, 3, 2)
+  box('ink', s * 4, 21, -8.2, 1, 2, 1)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 9]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.8, 6, z)
+  box('slate', s * 3.8, 4, z, 4, 5, 4)
+  box('ink', s * 3.8, 1, z - .5, 4, 2, 5)
+ }
+ bone('tail_0', 0, 12, 11)
+ within([0, 12, 11], {pitch: 22}, () => {
+  box('slate', 0, 0, 3, 5, 5, 6)
+  box('ink', 0, 0, 7, 5, 5, 2)
+ })
+ bone('tail_1', 0, 15.4, 18.6, 'tail_0')
+ within([0, 15.4, 18.6], {pitch: 34}, () => {
+  box('slate', 0, 0, 1.5, 4, 4, 3)
+  box('ink', 0, 0, 4, 4, 4, 2)
+  box('slate', 0, 0, 6.5, 3, 3, 3)
+ })
+}
+
+{
+ const {bone, box, within, goggle} = creature('rotor_dragonfly', {
+  story: 'A dragonfly fitted itself with a nose propeller and now outruns the express. It carries urgent telegrams only.',
+  role: 'Creature', health: 8, collision: {width: .8, height: .8}, yaw: .7, pitch: .4, floats: true
+ })
+ bone('heart', 0, 22, 0, null)
+ box('navy', 0, 22, 0, 5, 5, 7)
+ box('gold', 0, 24.8, 0, 3, 1, 5)
+ for (const s of sides) for (const z of [-2, 1, 3]) box('ink', s * 2, 18.6, z, 1, 3, 1)
+ bone('bag', 0, 19.5, 0)
+ box('red+bolt:02', 0, 17, 0, 4, 4, 4)
+ box('leather', 0, 19.4, 0, 2, 1, 5)
+ bone('tail', 0, 22, 3.5)
+ box('navy', 0, 22, 7, 3, 3, 6)
+ box('gold', 0, 22, 10.5, 3, 3, 1)
+ box('navy', 0, 22, 14, 2, 2, 6)
+ box('gold', 0, 22, 17.5, 2, 2, 1)
+ box('red', 0, 22, 19.5, 2, 2, 3)
+ bone('head', 0, 22.5, -3.5)
+ box('navy', 0, 22.5, -5.5, 5, 4, 4)
+ for (const s of sides) goggle([s * 2.2, 23.6, -6.4], {yaw: -s * 34}, 3, 1)
+ box('ink', 0, 21.2, -7.8, 3, 1, 1)
+ bone('prop', 0, 22.5, -8.5, 'head')
+ box('gold', 0, 22.5, -8.5, 2, 2, 2)
+ for (const r of [0, 180]) within([0, 22.5, -9], {roll: r}, () => box('cream', 0, 3.5, 0, 2, 5, 1, {yaw: 18}))
+ for (const s of sides) for (const [name, z, sweep] of [['front', -2, 14], ['rear', 2, -16]]) {
+  bone('wing_' + name + '_' + side(s), s * 2.5, 24.5, z)
+  within([s * 2.5, 24.5, z], {yaw: s * sweep}, () => {
+   box('lens', s * 8, 0, 0, 14, 1, 3)
+  })
+ }
+}
+
+{
+ const {bone, box, within} = creature('semaphore_fox', {
+  story: 'A fox signals the incoming airships with two flags on its harness. It also signals the cook when lunch is late.',
+  role: 'Creature', health: 16, collision: {width: .8, height: 1.4}, yaw: .64, pitch: .22
+ })
+ bone('heart', 0, 10, 2, null)
+ box('orange', 0, 11, 2, 9, 8, 18)
+ box('cream', 0, 10, -7.5, 7, 6, 3)
+ box('cream', 0, 6.6, 1, 6, 1, 14)
+ box('navy', 0, 12, -2, 10, 7, 3)
+ box('leather', 0, 15.5, 3, 6, 1, 7)
+ box('gold', 0, 15.5, -2, 2, 2, 3)
+ for (const s of sides) {
+  bone('flag_' + side(s), s * 2, 16, 4)
+  box('ink', s * 2, 21, 4, 1, 10, 1)
+  box('gold', s * 2, 26.4, 4, 2, 1, 2)
+  box('red', s * 4.5, 23.5, 4, 4, 4, 0)
+  box('gold', s * 5.5, 24.5, 4.1, 2, 2, 0)
+ }
+ bone('head', 0, 14, -7)
+ box('orange', 0, 16, -10, 9, 7, 7)
+ box('cream', 0, 14, -12, 10, 3, 4)
+ box('orange', 0, 15, -15.5, 4, 3, 4)
+ box('cream', 0, 13.4, -15.5, 4, 1, 4)
+ box('ink', 0, 15.6, -17.8, 2, 1, 1)
+ for (const s of sides) box('ink+glint:1', s * 2.3, 17, -13.8, 2, 2, 1)
+ for (const s of sides) {
+  bone('ear_' + side(s), s * 3, 19, -9, 'head')
+  box('orange', s * 3, 21, -9, 3, 4, 2)
+  box('ink', s * 3, 23.5, -9, 3, 1, 2)
+  box('cream', s * 3, 20.5, -10.2, 1, 2, 1)
+ }
+ for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 8]]) {
+  bone('leg_' + name + '_' + side(s), s * 3.2, 7.5, z)
+  box('orange', s * 3.2, 5, z, 3, 5, 3)
+  box('ink', s * 3.2, 1.5, z - .5, 3, 3, 4)
+ }
+ bone('tail_0', 0, 13, 11)
+ within([0, 13, 11], {pitch: 15}, () => box('orange', 0, 0, 3.5, 5, 5, 7))
+ bone('tail_1', 0, 14.8, 17.8, 'tail_0')
+ within([0, 14.8, 17.8], {pitch: 10}, () => {
+  box('orange', 0, 0, 2.5, 6, 6, 5)
+  box('cream', 0, 0, 6.5, 5, 5, 3)
+ })
+}
+
 addBlocks(products)

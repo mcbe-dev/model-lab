@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Crab RP",
+    "description": "Stormpost Quay • Anchor Crab",
+    "uuid": "02057d1b-4bca-452f-86fa-3c465d73c273",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3d49131c-42b4-428f-8d14-9a3cf72e5ae5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

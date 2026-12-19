@@ -21,7 +21,7 @@ const outline = ramps.ink[1]
 
 export const items = [
  {
-  id: 'brass_cog', yaw: 1.05, category: 'items', stack: 64,
+  id: 'hull_cog', yaw: 1.05, category: 'items', stack: 64,
   hold: {third: {grip: [13, 0], pitch: 0}, first: {grip: [1, 0], pitch: 80}},
   model({box, within, round}) {
    // An eight-toothed gear standing on edge, its faces toward the player's sides. The teeth

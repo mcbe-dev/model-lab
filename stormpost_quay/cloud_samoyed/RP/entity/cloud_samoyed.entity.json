@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cloud_samoyed",
+      "geometry": {
+        "default": "geometry.modelling.cloud_samoyed"
+      },
+      "textures": {
+        "default": "textures/entity/cloud_samoyed",
+        "dim1": "textures/entity/cloud_samoyed_dim1",
+        "dim2": "textures/entity/cloud_samoyed_dim2",
+        "dim3": "textures/entity/cloud_samoyed_dim3",
+        "dim4": "textures/entity/cloud_samoyed_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cloud_samoyed.idle",
+        "run": "animation.modelling.cloud_samoyed.run",
+        "shake": "animation.modelling.cloud_samoyed.shake",
+        "hit": "animation.modelling.cloud_samoyed.hit",
+        "death": "animation.modelling.cloud_samoyed.death",
+        "state": "controller.animation.modelling.cloud_samoyed"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cloud_samoyed"
+      ],
+      "spawn_egg": {
+        "base_color": "#eae5e0",
+        "overlay_color": "#c93a35"
+      }
+    }
+  }
+}

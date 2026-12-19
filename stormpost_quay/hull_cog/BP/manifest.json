@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hull Cog BP",
+    "description": "Stormpost Quay • Hull Cog",
+    "uuid": "84f0c97f-eff7-487e-8fec-78695233823d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "01c6c769-b576-475c-8a4e-5468db87bf77",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d155dd2a-f3ff-45a9-844d-1873cf7f017c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

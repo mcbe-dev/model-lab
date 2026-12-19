@@ -1,9 +1,0 @@
-{
-  "resource_pack_name": "brass_cog",
-  "texture_name": "atlas.items",
-  "texture_data": {
-    "modelling_brass_cog": {
-      "textures": "textures/items/brass_cog"
-    }
-  }
-}

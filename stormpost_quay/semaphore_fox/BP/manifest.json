@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Semaphore Fox BP",
+    "description": "Stormpost Quay • Semaphore Fox",
+    "uuid": "05ff1393-9bd6-4bbc-8879-d35505cdcd3e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3a496182-f75e-4427-8022-237bf4fe46ea",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "617e48e5-bc9c-4c29-854d-bae17dcf9853",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

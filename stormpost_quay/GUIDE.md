@@ -1,6 +1,6 @@
 # Stormpost Quay art and animation guide
 
-Use this guide for new members of the sky mail station. The [gallery](README.md) shows the eleven couriers, thirteen blocks and five items that set the style.
+Use this guide for new members of the sky mail station. The [gallery](README.md) shows the twenty-one couriers, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -31,6 +31,9 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 | Lens | `5078b4 6c96cf 8cb4e6 acd0f6 cfe7fe f4fcff` | Goggles and the glint in a dark eye |
 | Cloudstone | `4f5a6e 6a7689 8893a5 a3adbd bec6d2 d8dee6` | Cloudstone Pavers |
 | Hemp | `5a4128 76583a 92714a aa8a5c c2a374 d8bc90` | Mooring rope |
+| Moss | `24493a 2f6236 467d36 67983a 8bb245 b0cc62` | The frog, the pigeon's neck and the raccoon's visor |
+| Slate | `2c3340 3e4656 555e70 6e7789 8a93a3 a8b0bd` | The pigeon and the raccoon |
+| Jelly | `5a3a7a 74508f 8f68a6 aa84bc c4a2d0 dcc2e4` | The jellyfish bell and tentacles |
 
 A paint name is a base material followed by optional layers, such as `red+bolt:02`. The digits choose the faces: 0 and 2 are the sides, 1 is the front, 3 is the back, 4 is the top and 5 is the bottom. A second colon passes numbers to the layer, as in `cream+airmail:45:2` for a border two pixels wide.
 
@@ -59,7 +62,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat and the beetle's shell turns about its top front edge for this reason.
 
-[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion.
+[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up.
 
 ## Build and review
 

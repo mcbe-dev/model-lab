@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tally Raccoon RP",
+    "description": "Stormpost Quay • Tally Raccoon",
+    "uuid": "6ca02598-5cec-43c7-88fa-4c3b591ec084",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0382c4c5-2c40-4c6a-83db-6f24c454952c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

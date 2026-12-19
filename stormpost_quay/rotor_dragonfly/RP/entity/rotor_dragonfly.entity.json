@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rotor_dragonfly",
+      "geometry": {
+        "default": "geometry.modelling.rotor_dragonfly"
+      },
+      "textures": {
+        "default": "textures/entity/rotor_dragonfly",
+        "dim1": "textures/entity/rotor_dragonfly_dim1",
+        "dim2": "textures/entity/rotor_dragonfly_dim2",
+        "dim3": "textures/entity/rotor_dragonfly_dim3",
+        "dim4": "textures/entity/rotor_dragonfly_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rotor_dragonfly.idle",
+        "cruise": "animation.modelling.rotor_dragonfly.cruise",
+        "dart": "animation.modelling.rotor_dragonfly.dart",
+        "hit": "animation.modelling.rotor_dragonfly.hit",
+        "death": "animation.modelling.rotor_dragonfly.death",
+        "state": "controller.animation.modelling.rotor_dragonfly"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rotor_dragonfly"
+      ],
+      "spawn_egg": {
+        "base_color": "#1f475e",
+        "overlay_color": "#acd0f6"
+      }
+    }
+  }
+}

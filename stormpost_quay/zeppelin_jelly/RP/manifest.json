@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Zeppelin Jelly RP",
+    "description": "Stormpost Quay • Zeppelin Jelly",
+    "uuid": "9d86e8ba-20ae-4b31-8045-de62ca97807a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2a96aa96-cc73-4518-86ab-c7f5a2d214ce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tally Raccoon BP",
+    "description": "Stormpost Quay • Tally Raccoon",
+    "uuid": "031b1d13-f757-408f-8e4f-b1acec98699d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e4338e0d-5066-4daf-879b-10bad5c1a380",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6ca02598-5cec-43c7-88fa-4c3b591ec084",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

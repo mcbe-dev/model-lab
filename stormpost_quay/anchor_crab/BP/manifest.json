@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Crab BP",
+    "description": "Stormpost Quay • Anchor Crab",
+    "uuid": "f803b309-784f-4b82-8062-47f1cac4abe1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2768e4a1-7525-48a2-83ee-c5f24833eff4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "02057d1b-4bca-452f-86fa-3c465d73c273",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

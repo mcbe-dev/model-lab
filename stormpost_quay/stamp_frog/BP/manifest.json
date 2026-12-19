@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Stamp Frog BP",
+    "description": "Stormpost Quay • Stamp Frog",
+    "uuid": "bd7e87c8-403a-4892-85f9-f7c58353f086",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8a88fa2f-376a-4672-8044-45d85af69c6e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "96aa859b-760b-4ec5-846f-4383a93af845",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

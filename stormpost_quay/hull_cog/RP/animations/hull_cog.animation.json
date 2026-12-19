@@ -1,0 +1,1 @@
+{"format_version":"1.10.0","animations":{"animation.modelling.hull_cog.hold":{"loop":true,"bones":{"grip_root":{"position":[0,"c.is_first_person ? -1.67 : -14.5","c.is_first_person ? -0.02 : -1"],"rotation":["c.is_first_person ? 80 : 0",0,0]}}}}}

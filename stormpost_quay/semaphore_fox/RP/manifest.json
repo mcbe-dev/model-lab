@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Semaphore Fox RP",
+    "description": "Stormpost Quay • Semaphore Fox",
+    "uuid": "617e48e5-bc9c-4c29-854d-bae17dcf9853",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f546940a-dde4-4a16-8a37-3e83c8d42bac",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

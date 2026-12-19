@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:anchor_crab",
+      "geometry": {
+        "default": "geometry.modelling.anchor_crab"
+      },
+      "textures": {
+        "default": "textures/entity/anchor_crab",
+        "dim1": "textures/entity/anchor_crab_dim1",
+        "dim2": "textures/entity/anchor_crab_dim2",
+        "dim3": "textures/entity/anchor_crab_dim3",
+        "dim4": "textures/entity/anchor_crab_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.anchor_crab.idle",
+        "scuttle": "animation.modelling.anchor_crab.scuttle",
+        "heave": "animation.modelling.anchor_crab.heave",
+        "hit": "animation.modelling.anchor_crab.hit",
+        "death": "animation.modelling.anchor_crab.death",
+        "state": "controller.animation.modelling.anchor_crab"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.anchor_crab"
+      ],
+      "spawn_egg": {
+        "base_color": "#b82e2e",
+        "overlay_color": "#eeb02e"
+      }
+    }
+  }
+}

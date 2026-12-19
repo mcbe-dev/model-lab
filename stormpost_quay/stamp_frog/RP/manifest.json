@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Stamp Frog RP",
+    "description": "Stormpost Quay • Stamp Frog",
+    "uuid": "96aa859b-760b-4ec5-846f-4383a93af845",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5c62cb84-29a1-46c1-8cbb-900690e64d38",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

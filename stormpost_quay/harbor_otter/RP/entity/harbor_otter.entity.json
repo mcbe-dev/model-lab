@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:harbor_otter",
+      "geometry": {
+        "default": "geometry.modelling.harbor_otter"
+      },
+      "textures": {
+        "default": "textures/entity/harbor_otter",
+        "dim1": "textures/entity/harbor_otter_dim1",
+        "dim2": "textures/entity/harbor_otter_dim2",
+        "dim3": "textures/entity/harbor_otter_dim3",
+        "dim4": "textures/entity/harbor_otter_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.harbor_otter.idle",
+        "lope": "animation.modelling.harbor_otter.lope",
+        "lookout": "animation.modelling.harbor_otter.lookout",
+        "hit": "animation.modelling.harbor_otter.hit",
+        "death": "animation.modelling.harbor_otter.death",
+        "state": "controller.animation.modelling.harbor_otter"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.harbor_otter"
+      ],
+      "spawn_egg": {
+        "base_color": "#6d4428",
+        "overlay_color": "#1f475e"
+      }
+    }
+  }
+}

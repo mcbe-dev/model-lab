@@ -35,7 +35,7 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 /event entity @e[type=modelling:teapot_tortoise,c=1] modelling:death
 \`\`\`
 
-Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity.
+Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A natural kill takes the same path. A damage sensor cancels the fatal hit and fires \`modelling:death\`, so health never reaches zero and the vanilla sideways flop and red flash never play. The dying body stays still, ignores further damage and despawns half a second after its clip ends.
 
 ## Building with the blocks
 

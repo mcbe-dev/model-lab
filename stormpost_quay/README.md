@@ -28,18 +28,11 @@
 | [Sorting Cabinet](sorting_cabinet/) | ![Sorting Cabinet](sorting_cabinet/previews/sorting_cabinet-3d.png) | ![Sorting Cabinet](sorting_cabinet/previews/sorting_cabinet-3d.png) |
 | [Rope Bollard](rope_bollard/) | ![Rope Bollard](rope_bollard/previews/rope_bollard-3d.png) | ![Rope Bollard](rope_bollard/previews/rope_bollard-3d.png) |
 | [Lightning Rod](lightning_rod/) | ![Lightning Rod](lightning_rod/previews/lightning_rod-3d.png) | ![Lightning Rod](lightning_rod/previews/lightning_rod-3d.png) |
-
-## Items
-
-Inventory items have a 16 px icon and no model.
-
-| Name | Static image | Full animation GIF |
-| --- | :---: | :---: |
-| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-icon.png) | ![Brass Cog](brass_cog/previews/brass_cog-icon.png) |
-| [Storm Shard](storm_shard/) | ![Storm Shard](storm_shard/previews/storm_shard-icon.png) | ![Storm Shard](storm_shard/previews/storm_shard-icon.png) |
-| [Airmail Letter](airmail_letter/) | ![Airmail Letter](airmail_letter/previews/airmail_letter-icon.png) | ![Airmail Letter](airmail_letter/previews/airmail_letter-icon.png) |
-| [Courier Cocoa](courier_cocoa/) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-icon.png) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-icon.png) |
-| [Postmark Stamp](postmark_stamp/) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-icon.png) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-icon.png) |
+| [Brass Cog](brass_cog/) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) | ![Brass Cog](brass_cog/previews/brass_cog-3d.png) |
+| [Storm Shard](storm_shard/) | ![Storm Shard](storm_shard/previews/storm_shard-3d.png) | ![Storm Shard](storm_shard/previews/storm_shard-3d.png) |
+| [Airmail Letter](airmail_letter/) | ![Airmail Letter](airmail_letter/previews/airmail_letter-3d.png) | ![Airmail Letter](airmail_letter/previews/airmail_letter-3d.png) |
+| [Courier Cocoa](courier_cocoa/) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) |
+| [Postmark Stamp](postmark_stamp/) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) |
 
 [Download all twenty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -106,7 +99,7 @@ Pave the ground behind the landing with [Cloudstone Pavers](cloudstone_pavers/) 
 
 ## Items
 
-[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. They use vanilla item components only.
+[Brass Cogs](brass_cog/) and [Storm Shards](storm_shard/) are crafting materials from the hull shop and the thunder ram. An [Airmail Letter](airmail_letter/) stacks to 16. [Courier Cocoa](courier_cocoa/) is a drink that can be taken at any time, and the [Postmark Stamp](postmark_stamp/) is a single hand-held tool. Each one is held as a small 3D model through an attachable and keeps a 16 px icon in the inventory. They use vanilla item components only.
 
 ## Source and checks
 

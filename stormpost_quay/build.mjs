@@ -8,7 +8,7 @@ import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
-import {items, itemFiles, icon, enlarge} from './items.mjs'
+import {items, itemFiles, icon, enlarge, heldModels, holdClip, grip} from './items.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'stormpost_quay', collectionTitle = 'Stormpost Quay', version = [1, 0, 0]
@@ -246,11 +246,41 @@ for (const p of products) {
  bundle(id, title, files, [p])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', bones.length, 'bones')
 }
+const held = heldModels()
 for (const item of items) {
+ const {id} = item, model = held.find(p => p.id === id), {bones} = model
  const files = itemFiles(item)
+ separateFaces(id, bones)
+ const image = paint(model), {width, height} = image, png = PNG.sync.write(image)
+ const tree = editorTree(model)
+ for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
+ bones[0].binding = grip
+ const geometry = 'geometry.modelling.' + id
+ files['RP/models/entity/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
+  description: {identifier: geometry, texture_width: width, texture_height: height, visible_bounds_width: 2, visible_bounds_height: 2, visible_bounds_offset: [0, .5, 0]}, bones
+ }]}
+ files['RP/textures/entity/' + id + '.png'] = png
+ const clips = holdClip(item)
+ files['RP/animations/' + id + '.animation.json'] = {format_version: '1.10.0', animations: clips}
+ files['RP/attachables/' + id + '.json'] = {format_version: '1.10.0', 'minecraft:attachable': {description: {
+  identifier: 'modelling:' + id,
+  materials: {default: 'entity_alphatest', enchanted: 'entity_alphatest_glint'},
+  textures: {default: 'textures/entity/' + id, enchanted: 'textures/misc/enchanted_item_glint'},
+  geometry: {default: geometry},
+  render_controllers: ['controller.render.item_default'],
+  animations: {hold: Object.keys(clips)[0]},
+  scripts: {animate: ['hold']}
+ }}}
+ write(id + '/' + id + '.bbmodel', encode({
+  meta: {format_version: '4.10', model_format: 'bedrock', box_uv: true},
+  name: id, model_identifier: 'modelling.' + id, visible_box: [2, 2, .5],
+  resolution: {width, height}, ...tree,
+  textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
+  animations: []
+ }))
  Object.assign(combined, files)
- bundle(item.id, item.title, files, [{...item, item: true}])
- write(item.id + '/previews/' + item.id + '-icon.png', PNG.sync.write(enlarge(icon(item), 16)))
- console.log(item.id, 'item icon 16x16')
+ bundle(id, item.title, files, [{...item, item: true}])
+ write(id + '/previews/' + id + '-icon.png', PNG.sync.write(enlarge(icon(item), 16)))
+ console.log(id, width + 'x' + height, tree.elements.length, 'cubes, held item')
 }
 bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])

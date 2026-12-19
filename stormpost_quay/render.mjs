@@ -8,6 +8,8 @@ import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive} from './paint.mjs'
+import {items, holdPose} from './items.mjs'
+import {ramps} from './paint.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -18,8 +20,8 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, light, yaw, pitch}) {
- const kind = mob ? 'entity' : 'blocks', folder = id + '/'
+export function load({id, mob, item, light, yaw, pitch}) {
+ const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  const painted = PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png'))
  return {
@@ -48,6 +50,47 @@ function shot(p, size, frame, pose, {quality = 1, backdrop = true, flat = false,
  view.place(p, pose)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
+}
+function views(p, rest) {
+ const quarter = Math.PI / 2
+ const views = {front: [0, 0], back: [2 * quarter, 0], left: [-quarter, 0], right: [quarter, 0], top: [0, quarter], bottom: [0, -quarter]}
+ const frames = Object.entries(views).map(([name, [a, b]]) => [name, {yaw: a, pitch: b, ...fit(rest, a, b)}])
+ const span = Math.max(...frames.map(([, f]) => f.span))
+ for (const [name, frame] of frames) savePng(p.out + name + '.png', shot(p, 480, {...frame, span}, undefined, {glow: false}))
+}
+// Held items: a hero render, six views, the texture and the hold pose for each camera,
+// drawn in grip space before the player arm transform. The 16 px icon preview comes from build.mjs.
+// A stand-in for the player's lower right arm in the space of the rightItem bone:
+// a skin-toned fist under a navy sleeve. It only appears in the hold previews.
+const arm = (() => {
+ const texture = new PNG({width: 32, height: 32})
+ const fill = (u, v, w, h, d, tones) => {
+  for (let y = 0; y < h + d; y++) for (let x = 0; x < 2 * (w + d); x++) {
+   const hex = tones[(x + y) % 5 === 0 ? 0 : y < d ? 2 : 1]
+   texture.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + y) * 32 + u + x))
+  }
+ }
+ fill(0, 0, 4, 3, 4, ['c48a64', 'd8a07a', 'e6b48e'])
+ fill(0, 8, 4, 9, 4, [ramps.navy[1], ramps.navy[2], ramps.navy[3]])
+ const bones = [{name: 'arm', pivot: [0, 0, 0], cubes: [
+  {origin: [-2, -3, -3], size: [4, 3, 4], uv: [0, 0]},
+  {origin: [-2, 0, -3], size: [4, 9, 4], uv: [0, 8]}
+ ]}]
+ return {bones, texture}
+})()
+function itemStills(p, item) {
+ const rest = vertices(p.bones), {yaw, pitch} = p
+ savePng(p.out + '3d.png', shot(p, 720, {yaw, pitch, ...fit(rest, yaw, pitch)}, undefined, {quality: 2, glow: false}))
+ views(p, rest)
+ savePng(p.out + 'texture.png', enlarge(p.atlas, 8))
+ for (const first of [true, false]) {
+  const pose = holdPose(item, first)
+  const frame = {yaw: .62, pitch: .3, ...fit([...vertices(p.bones, pose), ...vertices(arm.bones)], .62, .3, 1, 1.2)}
+  const view = stage(448, 448, frame)
+  view.place(arm)
+  view.place(p, pose)
+  savePng(p.out + 'hold-' + (first ? 'first' : 'third') + '.png', view.finish())
+ }
 }
 function stills(p) {
  const rest = vertices(p.bones), pose = p.clips.idle && poseAt(p.bones, p.clips.idle, 0)
@@ -92,6 +135,10 @@ function animations(p) {
  }
 }
 
+for (const item of items) {
+ if (picked.length && !picked.includes(item.id) || flags.has('--scene') || flags.has('--reels-only') || !wanted('*', item.id)) continue
+ itemStills(load({id: item.id, item: true, yaw: item.yaw ?? .62, pitch: .3}), item)
+}
 const chosen = products.filter(p => !picked.length || picked.includes(p.id))
 if (!flags.has('--scene')) for (const entry of chosen) {
  if (!wanted('*',entry.id)) continue

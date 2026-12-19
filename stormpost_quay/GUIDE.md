@@ -36,7 +36,7 @@ A paint name is a base material followed by optional layers, such as `red+bolt:0
 
 Full-cube building blocks use the `pavers` and `plating` paints. They skip the face bevel and wrap every 16 pixels, so neighbouring blocks join without a seam.
 
-Items live in [items.mjs](items.mjs). Each icon is a 16 by 16 fill map in the ramps above. The painter adds the dark outline around filled pixels, except around soft steam.
+Items live in [items.mjs](items.mjs). Each one is a hand-sized model, 4 to 16 units tall, built with the same kit and paints on a `grip_root` bone that binds to the hand. Round parts use stepped boxes that never overlap on a shared plane, because the face separation that suits a block shows as steps at this size. Each item names a grip point and a pitch for each camera, and the hold pose moves that point into the fist. Its inventory icon is a 16 by 16 fill map in the ramps above that matches the model. The painter adds the dark outline around filled pixels, except around soft steam.
 
 Draw the bolt from [motifs.mjs](motifs.mjs). It holds four sizes and picks the largest that fits. Keep brass and bolt yellow apart, because the bolt ramp glows. Reserve the red and blue dashes for paper.
 

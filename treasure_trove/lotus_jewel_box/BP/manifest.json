@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Jewel Box BP",
+    "description": "Treasure Trove • Lotus Jewel Box",
+    "uuid": "f2fa98fe-abc5-404a-824a-048d7855e686",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6707c38a-a908-408a-8f58-0b8c9644d8cd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5330e855-6908-4e4d-88cb-bf0e548a76a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

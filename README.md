@@ -1,6 +1,6 @@
 # Minecraft Bedrock modeling and textures
 
-Browse eight themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
+Browse nine themed add-ons and three [standalone packs](etc/). Open a collection for its models, animation reels and summon commands.
 
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|
@@ -22,6 +22,11 @@ Browse eight themed add-ons and three [standalone packs](etc/). Open a collectio
 | ![Bamboo Teahouse](bamboo_teahouse/previews/bamboo_teahouse.png) | ![Stormpost Quay](stormpost_quay/previews/stormpost_quay.png) |
 | Eight kitchen creatures and ten blocks from a mountain teahouse. | Eleven sky couriers and eight blocks from a landing above the clouds. |
 
+| [Treasure Trove](treasure_trove/) · [Download](treasure_trove/treasure_trove.mcaddon) |
+|:---:|
+| ![Treasure Trove](treasure_trove/previews/treasure_trove.png) |
+| Twelve animated reward chests that open on interaction, one in the style of each collection and four originals. |
+
 <details>
 <summary>Browse all models by theme</summary>
 
@@ -40,6 +45,8 @@ Browse eight themed add-ons and three [standalone packs](etc/). Open a collectio
 **Bamboo Teahouse** · [Wok Panda](bamboo_teahouse/wok_panda/) · [Steamer Boar](bamboo_teahouse/steamer_boar/) · [Noodle Sage](bamboo_teahouse/noodle_sage/) · [Silk Magpie](bamboo_teahouse/silk_magpie/) · [Dumpling Trio](bamboo_teahouse/dumpling_trio/) · [Bao Chick](bamboo_teahouse/bao_chick/) · [Chili Gecko](bamboo_teahouse/chili_gecko/) · [Teapot Tortoise](bamboo_teahouse/teapot_tortoise/) · [Steamer Stack](bamboo_teahouse/steamer_stack/) · [Scallion Pot](bamboo_teahouse/scallion_pot/) · [Bamboo Stalk](bamboo_teahouse/bamboo_stalk/) · [Bamboo Pole](bamboo_teahouse/bamboo_pole/) · [Flower Lantern](bamboo_teahouse/flower_lantern/) · [Blossom Banner](bamboo_teahouse/blossom_banner/) · [Tea Counter](bamboo_teahouse/tea_counter/) · [Lacquer Panel](bamboo_teahouse/lacquer_panel/) · [Jade Panel](bamboo_teahouse/jade_panel/) · [Jade Tile](bamboo_teahouse/jade_tile/)
 
 **Stormpost Quay** · [Dirigible Whale](stormpost_quay/dirigible_whale/) · [Courier Stork](stormpost_quay/courier_stork/) · [Thunder Ram](stormpost_quay/thunder_ram/) · [Copilot Corgi](stormpost_quay/copilot_corgi/) · [Postbox Strider](stormpost_quay/postbox_strider/) · [Parcel Mouse](stormpost_quay/parcel_mouse/) · [Letter Wren](stormpost_quay/letter_wren/) · [Tempest Ray](stormpost_quay/tempest_ray/) · [Balloon Octopus](stormpost_quay/balloon_octopus/) · [Beacon Tortoise](stormpost_quay/beacon_tortoise/) · [Dynamo Beetle](stormpost_quay/dynamo_beetle/) · [Storm Crate](stormpost_quay/storm_crate/) · [Airmail Parcel](stormpost_quay/airmail_parcel/) · [Letter Stack](stormpost_quay/letter_stack/) · [Quay Deck](stormpost_quay/quay_deck/) · [Quay Railing](stormpost_quay/quay_railing/) · [Mooring Post](stormpost_quay/mooring_post/) · [Storm Lantern](stormpost_quay/storm_lantern/) · [Windsock](stormpost_quay/windsock/)
+
+**Treasure Trove** · [Tidelock Coffer](treasure_trove/tidelock_coffer/) · [Astral Reliquary](treasure_trove/astral_reliquary/) · [Rift Casket](treasure_trove/rift_casket/) · [Lotus Jewel Box](treasure_trove/lotus_jewel_box/) · [Forge Strongbox](treasure_trove/forge_strongbox/) · [Glacier Chest](treasure_trove/glacier_chest/) · [Lacquer Treasure Box](treasure_trove/lacquer_treasure_box/) · [Airmail Strongbox](treasure_trove/airmail_strongbox/) · [Geode Chest](treasure_trove/geode_chest/) · [Royal Regalia Chest](treasure_trove/royal_regalia_chest/) · [Heartwing Chest](treasure_trove/heartwing_chest/) · [Emerald Jackpot](treasure_trove/emerald_jackpot/)
 
 </details>
 

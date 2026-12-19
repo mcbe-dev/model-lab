@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Casket BP",
+    "description": "Treasure Trove • Rift Casket",
+    "uuid": "2e9d2e0d-8758-447c-89b1-b0881cbf6c6e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9ec20e92-801a-4a11-8b73-e8f38a63727b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cc3b8558-d4c1-4085-8994-0e20c80d6203",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

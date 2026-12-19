@@ -1,0 +1,9 @@
+{
+  "resource_pack_name": "Emerald Jackpot",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "modelling_emerald_jackpot_key": {
+      "textures": "textures/items/emerald_jackpot_key"
+    }
+  }
+}

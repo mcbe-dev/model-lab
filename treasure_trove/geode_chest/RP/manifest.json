@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Chest RP",
+    "description": "Treasure Trove • Geode Chest",
+    "uuid": "486a3c1d-6b6f-4a93-8f53-9e8362ef9041",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "2ee610c5-f454-4fc8-83c5-80a82a15a2b7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

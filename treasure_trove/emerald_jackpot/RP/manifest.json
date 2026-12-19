@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emerald Jackpot RP",
+    "description": "Treasure Trove • Emerald Jackpot",
+    "uuid": "038b7e9d-87b6-4a43-80f9-e9dbd5771998",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ef375f20-5cf1-4f9d-8cc2-9d685de684b9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

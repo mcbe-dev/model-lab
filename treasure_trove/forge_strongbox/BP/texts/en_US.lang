@@ -1,0 +1,4 @@
+entity.modelling:forge_strongbox.name=Forge Strongbox
+item.spawn_egg.entity.modelling:forge_strongbox.name=Spawn Forge Strongbox
+item.modelling:forge_strongbox_key.name=Forge Key
+action.interact.modelling.unlock_chest=Unlock

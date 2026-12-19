@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Chest BP",
+    "description": "Treasure Trove • Geode Chest",
+    "uuid": "7fe22385-8da3-4c60-8eb2-0654b322916e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9085c8ba-1e6d-4672-8305-4b6982612ec3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "486a3c1d-6b6f-4a93-8f53-9e8362ef9041",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

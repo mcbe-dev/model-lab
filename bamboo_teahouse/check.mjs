@@ -86,6 +86,16 @@ function checkStates(id, client, server, controller, clips) {
   const timer = group['minecraft:timer']
   if (timer) assert(events[timer.time_down_event.event])
  }
+ const [fatal, spent] = server.components['minecraft:damage_sensor'].triggers
+ assert.equal(fatal.on_damage.event, 'modelling:death', id)
+ assert.deepEqual(fatal.on_damage.filters.all_of.map(f => f.test), ['has_damage', 'bool_property'], id)
+ assert.equal(fatal.on_damage.filters.all_of[0].value, 'fatal', id)
+ assert.equal(spent.on_damage.filters.domain, 'modelling:dying', id)
+ assert(fatal.deals_damage === 'no' && spent.deals_damage === 'no', id)
+ const roaming = Object.keys(component_groups['modelling:roaming'] ?? {})
+ assert(roaming.length && !roaming.some(key => key in server.components), id)
+ assert(events['modelling:death'].remove.component_groups.includes('modelling:roaming'), id)
+ assert.equal(component_groups['modelling:fading']['minecraft:movement'].value, 0, id)
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }

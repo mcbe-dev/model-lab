@@ -5,22 +5,22 @@ Browse nine themed add-ons and three [standalone packs](etc/). Open a collection
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|
 | ![Brinebound](brinebound/previews/brinebound.png) | ![Meridian Vault](meridian_vault/previews/meridian_vault.png) |
-| Seven copper-clad sea creatures and salvagers at a drowned gate. | Eleven clockwork custodians guard a celestial archive lit by blue fire. |
+| Ten copper-clad sea creatures and salvagers, five blocks and five items from a drowned gate. | Eleven clockwork custodians, five blocks and five items from a celestial archive lit by blue fire. |
 
 | [Void Hollow](void_hollow/) · [Download](void_hollow/void_hollow.mcaddon) | [Moonglaze Court](moonglaze_court/) · [Download](moonglaze_court/moonglaze_court.mcaddon) |
 |:---:|:---:|
 | ![Void Hollow](void_hollow/previews/void_hollow.png) | ![Moonglaze Court](moonglaze_court/previews/moonglaze_court.png) |
-| Nine creatures, two juveniles, two bosses and three blocks in a floating garden where a fallen star broke into singing crystals. | Eight porcelain creatures and six blocks from a moonlit lotus garden. |
+| Nine creatures, two juveniles, two bosses, eight blocks and five items in a floating garden where a fallen star broke into singing crystals. | Ten porcelain creatures, eleven blocks and five items from a moonlit lotus garden. |
 
 | [Cinder Foundry](cinder_foundry/) · [Download](cinder_foundry/cinder_foundry.mcaddon) | [Aurora Caravan](aurora_caravan/) · [Download](aurora_caravan/aurora_caravan.mcaddon) |
 |:---:|:---:|
 | ![Cinder Foundry](cinder_foundry/previews/cinder_foundry.png) | ![Aurora Caravan](aurora_caravan/previews/aurora_caravan.png) |
-| Eight iron creatures and nine blocks from a foundry that never closed. | Eight polar travellers and eight blocks from an expedition camp on the glacier. |
+| Ten iron creatures, fourteen blocks and five items from a foundry that never closed. | Ten polar travellers, thirteen blocks and five items from an expedition camp on the glacier. |
 
 | [Bamboo Teahouse](bamboo_teahouse/) · [Download](bamboo_teahouse/bamboo_teahouse.mcaddon) | [Stormpost Quay](stormpost_quay/) · [Download](stormpost_quay/stormpost_quay.mcaddon) |
 |:---:|:---:|
 | ![Bamboo Teahouse](bamboo_teahouse/previews/bamboo_teahouse.png) | ![Stormpost Quay](stormpost_quay/previews/stormpost_quay.png) |
-| Eight kitchen creatures and ten blocks from a mountain teahouse. | Eleven sky couriers and eight blocks from a landing above the clouds. |
+| Ten kitchen creatures, fifteen blocks and five items from a mountain teahouse. | Eleven sky couriers, thirteen blocks and five items from a landing above the clouds. |
 
 | [Treasure Trove](treasure_trove/) · [Download](treasure_trove/treasure_trove.mcaddon) |
 |:---:|

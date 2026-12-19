@@ -6,7 +6,7 @@ A raccoon counts every parcel twice and the stamps three times. It washes its pa
 
 [Standalone add-on](tally_raccoon.mcaddon) · [Blockbench project](tally_raccoon.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:tally_raccoon ~ ~ ~`. This creature rig has 10 bones and 33 cubes. The entity has 14 health. It plays `tally` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tally_raccoon ~ ~ ~`. This creature rig has 10 bones and 35 cubes. The entity has 14 health. It plays `tally` every twelve seconds at rest.
 
 <!-- clips:start -->
 

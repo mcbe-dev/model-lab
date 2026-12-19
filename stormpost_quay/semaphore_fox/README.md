@@ -6,7 +6,7 @@ A fox signals the incoming airships with two flags on its harness. It also signa
 
 [Standalone add-on](semaphore_fox.mcaddon) · [Blockbench project](semaphore_fox.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:semaphore_fox ~ ~ ~`. This creature rig has 12 bones and 38 cubes. The entity has 16 health. It plays `signal` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:semaphore_fox ~ ~ ~`. This creature rig has 12 bones and 40 cubes. The entity has 16 health. It plays `signal` every twelve seconds at rest.
 
 <!-- clips:start -->
 

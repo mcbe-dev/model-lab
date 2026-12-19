@@ -6,7 +6,7 @@ A crab guards the spare anchor of the quay. It drops it on any airship that trie
 
 [Standalone add-on](anchor_crab.mcaddon) · [Blockbench project](anchor_crab.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:anchor_crab ~ ~ ~`. This creature rig has 10 bones and 39 cubes. The entity has 18 health. It plays `heave` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:anchor_crab ~ ~ ~`. This creature rig has 10 bones and 42 cubes. The entity has 18 health. It plays `heave` every twelve seconds at rest.
 
 <!-- clips:start -->
 

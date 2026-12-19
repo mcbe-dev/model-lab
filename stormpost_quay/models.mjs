@@ -327,11 +327,12 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  for (const s of sides) {
   bone('ear_' + side(s), s * 6, 32, -8, 'head')
   within([s * 6.5, 32, -8], {roll: -s * 14}, () => {
+   // The ear thins toward its tip, so the steps never share a face and need no inflation.
    box('orange', 0, 2.5, 0, 8, 6, 3)
-   box('orange', 0, 6.5, 0, 6, 3, 3)
-   box('orange', 0, 8.8, 0, 3, 2, 3)
+   box('orange', 0, 6.5, .5, 6, 3, 2)
+   box('orange', 0, 8.8, 1, 3, 2, 1)
    box('pink', 0, 3, -1.6, 5, 5, 1)
-   box('pink', 0, 6.4, -1.6, 3, 2, 1)
+   box('pink', 0, 6.4, -.9, 3, 2, 1)
   })
  }
  bone('jaw', 0, 18.6, -17, 'head')
@@ -878,6 +879,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  })
  bone('heart', 0, 9, 1, null)
  box('slate', 0, 10, 1, 8, 8, 11)
+ box('slate', 0, 14.4, 2, 6, 1, 8)
  box('moss', 0, 13, -4, 7, 5, 3)
  box('slate', 0, 8, -4, 6, 4, 2)
  for (const s of sides) {
@@ -885,6 +887,8 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('slate', s * 4.6, 10.5, 2, 2, 6, 10)
   box('navy', s * 4.8, 10, 4, 2, 2, 6)
   box('ink', s * 4.6, 9.5, 8, 2, 3, 3)
+  // Two dark bars across the folded wing, the mark of a rock pigeon.
+  for (const z of [1, 3.5]) box('ink', s * 4.7, 11, z, 2, 3, 1)
  }
  bone('tail', 0, 11, 6)
  within([0, 11, 6], {pitch: 10}, () => {
@@ -953,6 +957,8 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  bone('heart', 0, 8, 0, null)
  box('red', 0, 9, 0, 16, 6, 12)
  box('red', 0, 12.5, 0, 12, 1, 9)
+ for (const s of sides) box('red', s * 4.5, 13.4, -2.5, 2, 1, 2)
+ box('red', 0, 11.5, -6.4, 10, 2, 1)
  box('cream', 0, 6, 0, 13, 1, 10)
  box('navy', 0, 13, 1, 6, 1, 5)
  box('gold', 0, 13.5, 1, 4, 1, 3)
@@ -1059,7 +1065,8 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  bone('heart', 0, 9, 3, null)
  box('slate', 0, 10, 3, 11, 9, 16)
  box('cream', 0, 5.5, 2, 8, 1, 12)
- box('navy', 0, 10.5, -.5, 12, 8, 7)
+ // The vest wraps the body top and sides, clear of its faces, so the body keeps its size.
+ box('navy', 0, 10, -.5, 12, 10, 7)
  box('gold', 0, 9.5, -4.2, 1, 4, 1)
  box('cream', 0, 12.5, -4.2, 4, 2, 1)
  bone('head', 0, 13, -5)
@@ -1067,6 +1074,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  box('ink', 0, 16, -13.2, 10, 3, 1)
  box('cream', 0, 18, -13.2, 8, 1, 1)
  for (const s of sides) box('ink+glint:1', s * 2.5, 16, -13.9, 2, 2, 1)
+ for (const s of sides) box('fur', s * 5.4, 13, -11, 2, 3, 3)
  box('cream', 0, 13.5, -15, 5, 3, 4)
  box('ink', 0, 14.6, -17.4, 2, 1, 1)
  box('moss', 0, 19.6, -9.5, 11, 1, 8)
@@ -1078,7 +1086,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
   box('slate', s * 4, 21, -7, 3, 3, 2)
   box('ink', s * 4, 21, -8.2, 1, 2, 1)
  }
- for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 9]]) {
+ for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 8.5]]) {
   bone('leg_' + name + '_' + side(s), s * 3.8, 6, z)
   box('slate', s * 3.8, 4, z, 4, 5, 4)
   box('ink', s * 3.8, 1, z - .5, 4, 2, 5)
@@ -1151,6 +1159,7 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  bone('head', 0, 14, -7)
  box('orange', 0, 16, -10, 9, 7, 7)
  box('cream', 0, 14, -12, 10, 3, 4)
+ for (const s of sides) box('cream', s * 5.6, 13.5, -10, 2, 2, 3)
  box('orange', 0, 15, -15.5, 4, 3, 4)
  box('cream', 0, 13.4, -15.5, 4, 1, 4)
  box('ink', 0, 15.6, -17.8, 2, 1, 1)

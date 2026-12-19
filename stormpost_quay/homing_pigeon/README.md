@@ -6,7 +6,7 @@ A pigeon flies the same route between two islands every day. It brings the reply
 
 [Standalone add-on](homing_pigeon.mcaddon) · [Blockbench project](homing_pigeon.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:homing_pigeon ~ ~ ~`. This creature rig has 7 bones and 26 cubes. The entity has 8 health. It plays `coo` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:homing_pigeon ~ ~ ~`. This creature rig has 7 bones and 31 cubes. The entity has 8 health. It plays `coo` every twelve seconds at rest.
 
 <!-- clips:start -->
 

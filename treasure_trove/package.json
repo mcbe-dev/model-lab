@@ -1,0 +1,17 @@
+{
+  "name": "treasure_trove",
+  "version": "1.0.0",
+  "description": "Treasure Trove reward chests",
+  "scripts": {
+    "test": "node check.mjs",
+    "build": "node build.mjs && node render.mjs && node docs.mjs"
+  },
+  "type": "commonjs",
+  "private": true,
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "gifenc": "^1.0.3",
+    "omggif": "^1.0.10",
+    "pngjs": "^7.0.0"
+  }
+}

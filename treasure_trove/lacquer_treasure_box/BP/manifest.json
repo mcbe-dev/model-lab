@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lacquer Treasure Box BP",
+    "description": "Treasure Trove • Lacquer Treasure Box",
+    "uuid": "00d9048d-3f36-4c7c-8292-5aab2b2d7589",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f4ca9778-96c0-4a52-8bf6-bfa12dbebd34",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8f4d023c-7d15-4e63-8f8d-f746c29e9bbe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

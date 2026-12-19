@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:geode_chest",
+      "geometry": {
+        "default": "geometry.modelling.geode_chest"
+      },
+      "textures": {
+        "default": "textures/entity/geode_chest"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.geode_chest.idle",
+        "unlock": "animation.modelling.geode_chest.unlock",
+        "open": "animation.modelling.geode_chest.open",
+        "opened": "animation.modelling.geode_chest.opened",
+        "close": "animation.modelling.geode_chest.close",
+        "hit": "animation.modelling.geode_chest.hit",
+        "state": "controller.animation.modelling.geode_chest"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.geode_chest"
+      ],
+      "spawn_egg": {
+        "base_color": "#2e3246",
+        "overlay_color": "#c79bff"
+      }
+    }
+  }
+}

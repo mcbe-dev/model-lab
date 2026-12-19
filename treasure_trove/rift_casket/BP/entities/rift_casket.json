@@ -1,0 +1,106 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:rift_casket",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:open": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:opened": {
+        "minecraft:timer": {
+          "time": 8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:close",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "modelling_chest",
+          "inanimate"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:persistent": {},
+      "minecraft:health": {
+        "value": 40,
+        "max": 40
+      },
+      "minecraft:collision_box": {
+        "width": 1,
+        "height": 1
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "bool_property",
+                    "subject": "self",
+                    "domain": "modelling:open",
+                    "value": false
+                  },
+                  {
+                    "test": "has_equipment",
+                    "subject": "other",
+                    "domain": "hand",
+                    "value": "modelling:rift_casket_key"
+                  }
+                ]
+              },
+              "event": "modelling:open",
+              "target": "self"
+            },
+            "use_item": true,
+            "swing": true,
+            "interact_text": "action.interact.modelling.unlock_chest"
+          }
+        ]
+      }
+    },
+    "events": {
+      "modelling:open": {
+        "set_property": {
+          "modelling:open": true
+        },
+        "add": {
+          "component_groups": [
+            "modelling:opened"
+          ]
+        }
+      },
+      "modelling:close": {
+        "set_property": {
+          "modelling:open": false
+        },
+        "remove": {
+          "component_groups": [
+            "modelling:opened"
+          ]
+        }
+      }
+    }
+  }
+}

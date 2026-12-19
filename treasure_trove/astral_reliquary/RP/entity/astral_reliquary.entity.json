@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:astral_reliquary",
+      "geometry": {
+        "default": "geometry.modelling.astral_reliquary"
+      },
+      "textures": {
+        "default": "textures/entity/astral_reliquary"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.astral_reliquary.idle",
+        "unlock": "animation.modelling.astral_reliquary.unlock",
+        "open": "animation.modelling.astral_reliquary.open",
+        "opened": "animation.modelling.astral_reliquary.opened",
+        "close": "animation.modelling.astral_reliquary.close",
+        "hit": "animation.modelling.astral_reliquary.hit",
+        "state": "controller.animation.modelling.astral_reliquary"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.astral_reliquary"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b3f86",
+        "overlay_color": "#7cd7ff"
+      }
+    }
+  }
+}

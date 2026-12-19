@@ -1,0 +1,89 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.lacquer_treasure_box": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "unlock": "q.property('modelling:open')"
+            },
+            {
+              "hit": "v.hurt"
+            }
+          ]
+        },
+        "unlock": {
+          "animations": [
+            "unlock"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "open": "q.all_animations_finished"
+            }
+          ]
+        },
+        "open": {
+          "animations": [
+            "open"
+          ],
+          "blend_transition": 0.05,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "opened": "q.all_animations_finished"
+            }
+          ]
+        },
+        "opened": {
+          "animations": [
+            "opened"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "close": "!q.property('modelling:open')"
+            }
+          ]
+        },
+        "close": {
+          "animations": [
+            "close"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "unlock": "q.property('modelling:open') && q.all_animations_finished"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "transitions": [
+            {
+              "unlock": "q.property('modelling:open')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

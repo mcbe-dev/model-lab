@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Chest BP",
+    "description": "Treasure Trove • Glacier Chest",
+    "uuid": "272a7339-c51e-41d9-8740-d2d062f54ff0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ad91d0da-5aa3-40e3-81f0-97ead0f8df19",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "66d79f6c-d008-42cd-8b3b-dc8b284c20ba",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

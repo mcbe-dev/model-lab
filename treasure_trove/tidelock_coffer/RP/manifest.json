@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tidelock Coffer RP",
+    "description": "Treasure Trove • Tidelock Coffer",
+    "uuid": "ca91e33e-c7e7-4a40-8ac9-09d900b0877d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ddda2dd5-6fcd-45ee-849d-b2e334d28191",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

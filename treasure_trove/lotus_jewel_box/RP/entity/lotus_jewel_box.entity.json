@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_jewel_box",
+      "geometry": {
+        "default": "geometry.modelling.lotus_jewel_box"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_jewel_box"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_jewel_box.idle",
+        "unlock": "animation.modelling.lotus_jewel_box.unlock",
+        "open": "animation.modelling.lotus_jewel_box.open",
+        "opened": "animation.modelling.lotus_jewel_box.opened",
+        "close": "animation.modelling.lotus_jewel_box.close",
+        "hit": "animation.modelling.lotus_jewel_box.hit",
+        "state": "controller.animation.modelling.lotus_jewel_box"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_jewel_box"
+      ],
+      "spawn_egg": {
+        "base_color": "#e9eef8",
+        "overlay_color": "#bfe9ff"
+      }
+    }
+  }
+}

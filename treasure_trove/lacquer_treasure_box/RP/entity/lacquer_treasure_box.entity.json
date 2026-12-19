@@ -1,0 +1,41 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lacquer_treasure_box",
+      "geometry": {
+        "default": "geometry.modelling.lacquer_treasure_box"
+      },
+      "textures": {
+        "default": "textures/entity/lacquer_treasure_box"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lacquer_treasure_box.idle",
+        "unlock": "animation.modelling.lacquer_treasure_box.unlock",
+        "open": "animation.modelling.lacquer_treasure_box.open",
+        "opened": "animation.modelling.lacquer_treasure_box.opened",
+        "close": "animation.modelling.lacquer_treasure_box.close",
+        "hit": "animation.modelling.lacquer_treasure_box.hit",
+        "state": "controller.animation.modelling.lacquer_treasure_box"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lacquer_treasure_box"
+      ],
+      "spawn_egg": {
+        "base_color": "#b5232a",
+        "overlay_color": "#7fe0a0"
+      }
+    }
+  }
+}

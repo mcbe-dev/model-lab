@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Dragster BP",
+    "description": "Brinebound • Anchor Dragster",
+    "uuid": "f7015046-d279-4a50-81c8-a73598b449d7",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8e4da065-6dfe-4de8-85ed-1453e3710d3b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "55605b4e-6f20-48f1-84cc-46d27318a7fb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -7,6 +7,7 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
+import {kartClips,kartClient,kartBehavior} from './karts.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,styles,itemIcon} from './items.mjs'
 process.chdir(import.meta.dirname)
@@ -68,7 +69,7 @@ for(const p of products){
  if(mob)Object.assign(description,{visible_bounds_width:8,visible_bounds_height:7,visible_bounds_offset:[0,1,0]})
  files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
  files['RP/textures/entity/'+id+'.png']=emissive(im)
-  const clips=animate(p),aliases={}
+  const clips=p.kart?kartClips(p):animate(p),aliases={}
   for(const [name,clip] of Object.entries(clips)){
    aliases[name.split('.').at(-1)]=name
    const animators={}
@@ -79,14 +80,16 @@ for(const p of products){
      keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
     }
    }
-   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
+   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,...clip.anim_time_update?{anim_time_update:clip.anim_time_update}:{},animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
  // Death comes first so a fatal blow skips the recoil. The clip holds its last pose.
  const dead={death:"!q.is_alive || q.property('modelling:dying')"}
  const hurt={hit:'v.hurt'},done={idle:'q.all_animations_finished'}
- files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
+ const kart=p.kart&&kartClient(p,ctl)
+ if(kart)files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:kart.controllers}
+ else files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
   idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.7'}]},
   walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[dead,hurt,{idle:'q.ground_speed < 0.03'}]},
   ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[dead,hurt,done]},
@@ -96,23 +99,25 @@ for(const p of products){
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
-  animations:{...aliases,state:ctl},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state']},render_controllers:[rc],
+  animations:{...aliases,...kart?kart.names:{state:ctl}},scripts:{pre_animation:kart?kart.pre:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:kart?kart.animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:'#eeff59'}
  }}}
+ const drive=p.kart&&kartBehavior(p,clips)
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,
-   properties:{'modelling:dying':{type:'bool',default:false,client_sync:true}}},
+   properties:drive?drive.properties:{'modelling:dying':{type:'bool',default:false,client_sync:true}}},
   // The death event plays the full clip on a living rig, then removes it. Roaming lives in its own group so
   // the death event can take it away. The rig then stays put until the clip ends.
   component_groups:{
-   'modelling:roaming':{'minecraft:movement':{value:.17},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
+   'modelling:roaming':drive?drive.driving:{'minecraft:movement':{value:.17},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
     'minecraft:behavior.random_look_around':{priority:5}},
+   ...drive?.groups,
    'modelling:fading':{'minecraft:timer':{time:clips['animation.modelling.'+id+'.death'].animation_length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},
     'minecraft:movement':{value:0},'minecraft:body_rotation_blocked':{}},
    'modelling:gone':{'minecraft:instant_despawn':{}}
   },
   components:{'minecraft:physics':{},'minecraft:breathable':{breathes_air:true,breathes_water:true,total_supply:15},'minecraft:health':{value:30,max:30},'minecraft:collision_box':p.collision,
-   'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:false},'minecraft:jump.static':{},'minecraft:pushable':{is_pushable:true},
+   'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:false},...p.kart?{}:{'minecraft:jump.static':{}},'minecraft:pushable':{is_pushable:true},
    // A fatal blow never lands. It starts the death event instead, so health never reaches zero and the
    // vanilla sideways flop and early removal never happen. A dying rig ignores further damage.
    'minecraft:damage_sensor':{triggers:[
@@ -122,7 +127,8 @@ for(const p of products){
   events:{
    'minecraft:entity_spawned':{add:{component_groups:['modelling:roaming']}},
    'modelling:death':{remove:{component_groups:['modelling:roaming']},add:{component_groups:['modelling:fading']},set_property:{'modelling:dying':true}},
-   'modelling:remove':{add:{component_groups:['modelling:gone']}}
+   'modelling:remove':{add:{component_groups:['modelling:gone']}},
+   ...drive?.events
   }
  }}
 

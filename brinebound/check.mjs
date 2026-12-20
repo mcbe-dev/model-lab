@@ -44,7 +44,8 @@ for(const {id} of products){
  assert.equal(dying.deals_damage,'no')
  const death=bp.events['modelling:death']
  assert.deepEqual(death.remove.component_groups,['modelling:roaming'])
- for(const c of ['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around','minecraft:movement'])
+ const kart=products.find(p=>p.id===id).kart
+ for(const c of kart?['minecraft:rideable','minecraft:input_ground_controlled','minecraft:movement']:['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around','minecraft:movement'])
   assert(!bp.components[c]&&bp.component_groups['modelling:roaming'][c])
  assert.equal(bp.component_groups['modelling:fading']['minecraft:movement'].value,0)
  const geo=read(id+'/RP/models/entity/'+id+'.geo.json')['minecraft:geometry'][0]
@@ -90,10 +91,17 @@ for(const {id} of products){
   assert(cargo.length>=2&&cargo.every(e=>groups.get('body').children.includes(e.uuid)))
   assert(clips[client.animations.reveal].bones.lid.rotation)
  }
- const played=new Set()
- for(const state of Object.values(ctl.states)){
-  for(const key of state.animations){assert(clips[client.animations[key]]);played.add(client.animations[key])}
-  for(const next of state.transitions??[])assert(ctl.states[Object.keys(next)[0]])
+ // Every clip plays from a controller state or straight from the animate list, as karts do with their layers.
+ const played=new Set(),controllers=load('animation_controllers').animation_controllers
+ for(const entry of client.scripts.animate){
+  const ref=client.animations[typeof entry==='string'?entry:Object.keys(entry)[0]]
+  if(clips[ref]){played.add(ref);continue}
+  const c=controllers[ref]
+  assert(c&&c.states[c.initial_state])
+  for(const state of Object.values(c.states)){
+   for(const key of state.animations??[]){assert(clips[client.animations[key]]);played.add(client.animations[key])}
+   for(const next of state.transitions??[])assert(c.states[Object.keys(next)[0]])
+  }
  }
  assert.deepEqual(played,new Set(Object.keys(clips)))
  for(const [name,clip] of Object.entries(clips)){
@@ -230,5 +238,5 @@ for(const {id,title,kind} of items){
  for(const view of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])assert(fs.existsSync(id+'/previews/'+id+'-'+view+'.png'))
  console.log('PASS',id,cubes.length,'cubes held item')
 }
-for(const args of [['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
+for(const args of [['clearance.mjs'],['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
  execFileSync(process.execPath,args,{stdio:'inherit'})

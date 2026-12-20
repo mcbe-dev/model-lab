@@ -1152,3 +1152,317 @@ for(const s of sides){
 }
 plume('bubble_',.25,39.75,.25,'foam')
 p.note='The legs carry the bell in a stiff two-beat stride.'
+
+// The fifth crew races. Each kart is a machine in the same mold as the fourth crew: porthole lamps,
+// verdigris plate, bronze trim, rose enamel and ivory blade spokes. The body bone carries the whole kart for
+// spins, slides and drops. The sprung chassis rides on it, so suspension moves never push a wheel through the
+// floor. Every hidden part (booster, nitro stage, launcher, flag mast and all smoke, spark and flame cubes)
+// is parked fully inside a closed housing and only comes out when a clip moves it, so no clip has to hide it.
+function kartStart(id,story,span,color,{seat,collision=[1.3,1.1],yaw=.62,pitch=.24,...rest}){
+ start(id,'boost',story,span,7,collision[0],collision[1],color,yaw,pitch,true)
+ // The body bone carries the whole kart from the floor. The sprung chassis rides on it.
+ p.bones[1].pivot=[0,0,0]
+ joint('chassis',[0,4,0],'body')
+ p.joints={}
+ p.kart={seat,wheels:[],rear:[],parked:[],portals:new Set(),middle:7,drop:11,sag:1,...rest}
+}
+// A portal is a surface cube that a parked part passes through on its way out, such as a hatch well.
+const portal=()=>p.kart.portals.add(b.cubes.at(-1))
+// Mark every cube of the current bone that sits above a parked part's housing inside its footprint, so the
+// part may pass through it on the way out.
+function portalsAbove(x,z,wx,wz,from){
+ for(const c of b.cubes){
+  const [cx,cz]=[c.origin[0]+c.size[0]/2,c.origin[2]+c.size[2]/2]
+  if(c.origin[1]>=from-.01&&Math.abs(cx-x)<(c.size[0]+wx)/2-.01&&Math.abs(cz-z)<(c.size[2]+wz)/2-.01)p.kart.portals.add(c)
+ }
+}
+// Parked bones start inside a housing. Clips move them by `out` to their working spot.
+function parked(name,park,parent,out){
+ joint(name,park,parent)
+ p.kart.parked.push(name)
+ if(out)p.kart.fx??={},p.kart.fx[name]=out
+}
+function tire(name,x,r,z,w,parent){
+ joint(name,[x,r,z],parent)
+ const d=2*r
+ box('dark',x,r,z,w,d,d-2)
+ box('dark',x,r,z,w,d-2,d)
+ box('foam',x,r,z,w-1,d-1,d-1)
+ // A center wheel, as on the cycle, shows its hub on both sides.
+ for(const s of x?[Math.sign(x)]:sides){
+  box('bronze',x+s*w/2,r,z,1,d-4,d-4)
+  box('blade',x+s*(w/2+.5),r,z,1,d-3,1)
+  box('blade',x+s*(w/2+.5),r,z,1,1,d-3)
+  box('gold',x+s*(w/2+1),r,z,1,1,1)
+ }
+ p.kart.wheels.push({name,x,r,z,w})
+}
+// Front wheels steer on knuckles. A short bronze kingpin arm faces the body.
+function axle(front,x,r,z,w){
+ if(front)for(const s of sides){
+  const k='knuckle_'+tag(s)
+  joint(k,[s*x,r,z],'body')
+  box('bronze',s*(x-w/2-.5),r,z,1,2,2)
+  tire('wheel_f'+tag(s),s*x,r,z,w,k)
+ }else for(const s of sides){
+  tire('wheel_r'+tag(s),s*x,r,z,w,'body')
+  p.kart.rear.push({x:s*x,r,z,w})
+ }
+ use('chassis')
+}
+// Empty driver seat. The space above the cushion and ahead of it stays clear for the rider.
+function seat(z,y,paint='rose'){
+ box(paint,0,y-1,z,8,2,6)
+ box('dark',0,y-2.5,z,6,1,5)
+ box(paint,0,y+4,z+3.5,8,8,2)
+ box('bronze',0,y+8.5,z+3.5,6,1,2)
+ for(const s of sides)box('bronze',s*4.5,y+1,z+1,1,3,5)
+ box('gold',0,y+4,z+4.6,2,2,1)
+}
+// The steering wheel turns with the steer layer.
+function helm(y,z){
+ box('bronze',0,y-1,z-1.5,2,2,2)
+ joint('helm',[0,y,z],'chassis')
+ box('dark',0,y,z,4,1,1)
+ box('dark',0,y,z,1,4,1)
+ for(const s of sides){box('bronze',s*2,y,z,1,3,1);box('bronze',0,y+s*2,z,3,1,1)}
+ box('gold',0,y,z-.6,1,1,1)
+ use('chassis')
+}
+// Two hatch plates hinge at the deck edges over a dark well. Under them the booster housing sits parked.
+// Stage two (nitro tube, tanks and the long flame) is parked inside the booster.
+function boosterRig({x=0,y,z,top,hw,len,nozzle=[0,0,3.5],core=2.6}){
+ box('dark',x,top,z,2*hw-2,1,len-2)
+ portal()
+ portalsAbove(x,z+1.5,6,6,y+2)
+ for(const s of sides){
+  joint('hatch_'+tag(s),[x+s*hw,top+1,z],'chassis')
+  box('reef',x+s*hw/2,top+1,z,hw,1,len)
+  box('bronze',x+s*1,top+1.5,z,1,1,len-1)
+ }
+ parked('booster',[x,y,z],'chassis')
+ box('bronze',x,y,z,6,4,6)
+ box('rose',x,y,z-.5,5,3,6)
+ for(const s of sides)box('dark',x+s*1.5,y,z+3,2,2,1)
+ for(const s of sides)box('blade',x+s*2.5,y+2,z,1,1,5)
+ box('gold',x,y+2,z-2.5,2,1,1)
+ parked('nitro',[x,y,z],'booster')
+ box('rose',x,y,z,3,3,5)
+ box('bronze',x,y,z+2,4,4,1)
+ box('dark',x,y,z+core,2,2,1)
+ for(const s of sides){
+  parked('tank_'+tag(s),[x,y,z],'booster')
+  box('reef',x,y,z,2,2,5)
+  box('gold',x,y,z-3,1,1,1)
+  box('bronze',x,y,z+1,3,3,1)
+ }
+ // Flame pivots sit at the front of the flame, so the flame grows backward from the nozzle.
+ for(const s of sides){
+  parked('flame_0'+tag(s),[x+s*1.5,y,z-3],'booster')
+  box('flare',x+s*1.5,y,z-1,2,2,4)
+  box('light',x+s*1.5,y,z-.5,1,1,5)
+ }
+ parked('flame_1',[x,y,z-3],'nitro')
+ box('flare',x,y,z,4,4,5)
+ box('light',x,y,z+.5,2,2,6)
+ box('violet',x,y,z-.5,3,3,3)
+ p.kart.booster={x,y,z,top,nozzle}
+ use('chassis')
+}
+// The item launcher pops up through a lid in the nose and fires forward.
+function launcherRig({y,z,top,lid=6,parent='chassis'}){
+ use(parent)
+ box('dark',0,top,z,3,1,lid-1)
+ portal()
+ portalsAbove(0,z,3,lid-1,y+1.5)
+ joint('lid',[-2,top+1,z],parent)
+ box('rose',0,top+1,z,4,1,lid)
+ box('gold',1,top+1.5,z,1,1,1)
+ parked('launcher',[0,y,z+1],parent)
+ box('bronze',0,y,z+1,3,3,3)
+ box('reef',0,y,z,2,2,3)
+ box('dark',0,y,z-1.6,1,1,1)
+ p.kart.launcher={y,z,top}
+ use('chassis')
+}
+// A two-stage mast with a checkered pennant is parked in the deck for the finish line.
+function mastRig({x,y,z,top,reach=[6,4]}){
+ box('dark',x,top+.5,z,2,1,2)
+ portal()
+ for(const c of b.cubes)if(c.paint!=='dark'&&c.origin[1]+c.size[1]>y&&c.origin[1]<top+1&&Math.abs(c.origin[0]+c.size[0]/2-x)<c.size[0]/2&&Math.abs(c.origin[2]+c.size[2]/2-z)<c.size[2]/2&&c.origin[1]>=y+2)p.kart.portals.add(c)
+ parked('mast',[x,y,z],'chassis')
+ box('bronze',x,y,z,1,4,1)
+ parked('mast2',[x,y,z],'mast')
+ box('gold',x,y,z,1,4,1)
+ parked('flag',[x,y,z],'mast2')
+ box('flag',x+2,y+.5,z,3,3,1)
+ p.kart.mast={x,y,z,top,reach}
+ use('chassis')
+}
+// Exhaust puffs, drift smoke and three stages of drift sparks wait inside the deck.
+function fxRig(park){
+ for(let i=0;i<3;i++)parked('puff_'+i,park,'chassis'),box('foam',...park,[2,2,1][i],[2,2,1][i],[2,2,1][i])
+ for(const w of p.kart.rear){
+  const t=w.x<0?'l':'r'
+  for(let i=0;i<2;i++)parked('smoke_'+t+i,park,'chassis'),box('foam',...park,3-i,3-i,3-i)
+  for(const [k,paint] of [['a','azure'],['b','flare'],['c','violet']]){
+   parked('spark_'+k+t,park,'chassis')
+   box(paint,...park,1,1,2)
+   box(paint,park[0],park[1]+1,park[2]+1,1,1,1)
+   box(paint,park[0],park[1]-1,park[2]+1,1,1,1)
+  }
+ }
+ p.kart.fxPark=park
+ use('chassis')
+}
+function fan(x,y,z,reach){
+ joint('wheel_fan',[x,y,z],'chassis')
+ box('dark',x,y,z,2,2,1)
+ for(const s of sides){box('blade',x+s*(reach/2+.5),y,z,reach,1,1);box('blade',x,y+s*(reach/2+.5),z,1,reach,1)}
+ use('chassis')
+}
+
+// Hull Racer: a lifeboat hull cut down into a kart.
+kartStart('hull_racer','A lifeboat hull that the salvage crew cut down, bolted to four wheels and fitted with a booster from a wrecked torpedo. One porthole lamp leads the way and the deck hatches hide a nitro stage behind the seat.',46,'#31746b',
+ {seat:{z:2,y:6},exhaust:[[4.5,8,16.9],[-4.5,8,16.9]],rollTurns:2,rearRadius:4.5,yaw:2.75,pitch:.42})
+axle(true,9,3,-10,3)
+axle(false,9,4.5,10,3)
+box('reef',0,3,4,14,2,20)
+box('reef',0,3,-10,10,2,12)
+box('dark',0,2,0,10,1,26)
+for(const s of sides){
+ box('reef',s*5.5,5.5,2,3,5,14)
+ box('bronze',s*5.5,8.5,2,3,1,14)
+ box('rose',s*7,5.5,2,1,2,10)
+ box('gold',s*7.1,5.5,-2,1,1,1);box('gold',s*7.1,5.5,4,1,1,1)
+}
+// A solid bow ahead of the rider's feet carries the lamp and hides the item launcher.
+box('reef',0,6.5,-12,10,7,10)
+box('reef',0,5.5,-12,12,5,8)
+for(const s of sides){box('rose',s*4.5,10.5,-12,1,1,8);box('gold',s*6.1,5.5,-15,1,1,1);box('gold',s*5.1,8.5,-15,1,1,1)}
+box('bronze',0,11,-8,4,2,2)
+box('bronze',0,3.5,-17.5,14,2,1)
+port(0,7,-17.6,3)
+seat(2,6)
+helm(12.5,-6.5)
+box('reef',0,6,11,12,6,8)
+for(const s of sides)box('rose',s*4.5,9.5,11,3,1,8)
+box('bronze',0,3.5,15.5,14,2,1)
+for(const s of sides){box('bronze',s*4.5,8,15.5,2,2,1);box('dark',s*4.5,8,16.2,1,1,1)}
+box('dark',0,5.5,15.6,1,1,2)
+boosterRig({y:6,z:11,top:10,hw:4,len:8})
+launcherRig({y:7,z:-12.5,top:10})
+mastRig({x:0,y:9,z:5.5,top:14.5})
+fan(0,5.5,16.6,2)
+fxRig([0,6,10])
+p.note='The wheels make one turn per meter of rolling driven by the measured speed, so they never wind backwards between states.'
+
+// Bathy Buggy: a bathysphere crew cab on four balloon tires with snorkel exhausts.
+kartStart('bathy_buggy','A dune buggy built around the open crew ring of a retired bathysphere. It rides high on four balloon tires, breathes through two snorkel stacks and keeps its booster in the engine bell behind the seat.',54,'#509b7d',
+ {seat:{z:1,y:9},exhaust:[[6.5,19.5,5.5],[-6.5,19.5,5.5]],puffTravel:[0,7,4],rollTurns:1,rearRadius:5,middle:9,yaw:2.75,pitch:.42})
+axle(true,10,5,-10,3)
+axle(false,10,5,10,3)
+box('reef',0,6,1,14,2,24)
+box('dark',0,4.5,1,10,1,20)
+// The crew ring: two curved side walls with portholes either side of the seat.
+for(const s of sides){
+ box('reef',s*6,10,.5,2,6,11)
+ box('reef',s*5.5,10,.5,3,4,11)
+ box('bronze',s*6,13.5,.5,3,1,11)
+ for(const z of [-3,3])box('gold',s*7.2,12,z,1,1,1)
+ box('dark',s*7.2,9,-3.5,1,2,2)
+ box('light',s*7.4,9,-3.5,1,1,1)
+}
+box('reef',0,8.5,-12,12,7,8)
+box('reef',0,7.5,-12,12,5,6)
+box('bronze',0,12.5,-12,10,1,6)
+box('bronze',0,5.5,-16.5,16,2,1)
+for(const s of sides)port(s*3.5,8.5,-16.7,2)
+box('rose',0,11.5,-16.2,10,1,1)
+box('bronze',0,13,-10,4,2,2)
+seat(1,9)
+helm(15,-8)
+box('reef',0,9.5,11,12,7,8)
+box('reef',0,9,11,10,7,9)
+for(const s of sides){box('rose',s*4.5,13.5,11,3,1,8);box('bronze',s*6.5,16,5.5,2,6,2);box('dark',s*6.5,19.25,5.5,1,1,1);box('reef',s*6.5,18.5,5.5,3,1,3)}
+box('bronze',0,6.5,15.5,14,2,1)
+box('dark',0,9.5,15.6,1,1,2)
+boosterRig({y:9.5,z:11,top:13,hw:4,len:8})
+launcherRig({y:8.5,z:-13,top:13})
+mastRig({x:0,y:12,z:4.5,top:17.5})
+fan(0,9.5,16.6,2)
+fxRig([0,9,11])
+p.note='The balloon tires turn once per 1.96 meters, driven by the measured speed.'
+
+// Anchor Dragster: a long, low rail with a ship's anchor for a rear wing.
+kartStart('anchor_dragster','A long, low dragster with tiny front wheels, fat rear slicks and a ship\'s anchor bolted across its tail. The flukes curl up beside the slicks and the booster fires straight over the anchor stock.',52,'#d83356',
+ {seat:{z:2,y:5},exhaust:[[4.5,6.5,15.4],[-4.5,6.5,15.4]],rollTurns:1,rearRadius:5,yaw:2.45,pitch:.42})
+axle(true,6,2.5,-17,2)
+axle(false,9,5,9,4)
+box('rose',0,3,2,8,2,18)
+box('rose',0,3,-13,6,2,12)
+box('dark',0,2,-4,4,1,28)
+box('rose',0,6,-13,6,4,14)
+box('rose',0,5.5,-13,8,3,10)
+box('bronze',0,8.5,-14,4,1,10)
+box('rose',0,5,-21,4,2,2)
+port(0,6,-20.6,2)
+for(const s of sides){box('bronze',s*3.5,7.5,-17,1,1,4);box('gold',s*4.1,5.5,-9,1,1,1)}
+// Side rails around the cockpit.
+for(const s of sides){box('rose',s*4.5,6,2,1,4,10);box('bronze',s*4.5,8.5,2,1,1,10)}
+box('bronze',0,9.5,-9,4,1,2)
+seat(2,5,'reef')
+helm(11,-7.5)
+box('reef',0,7,10,10,6,8)
+box('reef',0,7,10,8,8,6)
+for(const s of sides){box('bronze',s*4.5,6.5,14.5,2,2,1);box('dark',s*4.5,6.5,14.6,1,1,2);box('rose',s*4,10.5,10,2,1,8)}
+box('bronze',0,4,14.5,10,2,1)
+box('dark',0,7,14.4,1,1,2)
+// The anchor lies across the tail below the flame line: stock as a bumper bar, flukes curling up at the ends.
+box('bronze',0,3.5,16,4,3,2)
+box('bronze',0,4,17.5,16,1,1)
+for(const s of sides){line('rose',s*3,3,s*8,6,17.5,2,2);box('rose',s*8.5,7,17.5,2,3,2);box('gold',s*8.5,9,17.5,1,1,1)}
+box('rose',0,3,18.5,6,2,1)
+box('gold',0,6,16.5,2,2,2)
+// The core sits a little deeper so it clears the hull's back face while parked.
+boosterRig({y:7,z:10.5,top:10,hw:4,len:7,core:2.4})
+launcherRig({y:6,z:-13,top:9})
+mastRig({x:0,y:8,z:5.5,top:13.5})
+fan(0,7,15.4,2)
+fxRig([0,7,10])
+p.note='The rear slicks turn once per 1.96 meters and the small front wheels twice, both driven by the measured speed.'
+
+// Torpedo Cycle: a practice torpedo with a saddle, two wheels and a lamp on the fork.
+kartStart('torpedo_cycle','A practice torpedo that the crew fitted with a saddle, two wheels and a steering fork. The porthole lamp turns with the bars, and the tail fairing hides the booster that once drove the torpedo.',46,'#205052',
+ {seat:{z:3,y:13},exhaust:[[3,13,16.9],[-3,13,16.9]],rollTurns:1,rearRadius:4.5,bike:true,collision:[.8,1.2],yaw:2.55,pitch:.38})
+joint('fork',[0,4.5,-12],'body')
+for(const s of sides){box('bronze',s*2.5,9,-12,1,9,2);box('dark',s*2.5,4.5,-12,1,2,2)}
+box('reef',0,12,-13,6,5,5)
+box('bronze',0,14,-9.5,2,2,3)
+box('dark',0,15,-8.5,10,1,1)
+for(const s of sides)box('dark',s*5.5,15,-8.5,2,2,2)
+port(0,12,-15.8,2)
+tire('wheel_f',0,4.5,-12,3,'fork')
+use('body')
+tire('wheel_r',0,4.5,12,3,'body')
+p.kart.rear.push({x:0,r:4.5,z:12,w:3})
+use('chassis')
+box('reef',0,8,0,6,6,13)
+box('reef',0,8,0,8,4,12)
+box('rose',0,8,-5.5,7,5,1)
+box('rose',0,8,5.5,7,5,1)
+for(const s of sides){box('bronze',s*4.1,8,0,1,2,8);box('gold',s*4.2,8,-3,1,1,1);box('gold',s*4.2,8,3,1,1,1)}
+box('dark',0,4.5,0,4,1,10)
+box('rose',0,12,2,5,2,7)
+box('dark',0,11,-4,4,2,3)
+box('reef',0,15,11,8,6,9)
+box('reef',0,15,11.5,6,5,10)
+for(const s of sides){box('rose',s*4.1,15,11,1,2,7);box('bronze',s*3,13,16,2,2,1);box('dark',s*3,13,16.4,1,1,1)}
+box('dark',0,15,16.1,1,1,2)
+box('bronze',0,12,7.5,2,1,4)
+boosterRig({y:15,z:11.5,top:18,hw:4,len:7})
+launcherRig({y:12,z:-13,top:14.5,lid:4,parent:'fork'})
+mastRig({x:0,y:15,z:7,top:18})
+fan(0,15,17.1,2)
+fxRig([0,14.5,11])
+p.note='Both wheels turn once per 1.77 meters, driven by the measured speed. The bike leans into turns instead of turning a pair of front wheels.'

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anchor Dragster RP",
+    "description": "Brinebound • Anchor Dragster",
+    "uuid": "55605b4e-6f20-48f1-84cc-46d27318a7fb",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f50b2e0a-34c7-423e-8e1b-0818a4e75de4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

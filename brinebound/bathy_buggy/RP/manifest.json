@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bathy Buggy RP",
+    "description": "Brinebound • Bathy Buggy",
+    "uuid": "9ac4322e-284d-423d-85cd-d35170a5f5f2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1fdc4be3-a352-4a6d-84af-d7b40651d7eb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

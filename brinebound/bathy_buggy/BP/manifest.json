@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bathy Buggy BP",
+    "description": "Brinebound • Bathy Buggy",
+    "uuid": "e359f5f2-71da-40cc-80fd-dcbfaba56496",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2b27c21e-7fac-41ed-8245-c85ab8911c09",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9ac4322e-284d-423d-85cd-d35170a5f5f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

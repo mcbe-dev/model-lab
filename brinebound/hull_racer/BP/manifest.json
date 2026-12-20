@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hull Racer BP",
+    "description": "Brinebound • Hull Racer",
+    "uuid": "d70a5fa7-0cd0-4856-8ac5-445f1184a71d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "fe825936-4505-4b2e-8324-95541dc6d086",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "aedf4f4b-ae58-4d19-800b-738b2a7409de",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

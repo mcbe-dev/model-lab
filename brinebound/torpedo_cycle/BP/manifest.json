@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Torpedo Cycle BP",
+    "description": "Brinebound • Torpedo Cycle",
+    "uuid": "2052d525-3ec4-49e6-8731-de28fe2d538f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3d35d86e-f213-415a-8e32-109da4590232",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b3eb82ca-fe91-47e4-8ebf-9862cfd7d13e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

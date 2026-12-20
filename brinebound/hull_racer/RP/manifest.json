@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Hull Racer RP",
+    "description": "Brinebound • Hull Racer",
+    "uuid": "aedf4f4b-ae58-4d19-800b-738b2a7409de",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f8e148e4-6188-4471-827a-a038283dc66d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

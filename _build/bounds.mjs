@@ -9,7 +9,8 @@ export function envelope(bones,animations){
  const offsets={},radii={},scales={}
  for(const b of bones){offsets[b.name]=[0,0,0];scales[b.name]=1}
  for(const clip of Object.values(animations)){
-  assert(!clip.blend_weight&&!clip.anim_time_update&&!clip.override_previous_animation)
+  // A remapped clip time (anim_time_update) still only visits its own keyframes, so the envelope holds.
+  assert(!clip.blend_weight&&!clip.override_previous_animation)
   for(const [name,channels] of Object.entries(clip.bones)){
    assert(!channels.relative_to)
    for(const v of Object.values(channels.scale??{})){

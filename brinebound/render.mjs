@@ -7,6 +7,7 @@ import {products} from './models.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,arm,styles,orient} from './items.mjs'
 import {renderScene} from './scene.mjs'
+import {previews,fade} from './karts.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
 const {sin,cos,PI}=Math
@@ -42,7 +43,39 @@ for(const p of members){
  p.out=dir+'previews/'+id+'-'
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
+// Karts preview each clip with its layers composed the way the game adds them: the roll and rev layers at a
+// plausible rate, and a layer clip over the drive loop at its controller fade. Rotations are wrapped to one
+// turn, which draws the same pose and lets reel blends take the short way round.
 function pose(p,clip,t){
+ if(!p.kart||!p.clips[clip])return single(p,clip,t)
+ const spec=previews[clip]??{},len=p.clips[clip].animation_length,parts=[]
+ const integral=(rate,end)=>{
+  if(typeof rate!=='function')return (rate??0)*end
+  let sum=0;for(let i=0;i<Math.round(end*20);i++)sum+=(rate(i/20)+rate((i+1)/20))/40
+  return sum
+ }
+ const wrapTime=(name,x)=>{const l=p.clips[name].animation_length;return (x%l+l)%l}
+ if(spec.base){
+  parts.push([spec.base,wrapTime(spec.base,t),1],[clip,t,fade(clip,t,len)])
+  if(clip.startsWith('drift_')&&clip!=='drift_sparks')parts.push(['drift_sparks',t,1])
+ }else parts.push([clip,t,1])
+ if(clip==='drift_sparks')parts.unshift(['drive',wrapTime('drive',t),1])
+ if(clip!=='roll')parts.push(['roll',wrapTime('roll',integral(spec.roll,t)),1])
+ if(p.clips.rev&&clip!=='rev')parts.push(['rev',wrapTime('rev',integral(spec.rev??2,t)),1])
+ const out=single(p,'',0)
+ for(const [name,time,w] of parts){
+  const q=single(p,name,time)
+  for(const [bone,v] of Object.entries(q))if(p.clips[name].bones[bone]){
+   const o=out[bone]
+   o.position=o.position.map((a,i)=>a+w*v.position[i])
+   o.rotation=o.rotation.map((a,i)=>a+w*v.rotation[i])
+   o.scale=o.scale.map((a,i)=>a*(1+w*(v.scale[i]-1)))
+  }
+ }
+ for(const o of Object.values(out))o.rotation=o.rotation.map(a=>((a+180)%360+360)%360-180)
+ return out
+}
+function single(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
   return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
@@ -160,10 +193,13 @@ if(audit){
   p.edge=Infinity
   for(const [,a,e] of views)camera(100,100,a,e,p.span,p.center).place(p,'',0)
   const c=camera(100,100,p.yaw,p.pitch,p.span*margin(p),p.center)
+  let worst=''
   for(const [clip,track] of Object.entries(p.clips)){
+   const before=p.edge
    for(let i=0;i<=track.animation_length*20;i++)c.place(p,clip,i/20)
+   if(p.edge<before)worst=clip
   }
-  console.log(p.id,'minimum camera clearance',p.edge.toFixed(2)+'%')
+  console.log(p.id,'minimum camera clearance',p.edge.toFixed(2)+'%',p.edge<0?'in '+worst:'')
   if(p.edge<0)process.exitCode=1
  }
  process.exit()

@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:torpedo_cycle",
+      "geometry": {
+        "default": "geometry.modelling.torpedo_cycle"
+      },
+      "textures": {
+        "default": "textures/entity/torpedo_cycle"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.torpedo_cycle.idle",
+        "start": "animation.modelling.torpedo_cycle.start",
+        "drive": "animation.modelling.torpedo_cycle.drive",
+        "reverse": "animation.modelling.torpedo_cycle.reverse",
+        "roll": "animation.modelling.torpedo_cycle.roll",
+        "rev": "animation.modelling.torpedo_cycle.rev",
+        "steer_left": "animation.modelling.torpedo_cycle.steer_left",
+        "steer_right": "animation.modelling.torpedo_cycle.steer_right",
+        "drift_left": "animation.modelling.torpedo_cycle.drift_left",
+        "drift_right": "animation.modelling.torpedo_cycle.drift_right",
+        "drift_sparks": "animation.modelling.torpedo_cycle.drift_sparks",
+        "accel": "animation.modelling.torpedo_cycle.accel",
+        "brake": "animation.modelling.torpedo_cycle.brake",
+        "boost": "animation.modelling.torpedo_cycle.boost",
+        "nitro": "animation.modelling.torpedo_cycle.nitro",
+        "spin": "animation.modelling.torpedo_cycle.spin",
+        "slip": "animation.modelling.torpedo_cycle.slip",
+        "bump": "animation.modelling.torpedo_cycle.bump",
+        "airborne": "animation.modelling.torpedo_cycle.airborne",
+        "land": "animation.modelling.torpedo_cycle.land",
+        "respawn": "animation.modelling.torpedo_cycle.respawn",
+        "item": "animation.modelling.torpedo_cycle.item",
+        "show": "animation.modelling.torpedo_cycle.show",
+        "finish": "animation.modelling.torpedo_cycle.finish",
+        "hit": "animation.modelling.torpedo_cycle.hit",
+        "death": "animation.modelling.torpedo_cycle.death",
+        "state": "controller.animation.modelling.torpedo_cycle",
+        "steer": "controller.animation.modelling.torpedo_cycle.steer",
+        "drift": "controller.animation.modelling.torpedo_cycle.drift",
+        "sparks": "controller.animation.modelling.torpedo_cycle.sparks",
+        "pitch": "controller.animation.modelling.torpedo_cycle.pitch"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "t.fwd = q.position_delta(0) * -math.sin(q.body_y_rotation) + q.position_delta(2) * math.cos(q.body_y_rotation); v.dir = t.fwd > 0.002 ? 1 : (t.fwd < -0.002 ? -1 : (v.dir ?? 1));",
+          "v.rate = (v.rate ?? 0) + ((q.property('modelling:dying') ? 0 : v.dir * q.ground_speed / 1.767) - (v.rate ?? 0)) * math.min(1, q.delta_time * 10);",
+          "v.rpm = (v.rpm ?? 1.5) + ((q.property('modelling:dying') ? 0 : 1.5 + 0.4 * q.ground_speed + ((q.property('modelling:act') == 'boost' || q.property('modelling:act') == 'nitro' || q.property('modelling:act') == 'start' || q.property('modelling:act') == 'show') ? 5 : 0)) - (v.rpm ?? 1.5)) * math.min(1, q.delta_time * 3);",
+          "t.yaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540, 360) - 180; v.yaw = q.body_y_rotation;",
+          "v.steer = (v.steer ?? 0) + (math.clamp(-t.yaw / math.max(q.delta_time, 0.001) / 90, -1, 1) * (q.ground_speed > 0.5) - (v.steer ?? 0)) * math.min(1, q.delta_time * 6);",
+          "t.acc = (q.ground_speed - (v.speed ?? q.ground_speed)) / math.max(q.delta_time, 0.001); v.speed = q.ground_speed; v.acc = (v.acc ?? 0) + (t.acc - (v.acc ?? 0)) * math.min(1, q.delta_time * 5);",
+          "v.air = q.is_on_ground ? 0 : (v.air ?? 0) + q.delta_time;"
+        ],
+        "animate": [
+          "roll",
+          "rev",
+          "state",
+          "steer",
+          "drift",
+          "sparks",
+          "pitch"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.torpedo_cycle"
+      ],
+      "spawn_egg": {
+        "base_color": "#205052",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

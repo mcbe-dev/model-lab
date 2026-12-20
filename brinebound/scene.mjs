@@ -130,6 +130,11 @@ export function renderScene(camera,products){
  put('paddle_tug',-80,0,-38,.75,.62,'walk',.3)
  put('bell_strider',86,0,-4,-.6,.66,'vent',.5)
  put('winch_crawler',82,0,-30,-.8,.6,'haul',.5)
+ // The racing crew waits on a starting grid under the gate, tails to the viewer.
+ put('hull_racer',-21,0,14,2.75,.6,'start',.6)
+ put('bathy_buggy',-7,0,18,3.0,.56,'start',1.1)
+ put('anchor_dragster',8,0,18,3.25,.56,'nitro',1.6)
+ put('torpedo_cycle',22,0,14,3.5,.62,'start',.4)
  if(seen.size!==crew.size)throw Error('Incomplete Brinebound scene')
  // Bloom only the lemon lights actually visible after depth testing.
  const glow=new Float32Array(w*h)

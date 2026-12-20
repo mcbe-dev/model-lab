@@ -3,6 +3,7 @@ import {products} from './models.mjs'
 import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
 import {deaths} from './motion.mjs'
+import {actions,drift} from './karts.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 const write=(file,text)=>fs.writeFileSync(file,text.trim()+'\n')
@@ -17,7 +18,7 @@ ${collectionTable([...products,...blocks,...items])}
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds thirty-six creatures, five building blocks and five modeled items.
+The collection holds thirty-six creatures, four racing karts, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -29,7 +30,9 @@ A third crew works the quay itself. A chocolate retriever brings the tow line as
 
 The fourth crew is pure machinery, built in the mold of the Ember Rotor from [Cinder Foundry](../cinder_foundry/). A bilge pump flies itself on a striped rotor and works its handle to pump the puddles dry. A one-seat submarine cruises above the seabed and noses into a dive when its periscope spots something shiny. A tug rolls the quay on its own paddle wheels and toots from its funnel, a salvage winch trundles the wreck line and lowers its hook, a runaway channel buoy hops on a spring with its beacon spinning and an old diving bell strides about on two piston legs, venting bubbles from its crown. Each one keeps a single lit porthole for a face.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty-six creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
+The fifth crew races. [Hull Racer](hull_racer/) is a lifeboat hull cut down into a kart, [Bathy Buggy](bathy_buggy/) rides high on balloon tires around the crew ring of an old bathysphere, [Anchor Dragster](anchor_dragster/) stretches a long rail between tiny front wheels and fat rear slicks, and [Torpedo Cycle](torpedo_cycle/) is a practice torpedo with a saddle and a steering fork. They are machines, not creatures: every move comes from springs, engine, gravity or an impact. Each keeps an empty seat for its driver and hides a booster under its deck hatches. A boost raises it into the open and fires a short flame. A nitro continues from there into a second stage, a telescoping tube and two side tanks with a long flame, and then the whole unit folds away again.
+
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty-six creatures and four karts. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -38,9 +41,10 @@ ${play}
 \`\`\`text
 ${products.map(p=>summon(p.id)).join('\n')}
 /event entity @e[type=modelling:keel_turtle,c=1] modelling:death
+/event entity @e[type=modelling:hull_racer,c=1] modelling:nitro
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over, the machines wind down their rotors, screws and beacons and topple onto their sides and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple, hide, pump, dive, toot, haul, flash and vent animations are visual only.
+The creatures and machines are passive showcase entities. The karts are rideable and described on their own pages. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over, the machines wind down their rotors, screws and beacons and topple onto their sides and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple, hide, pump, dive, toot, haul, flash and vent animations are visual only.
 
 ## Building the port
 
@@ -66,6 +70,7 @@ npm test
 
 ${status}`)
 for(const p of products){
+ if(p.kart){kart(p);continue}
  const {id,title,action,story,collision}=p,stem='previews/'+id+'-'
  const im=k=>'!['+title+' '+k+']('+stem+k+'.png)'
  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
@@ -201,4 +206,72 @@ The previews are offline renders of the exported model and texture. In-game plac
 | Held model | [Attachable](RP/attachables/${id}.json) → [Geometry](RP/models/entity/${id}.geo.json) + [Hand poses](RP/animations/${id}.animation.json) + [Texture](RP/textures/entity/${id}.png) |
 
 The [collection tests](../check.mjs) cover the exports, binding, texture and previews.`)
+}
+
+// Karts get their own page: how to drive them, the clip order, the layers and the events that start each clip.
+function kart(p){
+ const {id,title,story,collision}=p,stem='previews/'+id+'-'
+ const im=k=>'!['+title+' '+k+']('+stem+k+'.png)'
+ const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
+ const bike=!!p.kart.bike
+ const events=Object.keys(actions).map(a=>'/event entity @e[type=modelling:'+id+',c=1] modelling:'+a).join('\n')
+ write(id+'/README.md',`# ${title}
+
+${story}
+
+${im('3d')}
+
+[Brinebound](../README.md) · [Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [PNG icon](${id}.png)
+
+## Driving
+
+${play}
+
+\`\`\`text
+${summon(id)}
+${events}
+/event entity @e[type=modelling:${id},c=1] modelling:drift_left
+/event entity @e[type=modelling:${id},c=1] modelling:drift_end
+/event entity @e[type=modelling:${id},c=1] modelling:act_end
+/event entity @e[type=modelling:${id},c=1] modelling:death
+\`\`\`
+
+Interact with the kart to take the seat, then steer it with the movement keys. The seat is empty in the model so the rider sits in the cab. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. ${p.note}
+
+A race script or command block plays each action with an event. The event sets the \`modelling:act\` property, and a timer clears it shortly before the clip ends. \`modelling:start\` keeps the pre-race rev running until \`modelling:act_end\`. A nitro sent during a boost waits until the boost has stowed, so the second stage always follows the first. The drift events set the \`modelling:drift\` property. Without them the kart still drifts on a hard turn above 6 blocks per second. All actions are visual only and do not change the speed.
+
+## How the clips fit together
+
+The base clips play one at a time from the state controller: **idle → start → drive → reverse**, the actions **boost → nitro → spin → slip → bump → airborne → land → respawn → item → show → finish**, then **hit** and **death**. Movement switches between idle, drive and reverse. Leaving the ground for 0.2 seconds plays airborne, and touchdown plays land. Damage plays hit. A fatal blow plays death, and the kart then despawns.
+
+Layers are added on top of whichever base clip is playing:
+
+- **roll** turns the wheels. The game advances it by the signed travel speed, so the wheels speed up, slow down and reverse with the kart and never wind backwards when a state changes.
+- **rev** spins the engine fan at an engine speed that rises with speed and during boost, nitro, start and show.
+- **steer_left** and **steer_right** ${bike?'lean the cycle into the turn and turn the fork and lamp':'turn the front wheels and the steering wheel and lean the body to the outside'}. They fade in and out over 0.25 seconds.
+- **drift_left** and **drift_right** ${bike?'lean the cycle hard and kick the tail out':'swing the tail out and counter-steer the front wheels'}. They fade over 0.3 seconds.
+- **drift_sparks** throws tire smoke and sparks. The sparks turn blue after 0.45 seconds, orange after 1.25 seconds and violet after 2.3 seconds, then the violet stage repeats its last ${drift.wrap} seconds for as long as the drift lasts. The sparks appear and vanish at once, so a fading drift never drags them back through the body.
+- **accel** and **brake** settle the springs a degree or two under throttle or braking.
+
+Every base clip starts and ends on the resting pose, so the state controller blends between them in 0.2 seconds. Hidden parts are parked inside closed housings at rest: the booster and its nitro stage in the deck, the launcher in the ${bike?'lamp nacelle':'bow'}, the finish mast in the ${bike?'tail':'seat back'} and every flame, smoke and spark cube in the deck. A clip brings each part out and puts it back. The offline previews show each layer over the drive loop with the same fades. [clearance.mjs](../clearance.mjs) samples every base clip alone and under every layer and fails if two parts cut into each other or anything enters the rider's space.
+
+${gallery(id)}
+
+## Orthographic views
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ${im('front')} | ${im('back')} | ${im('left')} |
+| Right | Top | Bottom |
+| ${im('right')} | ${im('top')} | ${im('bottom')} |
+
+## Surface and silhouette
+
+| Box UV · ${model.resolution.width} × ${model.resolution.height} | Preview icon · 32 × 32 |
+|:---:|:---:|
+| ${im('texture')} | ${im('icon')} |
+
+The editable project contains ${model.elements.length} cubes. Inspect the [geometry](RP/models/entity/${id}.geo.json), [texture](RP/textures/entity/${id}.png), [clips](RP/animations/${id}.animation.json), [controllers](RP/animation_controllers/${id}.json) and [behavior](BP/entities/${id}.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+
+${status}`)
 }

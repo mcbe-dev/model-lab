@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bathy_buggy",
+      "geometry": {
+        "default": "geometry.modelling.bathy_buggy"
+      },
+      "textures": {
+        "default": "textures/entity/bathy_buggy"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bathy_buggy.idle",
+        "start": "animation.modelling.bathy_buggy.start",
+        "drive": "animation.modelling.bathy_buggy.drive",
+        "reverse": "animation.modelling.bathy_buggy.reverse",
+        "roll": "animation.modelling.bathy_buggy.roll",
+        "rev": "animation.modelling.bathy_buggy.rev",
+        "steer_left": "animation.modelling.bathy_buggy.steer_left",
+        "steer_right": "animation.modelling.bathy_buggy.steer_right",
+        "drift_left": "animation.modelling.bathy_buggy.drift_left",
+        "drift_right": "animation.modelling.bathy_buggy.drift_right",
+        "drift_sparks": "animation.modelling.bathy_buggy.drift_sparks",
+        "accel": "animation.modelling.bathy_buggy.accel",
+        "brake": "animation.modelling.bathy_buggy.brake",
+        "boost": "animation.modelling.bathy_buggy.boost",
+        "nitro": "animation.modelling.bathy_buggy.nitro",
+        "spin": "animation.modelling.bathy_buggy.spin",
+        "slip": "animation.modelling.bathy_buggy.slip",
+        "bump": "animation.modelling.bathy_buggy.bump",
+        "airborne": "animation.modelling.bathy_buggy.airborne",
+        "land": "animation.modelling.bathy_buggy.land",
+        "respawn": "animation.modelling.bathy_buggy.respawn",
+        "item": "animation.modelling.bathy_buggy.item",
+        "show": "animation.modelling.bathy_buggy.show",
+        "finish": "animation.modelling.bathy_buggy.finish",
+        "hit": "animation.modelling.bathy_buggy.hit",
+        "death": "animation.modelling.bathy_buggy.death",
+        "state": "controller.animation.modelling.bathy_buggy",
+        "steer": "controller.animation.modelling.bathy_buggy.steer",
+        "drift": "controller.animation.modelling.bathy_buggy.drift",
+        "sparks": "controller.animation.modelling.bathy_buggy.sparks",
+        "pitch": "controller.animation.modelling.bathy_buggy.pitch"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "t.fwd = q.position_delta(0) * -math.sin(q.body_y_rotation) + q.position_delta(2) * math.cos(q.body_y_rotation); v.dir = t.fwd > 0.002 ? 1 : (t.fwd < -0.002 ? -1 : (v.dir ?? 1));",
+          "v.rate = (v.rate ?? 0) + ((q.property('modelling:dying') ? 0 : v.dir * q.ground_speed / 1.963) - (v.rate ?? 0)) * math.min(1, q.delta_time * 10);",
+          "v.rpm = (v.rpm ?? 1.5) + ((q.property('modelling:dying') ? 0 : 1.5 + 0.4 * q.ground_speed + ((q.property('modelling:act') == 'boost' || q.property('modelling:act') == 'nitro' || q.property('modelling:act') == 'start' || q.property('modelling:act') == 'show') ? 5 : 0)) - (v.rpm ?? 1.5)) * math.min(1, q.delta_time * 3);",
+          "t.yaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540, 360) - 180; v.yaw = q.body_y_rotation;",
+          "v.steer = (v.steer ?? 0) + (math.clamp(-t.yaw / math.max(q.delta_time, 0.001) / 90, -1, 1) * (q.ground_speed > 0.5) - (v.steer ?? 0)) * math.min(1, q.delta_time * 6);",
+          "t.acc = (q.ground_speed - (v.speed ?? q.ground_speed)) / math.max(q.delta_time, 0.001); v.speed = q.ground_speed; v.acc = (v.acc ?? 0) + (t.acc - (v.acc ?? 0)) * math.min(1, q.delta_time * 5);",
+          "v.air = q.is_on_ground ? 0 : (v.air ?? 0) + q.delta_time;"
+        ],
+        "animate": [
+          "roll",
+          "rev",
+          "state",
+          "steer",
+          "drift",
+          "sparks",
+          "pitch"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bathy_buggy"
+      ],
+      "spawn_egg": {
+        "base_color": "#509b7d",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

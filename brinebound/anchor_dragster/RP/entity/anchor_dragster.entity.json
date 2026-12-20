@@ -1,0 +1,78 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:anchor_dragster",
+      "geometry": {
+        "default": "geometry.modelling.anchor_dragster"
+      },
+      "textures": {
+        "default": "textures/entity/anchor_dragster"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.anchor_dragster.idle",
+        "start": "animation.modelling.anchor_dragster.start",
+        "drive": "animation.modelling.anchor_dragster.drive",
+        "reverse": "animation.modelling.anchor_dragster.reverse",
+        "roll": "animation.modelling.anchor_dragster.roll",
+        "rev": "animation.modelling.anchor_dragster.rev",
+        "steer_left": "animation.modelling.anchor_dragster.steer_left",
+        "steer_right": "animation.modelling.anchor_dragster.steer_right",
+        "drift_left": "animation.modelling.anchor_dragster.drift_left",
+        "drift_right": "animation.modelling.anchor_dragster.drift_right",
+        "drift_sparks": "animation.modelling.anchor_dragster.drift_sparks",
+        "accel": "animation.modelling.anchor_dragster.accel",
+        "brake": "animation.modelling.anchor_dragster.brake",
+        "boost": "animation.modelling.anchor_dragster.boost",
+        "nitro": "animation.modelling.anchor_dragster.nitro",
+        "spin": "animation.modelling.anchor_dragster.spin",
+        "slip": "animation.modelling.anchor_dragster.slip",
+        "bump": "animation.modelling.anchor_dragster.bump",
+        "airborne": "animation.modelling.anchor_dragster.airborne",
+        "land": "animation.modelling.anchor_dragster.land",
+        "respawn": "animation.modelling.anchor_dragster.respawn",
+        "item": "animation.modelling.anchor_dragster.item",
+        "show": "animation.modelling.anchor_dragster.show",
+        "finish": "animation.modelling.anchor_dragster.finish",
+        "hit": "animation.modelling.anchor_dragster.hit",
+        "death": "animation.modelling.anchor_dragster.death",
+        "state": "controller.animation.modelling.anchor_dragster",
+        "steer": "controller.animation.modelling.anchor_dragster.steer",
+        "drift": "controller.animation.modelling.anchor_dragster.drift",
+        "sparks": "controller.animation.modelling.anchor_dragster.sparks",
+        "pitch": "controller.animation.modelling.anchor_dragster.pitch"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "t.fwd = q.position_delta(0) * -math.sin(q.body_y_rotation) + q.position_delta(2) * math.cos(q.body_y_rotation); v.dir = t.fwd > 0.002 ? 1 : (t.fwd < -0.002 ? -1 : (v.dir ?? 1));",
+          "v.rate = (v.rate ?? 0) + ((q.property('modelling:dying') ? 0 : v.dir * q.ground_speed / 1.963) - (v.rate ?? 0)) * math.min(1, q.delta_time * 10);",
+          "v.rpm = (v.rpm ?? 1.5) + ((q.property('modelling:dying') ? 0 : 1.5 + 0.4 * q.ground_speed + ((q.property('modelling:act') == 'boost' || q.property('modelling:act') == 'nitro' || q.property('modelling:act') == 'start' || q.property('modelling:act') == 'show') ? 5 : 0)) - (v.rpm ?? 1.5)) * math.min(1, q.delta_time * 3);",
+          "t.yaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540, 360) - 180; v.yaw = q.body_y_rotation;",
+          "v.steer = (v.steer ?? 0) + (math.clamp(-t.yaw / math.max(q.delta_time, 0.001) / 90, -1, 1) * (q.ground_speed > 0.5) - (v.steer ?? 0)) * math.min(1, q.delta_time * 6);",
+          "t.acc = (q.ground_speed - (v.speed ?? q.ground_speed)) / math.max(q.delta_time, 0.001); v.speed = q.ground_speed; v.acc = (v.acc ?? 0) + (t.acc - (v.acc ?? 0)) * math.min(1, q.delta_time * 5);",
+          "v.air = q.is_on_ground ? 0 : (v.air ?? 0) + q.delta_time;"
+        ],
+        "animate": [
+          "roll",
+          "rev",
+          "state",
+          "steer",
+          "drift",
+          "sparks",
+          "pitch"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.anchor_dragster"
+      ],
+      "spawn_egg": {
+        "base_color": "#d83356",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

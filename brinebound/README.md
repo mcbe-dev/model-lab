@@ -40,6 +40,10 @@
 | [Winch Crawler](winch_crawler/) | ![Winch Crawler](winch_crawler/previews/winch_crawler-3d.png) | ![Winch Crawler full animation](winch_crawler/previews/winch_crawler-all.gif) |
 | [Beacon Buoy](beacon_buoy/) | ![Beacon Buoy](beacon_buoy/previews/beacon_buoy-3d.png) | ![Beacon Buoy full animation](beacon_buoy/previews/beacon_buoy-all.gif) |
 | [Bell Strider](bell_strider/) | ![Bell Strider](bell_strider/previews/bell_strider-3d.png) | ![Bell Strider full animation](bell_strider/previews/bell_strider-all.gif) |
+| [Hull Racer](hull_racer/) | ![Hull Racer](hull_racer/previews/hull_racer-3d.png) | ![Hull Racer full animation](hull_racer/previews/hull_racer-all.gif) |
+| [Bathy Buggy](bathy_buggy/) | ![Bathy Buggy](bathy_buggy/previews/bathy_buggy-3d.png) | ![Bathy Buggy full animation](bathy_buggy/previews/bathy_buggy-all.gif) |
+| [Anchor Dragster](anchor_dragster/) | ![Anchor Dragster](anchor_dragster/previews/anchor_dragster-3d.png) | ![Anchor Dragster full animation](anchor_dragster/previews/anchor_dragster-all.gif) |
+| [Torpedo Cycle](torpedo_cycle/) | ![Torpedo Cycle](torpedo_cycle/previews/torpedo_cycle-3d.png) | ![Torpedo Cycle full animation](torpedo_cycle/previews/torpedo_cycle-all.gif) |
 | [Verdigris Plating](verdigris_plating/) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) | ![Verdigris Plating](verdigris_plating/previews/verdigris_plating-3d.png) |
 | [Wreck Planks](wreck_planks/) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) | ![Wreck Planks](wreck_planks/previews/wreck_planks-3d.png) |
 | [Coral Ledge](coral_ledge/) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) | ![Coral Ledge](coral_ledge/previews/coral_ledge-3d.png) |
@@ -53,7 +57,7 @@
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds thirty-six creatures, five building blocks and five modeled items.
+The collection holds thirty-six creatures, four racing karts, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -65,7 +69,9 @@ A third crew works the quay itself. A chocolate retriever brings the tow line as
 
 The fourth crew is pure machinery, built in the mold of the Ember Rotor from [Cinder Foundry](../cinder_foundry/). A bilge pump flies itself on a striped rotor and works its handle to pump the puddles dry. A one-seat submarine cruises above the seabed and noses into a dive when its periscope spots something shiny. A tug rolls the quay on its own paddle wheels and toots from its funnel, a salvage winch trundles the wreck line and lowers its hook, a runaway channel buoy hops on a spring with its beacon spinning and an old diving bell strides about on two piston legs, venting bubbles from its crown. Each one keeps a single lit porthole for a face.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty-six creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
+The fifth crew races. [Hull Racer](hull_racer/) is a lifeboat hull cut down into a kart, [Bathy Buggy](bathy_buggy/) rides high on balloon tires around the crew ring of an old bathysphere, [Anchor Dragster](anchor_dragster/) stretches a long rail between tiny front wheels and fat rear slicks, and [Torpedo Cycle](torpedo_cycle/) is a practice torpedo with a saddle and a steering fork. They are machines, not creatures: every move comes from springs, engine, gravity or an impact. Each keeps an empty seat for its driver and hides a booster under its deck hatches. A boost raises it into the open and fires a short flame. A nitro continues from there into a second stage, a telescoping tube and two side tanks with a long flame, and then the whole unit folds away again.
+
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty-six creatures and four karts. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run `node render.mjs --scene` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -108,10 +114,15 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:winch_crawler ~ ~ ~
 /summon modelling:beacon_buoy ~ ~ ~
 /summon modelling:bell_strider ~ ~ ~
+/summon modelling:hull_racer ~ ~ ~
+/summon modelling:bathy_buggy ~ ~ ~
+/summon modelling:anchor_dragster ~ ~ ~
+/summon modelling:torpedo_cycle ~ ~ ~
 /event entity @e[type=modelling:keel_turtle,c=1] modelling:death
+/event entity @e[type=modelling:hull_racer,c=1] modelling:nitro
 ```
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The `modelling:death` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over, the machines wind down their rotors, screws and beacons and topple onto their sides and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple, hide, pump, dive, toot, haul, flash and vent animations are visual only.
+The creatures and machines are passive showcase entities. The karts are rideable and described on their own pages. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The `modelling:death` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over, the machines wind down their rotors, screws and beacons and topple onto their sides and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple, hide, pump, dive, toot, haul, flash and vent animations are visual only.
 
 ## Building the port
 

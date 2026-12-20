@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Torpedo Cycle RP",
+    "description": "Brinebound • Torpedo Cycle",
+    "uuid": "b3eb82ca-fe91-47e4-8ebf-9862cfd7d13e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "de40198e-ae14-4e1f-8003-26ab7f995dcc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

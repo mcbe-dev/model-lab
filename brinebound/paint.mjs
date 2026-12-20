@@ -14,7 +14,11 @@ export const colors={
  fur:'2e1a1f 4a2a26 6b402f 8e5a3b b07a4c d4a066',
  foam:'34445a 4f6479 74899b 9fb2bf cbd9de eef5f2',
  seal:'2c2228 46363a 655150 857064 a99282 cdb7a2',
- shine:'d8e4e6 eef4f2 ffffff ffffff ffffff ffffff'
+ shine:'d8e4e6 eef4f2 ffffff ffffff ffffff ffffff',
+ // Kart exhaust flames and drift sparks glow like the lemon lenses.
+ flare:'c2341f e2572a f7832f ffad45 ffd36b fff0a6',
+ azure:'2a6fc9 3d93e6 5cb8f5 8fd8ff c2efff f0fdff',
+ violet:'6a2a9c 8a3bc4 a95ee0 c98af0 e3b8fa f7e6ff'
 }
 for(const k in colors)colors[k]=colors[k].split(' ').map(h=>parseInt(h+'ff',16))
 export function paint(p){
@@ -43,6 +47,8 @@ export function paint(p){
      const length=Math.max(W,H),along=W>H?x:y
      mat=length>=5&&Math.floor(Math.abs(along-(length-1)/2))%4===1?'dark':'pearl'
     }
+    // Racing flags carry a two-pixel checker of near-black and ivory.
+    if(paint==='flag')mat=(Math.floor(x/2)+Math.floor(y/2))%2?'dark':'pearl'
     if(paint==='oak'&&x%4===0)tone--
     if(!y&&H>1)tone+=mat==='bronze'?2:1
     if(y===H-1&&H>2)tone--
@@ -68,6 +74,7 @@ export function paint(p){
 }
 export function emissive(im){
  const data=Buffer.from(im.data)
- for(let i=0;i<data.length;i+=4)if(colors.light.includes(data.readUInt32BE(i)))data[i+3]=32
+ const glow=new Set([...colors.light,...colors.flare,...colors.azure,...colors.violet])
+ for(let i=0;i<data.length;i+=4)if(glow.has(data.readUInt32BE(i)))data[i+3]=32
  return PNG.sync.write({...im,data})
 }

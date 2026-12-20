@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Gimbal RP",
+    "description": "Moonglaze Court • Moon Gimbal",
+    "uuid": "51af4403-02e2-4e9c-81c9-955037976058",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7387cfb3-3b82-4187-8d6f-57843521b091",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

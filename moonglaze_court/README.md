@@ -1,6 +1,6 @@
 # Moonglaze Court
 
-![Thirty porcelain creatures on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Thirty-six porcelain creatures and machines on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -34,6 +34,12 @@
 | [Lantern Bat](lantern_bat/) | ![Lantern Bat](lantern_bat/previews/lantern_bat-3d.png) | ![Lantern Bat full animation](lantern_bat/previews/lantern_bat-all.gif) |
 | [Porcelain Panda](porcelain_panda/) | ![Porcelain Panda](porcelain_panda/previews/porcelain_panda-3d.png) | ![Porcelain Panda full animation](porcelain_panda/previews/porcelain_panda-all.gif) |
 | [Beckon Cat](beckon_cat/) | ![Beckon Cat](beckon_cat/previews/beckon_cat-3d.png) | ![Beckon Cat full animation](beckon_cat/previews/beckon_cat-all.gif) |
+| [Censer Rotor](censer_rotor/) | ![Censer Rotor](censer_rotor/previews/censer_rotor-3d.png) | ![Censer Rotor full animation](censer_rotor/previews/censer_rotor-all.gif) |
+| [Moon Gimbal](moon_gimbal/) | ![Moon Gimbal](moon_gimbal/previews/moon_gimbal-3d.png) | ![Moon Gimbal full animation](moon_gimbal/previews/moon_gimbal-all.gif) |
+| [Paddle Sampan](paddle_sampan/) | ![Paddle Sampan](paddle_sampan/previews/paddle_sampan-3d.png) | ![Paddle Sampan full animation](paddle_sampan/previews/paddle_sampan-all.gif) |
+| [Teapot Buggy](teapot_buggy/) | ![Teapot Buggy](teapot_buggy/previews/teapot_buggy-3d.png) | ![Teapot Buggy full animation](teapot_buggy/previews/teapot_buggy-all.gif) |
+| [Bell Hopper](bell_hopper/) | ![Bell Hopper](bell_hopper/previews/bell_hopper-3d.png) | ![Bell Hopper full animation](bell_hopper/previews/bell_hopper-all.gif) |
+| [Pagoda Strider](pagoda_strider/) | ![Pagoda Strider](pagoda_strider/previews/pagoda_strider-3d.png) | ![Pagoda Strider full animation](pagoda_strider/previews/pagoda_strider-all.gif) |
 | [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
 | [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
 | [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
@@ -51,7 +57,7 @@
 | [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) |
 | [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) |
 
-[Download all forty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-two members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
@@ -60,6 +66,8 @@ The oracle wakes in the oldest flower and listens at the pool. A toad, a snail a
 Ten newer residents arrived with the night tide. A Pekingese and a cobalt-tongued chow keep the court kitchens, a peacock and a lotus-antlered fawn walk the back terrace, and a fox hides a drop of moonlight in its tail. A moth fans the lanterns, a terrapin wears a rice bowl for a shell, an otter guards its favorite pearl, an axolotl breathes through glass petals under the lily pads, and a plum vase hops after anyone who passes.
 
 The latest ten came with the lantern keepers. A topknotted Shih Tzu sweeps the terrace in its coat, a saluki races the moon along the rim and a pug snores under a porcelain wind chime. A pangolin wears fallen roof tiles for scales, a qilin foal walks the lotus without crushing it and a shrine cat waves visitors in. A cobalt magpie guards its hoard of shards, a swan carries a bloom between its wings, a panda cub chews stolen lotus stems and a fruit bat carries lantern light on its belly.
+
+Then the court's porcelain began to run by itself. A censer flies the terrace on a striped rotor and drips moonlight, and a moon lamp drifts along the colonnade inside two gilt rings. A pleasure boat rides a cushion of mist behind its paddle wheel, and a cobalt teapot rolls from table to table on four wheels, whistling steam when the tea is ready. A temple bell hops the gallery on the spring that replaced its clapper, and a pagoda lantern strides the court on two porcelain legs with a pinwheel spinning on its roof. Each one wears gilt over cobalt enamel and looks out through a single moonlit window.
 
 ## Playing in Bedrock
 
@@ -96,6 +104,12 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:lantern_bat ~ ~ ~
 /summon modelling:porcelain_panda ~ ~ ~
 /summon modelling:beckon_cat ~ ~ ~
+/summon modelling:censer_rotor ~ ~ ~
+/summon modelling:moon_gimbal ~ ~ ~
+/summon modelling:paddle_sampan ~ ~ ~
+/summon modelling:teapot_buggy ~ ~ ~
+/summon modelling:bell_hopper ~ ~ ~
+/summon modelling:pagoda_strider ~ ~ ~
 /give @s modelling:lotus_lantern
 /give @s modelling:moon_lotus
 /give @s modelling:lotus_frieze
@@ -114,7 +128,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:glaze_brush
 ```
 
-All thirty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
+All thirty-six creatures are passive. The floating creatures and flying machines move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite

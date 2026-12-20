@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Censer Rotor BP",
+    "description": "Moonglaze Court • Censer Rotor",
+    "uuid": "35708005-6bbb-4b7a-8545-b267416a4a5f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "f1df46e3-94a7-4cf2-840f-49b0ae6ed89a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a71ea0bb-a2b8-4716-8ce3-347f93ccb778",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

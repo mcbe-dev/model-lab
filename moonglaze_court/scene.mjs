@@ -53,7 +53,9 @@ export function renderScene(models) {
   ['chime_pug', 60, 0, -136, .5, .9, 10, 6], ['beckon_cat', 124, 0, -124, .7, 1.4, 8, 5],
   ['porcelain_panda', 146, 0, -4, .8, .6, 15, 9], ['moon_saluki', -104, 0, 88, -.6, .9, 16, 6],
   ['qilin_foal', 98, 0, 86, .6, 1.4, 14, 6], ['cobalt_magpie', -92, 0, 58, -.3, .5, 6, 4],
-  ['lotus_swan', 6, -3, -36, .9, 1.6, 12, 7]
+  ['lotus_swan', 6, -3, -36, .9, 1.6, 12, 7],
+  ['paddle_sampan', -56, 0, -140, 1.2, .4, 16, 8], ['teapot_buggy', -23, 0, -78, .7, .6, 11, 8],
+  ['bell_hopper', -150, 0, -38, -.4, .9, 8, 7], ['pagoda_strider', 68, 0, -94, .3, 1.1, 8, 6]
  ]
  for (const [, x, , z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (const s of sides) {
@@ -75,6 +77,8 @@ export function renderScene(models) {
  put('glaze_darter', 50, 88, 0, .85, .3)
  put('moon_moth', -6, 104, 40, .5, 1.1)
  put('lantern_bat', -150, 96, 10, -.4, .5)
+ put('censer_rotor', 150, 66, 0, .5, .3)
+ put('moon_gimbal', 100, 100, 30, .2, 1.2)
  view.halo(4.2, .5)
  return view.finish()
 }

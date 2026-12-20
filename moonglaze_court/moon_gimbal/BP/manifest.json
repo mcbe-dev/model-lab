@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Moon Gimbal BP",
+    "description": "Moonglaze Court • Moon Gimbal",
+    "uuid": "0f20c0da-e01f-4475-83f1-970c2e286f69",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "226d1535-bdc0-48d7-8c47-77318e63ee26",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "51af4403-02e2-4e9c-81c9-955037976058",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

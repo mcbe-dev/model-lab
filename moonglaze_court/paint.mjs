@@ -60,6 +60,26 @@ function panel(f, border) {
  return glaze({...f, side: 1, y: Math.max(1, Math.min(H - 2, y))})
 }
 
+// Court machines: gilt frames, cobalt enamel, striped porcelain blades and one moonlit window.
+const edgeOf = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+function gilt(f, base = 3) {
+ const {x, y, W, H, side} = f
+ const n = cluster(x, y, W, H, side + 9)
+ let tone = base + (n > .74 ? 1 : n < .24 ? -1 : 0)
+ if (side < 4 && y === 0) tone += 1
+ else if (side < 4 && y === H - 1 && H > 2) tone -= 1
+ if (side === 4) tone += 1
+ if (side === 5) tone -= 1
+ return ramps.gold[clamp(tone, 5)]
+}
+const studded = f => f.W >= 4 && f.H >= 4 && (f.x === 1 || f.x === f.W - 2) && (f.y === 1 || f.y === f.H - 2)
+function moonlight(f, centre = .45) {
+ const {x, y, W, H} = f
+ const far = Math.hypot((x + .5 - W / 2) / W * 2, (y + .5 - H * centre) / H * 2)
+ const n = cluster(x, y, W, H, 4)
+ return ramps.glow[clamp(5.3 - far * 4.2 + (n > .8 ? .6 : 0), 5)]
+}
+
 const styles = {
  marble: f => stone(f),
  ivory: f => stone(f, 1),
@@ -185,7 +205,35 @@ const styles = {
   if (side !== 0 && side !== 2) return stone(f, 1)
   const X = side === 0 ? W - 1 - x : x
   return spiral.has(X + ',' + y) ? stone({...f, y: 2}, 1) : glaze({...f, y: 2, side: 1})
- }
+ },
+ brass: f => gilt(f),
+ cloison(f) {
+  if (f.W < 4 || f.H < 4) return gilt(f, 2)
+  if (edgeOf(f) === 0) return studded(f) ? ramps.gold[5] : gilt(f, 3)
+  if (studded(f)) return ramps.gold[4]
+  return glaze({...f, side: 1, y: Math.max(1, Math.min(f.H - 2, f.y))})
+ },
+ blade(f) {
+  const along = f.W >= f.H ? f.x : f.y
+  if (f.W === 1 || f.H === 1) return ramps.marble[6 + (f.x + f.y) % 2]
+  if (along % 6 === 2 || along % 6 === 3) return ramps.cobalt[along % 2 ? 1 : 3]
+  return stone(f, 1)
+ },
+ window(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return gilt(f, 2)
+  const edge = edgeOf(f)
+  if (edge === 0) return (x === 0 || x === W - 1) && (y === 0 || y === H - 1) ? ramps.gold[5] : gilt(f, 3)
+  if (edge === 1) return ramps.cobalt[(x + y) % 2]
+  return moonlight(f)
+ },
+ louver(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3 || W < 4 || H < 4) return gilt(f, 2)
+  if (edgeOf(f) === 0) return gilt(f, 3)
+  return y % 2 ? ramps.glow[y > H / 2 ? 1 : 2] : ramps.cobalt[1 + x % 2]
+ },
+ mist: f => ramps.petal[clamp(6 + cluster(f.x, f.y, f.W, f.H, f.side) * 3, 8)]
 }
 
 // Seamless building surfaces: every pattern repeats within one 16 px face.

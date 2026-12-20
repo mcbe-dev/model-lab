@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Censer Rotor RP",
+    "description": "Moonglaze Court • Censer Rotor",
+    "uuid": "a71ea0bb-a2b8-4716-8ce3-347f93ccb778",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "7e0ba61d-f793-491c-89ef-1590323d9886",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

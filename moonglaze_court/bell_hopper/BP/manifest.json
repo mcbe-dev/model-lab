@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bell Hopper BP",
+    "description": "Moonglaze Court • Bell Hopper",
+    "uuid": "a39b2925-8863-452d-8d0e-70401086c5f4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b8682e66-8077-4c14-83c3-34601ff3a7f4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "54ab5476-9e3f-4d1d-8edf-5aa73dc329a2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

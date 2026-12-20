@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pagoda Strider BP",
+    "description": "Moonglaze Court • Pagoda Strider",
+    "uuid": "d639b5d6-fc96-4d15-8ff6-541cd6e37b3c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "883c0b23-6238-4f27-8e18-ca8904340ac3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5c4ac93d-e1a2-48ed-89af-13ae6562d381",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

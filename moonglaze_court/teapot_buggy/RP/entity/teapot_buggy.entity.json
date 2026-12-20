@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:teapot_buggy",
+      "geometry": {
+        "default": "geometry.modelling.teapot_buggy"
+      },
+      "textures": {
+        "default": "textures/entity/teapot_buggy",
+        "dim1": "textures/entity/teapot_buggy_dim1",
+        "dim2": "textures/entity/teapot_buggy_dim2",
+        "dim3": "textures/entity/teapot_buggy_dim3",
+        "dim4": "textures/entity/teapot_buggy_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.teapot_buggy.idle",
+        "roll": "animation.modelling.teapot_buggy.roll",
+        "pour": "animation.modelling.teapot_buggy.pour",
+        "hit": "animation.modelling.teapot_buggy.hit",
+        "death": "animation.modelling.teapot_buggy.death",
+        "state": "controller.animation.modelling.teapot_buggy"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.teapot_buggy"
+      ],
+      "spawn_egg": {
+        "base_color": "#222e84",
+        "overlay_color": "#f3e7da"
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:paddle_sampan",
+      "geometry": {
+        "default": "geometry.modelling.paddle_sampan"
+      },
+      "textures": {
+        "default": "textures/entity/paddle_sampan",
+        "dim1": "textures/entity/paddle_sampan_dim1",
+        "dim2": "textures/entity/paddle_sampan_dim2",
+        "dim3": "textures/entity/paddle_sampan_dim3",
+        "dim4": "textures/entity/paddle_sampan_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.paddle_sampan.idle",
+        "glide": "animation.modelling.paddle_sampan.glide",
+        "twirl": "animation.modelling.paddle_sampan.twirl",
+        "hit": "animation.modelling.paddle_sampan.hit",
+        "death": "animation.modelling.paddle_sampan.death",
+        "state": "controller.animation.modelling.paddle_sampan"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.paddle_sampan"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a3a9c",
+        "overlay_color": "#dcaa48"
+      }
+    }
+  }
+}

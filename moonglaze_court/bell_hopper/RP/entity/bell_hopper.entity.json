@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bell_hopper",
+      "geometry": {
+        "default": "geometry.modelling.bell_hopper"
+      },
+      "textures": {
+        "default": "textures/entity/bell_hopper",
+        "dim1": "textures/entity/bell_hopper_dim1",
+        "dim2": "textures/entity/bell_hopper_dim2",
+        "dim3": "textures/entity/bell_hopper_dim3",
+        "dim4": "textures/entity/bell_hopper_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bell_hopper.idle",
+        "hop": "animation.modelling.bell_hopper.hop",
+        "ring": "animation.modelling.bell_hopper.ring",
+        "hit": "animation.modelling.bell_hopper.hit",
+        "death": "animation.modelling.bell_hopper.death",
+        "state": "controller.animation.modelling.bell_hopper"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bell_hopper"
+      ],
+      "spawn_egg": {
+        "base_color": "#e6d8cc",
+        "overlay_color": "#b88232"
+      }
+    }
+  }
+}

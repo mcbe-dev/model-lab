@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Teapot Buggy BP",
+    "description": "Moonglaze Court • Teapot Buggy",
+    "uuid": "a46f0057-7b33-487f-8dc7-65a148567128",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e35f0dfb-0530-449b-80eb-f8682e5fb603",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4584fdfc-e720-40ab-861b-4b3b1adf7d24",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

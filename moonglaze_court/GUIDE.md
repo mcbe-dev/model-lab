@@ -1,10 +1,11 @@
 # Moonglaze Court art and animation guide
 
-Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the thirty creatures, eleven blocks and five items that set the style.
+Use this guide for new members of the porcelain garden. The [gallery](README.md) shows the thirty-six creatures, eleven blocks and five items that set the style.
 
 ## Shape and rig
 
 - Start from pale marble masses and lay cobalt glaze over them as collars, saddles and caps. Seven creatures carry a lotus at the peak of the silhouette. Ziggurat Maw has three, with the largest on the temple roof. Mortar Hare carries its lotus on its back below its ears. The koi wears the emblem on its flanks and the dragonfly repeats the petal colors on its wings. Among the newer ten, Lotus Pekingese, Pool Terrapin and Vase Hopper wear a lotus. The others carry the glow in one exaggerated feature instead: the peacock train, the moth wings, the fox tail tip, the deer's antler buds, the otter's pearl and the axolotl's gills. Temple Chow carries its color in a cobalt tongue. The third ten follow the same rule: Lotus Swan carries a lotus, and the rest show the glow in a single prop or patch, such as the Shih Tzu's topknot bead, the pug's chime clapper, the bat's lantern belly, the cat's collar bell and the pangolin's tail pearl. Tile Pangolin reuses the `step` roof style for its scales, and Porcelain Panda takes cobalt for its patches.
+- Build the court machines as porcelain appliances that run themselves: Censer Rotor, Moon Gimbal, Paddle Sampan, Teapot Buggy, Bell Hopper and Pagoda Strider. Give each one a moonlit `window` as its face, `brass` and `cloison` frames over marble and cobalt, striped `blade` porcelain on the part that spins, and one moving part: a rotor, gimbal rings, a paddle wheel, wheels, a spring foot or a roof pinwheel. Avoid animal anatomy. Paddle Sampan and Bell Hopper carry a lotus; the rest keep their glow in the window, lamps and drips.
 - Work in Bedrock units, 16 per block, with whole-number box sizes. Build petals and curves from stepped boxes. [kit.mjs](kit.mjs) supplies `box`, `petal`, `ring`, `lotus` and `tassel`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
@@ -29,6 +30,7 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 | Vine | `12306c 1d4892 2c66bc 4a8ce0` | Glass vines and stems |
 | Flame | `c8805c eeb684 fcdca8 fff2cc ffffff` | The lantern window |
 | Maw | `0a1038 121a4c 1c2660` | Open mouths and the oracle's face |
+| Gilt | `5c3a1a 8a5a22 b88232 dcaa48 f2d070 fff0b0` | Machine frames, rivets and hubs, and the mooncake and pearl items |
 
 Paint feathers and wings with the `plume` style. It runs the petal ramp from a dark root to a pale rim around one glowing eye, and works on both upright and flat zero-thickness planes.
 
@@ -52,6 +54,8 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Death | Four-legged animals use `lie` in [motion.mjs](motion.mjs): the legs fold before the body drops, so the paws never sweep through the floor. Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
 
 Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Turn limbs away from the body and keep the amplitude low near the root of a tail.
+
+Machines pop drips, steam and mist with `puffs`, which scales small bones in and out, and call `land` to keep a foot, a wheel or the whole body on the floor after the pose is written. A hidden puff collapses to its pivot, so place each pivot inside or just under the body.
 
 [motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
 

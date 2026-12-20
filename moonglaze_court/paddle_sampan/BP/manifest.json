@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paddle Sampan BP",
+    "description": "Moonglaze Court • Paddle Sampan",
+    "uuid": "f66d23e6-516d-4234-81a1-5073931b8862",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8f470efb-4f99-4dd9-88bb-fdce32b95b46",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5227d587-da11-4c36-8f42-a2633d0daa77",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

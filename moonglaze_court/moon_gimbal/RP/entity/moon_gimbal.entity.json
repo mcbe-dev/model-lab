@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:moon_gimbal",
+      "geometry": {
+        "default": "geometry.modelling.moon_gimbal"
+      },
+      "textures": {
+        "default": "textures/entity/moon_gimbal",
+        "dim1": "textures/entity/moon_gimbal_dim1",
+        "dim2": "textures/entity/moon_gimbal_dim2",
+        "dim3": "textures/entity/moon_gimbal_dim3",
+        "dim4": "textures/entity/moon_gimbal_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.moon_gimbal.idle",
+        "drift": "animation.modelling.moon_gimbal.drift",
+        "level": "animation.modelling.moon_gimbal.level",
+        "hit": "animation.modelling.moon_gimbal.hit",
+        "death": "animation.modelling.moon_gimbal.death",
+        "state": "controller.animation.modelling.moon_gimbal"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.moon_gimbal"
+      ],
+      "spawn_egg": {
+        "base_color": "#dcaa48",
+        "overlay_color": "#74ecfe"
+      }
+    }
+  }
+}

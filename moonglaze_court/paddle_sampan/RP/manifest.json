@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paddle Sampan RP",
+    "description": "Moonglaze Court • Paddle Sampan",
+    "uuid": "5227d587-da11-4c36-8f42-a2633d0daa77",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a8a57b4a-c06e-482e-89fe-d1a59d67c5d6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

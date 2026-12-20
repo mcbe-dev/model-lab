@@ -99,11 +99,15 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
    const center=pivot.map((k,i)=>k+pos[i])
    const child=poses[name]
+   // A nested spinning bone turns its cubes, and their face normals, about its own pivot.
+   const twist=([x,y,z])=>{
+    const [a,b,c]=radians(child.rotation)
+    const Y=y*cos(a)-z*sin(a),Z=y*sin(a)+z*cos(a),X=x*cos(b)+Z*sin(b)
+    return [X*cos(c)-Y*sin(c),X*sin(c)+Y*cos(c),Z*cos(b)-x*sin(b)]
+   }
    const warp=point=>{
     if(!vane)return point
-    const [x,y,z]=point.map((v,i)=>v+pivot[i]-own[i]),[a,b,c]=radians(child.rotation)
-    const Y=y*cos(a)-z*sin(a),Z=y*sin(a)+z*cos(a),X=x*cos(b)+Z*sin(b)
-    return [X*cos(c)-Y*sin(c),X*sin(c)+Y*cos(c),Z*cos(b)-x*sin(b)].map((v,i)=>v+own[i]-pivot[i]+child.position[i])
+    return twist(point.map((v,i)=>v+pivot[i]-own[i])).map((v,i)=>v+own[i]-pivot[i]+child.position[i])
    }
    const vertex=p=>local?project(world(turn(warp(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i])))).map((v,i)=>v+center[i]))):project(world(turn(warp(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k)))).map((k,i)=>center[i]+k)))
 
@@ -112,7 +116,8 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
    [[0,1,0],[1,0,0],[0,0,-1],1,0],[[0,-1,0],[1,0,0],[0,0,1],4,0]]
   for(const [normal,horiz,vert,col,row] of faces){
-   const normalWorld=sub(world(turn(local?orient(normal):normal)),offset).map(x=>x/factor)
+   const facing=local?orient(normal):normal
+   const normalWorld=sub(world(turn(vane?twist(facing):facing)),offset).map(x=>x/factor)
    if(dot(view,normalWorld)<1e-6)continue
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]

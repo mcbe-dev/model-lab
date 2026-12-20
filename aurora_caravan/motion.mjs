@@ -1,6 +1,7 @@
 import {sides} from './kit.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {side} from '../_build/sides.mjs'
+import {kartMotion} from './kart-motion.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -2243,7 +2244,8 @@ export const motions = {
  cairn_malamute: malamute, parka_corgi: corgi, tundra_wolf: wolf, goggle_lynx: lynx, ration_wolverine: wolverine,
  map_lemming: lemming, beacon_puffin: puffin, snow_goose: goose, lantern_beluga: beluga, whistle_marmot: marmot,
  beacon_copter: copter, snow_blower: blower, aero_sled: aerosled, snow_crawler: crawler, kettle_hopper: kettle,
- vane_lantern: vaneLamp
+ vane_lantern: vaneLamp,
+ ...Object.fromEntries(['sled_racer', 'kettle_rod', 'lantern_buggy', 'aurora_moto'].map(id => [id, kartMotion(id)]))
 }
 const keyOf = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => keyOf(id, c => c.travel || c.key === 'walk')
@@ -2261,7 +2263,7 @@ const step = .05
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id, rig) {
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', spins}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', spins, rate}) => {
   const count = Math.round(length / step), bones = {}
   for (let i = 0; i <= count; i++) {
    const p = poser()
@@ -2279,6 +2281,8 @@ export function animate(id, rig) {
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }
-  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, bones}]
+  // Kart wheels turn faster with ground speed.
+  const time = rate ? {anim_time_update: 'q.anim_time + q.delta_time * math.clamp(q.ground_speed / 5.0, 0.4, 2.5)'} : {}
+  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...time, bones}]
  }))
 }

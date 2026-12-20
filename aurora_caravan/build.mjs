@@ -6,7 +6,7 @@ import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
-import {animate, travel, gesture, triggers} from './motion.mjs'
+import {animate, travel, gesture, triggers, motions} from './motion.mjs'
 import {items, icon, enlarge, itemFiles} from './items.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 
@@ -111,7 +111,9 @@ const eggs = {
  beacon_puffin: ['#191e29', '#ea7420'], snow_goose: ['#faf4ea', '#d4748a'], lantern_beluga: ['#f0e6d8', '#2edcae'],
  whistle_marmot: ['#88735f', '#e2d5c6'],
  beacon_copter: ['#2d323e', '#ea7420'], snow_blower: ['#d65c14', '#faf4ea'], aero_sled: ['#ea7420', '#bcd8de'],
- snow_crawler: ['#21252f', '#ecb848'], kettle_hopper: ['#3c424f', '#f68f38'], vane_lantern: ['#2d323e', '#2edcae']
+ snow_crawler: ['#21252f', '#ecb848'], kettle_hopper: ['#3c424f', '#f68f38'], vane_lantern: ['#2d323e', '#2edcae'],
+ sled_racer: ['#ea7420', '#faf4ea'], kettle_rod: ['#21252f', '#ecb848'], lantern_buggy: ['#3c424f', '#2edcae'],
+ aurora_moto: ['#ea7420', '#2edcae']
 }
 // A fatal hit starts the scripted death instead of the vanilla one, so the
 // body never tips onto its side and the whole death clip plays before despawn.
@@ -206,6 +208,123 @@ function entityFiles(p, clips, files) {
   }
  }}
 }
+// Race karts: a rider steers with ground input. Steering, drift, sparks and
+// suspension pitch are weighted layers added over the base state. Boost,
+// nitro and the other race actions come from entity events.
+const kartLayers = {
+ steer_left: 'v.steer_left', steer_right: 'v.steer_right', drift_left: 'v.drift_left', drift_right: 'v.drift_right',
+ spark_1: 'v.spark_1', spark_2: 'v.spark_2', spark_3: 'v.spark_3', surge: 'v.surge', brake: 'v.brake'
+}
+export const kartScripts = [
+ 'v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
+ 'v.caravan_fade = (!q.is_alive || q.property(\'modelling:dying\')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;',
+ // Yaw rate in degrees per second; positive turns right. Full lock at 90.
+ 'v.turn = q.body_y_rotation - (v.yaw ?? q.body_y_rotation); v.turn = v.turn - 360 * math.round(v.turn / 360); v.yaw = q.body_y_rotation;',
+ 't.k = math.min(1, q.delta_time * 6); v.steer = math.lerp(v.steer ?? 0, math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90, -1, 1), t.k); v.steer_left = math.max(0, -v.steer); v.steer_right = math.max(0, v.steer);',
+ 't.d = q.property(\'modelling:drift\'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0;',
+ 'v.spark_1 = math.lerp(v.spark_1 ?? 0, v.drift_time > 0.8 && v.drift_time <= 1.8, t.k); v.spark_2 = math.lerp(v.spark_2 ?? 0, v.drift_time > 1.8 && v.drift_time <= 3, t.k); v.spark_3 = math.lerp(v.spark_3 ?? 0, v.drift_time > 3, t.k);',
+ 't.a = (q.ground_speed - (v.last_speed ?? q.ground_speed)) / math.max(q.delta_time, 0.01); v.last_speed = q.ground_speed; v.accel = math.lerp(v.accel ?? 0, math.clamp(t.a / 4, -1, 1), math.min(1, q.delta_time * 4)); v.surge = math.max(0, v.accel); v.brake = math.max(0, -v.accel);',
+ // Backing up when the motion points against the facing.
+ 'v.backing = (q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation)) < -0.003;'
+]
+function kartFiles(p, clips, files) {
+ const {id, health, collision, seat} = p, type = 'modelling:' + id
+ const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
+ const {clips: list} = motions[id]
+ const commands = list.filter(c => c.trigger).map(c => c.key)
+ const action = "q.property('modelling:action')"
+ const dying = "!q.is_alive || q.property('modelling:dying')"
+ const textures = {
+  default: 'textures/entity/' + id,
+  ...Object.fromEntries(Array.from({length: dimSteps}, (_, i) => ['dim' + (i + 1), 'textures/entity/' + id + '_dim' + (i + 1)]))
+ }
+ const urgent = [{death: dying}, ...commands.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))]
+ const hurt = {hit: 'v.hurt'}
+ const moving = 'q.ground_speed > 0.08', still = 'q.ground_speed < 0.03'
+ const state = (animations, transitions, blend = .25) => ({animations, blend_transition: blend, blend_via_shortest_path: true, transitions})
+ const base = {
+  idle: state(['idle'], [...urgent, hurt, {drive: moving + ' && !v.backing'}, {reverse: moving + ' && v.backing'}, {show_off: 'math.mod(q.life_time, 12) > 11.8 && !q.has_rider'}]),
+  drive: state(['drive'], [...urgent, hurt, {reverse: 'v.backing && q.ground_speed > 0.08'}, {idle: still}]),
+  reverse: state(['reverse'], [...urgent, hurt, {drive: '!v.backing && q.ground_speed > 0.08'}, {idle: still}])
+ }
+ const back = [{idle: action + ' == 0 && ' + still}, {drive: action + ' == 0'}]
+ const actions = Object.fromEntries(list.filter(c => c.trigger).map(c => [c.key,
+  state(c.over ? ['drive', c.key] : [c.key], [urgent[0], ...urgent.slice(1).filter(u => !(c.key in u)), ...back])]))
+ files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
+  initial_state: 'idle',
+  states: {
+   ...base, ...actions,
+   hit: state(['hit'], [...urgent, {idle: 'q.all_animations_finished'}], .1),
+   death: {animations: ['death']}
+  }
+ }}}
+ files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
+  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}],
+  arrays: {textures: {'Array.glow': Object.keys(textures).map(key => 'Texture.' + key)}},
+  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.caravan_fade /' + dimInterval + '))]']
+ }}}
+ files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
+  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
+  materials: {default: 'entity_emissive_alpha'},
+  animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
+  scripts: {
+   initialize: ['v.caravan_fade = 0.0;'],
+   pre_animation: kartScripts,
+   animate: ['state', ...Object.entries(kartLayers).map(([key, weight]) => ({[key]: weight}))]
+  },
+  render_controllers: [render],
+  spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
+ }}}
+ const timer = (time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
+ const length = key => clips['animation.modelling.' + id + '.' + key].animation_length
+ const cruise = p.bike ? .36 : .32
+ const groups = commands.map(key => 'modelling:' + key)
+ files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
+  description: {
+   identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
+   properties: {
+    'modelling:dying': {type: 'bool', default: false, client_sync: true},
+    'modelling:action': {type: 'int', range: [0, commands.length], default: 0, client_sync: true},
+    'modelling:drift': {type: 'int', range: [-1, 1], default: 0, client_sync: true}
+   }
+  },
+  component_groups: {
+   'modelling:cruise': {'minecraft:movement': {value: cruise}},
+   ...Object.fromEntries(list.filter(c => c.trigger).map(({key, speed}) => ['modelling:' + key, {
+    ...timer(length(key), 'modelling:reset'), 'minecraft:movement': {value: speed ?? cruise}
+   }])),
+   'modelling:fading': {
+    ...timer(length('death') + .5, 'modelling:remove'), 'minecraft:movement': {value: 0},
+    'minecraft:body_rotation_blocked': {}, 'minecraft:knockback_resistance': {value: 1},
+    'minecraft:pushable': {is_pushable: false, is_pushable_by_piston: false}
+   },
+   'modelling:gone': {'minecraft:instant_despawn': {}}
+  },
+  components: {
+   'minecraft:type_family': {family: ['kart', 'modelling']},
+   'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:damage_sensor': {triggers: deathSensor},
+   'minecraft:movement.basic': {}, 'minecraft:input_ground_controlled': {},
+   'minecraft:rideable': {seat_count: 1, family_types: ['player'], interact_text: 'action.interact.ride.boat', pull_in_entities: false,
+    seats: [{position: [0, seat[1] / 16 - .1, -seat[2] / 16]}]},
+   'minecraft:knockback_resistance': {value: .6},
+   'minecraft:pushable': {is_pushable: true, is_pushable_by_piston: true}
+  },
+  events: {
+   'minecraft:entity_spawned': {add: {component_groups: ['modelling:cruise']}},
+   ...Object.fromEntries(commands.map((key, i) => ['modelling:' + key, {
+    remove: {component_groups: ['modelling:cruise', ...groups.filter(g => g !== 'modelling:' + key)]},
+    add: {component_groups: ['modelling:' + key]}, set_property: {'modelling:action': i + 1}
+   }])),
+   'modelling:reset': {remove: {component_groups: groups}, add: {component_groups: ['modelling:cruise']}, set_property: {'modelling:action': 0}},
+   'modelling:drift_left': {set_property: {'modelling:drift': -1}},
+   'modelling:drift_right': {set_property: {'modelling:drift': 1}},
+   'modelling:drift_end': {set_property: {'modelling:drift': 0}},
+   'modelling:death': {remove: {component_groups: ['modelling:cruise', ...groups]}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true, 'modelling:drift': 0}},
+   'modelling:remove': {add: {component_groups: ['modelling:gone']}}
+  }
+ }}
+}
 function blockFiles({id, light, solid, pick, cutout}, files) {
  files['BP/blocks/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:block': {
   description: {identifier: 'modelling:' + id, menu_category: {category: /ice|glacier/.test(id) ? 'nature' : 'construction'}},
@@ -237,7 +356,7 @@ for (const p of products) {
  if (mob) {
   for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = emissive(image, i / dimSteps)
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
-  entityFiles(p, clips, files)
+  ;(p.kart ? kartFiles : entityFiles)(p, clips, files)
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

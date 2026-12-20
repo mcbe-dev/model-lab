@@ -10,6 +10,7 @@ import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive, paint} from './paint.mjs'
 import {items} from './items.mjs'
 import {product} from './kit.mjs'
+import {previewStack, composePose} from './kart-motion.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -20,12 +21,12 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, yaw, pitch, light}) {
+export function load({id, mob, yaw, pitch, light, kart, reelYaw}) {
  const kind = mob ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  const texture = PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png'))
  return {
-  id, mob, yaw, pitch,
+  id, mob, yaw, pitch, kart, reelYaw,
   bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones,
   texture: light ? PNG.sync.read(emissive(texture)) : texture,
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
@@ -67,10 +68,17 @@ function stills(p, {icon: drawIcon = true} = {}) {
  savePng(p.id + '/' + p.id + '.png', icon)
  savePng(p.out + 'icon.png', enlarge(icon, 10))
 }
+// Kart layers and over actions preview on top of drive, as they play in game.
+export function sampleClip(p, key, time) {
+ if (!p.kart) return poseAt(p.bones, p.clips[key], time)
+ return composePose(p.bones, p.clips, previewStack(key, time, p.clips[key].animation_length))
+}
 function motionFrame(p) {
- const points = Object.values(p.clips).flatMap(clip => Array.from({length: 9}, (_, i) =>
-  vertices(p.bones, poseAt(p.bones, clip, clip.animation_length * i / 8)))).flat()
- return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
+ const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
+  vertices(p.bones, sampleClip(p, key, clip.animation_length * i / 8)))).flat()
+ // Karts are filmed from a rear quarter so the booster and drift smoke show.
+ const yaw = p.reelYaw ?? p.yaw
+ return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
  if (!wanted(file)) return
@@ -89,9 +97,9 @@ function animations(p) {
   const step = key === 'death' ? dimStep(time) : 0
   return shot(step ? {...p, texture: p.dims[step - 1]} : p, 400, frame, pose, {glow: false})
  }
- renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => poseAt(p.bones, p.clips[key], time), draw)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sampleClip(p, key, time), draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time), key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sampleClip(p, key, time), key, time))
  }
 }
 

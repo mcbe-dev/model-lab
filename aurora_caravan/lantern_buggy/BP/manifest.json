@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Buggy BP",
+    "description": "Aurora Caravan: Lantern Buggy",
+    "uuid": "8b637e18-0eae-471a-862d-1b6924f16ebf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6d83c4b3-068d-44a3-8723-5eb0d38f9d8c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e7cbc1d2-8747-469d-82c8-3706264f0d85",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

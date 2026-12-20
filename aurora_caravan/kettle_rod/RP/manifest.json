@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Rod RP",
+    "description": "Aurora Caravan: Kettle Rod",
+    "uuid": "28ec21f6-1722-4834-8194-f85e4a866177",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e1a516d8-6a74-49df-86aa-01fc605aec8c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

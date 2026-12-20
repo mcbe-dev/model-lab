@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Buggy RP",
+    "description": "Aurora Caravan: Lantern Buggy",
+    "uuid": "e7cbc1d2-8747-469d-82c8-3706264f0d85",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "38f002d8-736d-490f-838a-25cdfd5ed65c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

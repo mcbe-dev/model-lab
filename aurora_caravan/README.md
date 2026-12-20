@@ -1,6 +1,6 @@
 # Aurora Caravan
 
-![Thirty-six polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Thirty-six polar travellers and four race karts on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -40,6 +40,10 @@
 | [Snow Crawler](snow_crawler/) | ![Snow Crawler](snow_crawler/previews/snow_crawler-3d.png) | ![Snow Crawler full animation](snow_crawler/previews/snow_crawler-all.gif) |
 | [Kettle Hopper](kettle_hopper/) | ![Kettle Hopper](kettle_hopper/previews/kettle_hopper-3d.png) | ![Kettle Hopper full animation](kettle_hopper/previews/kettle_hopper-all.gif) |
 | [Vane Lantern](vane_lantern/) | ![Vane Lantern](vane_lantern/previews/vane_lantern-3d.png) | ![Vane Lantern full animation](vane_lantern/previews/vane_lantern-all.gif) |
+| [Sled Racer](sled_racer/) | ![Sled Racer](sled_racer/previews/sled_racer-3d.png) | ![Sled Racer full animation](sled_racer/previews/sled_racer-all.gif) |
+| [Kettle Rod](kettle_rod/) | ![Kettle Rod](kettle_rod/previews/kettle_rod-3d.png) | ![Kettle Rod full animation](kettle_rod/previews/kettle_rod-all.gif) |
+| [Lantern Buggy](lantern_buggy/) | ![Lantern Buggy](lantern_buggy/previews/lantern_buggy-3d.png) | ![Lantern Buggy full animation](lantern_buggy/previews/lantern_buggy-all.gif) |
+| [Aurora Moto](aurora_moto/) | ![Aurora Moto](aurora_moto/previews/aurora_moto-3d.png) | ![Aurora Moto full animation](aurora_moto/previews/aurora_moto-all.gif) |
 | [Supply Crate](supply_crate/) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) | ![Supply Crate](supply_crate/previews/supply_crate-3d.png) |
 | [Crystal Crate](crystal_crate/) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) | ![Crystal Crate](crystal_crate/previews/crystal_crate-3d.png) |
 | [Camp Post](camp_post/) | ![Camp Post](camp_post/previews/camp_post-3d.png) | ![Camp Post](camp_post/previews/camp_post-3d.png) |
@@ -59,7 +63,7 @@
 | [Glacier Compass](glacier_compass/) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) | ![Glacier Compass](glacier_compass/previews/glacier_compass-3d.png) |
 | [Ice Axe](ice_axe/) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) | ![Ice Axe](ice_axe/previews/ice_axe-3d.png) |
 
-[Download all fifty-four members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all fifty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -70,6 +74,8 @@ The second wave joined on the long crossing. A samoyed in orange booties leads t
 The third wave met the caravan at the edge of the ice. A malamute builds a cairn at every turn and a grey wolf keeps the night watch. A corgi in a parka herds the stragglers, a lynx in snow goggles watches the ridges, and a wolverine guards the biscuit tin it stole. A lemming reads the old map, a marmot whistles when snow is coming, and a goose takes the roll call. A puffin bows the caravan across the ice with its lamp, and a beluga sings overhead with a lantern on a rod.
 
 The caravan workshop built its own helpers from spare stoves. A rotor stove flies ahead with a signal lantern on its hook, and a lamp stove with four wind cups on its roof drinks the aurora overhead. On the ice a snow blower chews the drifts with a striped auger, a crawler on two tracks pushes the plough through camp and a stove on skis tows the mail behind its tail propeller. A kettle on a spring hops between the tents and whistles through its spout when the cocoa is ready.
+
+On rest days the workshop races. Sled Racer runs a ski-tip nose and a striped wing, Kettle Rod pulls a stove engine and a chimney ahead of huge rear wheels, Lantern Buggy carries an aurora beacon on its roll cage and Aurora Moto takes the courier trail on two wheels. Each kart has an open seat for its rider and hides a two-stage booster behind a hatch.
 
 ## Playing in Bedrock
 
@@ -112,6 +118,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:snow_crawler ~ ~ ~
 /summon modelling:kettle_hopper ~ ~ ~
 /summon modelling:vane_lantern ~ ~ ~
+/summon modelling:sled_racer ~ ~ ~
+/summon modelling:kettle_rod ~ ~ ~
+/summon modelling:lantern_buggy ~ ~ ~
+/summon modelling:aurora_moto ~ ~ ~
 /give @s modelling:supply_crate
 /give @s modelling:crystal_crate
 /give @s modelling:camp_post
@@ -132,7 +142,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:ice_axe
 ```
 
-All thirty-six creatures are passive. The floating creatures, Beacon Copter and Vane Lantern among them, move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All thirty-six creatures are passive, and the four karts are vehicles for a rider. The floating creatures, Beacon Copter and Vane Lantern among them, move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 ```text
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:stomp
@@ -141,10 +151,70 @@ All thirty-six creatures are passive. The floating creatures, Beacon Copter and 
 /event entity @e[type=modelling:balloon_scout,c=1] modelling:ascend
 /event entity @e[type=modelling:antler_wisp,c=1] modelling:volley
 /event entity @e[type=modelling:drift_narwhal,c=1] modelling:lunge
+/event entity @e[type=modelling:sled_racer,c=1] modelling:start
+/event entity @e[type=modelling:sled_racer,c=1] modelling:boost
+/event entity @e[type=modelling:sled_racer,c=1] modelling:nitro
+/event entity @e[type=modelling:sled_racer,c=1] modelling:item
+/event entity @e[type=modelling:sled_racer,c=1] modelling:spin
+/event entity @e[type=modelling:sled_racer,c=1] modelling:launch
+/event entity @e[type=modelling:sled_racer,c=1] modelling:slip
+/event entity @e[type=modelling:sled_racer,c=1] modelling:bump
+/event entity @e[type=modelling:sled_racer,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:sled_racer,c=1] modelling:respawn
+/event entity @e[type=modelling:sled_racer,c=1] modelling:show_off
+/event entity @e[type=modelling:sled_racer,c=1] modelling:finish
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:start
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:boost
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:nitro
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:item
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:spin
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:launch
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:slip
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:bump
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:respawn
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:show_off
+/event entity @e[type=modelling:kettle_rod,c=1] modelling:finish
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:start
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:boost
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:nitro
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:item
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:spin
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:launch
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:slip
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:bump
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:respawn
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:show_off
+/event entity @e[type=modelling:lantern_buggy,c=1] modelling:finish
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:start
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:boost
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:nitro
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:item
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:spin
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:launch
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:slip
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:bump
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:respawn
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:show_off
+/event entity @e[type=modelling:aurora_moto,c=1] modelling:finish
 /event entity @e[type=modelling:summit_mammoth,c=1] modelling:death
 ```
 
 Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity. A fatal hit fires the same event instead of the vanilla death, so a natural kill also plays the full clip without tipping the body onto its side. The creature ignores further damage and stands still until the clip ends.
+
+## Racing the karts
+
+Right-click a kart to take its seat and drive it with the movement keys. Steering, drift, drift sparks and suspension pitch are weighted layers over the idle, drive and reverse clips. The steering weight follows the turn rate of the body, and acceleration and braking set the pitch layers. Drift is a property set by events, and the spark tier rises with the time spent drifting. Boost, nitro and item play over the drive clip. The other race actions replace it until their timer ends. Each action sets its own movement speed: the boosts speed the kart up, and a spin, launch, bump or respawn stops it.
+
+```text
+/event entity @e[type=modelling:sled_racer,c=1] modelling:drift_left
+/event entity @e[type=modelling:sled_racer,c=1] modelling:drift_end
+/event entity @e[type=modelling:sled_racer,c=1] modelling:nitro
+```
+
+The booster sits inside the body until a boost. The hatch swings open, the pipe slides out and a short flame fires before it all folds away. Nitro runs the same first stage, then pushes a sleeve with twin pipes and folding fins through the open nozzle for a long blue flame. The finish flag, the item tray and the drift smoke stay hidden in the seat, the nose and the rear tires until their clips. Wheel spins end on whole turns, so a blend between clips never winds a wheel backwards.
 
 ## Building with the blocks
 

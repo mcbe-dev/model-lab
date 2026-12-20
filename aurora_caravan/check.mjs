@@ -9,6 +9,7 @@ import {items} from './items.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {kartStacks, composePose} from './kart-motion.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -77,6 +78,11 @@ function checkStates(id, client, server, controller, clips) {
   }
   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
  }
+ // Kart layers play from the entity script with weights.
+ for (const entry of client.scripts.animate) if (typeof entry === 'object') for (const key of Object.keys(entry)) {
+  assert(clips[client.animations[key]], key)
+  played.add(key)
+ }
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
  for (const event of Object.values(events)) {
@@ -97,6 +103,23 @@ function checkStates(id, client, server, controller, clips) {
  assert.equal(component_groups['modelling:fading']['minecraft:movement'].value, 0, id)
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
+}
+// Every layer stack a kart can play at once stays clear of the ground and of
+// its own parts, the same way single clips are tested.
+function checkKart({id, bones}, clips) {
+ const short = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
+ for (const stack of kartStacks()) {
+  const length = Math.max(...stack.map(key => short[key].loop === true ? 0 : short[key].animation_length), 2)
+  const poses = Array.from({length: Math.round(length * 10) + 1}, (_, i) => composePose(bones, short, stack.map(key => [key, i / 10, 1])))
+  const label = id + ' ' + stack.join('+')
+  for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
+   assert(growth < 2.4, label + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
+  }
+  poses.forEach((pose, i) => {
+   const {low} = bounds(vertices(bones, pose))
+   assert(low[1] > -1.5, label + ' enters the ground at ' + i / 10 + ': ' + low[1].toFixed(2))
+  })
+ }
 }
 function checkMotion({id, bones}, clips, view) {
  const names = new Set(bones.map(b => b.name))
@@ -169,6 +192,7 @@ for (const {id, mob} of products) {
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
   checkStates(id, client, server, controllers[client.animations.state], clips)
   checkMotion({id, bones}, clips, description)
+  if (products.find(p => p.id === id).kart) checkKart({id, bones}, clips)
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

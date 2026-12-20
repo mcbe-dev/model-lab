@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aurora Moto RP",
+    "description": "Aurora Caravan: Aurora Moto",
+    "uuid": "4281916b-8776-4a58-8480-fed8912ecf68",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ad80f300-bf29-4bab-848d-d1716356b4f9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

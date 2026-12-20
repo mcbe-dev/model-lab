@@ -12,11 +12,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Aurora Caravan
 
-![Thirty-six polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Thirty-six polar travellers and four race karts on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty-four members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all fifty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -28,6 +28,8 @@ The third wave met the caravan at the edge of the ice. A malamute builds a cairn
 
 The caravan workshop built its own helpers from spare stoves. A rotor stove flies ahead with a signal lantern on its hook, and a lamp stove with four wind cups on its roof drinks the aurora overhead. On the ice a snow blower chews the drifts with a striped auger, a crawler on two tracks pushes the plough through camp and a stove on skis tows the mail behind its tail propeller. A kettle on a spring hops between the tents and whistles through its spout when the cocoa is ready.
 
+On rest days the workshop races. Sled Racer runs a ski-tip nose and a striped wing, Kettle Rod pulls a stove engine and a chimney ahead of huge rear wheels, Lantern Buggy carries an aurora beacon on its roll cage and Aurora Moto takes the courier trail on two wheels. Each kart has an open seat for its rider and hides a two-stage booster behind a hatch.
+
 ## Playing in Bedrock
 
 Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
@@ -38,7 +40,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty-six creatures are passive. The floating creatures, Beacon Copter and Vane Lantern among them, move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All thirty-six creatures are passive, and the four karts are vehicles for a rider. The floating creatures, Beacon Copter and Vane Lantern among them, move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
@@ -46,6 +48,18 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 \`\`\`
 
 Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A fatal hit fires the same event instead of the vanilla death, so a natural kill also plays the full clip without tipping the body onto its side. The creature ignores further damage and stands still until the clip ends.
+
+## Racing the karts
+
+Right-click a kart to take its seat and drive it with the movement keys. Steering, drift, drift sparks and suspension pitch are weighted layers over the idle, drive and reverse clips. The steering weight follows the turn rate of the body, and acceleration and braking set the pitch layers. Drift is a property set by events, and the spark tier rises with the time spent drifting. Boost, nitro and item play over the drive clip. The other race actions replace it until their timer ends. Each action sets its own movement speed: the boosts speed the kart up, and a spin, launch, bump or respawn stops it.
+
+\`\`\`text
+/event entity @e[type=modelling:sled_racer,c=1] modelling:drift_left
+/event entity @e[type=modelling:sled_racer,c=1] modelling:drift_end
+/event entity @e[type=modelling:sled_racer,c=1] modelling:nitro
+\`\`\`
+
+The booster sits inside the body until a boost. The hatch swings open, the pipe slides out and a short flame fires before it all folds away. Nitro runs the same first stage, then pushes a sleeve with twin pipes and folding fins through the open nozzle for a long blue flame. The finish flag, the item tray and the drift smoke stay hidden in the seat, the nose and the rear tires until their clips. Wheel spins end on whole turns, so a blend between clips never winds a wheel backwards.
 
 ## Building with the blocks
 
@@ -71,7 +85,9 @@ for (const p of products) {
  const cubes = bones.flatMap(b => b.cubes).length
  const commands = mob ? triggers(id) : []
  const usage = mob
-  ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
+  ? p.kart
+   ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has ${bones.length} bones and ${cubes} cubes. The kart has ${health} health. Without a rider it plays \`show_off\` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.`
+   : `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
   : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has ${solid ? 'a solid collision box' : 'no collision'}.`
  const links = mob
   ? [['Geometry', 'RP/models/entity/' + id + '.geo.json'], ['Animation', 'RP/animations/' + id + '.animation.json'], ['Emissive texture', 'RP/textures/entity/' + id + '.png'], ['Behavior', 'BP/entities/' + id + '.json']]

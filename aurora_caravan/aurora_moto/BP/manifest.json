@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aurora Moto BP",
+    "description": "Aurora Caravan: Aurora Moto",
+    "uuid": "d61dbce1-b369-4079-8869-664b818d633b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bfe033f3-6ee0-48b6-8327-7de3d79d8b05",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4281916b-8776-4a58-8480-fed8912ecf68",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

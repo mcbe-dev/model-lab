@@ -1,0 +1,102 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:aurora_moto",
+      "geometry": {
+        "default": "geometry.modelling.aurora_moto"
+      },
+      "textures": {
+        "default": "textures/entity/aurora_moto",
+        "dim1": "textures/entity/aurora_moto_dim1",
+        "dim2": "textures/entity/aurora_moto_dim2",
+        "dim3": "textures/entity/aurora_moto_dim3",
+        "dim4": "textures/entity/aurora_moto_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.aurora_moto.idle",
+        "drive": "animation.modelling.aurora_moto.drive",
+        "reverse": "animation.modelling.aurora_moto.reverse",
+        "steer_left": "animation.modelling.aurora_moto.steer_left",
+        "steer_right": "animation.modelling.aurora_moto.steer_right",
+        "drift_left": "animation.modelling.aurora_moto.drift_left",
+        "drift_right": "animation.modelling.aurora_moto.drift_right",
+        "spark_1": "animation.modelling.aurora_moto.spark_1",
+        "spark_2": "animation.modelling.aurora_moto.spark_2",
+        "spark_3": "animation.modelling.aurora_moto.spark_3",
+        "surge": "animation.modelling.aurora_moto.surge",
+        "brake": "animation.modelling.aurora_moto.brake",
+        "start": "animation.modelling.aurora_moto.start",
+        "boost": "animation.modelling.aurora_moto.boost",
+        "nitro": "animation.modelling.aurora_moto.nitro",
+        "item": "animation.modelling.aurora_moto.item",
+        "spin": "animation.modelling.aurora_moto.spin",
+        "launch": "animation.modelling.aurora_moto.launch",
+        "slip": "animation.modelling.aurora_moto.slip",
+        "bump": "animation.modelling.aurora_moto.bump",
+        "ramp_jump": "animation.modelling.aurora_moto.ramp_jump",
+        "respawn": "animation.modelling.aurora_moto.respawn",
+        "show_off": "animation.modelling.aurora_moto.show_off",
+        "finish": "animation.modelling.aurora_moto.finish",
+        "hit": "animation.modelling.aurora_moto.hit",
+        "death": "animation.modelling.aurora_moto.death",
+        "state": "controller.animation.modelling.aurora_moto"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;",
+          "v.turn = q.body_y_rotation - (v.yaw ?? q.body_y_rotation); v.turn = v.turn - 360 * math.round(v.turn / 360); v.yaw = q.body_y_rotation;",
+          "t.k = math.min(1, q.delta_time * 6); v.steer = math.lerp(v.steer ?? 0, math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90, -1, 1), t.k); v.steer_left = math.max(0, -v.steer); v.steer_right = math.max(0, v.steer);",
+          "t.d = q.property('modelling:drift'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0;",
+          "v.spark_1 = math.lerp(v.spark_1 ?? 0, v.drift_time > 0.8 && v.drift_time <= 1.8, t.k); v.spark_2 = math.lerp(v.spark_2 ?? 0, v.drift_time > 1.8 && v.drift_time <= 3, t.k); v.spark_3 = math.lerp(v.spark_3 ?? 0, v.drift_time > 3, t.k);",
+          "t.a = (q.ground_speed - (v.last_speed ?? q.ground_speed)) / math.max(q.delta_time, 0.01); v.last_speed = q.ground_speed; v.accel = math.lerp(v.accel ?? 0, math.clamp(t.a / 4, -1, 1), math.min(1, q.delta_time * 4)); v.surge = math.max(0, v.accel); v.brake = math.max(0, -v.accel);",
+          "v.backing = (q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation)) < -0.003;"
+        ],
+        "animate": [
+          "state",
+          {
+            "steer_left": "v.steer_left"
+          },
+          {
+            "steer_right": "v.steer_right"
+          },
+          {
+            "drift_left": "v.drift_left"
+          },
+          {
+            "drift_right": "v.drift_right"
+          },
+          {
+            "spark_1": "v.spark_1"
+          },
+          {
+            "spark_2": "v.spark_2"
+          },
+          {
+            "spark_3": "v.spark_3"
+          },
+          {
+            "surge": "v.surge"
+          },
+          {
+            "brake": "v.brake"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.aurora_moto"
+      ],
+      "spawn_egg": {
+        "base_color": "#ea7420",
+        "overlay_color": "#2edcae"
+      }
+    }
+  }
+}

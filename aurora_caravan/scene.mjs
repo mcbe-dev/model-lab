@@ -47,7 +47,9 @@ export function renderScene(models) {
   ['map_lemming', -10, 0, -34, .3, .4, 6, 3], ['beacon_puffin', -84, 0, -70, .2, .6, 6, 4],
   ['snow_goose', 82, 0, -70, -.3, .4, 8, 5],
   ['snow_blower', -6, 0, 68, .5, .3, 14, 12], ['snow_crawler', -108, 0, 62, .6, .5, 14, 12],
-  ['aero_sled', 58, 0, 66, -.6, .4, 10, 16], ['kettle_hopper', 12, 0, -92, -.3, .5, 8, 7]
+  ['aero_sled', 58, 0, 66, -.6, .4, 10, 16], ['kettle_hopper', 12, 0, -92, -.3, .5, 8, 7],
+  ['sled_racer', -176, 0, -88, .6, .2, 18, 12], ['kettle_rod', 184, 0, -6, -.95, .6, 18, 12],
+  ['lantern_buggy', -186, 0, 62, .7, .4, 16, 12], ['aurora_moto', 160, 0, -72, -.6, .3, 10, 14]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const [x, z] of [[-138, 4], [-98, 24], [112, 24], [138, 4]]) {

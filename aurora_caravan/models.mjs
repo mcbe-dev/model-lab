@@ -1,6 +1,7 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
 import {side} from '../_build/sides.mjs'
+import {addKarts} from './karts.mjs'
 
 export const products = []
 function creature(id, options) {
@@ -1508,4 +1509,5 @@ function ring(box, paint, x, y, z, radius, w, h, d) {
  }
 }
 
+addKarts(creature)
 addBlocks(products)

@@ -603,6 +603,28 @@ const styles = {
   return tone('strap', along % 3 === 0 ? 0 : 2 + (side === 4 ? 1 : 0) - (side < 4 && (y === 0 || y === H - 1) ? 1 : 0) + (noise(x, y, 4) > .85 ? 1 : 0))
  },
  steam: f => tone('snow', (f.side === 4 ? 4 : f.side === 5 ? 1 : 3 - f.y / f.H) + (noise(f.x, f.y, f.W + f.side) > .6 ? 1 : 0) - (noise(f.x, f.y, 3) < .15 ? 1 : 0)),
+ // Race karts: knobbly rubber, quilted leather, booster flames and drift sparks.
+ tire(f) {
+  const {x, y, W, H, side} = f
+  if (side === 0 || side === 2) {
+   const ring = border(f)
+   return tone('black', ring === 0 ? 1 : ring === 1 ? 3 : 2 - (noise(x, y, side) > .8 ? 1 : 0))
+  }
+  const along = side > 3 ? y : W > H ? x : y
+  return tone('black', along % 3 === 1 ? 0 : 2 + (x % 2 === 0 && along % 3 === 2 ? 1 : 0) - (side === 5 ? 1 : 0))
+ },
+ seat(f) {
+  const {x, y, W, H, side} = f
+  if (border(f) === 0) return tone('walrus', (side === 4 || y === 0 ? 2 : 0) + (Math.min(W, H) < 3 ? runs(f) : 0))
+  const quilt = side < 4 ? (x + 1) % 3 === 0 && H > 3 : (y + 1) % 3 === 0 && W > 3
+  return tone('walrus', quilt ? 0 : 2 + (noise(x, y, side + 9) > .7 ? 1 : 0) - (side === 5 ? 1 : 0))
+ },
+ flame: f => tone('lamp', (f.side === 3 ? 1 : 3) + (noise(f.x, f.y, f.side) > .5 ? 1 : 0)),
+ nitro: f => tone('glow', (f.side === 3 ? 1 : 2) + (noise(f.x, f.y, f.side + 2) > .45 ? 2 : 1)),
+ checker: f => f.side === 1 || f.side === 3 ? ((f.x + f.y) % 2 ? tone('black', 1) : tone('fur', 6)) : undefined,
+ spark1: f => tone('glow', 3 + runs(f)),
+ spark2: f => tone('lamp', 2 + runs(f)),
+ spark3: f => tone('blush', 2 + runs(f)),
  // Preview arm, not exported
  sleeve: f => styles.coat(f),
  mitten: f => tone('black', 2 + (cluster(f) > .6 ? 1 : 0) + (f.side === 4 ? 1 : 0)),

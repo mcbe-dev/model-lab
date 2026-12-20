@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sled Racer BP",
+    "description": "Aurora Caravan: Sled Racer",
+    "uuid": "93cb141c-f052-49d6-882f-1e42adc489c1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5519332d-72ff-48d3-8009-f126b956c7fa",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "045ededc-99de-413a-85e1-0c8edc6b07e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

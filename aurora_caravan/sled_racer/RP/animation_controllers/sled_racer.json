@@ -1,0 +1,855 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.sled_racer": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "drive": "q.ground_speed > 0.08 && !v.backing"
+            },
+            {
+              "reverse": "q.ground_speed > 0.08 && v.backing"
+            },
+            {
+              "show_off": "math.mod(q.life_time, 12) > 11.8 && !q.has_rider"
+            }
+          ]
+        },
+        "drive": {
+          "animations": [
+            "drive"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "reverse": "v.backing && q.ground_speed > 0.08"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "reverse": {
+          "animations": [
+            "reverse"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "drive": "!v.backing && q.ground_speed > 0.08"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "start": {
+          "animations": [
+            "start"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "boost": {
+          "animations": [
+            "drive",
+            "boost"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "nitro": {
+          "animations": [
+            "drive",
+            "nitro"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "item": {
+          "animations": [
+            "drive",
+            "item"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "launch": {
+          "animations": [
+            "launch"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "slip": {
+          "animations": [
+            "slip"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "bump": {
+          "animations": [
+            "bump"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "ramp_jump": {
+          "animations": [
+            "ramp_jump"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "respawn": {
+          "animations": [
+            "respawn"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "show_off": {
+          "animations": [
+            "show_off"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "finish": {
+          "animations": [
+            "finish"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "idle": "q.property('modelling:action') == 0 && q.ground_speed < 0.03"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "start": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "item": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "launch": "q.property('modelling:action') == 6"
+            },
+            {
+              "slip": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 9"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

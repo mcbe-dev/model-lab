@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lens Copter RP",
+    "description": "Void Hollow • Lens Copter",
+    "uuid": "2fbf499d-cd84-40c8-8187-7d701ace8500",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a2118df1-22f7-452b-8210-272e60e22bc7",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

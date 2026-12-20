@@ -1,5 +1,6 @@
 import {installParticles} from './particles.mjs'
 import {drive} from './rotor.mjs'
+import {driveMachine} from './machines.mjs'
 import {sprites,paintFx,fxTracks,hideInEditor} from './fx.mjs'
 import {material} from './material.mjs'
 import {arm} from './combat.mjs'
@@ -142,6 +143,7 @@ for(const p of products){
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}
   if(id==='eclipse_engine')drive(clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
+  if(p.machine)driveMachine(p,clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':sync,'modelling:ranged':sync,'modelling:dying':sync}},
    components:sensor({...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}}),

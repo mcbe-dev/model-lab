@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Duskmoss Mower BP",
+    "description": "Void Hollow • Duskmoss Mower",
+    "uuid": "67b8ed7e-1d5a-47d6-8ccf-2f8d127d36d6",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "08f814e3-3135-4360-88e3-8e5b27fbaab7",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3ee63aea-ed34-4160-82a1-83aee3e361e1",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

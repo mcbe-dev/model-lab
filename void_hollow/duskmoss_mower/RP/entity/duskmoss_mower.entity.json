@@ -1,0 +1,79 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:duskmoss_mower",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:duskmoss_mower_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.duskmoss_mower"
+      },
+      "textures": {
+        "default": "textures/entity/duskmoss_mower",
+        "fade1": "textures/entity/duskmoss_mower_fade1",
+        "fade2": "textures/entity/duskmoss_mower_fade2",
+        "fade3": "textures/entity/duskmoss_mower_fade3",
+        "fade4": "textures/entity/duskmoss_mower_fade4",
+        "fade5": "textures/entity/duskmoss_mower_fade5",
+        "light6": "textures/entity/duskmoss_mower_light6",
+        "light7": "textures/entity/duskmoss_mower_light7",
+        "light8": "textures/entity/duskmoss_mower_light8",
+        "light9": "textures/entity/duskmoss_mower_light9",
+        "light10": "textures/entity/duskmoss_mower_light10",
+        "light11": "textures/entity/duskmoss_mower_light11",
+        "light12": "textures/entity/duskmoss_mower_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.duskmoss_mower.idle",
+        "attack": "animation.modelling.duskmoss_mower.attack",
+        "hit": "animation.modelling.duskmoss_mower.hit",
+        "death": "animation.modelling.duskmoss_mower.death",
+        "summon": "animation.modelling.duskmoss_mower.summon",
+        "walk": "animation.modelling.duskmoss_mower.walk",
+        "run": "animation.modelling.duskmoss_mower.run",
+        "jump": "animation.modelling.duskmoss_mower.jump",
+        "ranged": "animation.modelling.duskmoss_mower.ranged",
+        "state": "controller.animation.modelling.duskmoss_mower",
+        "reaction": "controller.animation.modelling.duskmoss_mower.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;",
+          "v.spin_reel = 0.0;",
+          "v.rate_reel = 112.5;",
+          "v.spin_wheel_right_0 = 0.0;",
+          "v.rate_wheel_right_0 = 0;",
+          "v.spin_wheel_left_0 = 0.0;",
+          "v.rate_wheel_left_0 = 0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.spin_reel = math.mod(v.spin_reel + q.delta_time * v.rate_reel, 360.0);",
+          "v.spin_wheel_right_0 = math.mod(v.spin_wheel_right_0 + q.delta_time * v.rate_wheel_right_0, 360.0);",
+          "v.spin_wheel_left_0 = math.mod(v.spin_wheel_left_0 + q.delta_time * v.rate_wheel_left_0, 360.0);"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.duskmoss_mower"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

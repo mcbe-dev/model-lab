@@ -51,6 +51,12 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 | [Rift Heron](rift_heron/) | ![Rift Heron](rift_heron/previews/rift_heron-3d.png) | ![Rift Heron full animation](rift_heron/previews/rift_heron-all.gif) |
 | [Crystal Dragonfly](crystal_dragonfly/) | ![Crystal Dragonfly](crystal_dragonfly/previews/crystal_dragonfly-3d.png) | ![Crystal Dragonfly full animation](crystal_dragonfly/previews/crystal_dragonfly-all.gif) |
 | [Shard Stag](shard_stag/) | ![Shard Stag](shard_stag/previews/shard_stag-3d.png) | ![Shard Stag full animation](shard_stag/previews/shard_stag-all.gif) |
+| [Lens Copter](lens_copter/) | ![Lens Copter](lens_copter/previews/lens_copter-3d.png) | ![Lens Copter full animation](lens_copter/previews/lens_copter-all.gif) |
+| [Halo Beacon](halo_beacon/) | ![Halo Beacon](halo_beacon/previews/halo_beacon-3d.png) | ![Halo Beacon full animation](halo_beacon/previews/halo_beacon-all.gif) |
+| [Geode Auger](geode_auger/) | ![Geode Auger](geode_auger/previews/geode_auger-3d.png) | ![Geode Auger full animation](geode_auger/previews/geode_auger-all.gif) |
+| [Duskmoss Mower](duskmoss_mower/) | ![Duskmoss Mower](duskmoss_mower/previews/duskmoss_mower-3d.png) | ![Duskmoss Mower full animation](duskmoss_mower/previews/duskmoss_mower-all.gif) |
+| [Lamp Unicycle](lamp_unicycle/) | ![Lamp Unicycle](lamp_unicycle/previews/lamp_unicycle-3d.png) | ![Lamp Unicycle full animation](lamp_unicycle/previews/lamp_unicycle-all.gif) |
+| [Gyre Top](gyre_top/) | ![Gyre Top](gyre_top/previews/gyre_top-3d.png) | ![Gyre Top full animation](gyre_top/previews/gyre_top-all.gif) |
 | [Rift Wyrmling](rift_wyrmling/) | ![Rift Wyrmling](rift_wyrmling/previews/rift_wyrmling-3d.png) | ![Rift Wyrmling full animation](rift_wyrmling/previews/rift_wyrmling-all.gif) |
 | [Eclipse Seed](eclipse_seed/) | ![Eclipse Seed](eclipse_seed/previews/eclipse_seed-3d.png) | ![Eclipse Seed full animation](eclipse_seed/previews/eclipse_seed-all.gif) |
 | [Rift Wyrm](rift_wyrm/) | ![Rift Wyrm](rift_wyrm/previews/rift_wyrm-3d.png) | ![Rift Wyrm full animation](rift_wyrm/previews/rift_wyrm-all.gif) |
@@ -115,6 +121,12 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /summon modelling:rift_heron ~4 ~ ~36
 /summon modelling:crystal_dragonfly ~-4 ~ ~40
 /summon modelling:shard_stag ~ ~ ~40
+/summon modelling:lens_copter ~4 ~ ~40
+/summon modelling:halo_beacon ~-4 ~ ~44
+/summon modelling:geode_auger ~ ~ ~44
+/summon modelling:duskmoss_mower ~4 ~ ~44
+/summon modelling:lamp_unicycle ~-4 ~ ~48
+/summon modelling:gyre_top ~ ~ ~48
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged
 /summon modelling:rift_wyrmling ~-5 ~ ~32

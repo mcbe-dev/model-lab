@@ -48,6 +48,12 @@ const lore={
  rift_heron:'Herons stand in the dark pools for hours, waiting for a falling crystal to ripple the water. Their stilt legs never seem to get wet.',
  crystal_dragonfly:'Dragonflies hatch in the pools where crystal dust settles. Their wings ring faintly, and the toads try to sing along.',
  shard_stag:'A stag sheds its crystal antlers once a year. The Sentinels set the fallen tines along the paths as markers for the night walk.',
+ lens_copter:'The Sentinels hung lamp boxes along the ledges to light the night walk. One of them grew a rotor and started following the moths instead.',
+ halo_beacon:'Beacons float over the shrine paths after dark. The halo only slows when a Shardback reaches the Eye Reliquary, then speeds up again for the walk home.',
+ geode_auger:'Augers bore new seams wherever the island cracks. Every geode they bring up rides on the front deck until a Shard Crow claims it.',
+ duskmoss_mower:'The mowers keep the duskmoss short on the terraces so the buns can find dropped shards. Kits ride in the catcher bag when nobody is looking.',
+ lamp_unicycle:'A unicycle carries a lit lamp along the narrowest garden wall. It keeps its balance pole level even when the lynx walks the same wall.',
+ gyre_top:'The tops were wound up to keep the shrine floor polished. They have been spinning since the star fell, and none of them has tipped over yet.',
  basalt_planter:'Duskcap Buns tend these troughs on the terraces. A shard planted in duskmoss sends up new shoots before the next moonrise.'
 }
 for(const p of products){

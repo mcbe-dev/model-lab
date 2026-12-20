@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lamp Unicycle RP",
+    "description": "Void Hollow • Lamp Unicycle",
+    "uuid": "9baae8f7-243e-430d-85dc-858cef6cda0e",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "99b650cc-eff2-4556-8ed8-0c7a82c0f467",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

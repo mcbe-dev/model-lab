@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Auger RP",
+    "description": "Void Hollow • Geode Auger",
+    "uuid": "3726f0aa-3d2a-4f4a-8061-305b01ba6ab8",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "01ee2f5b-fc13-4495-83fe-8a6c4ec95adb",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

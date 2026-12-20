@@ -29,6 +29,12 @@ export const spells={
  rift_heron:['Beak lance','beam',1],
  crystal_dragonfly:['Wing glints','helix',4],
  shard_stag:['Antler bloom','arc',4],
+ lens_copter:['Lens flares','split',2],
+ halo_beacon:['Halo rings','pulse',3],
+ geode_auger:['Drill grit','fan',4],
+ duskmoss_mower:['Clipping spray','fan',5],
+ lamp_unicycle:['Lamp beam','beam',1],
+ gyre_top:['Spin sparks','helix',3],
  rift_wyrm:['Meteor clutch','arc',5],
  eclipse_engine:['Satellite barrage','helix',6]
 }

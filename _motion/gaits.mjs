@@ -1,6 +1,6 @@
 // Enter and leave each speed band at different thresholds to prevent chatter.
 export function locomotion(id,idle){
- const flight={void_watcher:'glide',gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',star_jelly:'fly',hollow_bat:'fly',veil_ray:'fly',crystal_dragonfly:'fly',rift_wyrmling:'fly',eclipse_seed:'fly',rift_wyrm:'fly',eclipse_engine:'fly'}[id]
+ const flight={void_watcher:'glide',gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',star_jelly:'fly',hollow_bat:'fly',veil_ray:'fly',crystal_dragonfly:'fly',rift_wyrmling:'fly',eclipse_seed:'fly',rift_wyrm:'fly',eclipse_engine:'fly',lens_copter:'fly',halo_beacon:'fly'}[id]
  const speed='query.ground_speed'
  const priority=idle.transitions??[]
  const states={idle}

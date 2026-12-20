@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gyre Top BP",
+    "description": "Void Hollow • Gyre Top",
+    "uuid": "7fe5e958-4b83-47d3-886a-7850691bfc8f",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "004bce39-d84d-4026-8940-b674753a49ed",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9568d7ff-4752-44f2-8d60-17e79d5bb0e2",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

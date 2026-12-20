@@ -1,0 +1,74 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lamp_unicycle",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:lamp_unicycle_ranged_orb_0",
+        "ranged_ray_1": "modelling:lamp_unicycle_ranged_ray_1"
+      },
+      "geometry": {
+        "default": "geometry.modelling.lamp_unicycle"
+      },
+      "textures": {
+        "default": "textures/entity/lamp_unicycle",
+        "fade1": "textures/entity/lamp_unicycle_fade1",
+        "fade2": "textures/entity/lamp_unicycle_fade2",
+        "fade3": "textures/entity/lamp_unicycle_fade3",
+        "fade4": "textures/entity/lamp_unicycle_fade4",
+        "fade5": "textures/entity/lamp_unicycle_fade5",
+        "light6": "textures/entity/lamp_unicycle_light6",
+        "light7": "textures/entity/lamp_unicycle_light7",
+        "light8": "textures/entity/lamp_unicycle_light8",
+        "light9": "textures/entity/lamp_unicycle_light9",
+        "light10": "textures/entity/lamp_unicycle_light10",
+        "light11": "textures/entity/lamp_unicycle_light11",
+        "light12": "textures/entity/lamp_unicycle_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lamp_unicycle.idle",
+        "attack": "animation.modelling.lamp_unicycle.attack",
+        "hit": "animation.modelling.lamp_unicycle.hit",
+        "death": "animation.modelling.lamp_unicycle.death",
+        "summon": "animation.modelling.lamp_unicycle.summon",
+        "walk": "animation.modelling.lamp_unicycle.walk",
+        "run": "animation.modelling.lamp_unicycle.run",
+        "jump": "animation.modelling.lamp_unicycle.jump",
+        "ranged": "animation.modelling.lamp_unicycle.ranged",
+        "state": "controller.animation.modelling.lamp_unicycle",
+        "reaction": "controller.animation.modelling.lamp_unicycle.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;",
+          "v.spin_wheel = 0.0;",
+          "v.rate_wheel = 0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.spin_wheel = math.mod(v.spin_wheel + q.delta_time * v.rate_wheel, 360.0);"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lamp_unicycle"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

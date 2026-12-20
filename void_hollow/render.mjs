@@ -2,6 +2,7 @@ import {wanted} from '../_build/select.mjs'
 import {particleRenderer} from './particle-preview.mjs'
 import {radians} from '../_build/sides.mjs'
 import {speed,spin} from './rotor.mjs'
+import {spinPose,rates} from './machines.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
 import {renderReel} from '../_motion/reel.mjs'
@@ -44,6 +45,7 @@ function pose(p,clip,t){
   const track=p.clips[clip]?.bones[b.name]
   return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,b.name==='portal'||b.name.startsWith('bolt_')||b.name.startsWith('fx_')?0:1)}]
  }))
+ if(p.machine)return spinPose(p,result,clip,t)
  return p.id==='eclipse_engine'?spin(result,(speed[clip]??0)*t):result
 }
 function enlarge(src,n){
@@ -76,7 +78,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   const {bones}=p,tex=p.energy?p.energy[lighting(p.id,clip,t,p.clips)]:p.tex,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
-   const vane=parent==='rotor'
+   const vane=parent==='rotor'||!!(parent&&p.machine?.spin[name])
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
    const dz=parent&&!vane?poses[name].position[2]:0
    const {position:pos,scale:[s],rotation}=poses[parent??name],rot=radians(rotation)
@@ -229,12 +231,17 @@ function animateGif(file,count,get){
 }
 if(!process.argv.includes('--still')){
  for(const p of products.filter(p=>p.mob&&(!process.env.HOLLOW_RIG||process.env.HOLLOW_RIG.split(',').includes(p.id)))){
-  let phase=0
+  let phase=0,phases
   renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
    (reelPose,key,t,index)=>{
     if(index!==undefined&&p.id==='eclipse_engine'){
      spin(reelPose,phase%90)
      phase+=speed[key]/20
+    }
+    if(index!==undefined&&p.machine){
+     phases??=Object.fromEntries(Object.keys(p.machine.spin).map(k=>[k,0]))
+     spinPose(p,reelPose,key,phases)
+     for(const part in phases)phases[part]+=(rates(p,part)[key]??0)/20
     }
     return render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10])
    })

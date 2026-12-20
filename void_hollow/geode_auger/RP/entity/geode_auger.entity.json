@@ -1,0 +1,85 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:geode_auger",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:geode_auger_ranged_orb_0"
+      },
+      "geometry": {
+        "default": "geometry.modelling.geode_auger"
+      },
+      "textures": {
+        "default": "textures/entity/geode_auger",
+        "fade1": "textures/entity/geode_auger_fade1",
+        "fade2": "textures/entity/geode_auger_fade2",
+        "fade3": "textures/entity/geode_auger_fade3",
+        "fade4": "textures/entity/geode_auger_fade4",
+        "fade5": "textures/entity/geode_auger_fade5",
+        "light6": "textures/entity/geode_auger_light6",
+        "light7": "textures/entity/geode_auger_light7",
+        "light8": "textures/entity/geode_auger_light8",
+        "light9": "textures/entity/geode_auger_light9",
+        "light10": "textures/entity/geode_auger_light10",
+        "light11": "textures/entity/geode_auger_light11",
+        "light12": "textures/entity/geode_auger_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.geode_auger.idle",
+        "attack": "animation.modelling.geode_auger.attack",
+        "hit": "animation.modelling.geode_auger.hit",
+        "death": "animation.modelling.geode_auger.death",
+        "summon": "animation.modelling.geode_auger.summon",
+        "walk": "animation.modelling.geode_auger.walk",
+        "run": "animation.modelling.geode_auger.run",
+        "jump": "animation.modelling.geode_auger.jump",
+        "ranged": "animation.modelling.geode_auger.ranged",
+        "state": "controller.animation.modelling.geode_auger",
+        "reaction": "controller.animation.modelling.geode_auger.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;",
+          "v.spin_drill = 0.0;",
+          "v.rate_drill = 225;",
+          "v.spin_wheel_right_0 = 0.0;",
+          "v.rate_wheel_right_0 = 0;",
+          "v.spin_wheel_right_1 = 0.0;",
+          "v.rate_wheel_right_1 = 0;",
+          "v.spin_wheel_left_0 = 0.0;",
+          "v.rate_wheel_left_0 = 0;",
+          "v.spin_wheel_left_1 = 0.0;",
+          "v.rate_wheel_left_1 = 0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.spin_drill = math.mod(v.spin_drill + q.delta_time * v.rate_drill, 360.0);",
+          "v.spin_wheel_right_0 = math.mod(v.spin_wheel_right_0 + q.delta_time * v.rate_wheel_right_0, 360.0);",
+          "v.spin_wheel_right_1 = math.mod(v.spin_wheel_right_1 + q.delta_time * v.rate_wheel_right_1, 360.0);",
+          "v.spin_wheel_left_0 = math.mod(v.spin_wheel_left_0 + q.delta_time * v.rate_wheel_left_0, 360.0);",
+          "v.spin_wheel_left_1 = math.mod(v.spin_wheel_left_1 + q.delta_time * v.rate_wheel_left_1, 360.0);"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.geode_auger"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

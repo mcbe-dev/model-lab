@@ -5,14 +5,14 @@ import {createRequire} from 'node:module'
 const Molang=createRequire(import.meta.url)('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
-for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","basalt_hound","geode_corgi","rift_newt","prism_beetle","star_jelly","hollow_bat","quill_hedgehog","gloom_toad","veil_ray","shard_crow","crater_pug","dusk_dachshund","crystal_snail","moss_ram","void_mole","eclipse_lynx","basalt_crab","rift_heron","crystal_dragonfly","shard_stag","rift_wyrmling","eclipse_seed","rift_wyrm","eclipse_engine"]){
+for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","gloom_moth","void_watcher","duskcap_bun","lantern_kit","shardback","starfin","moon_owlet","basalt_hound","geode_corgi","rift_newt","prism_beetle","star_jelly","hollow_bat","quill_hedgehog","gloom_toad","veil_ray","shard_crow","crater_pug","dusk_dachshund","crystal_snail","moss_ram","void_mole","eclipse_lynx","basalt_crab","rift_heron","crystal_dragonfly","shard_stag","lens_copter","halo_beacon","geode_auger","duskmoss_mower","lamp_unicycle","gyre_top","rift_wyrmling","eclipse_seed","rift_wyrm","eclipse_engine"]){
  const read=file=>JSON.parse(fs.readFileSync('../'+productPath(id)+'/'+file))
  const controllers=read('RP/animation_controllers/'+id+'.json').animation_controllers
  const clips=read('RP/animations/'+id+'.animation.json').animations
  const project=read(id+'.bbmodel')
  const mage=id==='moss_mage',cat=id==='github_octocat'
  const {states}=controllers['controller.animation.modelling.'+id+(mage?'.movement':'')]
- const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',star_jelly:'fly',hollow_bat:'fly',veil_ray:'fly',crystal_dragonfly:'fly',rift_wyrmling:'fly',eclipse_seed:'fly',rift_wyrm:'fly',eclipse_engine:'fly',void_watcher:'glide'}[id]
+ const flight={gloom_moth:'fly',starfin:'fly',moon_owlet:'fly',star_jelly:'fly',hollow_bat:'fly',veil_ray:'fly',crystal_dragonfly:'fly',rift_wyrmling:'fly',eclipse_seed:'fly',rift_wyrm:'fly',eclipse_engine:'fly',lens_copter:'fly',halo_beacon:'fly',void_watcher:'glide'}[id]
  const jump=!flight&&!['hollow_sentinel','shardback','crystal_snail'].includes(id)
  const moves=flight?[flight]:['walk','run',...(jump?['jump']:[])]
  for(const file of fs.readdirSync('../'+productPath(id)+'/RP/entity')){
@@ -26,6 +26,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
    if(clip.loop===true)for(const channels of Object.values(clip.bones))for(const track of Object.values(channels)){
     if(Array.isArray(track)){assert.deepEqual(track,[0,0,0]);continue}
     if(id==='eclipse_engine'&&typeof track['0.00']?.[2]==='string'){assert.match(track['0.00'][2],/^(-1|2) \* v\.phase$/);continue}
+    if(track['0.00']?.some(v=>typeof v==='string')){assert(track['0.00'].filter(v=>typeof v==='string').every(v=>/^v\.spin_\w+$/.test(v)));continue}
     assert.deepEqual(track['0.00'],track[clip.animation_length.toFixed(2)])
    }
   }

@@ -13,6 +13,7 @@ import {items} from './blocks.mjs'
 import {conflicts} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {dyingSafe} from './sensor-check.mjs'
+import {rates} from './machines.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()
@@ -33,7 +34,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,33)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,39)
 // Compare every texture stage against the atlas used by the client.
 for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description
@@ -282,7 +283,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
   const clips=json(r+'RP/animations/'+id+'.animation.json').animations
   const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
-  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,basalt_hound:9,geode_corgi:9,rift_newt:9,prism_beetle:9,star_jelly:7,hollow_bat:7,quill_hedgehog:9,gloom_toad:9,veil_ray:7,shard_crow:9,crater_pug:9,dusk_dachshund:9,crystal_snail:8,moss_ram:9,void_mole:9,eclipse_lynx:9,basalt_crab:9,rift_heron:9,crystal_dragonfly:7,shard_stag:9,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7}[id])
+  assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,basalt_hound:9,geode_corgi:9,rift_newt:9,prism_beetle:9,star_jelly:7,hollow_bat:7,quill_hedgehog:9,gloom_toad:9,veil_ray:7,shard_crow:9,crater_pug:9,dusk_dachshund:9,crystal_snail:8,moss_ram:9,void_mole:9,eclipse_lynx:9,basalt_crab:9,rift_heron:9,crystal_dragonfly:7,shard_stag:9,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7,lens_copter:7,halo_beacon:7,geode_auger:9,duskmoss_mower:9,lamp_unicycle:9,gyre_top:9}[id])
   const seconds=k=>clips[client.animations[k]].animation_length
   assert.equal(seconds('death'),boss?3.2:2.4)
   assert.equal(seconds('ranged'),bp.component_groups['modelling:cast']['minecraft:timer'].time)
@@ -308,6 +309,19 @@ for(const {id,mob,friend,boss,young,adult} of products){
       const angles=keys.filter(k=>k.channel==='rotation')
       for(const k of angles)assert(Math.abs(+k.data_points[0].z-ratio[name]*speed[type]*k.time)<.001)
       assert.equal(+angles.at(-1).data_points[0].z%90===0,true)
+      continue
+     }
+     const machine=products.find(q=>q.id===id).machine
+     if(machine?.spin[name]&&channel==='rotation'){
+      const {axis}=machine.spin[name],rate=rates({machine},name)[type]
+      assert.deepEqual(data,{'0.00':[0,1,2].map(i=>i===axis?'v.spin_'+name:0)})
+      const angles=keys.filter(k=>k.channel==='rotation')
+      assert(angles.length>=2)
+      for(const k of angles){
+       const v=['x','y','z'].map(c=>+k.data_points[0][c])
+       assert(v.every((a,i)=>Math.abs(a-(i===axis?rate*k.time:0))<.001),id+' '+name+' spin')
+      }
+      assert.equal(Math.round(rate*edit.length*1000)%90000,0,id+' '+name+' spin ends on a quarter turn')
       continue
      }
      if(Array.isArray(data)){

@@ -1,0 +1,75 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:gyre_top",
+      "particle_effects": {
+        "purple_dust": "minecraft:falling_dust",
+        "ranged_orb_0": "modelling:gyre_top_ranged_orb_0",
+        "ranged_orb_1": "modelling:gyre_top_ranged_orb_1",
+        "ranged_orb_2": "modelling:gyre_top_ranged_orb_2"
+      },
+      "geometry": {
+        "default": "geometry.modelling.gyre_top"
+      },
+      "textures": {
+        "default": "textures/entity/gyre_top",
+        "fade1": "textures/entity/gyre_top_fade1",
+        "fade2": "textures/entity/gyre_top_fade2",
+        "fade3": "textures/entity/gyre_top_fade3",
+        "fade4": "textures/entity/gyre_top_fade4",
+        "fade5": "textures/entity/gyre_top_fade5",
+        "light6": "textures/entity/gyre_top_light6",
+        "light7": "textures/entity/gyre_top_light7",
+        "light8": "textures/entity/gyre_top_light8",
+        "light9": "textures/entity/gyre_top_light9",
+        "light10": "textures/entity/gyre_top_light10",
+        "light11": "textures/entity/gyre_top_light11",
+        "light12": "textures/entity/gyre_top_light12"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.gyre_top.idle",
+        "attack": "animation.modelling.gyre_top.attack",
+        "hit": "animation.modelling.gyre_top.hit",
+        "death": "animation.modelling.gyre_top.death",
+        "summon": "animation.modelling.gyre_top.summon",
+        "walk": "animation.modelling.gyre_top.walk",
+        "run": "animation.modelling.gyre_top.run",
+        "jump": "animation.modelling.gyre_top.jump",
+        "ranged": "animation.modelling.gyre_top.ranged",
+        "state": "controller.animation.modelling.gyre_top",
+        "reaction": "controller.animation.modelling.gyre_top.reaction"
+      },
+      "scripts": {
+        "initialize": [
+          "v.void_hit = 0.0;",
+          "v.void_light = 0.0;",
+          "v.void_fade = 0.0;",
+          "v.void_wake = 0.0;",
+          "v.spin_gyre = 0.0;",
+          "v.rate_gyre = 562.5;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.spin_gyre = math.mod(v.spin_gyre + q.delta_time * v.rate_gyre, 360.0);"
+        ],
+        "animate": [
+          "state",
+          "reaction"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.gyre_top"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

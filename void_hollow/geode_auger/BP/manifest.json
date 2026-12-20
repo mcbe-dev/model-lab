@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Auger BP",
+    "description": "Void Hollow • Geode Auger",
+    "uuid": "02fd9246-6de1-4e28-8697-21581dac9743",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d1b035ec-f5c5-4449-8e40-caeb086ef043",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3726f0aa-3d2a-4f4a-8061-305b01ba6ab8",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

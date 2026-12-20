@@ -1,0 +1,170 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.halo_beacon": {
+      "initial_state": "summon",
+      "states": {
+        "summon": {
+          "on_entry": [
+            "v.void_wake = 0.0;",
+            "v.rate_halo = 300;"
+          ],
+          "on_exit": [
+            "v.void_wake = 3.0;"
+          ],
+          "animations": [
+            "summon"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "fly": "query.ground_speed > 0.08 || math.abs(query.vertical_speed) > 0.12"
+            }
+          ],
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
+          "on_entry": [
+            "v.rate_halo = 112.5;"
+          ]
+        },
+        "fly": {
+          "animations": [
+            "fly"
+          ],
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "query.ground_speed < 0.04 && math.abs(query.vertical_speed) < 0.06"
+            }
+          ],
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
+          "on_entry": [
+            "v.rate_halo = 600;"
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "blend_transition": 0.18,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "ranged": "q.property('modelling:ranged')"
+            },
+            {
+              "idle": "!q.property('modelling:attacking')"
+            }
+          ],
+          "on_entry": [
+            "v.rate_halo = 540;"
+          ]
+        },
+        "ranged": {
+          "animations": [
+            "ranged"
+          ],
+          "on_exit": [
+            "v.void_light = 0.0;"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.property('modelling:attacking')"
+            },
+            {
+              "idle": "!q.property('modelling:ranged')"
+            }
+          ],
+          "on_entry": [
+            "v.rate_halo = 225;"
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "on_entry": [
+            "v.rate_halo = 75;"
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.halo_beacon.reaction": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "hurt": "v.hurt && q.is_alive"
+            }
+          ]
+        },
+        "hurt": {
+          "animations": [
+            "hit"
+          ],
+          "on_exit": [
+            "v.void_hit = 0.0;"
+          ],
+          "blend_transition": 0.08,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "ready": "!q.is_alive || q.all_animations_finished"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

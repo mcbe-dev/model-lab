@@ -8,6 +8,7 @@ import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {kartFiles} from './kart-files.mjs'
 import {items, itemFiles, icon, enlarge, heldModels, holdClip, grip} from './items.mjs'
 
 process.chdir(import.meta.dirname)
@@ -84,7 +85,7 @@ function editorClips(id, clips) {
 
 function visibleBounds(bones, clips) {
  const points = vertices(bones)
- for (const clip of Object.values(clips)) for (let i = 0; i <= 20; i++) {
+ for (const clip of Object.values(clips).filter(c => !JSON.stringify(c.bones).includes('"v.'))) for (let i = 0; i <= 20; i++) {
   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length * i / 20)))
   points.push(low, high)
  }
@@ -111,9 +112,11 @@ const eggs = {
  courier_goose: ['#f8f5f0', '#f2b22a'], glider_squirrel: ['#6e7789', '#ece0cb'], blimp_puffer: ['#f2b22a', '#1f475e'],
  inkquill_hedgehog: ['#55331f', '#ece0cb'],
  pillar_copter: ['#b82e2e', '#ffdc44'], franking_trike: ['#1f475e', '#ece0cb'], gauge_buoy: ['#c93a35', '#eeb02e'],
- telegraph_stilts: ['#29596f', '#f7c944'], airmail_glider: ['#ece0cb', '#b82e2e'], dynamo_monowheel: ['#18334a', '#fcc01c']
+ telegraph_stilts: ['#29596f', '#f7c944'], airmail_glider: ['#ece0cb', '#b82e2e'], dynamo_monowheel: ['#18334a', '#fcc01c'],
+ mail_kart: ['#b82e2e', '#eeb02e'], parcel_hauler: ['#1f475e', '#ece0cb'], telegraph_roadster: ['#ece0cb', '#c93a35'], dispatch_bike: ['#c93a35', '#1f475e']
 }
 function entityFiles(p, clips, files) {
+ if (p.kart) return kartFiles(p, clips, files, eggs[p.id])
  const {id, health, collision} = p, type = 'modelling:' + id
  const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
  const move = travel(id), idleAction = gesture(id), commands = triggers(id)

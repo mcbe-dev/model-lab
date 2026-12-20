@@ -3,6 +3,7 @@ import {side} from '../_build/sides.mjs'
 import {products} from './models.mjs'
 import {vertices, bounds} from './rig.mjs'
 import {separateFaces} from '../_build/depth.mjs'
+import {kartIds, kartClips, kartTriggers} from './karts.mjs'
 
 const {sin, cos, PI, max, min} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -2223,13 +2224,14 @@ export const motions = {
  buoy_seal: seal, courier_goose: goose, glider_squirrel: squirrel, blimp_puffer: puffer, inkquill_hedgehog: hedgehog,
  pillar_copter: copter, franking_trike: trike, gauge_buoy: buoy, telegraph_stilts: stilts, airmail_glider: glider, dynamo_monowheel: monowheel
 }
-const alias = (id, find) => motions[id].clips.find(find)?.key
-export const travel = id => alias(id, c => c.travel || c.key === 'walk')
+const alias = (id, find) => motions[id]?.clips.find(find)?.key
+export const travel = id => kartIds.includes(id) ? 'drive' : alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)
-export const triggers = id => motions[id].clips.filter(c => c.trigger).map(c => c.key)
+export const triggers = id => kartIds.includes(id) ? kartTriggers(id) : motions[id].clips.filter(c => c.trigger).map(c => c.key)
 
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id) {
+ if (kartIds.includes(id)) return kartClips(id)
  const motion = motions[id]
  return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', step = motion.step ?? (length <= 1 ? .05 : .1)}) => {
   const count = Math.round(length / step)

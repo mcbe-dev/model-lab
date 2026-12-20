@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Telegraph Roadster BP",
+    "description": "Stormpost Quay • Telegraph Roadster",
+    "uuid": "28ffac99-fdc0-42e7-8520-ab718ebb5891",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "29719e10-7fe8-4637-8878-e7f655ebf6ca",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b9e915c6-029b-40b4-8351-6c73334cde54",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

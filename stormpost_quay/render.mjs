@@ -10,6 +10,7 @@ import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive} from './paint.mjs'
 import {items, holdPose} from './items.mjs'
 import {ramps} from './paint.mjs'
+import {kartSampler} from './karts.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -20,7 +21,10 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, item, light, yaw, pitch}) {
+const effect = /^(flame|smoke|spark)_/
+// Kart effects are hidden by the render controller unless they are in use.
+export const strip = (p, visible = name => !effect.test(name)) => ({...p, bones: p.bones.map(b => visible(b.name) ? b : {...b, cubes: []})})
+export function load({id, mob, item, light, yaw, pitch, kart}) {
  const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  const painted = PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png'))
@@ -32,8 +36,12 @@ export function load({id, mob, item, light, yaw, pitch}) {
   atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
   clips: mob ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
    .map(([name, clip]) => [name.split('.').at(-1), clip])) : {},
-  out: folder + 'previews/' + id + '-'
+  out: folder + 'previews/' + id + '-', kart
  }
+}
+function sampler(p) {
+ if (!p.kart) return (key, time) => ({pose: poseAt(p.bones, p.clips[key], time), visible: () => true})
+ return p.sampler ??= kartSampler(p.id, p.bones, p.clips)
 }
 function enlarge(source, n) {
  const image = new PNG({width: source.width * n, height: source.height * n})
@@ -93,6 +101,7 @@ function itemStills(p, item) {
  }
 }
 function stills(p) {
+ if (p.kart) p = strip(p)
  const rest = vertices(p.bones), pose = p.clips.idle && poseAt(p.bones, p.clips.idle, 0)
  const {yaw, pitch} = p
  const hero = {yaw, pitch, ...fit(vertices(p.bones, pose), yaw, pitch)}
@@ -108,8 +117,11 @@ function stills(p) {
  savePng(p.out + 'icon.png', enlarge(icon, 10))
 }
 function motionFrame(p) {
- const points = Object.values(p.clips).flatMap(clip => Array.from({length: 9}, (_, i) =>
-  vertices(p.bones, poseAt(p.bones, clip, clip.animation_length * i / 8)))).flat()
+ const sample = sampler(p)
+ const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) => {
+  const {pose, visible} = sample(key, clip.animation_length * i / 8)
+  return vertices(p.bones, pose, b => visible(b.name))
+ })).flat()
  return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
@@ -124,14 +136,15 @@ function gif(file, count, draw) {
  save(file, Buffer.from(encoder.bytes()))
 }
 function animations(p) {
- const frame = motionFrame(p)
+ const frame = motionFrame(p), sample = sampler(p)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {flat: true, glow: false})
+  const shown = p.kart ? strip(p, sample(key, time).visible) : p
+  return shot(step ? {...shown, texture: p.dims[step - 1]} : shown, 352, frame, pose, {flat: true, glow: false})
  }
- renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => poseAt(p.bones, p.clips[key], time), draw)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sample(key, time).pose, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time), key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time).pose, key, time))
  }
 }
 

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dispatch Bike RP",
+    "description": "Stormpost Quay • Dispatch Bike",
+    "uuid": "8b80d093-c7b4-4c4c-8888-836aa0841d6d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ca821cea-a177-425a-8afd-1425d1fea156",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

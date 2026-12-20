@@ -1,6 +1,6 @@
 # Stormpost Quay
 
-![Thirty-seven couriers and machines around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Forty-one couriers, machines and race karts around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -41,6 +41,10 @@
 | [Telegraph Stilts](telegraph_stilts/) | ![Telegraph Stilts](telegraph_stilts/previews/telegraph_stilts-3d.png) | ![Telegraph Stilts full animation](telegraph_stilts/previews/telegraph_stilts-all.gif) |
 | [Airmail Glider](airmail_glider/) | ![Airmail Glider](airmail_glider/previews/airmail_glider-3d.png) | ![Airmail Glider full animation](airmail_glider/previews/airmail_glider-all.gif) |
 | [Dynamo Monowheel](dynamo_monowheel/) | ![Dynamo Monowheel](dynamo_monowheel/previews/dynamo_monowheel-3d.png) | ![Dynamo Monowheel full animation](dynamo_monowheel/previews/dynamo_monowheel-all.gif) |
+| [Mail Kart](mail_kart/) | ![Mail Kart](mail_kart/previews/mail_kart-3d.png) | ![Mail Kart full animation](mail_kart/previews/mail_kart-all.gif) |
+| [Parcel Hauler](parcel_hauler/) | ![Parcel Hauler](parcel_hauler/previews/parcel_hauler-3d.png) | ![Parcel Hauler full animation](parcel_hauler/previews/parcel_hauler-all.gif) |
+| [Telegraph Roadster](telegraph_roadster/) | ![Telegraph Roadster](telegraph_roadster/previews/telegraph_roadster-3d.png) | ![Telegraph Roadster full animation](telegraph_roadster/previews/telegraph_roadster-all.gif) |
+| [Dispatch Bike](dispatch_bike/) | ![Dispatch Bike](dispatch_bike/previews/dispatch_bike-3d.png) | ![Dispatch Bike full animation](dispatch_bike/previews/dispatch_bike-all.gif) |
 | [Storm Crate](storm_crate/) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) |
 | [Airmail Parcel](airmail_parcel/) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) |
 | [Letter Stack](letter_stack/) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) |
@@ -60,7 +64,7 @@
 | [Courier Cocoa](courier_cocoa/) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) | ![Courier Cocoa](courier_cocoa/previews/courier_cocoa-3d.png) |
 | [Postmark Stamp](postmark_stamp/) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) | ![Postmark Stamp](postmark_stamp/previews/postmark_stamp-3d.png) |
 
-[Download all fifty-five members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
@@ -71,6 +75,8 @@ The ground crew came later. A basset hound hauls the second-class bags, a samoye
 The evening shift arrived with the last airship. A pug snorts at every doorstep on the short round, and a Newfoundland carries a lifebuoy for letters that fall off the quay. A puffin reads the wind from the vane on its cap, a goose guards the parcel counter, and a kangaroo hops the express letters across in its pouch. A mole taps replies on the telegraph key on its back, a seal balances the harbour buoy on its head, and a flying squirrel glides notes down from the mooring masts. A hedgehog lends out the station quills, and a pufferfish full of warm air tows the small parcels between the islands.
 
 The night machines run the quay after the last lamp is lit. Each is a piece of post office kit with a brass-framed lamp window for a face and one part that never stops turning. A pillar box hangs from a striped rotor to collect from the rooftops. A franking machine rolls the sorting line on its own inked drum and rears up to stamp the letters. A weather buoy floats above the boards, counting the wind on its cups and ringing its bell before a storm. A telegraph cabinet walks the quay on two piston legs with its tape reel turning, a winged mail tray loops once over the landing behind its pusher propeller, and a dynamo rides inside its own striped wheel to charge the lamps.
+
+On race day the quay becomes a track. Four race karts line up on the front boards, each with an open seat for a rider. A pillar box rebuilt as a kart has a mail flap on its tail, a parcel van cut down to a kart carries a crate on its roll cage, a long brass roadster whips its telegraph antenna down the straights, and a dispatch motorbike leans into the bends with a mailbag on each side. Each one hides a brass booster behind a rear shutter, and for nitro the booster runs out further and unfolds two side nozzles.
 
 ## Playing in Bedrock
 
@@ -114,6 +120,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:telegraph_stilts ~ ~ ~
 /summon modelling:airmail_glider ~ ~ ~
 /summon modelling:dynamo_monowheel ~ ~ ~
+/summon modelling:mail_kart ~ ~ ~
+/summon modelling:parcel_hauler ~ ~ ~
+/summon modelling:telegraph_roadster ~ ~ ~
+/summon modelling:dispatch_bike ~ ~ ~
 /give @s modelling:storm_crate
 /give @s modelling:airmail_parcel
 /give @s modelling:letter_stack
@@ -134,7 +144,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:postmark_stamp
 ```
 
-All thirty-seven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
+All forty-one creatures and vehicles are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:dirigible_whale,c=1] modelling:ram
@@ -144,7 +154,58 @@ All thirty-seven creatures are passive. The floating creatures move with ground 
 /event entity @e[type=modelling:balloon_octopus,c=1] modelling:whirl
 /event entity @e[type=modelling:beacon_tortoise,c=1] modelling:stomp
 /event entity @e[type=modelling:dynamo_beetle,c=1] modelling:gore
+/event entity @e[type=modelling:mail_kart,c=1] modelling:start
+/event entity @e[type=modelling:mail_kart,c=1] modelling:boost
+/event entity @e[type=modelling:mail_kart,c=1] modelling:nitro
+/event entity @e[type=modelling:mail_kart,c=1] modelling:item
+/event entity @e[type=modelling:mail_kart,c=1] modelling:bump
+/event entity @e[type=modelling:mail_kart,c=1] modelling:spin
+/event entity @e[type=modelling:mail_kart,c=1] modelling:launch
+/event entity @e[type=modelling:mail_kart,c=1] modelling:respawn
+/event entity @e[type=modelling:mail_kart,c=1] modelling:finish
+/event entity @e[type=modelling:mail_kart,c=1] modelling:showoff
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:start
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:boost
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:nitro
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:item
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:bump
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:spin
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:launch
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:respawn
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:finish
+/event entity @e[type=modelling:parcel_hauler,c=1] modelling:showoff
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:start
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:boost
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:nitro
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:item
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:bump
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:spin
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:launch
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:respawn
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:finish
+/event entity @e[type=modelling:telegraph_roadster,c=1] modelling:showoff
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:start
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:boost
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:nitro
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:item
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:bump
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:spin
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:launch
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:respawn
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:finish
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:showoff
 /event entity @e[type=modelling:courier_stork,c=1] modelling:death
+```
+
+## Racing the karts
+
+Ride a kart with the interact button and drive it like a horse. The karts never wander on their own. The wheels turn by the distance travelled, so they speed up and slow down with the kart and never spin backwards when a clip changes. Steering follows the turn rate and the springs follow the change of speed. Both play as layers over the driving clip, together with a left or right drift that blends in and out. A race script sets the drift stage through events: the first stage shows tyre smoke, the second blue sparks and the third gold sparks. The commanded clips run the start, the boost and nitro, item use, bumps, spins, item hits, respawns and the finish.
+
+```text
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_left
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_charge
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_end
+/event entity @e[type=modelling:mail_kart,c=1] modelling:nitro
 ```
 
 Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity. A fatal hit raises the same event instead of killing the creature, so a natural kill also plays the full clip, ending at rest on the floor, without the vanilla sideways tip and red flash. While dying the creature ignores further damage, stops wandering and keeps its facing.

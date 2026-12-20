@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mail Kart BP",
+    "description": "Stormpost Quay • Mail Kart",
+    "uuid": "be14e2a9-4b93-48cb-8317-3fcfb2462584",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "54445188-3dcb-4056-83a9-cca1117b0dd6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b8a00281-daa7-4c67-8bc1-1ca872396a1c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

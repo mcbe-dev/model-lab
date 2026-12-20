@@ -22,7 +22,7 @@ export function renderScene(models) {
   const model = models[id]
   view.place(model, model.mob ? poseAt(model.bones, model.clips[clip], time) : undefined, {at: [x, y, z], turn})
  }
- const reach = 10, near = -5, far = 4
+ const reach = 10, near = -6, far = 4
  for (let i = -reach; i <= reach; i++) for (let j = near; j <= far; j++) put('quay_deck', i * tile, -tile, j * tile)
  const shade = (x, z, rx, rz, strength = .3) => view.shadow([x, 0, z], rx, rz, strength)
  const cast = [
@@ -40,7 +40,9 @@ export function renderScene(models) {
   ['courier_goose', 48, -40, .7, .1, 9, 5], ['glider_squirrel', 100, -80, .6, .2, 6, 4],
   ['inkquill_hedgehog', -122, -80, .7, .4, 7, 4],
   ['franking_trike', -20, -80, .7, .3, 12, 9], ['telegraph_stilts', 152, 8, -.6, .4, 9, 6],
-  ['dynamo_monowheel', -68, -86, .5, .2, 8, 12], ['gauge_buoy', 118, 6, .4, .5, 8, 8]
+  ['dynamo_monowheel', -68, -86, .5, .2, 8, 12], ['gauge_buoy', 118, 6, .4, .5, 8, 8],
+  ['mail_kart', -128, -104, 1.2, .3, 17, 11], ['parcel_hauler', -44, -106, 1.2, .4, 18, 12],
+  ['telegraph_roadster', 42, -104, 1.2, .5, 19, 11], ['dispatch_bike', 126, -104, 1.2, .5, 17, 7]
  ]
  for (const [, x, z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (let i = -reach; i <= reach; i++) put('quay_railing', i * tile, 0, far * tile)

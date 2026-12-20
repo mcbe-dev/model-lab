@@ -1,0 +1,53 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.modelling.dispatch_bike": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.glow": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2",
+            "Texture.dim3",
+            "Texture.dim4"
+          ]
+        }
+      },
+      "textures": [
+        "Array.glow[math.min(4.0, math.floor(v.post_fade / 0.2))]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "flame_boost": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
+        },
+        {
+          "flame_nitro_right": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
+        },
+        {
+          "flame_nitro_left": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
+        },
+        {
+          "smoke_rear_0": "v.drift_l + v.drift_r > 0.1 || q.property('modelling:action') == 9 || q.property('modelling:action') == 10"
+        },
+        {
+          "smoke_rear_1": "v.drift_l + v.drift_r > 0.1 || q.property('modelling:action') == 9 || q.property('modelling:action') == 10"
+        },
+        {
+          "spark_blue_rear": "math.abs(q.property('modelling:drift')) == 2"
+        },
+        {
+          "spark_gold_rear": "math.abs(q.property('modelling:drift')) == 3"
+        }
+      ]
+    }
+  }
+}

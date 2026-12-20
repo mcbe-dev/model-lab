@@ -1,0 +1,83 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:parcel_hauler",
+      "geometry": {
+        "default": "geometry.modelling.parcel_hauler"
+      },
+      "textures": {
+        "default": "textures/entity/parcel_hauler",
+        "dim1": "textures/entity/parcel_hauler_dim1",
+        "dim2": "textures/entity/parcel_hauler_dim2",
+        "dim3": "textures/entity/parcel_hauler_dim3",
+        "dim4": "textures/entity/parcel_hauler_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.parcel_hauler.idle",
+        "start": "animation.modelling.parcel_hauler.start",
+        "wheels": "animation.modelling.parcel_hauler.wheels",
+        "drive": "animation.modelling.parcel_hauler.drive",
+        "throttle": "animation.modelling.parcel_hauler.throttle",
+        "steer": "animation.modelling.parcel_hauler.steer",
+        "drift_left": "animation.modelling.parcel_hauler.drift_left",
+        "drift_right": "animation.modelling.parcel_hauler.drift_right",
+        "boost": "animation.modelling.parcel_hauler.boost",
+        "nitro": "animation.modelling.parcel_hauler.nitro",
+        "item": "animation.modelling.parcel_hauler.item",
+        "air": "animation.modelling.parcel_hauler.air",
+        "land": "animation.modelling.parcel_hauler.land",
+        "bump": "animation.modelling.parcel_hauler.bump",
+        "spin": "animation.modelling.parcel_hauler.spin",
+        "launch": "animation.modelling.parcel_hauler.launch",
+        "respawn": "animation.modelling.parcel_hauler.respawn",
+        "reverse": "animation.modelling.parcel_hauler.reverse",
+        "finish": "animation.modelling.parcel_hauler.finish",
+        "showoff": "animation.modelling.parcel_hauler.showoff",
+        "hit": "animation.modelling.parcel_hauler.hit",
+        "death": "animation.modelling.parcel_hauler.death",
+        "state": "controller.animation.modelling.parcel_hauler"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0; v.steer = 0.0; v.throttle = 0.0; v.drift_l = 0.0; v.drift_r = 0.0; v.air = 0.0; v.speed = 0.0; v.yaw = q.body_y_rotation;",
+          "v.wheel_front_right = 0.0; v.wheel_rear_right = 0.0; v.wheel_front_left = 0.0; v.wheel_rear_left = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;",
+          "v.back = q.ground_speed > 0.08 && (q.movement_direction(0) * -math.sin(q.body_y_rotation) + q.movement_direction(2) * math.cos(q.body_y_rotation)) < -0.3;",
+          "v.wheel_front_right = math.mod(v.wheel_front_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 203.718, 360); v.wheel_rear_right = math.mod(v.wheel_rear_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360); v.wheel_front_left = math.mod(v.wheel_front_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 203.718, 360); v.wheel_rear_left = math.mod(v.wheel_rear_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360);",
+          "v.turn = math.mod(q.body_y_rotation - v.yaw + 540, 360) - 180; v.yaw = q.body_y_rotation;",
+          "v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 120, -1, 1) * (q.ground_speed > 0.3) - v.steer) * math.min(1.0, q.delta_time * 6);",
+          "v.accel = (q.ground_speed - v.speed) / math.max(q.delta_time, 0.01); v.speed = q.ground_speed;",
+          "v.throttle = v.throttle + (math.clamp(v.accel / 6, -1, 1) - v.throttle) * math.min(1.0, q.delta_time * 4);",
+          "v.drift_l = v.drift_l + ((q.property('modelling:drift') < 0) - v.drift_l) * math.min(1.0, q.delta_time * 5); v.drift_r = v.drift_r + ((q.property('modelling:drift') > 0) - v.drift_r) * math.min(1.0, q.delta_time * 5);",
+          "v.air = q.is_on_ground ? 0.0 : v.air + q.delta_time;"
+        ],
+        "animate": [
+          "state",
+          "wheels",
+          "throttle",
+          "steer",
+          {
+            "drift_left": "v.drift_l"
+          },
+          {
+            "drift_right": "v.drift_r"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.parcel_hauler"
+      ],
+      "spawn_egg": {
+        "base_color": "#1f475e",
+        "overlay_color": "#ece0cb"
+      }
+    }
+  }
+}

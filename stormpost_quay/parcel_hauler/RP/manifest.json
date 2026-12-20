@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Parcel Hauler RP",
+    "description": "Stormpost Quay • Parcel Hauler",
+    "uuid": "a2790486-b7f8-4b21-8aaf-a8b87e759dab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "549c6c81-5673-4b8b-8a7b-ad61a3ef7c8b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
 import {travel} from './motion.mjs'
 import {items, icon, grip, holdClip} from './items.mjs'
+import {kartIds, kartSampler, kartStates, kartTriggers} from './karts.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -79,6 +80,7 @@ function checkStates(id, client, server, controller, clips) {
   }
   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
  }
+ for (const entry of client.scripts.animate) for (const key of typeof entry === 'string' ? [entry] : Object.keys(entry)) if (key !== 'state') played.add(key)
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
  for (const event of Object.values(events)) {
@@ -119,6 +121,8 @@ function checkMotion({id, bones}, clips, view) {
  const floor = (view.visible_bounds_offset[1] - view.visible_bounds_height / 2) * 16
  const roof = floor + view.visible_bounds_height * 16
  for (const [name, clip] of Object.entries(clips)) {
+  // The kart wheel layer is a MoLang expression; checkKart covers it.
+  if (JSON.stringify(clip.bones).includes('"v.')) continue
   for (const [bone, channels] of Object.entries(clip.bones)) {
    assert(names.has(bone), bone)
    for (const track of Object.values(channels)) {
@@ -131,7 +135,9 @@ function checkMotion({id, bones}, clips, view) {
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))
   if (name.endsWith('.' + travel(id))) checkGait(name, bones, Array.from({length: 41}, (_, i) => poseAt(bones, clip, clip.animation_length * i / 40)))
-  for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
+  // Kart flames, smoke and sparks are drawn only while in use and pass through nothing solid.
+  const solidBones = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name))
+  for (const [pair, {growth, frame}] of Object.entries(clashes(solidBones, poses))) {
    assert(growth < 2, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
   }
   for (let i = 0; i <= clip.animation_length * 20; i++) {
@@ -143,6 +149,43 @@ function checkMotion({id, bones}, clips, view) {
   if (name.endsWith('.death')) {
    const {low} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length)))
    assert(Math.abs(low[1]) <= .5, name + ' ends ' + low[1].toFixed(2) + ' units off the floor')
+  }
+ }
+}
+
+// Karts play layers over their states: check every clip that plays while moving
+// with full steering either way, every layer over the drive, and a drift over each
+// boost. Steering eases to zero below walking speed, so clips that stop the kart
+// are checked straight.
+const rolling = ['drive', 'reverse', 'air', 'land', 'hit', 'boost', 'nitro', 'item']
+function checkKart({id, bones}, clips) {
+ const short = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
+ const sample = kartSampler(id, bones, short)
+ const add = (a, b) => {
+  for (const [name, channels] of Object.entries(b)) for (const c of ['position', 'rotation']) channels[c].forEach((v, i) => { a[name][c][i] += v })
+  return a
+ }
+ const extra = (key, time) => poseAt(bones, short[key], time)
+ const cases = [
+  ...[...kartStates(id), ...kartTriggers(id)].flatMap(key => (rolling.includes(key) ? [null, 1, 3] : [null]).map(steer => [key, steer && ['steer', steer]])),
+  ...['steer', 'throttle', 'drift_left', 'drift_right'].map(key => [key, null]),
+  ...['boost', 'nitro', 'drive'].flatMap(key => ['drift_left', 'drift_right'].map(layer => [key, [layer, null]]))
+ ]
+ for (const [key, layer] of cases) {
+  const length = short[key].animation_length, count = Math.round(length * 10)
+  const poses = Array.from({length: count + 1}, (_, i) => {
+   const t = length * i / count, {pose, visible} = sample(key, t)
+   if (layer) add(pose, extra(layer[0], layer[1] ?? t % short[layer[0]].animation_length))
+   return {pose, visible}
+  })
+  const label = id + ' ' + key + (layer ? ' + ' + layer[0] + (layer[1] ? '@' + layer[1] : '') : '')
+  const shown = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name))
+  for (const [pair, {growth, frame}] of Object.entries(clashes(shown, poses.map(p => p.pose)))) {
+   assert(growth < 1.2, label + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + (frame * length / count).toFixed(2))
+  }
+  for (const {pose, visible} of poses) {
+   const {low} = bounds(vertices(bones, pose, b => visible(b.name)))
+   assert(low[1] > -1, label + ' enters the ground: ' + low[1].toFixed(2))
   }
  }
 }
@@ -188,6 +231,7 @@ for (const {id, mob} of products) {
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
   checkStates(id, client, server, controllers[client.animations.state], clips)
   checkMotion({id, bones}, clips, description)
+  if (kartIds.includes(id)) checkKart({id, bones}, clips)
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

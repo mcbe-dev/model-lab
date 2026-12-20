@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import {products} from './models.mjs'
 import {gesture, triggers} from './motion.mjs'
+import {kartLayers} from './karts.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
 import {items, holdClip} from './items.mjs'
 import {vertices, bounds} from './rig.mjs'
@@ -11,11 +12,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Stormpost Quay
 
-![Thirty-seven couriers and machines around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
+![Forty-one couriers, machines and race karts around a wooden landing beneath an airship whale](previews/stormpost_quay.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty-five members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-nine members](stormpost_quay.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The quay is a wooden landing above the clouds where the sky mail changes hands. A whale with two propellers brings the heavy cargo at dawn. A stork takes the doorsteps, a mouse takes the mouse holes, and a wren made from an express letter crosses to the far islands. A ray brings the overnight bags in ahead of the weather, and an octopus under a striped balloon sorts them with all eight arms.
 
@@ -27,6 +28,8 @@ The evening shift arrived with the last airship. A pug snorts at every doorstep 
 
 The night machines run the quay after the last lamp is lit. Each is a piece of post office kit with a brass-framed lamp window for a face and one part that never stops turning. A pillar box hangs from a striped rotor to collect from the rooftops. A franking machine rolls the sorting line on its own inked drum and rears up to stamp the letters. A weather buoy floats above the boards, counting the wind on its cups and ringing its bell before a storm. A telegraph cabinet walks the quay on two piston legs with its tape reel turning, a winged mail tray loops once over the landing behind its pusher propeller, and a dynamo rides inside its own striped wheel to charge the lamps.
 
+On race day the quay becomes a track. Four race karts line up on the front boards, each with an open seat for a rider. A pillar box rebuilt as a kart has a mail flap on its tail, a parcel van cut down to a kart carries a crate on its roll cage, a long brass roadster whips its telegraph antenna down the straights, and a dispatch motorbike leans into the bends with a mailbag on each side. Each one hides a brass booster behind a rear shutter, and for nitro the booster runs out further and unfolds two side nozzles.
+
 ## Playing in Bedrock
 
 Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
@@ -37,11 +40,22 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty-seven creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
+All forty-one creatures and vehicles are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Dirigible Whale, Thunder Ram, Tempest Ray, Balloon Octopus, Beacon Tortoise and Dynamo Beetle are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
 /event entity @e[type=modelling:courier_stork,c=1] modelling:death
+\`\`\`
+
+## Racing the karts
+
+Ride a kart with the interact button and drive it like a horse. The karts never wander on their own. The wheels turn by the distance travelled, so they speed up and slow down with the kart and never spin backwards when a clip changes. Steering follows the turn rate and the springs follow the change of speed. Both play as layers over the driving clip, together with a left or right drift that blends in and out. A race script sets the drift stage through events: the first stage shows tyre smoke, the second blue sparks and the third gold sparks. The commanded clips run the start, the boost and nitro, item use, bumps, spins, item hits, respawns and the finish.
+
+\`\`\`text
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_left
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_charge
+/event entity @e[type=modelling:mail_kart,c=1] modelling:drift_end
+/event entity @e[type=modelling:mail_kart,c=1] modelling:nitro
 \`\`\`
 
 Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A fatal hit raises the same event instead of killing the creature, so a natural kill also plays the full clip, ending at rest on the floor, without the vanilla sideways tip and red flash. While dying the creature ignores further damage, stops wandering and keeps its facing.
@@ -69,7 +83,10 @@ for (const p of products) {
  const row = (...keys) => '| ' + keys.map(image).join(' | ') + ' |'
  const cubes = bones.flatMap(b => b.cubes).length
  const commands = mob ? triggers(id) : []
- const usage = mob
+ const kart = p.kart
+ const usage = kart
+  ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`, then ride it with the interact button. This ${kart === 'bike' ? 'motorbike' : 'race kart'} rig has ${bones.length} bones and ${cubes} cubes, and the vehicle has ${health} health. It plays \`idle\`, \`drive\`, \`reverse\`, \`air\` and \`land\` from its own movement. The ${kartLayers(id).map(k => '`' + k + '`').join(', ')} clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.`
+  : mob
   ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
   : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has a solid collision box.${turns ? ' It turns with the direction the player faces when placing it.' : ''}`
  const links = mob
@@ -83,7 +100,7 @@ for (const p of products) {
   usage,
   ...commands.length ? [
    '## Commanded clips',
-   'These clips run from entity events and deal no damage.',
+   kart ? 'These clips run from entity events. The drift events `drift_left`, `drift_right`, `drift_charge` and `drift_end` set the drift layer and its stage.' : 'These clips run from entity events and deal no damage.',
    '```text\n' + list(commands.map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`)) + '\n```'
   ] : [],
   ...mob ? [gallery(id)] : [],

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Mail Kart RP",
+    "description": "Stormpost Quay • Mail Kart",
+    "uuid": "b8a00281-daa7-4c67-8bc1-1ca872396a1c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f1776f9b-281e-4adc-8ba1-89e9ad7eadf7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -196,12 +196,12 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     const dx=tip[0]-at[0],dy=tip[1]-at[1],length=Math.hypot(dx,dy)||1
     return {...rest,at,axis:[dx/length,dy/length]}
    }).sort((a,b)=>a.at[2]-b.at[2])
-   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch} of sprites){
+   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch,spark} of sprites){
     const r=Math.max(1.2,radius*scale*factor),extent=r*stretch
     for(let y=Math.max(0,Math.floor(sy-extent));y<Math.min(h,Math.ceil(sy+extent));y++)for(let x=Math.max(0,Math.floor(sx-extent));x<Math.min(w,Math.ceil(sx+extent));x++){
      const i=y*w+x;if(z<zbuf[i])continue
      const dx=x+.5-sx,dy=y+.5-sy
-     const blend=alpha*thrustAlpha(.5+(dx*vx+dy*vy)/(2*extent),.5+(-dx*vy+dy*vx)/(2*r))
+     const blend=alpha*thrustAlpha(.5+(dx*vx+dy*vy)/(2*extent),.5+(-dx*vy+dy*vx)/(2*r),spark)
      for(let c=0;c<3;c++)buf[4*i+c]=Math.round(buf[4*i+c]*(1-blend)+rgb[c]*blend)
     }
    }

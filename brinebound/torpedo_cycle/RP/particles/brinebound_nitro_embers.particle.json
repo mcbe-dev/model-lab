@@ -5,7 +5,7 @@
       "identifier": "modelling:brinebound_nitro_embers",
       "basic_render_parameters": {
         "material": "particles_blend",
-        "texture": "textures/particle/brinebound_thrust"
+        "texture": "textures/particle/brinebound_thrust_ember"
       }
     },
     "components": {
@@ -41,20 +41,20 @@
       },
       "minecraft:particle_appearance_billboard": {
         "size": [
-          "0.034 * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, 0.48, math.clamp(v.particle_age / v.particle_lifetime, 0, 1))",
-          "0.034 * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, 0.48, math.clamp(v.particle_age / v.particle_lifetime, 0, 1))"
+          "0.063 * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, 0.48, math.clamp(v.particle_age / v.particle_lifetime, 0, 1))",
+          "0.063 * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, 0.48, math.clamp(v.particle_age / v.particle_lifetime, 0, 1))"
         ],
         "facing_camera_mode": "lookat_xyz",
         "uv": {
-          "texture_width": 32,
-          "texture_height": 32,
+          "texture_width": 8,
+          "texture_height": 8,
           "uv": [
             0,
             0
           ],
           "uv_size": [
-            32,
-            32
+            8,
+            8
           ]
         }
       },
@@ -63,7 +63,7 @@
           "math.lerp(math.lerp(0.82, 0.54, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 0.67, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
           "math.lerp(math.lerp(0.95, 0.67, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 0.39, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
           "math.lerp(math.lerp(1, 1, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 1, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
-          "0.86 * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 1.65)"
+          "0.91 * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 1.65)"
         ]
       }
     }

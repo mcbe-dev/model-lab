@@ -35,6 +35,7 @@ function cluster(x, y, W, H, seed = 0) {
 }
 const clamp = (n, max = 5) => Math.max(0, Math.min(max, Math.round(n)))
 const edge = ({x, y, W, H}) => Math.min(x, y, W - 1 - x, H - 1 - y)
+const rivet = ({x, y, W, H, side}, hex) => side < 4 && W >= 5 && H >= 5 && (x === 1 || x === W - 2) && (y === 1 || y === H - 2) ? hex : undefined
 
 function surface(tones, f, lift = 0) {
  const {x, y, W, H, side} = f
@@ -122,6 +123,28 @@ const special = {
   else if (f.side === 5) tone -= 1
   return ramps.hemp[clamp(tone)]
  },
+ // Machine paints after Cinder Foundry's Ember Rotor: a brass-framed lamp window for
+ // a face, riveted enamel and plate, and blades striped across their length.
+ window(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return surface(ramps.navy, f)
+  const e = edge(f)
+  if (e < 2) return rivet(f, ramps.gold[5]) ?? surface(ramps.gold, f, e ? -1 : 0)
+  if (e === 2) return ramps.ink[(x + y) % 2]
+  if (W >= 9 && x === Math.floor(W / 2)) return ramps.ink[2]
+  return ramps.glow[clamp(5.6 - Math.hypot(x + .5 - W / 2, y + .5 - H * .58) * .62)]
+ },
+ blade(f) {
+  const along = f.W > f.H ? f.x : f.y
+  if (f.W === 1 || f.H === 1) return ramps.cream[3 + f.x % 2]
+  return along % 6 === 2 || along % 6 === 3 ? ramps.navy[2 - along % 2] : surface(ramps.cream, f, 1)
+ },
+ stripes(f) {
+  if (f.side > 3) return surface(ramps.red, f)
+  return ((f.x + f.y) % 6 + 6) % 6 < 3 ? ramps.cream[4 - (f.y >= f.H - 1 ? 1 : 0)] : ramps.navy[cluster(f.x, f.y, f.W, f.H) > .7 ? 2 : 1]
+ },
+ guard: f => rivet(f, ramps.gold[5]) ?? surface(ramps.red, f),
+ plate: f => rivet(f, ramps.gold[4]) ?? surface(ramps.slate, f),
  vane(f) {
   if (f.side !== 0 && f.side !== 2) return
   const along = (f.side === 2 ? f.x : f.W - 1 - f.x) + .5

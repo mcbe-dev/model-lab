@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:telegraph_stilts",
+      "geometry": {
+        "default": "geometry.modelling.telegraph_stilts"
+      },
+      "textures": {
+        "default": "textures/entity/telegraph_stilts",
+        "dim1": "textures/entity/telegraph_stilts_dim1",
+        "dim2": "textures/entity/telegraph_stilts_dim2",
+        "dim3": "textures/entity/telegraph_stilts_dim3",
+        "dim4": "textures/entity/telegraph_stilts_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.telegraph_stilts.idle",
+        "walk": "animation.modelling.telegraph_stilts.walk",
+        "tap": "animation.modelling.telegraph_stilts.tap",
+        "hit": "animation.modelling.telegraph_stilts.hit",
+        "death": "animation.modelling.telegraph_stilts.death",
+        "state": "controller.animation.modelling.telegraph_stilts"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.telegraph_stilts"
+      ],
+      "spawn_egg": {
+        "base_color": "#29596f",
+        "overlay_color": "#f7c944"
+      }
+    }
+  }
+}

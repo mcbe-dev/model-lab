@@ -1,5 +1,8 @@
 import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
+import {products} from './models.mjs'
+import {vertices, bounds} from './rig.mjs'
+import {separateFaces} from '../_build/depth.mjs'
 
 const {sin, cos, PI, max, min} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -21,11 +24,28 @@ const knots = (u, list) => {
  return a + (b - a) * smooth((u - u0) / (u1 - u0))
 }
 
-function poser() {
+// Bones as exported, with the face separation inflation that lowers boxes slightly.
+const exported = {}
+function solid(id) {
+ if (exported[id]) return exported[id]
+ const {bones} = products.find(p => p.id === id)
+ const inflated = bones.some(b => b.cubes.some(c => 'inflate' in c))
+ const copy = inflated ? bones : structuredClone(bones)
+ if (!inflated) separateFaces(id, copy)
+ return exported[id] = copy
+}
+function poser(id) {
  const pose = {}
  const channel = (name, key) => ((pose[name] ??= {})[key] ??= [0, 0, 0])
  return {
   pose,
+  // Lowers or raises the root so the lowest matching box touches the floor.
+  land(weight = 1, pattern = /./) {
+   const bones = solid(id)
+   const full = Object.fromEntries(bones.map(({name}) => [name, {position: [...(pose[name]?.position ?? [0, 0, 0])], rotation: [...(pose[name]?.rotation ?? [0, 0, 0])], scale: [1, 1, 1]}]))
+   const {low} = bounds(vertices(bones, full, ({name}) => pattern.test(name)))
+   channel('heart', 'position')[1] -= low[1] * weight
+  },
   turn(name, pitch = 0, yaw = 0, roll = 0) {
    [-pitch, yaw, -roll].forEach((v, i) => { channel(name, 'rotation')[i] += v })
   },
@@ -1939,6 +1959,260 @@ const hedgehog = {
  }
 }
 
+// Night machines: one spinning part each, driven in whole turns so loops close.
+const fall = t => max(0, min(1, t)) ** 2
+const spun = (u, turns, until) => turns * (1 - (1 - min(1, u / until)) ** 2)
+const copter = {
+ clips: [
+  {key: 'idle', length: 2, loop: true}, {key: 'fly', length: 1, loop: true, travel: true},
+  {key: 'collect', length: 2.4, gesture: true}, hit(), death(2)
+ ],
+ rotor: (p, turns) => p.turn('rotor', 0, 360 * turns),
+ idle(p, u) {
+  p.move('heart', 0, 1.2 * wave(u))
+  p.turn('heart', 2 * wave(u, .2), 5 * wave(u, .1), 2 * wave(u, .35))
+  copter.rotor(p, 3 * u)
+  p.turn('tag', 6 * wave(u, .3), 0, 5 * wave(u, .45))
+ },
+ fly(p, u) {
+  p.move('heart', 0, .7 * wave(u, 0, 2))
+  p.turn('heart', -14, 0, 3 * wave(u))
+  copter.rotor(p, 2 * u)
+  for (const s of sides) p.turn('pod_' + side(s), 12)
+  p.turn('tag', 22 + 4 * wave(u, .3, 2), 0, -3 * wave(u, .2))
+ },
+ collect(p, u) {
+  const dip = hold(u, 0, .18, .26, .4), rise = hold(u, .28, .42, .72, 1)
+  p.move('heart', .4 * rise * wave(u, 0, 16), -3 * dip + 6 * rise)
+  p.turn('heart', 0, 360 * smooth((u - .28) / .6))
+  copter.rotor(p, 4 * u)
+  for (const s of sides) p.turn('pod_' + side(s), 80 * rise)
+  p.turn('tag', -10 * dip + 18 * rise * wave(u, .1, 4))
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.turn('heart', 12 * k, 0, 16 * k)
+  copter.rotor(p, u)
+  p.turn('tag', -20 * k, 0, 14 * k)
+ },
+ death(p, u) {
+  const drop = fall(u / .45), tip = smooth((u - .4) / .22), rock = wave(u, 0, 5) * strike(u, .68, .16)
+  p.turn('heart', 10 * hold(u, 0, .15, .25, .42), 40 * drop, -56 * tip + 4 * rock)
+  copter.rotor(p, spun(u, 2, .42))
+  p.turn('tag', 0, 0, 40 * tip)
+  p.land(drop)
+ }
+}
+
+const trikeRear = sides.map(s => 'wheel_rear_' + side(s))
+const trike = {
+ clips: [
+  {key: 'idle', length: 2.4, loop: true}, {key: 'roll', length: .8, loop: true, travel: true},
+  {key: 'frank', length: 2.4, gesture: true}, hit(), death(2)
+ ],
+ wheels(p, turns) {
+  p.turn('wheel_front', -360 * turns)
+  for (const name of trikeRear) p.turn(name, -360 * turns)
+ },
+ idle(p, u) {
+  p.turn('heart', 0, 0, .6 * wave(u, 0, 2))
+  p.turn('wheel_front', -8 * wave(u))
+ },
+ roll(p, u) {
+  trike.wheels(p, u)
+  p.turn('heart', .5 * wave(u, 0, 4))
+ },
+ frank(p, u) {
+  // Rears up on the rear wheels, then slams the inked drum down twice.
+  const raise = hold(u, .06, .24, .3, .38) + hold(u, .44, .56, .62, .7)
+  const slam = strike(u, .36, .05) + strike(u, .68, .05)
+  p.turn('heart', 14 * raise - 2 * slam)
+  p.turn('wheel_front', -360 * smooth((u - .1) / .7))
+  p.land(1, /wheel_/)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.turn('heart', 5 * k, 0, 4 * k)
+  p.move('heart', 0, 0, 2 * k)
+  trike.wheels(p, .08 * k)
+  p.land(1, /wheel_/)
+ },
+ death(p, u) {
+  const rock = hold(u, 0, .1, .16, .28), tip = fall((u - .2) / .32)
+  p.turn('heart', 4 * rock, 0, -6 * rock + 88 * tip - 4 * strike(u, .6, .07))
+  trike.wheels(p, -.12 * smooth(u / .6))
+  p.land()
+ }
+}
+
+const buoy = {
+ clips: [
+  {key: 'idle', length: 3, loop: true}, {key: 'drift', length: 1.5, loop: true, travel: true},
+  {key: 'toll', length: 3, gesture: true}, hit(), death(2.2)
+ ],
+ cups: (p, turns) => p.turn('cups', 0, -360 * turns),
+ idle(p, u) {
+  p.move('heart', 0, 2 + 1 * wave(u))
+  p.turn('heart', 3 * wave(u, .2), 0, 4 * wave(u, .45))
+  buoy.cups(p, 2 * u)
+  p.turn('bell', -5 * wave(u, .35), 0, -6 * wave(u, .6))
+ },
+ drift(p, u) {
+  p.move('heart', 0, 2 + .6 * wave(u, 0, 2))
+  p.turn('heart', -8, 0, 4 * wave(u))
+  buoy.cups(p, 2 * u)
+  p.turn('bell', 14 + 3 * wave(u, .3, 2), 0, -6 * wave(u, .25))
+ },
+ toll(p, u) {
+  const k = hold(u, .06, .2, .78, .94), swing = k * wave(u, 0, 5)
+  p.move('heart', 0, 2 + 2 * k)
+  p.turn('heart', 0, 0, 7 * swing)
+  buoy.cups(p, 2 * u + 3 * smooth((u - .1) / .7))
+  p.turn('bell', 0, 0, -26 * swing)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.move('heart', 0, 2, 1.5 * k)
+  p.turn('heart', 12 * k, 0, 10 * k)
+  buoy.cups(p, u)
+  p.turn('bell', -18 * k)
+ },
+ death(p, u) {
+  const sink = smooth(u / .4), tip = fall((u - .35) / .3), rest = strike(u, .7, .08)
+  p.move('heart', 0, 2 * (1 - sink))
+  p.turn('heart', 0, 0, 84 * tip - 3 * rest)
+  buoy.cups(p, spun(u, 1, .6))
+  p.turn('bell', 0, 0, -40 * tip)
+  p.land(max(sink, tip))
+ }
+}
+
+const stilts = {
+ clips: [
+  {key: 'idle', length: 3, loop: true}, {key: 'walk', length: 1.2, loop: true, travel: true},
+  {key: 'tap', length: 2.6, gesture: true}, hit(), death(2.2)
+ ],
+ knees(p, bend) {
+  for (const s of sides) {
+   p.turn('leg_' + side(s), bend)
+   p.turn('shin_' + side(s), -2 * bend)
+  }
+ },
+ idle(p, u) {
+  stilts.knees(p, 4 * breath(u))
+  p.turn('heart', wave(u, .3), 4 * wave(u, .1), wave(u, .45))
+  p.turn('reel', 360 * u)
+  p.land(1, /shin_/)
+ },
+ walk(p, u) {
+  p.turn('heart', 0, 4 * wave(u), 3 * wave(u, .25))
+  for (const s of sides) {
+   const delay = s > 0 ? 0 : .5, up = lift(u, delay)
+   p.turn('leg_' + side(s), 24 * wave(u, delay) + 14 * up)
+   p.turn('shin_' + side(s), -30 * up)
+  }
+  p.turn('reel', 360 * u)
+  p.land(1, /shin_/)
+ },
+ tap(p, u) {
+  const k = hold(u, .06, .2, .72, .88), taps = k * lift(u, 0, 12)
+  stilts.knees(p, 8 * hold(u, 0, .12, .16, .3))
+  p.turn('heart', -4 * k, 0, 1.2 * k * wave(u, 0, 8))
+  p.turn('key', -16 * taps)
+  p.turn('reel', 360 * u + 720 * smooth((u - .1) / .7))
+  p.land(1, /shin_/)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  stilts.knees(p, 9 * k)
+  p.turn('heart', 7 * k, -5 * k)
+  p.turn('key', -10 * k)
+  p.land(1, /shin_/)
+ },
+ death(p, u) {
+  const buckle = smooth(u / .3), drop = fall((u - .25) / .32), rest = strike(u, .6, .07)
+  stilts.knees(p, 22 * buckle - 12 * drop)
+  p.turn('heart', -6 * hold(u, 0, .1, .18, .3) - 82 * drop + 3 * rest, 25 * drop)
+  for (const s of sides) p.turn('leg_' + side(s), 14 * drop)
+  p.turn('key', 20 * drop)
+  p.land()
+ }
+}
+
+const glider = {
+ step: .05,
+ clips: [
+  {key: 'idle', length: 2, loop: true}, {key: 'fly', length: 1, loop: true, travel: true},
+  {key: 'loop', length: 2.4, gesture: true}, hit(), death(2)
+ ],
+ prop: (p, turns) => p.turn('prop', 0, 0, 360 * turns),
+ idle(p, u) {
+  p.move('heart', 0, 1.2 * wave(u))
+  p.turn('heart', 2 * wave(u, .2), 3 * wave(u, .1), 5 * wave(u, .35))
+  glider.prop(p, 4 * u)
+ },
+ fly(p, u) {
+  p.move('heart', 0, .7 * wave(u, 0, 2))
+  p.turn('heart', -6 + 1.5 * wave(u, .2), 0, 8 * wave(u))
+  glider.prop(p, 5 * u)
+ },
+ loop(p, u) {
+  // A barrel roll over the quay: climb, roll once, settle.
+  const climb = hold(u, .05, .25, .75, .95), roll = smooth((u - .25) / .5)
+  p.move('heart', 0, 7 * climb)
+  p.turn('heart', -10 * climb, 0, 360 * roll)
+  glider.prop(p, 8 * u)
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.turn('heart', 10 * k, 0, 18 * k)
+  p.move('heart', 0, 0, 1.5 * k)
+  glider.prop(p, 2 * u)
+ },
+ death(p, u) {
+  const dive = fall(u / .45), tip = smooth((u - .42) / .2), rock = wave(u, 0, 4) * strike(u, .7, .14)
+  p.turn('heart', -24 * dive + 24 * tip, 20 * dive, 22 * tip + 3 * rock)
+  glider.prop(p, spun(u, 3, .5))
+  p.land(dive)
+ }
+}
+
+const monowheel = {
+ clips: [
+  {key: 'idle', length: 2.4, loop: true}, {key: 'roll', length: 1.2, loop: true, travel: true},
+  {key: 'spark', length: 3, gesture: true}, hit(), death(2.2)
+ ],
+ idle(p, u) {
+  p.turn('cab', 3 * wave(u))
+  p.turn('heart', 0, 0, .8 * wave(u, .25))
+  p.turn('wheel', -6 * wave(u, .1))
+ },
+ roll(p, u) {
+  p.turn('wheel', -360 * u)
+  p.turn('cab', -12 + 2 * wave(u, 0, 2))
+  p.turn('heart', 0, 0, 2 * wave(u))
+ },
+ spark(p, u) {
+  // Spins on the spot with the cab swinging up inside, then rocks to rest.
+  const k = hold(u, .08, .3, .62, .86), turn = smooth((u - .08) / .78)
+  p.turn('wheel', -720 * turn)
+  p.turn('cab', -40 * k + 6 * k * wave(u, 0, 10) + 10 * strike(u, .9, .08))
+ },
+ hit(p, u) {
+  const k = breath(u)
+  p.turn('cab', 20 * k)
+  p.turn('wheel', 25 * k)
+  p.turn('heart', 0, 0, 5 * k)
+ },
+ death(p, u) {
+  const wobble = hold(u, 0, .12, .2, .32), tip = fall((u - .25) / .3), rest = strike(u, .62, .07)
+  p.turn('heart', 0, 0, -8 * wobble + 86 * tip - 3 * rest)
+  p.turn('wheel', -60 * smooth(u / .4))
+  p.turn('cab', 30 * smooth(u / .5))
+  p.land()
+ }
+}
+
 export const motions = {
  dirigible_whale: whale, courier_stork: stork, thunder_ram: ram, copilot_corgi: corgi,
  postbox_strider: strider, parcel_mouse: mouse, letter_wren: wren,
@@ -1946,7 +2220,8 @@ export const motions = {
  mailbag_basset: basset, cloud_samoyed: samoyed, homing_pigeon: pigeon, stamp_frog: frog, anchor_crab: crab,
  zeppelin_jelly: jelly, harbor_otter: otter, tally_raccoon: raccoon, rotor_dragonfly: dragonfly, semaphore_fox: fox,
  parcel_pug: pug, buoy_newfie: newfie, weather_puffin: puffin, pouch_kangaroo: kangaroo, telegraph_mole: mole,
- buoy_seal: seal, courier_goose: goose, glider_squirrel: squirrel, blimp_puffer: puffer, inkquill_hedgehog: hedgehog
+ buoy_seal: seal, courier_goose: goose, glider_squirrel: squirrel, blimp_puffer: puffer, inkquill_hedgehog: hedgehog,
+ pillar_copter: copter, franking_trike: trike, gauge_buoy: buoy, telegraph_stilts: stilts, airmail_glider: glider, dynamo_monowheel: monowheel
 }
 const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
@@ -1960,7 +2235,7 @@ export function animate(id) {
   const count = Math.round(length / step)
   const bones = {}
   for (let i = 0; i <= count; i++) {
-   const p = poser()
+   const p = poser(id)
    motion[key](p, i / count)
    for (const [bone, channels] of Object.entries(p.pose)) for (const [channel, value] of Object.entries(channels)) {
     ((bones[bone] ??= {})[channel] ??= {})[(i * step).toFixed(2)] = tidy(value)

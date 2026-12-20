@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pillar Copter RP",
+    "description": "Stormpost Quay • Pillar Copter",
+    "uuid": "1897e978-b159-459f-8766-6a77b6eeb89c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6b8fcf80-bad2-4149-8304-aa555630f438",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

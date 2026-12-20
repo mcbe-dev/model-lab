@@ -1,6 +1,6 @@
 # Stormpost Quay art and animation guide
 
-Use this guide for new members of the sky mail station. The [gallery](README.md) shows the thirty-one couriers, thirteen blocks and five items that set the style.
+Use this guide for new members of the sky mail station. The [gallery](README.md) shows the thirty-seven couriers and machines, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -10,6 +10,7 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 - Build tilted parts inside `within(at, turn, build)`. Coordinates inside the callback start at `at` and follow the tilt. Frames can nest.
 - Build round bodies from `hull`. It makes an eight-sided section with a red back and a pale belly. Give neighboring sections smaller sizes toward the tail and cover each hinge with a `hoop`. Build upright round parts from `drum`, an octagonal slab that takes one paint or two alternating ones.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
+- Build machines in the mold of Cinder Foundry's Ember Rotor: post office kit with no animal anatomy, one `window` box as the face, `guard` and `plate` riveted panels, `blade` or `stripes` on the part that spins, and exactly one spinning part. Spin it in whole turns.
 - Draw loose cloth as zero-width boxes. The stork's scarf hangs on two hinged planes with a ragged cutout at the end.
 - Keep block models within 30 units on each axis and on a single bone. Set `turns` on a block that needs to face the player.
 
@@ -37,6 +38,8 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 
 A paint name is a base material followed by optional layers, such as `red+bolt:02`. The digits choose the faces: 0 and 2 are the sides, 1 is the front, 3 is the back, 4 is the top and 5 is the bottom. A second colon passes numbers to the layer, as in `cream+airmail:45:2` for a border two pixels wide.
 
+The machine paints combine these ramps. `window` is a brass frame with rivets around a glowing pane, `guard` is riveted post red, `plate` is riveted slate, `blade` is cream with navy bands across its length and `stripes` is diagonal cream and navy with a red top.
+
 Full-cube building blocks use the `pavers` and `plating` paints. They skip the face bevel and wrap every 16 pixels, so neighbouring blocks join without a seam.
 
 Items live in [items.mjs](items.mjs). Each one is a hand-sized model, 4 to 16 units tall, built with the same kit and paints on a `grip_root` bone that binds to the hand. Round parts use stepped boxes that never overlap on a shared plane, because the face separation that suits a block shows as steps at this size. Each item names a grip point and a pitch for each camera, and the hold pose moves that point into the fist. Its inventory icon is a 16 by 16 fill map in the ramps above that matches the model. The painter adds the dark outline around filled pixels, except around soft steam.
@@ -62,7 +65,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat and the beetle's shell turns about its top front edge for this reason.
 
-[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up. `knots` eases through a list of `[u, value]` pairs. Use it for a root height measured on the exported model, so a body that tips over keeps its lowest point on the floor.
+[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up. `land` moves the root so the lowest box, or the lowest box of the bones a pattern names, rests on the floor, measured on the exported geometry. `knots` eases through a list of `[u, value]` pairs. Use it for a root height measured on the exported model, so a body that tips over keeps its lowest point on the floor.
 
 ## Build and review
 

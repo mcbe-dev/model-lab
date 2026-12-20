@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Franking Trike BP",
+    "description": "Stormpost Quay • Franking Trike",
+    "uuid": "4a2fa40b-1cc1-4cf1-8077-841922e46954",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "823e403b-c89c-4dea-86f4-23327e86d820",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4c4fac14-6606-4612-8708-7279ad60bb15",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

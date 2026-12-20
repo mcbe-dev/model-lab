@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Telegraph Stilts BP",
+    "description": "Stormpost Quay • Telegraph Stilts",
+    "uuid": "2dd13d6e-b56a-4194-89e0-ebabe6e1cc81",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "70eada89-db23-40d1-8c2d-3c57333cf52b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cc3cef5b-274b-4948-89f8-5a82d45f1a44",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

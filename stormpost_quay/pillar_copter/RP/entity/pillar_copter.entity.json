@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:pillar_copter",
+      "geometry": {
+        "default": "geometry.modelling.pillar_copter"
+      },
+      "textures": {
+        "default": "textures/entity/pillar_copter",
+        "dim1": "textures/entity/pillar_copter_dim1",
+        "dim2": "textures/entity/pillar_copter_dim2",
+        "dim3": "textures/entity/pillar_copter_dim3",
+        "dim4": "textures/entity/pillar_copter_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.pillar_copter.idle",
+        "fly": "animation.modelling.pillar_copter.fly",
+        "collect": "animation.modelling.pillar_copter.collect",
+        "hit": "animation.modelling.pillar_copter.hit",
+        "death": "animation.modelling.pillar_copter.death",
+        "state": "controller.animation.modelling.pillar_copter"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.pillar_copter"
+      ],
+      "spawn_egg": {
+        "base_color": "#b82e2e",
+        "overlay_color": "#ffdc44"
+      }
+    }
+  }
+}

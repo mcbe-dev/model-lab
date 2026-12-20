@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Pillar Copter BP",
+    "description": "Stormpost Quay • Pillar Copter",
+    "uuid": "8c082249-7d4a-4cad-8d58-8b1601f0013d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ecf7824b-15a4-4f9f-8887-9989b6235dc3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "1897e978-b159-459f-8766-6a77b6eeb89c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

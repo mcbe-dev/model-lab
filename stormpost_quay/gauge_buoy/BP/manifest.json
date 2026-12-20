@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gauge Buoy BP",
+    "description": "Stormpost Quay • Gauge Buoy",
+    "uuid": "4739274a-bd8e-4e09-8a30-e37fa5e60b09",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dded9d83-1c55-4fa0-82cc-4f6a1b6d3b2c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2612b3b0-3c13-4797-81c6-2822ab46ae5d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

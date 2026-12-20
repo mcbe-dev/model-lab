@@ -1562,4 +1562,187 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pi
  }
 }
 
+// The night machines: post office fittings built in the mold of Cinder Foundry's
+// Ember Rotor, each with one lamp window for a face and one part that spins.
+function rotorBlades(box, y, inner, outer, width) {
+ for (const s of sides) {
+  box('red', s * (2.5 + inner / 2), y, 0, inner, 1, width)
+  box('blade', s * (2.5 + inner + outer / 2), y, 0, outer, 1, width)
+  box('red', 0, y, s * (2.5 + inner / 2), width, 1, inner)
+  box('blade', 0, y, s * (2.5 + inner + outer / 2), width, 1, outer)
+ }
+}
+
+{
+ const {bone, box} = creature('pillar_copter', {
+  story: 'A pillar box that grew a rotor so it could collect from the rooftops. Its slot glows brighter as it fills, and it hums all the way back to the sorting room.',
+  role: 'Creature', health: 22, collision: {width: 1.2, height: 2.2}, yaw: .62, pitch: .26
+ })
+ bone('heart', 0, 20, 0, null)
+ box('red+bolt:02', 0, 19, 0, 14, 15, 13)
+ box('window', 0, 20.5, -7.5, 13, 11, 2)
+ box('guard', 0, 19, 7.3, 10, 10, 2)
+ box('navy', 0, 11, 0, 12, 1, 11)
+ box('plate', 0, 9.5, 0, 8, 2, 8)
+ box('navy', 0, 27, 0, 16, 2, 15)
+ box('red', 0, 29, 0, 12, 2, 11)
+ box('gold', 0, 30.5, 0, 6, 1, 6)
+ box('gold', 0, 26.5, -8.3, 8, 1, 2)
+ for (const s of sides) {
+  bone('pod_' + side(s), s * 7.5, 19, 1)
+  box('guard', s * 9.5, 19, 1, 5, 9, 10)
+  box('navy', s * 12.5, 19, 1, 2, 6, 7)
+  box('plate', s * 14.5, 19, 1, 2, 4, 5)
+  box('gold', s * 9.5, 24, 1, 3, 1, 6)
+ }
+ bone('rotor', 0, 32, 0)
+ box('slate', 0, 32, 0, 8, 2, 8)
+ box('gold', 0, 34.5, 0, 4, 3, 4)
+ rotorBlades(box, 33.5, 7, 11, 5)
+ bone('tag', 0, 8.5, 0)
+ box('ink', 0, 7.5, 0, 1, 2, 1)
+ box('cream+envelope:13', 0, 4.5, 0, 7, 5, 1)
+}
+
+{
+ const {bone, box} = creature('franking_trike', {
+  story: 'A franking machine on three wheels. It rolls down the sorting line on its own inked drum and stamps every letter it passes over.',
+  role: 'Creature', health: 30, collision: {width: 1, height: 1.4}, yaw: .74, pitch: .22
+ })
+ bone('heart', 0, 8, 2, null)
+ box('navy', 0, 7, 3, 10, 3, 16)
+ box('red+bolt:02', 0, 14.5, 4, 12, 12, 12)
+ box('window', 0, 15, -2.5, 11, 10, 2)
+ box('guard', 0, 21.5, 4, 13, 2, 13)
+ box('gold', 0, 23, 2, 3, 1, 3)
+ box('cream+airmail:0123', 0, 14, 11.5, 9, 7, 2)
+ for (const s of sides) {
+  box('plate', s * 6.5, 14, 6, 1, 7, 6)
+  box('slate', s * 4, 7, -5.5, 2, 3, 5)
+ }
+ box('gold', 0, 9.5, -6.5, 8, 2, 2)
+ bone('wheel_front', 0, 5.2, -9.5)
+ box('stripes', 0, 5.2, -9.5, 9, 10, 3)
+ box('stripes', 0, 5.2, -9.5, 9, 3, 10)
+ box('ink', 0, 5.2, -9.5, 9, 7, 7, {pitch: 45})
+ for (const s of sides) box('gold', s * 5, 5.2, -9.5, 1, 3, 3)
+ for (const s of sides) {
+  bone('wheel_rear_' + side(s), s * 6.5, 4, 8)
+  box('slate', s * 6.5, 4, 8, 3, 8, 3)
+  box('slate', s * 6.5, 4, 8, 3, 3, 8)
+  box('ink', s * 6.5, 4, 8, 3, 6, 6, {pitch: 45})
+  box('gold', s * 8.2, 4, 8, 1, 3, 3)
+ }
+}
+
+{
+ const {bone, box} = creature('gauge_buoy', {
+  story: 'A harbour buoy that reads the weather. It floats just above the quay, counts the wind on its brass cups and rings its bell when a storm is close.',
+  role: 'Creature', health: 24, collision: {width: 1, height: 1.8}, yaw: .62, pitch: .24
+ })
+ bone('heart', 0, 13, 0, null)
+ box('red', 0, 14.5, 0, 12, 11, 12)
+ box('stripes', 0, 8, 0, 13, 3, 13)
+ box('window', 0, 15, -6.5, 10, 9, 2)
+ box('guard', 0, 15, 6.4, 8, 8, 2)
+ box('navy', 0, 21, 0, 10, 2, 10)
+ box('navy', 0, 5.5, 0, 9, 2, 9)
+ box('gold', 0, 25, 0, 2, 6, 2)
+ for (const s of sides) box('plate', s * 6.3, 14.5, 0, 1, 7, 7)
+ bone('cups', 0, 28.5, 0)
+ box('gold', 0, 28.5, 0, 3, 3, 3)
+ for (let i = 0; i < 4; i++) {
+  const [x, z] = [[0, -1], [1, 0], [0, 1], [-1, 0]][i]
+  box('navy', x * 4, 28.5, z * 4, x ? 5 : 1, 1, z ? 5 : 1)
+  box(i % 2 ? 'cream' : 'red', x * 7.5, 28.5, z * 7.5, 3, 3, 3)
+ }
+ bone('bell', 0, 4.5, 0)
+ box('ink', 0, 3.5, 0, 1, 2, 1)
+ box('gold', 0, 1.5, 0, 4, 2, 4)
+ box('gold', 0, .5, 0, 6, 1, 6)
+}
+
+{
+ const {bone, box} = creature('telegraph_stilts', {
+  story: 'A telegraph cabinet on two piston legs. It walks the length of the quay reading the tape aloud, and taps out a reply before anyone has asked for one.',
+  role: 'Creature', health: 30, collision: {width: 1, height: 2.6}, yaw: .6, pitch: .2
+ })
+ bone('heart', 0, 24, 0, null)
+ box('slate', 0, 22.5, 0, 11, 3, 9)
+ box('navy', 0, 30, 0, 12, 12, 10)
+ box('window', 0, 30.5, -5.5, 10, 9, 2)
+ box('guard', 0, 36.5, 0, 13, 1, 11)
+ box('stripes', 0, 25, -5.3, 12, 2, 1)
+ box('cream+airmail:0123', 0, 30, 5.5, 8, 8, 1)
+ box('plate', -6.5, 30, 0, 1, 7, 7)
+ box('gold', 0, 38, 2, 2, 2, 2)
+ bone('key', 0, 38, 2)
+ box('gold', 0, 38.5, -1, 1, 1, 6)
+ box('ink', 0, 39, -4.5, 2, 2, 2)
+ bone('reel', 8, 31, 0)
+ box('gold', 7, 31, 0, 2, 2, 2)
+ box('blade', 8.5, 31, 0, 1, 9, 3)
+ box('blade', 8.5, 31, 0, 1, 3, 9)
+ box('cream', 8.5, 31, 0, 1, 7, 7, {pitch: 45})
+ for (const s of sides) {
+  bone('leg_' + side(s), s * 4, 21, 0)
+  box('navy', s * 4, 17, 0, 4, 8, 4)
+  box('red', s * 4, 13.5, 0, 5, 2, 5)
+  bone('shin_' + side(s), s * 4, 13, 0, 'leg_' + side(s))
+  box('gold', s * 4, 7.5, 0, 2, 11, 2)
+  box('plate', s * 4, 1.5, -1, 5, 3, 7)
+  box('ink', s * 4, 1, -5, 5, 2, 1)
+ }
+}
+
+{
+ const {bone, box} = creature('airmail_glider', {
+  story: 'A mail tray with wings and a pusher propeller. It flies the short hops between the islands, lamp first, and loops once over the quay when the bag is light.',
+  role: 'Creature', health: 18, collision: {width: 1.2, height: 1.4}, yaw: .78, pitch: .3
+ })
+ bone('heart', 0, 20, 0, null)
+ box('red+bolt:02', 0, 20, 1, 10, 9, 18)
+ box('window', 0, 20.5, -8.5, 9, 8, 2)
+ box('navy', 0, 25.5, -1, 8, 2, 9)
+ box('gold', 0, 26.8, -1, 4, 1, 5)
+ box('cream+airmail:45:1', 0, 20.5, 0, 36, 1, 8)
+ for (const s of sides) {
+  box('gold', s * 18.5, 20.5, 0, 1, 3, 8)
+  box('ink', s * 3, 14.5, -3, 1, 2, 1)
+  box('slate', s * 3, 12.5, -3, 2, 3, 3)
+ }
+ box('cream+airmail:45:1', 0, 23, 7, 16, 1, 4)
+ box('red', 0, 27, 6.5, 1, 7, 4)
+ box('stripes', 0, 15, 1, 11, 1, 16)
+ bone('prop', 0, 20, 11)
+ box('gold', 0, 20, 10.5, 3, 3, 2)
+ box('blade', 0, 20, 11.5, 13, 2, 1)
+ box('blade', 0, 20, 11.5, 2, 13, 1)
+}
+
+{
+ const {bone, box} = creature('dynamo_monowheel', {
+  story: 'A dynamo that rides inside its own wheel. It charges the quay lamps as it rolls, and on stormy nights it spins on the spot until its antenna sparks.',
+  role: 'Creature', health: 28, collision: {width: 1, height: 1.6}, yaw: .42, pitch: .2
+ })
+ bone('heart', 0, 12.3, 0, null)
+ box('gold', 0, 12.3, 0, 12, 2, 2)
+ bone('cab', 0, 12.3, 0)
+ box('navy+bolt:02', 0, 11.5, .5, 8, 10, 10)
+ box('window', 0, 12, -5, 8, 8, 2)
+ box('guard', 0, 17.5, .5, 9, 2, 10)
+ box('guard', 0, 11.5, 5.9, 6, 6, 2)
+ box('plate', 0, 6, .5, 6, 1, 6)
+ box('gold', 0, 20, 1, 1, 3, 1)
+ box('red', 0, 22, 1, 2, 1, 2)
+ bone('wheel', 0, 12.3, 0)
+ for (const s of sides) {
+  for (let i = 0; i < 8; i++) {
+   const a = i * Math.PI / 4
+   box('stripes', s * 5.5, 12.3 + 10.6 * Math.cos(a), -10.6 * Math.sin(a), 2, 2, 10, {pitch: -i * 45})
+  }
+  box('gold', s * 7, 12.3, 0, 1, 3, 3)
+ }
+}
+
 addBlocks(products)

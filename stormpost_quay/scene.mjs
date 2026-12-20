@@ -38,7 +38,9 @@ export function renderScene(models) {
   ['weather_puffin', -72, -40, .8, .3, 6, 4], ['pouch_kangaroo', -148, 40, .9, .2, 9, 5],
   ['telegraph_mole', 70, -80, .5, .5, 9, 5], ['buoy_seal', 150, -80, .6, .6, 10, 5],
   ['courier_goose', 48, -40, .7, .1, 9, 5], ['glider_squirrel', 100, -80, .6, .2, 6, 4],
-  ['inkquill_hedgehog', -122, -80, .7, .4, 7, 4]
+  ['inkquill_hedgehog', -122, -80, .7, .4, 7, 4],
+  ['franking_trike', -20, -80, .7, .3, 12, 9], ['telegraph_stilts', 152, 8, -.6, .4, 9, 6],
+  ['dynamo_monowheel', -68, -86, .5, .2, 8, 12], ['gauge_buoy', 118, 6, .4, .5, 8, 8]
  ]
  for (const [, x, z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (let i = -reach; i <= reach; i++) put('quay_railing', i * tile, 0, far * tile)
@@ -66,6 +68,8 @@ export function renderScene(models) {
  put('zeppelin_jelly', 92, 50, -40, .5, .4)
  put('rotor_dragonfly', -70, 44, -50, .9, .3)
  put('blimp_puffer', -60, 66, 10, .6, .5)
+ put('pillar_copter', 66, 128, 0, .6, .5)
+ put('airmail_glider', -112, 70, 20, .9, .3, 'fly')
  view.halo(3.4, .45)
  return view.finish()
 }

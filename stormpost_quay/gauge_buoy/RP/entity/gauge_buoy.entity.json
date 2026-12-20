@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:gauge_buoy",
+      "geometry": {
+        "default": "geometry.modelling.gauge_buoy"
+      },
+      "textures": {
+        "default": "textures/entity/gauge_buoy",
+        "dim1": "textures/entity/gauge_buoy_dim1",
+        "dim2": "textures/entity/gauge_buoy_dim2",
+        "dim3": "textures/entity/gauge_buoy_dim3",
+        "dim4": "textures/entity/gauge_buoy_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.gauge_buoy.idle",
+        "drift": "animation.modelling.gauge_buoy.drift",
+        "toll": "animation.modelling.gauge_buoy.toll",
+        "hit": "animation.modelling.gauge_buoy.hit",
+        "death": "animation.modelling.gauge_buoy.death",
+        "state": "controller.animation.modelling.gauge_buoy"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.gauge_buoy"
+      ],
+      "spawn_egg": {
+        "base_color": "#c93a35",
+        "overlay_color": "#eeb02e"
+      }
+    }
+  }
+}

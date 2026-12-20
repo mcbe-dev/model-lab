@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Franking Trike RP",
+    "description": "Stormpost Quay • Franking Trike",
+    "uuid": "4c4fac14-6606-4612-8708-7279ad60bb15",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b065aa97-9bb1-4b5e-84ba-151398a5ef11",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

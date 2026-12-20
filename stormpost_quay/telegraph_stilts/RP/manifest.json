@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Telegraph Stilts RP",
+    "description": "Stormpost Quay • Telegraph Stilts",
+    "uuid": "cc3cef5b-274b-4948-89f8-5a82d45f1a44",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a7771611-ea7b-48e0-8c35-39c91d1874a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

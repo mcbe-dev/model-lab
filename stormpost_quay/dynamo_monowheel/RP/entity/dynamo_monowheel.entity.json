@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:dynamo_monowheel",
+      "geometry": {
+        "default": "geometry.modelling.dynamo_monowheel"
+      },
+      "textures": {
+        "default": "textures/entity/dynamo_monowheel",
+        "dim1": "textures/entity/dynamo_monowheel_dim1",
+        "dim2": "textures/entity/dynamo_monowheel_dim2",
+        "dim3": "textures/entity/dynamo_monowheel_dim3",
+        "dim4": "textures/entity/dynamo_monowheel_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.dynamo_monowheel.idle",
+        "roll": "animation.modelling.dynamo_monowheel.roll",
+        "spark": "animation.modelling.dynamo_monowheel.spark",
+        "hit": "animation.modelling.dynamo_monowheel.hit",
+        "death": "animation.modelling.dynamo_monowheel.death",
+        "state": "controller.animation.modelling.dynamo_monowheel"
+      },
+      "scripts": {
+        "initialize": [
+          "v.post_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.dynamo_monowheel"
+      ],
+      "spawn_egg": {
+        "base_color": "#18334a",
+        "overlay_color": "#fcc01c"
+      }
+    }
+  }
+}

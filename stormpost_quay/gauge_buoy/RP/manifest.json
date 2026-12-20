@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gauge Buoy RP",
+    "description": "Stormpost Quay • Gauge Buoy",
+    "uuid": "2612b3b0-3c13-4797-81c6-2822ab46ae5d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "30cbee53-484e-4396-8d07-4f6e7a7e3b74",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

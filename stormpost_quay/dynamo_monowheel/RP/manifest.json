@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dynamo Monowheel RP",
+    "description": "Stormpost Quay • Dynamo Monowheel",
+    "uuid": "484e1e80-107c-4a83-8278-fe9b14c677ba",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "9a7f0ce7-f4ca-46de-858f-e9746c8fd4c0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

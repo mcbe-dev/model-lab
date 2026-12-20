@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dynamo Monowheel BP",
+    "description": "Stormpost Quay • Dynamo Monowheel",
+    "uuid": "4ff4ef51-7937-4764-8d66-66022c3b774c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4a43fa94-8984-4604-84d1-2e08322bed6f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "484e1e80-107c-4a83-8278-fe9b14c677ba",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

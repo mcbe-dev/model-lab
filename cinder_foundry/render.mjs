@@ -10,6 +10,8 @@ import {vertices, poseAt} from './rig.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep} from './paint.mjs'
+import {motions} from './motion.mjs'
+import {preview} from './kart-motion.mjs'
 
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
@@ -20,11 +22,11 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, item, yaw, pitch}) {
+export function load({id, mob, item, yaw, pitch, motionYaw}) {
  const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  return {
-  id, mob, item, yaw, pitch,
+  id, mob, item, yaw, pitch, motionYaw,
   bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones.map(b => ({cubes: [], ...b})),
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
@@ -66,10 +68,16 @@ function stills(p) {
  savePng(p.id + '/' + p.id + '.png', icon)
  savePng(p.out + 'icon.png', enlarge(icon, 10))
 }
+// Karts preview each clip over its base state with the wheels turning, as the game layers them.
+const sampler = p => motions[p.id]?.kart
+ ? (key, time) => preview(p.bones, p.clips, key, time)
+ : (key, time) => poseAt(p.bones, p.clips[key], time)
 function motionFrame(p) {
- const points = Object.values(p.clips).flatMap(clip => Array.from({length: 9}, (_, i) =>
-  vertices(p.bones, poseAt(p.bones, clip, clip.animation_length * i / 8)))).flat()
- return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
+ const sample = sampler(p)
+ const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
+  vertices(p.bones, sample(key, clip.animation_length * i / 8)))).flat()
+ const yaw = p.motionYaw ?? p.yaw
+ return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
  if (!wanted(file)) return
@@ -88,9 +96,10 @@ function animations(p) {
   const step = key === 'death' ? dimStep(time) : 0
   return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
  }
- renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => poseAt(p.bones, p.clips[key], time), draw)
+ const sample = sampler(p)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, sample, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time), key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time), key, time))
  }
 }
 

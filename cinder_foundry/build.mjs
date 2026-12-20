@@ -9,6 +9,7 @@ import {items, icon, enlarge} from './items.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {kartFiles} from './kart-pack.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'cinder_foundry', collectionTitle = 'Cinder Foundry', version = [1, 0, 0]
@@ -111,7 +112,8 @@ const eggs = {
  gauge_owl: ['#474049', '#d0cdce'], smelter_mole: ['#2b252f', '#fdb626'], pipe_serpent: ['#38313c', '#d8924e'],
  billet_rhino: ['#5d5662', '#fcc844'],
  tandem_hauler: ['#38313c', '#e2c08c'], gyro_lantern: ['#e2c08c', '#fa8e16'], piston_hopper: ['#2b252f', '#96939a'],
- auger_buggy: ['#a53e36', '#d0cdce'], fan_skiff: ['#8a2e2c', '#e2c08c'], stilt_boiler: ['#a53e36', '#5d5662']
+ auger_buggy: ['#a53e36', '#d0cdce'], fan_skiff: ['#8a2e2c', '#e2c08c'], stilt_boiler: ['#a53e36', '#5d5662'],
+ ingot_kart: ['#a53e36', '#fdb626'], crucible_coupe: ['#8a2e2c', '#fa8e16'], anvil_dragster: ['#96939a', '#a53e36'], piston_cycle: ['#38313c', '#e2c08c']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id
@@ -238,7 +240,8 @@ for (const p of products) {
  if (mob) {
   for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = emissive(image, i / dimSteps)
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
-  entityFiles(p, clips, files)
+  if (p.kart) kartFiles(p, clips, files, {dimSteps, dimInterval, egg: eggs[id]})
+  else entityFiles(p, clips, files)
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

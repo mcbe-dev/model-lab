@@ -9,6 +9,7 @@ import {items} from './items.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt, effect} from './rig.mjs'
 import {clashes} from './clearance.mjs'
+import {layered, combinations} from './kart-motion.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -66,7 +67,7 @@ function checkGif(id, key, count) {
  }
  assert(frames.size > 1, key)
 }
-function checkStates(id, client, server, controller, clips) {
+function checkStates(id, client, server, controller, clips, controllers = {}) {
  const {states, initial_state} = controller
  assert(states[initial_state])
  const played = new Set()
@@ -76,6 +77,14 @@ function checkStates(id, client, server, controller, clips) {
    played.add(key)
   }
   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
+ }
+ // Layers play from a second controller or straight from the animate list.
+ for (const entry of client.scripts.animate) {
+  for (const key of typeof entry === 'string' ? [entry] : Object.keys(entry)) {
+   const name = client.animations[key]
+   if (clips[name]) played.add(key)
+   else if (key !== 'state') for (const state of Object.values(controllers[name].states)) for (const k of state.animations) played.add(k)
+  }
  }
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
@@ -131,6 +140,21 @@ function checkMotion({id, bones}, clips, view) {
  }
 }
 
+// Karts add steering, drift and acceleration layers over their base clips while the
+// wheels turn. Sample every stack that can meet in game for cut-in parts and the ground.
+function checkLayers(id, bones, animations) {
+ const clips = Object.fromEntries(Object.entries(animations).map(([name, clip]) => [name.split('.').at(-1), clip]))
+ for (const {label, base, stack, length} of combinations(clips)) {
+  const poses = Array.from({length: Math.round(length * 20) + 1}, (_, i) => layered(bones, clips, base, i / 20, stack, 2.3 * i / 20))
+  for (const [pair, {growth, base: rest, frame}] of Object.entries(clashes(bones, poses))) {
+   const [a, b] = pair.split(' / ').map(key => bones.find(bone => bone.name === key))
+   const joint = (a.name === b.parent || b.name === a.parent) && rest > 2.5
+   assert(growth < (joint ? 2.4 : 1.3), id + ' ' + label + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 20)
+  }
+  poses.forEach((pose, i) => assert(bounds(vertices(bones, pose, bone => !effect(bone.name))).low[1] > -.6, id + ' ' + label + ' enters the ground at ' + i / 20))
+ }
+}
+
 const combined = openPack('cinder_foundry.mcaddon')
 for (const {id, mob} of products) {
  const zip = openPack(id + '/' + id + '.mcaddon')
@@ -170,8 +194,9 @@ for (const {id, mob} of products) {
   assert.equal(client.textures.default, 'textures/entity/' + id)
   assert(json(zip['RP/render_controllers/' + id + '.json']).render_controllers[client.render_controllers[0]])
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
-  checkStates(id, client, server, controllers[client.animations.state], clips)
+  checkStates(id, client, server, controllers[client.animations.state], clips, controllers)
   checkMotion({id, bones}, clips, description)
+  if (server.components['minecraft:rideable']) checkLayers(id, bones, clips)
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

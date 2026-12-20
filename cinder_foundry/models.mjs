@@ -1,5 +1,6 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
+import {addKarts} from './karts.mjs'
 import {side} from '../_build/sides.mjs'
 
 export const products = []
@@ -1373,4 +1374,5 @@ function chimney(bone, box, x, y, z, parent = 'heart') {
  }
 }
 
+addKarts(creature)
 addBlocks(products)

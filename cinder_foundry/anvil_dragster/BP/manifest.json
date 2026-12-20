@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Anvil Dragster BP",
+    "description": "Cinder Foundry • Anvil Dragster",
+    "uuid": "2259b7db-6f91-421a-8842-0424f27a7199",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bbf986f7-242a-4fe9-8875-7e84ff5e1662",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a4cca900-6533-4068-83a8-a9a5a0e7427d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

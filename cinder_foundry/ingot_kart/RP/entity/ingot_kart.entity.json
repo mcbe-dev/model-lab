@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ingot_kart",
+      "geometry": {
+        "default": "geometry.modelling.ingot_kart"
+      },
+      "textures": {
+        "default": "textures/entity/ingot_kart",
+        "dim1": "textures/entity/ingot_kart_dim1",
+        "dim2": "textures/entity/ingot_kart_dim2",
+        "dim3": "textures/entity/ingot_kart_dim3",
+        "dim4": "textures/entity/ingot_kart_dim4",
+        "dim5": "textures/entity/ingot_kart_dim5",
+        "dim6": "textures/entity/ingot_kart_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ingot_kart.idle",
+        "drive": "animation.modelling.ingot_kart.drive",
+        "reverse": "animation.modelling.ingot_kart.reverse",
+        "wheels": "animation.modelling.ingot_kart.wheels",
+        "steer_left": "animation.modelling.ingot_kart.steer_left",
+        "steer_right": "animation.modelling.ingot_kart.steer_right",
+        "drift_left": "animation.modelling.ingot_kart.drift_left",
+        "drift_right": "animation.modelling.ingot_kart.drift_right",
+        "drift_charge": "animation.modelling.ingot_kart.drift_charge",
+        "accelerate": "animation.modelling.ingot_kart.accelerate",
+        "brake": "animation.modelling.ingot_kart.brake",
+        "airborne": "animation.modelling.ingot_kart.airborne",
+        "land": "animation.modelling.ingot_kart.land",
+        "start": "animation.modelling.ingot_kart.start",
+        "boost": "animation.modelling.ingot_kart.boost",
+        "nitro": "animation.modelling.ingot_kart.nitro",
+        "item": "animation.modelling.ingot_kart.item",
+        "showoff": "animation.modelling.ingot_kart.showoff",
+        "spin": "animation.modelling.ingot_kart.spin",
+        "slip": "animation.modelling.ingot_kart.slip",
+        "bump": "animation.modelling.ingot_kart.bump",
+        "launch": "animation.modelling.ingot_kart.launch",
+        "respawn": "animation.modelling.ingot_kart.respawn",
+        "finish": "animation.modelling.ingot_kart.finish",
+        "hit": "animation.modelling.ingot_kart.hit",
+        "death": "animation.modelling.ingot_kart.death",
+        "state": "controller.animation.modelling.ingot_kart",
+        "drift_layer": "controller.animation.modelling.ingot_kart.drift"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0; v.rate = 0.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;",
+          "v.dir = q.ground_speed > 0.05 ? q.movement_direction(0) * -math.sin(q.body_y_rotation) + q.movement_direction(2) * math.cos(q.body_y_rotation) : 0.0;",
+          "v.rate = math.lerp(v.rate, (v.dir < -0.3 ? -1.0 : 1.0) * q.ground_speed / 1.963, math.min(1.0, q.delta_time * 6));",
+          "v.air = q.is_on_ground ? 0.0 : v.air + q.delta_time;",
+          "v.steady = math.lerp(v.steady, (!(!q.is_alive || q.property('modelling:dying')) && v.air < 0.25 && (q.property('modelling:action') == 0 || q.property('modelling:action') == 1 || q.property('modelling:action') == 2 || q.property('modelling:action') == 3 || q.property('modelling:action') == 4)) ? 1.0 : 0.0, math.min(1.0, q.delta_time * 6));",
+          "v.turn = math.lerp(v.turn, math.clamp(q.yaw_speed / 90.0, -1.0, 1.0), math.min(1.0, q.delta_time * 8)); v.left = math.max(0.0, -v.turn); v.right = math.max(0.0, v.turn);",
+          "v.gain = math.lerp(v.gain, (q.ground_speed - v.last) / math.max(q.delta_time, 0.01), math.min(1.0, q.delta_time * 4)); v.last = q.ground_speed;",
+          "v.push = math.clamp(v.gain / 6.0, 0.0, 1.0); v.drag = math.clamp(-v.gain / 6.0, 0.0, 1.0);"
+        ],
+        "animate": [
+          "state",
+          "drift_layer",
+          "wheels",
+          {
+            "steer_left": "v.left * v.steady"
+          },
+          {
+            "steer_right": "v.right * v.steady"
+          },
+          {
+            "accelerate": "v.push * v.steady"
+          },
+          {
+            "brake": "v.drag * v.steady"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ingot_kart"
+      ],
+      "spawn_egg": {
+        "base_color": "#a53e36",
+        "overlay_color": "#fdb626"
+      }
+    }
+  }
+}

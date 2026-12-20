@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crucible Coupe BP",
+    "description": "Cinder Foundry • Crucible Coupe",
+    "uuid": "a7a81e30-6dbd-4edb-8170-bd191dd7d87e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "e27a7faf-5a6c-4abd-8298-4ff2707953f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "75ad2945-855e-4e98-866d-149989daa55c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

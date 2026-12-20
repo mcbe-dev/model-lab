@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Piston Cycle BP",
+    "description": "Cinder Foundry • Piston Cycle",
+    "uuid": "93e65036-7841-4702-8933-0777bc136c90",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "74cf024a-660d-48e8-81a5-edb4e1cafac4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "3cbec1fb-0f23-46d1-81f2-99b0d19a2a8b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

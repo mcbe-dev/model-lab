@@ -1,6 +1,8 @@
 import {sides} from './kit.mjs'
 import {vertices, bounds, effect} from './rig.mjs'
 import {side} from '../_build/sides.mjs'
+import {products} from './models.mjs'
+import {kartMotion} from './kart-motion.mjs'
 
 const {sin, cos, asin, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -2129,6 +2131,7 @@ export const motions = {
  spanner_crow: crow, gauge_owl: owl, smelter_mole: mole, pipe_serpent: serpent, billet_rhino: rhino,
  tandem_hauler: hauler, gyro_lantern: gyro, piston_hopper: hopper, auger_buggy: buggy, fan_skiff: skiff, stilt_boiler: stilt
 }
+for (const p of products) if (p.kart) motions[p.id] = kartMotion(p)
 const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)
@@ -2138,7 +2141,7 @@ const neutral = {position: 0, rotation: 0, scale: 1}
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate({id, bones}) {
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame'}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', extra}) => {
   const count = Math.round(length / .05), tracks = {}
   for (let i = 0; i <= count; i++) {
    const p = poser(bones)
@@ -2153,6 +2156,6 @@ export function animate({id, bones}) {
    }
    if (!Object.keys(channels).length) delete tracks[bone]
   }
-  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, bones: tracks}]
+  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...extra, bones: tracks}]
  }))
 }

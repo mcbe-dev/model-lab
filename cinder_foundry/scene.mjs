@@ -46,7 +46,9 @@ export function renderScene(models) {
   ['spanner_crow', 6, 0, -40, .3, .3, 6, 6], ['gauge_owl', 140, 0, 6, -.9, .4, 8, 8],
   ['smelter_mole', -40, 0, -6, .4, .3, 10, 10], ['pipe_serpent', 100, 0, -70, -.9, .3, 8, 16],
   ['piston_hopper', -84, 0, -40, .5, .6, 8, 8], ['auger_buggy', 70, 0, -82, -.5, .4, 12, 14],
-  ['fan_skiff', -140, 0, -76, .7, .5, 12, 14], ['stilt_boiler', 132, 0, -20, -.8, .5, 8, 8]
+  ['fan_skiff', -140, 0, -76, .7, .5, 12, 14], ['stilt_boiler', 132, 0, -20, -.8, .5, 8, 8],
+  ['ingot_kart', -30, 0, -96, .55, .2, 14, 18], ['crucible_coupe', 20, 0, -100, -.4, .6, 15, 18],
+  ['anvil_dragster', 150, 0, -60, -1.1, .4, 15, 22], ['piston_cycle', -150, 0, -30, 1.0, .3, 6, 14]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .55)
  for (let i = -wide + 1; i < wide; i++) put('slag_channel', i * tile, -7, channelRow * tile, Math.PI / 2)

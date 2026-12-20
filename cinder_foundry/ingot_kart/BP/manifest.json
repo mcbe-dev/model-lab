@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Kart BP",
+    "description": "Cinder Foundry • Ingot Kart",
+    "uuid": "352e55a2-5b35-4113-8d33-8b2f35cbdef9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "262d1d7c-7129-4932-835d-cd6db84e4ed2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "fdc07381-436e-421c-8741-74f270c2f50b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

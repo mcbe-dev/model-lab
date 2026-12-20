@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import {products} from './models.mjs'
 import {items} from './items.mjs'
 import {gesture, triggers} from './motion.mjs'
+import {kartClips} from './kart-motion.mjs'
 import {vertices, bounds} from './rig.mjs'
 import {collectionTable, gallery} from '../_motion/catalog.mjs'
 
@@ -11,11 +12,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Cinder Foundry
 
-![Thirty-six foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Forty foundry creatures and racing karts around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty-five members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
@@ -27,6 +28,8 @@ The third shift filled the yard. A bulldog wears forge bellows on its ribs and a
 
 The fourth shift is pure machinery, built in the mold of the flying stove. A tandem hauler hangs a crate of hot ingots between two rotors and lowers it on a winch. A lantern stove drifts inside two spinning gimbal rings. A stove that lost its legs gets about on a single piston and puffs smoke when it lands. A drill buggy bores the quarry wall with a striped auger, a fan skiff rides a cushion of hot air behind its stern fan and a boiler on two long pistons walks the gantry, blowing its whistle at the start of every shift.
 
+After the shift the yard races. Three karts and a cycle wait by the gate, each with an open seat for a rider. The Ingot Kart carries a furnace behind the seat, the Crucible Coupe keeps a puddle of melt under its hood, the Anvil Dragster points an anvil horn down the straight and the Piston Cycle hides a thruster in its tail.
+
 ## Playing in Bedrock
 
 Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
@@ -37,7 +40,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty-six creatures are passive. Bellows Bat, Ember Rotor, Ember Moth, Tandem Hauler, Gyro Lantern and Fan Skiff hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All thirty-six creatures and the four karts are passive. Bellows Bat, Ember Rotor, Ember Moth, Tandem Hauler, Gyro Lantern and Fan Skiff hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
@@ -45,6 +48,10 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 \`\`\`
 
 Every creature accepts the \`modelling:death\` event. It plays the full death clip, cools every glowing part and then removes the entity. A fatal blow raises the same event through a damage sensor. The sensor cancels that blow, so health never reaches zero and the vanilla roll-over death never runs. A natural kill plays the full death clip and ends with the creature resting on the floor. The dying creature ignores further damage, stops moving, wandering and looking around, and rejects commanded clips.
+
+## Racing karts
+
+[Ingot Kart](ingot_kart/), [Crucible Coupe](crucible_coupe/), [Anvil Dragster](anvil_dragster/) and [Piston Cycle](piston_cycle/) are rideable. Use one to take the seat and steer it with the movement keys. The wheels turn with the ground speed in both directions. Steering, drift, acceleration and braking are animation layers that the client blends over the base clip, so a kart can steer while it idles, drives, boosts or fires an item. Drift is set by the \`modelling:drift_left\`, \`modelling:drift_right\` and \`modelling:drift_end\` events. Boost and nitro are separate actions: boost slides a hidden thruster out of the engine, and nitro adds a second stage that extends the sleeve and swings two canisters clear. Each kart page lists the clip order and the clips that blend into each other.
 
 ## Building with the blocks
 
@@ -60,6 +67,25 @@ Run \`npm ci\` at the repository root. Run \`npm run build\` and \`npm test\` he
 
 The tests compare every export with its archive and check UV islands, emission and the cooling textures. They sample each clip at 20 fps for ground contact, visible bounds and cubes that cut into each other. Live gameplay, material brightness and collision behavior remain unverified.
 `)
+
+function kartNotes({id, kart}) {
+ const names = key => kartClips.filter(c => key(c)).map(c => '`' + c.key + '`').join(', ')
+ return [
+  '## Driving',
+  `Use the ${kart.kind === 'bike' ? 'cycle' : 'kart'} to take its seat, then steer with the movement keys. It is a machine: every motion comes from the wheels, the springs, the steering linkage or a part that slides out of the body.`,
+  '## Clip order',
+  list([
+   '| Group | Clips | How they connect |', '| --- | --- | --- |',
+   '| Base states | `idle`, `drive`, `reverse` | The main controller crossfades them over 0.25 s. Wheel spin lives in its own layer, so it never stops or winds back when the state changes. |',
+   '| Layers | ' + names(c => c.layer) + ' | `wheels` follows the signed ground speed and wraps after every full turn. Steering and the drift charge fade in and out with smoothed weights. Drift blends over 0.3 s from its own controller. |',
+   '| Air | `airborne`, `land` | The springs extend in the air. `land` starts from that pose, compresses and settles back to `idle`. |',
+   '| Actions | ' + names(c => c.trigger || c.gesture) + ' | Every action starts and ends in the base pose. Nitro begins with the same deploy as boost and adds its second stage. Spin and finish end on whole turns. Steering and drift stay on during start, boost, nitro and item. |',
+   '| Reactions | `hit`, `death` | Hit recoils and settles by 0.4 s. Death drops the engine on its springs and holds while the glow cools. |'
+  ]),
+  '```text\n' + ['drift_left', 'drift_right', 'drift_end'].map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`).join('\n') + '\n```',
+  'The layer previews show each layer over `drive` as its weight rises and falls. The live seat height, steering sign and drive speeds are untested in game.'
+ ]
+}
 
 for (const p of products) {
  const {id, title, story, role, mob, bones, health, light, solid} = p
@@ -84,6 +110,7 @@ for (const p of products) {
    'These clips run from entity events and deal no damage.',
    '```text\n' + list(commands.map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`)) + '\n```'
   ] : [],
+  ...p.kart ? kartNotes(p) : [],
   ...mob ? [gallery(id)] : [],
   '## Orthographic views',
   list(['| Front | Back | Left |', '| --- | --- | --- |', row('front', 'back', 'left'), '| Right | Top | Bottom |', row('right', 'top', 'bottom')]),

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ingot Kart RP",
+    "description": "Cinder Foundry • Ingot Kart",
+    "uuid": "fdc07381-436e-421c-8741-74f270c2f50b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f681524b-b51e-4629-8118-da0d89e2fc5f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

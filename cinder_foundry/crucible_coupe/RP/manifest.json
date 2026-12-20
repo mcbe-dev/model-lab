@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crucible Coupe RP",
+    "description": "Cinder Foundry • Crucible Coupe",
+    "uuid": "75ad2945-855e-4e98-866d-149989daa55c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "807cbca3-6ef2-4dfc-80d2-9073796247d9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

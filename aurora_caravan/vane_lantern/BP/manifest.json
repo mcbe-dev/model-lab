@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Vane Lantern BP",
+    "description": "Aurora Caravan: Vane Lantern",
+    "uuid": "9eeb6334-eb6b-4d77-87c7-663f7c7f93a2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b29c3aae-f437-4c66-8c4d-9ae9e5d318c9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6026754f-a9f8-47a3-8154-da45bc7bb80e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

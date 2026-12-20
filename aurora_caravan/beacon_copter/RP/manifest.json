@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Copter RP",
+    "description": "Aurora Caravan: Beacon Copter",
+    "uuid": "045e5c8f-b37b-4c8a-830a-0096c249b53f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5ea7454d-81aa-4009-8f66-830c57fd9b4c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -45,7 +45,9 @@ export function renderScene(models) {
   ['goggle_lynx', -150, 0, 66, .5, .3, 16, 7], ['whistle_marmot', 150, 0, 70, -.4, .5, 12, 6],
   ['parka_corgi', -52, 0, -26, .4, .3, 12, 6], ['ration_wolverine', 72, 0, -24, -.5, .5, 12, 6],
   ['map_lemming', -10, 0, -34, .3, .4, 6, 3], ['beacon_puffin', -84, 0, -70, .2, .6, 6, 4],
-  ['snow_goose', 82, 0, -70, -.3, .4, 8, 5]
+  ['snow_goose', 82, 0, -70, -.3, .4, 8, 5],
+  ['snow_blower', -6, 0, 68, .5, .3, 14, 12], ['snow_crawler', -108, 0, 62, .6, .5, 14, 12],
+  ['aero_sled', 58, 0, 66, -.6, .4, 10, 16], ['kettle_hopper', 12, 0, -92, -.3, .5, 8, 7]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const [x, z] of [[-138, 4], [-98, 24], [112, 24], [138, 4]]) {
@@ -67,6 +69,8 @@ export function renderScene(models) {
  put('drift_narwhal', -8, 106, 10, -1.2, .7)
  put('signal_tern', 70, 118, 6, -.5, .3)
  put('lantern_beluga', 34, 136, 50, -1.4, .4)
+ put('beacon_copter', -158, 100, 10, .5, .3)
+ put('vane_lantern', 168, 96, 6, -.5, .6)
  view.halo(4.2, .45)
  return view.finish()
 }

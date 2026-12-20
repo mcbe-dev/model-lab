@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Copter BP",
+    "description": "Aurora Caravan: Beacon Copter",
+    "uuid": "280f92f7-5a13-407e-8b31-2e4e06b09239",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a4895748-0183-4ea3-8a04-f24e3aeafa2b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "045e5c8f-b37b-4c8a-830a-0096c249b53f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

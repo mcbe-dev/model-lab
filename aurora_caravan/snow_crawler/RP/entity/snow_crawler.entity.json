@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:snow_crawler",
+      "geometry": {
+        "default": "geometry.modelling.snow_crawler"
+      },
+      "textures": {
+        "default": "textures/entity/snow_crawler",
+        "dim1": "textures/entity/snow_crawler_dim1",
+        "dim2": "textures/entity/snow_crawler_dim2",
+        "dim3": "textures/entity/snow_crawler_dim3",
+        "dim4": "textures/entity/snow_crawler_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.snow_crawler.idle",
+        "crawl": "animation.modelling.snow_crawler.crawl",
+        "plow": "animation.modelling.snow_crawler.plow",
+        "hit": "animation.modelling.snow_crawler.hit",
+        "death": "animation.modelling.snow_crawler.death",
+        "state": "controller.animation.modelling.snow_crawler"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.snow_crawler"
+      ],
+      "spawn_egg": {
+        "base_color": "#21252f",
+        "overlay_color": "#ecb848"
+      }
+    }
+  }
+}

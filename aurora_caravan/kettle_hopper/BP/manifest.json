@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Hopper BP",
+    "description": "Aurora Caravan: Kettle Hopper",
+    "uuid": "7ac71a50-22c2-4893-8caf-6ad4394a8048",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "713123b3-ae37-4a93-81fb-683bf3042bf2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "bd2540e0-94ac-4afa-88c4-04f2a8f33f4e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

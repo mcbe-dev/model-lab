@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Hopper RP",
+    "description": "Aurora Caravan: Kettle Hopper",
+    "uuid": "bd2540e0-94ac-4afa-88c4-04f2a8f33f4e",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "ce83587b-a184-496a-8c8a-f86e166f651d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

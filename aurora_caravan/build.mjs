@@ -109,7 +109,9 @@ const eggs = {
  cairn_malamute: ['#3b3e4b', '#bcd8de'], parka_corgi: ['#cfa054', '#ea7420'], tundra_wolf: ['#4e5260', '#d65c14'],
  goggle_lynx: ['#d0c1b2', '#79d4c4'], ration_wolverine: ['#3e3029', '#ecb848'], map_lemming: ['#88735f', '#cfa054'],
  beacon_puffin: ['#191e29', '#ea7420'], snow_goose: ['#faf4ea', '#d4748a'], lantern_beluga: ['#f0e6d8', '#2edcae'],
- whistle_marmot: ['#88735f', '#e2d5c6']
+ whistle_marmot: ['#88735f', '#e2d5c6'],
+ beacon_copter: ['#2d323e', '#ea7420'], snow_blower: ['#d65c14', '#faf4ea'], aero_sled: ['#ea7420', '#bcd8de'],
+ snow_crawler: ['#21252f', '#ecb848'], kettle_hopper: ['#3c424f', '#f68f38'], vane_lantern: ['#2d323e', '#2edcae']
 }
 // A fatal hit starts the scripted death instead of the vanilla one, so the
 // body never tips onto its side and the whole death clip plays before despawn.

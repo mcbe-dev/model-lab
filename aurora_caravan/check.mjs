@@ -106,11 +106,13 @@ function checkMotion({id, bones}, clips, view) {
  for (const [name, clip] of Object.entries(clips)) {
   for (const [bone, channels] of Object.entries(clip.bones)) {
    assert(names.has(bone), bone)
-   for (const track of Object.values(channels)) {
+   for (const [channel, track] of Object.entries(channels)) {
     const keys = Object.keys(track).map(Number)
     assert(keys.every((t, i) => !i || t > keys[i - 1]))
     assert.equal(keys.at(-1), clip.animation_length)
-    if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1), .01, name + ' ' + bone + ' loop seam')
+    // A spinning part may end its loop on a whole number of turns.
+    const wrap = channel === 'rotation' ? v => (v % 360 + 360) % 360 : v => v
+    if (clip.loop === true) near(Object.values(track)[0].map(wrap), Object.values(track).at(-1).map(wrap), .01, name + ' ' + bone + ' loop seam')
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))

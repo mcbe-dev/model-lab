@@ -563,6 +563,46 @@ const styles = {
   const n = cluster(f, 3)
   return tone('snow', 2 + (side === 4 || side < 4 && y === 0 ? 1 : 0) + (n > .7 ? 1 : n < .2 ? -1 : 0) - (side === 5 || side < 4 && y === H - 1 && H > 2 ? 1 : 0) - (part === 'adze' && x === W - 1 ? 1 : 0))
  },
+ // Caravan machines: a dark stove body, one aurora porthole for a face, orange
+ // enamel with brass rivets, and white vanes with black stripes.
+ porthole(f) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (side !== 1) return Math.min(W, H) < 4 ? tone('strap', 2 + runs(f) + (side === 4 ? 1 : 0) - (side === 5 ? 1 : 0)) : styles.stove(f)
+  if (edge === 0) return tone('strap', y === 0 || x === 0 ? 4 : 2)
+  if (edge === 1) return tone('brass', (x + y) % 3 === 0 ? 4 : 2 + (y === 1 ? 1 : 0))
+  if (edge === 2) return tone('strap', runs(f))
+  if (x + y < 6 && x + y > 3 && (x + y) % 2 === 0) return tone('snow', 4)
+  const d = Math.hypot(x + .5 - W / 2, y + .5 - H * .55)
+  return tone('glow', 3.5 - d * .55 + (noise(x, y, 3) > .88 ? 1 : 0))
+ },
+ livery(f) {
+  const {x, y, W, H, side} = f, edge = border(f)
+  if (Math.min(W, H) > 3 && edge === 0 && (side > 3 ? x + y : W > H ? x : y) % 3 === 1) return tone('brass', 3)
+  const n = cluster(f, 7)
+  return tone('cloth', 3 + (side === 4 || side < 4 && y === 0 ? 1 : 0) - (side === 5 || side < 4 && y === H - 1 && H > 2 ? 1 : 0) + (n > .82 ? 1 : n < .14 ? -1 : 0))
+ },
+ vane(f) {
+  const {x, y, W, H, side} = f, along = W > H ? x : y
+  if (W === 1 || H === 1) return tone('fur', 4 + runs(f) - (side === 5 ? 1 : 0))
+  if (along % 6 === 2 || along % 6 === 3) return tone('black', 2 + along % 2)
+  return tone('fur', 5 + (side === 4 ? 1 : 0) - (side === 5 ? 1 : 0) - (noise(x, y, 5) > .85 ? 1 : 0))
+ },
+ chevron(f) {
+  const {x, y, H, side} = f
+  if (side > 3 || H < 2) return styles.livery(f)
+  return (x + y) % 4 < 2 ? tone('cloth', 3 + (y === 0 ? 1 : 0)) : tone('fur', 5 - (y === H - 1 ? 1 : 0))
+ },
+ louvre(f) {
+  if (f.side > 3 || f.H < 4) return tone('strap', 1 + runs(f))
+  return tone('strap', f.y % 2 ? 0 : 3 - (border(f) === 0 && f.y ? 1 : 0))
+ },
+ tread(f) {
+  const {x, y, H, side} = f
+  if (side === 1 || side === 3) return tone('strap', 1 + runs(f))
+  const along = side > 3 ? y : x
+  return tone('strap', along % 3 === 0 ? 0 : 2 + (side === 4 ? 1 : 0) - (side < 4 && (y === 0 || y === H - 1) ? 1 : 0) + (noise(x, y, 4) > .85 ? 1 : 0))
+ },
+ steam: f => tone('snow', (f.side === 4 ? 4 : f.side === 5 ? 1 : 3 - f.y / f.H) + (noise(f.x, f.y, f.W + f.side) > .6 ? 1 : 0) - (noise(f.x, f.y, 3) < .15 ? 1 : 0)),
  // Preview arm, not exported
  sleeve: f => styles.coat(f),
  mitten: f => tone('black', 2 + (cluster(f) > .6 ? 1 : 0) + (f.side === 4 ? 1 : 0)),

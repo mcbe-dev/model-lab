@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aero Sled BP",
+    "description": "Aurora Caravan: Aero Sled",
+    "uuid": "bb38549e-5dcf-4905-8444-ed38db506375",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0458b7d3-265a-4008-8e5d-3cbd9e0cda28",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e94e9241-b3d4-47bf-87cc-60cbe3805cff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

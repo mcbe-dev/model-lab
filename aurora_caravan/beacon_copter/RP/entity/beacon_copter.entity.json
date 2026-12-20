@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:beacon_copter",
+      "geometry": {
+        "default": "geometry.modelling.beacon_copter"
+      },
+      "textures": {
+        "default": "textures/entity/beacon_copter",
+        "dim1": "textures/entity/beacon_copter_dim1",
+        "dim2": "textures/entity/beacon_copter_dim2",
+        "dim3": "textures/entity/beacon_copter_dim3",
+        "dim4": "textures/entity/beacon_copter_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.beacon_copter.idle",
+        "fly": "animation.modelling.beacon_copter.fly",
+        "signal": "animation.modelling.beacon_copter.signal",
+        "hit": "animation.modelling.beacon_copter.hit",
+        "death": "animation.modelling.beacon_copter.death",
+        "state": "controller.animation.modelling.beacon_copter"
+      },
+      "scripts": {
+        "initialize": [
+          "v.caravan_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.beacon_copter"
+      ],
+      "spawn_egg": {
+        "base_color": "#2d323e",
+        "overlay_color": "#ea7420"
+      }
+    }
+  }
+}

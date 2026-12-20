@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Blower RP",
+    "description": "Aurora Caravan: Snow Blower",
+    "uuid": "82ffbbd2-8f69-45c8-861d-c353f26b0fd0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "3839f361-3f59-4506-83e9-c1f37f1c3883",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

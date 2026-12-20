@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Blower BP",
+    "description": "Aurora Caravan: Snow Blower",
+    "uuid": "921891cc-a6a5-4253-8d54-a96e84070af6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dd2d5c58-6e6e-46a9-8efb-3f6c4363329c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "82ffbbd2-8f69-45c8-861d-c353f26b0fd0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Aero Sled RP",
+    "description": "Aurora Caravan: Aero Sled",
+    "uuid": "e94e9241-b3d4-47bf-87cc-60cbe3805cff",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "758694d2-c992-41be-8db5-bfc6d88ccd68",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

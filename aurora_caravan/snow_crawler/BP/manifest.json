@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Snow Crawler BP",
+    "description": "Aurora Caravan: Snow Crawler",
+    "uuid": "dd546978-aefc-47b1-8af6-eacbb8df1105",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ec084d64-1021-4a9a-8ee1-56c6a1c7cfec",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7d62d09b-0081-4729-854c-742bf130975c",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

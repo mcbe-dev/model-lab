@@ -1,6 +1,6 @@
 # Aurora Caravan art and animation guide
 
-Use this guide for new members of the caravan. The [gallery](README.md) shows the thirty creatures, thirteen blocks and five items that set the style.
+Use this guide for new members of the caravan. The [gallery](README.md) shows the thirty-six creatures, thirteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -12,6 +12,7 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 - Build shaggy fur with `locks`. It hangs a row of uneven strips from one edge and flares them away from the body. Leave the belly box above the leg tops and let the strips hide the gap.
 - Draw flags, scarf ends and pennants as zero-thickness boxes with a cutout texture.
 - Keep hands to a single block.
+- Build the workshop machines as a dark stove with one aurora `porthole` for a face, orange `livery` enamel with brass rivets, `vane` blades striped black and white, and a single part that spins. Hang steam, thrown snow and sparks from `steam_`, `spray_` and `spark_` bones and drive them with `plume` in [motion.mjs](motion.mjs). Mark a looping clip `spins` when a part ends it on a whole number of turns.
 - Keep block models within 30 units on each axis and on a single bone.
 
 ## Pixel art

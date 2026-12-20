@@ -12,11 +12,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Aurora Caravan
 
-![Thirty polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
+![Thirty-six polar travellers on a glacier beneath the aurora](previews/aurora_caravan.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all forty-eight members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
+[Download all fifty-four members](aurora_caravan.mcaddon), read the [art guide](GUIDE.md) or go back to [all collections](../README.md).
 
 The caravan crosses the glacier once a year and follows the green light in the ice. Its camp rides on the back of an old mammoth, with the tent up and the lanterns lit. An owl reads the weather ahead, a survey machine drifts behind on a striped balloon, and an antlered spirit goes back for lost sleds.
 
@@ -25,6 +25,8 @@ On the ground a penguin cuts the steps and a husky counts the party. A calf carr
 The second wave joined on the long crossing. A samoyed in orange booties leads the sled team and a reindeer rings the bells on the last mile. A musk ox breaks the wind at the back, a walrus brews tea on its kettle, and a polar cub follows for the cocoa. A fox listens for mouse tunnels, an ermine checks the snow tunnels with a tiny lantern, and a ptarmigan walks the mail between them. A tern carries the messages overhead, and a brass walker on skis hauls the heavy crates.
 
 The third wave met the caravan at the edge of the ice. A malamute builds a cairn at every turn and a grey wolf keeps the night watch. A corgi in a parka herds the stragglers, a lynx in snow goggles watches the ridges, and a wolverine guards the biscuit tin it stole. A lemming reads the old map, a marmot whistles when snow is coming, and a goose takes the roll call. A puffin bows the caravan across the ice with its lamp, and a beluga sings overhead with a lantern on a rod.
+
+The caravan workshop built its own helpers from spare stoves. A rotor stove flies ahead with a signal lantern on its hook, and a lamp stove with four wind cups on its roof drinks the aurora overhead. On the ice a snow blower chews the drifts with a striped auger, a crawler on two tracks pushes the plough through camp and a stove on skis tows the mail behind its tail propeller. A kettle on a spring hops between the tents and whistles through its spout when the cocoa is ready.
 
 ## Playing in Bedrock
 
@@ -36,7 +38,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty creatures are passive. The floating creatures move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
+All thirty-six creatures are passive. The floating creatures, Beacon Copter and Vane Lantern among them, move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. Pack Husky and Sled Samoyed flee at a higher speed when hurt, and their controllers switch to the run clip above a ground speed of 3.8. The commanded clips below are animation studies and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

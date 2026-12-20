@@ -1,6 +1,6 @@
 # Halo Beacon
 
-A floating basalt lantern under a stepped enamel roof. Its striped halo circles the roof and never stops turning.
+A floating basalt lantern under a stepped enamel roof. Its banded halo circles the roof and never stops turning.
 
 Beacons float over the shrine paths after dark. The halo only slows when a Shardback reaches the Eye Reliquary, then speeds up again for the walk home.
 
@@ -8,7 +8,7 @@ Beacons float over the shrine paths after dark. The halo only slows when a Shard
 
 [Blockbench project](halo_beacon.bbmodel) · [Individual add-on](halo_beacon.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-68 cubes · 43 bones · 256×256 atlas · [32×32 gallery icon](halo_beacon.png)
+72 cubes · 43 bones · 256×256 atlas · [32×32 gallery icon](halo_beacon.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

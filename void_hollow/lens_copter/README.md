@@ -1,6 +1,6 @@
 # Lens Copter
 
-A basalt lamp box that learned to fly. One violet eye looks out through an ivory bezel and four striped blades turn on the roof mast.
+A basalt lamp box that learned to fly. One violet eye looks out through a basalt bezel and four ivory-tipped blades turn on the roof mast.
 
 The Sentinels hung lamp boxes along the ledges to light the night walk. One of them grew a rotor and started following the moths instead.
 
@@ -8,7 +8,7 @@ The Sentinels hung lamp boxes along the ledges to light the night walk. One of t
 
 [Blockbench project](lens_copter.bbmodel) · [Individual add-on](lens_copter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-66 cubes · 42 bones · 256×256 atlas · [32×32 gallery icon](lens_copter.png)
+70 cubes · 42 bones · 256×256 atlas · [32×32 gallery icon](lens_copter.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

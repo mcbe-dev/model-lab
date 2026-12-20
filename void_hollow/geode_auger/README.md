@@ -1,6 +1,6 @@
 # Geode Auger
 
-A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a striped auger that bores through the terraces.
+A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a threaded auger that bores through the terraces.
 
 Augers bore new seams wherever the island cracks. Every geode they bring up rides on the front deck until a Shard Crow claims it.
 
@@ -8,7 +8,7 @@ Augers bore new seams wherever the island cracks. Every geode they bring up ride
 
 [Blockbench project](geode_auger.bbmodel) · [Individual add-on](geode_auger.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-74 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](geode_auger.png)
+78 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](geode_auger.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

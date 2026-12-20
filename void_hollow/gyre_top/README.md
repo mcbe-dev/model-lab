@@ -1,6 +1,6 @@
 # Gyre Top
 
-A spinning top with a basalt lamp box riding on its bearing. The striped disc underneath never stops, and the box precesses slowly above it.
+A spinning top with a basalt lamp box riding on its bearing. The banded disc underneath never stops, and the box precesses slowly above it.
 
 The tops were wound up to keep the shrine floor polished. They have been spinning since the star fell, and none of them has tipped over yet.
 
@@ -8,7 +8,7 @@ The tops were wound up to keep the shrine floor polished. They have been spinnin
 
 [Blockbench project](gyre_top.bbmodel) · [Individual add-on](gyre_top.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-56 cubes · 43 bones · 256×256 atlas · [32×32 gallery icon](gyre_top.png)
+66 cubes · 43 bones · 256×256 atlas · [32×32 gallery icon](gyre_top.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

@@ -31,24 +31,20 @@ export function surface(style,side,x,y,w,h){
   if(w>=6&&h>=5&&(x===1||x===w-2)&&(y===1||y===h-2))return horn[4]
   return (x*7+y*13+side*5)%9===0?E[0]:(x+2*y+side)%7===0?E[3]:E[1]
  }
- // Ivory blades carry two dark stripes near each end.
+ // Basalt blades end in an ivory tip behind a matte violet band.
  if(style==='blade'){
   const long=w>=h,q=long?x:y,n=long?w:h,across=long?y:x,m=long?h:w
   const d=Math.min(q,n-1-q)
-  if(n>=8&&(d===2||d===3||d===6||d===7))return stone[across===0?2:0]
-  return horn[across===0&&m>1?5:across===m-1&&m>1?2:3]
+  if(n>=8&&d<2)return horn[across===0?5:3]
+  if(n>=8&&d===3)return rgba(across===0?'a562bb':'824596')
+  if(m>1&&across===0)return stone[5]
+  return stone[m>1&&across===m-1?1:(q+across)%5===0?4:3]
  }
- // The ivory bezel is studded with basalt bolt heads.
- if(style==='bezel'){
-  const along=w>=h?x:y
-  if(along%5===2&&w*h>=10)return stone[5]
-  return horn[side===4||y===0?5:y===h-1&&side<4?2:x===0?4:3]
- }
- // A drill thread runs diagonally around every face.
+ // A drill thread runs diagonally around every face in two basalt tones.
  if(style==='auger'){
   const band=(x+y+side*2)%4
-  if(side>=4)return edge===0?stone[2]:horn[2]
-  return band<2?horn[band?3:4]:stone[band===2?0:2]
+  if(side>=4)return stone[edge===0?5:3]
+  return stone[band===0?5:band===1?4:band===2?2:3]
  }
  if(style==='vein')return light[edge===0?lit?3:1:lit?6:4]
  if(style==='tusk'||style==='quill'){

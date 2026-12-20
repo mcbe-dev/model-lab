@@ -1,7 +1,7 @@
 import {side} from '../_build/sides.mjs'
 // Six garden machines in the Ember Rotor mold. Each one is an appliance turned
-// into a vehicle: a basalt frame, one violet eye behind an ivory bezel as its
-// face, dusty violet enamel, ivory blades with dark tip stripes and one part
+// into a vehicle: a basalt frame, one violet eye behind a basalt bezel as its
+// face, dusty violet enamel, basalt blades with ivory tips and one part
 // that keeps turning. Nothing on them is an animal.
 // Coordinates use the horizontal center and the bottom of each box.
 const sides=[-1,1]
@@ -29,12 +29,16 @@ export function addMachines(product,products){
  }
  // A box turned around its own center.
  const turn=(x,y,z,w,h,d,paint,rotation)=>({origin:[x-w/2,y,z-d/2],size:[w,h,d],paint,rotation,pivot:[x,y+h/2,z]})
- // The eye sits one pixel behind an ivory bezel on a face at depth f.
+ // The eye sits one pixel behind a basalt bezel on a face at depth f.
  function window(add,y,f){
   add(0,y,f-.5,10,10,1,'iris')
-  add(0,y+10,f-1,14,2,2,'bezel')
-  add(0,y-2,f-1,14,2,2,'bezel')
-  for(const s of sides)add(s*6,y,f-1,2,10,2,'bezel')
+  add(0,y+10,f-1,14,2,2,'rock')
+  add(0,y-2,f-1,14,2,2,'rock')
+  for(const s of sides){
+   add(s*6,y,f-1,2,10,2,'rock')
+   // Ivory only caps the four corners.
+   for(const t of [y-2,y+10])add(s*6,t,f-2.5,2,2,1,'ivory')
+  }
  }
  // An octagonal tire in the YZ plane with an enamel hub.
  function tire(add,x,y,z,r,paint='rock'){
@@ -44,7 +48,7 @@ export function addMachines(product,products){
   add(x,y-1.5,z,3,3,3,'enamel')
  }
  {
-  const {bone,child,p}=create('lens_copter','A basalt lamp box that learned to fly. One violet eye looks out through an ivory bezel and four striped blades turn on the roof mast.',14,48,
+  const {bone,child,p}=create('lens_copter','A basalt lamp box that learned to fly. One violet eye looks out through a basalt bezel and four ivory-tipped blades turn on the roof mast.',14,48,
    'The copter tips back, then dives nose first and rams with its bezel.',
    'It hangs from the rotor with a slow bob. In flight it noses down and the blades speed up.',.9,1.1,{airborne:true})
   const body=bone('body',0,14,0)
@@ -55,7 +59,7 @@ export function addMachines(product,products){
   body(0,23,0,6,1,6,'crystal')
   for(const s of sides){
    body(s*9.5,9,1,5,9,9,'enamel')
-   body(s*9.5,18,1,4,1,7,'bone')
+   body(s*9.5,18,1,4,1,7,'trim')
    body(s*9.5,11,7,3,3,4,'rock')
    body(s*9.5,13,-4,2,2,1,'crystal')
   }
@@ -97,7 +101,7 @@ export function addMachines(product,products){
   }
  }
  {
-  const {bone,child,p}=create('halo_beacon','A floating basalt lantern under a stepped enamel roof. Its striped halo circles the roof and never stops turning.',14,40,
+  const {bone,child,p}=create('halo_beacon','A floating basalt lantern under a stepped enamel roof. Its banded halo circles the roof and never stops turning.',14,40,
    'The beacon rises, the halo whirls faster and the lantern swings forward to strike.',
    'It drifts with a slow sway. In flight it leans forward and the halo speeds up.',.8,1.3,{airborne:true})
   const body=bone('body',0,14,0)
@@ -108,7 +112,7 @@ export function addMachines(product,products){
   body(0,22,0,10,2,8,'enamel')
   body(0,24,0,4,4,4,'crystal')
   body(0,28,0,2,2,2,'pink')
-  for(const s of sides)body(s*7.5,11,0,1,6,6,'bone')
+  for(const s of sides)body(s*7.5,11,0,1,6,6,'trim')
   body(0,1,0,2,3,2,'rock')
   body(0,-2,0,3,3,3,'crystal')
   const halo=child('halo','body',0,21,0)
@@ -149,7 +153,7 @@ export function addMachines(product,products){
   }
  }
  {
-  const {bone,child,p}=create('geode_auger','A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a striped auger that bores through the terraces.',11,40,
+  const {bone,child,p}=create('geode_auger','A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a threaded auger that bores through the terraces.',11,40,
    'The cart backs up, spins the auger to a howl and drives it forward.',
    'The wheels roll without a bob. The auger keeps turning and the cab only shivers from the motor.',1.1,1.3)
   const body=bone('body',0,8,0)
@@ -211,7 +215,7 @@ export function addMachines(product,products){
   }
  }
  {
-  const {bone,child,p}=create('duskmoss_mower','A low basalt reel mower that trims the duskmoss terraces. Its striped reel spins under the eye and the clippings fill an enamel catcher bag.',9,40,
+  const {bone,child,p}=create('duskmoss_mower','A low basalt reel mower that trims the duskmoss terraces. Its bladed reel spins under the eye and the clippings fill an enamel catcher bag.',9,40,
    'The mower revs its reel, rears on the back rollers and drops onto the target.',
    'It rolls on two rear rollers while the reel churns in front. The handle shakes with the motor.',1,1.2)
   const body=bone('body',0,8,0)
@@ -220,12 +224,12 @@ export function addMachines(product,products){
   body(0,17,2,12,2,10,'enamel')
   body(0,19,5,2,2,2,'crystal')
   body(0,4,10.5,10,9,5,'enamel')
-  body(0,13,10.5,10,1,5,'bone')
+  body(0,13,10.5,10,1,5,'trim')
   for(const s of sides){
    body(s*4,14,12.5,1,8,1,'rock')
    body(s*7.5,6,-6.75,1,5,1,'rock')
   }
-  body(0,22,12.5,10,1,1,'bone')
+  body(0,22,12.5,10,1,1,'rock')
   const reel=child('reel','body',0,3.5,-9.5)
   reel(0,5.5,-9.5,12,1,2,'blade')
   reel(0,.5,-9.5,12,1,2,'blade')
@@ -282,7 +286,7 @@ export function addMachines(product,products){
   body(3,33,2,3,3,3,'rock')
   body(3,36,2,4,1,4,'bone')
   for(const s of sides)body(s*7.5,19,0,1,10,8,'enamel')
-  body(0,24,2,30,1,1,'bezel')
+  body(0,24,2,30,1,1,'trim')
   for(const s of sides)body(s*15.5,22.5,2,3,4,3,'crystal')
   const wheel='wheel'
   const rim=bone(wheel,0,8,0)
@@ -323,7 +327,7 @@ export function addMachines(product,products){
   }
  }
  {
-  const {bone,child,p}=create('gyre_top','A spinning top with a basalt lamp box riding on its bearing. The striped disc underneath never stops, and the box precesses slowly above it.',12,36,
+  const {bone,child,p}=create('gyre_top','A spinning top with a basalt lamp box riding on its bearing. The banded disc underneath never stops, and the box precesses slowly above it.',12,36,
    'The top spins up, leans back and bowls straight into the target.',
    'It glides on the crystal tip, leaning into the direction of travel. The disc speeds up as it goes.',.9,1.6)
   const body=bone('body',0,0,0)
@@ -338,11 +342,15 @@ export function addMachines(product,products){
    body(s*8.5,17,0,1,2,2,'bone')
   }
   const gyre=child('gyre','body',0,4,0)
+  // A solid stepped cone: each course is a full slab, so no face looks open from below.
   gyre(0,0,0,2,2,2,'crystal')
-  gyre(0,2,0,6,2,6,'auger')
-  gyre(0,4,0,10,2,10,'auger')
-  gyre(0,6,0,14,2,14,'blade')
-  gyre(0,8,0,10,1,10,'enamel')
+  gyre(0,2,0,4,1,4,'rock')
+  gyre(0,3,0,6,1,6,'rock')
+  gyre(0,4,0,8,1,8,'enamel')
+  gyre(0,5,0,12,1,12,'rock')
+  gyre(0,6,0,14,2,14,'enamel')
+  gyre(0,8,0,10,1,10,'plate')
+  for(const s of sides)for(const t of sides)gyre(s*6.5,6.5,t*6.5,2,2,2,'ivory')
   p.machine={
    spin:{gyre:{axis:1,rates:{idle:562.5,walk:900,run:720,jump:720,attack:1080,ranged:450,summon:300,death:150}}},
    pose(action,u){

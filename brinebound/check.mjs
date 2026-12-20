@@ -91,6 +91,40 @@ for(const {id} of products){
   assert(cargo.length>=2&&cargo.every(e=>groups.get('body').children.includes(e.uuid)))
   assert(clips[client.animations.reveal].bones.lid.rotation)
  }
+ // Vehicle motion contracts are checked against the actual Bedrock exports.
+ if(kart){
+  const get=name=>clips[client.animations[name]].bones
+  const v=(name,bone,channel,t)=>{
+   const track=get(name)[bone]?.[channel]
+   if(!track||Array.isArray(track))return track??[0,0,0]
+   const samples=Object.entries(track).sort(([a],[b])=>a-b)
+   let [prev,from]=samples[0]
+   for(const [time,to] of samples){
+    if(+time>=t)return time===prev?to:from.map((x,i)=>x+(to[i]-x)*(t-prev)/(time-prev))
+    prev=time;from=to
+   }
+   return from
+  }
+  const allZero=track=>Object.values(track??{}).every(values=>values.every(n=>n===0))
+  for(const bone of ['chassis','body','booster','hatch_l','hatch_r','wheel_fan'])for(const channel of ['position','rotation'])
+   assert(allZero(get('idle')[bone]?.[channel]),id+' idle moves '+bone)
+  for(let i=0;i<3;i++)assert(allZero(get('idle')['puff_'+i].scale),id+' idle exhaust is visible')
+  for(const name of ['drive','reverse'])for(const channel of ['position','rotation'])
+   assert(allZero(get(name).chassis?.[channel]),id+' '+name+' moves the chassis at constant speed')
+  for(const name of ['drift_left','drift_right'])for(const channel of ['position','rotation']){
+   const samples=Object.values(get(name).chassis?.[channel]??{})
+   assert(samples.every(sample=>sample.every((n,i)=>n===samples[0][i])),id+' '+name+' shakes the chassis')
+  }
+  for(const [name,last] of [['boost',1.8],['nitro',3.2]]){
+   for(const [bone,ch] of [['chassis','position'],['chassis','rotation'],['booster','position'],['hatch_l','rotation'],['hatch_r','rotation'],['nitro','position'],['tank_l','position'],['tank_r','position'],['flame_0l','scale'],['flame_1','scale']])
+    for(const t of [0,last])assert(v(name,bone,ch,t).every(x=>x===0),id+' '+name+' does not stow '+bone+' at '+t)
+   assert(Math.abs(v(name,'hatch_l','rotation',.1)[2])>0&&v(name,'booster','position',.1)[1]===0,id+' hatch must lead the lift')
+   assert(v(name,'booster','position',.45)[1]>0,id+' boost never deploys')
+   assert(v(name,'flame_0l','scale',.35)[0]===0&&v(name,'flame_0l','scale',.65)[0]>0,id+' main ignition timing')
+   assert(Math.min(...Object.values(get(name).chassis.position).map(x=>x[1]))<0,id+' boost does not load the springs')
+  }
+  assert(v('nitro','nitro','position',1.25)[2]>0&&v('boost','nitro','position',1.0)[2]===0,id+' second stage timing')
+ }
  // Every clip plays from a controller state or straight from the animate list, as karts do with their layers.
  const played=new Set(),controllers=load('animation_controllers').animation_controllers
  for(const entry of client.scripts.animate){

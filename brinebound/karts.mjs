@@ -13,12 +13,15 @@
 // - Layer clips hold a constant pose or a seamless cycle. The controllers fade them in and out.
 // - Hidden parts sit inside closed housings at rest. A clip moves them out and brings them back.
 // - The kart is a machine. Nothing rears, sniffs or breathes. Motion comes from springs, engine, gravity and
-//   impacts.
+//   impacts; at a standstill the chassis and unloaded drive parts stay still.
 const times=(n,f)=>Object.fromEntries(Array.from({length:n+1},(_,i)=>[(i/20).toFixed(2),f(i/20).map(x=>+x.toFixed(3))]))
 const clamp=x=>Math.max(0,Math.min(1,x))
 const ease=x=>.5-.5*Math.cos(Math.PI*clamp(x))
 const ramp=(s,a,b)=>ease((s-a)/(b-a))
 const window_=(s,a,b,c,d)=>ramp(s,a,b)*(1-ramp(s,c,d))
+// Quintic easing gives the moving hardware zero velocity and acceleration at each mechanical stop.
+const soft=(s,a,b)=>{const u=clamp((s-a)/(b-a));return u*u*u*(u*(u*6-15)+10)}
+const motionWindow=(s,a,b,c,d)=>soft(s,a,b)*(1-soft(s,c,d))
 const bump=(s,a,b)=>Math.sin(Math.PI*clamp((s-a)/(b-a)))
 const frac=x=>(x%1+1)%1
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
@@ -64,12 +67,10 @@ export function kartClips(p){
   flameKeys(key,'flame_1',flame1,[0,0,6],11,1.8)
  }
  function flameKeys(key,name,f,out,rate,stretch=1){
-  key(name,s=>mul(out,f(s)>.001?1:0),'position')
-  key(name,s=>{const v=f(s)*(.88+.12*Math.cos(TAU*rate*s));return [v,v,v*stretch]},'scale')
+  key(name,s=>mul(out,f(s)),'position')
+  key(name,s=>{const v=f(s)*(.94+.06*Math.cos(TAU*rate*s));return [v,v,v*stretch]},'scale')
  }
  const hatchesShut=key=>deploy(key,{hatch:()=>0,stage1:()=>0})
- // Engine buzz on the sprung chassis. Even cycle counts keep loops seamless.
- const buzz=(s,len,amp,cycles)=>amp*Math.cos(TAU*cycles*s/len)
   // Exhaust: three puffs leave the tailpipe, grow, drift back and fade by scale before they jump home.
  function puffs(key,len,cycles,strength=()=>1,travel=[0,3,7]){
   for(let i=0;i<3;i++){
@@ -93,26 +94,21 @@ export function kartClips(p){
  // ---- base loops ----------------------------------------------------------------------------------------
  {
   const len=2,key=add('idle',len,true)
-  key('chassis',s=>[0,buzz(s,len,.12,20),0],'position')
-  key('chassis',s=>[.3*Math.sin(TAU*s/len),0,.35*Math.sin(TAU*2*s/len)])
-  puffs(key,len,2,()=>.7,k.puffTravel??[0,2.5,4])
+  noPuffs(key)
   hatchesShut(key)
  }
  {
   // Pre-race revving: three throttle blips squat the rear on the springs and blast the exhaust.
   const len=actions.start,key=add('start',len,true)
-  const blip=s=>bump(s,.15,.55)+bump(s,.85,1.15)+1.3*bump(s,1.35,1.85)
-  key('chassis',s=>[0,buzz(s,len,.12+.18*blip(s),20)-.35*blip(s),.4*blip(s)],'position')
-  key('chassis',s=>[1.4*blip(s),0,.8*blip(s)*Math.cos(TAU*8*s/len)])
-  puffs(key,len,4,s=>.6+.9*blip(s),k.puffTravel??[0,3,9])
+  const blip=s=>motionWindow(s,.12,.29,.31,.60)+motionWindow(s,.72,.91,.95,1.22)+1.25*motionWindow(s,1.29,1.51,1.57,1.96)
+  key('chassis',s=>[0,-.35*blip(s),.4*blip(s)],'position')
+  key('chassis',s=>[1.4*blip(s),0,0])
+  puffs(key,len,4,s=>.95*blip(s),k.puffTravel??[0,3,9])
   hatchesShut(key)
  }
  for(const [name,dir] of [['drive',1],['reverse',-1]]){
   const len=1,key=add(name,len,true)
-  // Road texture: two incommensurate-looking bumps that still close on the loop.
-  const road=s=>.22*Math.sin(TAU*3*s)+.12*Math.sin(TAU*7*s+1)
-  key('chassis',s=>[0,road(s)*(dir>0?1:.6),0],'position')
-  key('chassis',s=>[dir>0?.5*Math.sin(TAU*2*s):-.6+.3*Math.sin(TAU*2*s),0,.6*Math.sin(TAU*s)])
+  // At constant speed the chassis stays still; only steering and load layers can move it.
   puffs(key,len,dir>0?3:2,()=>dir>0?1:.8,k.puffTravel?k.puffTravel.map((v,i)=>i===2?v+(dir>0?4:0):v):dir>0?[0,2,9]:[0,3,3])
   hatchesShut(key)
  }
@@ -156,7 +152,7 @@ export function kartClips(p){
    for(const t of ['l','r'])key('knuckle_'+t,()=>[0,12*sign,0])
    key('chassis',()=>[0,0,4*sign])
   }
-  key('chassis',s=>[0,-.4+.12*Math.sin(TAU*2*s),0],'position')
+  key('chassis',()=>[0,-.4,0],'position')
   if(has('helm'))key('helm',()=>[0,0,40*sign])
  }
  {
@@ -192,21 +188,22 @@ export function kartClips(p){
  // ---- one-shot actions ----------------------------------------------------------------------------------
  {
   const len=actions.boost,key=add('boost',len)
-  deploy(key,{hatch:s=>window_(s,0,.18,1.5,1.72),stage1:s=>window_(s,.1,.36,1.32,1.58),flame0:s=>window_(s,.34,.44,1.2,1.32)})
-  // Thrust shoves the chassis back on its springs, then it rides a steady buzz until the flame dies.
-  key('chassis',s=>[0,buzz(s,len,.15*window_(s,.34,.4,1.2,1.32),36),.4*window_(s,.34,.48,1.2,1.5)],'position')
-  key('chassis',s=>[1.3*window_(s,.34,.48,1.2,1.5),0,0])
+  deploy(key,{hatch:s=>motionWindow(s,0,.22,1.55,1.8),stage1:s=>motionWindow(s,.14,.46,1.28,1.61),flame0:s=>motionWindow(s,.43,.6,1.06,1.27)})
+  // Load builds once after the booster extends and releases before the hatches shut.
+  const thrust=s=>motionWindow(s,.44,.69,1.08,1.52)
+  key('chassis',s=>[0,-(bike?.09:.2)*thrust(s),.38*thrust(s)],'position')
+  key('chassis',s=>[(bike?.7:1.2)*thrust(s),0,0])
   noPuffs(key)
  }
  {
   // Nitro runs stage one exactly like the boost, then continues into stage two.
   const len=actions.nitro,key=add('nitro',len)
-  const st2=s=>window_(s,.55,.85,2.45,2.72)
-  deploy(key,{hatch:s=>window_(s,0,.18,2.9,3.12),stage1:s=>window_(s,.1,.36,2.68,2.94),stage2:st2,
-   flame0:s=>window_(s,.34,.44,.8,.9),flame1:s=>window_(s,.82,.95,2.36,2.48)})
-  const thrust=s=>.55*window_(s,.34,.48,.8,.95)+window_(s,.85,1,2.36,2.6)
-  key('chassis',s=>[0,buzz(s,len,.2*thrust(s),64),.5*thrust(s)],'position')
-  key('chassis',s=>[1.6*thrust(s),0,0])
+  const st2=s=>motionWindow(s,.63,1.02,2.31,2.67)
+  deploy(key,{hatch:s=>motionWindow(s,0,.22,2.86,3.2),stage1:s=>motionWindow(s,.14,.46,2.62,2.96),stage2:st2,
+   flame0:s=>motionWindow(s,.43,.60,.98,1.15),flame1:s=>motionWindow(s,.95,1.16,2.10,2.33)})
+  const thrust=s=>.48*motionWindow(s,.44,.68,2.18,2.57)+.52*motionWindow(s,.94,1.22,2.1,2.42)
+  key('chassis',s=>[0,-(bike?.12:.28)*thrust(s),.48*thrust(s)],'position')
+  key('chassis',s=>[(bike?.9:1.5)*thrust(s),0,0])
   noPuffs(key)
  }
  {
@@ -231,7 +228,7 @@ export function kartClips(p){
   // Wall bump: the kart stops dead and bounces back, the front springs bottom out and recover.
   const len=actions.bump,key=add('bump',len)
   key('body',s=>[0,0,2.6*(ramp(s,0,.07)-ramp(s,.12,.55))],'position')
-  key('chassis',s=>[-4.5*bump(s,0,.18)+1.6*settle(s,.18,.9,1.5),0,2.5*settle(s,.02,.7,4)])
+  key('chassis',s=>[-4.5*bump(s,0,.18)+1.6*settle(s,.18,.9,1.5),0,1.5*settle(s,.02,.66,1.5)])
   key('chassis',s=>[0,-.6*bump(s,0,.2),0],'position')
   hatchesShut(key)
   noPuffs(key)
@@ -354,7 +351,7 @@ function floor(p,clip){
 // Offline previews show each clip as the game would show it: the roll layer at a plausible speed, and layer
 // clips over the drive loop, fading in and out the way their controllers blend.
 export const previews={
- idle:{roll:0,rev:1.5},start:{roll:0,rev:6},drive:{roll:2,rev:3},reverse:{roll:-2,rev:2},roll:{roll:0},rev:{roll:0,rev:0},
+ idle:{roll:0,rev:0},start:{roll:0,rev:6},drive:{roll:2,rev:3},reverse:{roll:-2,rev:2},roll:{roll:0},rev:{roll:0,rev:0},
  steer_left:{base:'drive',roll:2},steer_right:{base:'drive',roll:2},drift_left:{base:'drive',roll:2},drift_right:{base:'drive',roll:2},
  accel:{base:'drive',roll:2},brake:{base:'drive',roll:2},
  boost:{roll:s=>2+2*ease((s-.35)/.4)-2*ease((s-1.2)/.4),rev:s=>3+4*ease(s/.4)-4*ease((s-1.3)/.4)},
@@ -374,7 +371,7 @@ export function kartClient(p,ctl){
   // Forward speed is the travel along the facing. Its sign survives slow creeping.
   't.fwd = q.position_delta(0) * -math.sin(q.body_y_rotation) + q.position_delta(2) * math.cos(q.body_y_rotation); v.dir = t.fwd > 0.002 ? 1 : (t.fwd < -0.002 ? -1 : (v.dir ?? 1));',
   `v.rate = (v.rate ?? 0) + ((q.property('modelling:dying') ? 0 : v.dir * q.ground_speed / ${circ}) - (v.rate ?? 0)) * math.min(1, q.delta_time * 10);`,
-  `v.rpm = (v.rpm ?? 1.5) + ((q.property('modelling:dying') ? 0 : 1.5 + 0.4 * q.ground_speed + ((${is('boost')} || ${is('nitro')} || ${is('start')} || ${is('show')}) ? 5 : 0)) - (v.rpm ?? 1.5)) * math.min(1, q.delta_time * 3);`,
+  `v.rpm = (v.rpm ?? 0) + ((q.property('modelling:dying') ? 0 : math.max(0, q.ground_speed - 0.15) * 0.6 + ((${is('boost')} || ${is('nitro')} || ${is('start')} || ${is('show')}) ? 5 : 0)) - (v.rpm ?? 0)) * math.min(1, q.delta_time * 3);`,
   // Turn rate in degrees per second, wrapped across the 180 degree seam. Positive steer means left.
   't.yaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540, 360) - 180; v.yaw = q.body_y_rotation;',
   'v.steer = (v.steer ?? 0) + (math.clamp(-t.yaw / math.max(q.delta_time, 0.001) / 90, -1, 1) * (q.ground_speed > 0.5) - (v.steer ?? 0)) * math.min(1, q.delta_time * 6);',

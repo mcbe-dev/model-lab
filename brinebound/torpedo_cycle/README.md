@@ -39,13 +39,13 @@ The base clips play one at a time from the state controller: **idle â†’ start â†
 Layers are added on top of whichever base clip is playing:
 
 - **roll** turns the wheels. The game advances it by the signed travel speed, so the wheels speed up, slow down and reverse with the kart and never wind backwards when a state changes.
-- **rev** spins the engine fan at an engine speed that rises with speed and during boost, nitro, start and show.
+- **rev** keeps the engine fan still at rest, then spins it with travel speed or an explicit boost, nitro, start or show action.
 - **steer_left** and **steer_right** lean the cycle into the turn and turn the fork and lamp. They fade in and out over 0.25 seconds.
 - **drift_left** and **drift_right** lean the cycle hard and kick the tail out. They fade over 0.3 seconds.
 - **drift_sparks** throws tire smoke and sparks. The sparks turn blue after 0.45 seconds, orange after 1.25 seconds and violet after 2.3 seconds, then the violet stage repeats its last 0.5 seconds for as long as the drift lasts. The sparks appear and vanish at once, so a fading drift never drags them back through the body.
-- **accel** and **brake** settle the springs a degree or two under throttle or braking.
+- **accel** and **brake** settle the springs a degree or two under throttle or braking. The chassis is still in idle and at constant forward or reverse speed. It reacts only to changes such as steering, drifting, braking, acceleration or thrust. Idle has no exhaust loop.
 
-Every base clip starts and ends on the resting pose, so the state controller blends between them in 0.2 seconds. Hidden parts are parked inside closed housings at rest: the booster and its nitro stage in the deck, the launcher in the lamp nacelle, the finish mast in the tail and every flame, smoke and spark cube in the deck. A clip brings each part out and puts it back. The offline previews show each layer over the drive loop with the same fades. [clearance.mjs](../clearance.mjs) samples every base clip alone and under every layer and fails if two parts cut into each other or anything enters the rider's space.
+Every base clip starts and ends on the resting pose, so the state controller blends between them in 0.2 seconds. Hidden parts are parked inside closed housings at rest: the booster and its nitro stage in the deck, the launcher in the lamp nacelle, the finish mast in the tail and every flame, smoke and spark cube in the deck. Boost opens the hatches before the booster reaches full extension, builds a single suspension load as the flame comes on, then unloads the springs as the booster retracts. Nitro extends the second stage and folds it back before stowing the main unit. The offline previews show each layer over the drive loop with the same fades. [clearance.mjs](../clearance.mjs) samples every base clip alone and under every layer and fails if two parts cut into each other or anything enters the rider's space.
 
 <!-- clips:start -->
 

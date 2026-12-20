@@ -50,7 +50,7 @@
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "t.fwd = q.position_delta(0) * -math.sin(q.body_y_rotation) + q.position_delta(2) * math.cos(q.body_y_rotation); v.dir = t.fwd > 0.002 ? 1 : (t.fwd < -0.002 ? -1 : (v.dir ?? 1));",
           "v.rate = (v.rate ?? 0) + ((q.property('modelling:dying') ? 0 : v.dir * q.ground_speed / 1.767) - (v.rate ?? 0)) * math.min(1, q.delta_time * 10);",
-          "v.rpm = (v.rpm ?? 1.5) + ((q.property('modelling:dying') ? 0 : 1.5 + 0.4 * q.ground_speed + ((q.property('modelling:act') == 'boost' || q.property('modelling:act') == 'nitro' || q.property('modelling:act') == 'start' || q.property('modelling:act') == 'show') ? 5 : 0)) - (v.rpm ?? 1.5)) * math.min(1, q.delta_time * 3);",
+          "v.rpm = (v.rpm ?? 0) + ((q.property('modelling:dying') ? 0 : math.max(0, q.ground_speed - 0.15) * 0.6 + ((q.property('modelling:act') == 'boost' || q.property('modelling:act') == 'nitro' || q.property('modelling:act') == 'start' || q.property('modelling:act') == 'show') ? 5 : 0)) - (v.rpm ?? 0)) * math.min(1, q.delta_time * 3);",
           "t.yaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540, 360) - 180; v.yaw = q.body_y_rotation;",
           "v.steer = (v.steer ?? 0) + (math.clamp(-t.yaw / math.max(q.delta_time, 0.001) / 90, -1, 1) * (q.ground_speed > 0.5) - (v.steer ?? 0)) * math.min(1, q.delta_time * 6);",
           "t.acc = (q.ground_speed - (v.speed ?? q.ground_speed)) / math.max(q.delta_time, 0.001); v.speed = q.ground_speed; v.acc = (v.acc ?? 0) + (t.acc - (v.acc ?? 0)) * math.min(1, q.delta_time * 5);",

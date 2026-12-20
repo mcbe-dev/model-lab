@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lacquer_roadster",
+      "geometry": {
+        "default": "geometry.modelling.lacquer_roadster"
+      },
+      "textures": {
+        "default": "textures/entity/lacquer_roadster",
+        "dim1": "textures/entity/lacquer_roadster_dim1",
+        "dim2": "textures/entity/lacquer_roadster_dim2",
+        "dim3": "textures/entity/lacquer_roadster_dim3",
+        "dim4": "textures/entity/lacquer_roadster_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lacquer_roadster.idle",
+        "drive": "animation.modelling.lacquer_roadster.drive",
+        "reverse": "animation.modelling.lacquer_roadster.reverse",
+        "steer_left": "animation.modelling.lacquer_roadster.steer_left",
+        "steer_right": "animation.modelling.lacquer_roadster.steer_right",
+        "drift_left": "animation.modelling.lacquer_roadster.drift_left",
+        "drift_right": "animation.modelling.lacquer_roadster.drift_right",
+        "spark_1": "animation.modelling.lacquer_roadster.spark_1",
+        "spark_2": "animation.modelling.lacquer_roadster.spark_2",
+        "rev": "animation.modelling.lacquer_roadster.rev",
+        "boost": "animation.modelling.lacquer_roadster.boost",
+        "nitro": "animation.modelling.lacquer_roadster.nitro",
+        "ramp_jump": "animation.modelling.lacquer_roadster.ramp_jump",
+        "spin": "animation.modelling.lacquer_roadster.spin",
+        "slip": "animation.modelling.lacquer_roadster.slip",
+        "launch": "animation.modelling.lacquer_roadster.launch",
+        "bump": "animation.modelling.lacquer_roadster.bump",
+        "respawn": "animation.modelling.lacquer_roadster.respawn",
+        "item": "animation.modelling.lacquer_roadster.item",
+        "show_off": "animation.modelling.lacquer_roadster.show_off",
+        "finish": "animation.modelling.lacquer_roadster.finish",
+        "hit": "animation.modelling.lacquer_roadster.hit",
+        "death": "animation.modelling.lacquer_roadster.death",
+        "base": "controller.animation.modelling.lacquer_roadster.base",
+        "action": "controller.animation.modelling.lacquer_roadster.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_side = 1.0;",
+          "v.drift_time = 0.0;",
+          "v.yaw = q.body_y_rotation;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;",
+          "v.alive = (!q.is_alive || q.property('modelling:dying')) ? 0.0 : 1.0;",
+          "v.turn = math.mod(q.body_y_rotation - v.yaw + 540.0, 360.0) - 180.0; v.yaw = q.body_y_rotation;",
+          "v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) - v.steer) * math.min(1.0, q.delta_time * 6.0);",
+          "v.forward = q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation);",
+          "v.sliding = q.property('modelling:drift') || (math.abs(v.steer) > 0.55 && q.ground_speed > 3.0);",
+          "v.drift_side = (v.sliding && v.drift < 0.05) ? (v.steer < 0.0 ? -1.0 : 1.0) : v.drift_side;",
+          "v.drift = v.drift + ((v.sliding ? 1.0 : 0.0) - v.drift) * math.min(1.0, q.delta_time * 5.0);",
+          "v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;"
+        ],
+        "animate": [
+          "base",
+          "action",
+          {
+            "steer_left": "math.max(0.0, -v.steer) * v.alive"
+          },
+          {
+            "steer_right": "math.max(0.0, v.steer) * v.alive"
+          },
+          {
+            "drift_left": "v.drift * (v.drift_side < 0.0) * v.alive"
+          },
+          {
+            "drift_right": "v.drift * (v.drift_side > 0.0) * v.alive"
+          },
+          {
+            "spark_1": "v.drift * (v.drift_time > 1.0 && v.drift_time <= 2.2) * v.alive"
+          },
+          {
+            "spark_2": "v.drift * (v.drift_time > 2.2) * v.alive"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lacquer_roadster"
+      ],
+      "spawn_egg": {
+        "base_color": "#b4282c",
+        "overlay_color": "#34906e"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:kettle_kart",
+      "geometry": {
+        "default": "geometry.modelling.kettle_kart"
+      },
+      "textures": {
+        "default": "textures/entity/kettle_kart",
+        "dim1": "textures/entity/kettle_kart_dim1",
+        "dim2": "textures/entity/kettle_kart_dim2",
+        "dim3": "textures/entity/kettle_kart_dim3",
+        "dim4": "textures/entity/kettle_kart_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.kettle_kart.idle",
+        "drive": "animation.modelling.kettle_kart.drive",
+        "reverse": "animation.modelling.kettle_kart.reverse",
+        "steer_left": "animation.modelling.kettle_kart.steer_left",
+        "steer_right": "animation.modelling.kettle_kart.steer_right",
+        "drift_left": "animation.modelling.kettle_kart.drift_left",
+        "drift_right": "animation.modelling.kettle_kart.drift_right",
+        "spark_1": "animation.modelling.kettle_kart.spark_1",
+        "spark_2": "animation.modelling.kettle_kart.spark_2",
+        "rev": "animation.modelling.kettle_kart.rev",
+        "boost": "animation.modelling.kettle_kart.boost",
+        "nitro": "animation.modelling.kettle_kart.nitro",
+        "ramp_jump": "animation.modelling.kettle_kart.ramp_jump",
+        "spin": "animation.modelling.kettle_kart.spin",
+        "slip": "animation.modelling.kettle_kart.slip",
+        "launch": "animation.modelling.kettle_kart.launch",
+        "bump": "animation.modelling.kettle_kart.bump",
+        "respawn": "animation.modelling.kettle_kart.respawn",
+        "item": "animation.modelling.kettle_kart.item",
+        "show_off": "animation.modelling.kettle_kart.show_off",
+        "finish": "animation.modelling.kettle_kart.finish",
+        "hit": "animation.modelling.kettle_kart.hit",
+        "death": "animation.modelling.kettle_kart.death",
+        "base": "controller.animation.modelling.kettle_kart.base",
+        "action": "controller.animation.modelling.kettle_kart.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_side = 1.0;",
+          "v.drift_time = 0.0;",
+          "v.yaw = q.body_y_rotation;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;",
+          "v.alive = (!q.is_alive || q.property('modelling:dying')) ? 0.0 : 1.0;",
+          "v.turn = math.mod(q.body_y_rotation - v.yaw + 540.0, 360.0) - 180.0; v.yaw = q.body_y_rotation;",
+          "v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) - v.steer) * math.min(1.0, q.delta_time * 6.0);",
+          "v.forward = q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation);",
+          "v.sliding = q.property('modelling:drift') || (math.abs(v.steer) > 0.55 && q.ground_speed > 3.0);",
+          "v.drift_side = (v.sliding && v.drift < 0.05) ? (v.steer < 0.0 ? -1.0 : 1.0) : v.drift_side;",
+          "v.drift = v.drift + ((v.sliding ? 1.0 : 0.0) - v.drift) * math.min(1.0, q.delta_time * 5.0);",
+          "v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;"
+        ],
+        "animate": [
+          "base",
+          "action",
+          {
+            "steer_left": "math.max(0.0, -v.steer) * v.alive"
+          },
+          {
+            "steer_right": "math.max(0.0, v.steer) * v.alive"
+          },
+          {
+            "drift_left": "v.drift * (v.drift_side < 0.0) * v.alive"
+          },
+          {
+            "drift_right": "v.drift * (v.drift_side > 0.0) * v.alive"
+          },
+          {
+            "spark_1": "v.drift * (v.drift_time > 1.0 && v.drift_time <= 2.2) * v.alive"
+          },
+          {
+            "spark_2": "v.drift * (v.drift_time > 2.2) * v.alive"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.kettle_kart"
+      ],
+      "spawn_egg": {
+        "base_color": "#24262e",
+        "overlay_color": "#34906e"
+      }
+    }
+  }
+}

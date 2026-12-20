@@ -39,7 +39,9 @@ export function renderScene(models) {
   ['lion_dance_pup', -46, 0, 8, -.3, .6, 12, 7], ['ladle_red_panda', -140, 0, -34, -.9, .5, 12, 7], ['spoon_pangolin', 108, 0, -58, .6, .3, 10, 6],
   ['abacus_tanuki', -128, 0, 4, -.8, .5, 12, 7], ['herb_goat', -84, 0, -4, -.4, .5, 12, 7],
   ['roaster_cart', 70, 0, -46, .6, .4, 12, 14], ['lantern_strider', 122, 0, -2, .6, .5, 8, 8],
-  ['cooker_hopper', -108, 0, -10, -.5, .6, 8, 8]
+  ['cooker_hopper', -108, 0, -10, -.5, .6, 8, 8],
+  ['kettle_kart', -138, 0, -96, -.6, .2, 13, 9], ['lacquer_roadster', 140, 0, -96, .6, .2, 14, 9],
+  ['steamer_racer', -92, 0, -100, -.3, .2, 13, 9], ['lantern_bike', 96, 0, -100, .35, .2, 9, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const s of sides) view.shadow([s * 146, 0, 46], 14, 6, .5)

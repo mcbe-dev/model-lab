@@ -6,7 +6,7 @@ import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
-import {animate, travel, gesture, triggers} from './motion.mjs'
+import {animate, travel, gesture, triggers, motions} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {items, itemFiles, itemIcon} from './items.mjs'
 
@@ -111,7 +111,8 @@ const eggs = {
  herb_goat: ['#f6ede6', '#62a842'], dawn_rooster: ['#ae6634', '#e2524a'], paddy_buffalo: ['#443e4e', '#f0be68'],
  kite_swallow: ['#24262e', '#cc3836'],
  kettle_copter: ['#24262e', '#daa860'], steamer_drone: ['#b4282c', '#eac27c'], roaster_cart: ['#31343e', '#c68e4a'],
- fan_sampan: ['#85542e', '#cc3836'], lantern_strider: ['#b4282c', '#ffb454'], cooker_hopper: ['#cc3836', '#24262e']
+ fan_sampan: ['#85542e', '#cc3836'], lantern_strider: ['#b4282c', '#ffb454'], cooker_hopper: ['#cc3836', '#24262e'],
+ kettle_kart: ['#24262e', '#34906e'], steamer_racer: ['#daa860', '#b4282c'], lacquer_roadster: ['#b4282c', '#34906e'], lantern_bike: ['#cc3836', '#ffb454']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id
@@ -206,6 +207,124 @@ function entityFiles(p, clips, files) {
   }
  }}
 }
+// Karts are driven, so they do not roam. Two controllers run side by side: the base plays idle, drive or
+// reverse from speed and direction, the action plays one commanded clip, a hit or the death on top of it.
+// Steering, drift and the two spark stages are layers whose weights ease toward targets every frame.
+function kartFiles(p, clips, files) {
+ const {id, health, collision, seat} = p, type = 'modelling:' + id
+ const list = motions[id].clips, commands = list.filter(c => c.trigger)
+ const base = 'controller.animation.modelling.' + id + '.base', act = 'controller.animation.modelling.' + id + '.action'
+ const render = 'controller.render.modelling.' + id
+ const action = "q.property('modelling:action')"
+ const dying = "!q.is_alive || q.property('modelling:dying')"
+ const textures = {
+  default: 'textures/entity/' + id,
+  ...Object.fromEntries(Array.from({length: dimSteps}, (_, i) => ['dim' + (i + 1), 'textures/entity/' + id + '_dim' + (i + 1)]))
+ }
+ const state = (animations, transitions, blend = .2) => ({animations, blend_transition: blend, blend_via_shortest_path: true, transitions})
+ const off = {off: dying}, moving = 'q.ground_speed > 0.08'
+ files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {
+  [base]: {initial_state: 'idle', states: {
+   idle: state(['idle'], [off, {drive: moving + ' && v.forward >= 0.0'}, {reverse: moving + ' && v.forward < 0.0'}], .25),
+   drive: state(['drive'], [off, {idle: 'q.ground_speed < 0.03'}, {reverse: 'v.forward < -0.02'}], .25),
+   reverse: state(['reverse'], [off, {idle: 'q.ground_speed < 0.03'}, {drive: 'v.forward > 0.02'}], .25),
+   off: {animations: []}
+  }},
+  [act]: {initial_state: 'none', states: {
+   none: state([], [{death: dying}, ...commands.map(({key}, i) => ({[key]: action + ' == ' + (i + 1)})), {hit: 'v.hurt'}], .12),
+   ...Object.fromEntries(commands.map(({key}) => [key, state([key], [{death: dying}, {none: action + ' == 0'}], .15)])),
+   hit: state(['hit'], [{death: dying}, {none: 'q.all_animations_finished'}], .1),
+   death: {animations: ['death']}
+  }}
+ }}
+ files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
+  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}],
+  arrays: {textures: {'Array.glow': Object.keys(textures).map(key => 'Texture.' + key)}},
+  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.fade / ' + dimInterval + '))]']
+ }}}
+ const layers = {
+  steer_left: 'math.max(0.0, -v.steer) * v.alive', steer_right: 'math.max(0.0, v.steer) * v.alive',
+  drift_left: 'v.drift * (v.drift_side < 0.0) * v.alive', drift_right: 'v.drift * (v.drift_side > 0.0) * v.alive',
+  spark_1: 'v.drift * (v.drift_time > 1.0 && v.drift_time <= 2.2) * v.alive', spark_2: 'v.drift * (v.drift_time > 2.2) * v.alive'
+ }
+ files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
+  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
+  materials: {default: 'entity_emissive_alpha'},
+  animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), base, action: act},
+  scripts: {
+   initialize: ['v.fade = 0.0;', 'v.steer = 0.0;', 'v.drift = 0.0;', 'v.drift_side = 1.0;', 'v.drift_time = 0.0;', 'v.yaw = q.body_y_rotation;'],
+   pre_animation: [
+    'v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
+    'v.fade = (' + dying + ') ? math.min(2.0, v.fade + q.delta_time) : 0.0;',
+    'v.alive = (' + dying + ') ? 0.0 : 1.0;',
+    // Body yaw change per second steers; positive turns right. The wrap keeps a crossing of 180 degrees small.
+    'v.turn = math.mod(q.body_y_rotation - v.yaw + 540.0, 360.0) - 180.0; v.yaw = q.body_y_rotation;',
+    'v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) - v.steer) * math.min(1.0, q.delta_time * 6.0);',
+    'v.forward = q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation);',
+    // A drift starts from the drift property or a hard turn at speed. Its side is fixed when it begins.
+    "v.sliding = q.property('modelling:drift') || (math.abs(v.steer) > 0.55 && q.ground_speed > 3.0);",
+    'v.drift_side = (v.sliding && v.drift < 0.05) ? (v.steer < 0.0 ? -1.0 : 1.0) : v.drift_side;',
+    'v.drift = v.drift + ((v.sliding ? 1.0 : 0.0) - v.drift) * math.min(1.0, q.delta_time * 5.0);',
+    'v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;'
+   ],
+   animate: ['base', 'action', ...Object.entries(layers).map(([key, weight]) => ({[key]: weight}))]
+  },
+  render_controllers: [render],
+  spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
+ }}}
+ const timer = (time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
+ const speed = .3
+ const groups = commands.map(({key}) => 'modelling:' + key)
+ const dyingTest = {test: 'bool_property', domain: 'modelling:dying'}
+ const lastStand = [
+  {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, {...dyingTest, operator: '!=', value: true}]}, event: 'modelling:death'}, deals_damage: 'no'},
+  {on_damage: {filters: {...dyingTest, value: true}}, deals_damage: 'no'}
+ ]
+ files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
+  description: {
+   identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
+   properties: {
+    'modelling:dying': {type: 'bool', default: false, client_sync: true},
+    'modelling:drift': {type: 'bool', default: false, client_sync: true},
+    'modelling:action': {type: 'int', range: [0, commands.length], default: 0, client_sync: true}
+   }
+  },
+  component_groups: {
+   ...Object.fromEntries(commands.map(({key, length, speed: factor}) => ['modelling:' + key, {
+    ...timer(length, 'modelling:reset'), ...(factor === undefined ? {} : {'minecraft:movement': {value: +(speed * factor).toFixed(3)}})
+   }])),
+   'modelling:drivable': {
+    'minecraft:rideable': {seat_count: 1, family_types: ['player'], interact_text: 'action.interact.ride.minecart', pull_in_entities: false, seats: [{position: seat}]},
+    'minecraft:input_ground_controlled': {}
+   },
+   'modelling:fading': {
+    ...timer(clips['animation.modelling.' + id + '.death'].animation_length + .5, 'modelling:remove'), 'minecraft:movement': {value: 0},
+    'minecraft:body_rotation_blocked': {}, 'minecraft:knockback_resistance': {value: 1},
+    'minecraft:pushable': {is_pushable: false, is_pushable_by_piston: false}
+   },
+   'modelling:gone': {'minecraft:instant_despawn': {}}
+  },
+  components: {
+   'minecraft:type_family': {family: ['kart']},
+   'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:movement': {value: speed}, 'minecraft:movement.basic': {}, 'minecraft:jump.static': {},
+   'minecraft:damage_sensor': {triggers: lastStand},
+   'minecraft:pushable': {is_pushable: true, is_pushable_by_piston: true}
+  },
+  events: {
+   'minecraft:entity_spawned': {add: {component_groups: ['modelling:drivable']}},
+   ...Object.fromEntries(commands.map(({key}, i) => ['modelling:' + key, {
+    remove: {component_groups: groups.filter(g => g !== 'modelling:' + key)},
+    add: {component_groups: ['modelling:' + key]}, set_property: {'modelling:action': i + 1}
+   }])),
+   'modelling:reset': {remove: {component_groups: groups}, set_property: {'modelling:action': 0}},
+   'modelling:drift_start': {set_property: {'modelling:drift': true}},
+   'modelling:drift_stop': {set_property: {'modelling:drift': false}},
+   'modelling:death': {remove: {component_groups: [...groups, 'modelling:drivable']}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true, 'modelling:drift': false}},
+   'modelling:remove': {add: {component_groups: ['modelling:gone']}}
+  }
+ }}
+}
 const turns = {
  facing: ['minecraft:placement_direction', 'minecraft:cardinal_direction', {north: [0, 0, 0], west: [0, 90, 0], south: [0, 180, 0], east: [0, -90, 0]}, {y_rotation_offset: 180}],
  axis: ['minecraft:placement_position', 'minecraft:block_face', {north: [90, 0, 0], south: [90, 0, 0], east: [0, 0, 90], west: [0, 0, 90]}, {}]
@@ -254,7 +373,7 @@ for (const p of products) {
  if (mob) {
   for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = emissive(image, i / dimSteps)
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
-  entityFiles(p, clips, files)
+  ;(p.kart ? kartFiles : entityFiles)(p, clips, files)
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

@@ -1,0 +1,99 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:steamer_racer",
+      "geometry": {
+        "default": "geometry.modelling.steamer_racer"
+      },
+      "textures": {
+        "default": "textures/entity/steamer_racer",
+        "dim1": "textures/entity/steamer_racer_dim1",
+        "dim2": "textures/entity/steamer_racer_dim2",
+        "dim3": "textures/entity/steamer_racer_dim3",
+        "dim4": "textures/entity/steamer_racer_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.steamer_racer.idle",
+        "drive": "animation.modelling.steamer_racer.drive",
+        "reverse": "animation.modelling.steamer_racer.reverse",
+        "steer_left": "animation.modelling.steamer_racer.steer_left",
+        "steer_right": "animation.modelling.steamer_racer.steer_right",
+        "drift_left": "animation.modelling.steamer_racer.drift_left",
+        "drift_right": "animation.modelling.steamer_racer.drift_right",
+        "spark_1": "animation.modelling.steamer_racer.spark_1",
+        "spark_2": "animation.modelling.steamer_racer.spark_2",
+        "rev": "animation.modelling.steamer_racer.rev",
+        "boost": "animation.modelling.steamer_racer.boost",
+        "nitro": "animation.modelling.steamer_racer.nitro",
+        "ramp_jump": "animation.modelling.steamer_racer.ramp_jump",
+        "spin": "animation.modelling.steamer_racer.spin",
+        "slip": "animation.modelling.steamer_racer.slip",
+        "launch": "animation.modelling.steamer_racer.launch",
+        "bump": "animation.modelling.steamer_racer.bump",
+        "respawn": "animation.modelling.steamer_racer.respawn",
+        "item": "animation.modelling.steamer_racer.item",
+        "show_off": "animation.modelling.steamer_racer.show_off",
+        "finish": "animation.modelling.steamer_racer.finish",
+        "hit": "animation.modelling.steamer_racer.hit",
+        "death": "animation.modelling.steamer_racer.death",
+        "base": "controller.animation.modelling.steamer_racer.base",
+        "action": "controller.animation.modelling.steamer_racer.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_side = 1.0;",
+          "v.drift_time = 0.0;",
+          "v.yaw = q.body_y_rotation;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;",
+          "v.alive = (!q.is_alive || q.property('modelling:dying')) ? 0.0 : 1.0;",
+          "v.turn = math.mod(q.body_y_rotation - v.yaw + 540.0, 360.0) - 180.0; v.yaw = q.body_y_rotation;",
+          "v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) - v.steer) * math.min(1.0, q.delta_time * 6.0);",
+          "v.forward = q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation);",
+          "v.sliding = q.property('modelling:drift') || (math.abs(v.steer) > 0.55 && q.ground_speed > 3.0);",
+          "v.drift_side = (v.sliding && v.drift < 0.05) ? (v.steer < 0.0 ? -1.0 : 1.0) : v.drift_side;",
+          "v.drift = v.drift + ((v.sliding ? 1.0 : 0.0) - v.drift) * math.min(1.0, q.delta_time * 5.0);",
+          "v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;"
+        ],
+        "animate": [
+          "base",
+          "action",
+          {
+            "steer_left": "math.max(0.0, -v.steer) * v.alive"
+          },
+          {
+            "steer_right": "math.max(0.0, v.steer) * v.alive"
+          },
+          {
+            "drift_left": "v.drift * (v.drift_side < 0.0) * v.alive"
+          },
+          {
+            "drift_right": "v.drift * (v.drift_side > 0.0) * v.alive"
+          },
+          {
+            "spark_1": "v.drift * (v.drift_time > 1.0 && v.drift_time <= 2.2) * v.alive"
+          },
+          {
+            "spark_2": "v.drift * (v.drift_time > 2.2) * v.alive"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.steamer_racer"
+      ],
+      "spawn_egg": {
+        "base_color": "#daa860",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

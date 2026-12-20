@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Bike RP",
+    "description": "Bamboo Teahouse • Lantern Bike",
+    "uuid": "606d3544-95d4-413b-8ce5-a7a692f6f0fc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c526dbcc-6ac3-46a6-8374-08faabb303a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

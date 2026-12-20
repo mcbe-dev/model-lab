@@ -6,7 +6,8 @@ import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
-import {vertices, bounds, poseAt, effect} from './rig.mjs'
+import {vertices, bounds, poseAt, effect, blend} from './rig.mjs'
+import {motions} from './motion.mjs'
 import {clashes} from './clearance.mjs'
 import {items} from './items.mjs'
 
@@ -100,6 +101,69 @@ function checkStates(id, client, server, controller, clips) {
  const fade = component_groups['modelling:fading']['minecraft:timer'].time
  assert(fade > clips[client.animations.death].animation_length, id)
 }
+// Karts run a base and an action controller plus weighted layers, and they ride instead of roaming.
+function checkKartStates(id, client, server, controllers, clips) {
+ const played = new Set()
+ for (const key of ['base', 'action']) {
+  const {states, initial_state} = controllers[client.animations[key]]
+  assert(states[initial_state], id + ' ' + key)
+  for (const state of Object.values(states)) {
+   for (const name of state.animations) {
+    assert(clips[client.animations[name]], name)
+    played.add(name)
+   }
+   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
+  }
+ }
+ for (const entry of client.scripts.animate.slice(2)) for (const name of Object.keys(entry)) {
+  assert(clips[client.animations[name]], name)
+  played.add(name)
+ }
+ assert.equal(played.size, Object.keys(clips).length, id + ' plays every clip')
+ const {events, component_groups} = server
+ for (const event of Object.values(events)) {
+  for (const name of [event.add, event.remove].flatMap(e => e?.component_groups ?? [])) assert(component_groups[name], name)
+  for (const name of Object.keys(event.set_property ?? {})) assert(server.description.properties[name], name)
+ }
+ for (const group of Object.values(component_groups)) {
+  const timer = group['minecraft:timer']
+  if (timer) assert(events[timer.time_down_event.event])
+ }
+ const [fatal, spent] = server.components['minecraft:damage_sensor'].triggers
+ assert.equal(fatal.on_damage.event, 'modelling:death', id)
+ assert(fatal.deals_damage === 'no' && spent.deals_damage === 'no', id)
+ assert(component_groups['modelling:drivable']['minecraft:rideable'], id + ' rideable')
+ assert(events['modelling:death'].remove.component_groups.includes('modelling:drivable'), id + ' dismounts on death')
+ assert(component_groups['modelling:fading']['minecraft:timer'].time > clips[client.animations.death].animation_length, id)
+}
+// Every action and the hit play over each base clip and every layer stack the game can build, at full weight.
+// The combined pose must keep parts out of each other and out of the floor, like a single clip.
+function checkKartBlends({id, bones}, clips) {
+ const clip = key => clips['animation.modelling.' + id + '.' + key]
+ const at = (key, time) => {
+  const c = clip(key)
+  return poseAt(bones, c, c.loop === true ? time % c.animation_length : Math.min(time, c.animation_length))
+ }
+ const list = motions[id].clips
+ const actions = [null, ...list.filter(c => c.trigger || c.key === 'hit').map(c => c.key)]
+ const stacks = [[], ['steer_left'], ['steer_right'], ['steer_left', 'drift_left'], ['steer_right', 'drift_right'],
+  ['steer_left', 'drift_left', 'spark_1'], ['steer_right', 'drift_right', 'spark_2']]
+ for (const base of ['idle', 'drive', 'reverse']) for (const stack of stacks) for (const action of actions) {
+  const length = action ? clip(action).animation_length : 2
+  const poses = Array.from({length: Math.round(length * 10) + 1}, (_, i) => {
+   const t = i / 10
+   return blend(bones, [base, ...stack, ...action ? [action] : []].map(key => [at(key, t), 1]))
+  })
+  const label = [base, ...stack, action].filter(Boolean).join(' + ')
+  for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
+   assert(growth < 1.8, id + ' ' + label + ': ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
+  }
+  poses.forEach((pose, i) => {
+   const {low} = bounds(vertices(bones, pose, bone => !effect(bone.name)))
+   assert(low[1] > -1, id + ' ' + label + ' enters the ground at ' + i / 10 + ': ' + low[1].toFixed(2))
+  })
+ }
+}
 function checkGait(name, bones, poses) {
  for (const {name: leg} of bones.filter(b => b.name.startsWith('leg_'))) {
   const steps = poses.map(pose => bounds(vertices(bones, pose, b => b.name === leg)))
@@ -177,7 +241,10 @@ for (const {id, mob} of products) {
   assert.equal(client.textures.default, 'textures/entity/' + id)
   assert(json(zip['RP/render_controllers/' + id + '.json']).render_controllers[client.render_controllers[0]])
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
-  checkStates(id, client, server, controllers[client.animations.state], clips)
+  if (motions[id].clips.some(c => c.base)) {
+   checkKartStates(id, client, server, controllers, clips)
+   checkKartBlends({id, bones}, clips)
+  } else checkStates(id, client, server, controllers[client.animations.state], clips)
   checkMotion({id, bones}, clips, description)
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {

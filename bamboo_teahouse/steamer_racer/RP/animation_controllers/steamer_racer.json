@@ -1,0 +1,321 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.steamer_racer.base": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "off": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "drive": "q.ground_speed > 0.08 && v.forward >= 0.0"
+            },
+            {
+              "reverse": "q.ground_speed > 0.08 && v.forward < 0.0"
+            }
+          ]
+        },
+        "drive": {
+          "animations": [
+            "drive"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "off": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            },
+            {
+              "reverse": "v.forward < -0.02"
+            }
+          ]
+        },
+        "reverse": {
+          "animations": [
+            "reverse"
+          ],
+          "blend_transition": 0.25,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "off": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            },
+            {
+              "drive": "v.forward > 0.02"
+            }
+          ]
+        },
+        "off": {
+          "animations": []
+        }
+      }
+    },
+    "controller.animation.modelling.steamer_racer.action": {
+      "initial_state": "none",
+      "states": {
+        "none": {
+          "animations": [],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "rev": "q.property('modelling:action') == 1"
+            },
+            {
+              "boost": "q.property('modelling:action') == 2"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 4"
+            },
+            {
+              "spin": "q.property('modelling:action') == 5"
+            },
+            {
+              "slip": "q.property('modelling:action') == 6"
+            },
+            {
+              "launch": "q.property('modelling:action') == 7"
+            },
+            {
+              "bump": "q.property('modelling:action') == 8"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 9"
+            },
+            {
+              "item": "q.property('modelling:action') == 10"
+            },
+            {
+              "show_off": "q.property('modelling:action') == 11"
+            },
+            {
+              "finish": "q.property('modelling:action') == 12"
+            },
+            {
+              "hit": "v.hurt"
+            }
+          ]
+        },
+        "rev": {
+          "animations": [
+            "rev"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "boost": {
+          "animations": [
+            "boost"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "nitro": {
+          "animations": [
+            "nitro"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "ramp_jump": {
+          "animations": [
+            "ramp_jump"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "slip": {
+          "animations": [
+            "slip"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "launch": {
+          "animations": [
+            "launch"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "bump": {
+          "animations": [
+            "bump"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "respawn": {
+          "animations": [
+            "respawn"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "item": {
+          "animations": [
+            "item"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "show_off": {
+          "animations": [
+            "show_off"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "finish": {
+          "animations": [
+            "finish"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.property('modelling:action') == 0"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "none": "q.all_animations_finished"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ]
+        }
+      }
+    }
+  }
+}

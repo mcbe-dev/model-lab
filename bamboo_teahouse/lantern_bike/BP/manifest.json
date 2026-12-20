@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Bike BP",
+    "description": "Bamboo Teahouse • Lantern Bike",
+    "uuid": "6f08bbd5-3ff7-4f60-88df-c673d4b05248",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6e36838f-706d-4cb3-8ffb-b1159b5ef4f6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "606d3544-95d4-413b-8ce5-a7a692f6f0fc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

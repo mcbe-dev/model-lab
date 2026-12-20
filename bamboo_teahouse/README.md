@@ -1,6 +1,6 @@
 # Bamboo Teahouse
 
-![A panda chef, thirty-five kitchen creatures and machines and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, thirty-five kitchen creatures and machines, four racing karts and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -40,6 +40,10 @@
 | [Fan Sampan](fan_sampan/) | ![Fan Sampan](fan_sampan/previews/fan_sampan-3d.png) | ![Fan Sampan full animation](fan_sampan/previews/fan_sampan-all.gif) |
 | [Lantern Strider](lantern_strider/) | ![Lantern Strider](lantern_strider/previews/lantern_strider-3d.png) | ![Lantern Strider full animation](lantern_strider/previews/lantern_strider-all.gif) |
 | [Cooker Hopper](cooker_hopper/) | ![Cooker Hopper](cooker_hopper/previews/cooker_hopper-3d.png) | ![Cooker Hopper full animation](cooker_hopper/previews/cooker_hopper-all.gif) |
+| [Kettle Kart](kettle_kart/) | ![Kettle Kart](kettle_kart/previews/kettle_kart-3d.png) | ![Kettle Kart full animation](kettle_kart/previews/kettle_kart-all.gif) |
+| [Steamer Racer](steamer_racer/) | ![Steamer Racer](steamer_racer/previews/steamer_racer-3d.png) | ![Steamer Racer full animation](steamer_racer/previews/steamer_racer-all.gif) |
+| [Lacquer Roadster](lacquer_roadster/) | ![Lacquer Roadster](lacquer_roadster/previews/lacquer_roadster-3d.png) | ![Lacquer Roadster full animation](lacquer_roadster/previews/lacquer_roadster-all.gif) |
+| [Lantern Bike](lantern_bike/) | ![Lantern Bike](lantern_bike/previews/lantern_bike-3d.png) | ![Lantern Bike full animation](lantern_bike/previews/lantern_bike-all.gif) |
 | [Steamer Stack](steamer_stack/) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) |
 | [Scallion Pot](scallion_pot/) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) |
 | [Bamboo Stalk](bamboo_stalk/) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) |
@@ -61,7 +65,7 @@
 | [Kitchen Cleaver](kitchen_cleaver/) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) |
 | [Blossom Charm](blossom_charm/) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) |
 
-[Download all fifty-six members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all sixty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
@@ -72,6 +76,8 @@ The second wave of guests arrived with the spring tea. A packhorse brings presse
 The third wave came for the harvest festival. A corgi delivers mooncakes in a gift box, a dachshund carries a bowl of noodles the length of its back and a puppy wears the lion dance head it never returned. A red panda guards the soup pot with a ladle strapped on like a sword, a pangolin wears porcelain spoons for scales and a tanuki keeps the accounts on its abacus. A goat brings herbs from the terraces, a rooster wakes the kitchen, a water buffalo hauls the rice harvest and a swallow flies like the paper kites over the courtyard.
 
 The kitchen stoves started running errands on their own. A cast-iron kettle flies on a bamboo dragonfly rotor and brings hot water to any table that waves. A charcoal stove between two rotors lowers steamer baskets on a cord, and a tea roaster rolls the yard turning oolong in its bamboo drum. A river sampan rides a cushion of steam behind its stern fan, a lantern stove walks to the night market on two bamboo stilts with a pinwheel on its roof, and a rice cooker hops about on one bamboo spring, rattling its lid each time it lands.
+
+Then the kitchen built something to race. A cast-iron kettle on a kart frame with its bamboo handle for a roll bar, a low racer built around a stack of steamers, a red-lacquer roadster with jade stripes and a bamboo spoiler, and a bamboo-framed motorbike with a paper lantern for a headlamp. Each has an open seat for a rider and keeps a booster folded away behind its rear hatch.
 
 ## Playing in Bedrock
 
@@ -114,6 +120,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:fan_sampan ~ ~ ~
 /summon modelling:lantern_strider ~ ~ ~
 /summon modelling:cooker_hopper ~ ~ ~
+/summon modelling:kettle_kart ~ ~ ~
+/summon modelling:steamer_racer ~ ~ ~
+/summon modelling:lacquer_roadster ~ ~ ~
+/summon modelling:lantern_bike ~ ~ ~
 /give @s modelling:steamer_stack
 /give @s modelling:scallion_pot
 /give @s modelling:bamboo_stalk
@@ -147,6 +157,65 @@ All thirty-six creatures are passive. Silk Magpie, Lantern Moth, Kite Swallow, K
 ```
 
 Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity. A natural kill takes the same path. A damage sensor cancels the fatal hit and fires `modelling:death`, so health never reaches zero and the vanilla sideways flop and red flash never play. The dying body stays still, ignores further damage and despawns half a second after its clip ends.
+
+## Racing karts
+
+[Kettle Kart](kettle_kart/), [Steamer Racer](steamer_racer/), [Lacquer Roadster](lacquer_roadster/) and [Lantern Bike](lantern_bike/) are vehicles, not creatures. They never roam. Right-click one to sit in its seat and steer it with the movement keys. Damage, the death event and the fading body work as for the creatures, and the rider is dismounted when the kart breaks down.
+
+The clips run in three groups at once. The base clips `idle`, `drive` and `reverse` follow speed and direction, and the wheels in `drive` and `reverse` turn faster as the kart goes faster. Steering and drift are layers on top of the base. The kart's turn rate eases the `steer_left` and `steer_right` weights in and out. A hard turn at speed, or the `modelling:drift` property, starts `drift_left` or `drift_right` with tire smoke. After one second of drifting, `spark_1` adds mint sparks, and after 2.2 seconds `spark_2` turns them gold. One action at a time plays over both: `boost` slides the hidden booster out of the rear hatch for a short flame, and `nitro` runs it out, pushes the nitro core further, opens its fins and burns a long mint flame before both fold away. Boost and nitro also raise the movement speed while they run. Every action starts and ends at the rest pose, and spins end on whole turns.
+
+```text
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:rev
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:boost
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:nitro
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:spin
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:slip
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:launch
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:bump
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:respawn
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:item
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:show_off
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:finish
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:rev
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:boost
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:nitro
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:spin
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:slip
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:launch
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:bump
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:respawn
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:item
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:show_off
+/event entity @e[type=modelling:steamer_racer,c=1] modelling:finish
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:rev
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:boost
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:nitro
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:spin
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:slip
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:launch
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:bump
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:respawn
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:item
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:show_off
+/event entity @e[type=modelling:lacquer_roadster,c=1] modelling:finish
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:rev
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:boost
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:nitro
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:spin
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:slip
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:launch
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:bump
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:respawn
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:item
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:show_off
+/event entity @e[type=modelling:lantern_bike,c=1] modelling:finish
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:drift_start
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:drift_stop
+```
 
 ## Building with the blocks
 

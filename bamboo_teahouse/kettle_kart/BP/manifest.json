@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Kart BP",
+    "description": "Bamboo Teahouse • Kettle Kart",
+    "uuid": "b8f9fddb-df61-4ab2-8e1a-6fc808736498",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ef8b5df8-bf1b-4e26-86fa-9c36ca4a4d2f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "800f7b6c-6ab4-4fe9-871a-951522d79d10",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

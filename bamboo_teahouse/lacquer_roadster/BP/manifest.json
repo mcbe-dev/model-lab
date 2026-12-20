@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lacquer Roadster BP",
+    "description": "Bamboo Teahouse • Lacquer Roadster",
+    "uuid": "6e332b27-56da-43af-89e9-d47a29f4c474",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "ac1b71fb-eed7-4b03-8393-219d61703144",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5a512a34-975a-4cc8-8312-7f66a61c2dd1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import gifenc from 'gifenc'
 import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
 import {vertices, poseAt} from './rig.mjs'
+import {sampler} from './preview.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, paint} from './paint.mjs'
@@ -20,11 +21,11 @@ function save(file, bytes) {
 }
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
-export function load({id, mob, yaw, pitch, hold}) {
+export function load({id, mob, yaw, pitch, hold, motionYaw}) {
  const kind = mob || hold ? 'entity' : 'blocks', folder = id + '/'
  const project = read(folder + id + '.bbmodel')
  return {
-  id, mob, yaw, pitch,
+  id, mob, yaw, pitch, motionYaw,
   bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones.map(bone => ({cubes: [], ...bone})),
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
@@ -88,10 +89,12 @@ function holdShots(p, item) {
   savePng(p.out + 'hold-' + key + '.png', view.finish())
  }
 }
-function motionFrame(p) {
- const points = Object.values(p.clips).flatMap(clip => Array.from({length: 33}, (_, i) =>
-  vertices(p.bones, poseAt(p.bones, clip, clip.animation_length * i / 32)))).flat()
- return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
+function motionFrame(p, sample) {
+ const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 33}, (_, i) =>
+  vertices(p.bones, sample(key, clip.animation_length * i / 32)))).flat()
+ // Karts are filmed from behind the left rear wheel so the booster, flames, smoke and sparks stay in view.
+ const yaw = p.motionYaw ?? p.yaw
+ return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
  if (!wanted(file)) return
@@ -105,14 +108,15 @@ function gif(file, count, draw) {
  save(file, Buffer.from(encoder.bytes()))
 }
 function animations(p) {
- const frame = motionFrame(p)
+ const sample = sampler(p)
+ const frame = motionFrame(p, sample)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
   return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
  }
- renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => poseAt(p.bones, p.clips[key], time), draw)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, sample, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(poseAt(p.bones, clip, time), key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time), key, time))
  }
 }
 

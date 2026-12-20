@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamer Racer BP",
+    "description": "Bamboo Teahouse • Steamer Racer",
+    "uuid": "b4d37d53-116c-4661-8d8a-2edf6aa816ef",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "100b3eed-ec8c-4850-8df3-6c2967432e8e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "00c97a3f-5da0-4f86-8144-ded7e18709ff",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

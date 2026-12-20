@@ -1,5 +1,6 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
+import {addKarts} from './karts.mjs'
 import {side} from '../_build/sides.mjs'
 
 export const products = []
@@ -1311,4 +1312,5 @@ function steam(bone, box, x, y, z, parent = 'heart', size = 4, flat = false) {
  box('iron', 0, 1, 0, 10, 2, 10)
 }
 
+addKarts(products)
 addBlocks(products)

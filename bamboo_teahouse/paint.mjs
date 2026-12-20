@@ -1162,6 +1162,88 @@ Object.assign(styles, {
   return y % 2 ? ramps.lamp[1 + (f.x % 4 === 1 ? 1 : 0)] : ramps.iron[1]
  }
 })
+// Teahouse racing karts: the same stove iron, lacquer and brass, plus rubber, cushions and the effect parts
+// that stay hidden inside their housings until a clip pulls them out.
+const middle = f => 1 - 2 * Math.max(Math.abs(f.x + .5 - f.W / 2) / f.W, Math.abs(f.y + .5 - f.H / 2) / f.H)
+Object.assign(styles, {
+ // Rubber tire: the disc faces carry a lit rim ring, the tread faces carry groove rows.
+ tire(f) {
+  const {x, y, W, H, side} = f
+  if (side === 0 || side === 2) {
+   if (rim(f) === 0) return ramps.iron[(x + y) % 4 ? 2 : 3]
+   return grain('iron', 1, f, .2, 1)
+  }
+  const along = W >= H ? x : y
+  if (along % 3 === 1) return ramps.iron[0]
+  return grain('iron', 2, f, .24, 1)
+ },
+ // Quilted seat cushion: jade with gold stitch dots on a diamond grid.
+ cushion(f) {
+  const {x, y, side} = f
+  if (side === 5) return grain('jade', 1, f, .3, 1)
+  if (rim(f) === 0 && f.W > 2 && f.H > 2) return ramps.jade[side === 4 ? 4 : 2]
+  if ((x + y) % 4 === 0 && (x - y + 64) % 4 === 0) return ramps.gold[4]
+  if ((x + y) % 4 === 0 || (x - y + 64) % 4 === 0) return ramps.jade[2]
+  return grain('jade', 3, f, .2, 1)
+ },
+ // Booster nozzle: brass flange around a dark bore on the back face.
+ nozzle(f) {
+  const {W, H, side} = f
+  if (side !== 3) return rivet(f, ramps.gold[5], ramps.gold[0]) ?? shade('gold', 2, f, {grain: .26})
+  const d = middle(f)
+  if (d > .45 && W > 2 && H > 2) return ramps.ink[0]
+  if (d > .2) return ramps.iron[1]
+  return ramps.gold[rim(f) === 0 && (f.x === 0 || f.y === 0) ? 5 : 3]
+ },
+ // Booster flame: a white-gold core that glows, with orange and red tongues outside it.
+ flame(f) {
+  const d = middle(f) + (cluster(f.x, f.y, f.W, f.H, f.side + 11, 1) - .5) * .3
+  if (d > .55) return ramps.ember[d > .8 ? 3 : 2]
+  if (d > .3) return ramps.lamp[5]
+  return ramps.lamp[d > .1 ? 4 : 3]
+ },
+ // Nitro flame: the same shape in the cold mint of a hotter burn.
+ nitroflame(f) {
+  const d = middle(f) + (cluster(f.x, f.y, f.W, f.H, f.side + 13, 1) - .5) * .3
+  if (d > .5) return ramps.glow[d > .8 ? 3 : 2]
+  return ramps.glow[d > .2 ? 1 : 0]
+ },
+ // Tire smoke: grey puffs, darker underneath.
+ smoke(f) {
+  const n = cluster(f.x, f.y, f.W, f.H, f.side + 17, 1)
+  return ramps.linen[clamp((f.side === 4 ? 3 : f.side === 5 ? 0 : 2 - f.y / f.H) + (n > .7 ? 1 : n < .25 ? -1 : 0), 5)]
+ },
+ // Drift sparks: mint for the first stage, gold for the second.
+ sparkmint: f => ramps.glow[(f.x + f.y + f.side) % 2 ? 3 : 2],
+ sparkgold: f => ramps.ember[(f.x + f.y + f.side) % 2 ? 3 : 1],
+ // Kart nose: an iron frame with brass rivets, a fire lamp at each end and grille slots between them.
+ kartface(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return castiron(f)
+  const edge = rim(f)
+  if (edge === 0) return ramps.iron[x === 0 || y === 0 ? 4 : 1]
+  if (edge === 1) return rivet(f, ramps.gold[5], ramps.iron[0]) ?? grain('gold', x === 1 || y === 1 ? 4 : 2, f, .2)
+  const lamp = Math.min(x - 2, W - 3 - x)
+  if (lamp < 2) return lamp ? ramps.ember[y === 2 ? 3 : 2] : ramps.lamp[y === 2 ? 5 : 4]
+  if (lamp === 2) return ramps.iron[0]
+  return x % 2 ? ramps.iron[0] : ramps.iron[y === 2 ? 4 : 3]
+ },
+ // Bike headlamp: a round iron bezel around a fire.
+ headlamp(f) {
+  if (f.side !== 1) return castiron(f)
+  if (rim(f) === 0) return ramps.iron[f.x === 0 || f.y === 0 ? 4 : 1]
+  return fire(f, f.W / 2, f.H / 2)
+ },
+ // Rubber grips and pedals.
+ grip: f => ramps.ink[f.side === 4 ? 3 : (f.x + f.y) % 2 ? 1 : 2],
+ // Bamboo racing stripe: lacquer field with a gold pinstripe along each long edge.
+ stripe(f) {
+  const {x, y, W, H, side} = f
+  const across = W >= H ? y : x, span = W >= H ? H : W
+  if (side < 4 && span > 2 && (across === 0 || across === span - 1)) return ramps.gold[across ? 2 : 4]
+  return grain('jade', 3, f, .22)
+ }
+})
 export function color(paint, face) {
  const [style, option] = paint.split(':')
  if (style === 'frame') return frame(face, option)

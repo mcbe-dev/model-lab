@@ -6,16 +6,16 @@ import {items} from './items.mjs'
 import {vertices, bounds} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
-const creatures = products.filter(p => p.mob), blocks = products.filter(p => !p.mob)
+const creatures = products.filter(p => p.mob && !p.kart), karts = products.filter(p => p.kart), blocks = products.filter(p => !p.mob)
 const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Bamboo Teahouse
 
-![A panda chef, thirty-five kitchen creatures and machines and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, thirty-five kitchen creatures and machines, four racing karts and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty-six members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all sixty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
@@ -27,12 +27,14 @@ The third wave came for the harvest festival. A corgi delivers mooncakes in a gi
 
 The kitchen stoves started running errands on their own. A cast-iron kettle flies on a bamboo dragonfly rotor and brings hot water to any table that waves. A charcoal stove between two rotors lowers steamer baskets on a cord, and a tea roaster rolls the yard turning oolong in its bamboo drum. A river sampan rides a cushion of steam behind its stern fan, a lantern stove walks to the night market on two bamboo stilts with a pinwheel on its roof, and a rice cooker hops about on one bamboo spring, rattling its lid each time it lands.
 
+Then the kitchen built something to race. A cast-iron kettle on a kart frame with its bamboo handle for a roll bar, a low racer built around a stack of steamers, a red-lacquer roadster with jade stripes and a bamboo spoiler, and a bamboo-framed motorbike with a paper lantern for a headlamp. Each has an open seat for a rider and keeps a booster folded away behind its rear hatch.
+
 ## Playing in Bedrock
 
 Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
 
 \`\`\`text
-${list(creatures.map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
+${list([...creatures, ...karts].map(p => '/summon modelling:' + p.id + ' ~ ~ ~'))}
 ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
@@ -45,6 +47,18 @@ ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=m
 \`\`\`
 
 Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A natural kill takes the same path. A damage sensor cancels the fatal hit and fires \`modelling:death\`, so health never reaches zero and the vanilla sideways flop and red flash never play. The dying body stays still, ignores further damage and despawns half a second after its clip ends.
+
+## Racing karts
+
+${karts.map(p => '[' + p.title + '](' + p.id + '/)').join(', ').replace(/, ([^,]*)$/, ' and $1')} are vehicles, not creatures. They never roam. Right-click one to sit in its seat and steer it with the movement keys. Damage, the death event and the fading body work as for the creatures, and the rider is dismounted when the kart breaks down.
+
+The clips run in three groups at once. The base clips \`idle\`, \`drive\` and \`reverse\` follow speed and direction, and the wheels in \`drive\` and \`reverse\` turn faster as the kart goes faster. Steering and drift are layers on top of the base. The kart's turn rate eases the \`steer_left\` and \`steer_right\` weights in and out. A hard turn at speed, or the \`modelling:drift\` property, starts \`drift_left\` or \`drift_right\` with tire smoke. After one second of drifting, \`spark_1\` adds mint sparks, and after 2.2 seconds \`spark_2\` turns them gold. One action at a time plays over both: \`boost\` slides the hidden booster out of the rear hatch for a short flame, and \`nitro\` runs it out, pushes the nitro core further, opens its fins and burns a long mint flame before both fold away. Boost and nitro also raise the movement speed while they run. Every action starts and ends at the rest pose, and spins end on whole turns.
+
+\`\`\`text
+${list(karts.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:drift_start
+/event entity @e[type=modelling:kettle_kart,c=1] modelling:drift_stop
+\`\`\`
 
 ## Building with the blocks
 
@@ -69,7 +83,9 @@ for (const p of products) {
  const row = (...keys) => '| ' + keys.map(image).join(' | ') + ' |'
  const cubes = bones.flatMap(b => b.cubes).length
  const commands = mob ? triggers(id) : []
- const usage = mob
+ const usage = p.kart
+  ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`, then right-click it to ride. This kart rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.`
+  : mob
   ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
   : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has ${solid ? 'a solid collision box' : 'no collision'}.`
  const links = mob
@@ -83,7 +99,7 @@ for (const p of products) {
   usage,
   ...commands.length ? [
    '## Commanded clips',
-   'These clips run from entity events and deal no damage.',
+   p.kart ? 'These actions run from entity events and play over the current base clip and layers.' : 'These clips run from entity events and deal no damage.',
    '```text\n' + list(commands.map(key => `/event entity @e[type=modelling:${id},c=1] modelling:${key}`)) + '\n```'
   ] : [],
   ...mob ? [gallery(id)] : [],

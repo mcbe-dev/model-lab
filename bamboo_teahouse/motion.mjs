@@ -2,6 +2,7 @@ import {sides} from './kit.mjs'
 import {products} from './models.mjs'
 import {vertices, bounds, poseAt, effect} from './rig.mjs'
 import {side, sign} from '../_build/sides.mjs'
+import {kartMotions} from './kartmotion.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -2099,6 +2100,7 @@ export const motions = {
  abacus_tanuki: tanuki, herb_goat: goat, dawn_rooster: rooster, paddy_buffalo: buffalo, kite_swallow: swallow,
  kettle_copter: kettle, steamer_drone: drone, roaster_cart: roaster, fan_sampan: sampan, lantern_strider: strider, cooker_hopper: cooker
 }
+Object.assign(motions, kartMotions(products, {wave, smooth, hold, arc, bounce, unit, recoil}))
 export const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)
@@ -2131,7 +2133,7 @@ function lowest(bones, pose, root) {
 }
 export function animate(id) {
  const motion = motions[id], {bones} = products.find(p => p.id === id)
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', settle = [], land}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', settle = [], land, rate}) => {
   const count = Math.round(length / step), frames = []
   for (let i = 0; i <= count; i++) {
    const p = poser(bones), u = loop === true ? i % count / count : i / count
@@ -2147,6 +2149,6 @@ export function animate(id) {
    if (keys.every(v => v.every(n => n === rest))) continue
    ;(tracks[name] ??= {})[channel] = Object.fromEntries(thin(keys).map(i => [(i * step).toFixed(2), keys[i]]))
   }
-  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, bones: tracks}]
+  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...(rate ? {anim_time_update: rate} : {}), bones: tracks}]
  }))
 }

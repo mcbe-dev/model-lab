@@ -74,5 +74,21 @@ export function bounds(points) {
  })
  return {low, high}
 }
-// Steam puffs grow from nothing and drift away: they never collide or touch the ground.
-export const effect = name => /^steam_/.test(name)
+// Steam puffs, kart flames, tire smoke and drift sparks grow from nothing and drift away:
+// they never collide or touch the ground.
+export const effect = name => /^(steam|flame|smoke|spark)_/.test(name)
+
+// Bedrock adds the rotations and positions of animations that play together and scales by their weights.
+// Each part is [pose, weight]; a layer at weight 0.5 contributes half of its offsets.
+export function blend(bones, parts) {
+ const pose = poseAt(bones)
+ for (const [part, weight] of parts) for (const {name} of bones) {
+  const own = part[name], into = pose[name]
+  for (let i = 0; i < 3; i++) {
+   into.position[i] += weight * own.position[i]
+   into.rotation[i] += weight * own.rotation[i]
+   into.scale[i] += weight * (own.scale[i] - 1)
+  }
+ }
+ return pose
+}

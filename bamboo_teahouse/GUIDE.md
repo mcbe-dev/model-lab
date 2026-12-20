@@ -1,6 +1,6 @@
 # Bamboo Teahouse art and animation guide
 
-Use this guide for new members of the kitchen. The [gallery](README.md) shows the thirty-six creatures, fifteen blocks and five items that set the style.
+Use this guide for new members of the kitchen. The [gallery](README.md) shows the thirty-six creatures, four racing karts, fifteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -13,6 +13,23 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 - Build the kitchen machines like appliances, never animals: one cast-iron stove with a single `firebox` window for a face, brass rivets, red `enamel` lacquer, bamboo `vane` blades with ink node bands and one part that spins or pumps. Name their vapor bones `steam_0` to `steam_2`; the checks and `p.land` ignore them.
 - Model items as hand props between 4 and 18 units tall in [items.mjs](items.mjs). Start each with a `grip_root` bone at the point the hand holds; the build binds it to the hand and writes the attachable and its first- and third-person `hold` pose. Build round props such as cups and buns from stepped slabs that do not overlap, so their outlines stay crisp at hand scale.
 - Build blocks from the kitchen's own materials: cured bamboo, dark wood, red lacquer, jade glaze, porcelain, charcoal tile and iron. Keep faces and creature silhouettes on the creatures. Full cubes such as Bamboo Slats and Roof Tile use `wrapNoise` in [paint.mjs](paint.mjs) so their patterns repeat across neighboring blocks.
+
+## Racing karts
+
+[karts.mjs](karts.mjs) builds the karts and [kartmotion.mjs](kartmotion.mjs) animates them. They are machines. No clip lifts a nose, breathes or looks around, and a show-off is mechanical: suspension pumps, an engine rev or a spinning steering wheel.
+
+- Give every kart an open seat with room for the rider's legs, and set `seat` to where the rider sits.
+- Keep every effect part sealed inside a housing at rest: the booster, nitro core, fins and flames behind the rear hatch, the item launcher under the bonnet, tire smoke and sparks inside the axle case, and whistle steam inside the whistle. Only the tailpipe steam may show at rest, because the base clips always animate it. Name effect bones `flame_`, `smoke_`, `spark_` or `steam_`, so the checks and `p.land` skip them.
+- A bone owns every box written after it. Open a new static bone such as `whistle` or `tail` after a helper that ends inside an effect bone.
+- Hang wheels and axles from `heart` and everything sprung from `body`. A bike leans its `chassis` about the ground line and rises with the lean.
+
+| Group | Clips | How they connect |
+| --- | --- | --- |
+| Base, one at a time | `idle`, `drive`, `reverse` | Chosen from speed and direction. Front and rear wheels end each loop on whole turns, and `anim_time_update` speeds `drive` and `reverse` with ground speed. |
+| Layers, added | `steer_left`, `steer_right`, `drift_left`, `drift_right`, `spark_1`, `spark_2` | Static offsets whose weights ease toward their targets every frame, so they fade in and out. Drift countersteers against the steer layer. |
+| Actions, one at a time | `rev`, `boost`, `nitro`, `ramp_jump`, `spin`, `slip`, `launch`, `bump`, `respawn`, `item`, `show_off`, `finish`, `hit`, `death` | Start and end at rest, so entering and leaving need no correction. Spins end on whole turns. Nitro runs the boost deploy first and then a second stage, and both fold back in reverse order. |
+
+The tests play every action over every base clip and every steer, drift and spark stack at full weight, and fail on the same overlap and ground limits as a single clip.
 
 ## Pixel art
 

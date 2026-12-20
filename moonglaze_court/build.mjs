@@ -9,6 +9,7 @@ import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {items, icon, enlarge} from './items.mjs'
+import {layers, actions, driveSpeed, rollDistance, layerCombos, compose} from './kart-motion.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'moonglaze_court', collectionTitle = 'Moonglaze Court', version = [1, 0, 0]
@@ -82,8 +83,15 @@ function editorClips(id, clips) {
  }))
 }
 
-function visibleBounds(bones, clips) {
+function visibleBounds(bones, clips, kart) {
  const points = vertices(bones)
+ if (kart) {
+  const byKey = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
+  for (const combo of layerCombos(byKey)) {
+   const {low, high} = bounds(vertices(bones, compose(combo.map(([key, t]) => poseAt(bones, byKey[key], t)))))
+   points.push(low, high)
+  }
+ }
  for (const clip of Object.values(clips)) for (let i = 0; i <= 20; i++) {
   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length * i / 20)))
   points.push(low, high)
@@ -111,9 +119,12 @@ const eggs = {
  lotus_swan: ['#fffaf0', '#94b4fe'], lantern_bat: ['#c2b3b3', '#74ecfe'], porcelain_panda: ['#fffaf0', '#222e84'],
  beckon_cat: ['#f3e7da', '#3cccf8'],
  censer_rotor: ['#fffaf0', '#dcaa48'], moon_gimbal: ['#dcaa48', '#74ecfe'], paddle_sampan: ['#2a3a9c', '#dcaa48'],
- teapot_buggy: ['#222e84', '#f3e7da'], bell_hopper: ['#e6d8cc', '#b88232'], pagoda_strider: ['#3649b6', '#fff0b0']
+ teapot_buggy: ['#222e84', '#f3e7da'], bell_hopper: ['#e6d8cc', '#b88232'], pagoda_strider: ['#3649b6', '#fff0b0'],
+ lotus_roadster: ['#2a3a9c', '#fffaf0'], teacup_racer: ['#fffaf0', '#dcaa48'], lantern_hotrod: ['#18246c', '#74ecfe'],
+ crescent_cycle: ['#f3e7da', '#3649b6']
 }
 function entityFiles(p, clips, files) {
+ if (p.kart) return kartFiles(p, clips, files)
  const {id, health, collision} = p, type = 'modelling:' + id
  const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
  const move = travel(id), idleAction = gesture(id), commands = triggers(id)
@@ -202,6 +213,126 @@ function entityFiles(p, clips, files) {
   }
  }}
 }
+// Karts: a rideable body with one controlling seat. The state controller picks the base clip
+// (idle, drive, reverse, airborne, land, actions); the driving layers always play on top.
+function kartFiles(p, clips, files) {
+ const {id, health, collision, kart} = p, type = 'modelling:' + id
+ const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
+ const action = "q.property('modelling:action')"
+ const dying = "!q.is_alive || q.property('modelling:dying')"
+ const keys = Object.keys(actions)
+ const locked = keys.map((key, i) => actions[key].locked ? action + ' == ' + (i + 1) : null).filter(Boolean).join(' || ')
+ const textures = {
+  default: 'textures/entity/' + id,
+  ...Object.fromEntries(Array.from({length: dimSteps}, (_, i) => ['dim' + (i + 1), 'textures/entity/' + id + '_dim' + (i + 1)]))
+ }
+ const urgent = [{death: dying}, ...keys.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))]
+ const hurt = {hit: 'v.hurt'}, air = {airborne: 'v.kart_air > 0.25'}
+ const blend = {blend_transition: .2, blend_via_shortest_path: true}
+ const driving = {drive: 'v.kart_speed > 0.4', reverse: 'v.kart_speed < -0.4'}
+ files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
+  initial_state: 'idle',
+  states: {
+   idle: {animations: ['idle'], ...blend, transitions: [...urgent, hurt, air, {drive: driving.drive}, {reverse: driving.reverse}, {showoff: 'math.mod(q.life_time, 12) > 11.8 && !q.has_rider'}]},
+   drive: {animations: ['drive'], ...blend, transitions: [...urgent, hurt, air, {idle: 'math.abs(v.kart_speed) < 0.2'}, {reverse: driving.reverse}]},
+   reverse: {animations: ['reverse'], ...blend, transitions: [...urgent, hurt, air, {idle: 'math.abs(v.kart_speed) < 0.2'}, {drive: driving.drive}]},
+   airborne: {animations: ['airborne'], ...blend, transitions: [...urgent, {land: 'q.is_on_ground'}]},
+   land: {animations: ['land'], blend_transition: .08, blend_via_shortest_path: true, transitions: [...urgent, hurt, air, {idle: 'q.all_animations_finished'}]},
+   showoff: {animations: ['showoff'], ...blend, transitions: [...urgent, hurt, {drive: driving.drive}, {reverse: driving.reverse}, {idle: 'q.all_animations_finished'}]},
+   ...Object.fromEntries(keys.map(key => [key, {animations: [key], ...blend, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
+   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, {idle: 'q.all_animations_finished'}]},
+   death: {animations: ['death'], blend_transition: .2, blend_via_shortest_path: true}
+  }
+ }}}
+ files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
+  geometry: 'Geometry.default', materials: [{'*': 'Material.default'}],
+  arrays: {textures: {'Array.glow': Object.keys(textures).map(key => 'Texture.' + key)}},
+  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.court_fade / ' + dimInterval + '))]']
+ }}}
+ // Facing is (-sin yaw, cos yaw); a positive yaw step turns the kart to its right.
+ const ease = rate => 'math.min(1, v.kart_dt * ' + rate + ')'
+ const pre = [
+  'v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
+  'v.court_fade = (' + dying + ') ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;',
+  'v.kart_dt = math.clamp(q.delta_time, 0, 0.1);',
+  'v.kart_dir = -math.sin(q.body_y_rotation) * q.movement_direction(0) + math.cos(q.body_y_rotation) * q.movement_direction(2);',
+  'v.kart_speed = q.ground_speed * (v.kart_dir < -0.3 ? -1 : 1);',
+  'v.kart_roll = v.kart_roll + v.kart_speed * v.kart_dt / ' + rollDistance(p) + '; v.kart_roll = v.kart_roll - math.floor(v.kart_roll);',
+  'v.kart_step = math.mod(q.body_y_rotation - (v.kart_yaw ?? q.body_y_rotation) + 540, 360) - 180; v.kart_yaw = q.body_y_rotation;',
+  'v.kart_turn = (q.ground_speed > 0.3) ? v.kart_step / math.max(v.kart_dt, 0.01) : 0;',
+  'v.kart_locked = (' + dying + ') || ' + locked + ';',
+  "v.kart_steer = math.lerp(v.kart_steer, v.kart_locked ? 0 : math.clamp(v.kart_turn / 90, -1, 1), " + ease(8) + ');',
+  'v.kart_lean = math.lerp(v.kart_lean, v.kart_locked ? 0 : math.clamp((q.ground_speed - (v.kart_last ?? 0)) / math.max(v.kart_dt, 0.01) / 8, -1, 1), ' + ease(4) + '); v.kart_last = q.ground_speed;',
+  'v.kart_air = q.is_on_ground ? 0 : v.kart_air + v.kart_dt;',
+  'v.drifting = !v.kart_locked && q.ground_speed > 3.5 && math.abs(v.kart_turn) > (v.drifting ? 30 : 75);',
+  'v.drift_dir = v.drifting ? (v.drift_dir != 0 ? v.drift_dir : (v.kart_turn > 0 ? 1 : -1)) : 0;',
+  'v.drift_left = math.lerp(v.drift_left, v.drift_dir < 0 ? 1 : 0, ' + ease(5) + '); v.drift_right = math.lerp(v.drift_right, v.drift_dir > 0 ? 1 : 0, ' + ease(5) + ');',
+  'v.drift_time = v.drifting ? v.drift_time + v.kart_dt : (v.drift_left + v.drift_right > 0.05 ? v.drift_time : 0);'
+ ]
+ files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
+  identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
+  materials: {default: 'entity_emissive_alpha'},
+  animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
+  scripts: {
+   initialize: ['v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;'],
+   pre_animation: pre,
+   animate: ['state', ...Object.entries(layers).map(([key, {weight}]) => weight ? {[key]: weight} : key)]
+  },
+  render_controllers: [render],
+  spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
+ }}}
+ const timer = (time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
+ const groups = keys.map(key => 'modelling:' + key)
+ const isDying = value => ({test: 'bool_property', domain: 'modelling:dying', ...(value ? {} : {operator: '!='}), value: true})
+ const lastStand = [
+  {on_damage: {filters: {all_of: [{test: 'has_damage', value: 'fatal'}, isDying(false)]}, event: 'modelling:death'}, deals_damage: 'no'},
+  {on_damage: {filters: isDying(true)}, deals_damage: 'no'}
+ ]
+ const [x, y, z] = kart.seat
+ files['BP/entities/' + id + '.json'] = {format_version: '1.21.90', 'minecraft:entity': {
+  description: {
+   identifier: type, is_spawnable: true, is_summonable: true, is_experimental: false,
+   properties: {
+    'modelling:dying': {type: 'bool', default: false, client_sync: true},
+    'modelling:action': {type: 'int', range: [0, keys.length], default: 0, client_sync: true}
+   }
+  },
+  component_groups: {
+   ...Object.fromEntries(keys.map(key => ['modelling:' + key, {
+    ...timer(actions[key].length, 'modelling:reset'),
+    ...(actions[key].speed === null ? {} : {'minecraft:movement': {value: actions[key].speed}})
+   }])),
+   'modelling:fading': {
+    ...timer(clips['animation.modelling.' + id + '.death'].animation_length + .5, 'modelling:remove'),
+    'minecraft:movement': {value: 0}, 'minecraft:body_rotation_blocked': {}
+   },
+   'modelling:gone': {'minecraft:instant_despawn': {}}
+  },
+  components: {
+   'minecraft:type_family': {family: ['kart', 'inanimate']},
+   'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
+   'minecraft:damage_sensor': {triggers: lastStand},
+   'minecraft:movement': {value: driveSpeed}, 'minecraft:movement.basic': {},
+   'minecraft:jump.static': {}, 'minecraft:input_ground_controlled': {}, 'minecraft:is_tamed': {},
+   'minecraft:rideable': {
+    seat_count: 1, controlling_seat: 0, crouching_skip_interact: true, family_types: ['player'],
+    interact_text: 'action.interact.ride.horse',
+    // Bedrock seats count +Z forward; the model's front is -Z.
+    seats: [{position: [-x / 16, y / 16, -z / 16]}]
+   },
+   'minecraft:pushable': {is_pushable: true, is_pushable_by_piston: true}
+  },
+  events: {
+   ...Object.fromEntries(keys.map((key, i) => ['modelling:' + key, {
+    remove: {component_groups: groups.filter(g => g !== 'modelling:' + key)},
+    add: {component_groups: ['modelling:' + key]}, set_property: {'modelling:action': i + 1}
+   }])),
+   'modelling:reset': {remove: {component_groups: groups}, set_property: {'modelling:action': 0}},
+   'modelling:death': {remove: {component_groups: groups}, add: {component_groups: ['modelling:fading']}, set_property: {'modelling:dying': true}},
+   'modelling:remove': {add: {component_groups: ['modelling:gone']}}
+  }
+ }}
+}
 function blockFiles({id, light, solid, pick, full, turn}, files) {
  // A turning block faces the player, so its thin side runs across their view.
  const facing = turn ? {
@@ -234,7 +365,7 @@ for (const p of products) {
  const clips = mob ? animate(id) : {}
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
- const view = mob ? visibleBounds(bones, clips) : {}
+ const view = mob ? visibleBounds(bones, clips, p.kart) : {}
  files['RP/models/' + kind + '/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
   description: {identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height, ...view}, bones
  }]}

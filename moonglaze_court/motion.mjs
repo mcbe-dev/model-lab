@@ -2,6 +2,7 @@ import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
 import {products} from './models.mjs'
 import {vertices, bounds} from './rig.mjs'
+import {kartMotion, layers} from './kart-motion.mjs'
 
 const {sin, cos, PI, max, min} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -2022,6 +2023,7 @@ export const motions = {
  censer_rotor: censer, moon_gimbal: gimbal, paddle_sampan: sampan, teapot_buggy: teapot,
  bell_hopper: bell, pagoda_strider: strider
 }
+for (const product of products) if (product.kart) motions[product.id] = kartMotion(product)
 export const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)
@@ -2049,6 +2051,7 @@ export function animate(id) {
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }
-  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, bones}]
+  const time = motion.clips.find(c => c.key === key).layer && layers[key]?.time
+  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...(time ? {anim_time_update: time} : {}), bones}]
  }))
 }

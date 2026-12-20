@@ -45,5 +45,9 @@ export function product(list, id, options) {
   box('glaze', x, y - 4, z, 3, 3, 3)
   box('lamp', x, y - 8, z, 3, 5, 3)
  }
- return {bone, box, petal, ring, lotus, tassel}
+ // Return to an earlier bone so later boxes join it again.
+ function use(name) {
+  current = bones.find(b => b.name === name)
+ }
+ return {bone, box, petal, ring, lotus, tassel, use, bones}
 }

@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lantern_hotrod",
+      "geometry": {
+        "default": "geometry.modelling.lantern_hotrod"
+      },
+      "textures": {
+        "default": "textures/entity/lantern_hotrod",
+        "dim1": "textures/entity/lantern_hotrod_dim1",
+        "dim2": "textures/entity/lantern_hotrod_dim2",
+        "dim3": "textures/entity/lantern_hotrod_dim3",
+        "dim4": "textures/entity/lantern_hotrod_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lantern_hotrod.idle",
+        "drive": "animation.modelling.lantern_hotrod.drive",
+        "reverse": "animation.modelling.lantern_hotrod.reverse",
+        "airborne": "animation.modelling.lantern_hotrod.airborne",
+        "land": "animation.modelling.lantern_hotrod.land",
+        "wheels": "animation.modelling.lantern_hotrod.wheels",
+        "steer": "animation.modelling.lantern_hotrod.steer",
+        "lean": "animation.modelling.lantern_hotrod.lean",
+        "drift_left": "animation.modelling.lantern_hotrod.drift_left",
+        "drift_right": "animation.modelling.lantern_hotrod.drift_right",
+        "sparks": "animation.modelling.lantern_hotrod.sparks",
+        "boost": "animation.modelling.lantern_hotrod.boost",
+        "nitro": "animation.modelling.lantern_hotrod.nitro",
+        "spin": "animation.modelling.lantern_hotrod.spin",
+        "launch": "animation.modelling.lantern_hotrod.launch",
+        "slip": "animation.modelling.lantern_hotrod.slip",
+        "bump": "animation.modelling.lantern_hotrod.bump",
+        "respawn": "animation.modelling.lantern_hotrod.respawn",
+        "rev": "animation.modelling.lantern_hotrod.rev",
+        "finish": "animation.modelling.lantern_hotrod.finish",
+        "item": "animation.modelling.lantern_hotrod.item",
+        "showoff": "animation.modelling.lantern_hotrod.showoff",
+        "hit": "animation.modelling.lantern_hotrod.hit",
+        "death": "animation.modelling.lantern_hotrod.death",
+        "state": "controller.animation.modelling.lantern_hotrod"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;",
+          "v.kart_dt = math.clamp(q.delta_time, 0, 0.1);",
+          "v.kart_dir = -math.sin(q.body_y_rotation) * q.movement_direction(0) + math.cos(q.body_y_rotation) * q.movement_direction(2);",
+          "v.kart_speed = q.ground_speed * (v.kart_dir < -0.3 ? -1 : 1);",
+          "v.kart_roll = v.kart_roll + v.kart_speed * v.kart_dt / 7.854; v.kart_roll = v.kart_roll - math.floor(v.kart_roll);",
+          "v.kart_step = math.mod(q.body_y_rotation - (v.kart_yaw ?? q.body_y_rotation) + 540, 360) - 180; v.kart_yaw = q.body_y_rotation;",
+          "v.kart_turn = (q.ground_speed > 0.3) ? v.kart_step / math.max(v.kart_dt, 0.01) : 0;",
+          "v.kart_locked = (!q.is_alive || q.property('modelling:dying')) || q.property('modelling:action') == 3 || q.property('modelling:action') == 4 || q.property('modelling:action') == 5 || q.property('modelling:action') == 6 || q.property('modelling:action') == 7;",
+          "v.kart_steer = math.lerp(v.kart_steer, v.kart_locked ? 0 : math.clamp(v.kart_turn / 90, -1, 1), math.min(1, v.kart_dt * 8));",
+          "v.kart_lean = math.lerp(v.kart_lean, v.kart_locked ? 0 : math.clamp((q.ground_speed - (v.kart_last ?? 0)) / math.max(v.kart_dt, 0.01) / 8, -1, 1), math.min(1, v.kart_dt * 4)); v.kart_last = q.ground_speed;",
+          "v.kart_air = q.is_on_ground ? 0 : v.kart_air + v.kart_dt;",
+          "v.drifting = !v.kart_locked && q.ground_speed > 3.5 && math.abs(v.kart_turn) > (v.drifting ? 30 : 75);",
+          "v.drift_dir = v.drifting ? (v.drift_dir != 0 ? v.drift_dir : (v.kart_turn > 0 ? 1 : -1)) : 0;",
+          "v.drift_left = math.lerp(v.drift_left, v.drift_dir < 0 ? 1 : 0, math.min(1, v.kart_dt * 5)); v.drift_right = math.lerp(v.drift_right, v.drift_dir > 0 ? 1 : 0, math.min(1, v.kart_dt * 5));",
+          "v.drift_time = v.drifting ? v.drift_time + v.kart_dt : (v.drift_left + v.drift_right > 0.05 ? v.drift_time : 0);"
+        ],
+        "animate": [
+          "state",
+          "wheels",
+          "steer",
+          "lean",
+          {
+            "drift_left": "v.drift_left"
+          },
+          {
+            "drift_right": "v.drift_right"
+          },
+          {
+            "sparks": "v.drift_left + v.drift_right"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lantern_hotrod"
+      ],
+      "spawn_egg": {
+        "base_color": "#18246c",
+        "overlay_color": "#74ecfe"
+      }
+    }
+  }
+}

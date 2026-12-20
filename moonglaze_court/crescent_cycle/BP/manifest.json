@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Crescent Cycle BP",
+    "description": "Moonglaze Court • Crescent Cycle",
+    "uuid": "c41a70bb-e574-4a58-8a52-649422efd0ab",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4f65e9fa-3652-4c90-8f9a-6b10e0a44d9a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b56219a7-6ec2-4442-85d7-3a54b963edfd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:lantern_hotrod",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:action": {
+          "type": "int",
+          "range": [
+            0,
+            10
+          ],
+          "default": 0,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:boost": {
+        "minecraft:timer": {
+          "time": 1.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.45
+        }
+      },
+      "modelling:nitro": {
+        "minecraft:timer": {
+          "time": 3.2,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.6
+        }
+      },
+      "modelling:spin": {
+        "minecraft:timer": {
+          "time": 1.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.05
+        }
+      },
+      "modelling:launch": {
+        "minecraft:timer": {
+          "time": 1.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.05
+        }
+      },
+      "modelling:slip": {
+        "minecraft:timer": {
+          "time": 1.4,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0.12
+        }
+      },
+      "modelling:bump": {
+        "minecraft:timer": {
+          "time": 0.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:respawn": {
+        "minecraft:timer": {
+          "time": 1.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:rev": {
+        "minecraft:timer": {
+          "time": 2,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        }
+      },
+      "modelling:finish": {
+        "minecraft:timer": {
+          "time": 2.4,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:item": {
+        "minecraft:timer": {
+          "time": 1.2,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 2.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:body_rotation_blocked": {}
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "kart",
+          "inanimate"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:health": {
+        "value": 45,
+        "max": 45
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 1.1
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:movement": {
+        "value": 0.3
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:is_tamed": {},
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "controlling_seat": 0,
+        "crouching_skip_interact": true,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.ride.horse",
+        "seats": [
+          {
+            "position": [
+              0,
+              0.5,
+              -0.3125
+            ]
+          }
+        ]
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      }
+    },
+    "events": {
+      "modelling:boost": {
+        "remove": {
+          "component_groups": [
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:boost"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 1
+        }
+      },
+      "modelling:nitro": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:nitro"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 2
+        }
+      },
+      "modelling:spin": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:spin"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 3
+        }
+      },
+      "modelling:launch": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:launch"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 4
+        }
+      },
+      "modelling:slip": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:slip"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 5
+        }
+      },
+      "modelling:bump": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:bump"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 6
+        }
+      },
+      "modelling:respawn": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:respawn"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 7
+        }
+      },
+      "modelling:rev": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:rev"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 8
+        }
+      },
+      "modelling:finish": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:finish"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 9
+        }
+      },
+      "modelling:item": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:item"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 10
+        }
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "set_property": {
+          "modelling:action": 0
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:spin",
+            "modelling:launch",
+            "modelling:slip",
+            "modelling:bump",
+            "modelling:respawn",
+            "modelling:rev",
+            "modelling:finish",
+            "modelling:item"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        }
+      }
+    }
+  }
+}

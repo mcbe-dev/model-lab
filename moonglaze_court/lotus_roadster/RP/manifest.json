@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Roadster RP",
+    "description": "Moonglaze Court • Lotus Roadster",
+    "uuid": "4226a19a-b916-4552-8b5f-f510dff2a6ec",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "6df6268b-0146-427a-8c15-c22fcb7112d2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

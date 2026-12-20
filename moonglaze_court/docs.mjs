@@ -11,11 +11,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Moonglaze Court
 
-![Thirty-six porcelain creatures and machines on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Forty porcelain creatures, machines and racing karts on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty-two members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
@@ -27,6 +27,8 @@ The latest ten came with the lantern keepers. A topknotted Shih Tzu sweeps the t
 
 Then the court's porcelain began to run by itself. A censer flies the terrace on a striped rotor and drips moonlight, and a moon lamp drifts along the colonnade inside two gilt rings. A pleasure boat rides a cushion of mist behind its paddle wheel, and a cobalt teapot rolls from table to table on four wheels, whistling steam when the tea is ready. A temple bell hops the gallery on the spring that replaced its clapper, and a pagoda lantern strides the court on two porcelain legs with a pinwheel spinning on its roof. Each one wears gilt over cobalt enamel and looks out through a single moonlit window.
 
+When the moon festival came, the court built itself racers. Lotus Roadster is an open-wheel kart with the lotus glazed on its nose, Teacup Racer seats its driver inside a cup on a gilt saucer, Lantern Hotrod lights the track with two lanterns under a pagoda-roof wing, and Crescent Cycle is a motorcycle that leans on a gilt kickstand until its rider pulls away. They are machines, not creatures: each one has an open seat, and each one hides a booster in its tail.
+
 ## Playing in Bedrock
 
 Import the combined add-on and enable its behavior and resource packs together. Each member also has a standalone download. Choose one installation per member to avoid duplicate identifiers. The manifests target Bedrock 1.21.90 or later. Use the commands below in a world with cheats enabled.
@@ -37,14 +39,32 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty-six creatures are passive. The floating creatures and flying machines move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
+All thirty-six creatures are passive, and the four karts are rideable vehicles. The floating creatures and flying machines move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 \`\`\`text
-${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
+${list(creatures.filter(p => !p.kart).flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}
 /event entity @e[type=modelling:tassel_crane,c=1] modelling:death
 \`\`\`
 
 Every creature accepts the \`modelling:death\` event, which plays the full death clip and then removes the entity. A natural kill takes the same path: a damage sensor catches the fatal hit, cancels it and fires the event, so the vanilla sideways topple and red flash never happen. The creature stops moving and ignores further damage while the full death clip plays to its last frame.
+
+## Driving the karts
+
+Use a kart to take its seat. It drives with the ground vehicle controls and has no AI of its own. The driving motion is layered: the state controller blends between idle, drive, reverse, airborne and landing, and five layers always play on top of it.
+
+| Layer | Driven by | What moves |
+| --- | --- | --- |
+| \`wheels\` | distance rolled | Every tyre turns with the ground speed, backward in reverse, and each cycle ends on whole turns |
+| \`steer\` | yaw rate | Front wheels and the steering wheel turn; cars roll out of the corner and the cycle leans into it |
+| \`lean\` | change in speed | The sprung body squats under throttle and dips under braking |
+| \`drift_left\`, \`drift_right\` | a hard turn at speed | The tail slides out, the front counter-steers and the rear tyres smoke |
+| \`sparks\` | time in the drift | Blue sparks after 0.6 seconds, bright sparks after 1.6 seconds |
+
+Steering and drifting fade in and out over a fraction of a second, and they fade out while a spin, launch, slip, bump or respawn takes the wheel. The race actions run from entity events. \`boost\` slides the hidden exhaust unit out of the tail and fires a short moonfire flame. \`nitro\` starts the same way, then opens the two nitro pods inside the unit for a longer, larger flame, and folds them away before the unit retracts. Boost and nitro raise the driving speed while they run.
+
+\`\`\`text
+${list(['boost', 'nitro', 'spin', 'launch', 'slip', 'bump', 'respawn', 'rev', 'finish', 'item'].map(key => '/event entity @e[family=kart,c=1] modelling:' + key))}
+\`\`\`
 
 ## Building with the blocks
 
@@ -69,6 +89,11 @@ for (const p of products) {
  const row = (...keys) => '| ' + keys.map(image).join(' | ') + ' |'
  const cubes = bones.flatMap(b => b.cubes).length
  const commands = mob ? triggers(id) : []
+ const driving = p.kart ? [
+  '## Driving',
+  'Use the kart to take its ' + (p.kart.bike ? 'saddle' : 'seat') + '. Steering, leaning, drifting and drift sparks are layers that play over every driving state, and the wheels turn with the distance the kart rolls. ' +
+  'The `boost` event slides the exhaust unit out of the tail. `nitro` opens the nitro pods inside it as a second stage. [Driving the karts](../README.md#driving-the-karts) lists every layer.'
+ ] : []
  const usage = mob
   ? `Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This ${role.toLowerCase()} rig has ${bones.length} bones and ${cubes} cubes. The entity has ${health} health. It plays \`${gesture(id)}\` every twelve seconds at rest.`
   : `Enable both packs and run \`/give @s modelling:${id}\`. The model has ${cubes} ${cubes === 1 ? 'cube' : 'cubes'}. The block ${light ? 'emits light level ' + light : 'emits no light'} and has ${solid ? 'a solid collision box' : 'no collision'}.`
@@ -81,6 +106,7 @@ for (const p of products) {
   image('3d'),
   `[Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [Moonglaze Court](../)`,
   usage,
+  ...driving,
   ...commands.length ? [
    '## Commanded clips',
    'These clips run from entity events and deal no damage.',

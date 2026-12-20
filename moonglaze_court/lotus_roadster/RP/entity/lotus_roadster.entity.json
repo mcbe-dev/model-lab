@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lotus_roadster",
+      "geometry": {
+        "default": "geometry.modelling.lotus_roadster"
+      },
+      "textures": {
+        "default": "textures/entity/lotus_roadster",
+        "dim1": "textures/entity/lotus_roadster_dim1",
+        "dim2": "textures/entity/lotus_roadster_dim2",
+        "dim3": "textures/entity/lotus_roadster_dim3",
+        "dim4": "textures/entity/lotus_roadster_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lotus_roadster.idle",
+        "drive": "animation.modelling.lotus_roadster.drive",
+        "reverse": "animation.modelling.lotus_roadster.reverse",
+        "airborne": "animation.modelling.lotus_roadster.airborne",
+        "land": "animation.modelling.lotus_roadster.land",
+        "wheels": "animation.modelling.lotus_roadster.wheels",
+        "steer": "animation.modelling.lotus_roadster.steer",
+        "lean": "animation.modelling.lotus_roadster.lean",
+        "drift_left": "animation.modelling.lotus_roadster.drift_left",
+        "drift_right": "animation.modelling.lotus_roadster.drift_right",
+        "sparks": "animation.modelling.lotus_roadster.sparks",
+        "boost": "animation.modelling.lotus_roadster.boost",
+        "nitro": "animation.modelling.lotus_roadster.nitro",
+        "spin": "animation.modelling.lotus_roadster.spin",
+        "launch": "animation.modelling.lotus_roadster.launch",
+        "slip": "animation.modelling.lotus_roadster.slip",
+        "bump": "animation.modelling.lotus_roadster.bump",
+        "respawn": "animation.modelling.lotus_roadster.respawn",
+        "rev": "animation.modelling.lotus_roadster.rev",
+        "finish": "animation.modelling.lotus_roadster.finish",
+        "item": "animation.modelling.lotus_roadster.item",
+        "showoff": "animation.modelling.lotus_roadster.showoff",
+        "hit": "animation.modelling.lotus_roadster.hit",
+        "death": "animation.modelling.lotus_roadster.death",
+        "state": "controller.animation.modelling.lotus_roadster"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;",
+          "v.kart_dt = math.clamp(q.delta_time, 0, 0.1);",
+          "v.kart_dir = -math.sin(q.body_y_rotation) * q.movement_direction(0) + math.cos(q.body_y_rotation) * q.movement_direction(2);",
+          "v.kart_speed = q.ground_speed * (v.kart_dir < -0.3 ? -1 : 1);",
+          "v.kart_roll = v.kart_roll + v.kart_speed * v.kart_dt / 1.5708; v.kart_roll = v.kart_roll - math.floor(v.kart_roll);",
+          "v.kart_step = math.mod(q.body_y_rotation - (v.kart_yaw ?? q.body_y_rotation) + 540, 360) - 180; v.kart_yaw = q.body_y_rotation;",
+          "v.kart_turn = (q.ground_speed > 0.3) ? v.kart_step / math.max(v.kart_dt, 0.01) : 0;",
+          "v.kart_locked = (!q.is_alive || q.property('modelling:dying')) || q.property('modelling:action') == 3 || q.property('modelling:action') == 4 || q.property('modelling:action') == 5 || q.property('modelling:action') == 6 || q.property('modelling:action') == 7;",
+          "v.kart_steer = math.lerp(v.kart_steer, v.kart_locked ? 0 : math.clamp(v.kart_turn / 90, -1, 1), math.min(1, v.kart_dt * 8));",
+          "v.kart_lean = math.lerp(v.kart_lean, v.kart_locked ? 0 : math.clamp((q.ground_speed - (v.kart_last ?? 0)) / math.max(v.kart_dt, 0.01) / 8, -1, 1), math.min(1, v.kart_dt * 4)); v.kart_last = q.ground_speed;",
+          "v.kart_air = q.is_on_ground ? 0 : v.kart_air + v.kart_dt;",
+          "v.drifting = !v.kart_locked && q.ground_speed > 3.5 && math.abs(v.kart_turn) > (v.drifting ? 30 : 75);",
+          "v.drift_dir = v.drifting ? (v.drift_dir != 0 ? v.drift_dir : (v.kart_turn > 0 ? 1 : -1)) : 0;",
+          "v.drift_left = math.lerp(v.drift_left, v.drift_dir < 0 ? 1 : 0, math.min(1, v.kart_dt * 5)); v.drift_right = math.lerp(v.drift_right, v.drift_dir > 0 ? 1 : 0, math.min(1, v.kart_dt * 5));",
+          "v.drift_time = v.drifting ? v.drift_time + v.kart_dt : (v.drift_left + v.drift_right > 0.05 ? v.drift_time : 0);"
+        ],
+        "animate": [
+          "state",
+          "wheels",
+          "steer",
+          "lean",
+          {
+            "drift_left": "v.drift_left"
+          },
+          {
+            "drift_right": "v.drift_right"
+          },
+          {
+            "sparks": "v.drift_left + v.drift_right"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lotus_roadster"
+      ],
+      "spawn_egg": {
+        "base_color": "#2a3a9c",
+        "overlay_color": "#fffaf0"
+      }
+    }
+  }
+}

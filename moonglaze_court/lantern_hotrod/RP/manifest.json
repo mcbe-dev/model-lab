@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Hotrod RP",
+    "description": "Moonglaze Court • Lantern Hotrod",
+    "uuid": "b1c61e7a-c7f5-4d38-88ec-00224fe65c05",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e34ff352-8a94-4d0a-8486-c3f18e08221e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

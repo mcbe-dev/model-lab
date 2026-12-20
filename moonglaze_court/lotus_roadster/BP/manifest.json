@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lotus Roadster BP",
+    "description": "Moonglaze Court • Lotus Roadster",
+    "uuid": "be8bd191-1ab0-4b8d-8b15-538770d3006c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2822cb41-26aa-4790-8416-167f07bb35a1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4226a19a-b916-4552-8b5f-f510dff2a6ec",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

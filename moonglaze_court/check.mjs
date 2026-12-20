@@ -9,6 +9,8 @@ import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
 import {items, icon} from './items.mjs'
+import {layers, actions, layerCombos, compose} from './kart-motion.mjs'
+import {transforms, cubeSpace} from './rig.mjs'
 
 process.chdir(import.meta.dirname)
 const json = bytes => JSON.parse(Buffer.from(bytes))
@@ -77,6 +79,13 @@ function checkStates(id, client, server, controller, clips) {
   }
   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
  }
+ // Kart layers play from the client script on top of the state controller.
+ for (const entry of client.scripts.animate) {
+  const key = typeof entry === 'string' ? entry : Object.keys(entry)[0]
+  if (key === 'state') continue
+  assert(clips[client.animations[key]], key)
+  played.add(key)
+ }
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
  for (const event of Object.values(events)) {
@@ -127,6 +136,72 @@ function checkMotion({id, bones}, clips, view) {
  }
 }
 
+// Kart checks: layer combinations keep parts apart and inside the bounds, hidden devices stay
+// hidden at rest, and the driver's seat and leg room stay empty.
+const hiddenBones = /^(booster|flame_|pod_|jet_|launcher|mast|pennant|smoke_|spark_)/
+function worldBox(space, bone, cube) {
+ const local = cubeSpace(cube)
+ const corners = [-1, 1].flatMap(x => [-1, 1].flatMap(y => [-1, 1].map(z => space[bone](local([x, y, z])))))
+ return bounds(corners)
+}
+const insideBox = (a, b, margin = 0) => a.low.every((v, i) => v >= b.low[i] - margin) && a.high.every((v, i) => v <= b.high[i] + margin)
+// Samples a cube on a 5 × 5 × 5 grid, so a turned column only counts where it really passes.
+function intrudes(space, bone, cube, room) {
+ const local = cubeSpace(cube), steps = [-1, -.5, 0, .5, 1]
+ return steps.some(x => steps.some(y => steps.some(z => {
+  const point = space[bone](local([x, y, z]))
+  return point.every((v, i) => v > room.low[i] + .05 && v < room.high[i] - .05)
+ })))
+}
+function checkKart(p, clips, view) {
+ const {id, bones, kart} = p
+ const byKey = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
+ for (const key of Object.keys(layers)) assert(byKey[key], id + ' layer ' + key)
+ for (const key of Object.keys(actions)) assert(byKey[key], id + ' action ' + key)
+ for (const [key, {time}] of Object.entries(layers)) if (time) assert.equal(byKey[key].anim_time_update, time, id + ' ' + key)
+ // Straight, coasting layers add nothing to the base pose.
+ for (const [key, t] of [['steer', 1], ['lean', 1]]) for (const pose of Object.values(poseAt(bones, byKey[key], t))) {
+  for (const v of [...pose.position, ...pose.rotation]) assert(Math.abs(v) < 1e-6, id + ' ' + key + ' is not neutral at ' + t)
+ }
+ // The wheels cycle ends on whole turns for every tyre.
+ for (const [bone, {rotation}] of Object.entries(byKey.wheels.bones)) {
+  const turns = rotation[byKey.wheels.animation_length.toFixed(2)][0] / 360
+  assert(Math.abs(turns - Math.round(turns)) < 1e-6 && rotation['0.00'][0] === 0, id + ' ' + bone + ' wheel cycle')
+ }
+ // Hidden devices sit inside a visible part in the idle pose.
+ const idle = poseAt(bones, byKey.idle, 0), space = transforms(bones, idle)
+ const hosts = bones.filter(b => !hiddenBones.test(b.name)).flatMap(b => b.cubes.filter(c => !c.rotation).map(c => worldBox(space, b.name, c)))
+ for (const bone of bones.filter(b => hiddenBones.test(b.name))) for (const cube of bone.cubes) {
+  const scale = idle[bone.name]?.scale ?? [1, 1, 1]
+  if (scale.some(v => v < .01)) continue
+  const box = worldBox(space, bone.name, cube)
+  assert(hosts.some(host => insideBox(box, host, -.1)), id + ' ' + bone.name + ' shows at rest')
+ }
+ // Seat: torso room above the cushion, leg room ahead of it (a motorcycle rider straddles the tank).
+ const [x, y, z] = kart.seat
+ const rooms = [{low: [x - 3.5, y + .5, z - 2], high: [x + 3.5, y + 12, z + 1.5]}]
+ if (!kart.bike) rooms.push({low: [x - 3.5, y + .5, z - 11], high: [x + 3.5, y + 4, z - 1]})
+ const rest = transforms(bones)
+ for (const bone of bones) for (const cube of bone.cubes) for (const room of rooms) {
+  assert(!intrudes(rest, bone.name, cube, room), id + ' ' + bone.name + ' blocks the driver')
+ }
+ const seatBelow = bones.flatMap(b => b.cubes.map(c => worldBox(rest, b.name, c))).some(b => Math.abs(b.high[1] - y) < .6 && b.low[0] < x && b.high[0] > x && b.low[2] < z && b.high[2] > z)
+ assert(seatBelow, id + ' has no cushion under the seat')
+ // Layer combinations stay clear, above the floor and inside the visible bounds.
+ const combos = layerCombos(byKey)
+ const poses = combos.map(list => compose(list.map(([key, t]) => poseAt(bones, byKey[key], t))))
+ for (const [pair, {growth, frame}] of Object.entries(clashes(bones, poses))) {
+  assert(growth < 2.4, id + ' layers ' + combos[frame].map(c => c.join('@')).join(' + ') + ': ' + pair + ' overlap by ' + growth.toFixed(1))
+ }
+ const reach = view.visible_bounds_width * 8
+ const floor = (view.visible_bounds_offset[1] - view.visible_bounds_height / 2) * 16
+ for (const [i, pose] of poses.entries()) {
+  const {low, high} = bounds(vertices(bones, pose))
+  assert(low[1] > -1.5, id + ' layers enter the ground: ' + combos[i].map(c => c.join('@')).join(' + '))
+  assert(low[1] >= floor && high[1] <= floor + view.visible_bounds_height * 16 && [0, 2].every(a => -low[a] <= reach && high[a] <= reach), id + ' layers leave the visible bounds')
+ }
+}
+
 const combined = openPack('moonglaze_court.mcaddon')
 for (const {id, mob} of products) {
  const zip = openPack(id + '/' + id + '.mcaddon')
@@ -168,6 +243,8 @@ for (const {id, mob} of products) {
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
   checkStates(id, client, server, controllers[client.animations.state], clips)
   checkMotion({id, bones}, clips, description)
+  const product = products.find(entry => entry.id === id)
+  if (product.kart) checkKart({...product, bones: bones.map(b => ({cubes: [], ...b}))}, clips, description)
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

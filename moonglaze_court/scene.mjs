@@ -55,7 +55,9 @@ export function renderScene(models) {
   ['qilin_foal', 98, 0, 86, .6, 1.4, 14, 6], ['cobalt_magpie', -92, 0, 58, -.3, .5, 6, 4],
   ['lotus_swan', 6, -3, -36, .9, 1.6, 12, 7],
   ['paddle_sampan', -56, 0, -140, 1.2, .4, 16, 8], ['teapot_buggy', -23, 0, -78, .7, .6, 11, 8],
-  ['bell_hopper', -150, 0, -38, -.4, .9, 8, 7], ['pagoda_strider', 68, 0, -94, .3, 1.1, 8, 6]
+  ['bell_hopper', -150, 0, -38, -.4, .9, 8, 7], ['pagoda_strider', 68, 0, -94, .3, 1.1, 8, 6],
+  ['lotus_roadster', -118, 0, -168, -.9, .4, 14, 10], ['teacup_racer', -44, 0, -172, -.5, .9, 12, 10],
+  ['lantern_hotrod', 40, 0, -172, .5, .6, 14, 10], ['crescent_cycle', 116, 0, -166, .9, 1.2, 10, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) shade(x, z, rx, rz)
  for (const s of sides) {

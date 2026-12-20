@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Teacup Racer BP",
+    "description": "Moonglaze Court • Teacup Racer",
+    "uuid": "92ec744f-5f67-4eb7-84a4-e79c46e2fb8c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5bfd214c-0b77-4e4b-8aeb-7dcb912055ab",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "16227c6e-67b4-47d3-83aa-50ff672dd9c9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

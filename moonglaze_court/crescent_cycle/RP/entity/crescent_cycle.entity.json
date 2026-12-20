@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:crescent_cycle",
+      "geometry": {
+        "default": "geometry.modelling.crescent_cycle"
+      },
+      "textures": {
+        "default": "textures/entity/crescent_cycle",
+        "dim1": "textures/entity/crescent_cycle_dim1",
+        "dim2": "textures/entity/crescent_cycle_dim2",
+        "dim3": "textures/entity/crescent_cycle_dim3",
+        "dim4": "textures/entity/crescent_cycle_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.crescent_cycle.idle",
+        "drive": "animation.modelling.crescent_cycle.drive",
+        "reverse": "animation.modelling.crescent_cycle.reverse",
+        "airborne": "animation.modelling.crescent_cycle.airborne",
+        "land": "animation.modelling.crescent_cycle.land",
+        "wheels": "animation.modelling.crescent_cycle.wheels",
+        "steer": "animation.modelling.crescent_cycle.steer",
+        "lean": "animation.modelling.crescent_cycle.lean",
+        "drift_left": "animation.modelling.crescent_cycle.drift_left",
+        "drift_right": "animation.modelling.crescent_cycle.drift_right",
+        "sparks": "animation.modelling.crescent_cycle.sparks",
+        "boost": "animation.modelling.crescent_cycle.boost",
+        "nitro": "animation.modelling.crescent_cycle.nitro",
+        "spin": "animation.modelling.crescent_cycle.spin",
+        "launch": "animation.modelling.crescent_cycle.launch",
+        "slip": "animation.modelling.crescent_cycle.slip",
+        "bump": "animation.modelling.crescent_cycle.bump",
+        "respawn": "animation.modelling.crescent_cycle.respawn",
+        "rev": "animation.modelling.crescent_cycle.rev",
+        "finish": "animation.modelling.crescent_cycle.finish",
+        "item": "animation.modelling.crescent_cycle.item",
+        "showoff": "animation.modelling.crescent_cycle.showoff",
+        "hit": "animation.modelling.crescent_cycle.hit",
+        "death": "animation.modelling.crescent_cycle.death",
+        "state": "controller.animation.modelling.crescent_cycle"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;",
+          "v.kart_dt = math.clamp(q.delta_time, 0, 0.1);",
+          "v.kart_dir = -math.sin(q.body_y_rotation) * q.movement_direction(0) + math.cos(q.body_y_rotation) * q.movement_direction(2);",
+          "v.kart_speed = q.ground_speed * (v.kart_dir < -0.3 ? -1 : 1);",
+          "v.kart_roll = v.kart_roll + v.kart_speed * v.kart_dt / 1.9635; v.kart_roll = v.kart_roll - math.floor(v.kart_roll);",
+          "v.kart_step = math.mod(q.body_y_rotation - (v.kart_yaw ?? q.body_y_rotation) + 540, 360) - 180; v.kart_yaw = q.body_y_rotation;",
+          "v.kart_turn = (q.ground_speed > 0.3) ? v.kart_step / math.max(v.kart_dt, 0.01) : 0;",
+          "v.kart_locked = (!q.is_alive || q.property('modelling:dying')) || q.property('modelling:action') == 3 || q.property('modelling:action') == 4 || q.property('modelling:action') == 5 || q.property('modelling:action') == 6 || q.property('modelling:action') == 7;",
+          "v.kart_steer = math.lerp(v.kart_steer, v.kart_locked ? 0 : math.clamp(v.kart_turn / 90, -1, 1), math.min(1, v.kart_dt * 8));",
+          "v.kart_lean = math.lerp(v.kart_lean, v.kart_locked ? 0 : math.clamp((q.ground_speed - (v.kart_last ?? 0)) / math.max(v.kart_dt, 0.01) / 8, -1, 1), math.min(1, v.kart_dt * 4)); v.kart_last = q.ground_speed;",
+          "v.kart_air = q.is_on_ground ? 0 : v.kart_air + v.kart_dt;",
+          "v.drifting = !v.kart_locked && q.ground_speed > 3.5 && math.abs(v.kart_turn) > (v.drifting ? 30 : 75);",
+          "v.drift_dir = v.drifting ? (v.drift_dir != 0 ? v.drift_dir : (v.kart_turn > 0 ? 1 : -1)) : 0;",
+          "v.drift_left = math.lerp(v.drift_left, v.drift_dir < 0 ? 1 : 0, math.min(1, v.kart_dt * 5)); v.drift_right = math.lerp(v.drift_right, v.drift_dir > 0 ? 1 : 0, math.min(1, v.kart_dt * 5));",
+          "v.drift_time = v.drifting ? v.drift_time + v.kart_dt : (v.drift_left + v.drift_right > 0.05 ? v.drift_time : 0);"
+        ],
+        "animate": [
+          "state",
+          "wheels",
+          "steer",
+          "lean",
+          {
+            "drift_left": "v.drift_left"
+          },
+          {
+            "drift_right": "v.drift_right"
+          },
+          {
+            "sparks": "v.drift_left + v.drift_right"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.crescent_cycle"
+      ],
+      "spawn_egg": {
+        "base_color": "#f3e7da",
+        "overlay_color": "#3649b6"
+      }
+    }
+  }
+}

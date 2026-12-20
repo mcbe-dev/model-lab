@@ -500,3 +500,21 @@ export function emissive(image, fade = 0) {
 }
 export const dimSteps = 4, dimInterval = .2
 export const dimStep = time => Math.min(dimSteps, Math.floor(time / dimInterval + 1e-6))
+
+// Kart racers: inked tyres with a cobalt tread and moonfire jets that burn from a white core.
+Object.assign(styles, {
+ tyre(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return ramps.maw[(x + 2 * y) % 5 ? 1 : 2]
+  const along = W >= H ? x : y
+  if (along % 3 === 1) return ramps.cobalt[y === 0 || x === 0 ? 2 : 1]
+  return ramps.maw[cluster(x, y, W, H, side) > .7 ? 2 : 0]
+ },
+ jet(f) {
+  const {x, y, W, H, side} = f
+  const core = Math.abs(x + .5 - W / 2) / Math.max(1, W / 2)
+  const n = cluster(x, y, W, H, side + 7)
+  if (side > 3) return ramps.glow[clamp(5 - core * 3 - n, 5)]
+  return ramps.glow[clamp(5.4 - core * 2.6 - y * 2.4 / Math.max(1, H) - (n > .7 ? 1 : 0), 5)]
+ }
+})

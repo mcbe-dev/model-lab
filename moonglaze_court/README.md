@@ -1,6 +1,6 @@
 # Moonglaze Court
 
-![Thirty-six porcelain creatures and machines on a marble terrace beneath the moon](previews/moonglaze_court.png)
+![Forty porcelain creatures, machines and racing karts on a marble terrace beneath the moon](previews/moonglaze_court.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -40,6 +40,10 @@
 | [Teapot Buggy](teapot_buggy/) | ![Teapot Buggy](teapot_buggy/previews/teapot_buggy-3d.png) | ![Teapot Buggy full animation](teapot_buggy/previews/teapot_buggy-all.gif) |
 | [Bell Hopper](bell_hopper/) | ![Bell Hopper](bell_hopper/previews/bell_hopper-3d.png) | ![Bell Hopper full animation](bell_hopper/previews/bell_hopper-all.gif) |
 | [Pagoda Strider](pagoda_strider/) | ![Pagoda Strider](pagoda_strider/previews/pagoda_strider-3d.png) | ![Pagoda Strider full animation](pagoda_strider/previews/pagoda_strider-all.gif) |
+| [Lotus Roadster](lotus_roadster/) | ![Lotus Roadster](lotus_roadster/previews/lotus_roadster-3d.png) | ![Lotus Roadster full animation](lotus_roadster/previews/lotus_roadster-all.gif) |
+| [Teacup Racer](teacup_racer/) | ![Teacup Racer](teacup_racer/previews/teacup_racer-3d.png) | ![Teacup Racer full animation](teacup_racer/previews/teacup_racer-all.gif) |
+| [Lantern Hotrod](lantern_hotrod/) | ![Lantern Hotrod](lantern_hotrod/previews/lantern_hotrod-3d.png) | ![Lantern Hotrod full animation](lantern_hotrod/previews/lantern_hotrod-all.gif) |
+| [Crescent Cycle](crescent_cycle/) | ![Crescent Cycle](crescent_cycle/previews/crescent_cycle-3d.png) | ![Crescent Cycle full animation](crescent_cycle/previews/crescent_cycle-all.gif) |
 | [Lotus Lantern](lotus_lantern/) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) | ![Lotus Lantern](lotus_lantern/previews/lotus_lantern-3d.png) |
 | [Moon Lotus](moon_lotus/) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) | ![Moon Lotus](moon_lotus/previews/moon_lotus-3d.png) |
 | [Lotus Frieze](lotus_frieze/) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) | ![Lotus Frieze](lotus_frieze/previews/lotus_frieze-3d.png) |
@@ -57,7 +61,7 @@
 | [Moon Tea](moon_tea/) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) | ![Moon Tea](moon_tea/previews/moon_tea-3d.png) |
 | [Glaze Brush](glaze_brush/) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) | ![Glaze Brush](glaze_brush/previews/glaze_brush-3d.png) |
 
-[Download all fifty-two members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-six members](moonglaze_court.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The court is a water garden built from white marble and cobalt glaze. On the night the moon fell into the pool, its columns broke and every lotus began to glow. A crocodile now carries the temple on its back. A crane keeps the hours, a koi writes the names of visitors in ribbon, and a dragonfly checks the lanterns.
 
@@ -68,6 +72,8 @@ Ten newer residents arrived with the night tide. A Pekingese and a cobalt-tongue
 The latest ten came with the lantern keepers. A topknotted Shih Tzu sweeps the terrace in its coat, a saluki races the moon along the rim and a pug snores under a porcelain wind chime. A pangolin wears fallen roof tiles for scales, a qilin foal walks the lotus without crushing it and a shrine cat waves visitors in. A cobalt magpie guards its hoard of shards, a swan carries a bloom between its wings, a panda cub chews stolen lotus stems and a fruit bat carries lantern light on its belly.
 
 Then the court's porcelain began to run by itself. A censer flies the terrace on a striped rotor and drips moonlight, and a moon lamp drifts along the colonnade inside two gilt rings. A pleasure boat rides a cushion of mist behind its paddle wheel, and a cobalt teapot rolls from table to table on four wheels, whistling steam when the tea is ready. A temple bell hops the gallery on the spring that replaced its clapper, and a pagoda lantern strides the court on two porcelain legs with a pinwheel spinning on its roof. Each one wears gilt over cobalt enamel and looks out through a single moonlit window.
+
+When the moon festival came, the court built itself racers. Lotus Roadster is an open-wheel kart with the lotus glazed on its nose, Teacup Racer seats its driver inside a cup on a gilt saucer, Lantern Hotrod lights the track with two lanterns under a pagoda-roof wing, and Crescent Cycle is a motorcycle that leans on a gilt kickstand until its rider pulls away. They are machines, not creatures: each one has an open seat, and each one hides a booster in its tail.
 
 ## Playing in Bedrock
 
@@ -110,6 +116,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:teapot_buggy ~ ~ ~
 /summon modelling:bell_hopper ~ ~ ~
 /summon modelling:pagoda_strider ~ ~ ~
+/summon modelling:lotus_roadster ~ ~ ~
+/summon modelling:teacup_racer ~ ~ ~
+/summon modelling:lantern_hotrod ~ ~ ~
+/summon modelling:crescent_cycle ~ ~ ~
 /give @s modelling:lotus_lantern
 /give @s modelling:moon_lotus
 /give @s modelling:lotus_frieze
@@ -128,7 +138,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:glaze_brush
 ```
 
-All thirty-six creatures are passive. The floating creatures and flying machines move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
+All thirty-six creatures are passive, and the four karts are rideable vehicles. The floating creatures and flying machines move with ground navigation. Each one performs its signature gesture every twelve seconds while it rests. The attack clips of Ziggurat Maw, Lotus Oracle and Gate Lion are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:ziggurat_maw,c=1] modelling:bite
@@ -139,6 +149,33 @@ All thirty-six creatures are passive. The floating creatures and flying machines
 ```
 
 Every creature accepts the `modelling:death` event, which plays the full death clip and then removes the entity. A natural kill takes the same path: a damage sensor catches the fatal hit, cancels it and fires the event, so the vanilla sideways topple and red flash never happen. The creature stops moving and ignores further damage while the full death clip plays to its last frame.
+
+## Driving the karts
+
+Use a kart to take its seat. It drives with the ground vehicle controls and has no AI of its own. The driving motion is layered: the state controller blends between idle, drive, reverse, airborne and landing, and five layers always play on top of it.
+
+| Layer | Driven by | What moves |
+| --- | --- | --- |
+| `wheels` | distance rolled | Every tyre turns with the ground speed, backward in reverse, and each cycle ends on whole turns |
+| `steer` | yaw rate | Front wheels and the steering wheel turn; cars roll out of the corner and the cycle leans into it |
+| `lean` | change in speed | The sprung body squats under throttle and dips under braking |
+| `drift_left`, `drift_right` | a hard turn at speed | The tail slides out, the front counter-steers and the rear tyres smoke |
+| `sparks` | time in the drift | Blue sparks after 0.6 seconds, bright sparks after 1.6 seconds |
+
+Steering and drifting fade in and out over a fraction of a second, and they fade out while a spin, launch, slip, bump or respawn takes the wheel. The race actions run from entity events. `boost` slides the hidden exhaust unit out of the tail and fires a short moonfire flame. `nitro` starts the same way, then opens the two nitro pods inside the unit for a longer, larger flame, and folds them away before the unit retracts. Boost and nitro raise the driving speed while they run.
+
+```text
+/event entity @e[family=kart,c=1] modelling:boost
+/event entity @e[family=kart,c=1] modelling:nitro
+/event entity @e[family=kart,c=1] modelling:spin
+/event entity @e[family=kart,c=1] modelling:launch
+/event entity @e[family=kart,c=1] modelling:slip
+/event entity @e[family=kart,c=1] modelling:bump
+/event entity @e[family=kart,c=1] modelling:respawn
+/event entity @e[family=kart,c=1] modelling:rev
+/event entity @e[family=kart,c=1] modelling:finish
+/event entity @e[family=kart,c=1] modelling:item
+```
 
 ## Building with the blocks
 

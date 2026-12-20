@@ -1,0 +1,93 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:teacup_racer",
+      "geometry": {
+        "default": "geometry.modelling.teacup_racer"
+      },
+      "textures": {
+        "default": "textures/entity/teacup_racer",
+        "dim1": "textures/entity/teacup_racer_dim1",
+        "dim2": "textures/entity/teacup_racer_dim2",
+        "dim3": "textures/entity/teacup_racer_dim3",
+        "dim4": "textures/entity/teacup_racer_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.teacup_racer.idle",
+        "drive": "animation.modelling.teacup_racer.drive",
+        "reverse": "animation.modelling.teacup_racer.reverse",
+        "airborne": "animation.modelling.teacup_racer.airborne",
+        "land": "animation.modelling.teacup_racer.land",
+        "wheels": "animation.modelling.teacup_racer.wheels",
+        "steer": "animation.modelling.teacup_racer.steer",
+        "lean": "animation.modelling.teacup_racer.lean",
+        "drift_left": "animation.modelling.teacup_racer.drift_left",
+        "drift_right": "animation.modelling.teacup_racer.drift_right",
+        "sparks": "animation.modelling.teacup_racer.sparks",
+        "boost": "animation.modelling.teacup_racer.boost",
+        "nitro": "animation.modelling.teacup_racer.nitro",
+        "spin": "animation.modelling.teacup_racer.spin",
+        "launch": "animation.modelling.teacup_racer.launch",
+        "slip": "animation.modelling.teacup_racer.slip",
+        "bump": "animation.modelling.teacup_racer.bump",
+        "respawn": "animation.modelling.teacup_racer.respawn",
+        "rev": "animation.modelling.teacup_racer.rev",
+        "finish": "animation.modelling.teacup_racer.finish",
+        "item": "animation.modelling.teacup_racer.item",
+        "showoff": "animation.modelling.teacup_racer.showoff",
+        "hit": "animation.modelling.teacup_racer.hit",
+        "death": "animation.modelling.teacup_racer.death",
+        "state": "controller.animation.modelling.teacup_racer"
+      },
+      "scripts": {
+        "initialize": [
+          "v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.court_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;",
+          "v.kart_dt = math.clamp(q.delta_time, 0, 0.1);",
+          "v.kart_dir = -math.sin(q.body_y_rotation) * q.movement_direction(0) + math.cos(q.body_y_rotation) * q.movement_direction(2);",
+          "v.kart_speed = q.ground_speed * (v.kart_dir < -0.3 ? -1 : 1);",
+          "v.kart_roll = v.kart_roll + v.kart_speed * v.kart_dt / 1.3744; v.kart_roll = v.kart_roll - math.floor(v.kart_roll);",
+          "v.kart_step = math.mod(q.body_y_rotation - (v.kart_yaw ?? q.body_y_rotation) + 540, 360) - 180; v.kart_yaw = q.body_y_rotation;",
+          "v.kart_turn = (q.ground_speed > 0.3) ? v.kart_step / math.max(v.kart_dt, 0.01) : 0;",
+          "v.kart_locked = (!q.is_alive || q.property('modelling:dying')) || q.property('modelling:action') == 3 || q.property('modelling:action') == 4 || q.property('modelling:action') == 5 || q.property('modelling:action') == 6 || q.property('modelling:action') == 7;",
+          "v.kart_steer = math.lerp(v.kart_steer, v.kart_locked ? 0 : math.clamp(v.kart_turn / 90, -1, 1), math.min(1, v.kart_dt * 8));",
+          "v.kart_lean = math.lerp(v.kart_lean, v.kart_locked ? 0 : math.clamp((q.ground_speed - (v.kart_last ?? 0)) / math.max(v.kart_dt, 0.01) / 8, -1, 1), math.min(1, v.kart_dt * 4)); v.kart_last = q.ground_speed;",
+          "v.kart_air = q.is_on_ground ? 0 : v.kart_air + v.kart_dt;",
+          "v.drifting = !v.kart_locked && q.ground_speed > 3.5 && math.abs(v.kart_turn) > (v.drifting ? 30 : 75);",
+          "v.drift_dir = v.drifting ? (v.drift_dir != 0 ? v.drift_dir : (v.kart_turn > 0 ? 1 : -1)) : 0;",
+          "v.drift_left = math.lerp(v.drift_left, v.drift_dir < 0 ? 1 : 0, math.min(1, v.kart_dt * 5)); v.drift_right = math.lerp(v.drift_right, v.drift_dir > 0 ? 1 : 0, math.min(1, v.kart_dt * 5));",
+          "v.drift_time = v.drifting ? v.drift_time + v.kart_dt : (v.drift_left + v.drift_right > 0.05 ? v.drift_time : 0);"
+        ],
+        "animate": [
+          "state",
+          "wheels",
+          "steer",
+          "lean",
+          {
+            "drift_left": "v.drift_left"
+          },
+          {
+            "drift_right": "v.drift_right"
+          },
+          {
+            "sparks": "v.drift_left + v.drift_right"
+          }
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.teacup_racer"
+      ],
+      "spawn_egg": {
+        "base_color": "#fffaf0",
+        "overlay_color": "#dcaa48"
+      }
+    }
+  }
+}

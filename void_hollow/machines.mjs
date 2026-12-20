@@ -342,12 +342,10 @@ export function addMachines(product,products){
    body(s*8.5,17,0,1,2,2,'bone')
   }
   const gyre=child('gyre','body',0,4,0)
-  // A solid stepped cone: each course is a full slab, so no face looks open from below.
+  // Two-pixel courses in alternating enamel and threaded basalt read as a solid cone.
   gyre(0,0,0,2,2,2,'crystal')
-  gyre(0,2,0,4,1,4,'rock')
-  gyre(0,3,0,6,1,6,'rock')
-  gyre(0,4,0,8,1,8,'enamel')
-  gyre(0,5,0,12,1,12,'rock')
+  gyre(0,2,0,6,2,6,'enamel')
+  gyre(0,4,0,10,2,10,'auger')
   gyre(0,6,0,14,2,14,'enamel')
   gyre(0,8,0,10,1,10,'plate')
   for(const s of sides)for(const t of sides)gyre(s*6.5,6.5,t*6.5,2,2,2,'ivory')

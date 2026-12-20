@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Screw Sub BP",
+    "description": "Brinebound • Screw Sub",
+    "uuid": "cab01b81-6b71-48cd-8508-af9219bda161",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9ce92025-cc3b-4c8c-8b2d-696cdfe643ab",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a8d6a7c5-7003-48e2-8598-f865d3083dac",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Paddle Tug BP",
+    "description": "Brinebound • Paddle Tug",
+    "uuid": "aff3e6eb-69d0-4002-8a09-214dad7f3104",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b14b2359-7c14-4a45-8d1e-446d3007ea4f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "016bb8cf-404d-418d-86de-e2e0aff4002b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

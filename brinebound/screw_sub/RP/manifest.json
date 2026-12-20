@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Screw Sub RP",
+    "description": "Brinebound • Screw Sub",
+    "uuid": "a8d6a7c5-7003-48e2-8598-f865d3083dac",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c6c498aa-c269-4c75-86ba-94717de6e21d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

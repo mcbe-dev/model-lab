@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bilge_rotor",
+      "geometry": {
+        "default": "geometry.modelling.bilge_rotor"
+      },
+      "textures": {
+        "default": "textures/entity/bilge_rotor"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bilge_rotor.idle",
+        "walk": "animation.modelling.bilge_rotor.walk",
+        "pump": "animation.modelling.bilge_rotor.pump",
+        "hit": "animation.modelling.bilge_rotor.hit",
+        "death": "animation.modelling.bilge_rotor.death",
+        "state": "controller.animation.modelling.bilge_rotor"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bilge_rotor"
+      ],
+      "spawn_egg": {
+        "base_color": "#31746b",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

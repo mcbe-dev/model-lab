@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Beacon Buoy BP",
+    "description": "Brinebound • Beacon Buoy",
+    "uuid": "14b2e7f2-c2ea-4984-8204-2f1fc6f5c6e6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d81686ff-097a-48b8-85ec-b4321ff299af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dae55f32-1a59-4225-8d9d-4f1991dbbab4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

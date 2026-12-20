@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:beacon_buoy",
+      "geometry": {
+        "default": "geometry.modelling.beacon_buoy"
+      },
+      "textures": {
+        "default": "textures/entity/beacon_buoy"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.beacon_buoy.idle",
+        "walk": "animation.modelling.beacon_buoy.walk",
+        "flash": "animation.modelling.beacon_buoy.flash",
+        "hit": "animation.modelling.beacon_buoy.hit",
+        "death": "animation.modelling.beacon_buoy.death",
+        "state": "controller.animation.modelling.beacon_buoy"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.beacon_buoy"
+      ],
+      "spawn_egg": {
+        "base_color": "#f95266",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

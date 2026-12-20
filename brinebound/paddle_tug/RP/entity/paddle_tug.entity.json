@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:paddle_tug",
+      "geometry": {
+        "default": "geometry.modelling.paddle_tug"
+      },
+      "textures": {
+        "default": "textures/entity/paddle_tug"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.paddle_tug.idle",
+        "walk": "animation.modelling.paddle_tug.walk",
+        "toot": "animation.modelling.paddle_tug.toot",
+        "hit": "animation.modelling.paddle_tug.hit",
+        "death": "animation.modelling.paddle_tug.death",
+        "state": "controller.animation.modelling.paddle_tug"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.paddle_tug"
+      ],
+      "spawn_egg": {
+        "base_color": "#d83356",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

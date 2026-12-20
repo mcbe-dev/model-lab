@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bell Strider BP",
+    "description": "Brinebound • Bell Strider",
+    "uuid": "a1df7bd6-6642-4848-8e4e-f17c704159f3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6969aba3-8aaf-4692-88c6-284a29c46fd6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8ec7b53f-697b-494b-85dc-f589c094ea82",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

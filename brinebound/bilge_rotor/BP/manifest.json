@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Bilge Rotor BP",
+    "description": "Brinebound • Bilge Rotor",
+    "uuid": "6d0d04b8-e6b3-4e9d-82e5-40ce803c0186",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "efe391bc-502d-4c20-8e0c-803c9e49f52e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "9cd7eb7c-a8e7-4800-87a8-7932d4787d55",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

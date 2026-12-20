@@ -17,7 +17,7 @@ ${collectionTable([...products,...blocks,...items])}
 
 [Download Brinebound](brinebound.mcaddon) · [All collections](../README.md)
 
-The collection holds thirty creatures, five building blocks and five modeled items.
+The collection holds thirty-six creatures, five building blocks and five modeled items.
 
 ## The last lock
 
@@ -27,7 +27,9 @@ A second crew keeps the dock running. A terrier in a sou'wester stands watch, a 
 
 A third crew works the quay itself. A chocolate retriever brings the tow line ashore, a corgi patrols the pier in a life ring and an old bulldog skippers the harbor tug in a captain's cap. A sea lion balances a marker buoy for the crowd, a grey tabby keeps the galley free of mice and a puffin deckhand runs errands with sprats in its beak. Down in the tide pools a riveted lobster inspects the welds, a mudskipper peers through bronze-rimmed eyes, a sea slug ripples its coral tufts and a snail carries a diving bell for a shell.
 
-The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
+The fourth crew is pure machinery, built in the mold of the Ember Rotor from [Cinder Foundry](../cinder_foundry/). A bilge pump flies itself on a striped rotor and works its handle to pump the puddles dry. A one-seat submarine cruises above the seabed and noses into a dive when its periscope spots something shiny. A tug rolls the quay on its own paddle wheels and toots from its funnel, a salvage winch trundles the wreck line and lowers its hook, a runaway channel buoy hops on a spring with its beacon spinning and an old diving bell strides about on two piston legs, venting bubbles from its crown. Each one keeps a single lit porthole for a face.
+
+The [scene](scene.mjs) uses the exported geometry, textures and animation poses of all thirty-six creatures. The two jellyfish share the Rose Medusa rig. The gate, seabed and underwater lighting are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
 
 ## Meet the crew
 
@@ -38,7 +40,7 @@ ${products.map(p=>summon(p.id)).join('\n')}
 /event entity @e[type=modelling:keel_turtle,c=1] modelling:death
 \`\`\`
 
-These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple and hide animations are visual only.
+These are passive showcase entities. They breathe in water and air and use ground navigation. The floating rigs bob above the floor. Place them on a broad seabed with room for the arms. Each controller starts in idle. Movement plays the travel loop. At rest each creature has a chance to show its signature motion during the last 1.3 seconds of each eight-second cycle. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly and then despawns. The \`modelling:death\` event starts the same sequence on demand. The floaters sink to the seabed, the mine retracts its plungers and drops, the diver topples backwards, the otter tips onto its back, the clam rolls out its pearl, the sea lion rolls its buoy away, the corgi and the mudskipper roll onto their sides, the bell snail tips its bell over, the machines wind down their rotors, screws and beacons and topple onto their sides and the others lie down or slump where they stand. The bite, lunge, bell, mine, treasure, shake, call, hide, swing, compass, puff, sextant, bellow, pearl, sniff, tug, wiggle, salute, balance, snip, flap, stretch, hop, ripple, hide, pump, dive, toot, haul, flash and vent animations are visual only.
 
 ## Building the port
 
@@ -84,7 +86,7 @@ ${summon(id)}
 /event entity @e[type=modelling:${id},c=1] modelling:death
 \`\`\`
 
-Give this passive rig room on the seabed. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. The \`${action}\` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.${p.wheel?' The carriage rolls level on four separate wheels. Each wheel makes two full turns per one-second travel loop, about 2.7 blocks of rolling, while only the moray sways gently in the muzzle.':''} ${deaths[id][1]} A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The \`modelling:death\` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. The \`${action}\` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction.${p.note?' '+p.note:p.wheel?' The carriage rolls level on four separate wheels. Each wheel makes two full turns per one-second travel loop, about 2.7 blocks of rolling, while only the moray sways gently in the muzzle.':''} ${deaths[id][1]} A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The \`modelling:death\` event starts the same sequence on demand.
 
 ${gallery(id)}
 

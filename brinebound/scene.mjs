@@ -123,6 +123,13 @@ export function renderScene(camera,products){
  put('galley_cat',46,0,-88,-.45,.75,'stretch',.55)
  put('deckhand_puffin',64,0,-84,-.6,.78,'flap',.5)
  put('bell_snail',82,0,-80,-.7,.72,'idle',.4)
+ // The machines work the flanks and the open water above the gate.
+ put('bilge_rotor',-28,50,16,.4,.7,'idle',.3)
+ put('screw_sub',40,52,18,-.9,.72,'walk',.4)
+ put('beacon_buoy',-88,0,-10,.5,.66,'flash',.6)
+ put('paddle_tug',-80,0,-38,.75,.62,'walk',.3)
+ put('bell_strider',86,0,-4,-.6,.66,'vent',.5)
+ put('winch_crawler',82,0,-30,-.8,.6,'haul',.5)
  if(seen.size!==crew.size)throw Error('Incomplete Brinebound scene')
  // Bloom only the lemon lights actually visible after depth testing.
  const glow=new Float32Array(w*h)

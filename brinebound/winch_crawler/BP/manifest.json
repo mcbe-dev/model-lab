@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Winch Crawler BP",
+    "description": "Brinebound • Winch Crawler",
+    "uuid": "bea613df-15fc-410f-801a-a985cc74425f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "309743eb-90a7-41d6-8e98-9a9a16bed5a3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "15a0d796-5360-49a8-88d3-357525debf98",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

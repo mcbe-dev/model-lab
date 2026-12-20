@@ -38,6 +38,11 @@ export function paint(p){
     const wave=Math.sin(X*.89+Math.floor(Y/2)*1.2)+Math.cos(Y*1.7+Math.floor(X/3))
     let mat=paint,tone=2+top+(wave>.78?1:wave<-.98?-1:0)
     if(paint==='reef'&&wave< -1.36)mat='bronze'
+    if(paint==='blade'){
+     // Machine blades carry two dark bands on ivory, after the Ember Rotor in Cinder Foundry.
+     const length=Math.max(W,H),along=W>H?x:y
+     mat=length>=5&&Math.floor(Math.abs(along-(length-1)/2))%4===1?'dark':'pearl'
+    }
     if(paint==='oak'&&x%4===0)tone--
     if(!y&&H>1)tone+=mat==='bronze'?2:1
     if(y===H-1&&H>2)tone--

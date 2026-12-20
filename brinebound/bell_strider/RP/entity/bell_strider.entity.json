@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:bell_strider",
+      "geometry": {
+        "default": "geometry.modelling.bell_strider"
+      },
+      "textures": {
+        "default": "textures/entity/bell_strider"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.bell_strider.idle",
+        "walk": "animation.modelling.bell_strider.walk",
+        "vent": "animation.modelling.bell_strider.vent",
+        "hit": "animation.modelling.bell_strider.hit",
+        "death": "animation.modelling.bell_strider.death",
+        "state": "controller.animation.modelling.bell_strider"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.bell_strider"
+      ],
+      "spawn_egg": {
+        "base_color": "#205052",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

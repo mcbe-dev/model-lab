@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:winch_crawler",
+      "geometry": {
+        "default": "geometry.modelling.winch_crawler"
+      },
+      "textures": {
+        "default": "textures/entity/winch_crawler"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.winch_crawler.idle",
+        "walk": "animation.modelling.winch_crawler.walk",
+        "haul": "animation.modelling.winch_crawler.haul",
+        "hit": "animation.modelling.winch_crawler.hit",
+        "death": "animation.modelling.winch_crawler.death",
+        "state": "controller.animation.modelling.winch_crawler"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.winch_crawler"
+      ],
+      "spawn_egg": {
+        "base_color": "#b85a30",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

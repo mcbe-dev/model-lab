@@ -951,3 +951,204 @@ for(const s of sides){
 }
 joint('tail',[0,1.5,6],'body',[0,8,0],[0,0,0],.3)
 box('pearl',0,1.5,8.5,4,2,4)
+// The fourth crew is machinery in the mold of Cinder Foundry's Ember Rotor: a harbor appliance that runs
+// itself, one lit porthole for a face, verdigris plate with bronze trim and rose enamel, ivory blades with
+// dark bands and one part that spins. Spinning bones start with wheel_ so their loops may close whole
+// turns away. Bubble and smoke cubes ride their own bones and fade in and out by scale.
+function rotor(name,x,y,z,reach){
+ joint(name,[x,y,z],'body')
+ box('dark',x,y,z,5,2,5)
+ box('rose',x,y+1.5,z,3,1,3)
+ for(const s of sides){
+  box('rose',x+s*5,y,z,5,1,3)
+  box('blade',x+s*(7.5+reach/2),y,z,reach,1,3)
+  box('rose',x,y,z+s*5,3,1,5)
+  box('blade',x,y,z+s*(7.5+reach/2),3,1,reach)
+ }
+}
+function plume(prefix,x,y,z,paint,sizes=[3,2,1]){
+ sizes.forEach((n,i)=>{
+  joint(prefix+i,[x,y,z],'body')
+  box(paint,x,y,z,n,n,n)
+ })
+}
+function rivets(y,z,dx,dy){
+ for(const s of sides)for(const t of sides)box('gold',s*dx,y+t*dy,z,1,1,1)
+}
+function wheels(r,x,zs,paint,rim){
+ for(const s of sides)for(const [i,z] of zs.entries()){
+  joint('wheel_'+tag(s)+(zs.length>1?i:''),[s*x,r,z],'body')
+  rim(s*x,r,z,s)
+ }
+ use('body')
+}
+start('bilge_rotor','pump','A bilge pump that grew a rotor and climbed out of the hold. It hovers along the quay, peers through its one porthole and works its side handle to pump the puddles dry.',46,20,1,1.7,'#31746b',.62,.26)
+box('reef',0,20,0,12,12,12)
+box('rose',0,24.5,0,13,3,13)
+box('bronze',0,15,0,13,2,13)
+box('dark',0,13,0,8,2,8)
+box('bronze',0,27,0,6,2,6)
+box('dark',0,29,0,3,2,3)
+port(0,19.5,-6.7,4)
+rivets(19.5,-6.4,5,4)
+box('rose',0,20,7,8,7,2)
+for(const y of [18,20,22])box('dark',0,y,8.2,6,1,1)
+box('bronze',8.5,19,1,4,9,4)
+box('reef',8.5,24.5,1,5,2,5)
+box('bronze',-7.5,17,-1,3,2,2)
+box('bronze',-9.5,15.5,-1,2,5,2)
+box('reef',-9.5,13.5,-1,3,1,3)
+joint('handle',[8.5,25,1],'body')
+box('dark',8.5,27.5,1,1,5,1)
+box('pearl',8.5,30.5,-1.5,1,1,6)
+rotor('wheel_rotor',0,31,0,10)
+plume('drip_',-9.25,11.75,-.75,'foam',[2,2,1])
+p.note='The rotor turns three times per idle loop and twice per one-second travel loop.'
+
+start('screw_sub','dive','A one-seat salvage submarine that learned to steer itself. It cruises a hand above the seabed with its screw turning and noses into a dive whenever the periscope spots something shiny.',44,16,1,1.3,'#509b7d',.78,.24)
+box('reef',0,16,0,10,10,18)
+box('reef',0,16,0,8,12,16)
+box('reef',0,16,0,12,8,16)
+box('reef',0,16,-10,8,8,2)
+box('rose',0,22.5,-1,4,1,12)
+for(const z of [-5,5]){
+ box('bronze',0,16,z,11,11,2)
+ box('bronze',0,16,z,13,9,2)
+ box('bronze',0,16,z,9,13,2)
+}
+port(0,16,-11.7,4)
+box('reef',0,24.5,1,6,5,7)
+box('bronze',0,27.5,1,7,1,8)
+box('reef',0,16,10,8,8,2)
+box('reef',0,16,12,6,6,2)
+box('dark',0,16,14,2,2,2)
+box('rose',0,16,10.5,15,1,3)
+box('rose',0,16,10.5,1,13,3)
+for(const s of sides)box('gold',s*6.5,16,-8,1,2,2)
+joint('periscope',[0,27,2],'body')
+box('bronze',0,30,2,2,6,2)
+box('bronze',0,33,1,2,2,4)
+box('light',0,33,-1.5,1,1,1)
+joint('wheel_screw',[0,16,15.5],'body')
+box('bronze',0,16,15.5,3,3,1)
+for(const s of sides){
+ box('blade',0,16+s*4,15.5,2,5,1)
+ box('blade',s*4,16,15.5,5,2,1)
+}
+plume('bubble_',.25,16.25,17.25,'foam')
+p.note='The screw turns three times per idle loop and four times per one-second travel loop.'
+
+start('paddle_tug','toot','A harbor tug that came ashore on its own paddle wheels. It rolls along the quay at a steady clip and gives a cheerful toot from its funnel whenever it passes another boat.',57,9,1.2,1.5,'#d83356',.7,.24,true)
+box('rose',0,8,0,10,5,20)
+box('rose',0,4.5,0,8,2,18)
+box('rose',0,8.5,-11.5,6,4,3)
+box('bronze',0,11,0,11,1,21)
+box('dark',0,6.5,-10.5,11,1,1)
+box('reef',0,15.5,-3,8,8,7)
+box('rose',0,20.5,-3,10,2,9)
+port(0,15.5,-7.2,3)
+box('bronze',0,15,6,4,7,4)
+box('rose',0,16,6,5,2,5)
+box('dark',0,19.5,6,3,2,3)
+for(const s of sides){
+ box('reef',s*7.5,14.5,0,3,2,12)
+ box('reef',s*7.5,16.5,0,3,2,7)
+ box('gold',s*9.25,14.5,0,1,1,1)
+}
+wheels(6.5,7.5,[0],'rose',(x,y,z,s)=>{
+ box('rose',x,y,z,2,13,5)
+ box('rose',x,y,z,2,5,13)
+ box('rose',x,y,z,2,9,9,0,45)
+ box('blade',x+s*1.25,y,z,1,11,2)
+ box('blade',x+s*1.25,y,z,1,2,11)
+ box('bronze',x+s*2,y,z,1,3,3)
+})
+plume('smoke_',.25,21.75,6.25,'foam')
+p.wheel=6.5
+p.note='The carriage rolls level on two paddle wheels. Each wheel makes one full turn per one-second travel loop, about 2.6 blocks of rolling.'
+
+start('winch_crawler','haul','A salvage winch on four wheels with a crane arm bolted to the cab. It trundles along the wreck line, lowers its hook over the side and reels up whatever it catches.',46,8,1.1,1.8,'#b85a30',.68,.24,true)
+box('rose',0,6,0,12,4,18)
+box('bronze',0,8.5,0,13,1,19)
+box('dark',0,3.5,0,10,1,14)
+box('reef',0,13.5,-4,10,9,8)
+box('bronze',0,18.5,-4,11,1,9)
+port(0,13.5,-8.7,3)
+for(const s of sides)box('bronze',s*5.5,12,5,1,6,6)
+box('dark',0,9.5,5,8,1,4)
+joint('wheel_drum',[0,12.5,5],'body')
+box('rose',0,12.5,5,9,5,5)
+box('blade',0,12.5,5,10,1,6)
+box('blade',0,12.5,5,10,6,1)
+joint('boom',[0,19,-2],'body')
+box('bronze',0,23,-2,2,8,2)
+box('bronze',0,27.5,-8,2,2,14)
+box('reef',0,27.5,-15,3,3,3)
+box('rose',0,25,-4,1,3,5,0,40)
+joint('cable',[0,26,-15],'boom')
+box('dark',0,23,-15,1,6,1)
+joint('hook',[0,20,-15],'boom')
+box('reef',0,19.5,-15,3,2,3)
+box('bronze',0,17,-15,1,3,1)
+box('bronze',.5,15.5,-15,2,1,1)
+box('bronze',1,16.5,-15,1,1,1)
+wheels(3.5,7,[-5,6],'dark',(x,y,z,s)=>{
+ box('dark',x,y,z,2,7,3)
+ box('dark',x,y,z,2,3,7)
+ box('dark',x,y,z,2,5,5)
+ box('blade',x+s*.6,y,z,1,5,1)
+ box('blade',x+s*.6,y,z,1,1,5)
+ box('bronze',x+s*1.2,y,z,1,2,2)
+})
+p.wheel=3.5
+p.note='The carriage rolls level on four separate wheels. Each wheel makes two full turns per one-second travel loop while the winch drum stays still.'
+
+start('beacon_buoy','flash','A channel buoy that slipped its mooring and took up hopping on a spring. It bounces along the harbor mouth, and its beacon spins up to flash a warning at anything that comes too close.',46,13,.8,1.8,'#f95266',.6,.24,true)
+box('reef',0,7.5,0,12,1,12)
+box('rose',0,10,0,10,4,10)
+box('rose',0,10,0,12,2,8)
+box('pearl',0,13.5,0,11,3,11)
+box('rose',0,17,0,10,4,10)
+box('rose',0,17,0,8,2,12)
+box('bronze',0,20,0,8,2,8)
+port(0,13.5,-6.4,3)
+for(const s of sides)for(const t of sides)box('bronze',s*3.5,24,t*3.5,1,6,1)
+box('reef',0,27.5,0,9,1,9)
+box('gold',0,29,0,2,2,2)
+box('light',0,23.5,0,3,4,3)
+joint('wheel_lamp',[0,23.5,0],'body')
+for(const s of sides)box('bronze',s*2.5,23.5,0,1,5,4)
+joint('foot',[0,6,0],'body')
+box('dark',0,7,0,2,7,2)
+box('bronze',0,6,0,5,1,5)
+box('dark',0,4.5,0,3,2,3)
+box('bronze',0,3,0,5,1,5)
+box('reef',0,1,0,8,2,8)
+p.note='The beacon shutter turns twice per idle loop. Each travel loop is one hop on the spring foot.'
+
+start('bell_strider','vent','An old diving bell that grew two piston legs and walked out of the sea. It strides the wreck on long brass shins and vents a rush of bubbles from its crown when it stops to look around.',58,26,1,2.5,'#205052',.6,.22,true)
+box('reef',0,28,0,12,10,12)
+box('reef',0,34,0,10,2,10)
+box('reef',0,36,0,6,2,6)
+box('bronze',0,38,0,3,2,3)
+box('bronze',0,22.5,0,14,2,14)
+box('dark',0,21,0,12,1,12)
+box('rose',0,32.5,0,13,2,13)
+port(0,26.5,-6.7,4)
+for(const s of sides){
+ box('bronze',s*6.5,27,0,1,5,5)
+ box('dark',s*7,27,0,1,3,3)
+}
+box('dark',0,34,7.5,2,2,5)
+box('dark',0,31,10,2,6,2)
+for(const s of sides){
+ joint('leg_'+tag(s),[s*4,22,0],'body')
+ box('bronze',s*4,18,0,4,8,4)
+ box('rose',s*4,13.5,0,5,2,5)
+ joint('shin_'+tag(s),[s*4,13,0],'leg_'+tag(s))
+ box('foam',s*4,8,0,2,10,2)
+ box('bronze',s*4,1.5,-1,5,3,7)
+ box('pearl',s*4,1,-5,5,2,1)
+}
+plume('bubble_',.25,39.75,.25,'foam')
+p.note='The legs carry the bell in a stiff two-beat stride.'

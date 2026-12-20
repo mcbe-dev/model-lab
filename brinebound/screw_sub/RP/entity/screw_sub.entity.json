@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:screw_sub",
+      "geometry": {
+        "default": "geometry.modelling.screw_sub"
+      },
+      "textures": {
+        "default": "textures/entity/screw_sub"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.screw_sub.idle",
+        "walk": "animation.modelling.screw_sub.walk",
+        "dive": "animation.modelling.screw_sub.dive",
+        "hit": "animation.modelling.screw_sub.hit",
+        "death": "animation.modelling.screw_sub.death",
+        "state": "controller.animation.modelling.screw_sub"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.screw_sub"
+      ],
+      "spawn_egg": {
+        "base_color": "#509b7d",
+        "overlay_color": "#eeff59"
+      }
+    }
+  }
+}

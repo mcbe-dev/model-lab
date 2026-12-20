@@ -1266,7 +1266,7 @@ function boosterRig({x=0,y,z,top,hw,len,nozzle=[0,0,3.5],core=2.6}){
  box('flare',x,y,z,4,4,5)
  box('light',x,y,z+.5,2,2,6)
  box('violet',x,y,z-.5,3,3,3)
- p.kart.booster={x,y,z,top,nozzle}
+ p.kart.booster={x,y,z,top,nozzle,core}
  use('chassis')
 }
 // The item launcher pops up through a lid in the nose and fires forward.

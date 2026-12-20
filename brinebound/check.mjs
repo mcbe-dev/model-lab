@@ -84,7 +84,7 @@ for(const {id} of products){
    }
   }
  }
- assert.equal(i,bb.elements.length)
+ assert.equal(i,bb.elements.filter(e=>e.type!=='locator').length)
  const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
  if(id==='coffer_crab'){
   const cargo=bb.elements.filter(e=>/^(gold|pink)_/.test(e.name))
@@ -120,7 +120,26 @@ for(const {id} of products){
     for(const t of [0,last])assert(v(name,bone,ch,t).every(x=>x===0),id+' '+name+' does not stow '+bone+' at '+t)
    assert(Math.abs(v(name,'hatch_l','rotation',.1)[2])>0&&v(name,'booster','position',.1)[1]===0,id+' hatch must lead the lift')
    assert(v(name,'booster','position',.45)[1]>0,id+' boost never deploys')
-   assert(v(name,'flame_0l','scale',.35)[0]===0&&v(name,'flame_0l','scale',.65)[0]>0,id+' main ignition timing')
+   const fx=clips[client.animations[name]].particle_effects, times=Object.keys(fx).map(Number)
+   assert.equal(Math.min(...times),.45,id+' ignition must follow deployment')
+   assert(Math.max(...times)<last-.25,id+' emission continues into stow')
+   const locators=new Set(geo.bones.flatMap(b=>Object.keys(b.locators??{})))
+   const locEditors=new Set(bb.elements.filter(e=>e.type==='locator').map(e=>e.name))
+   const editableFX=Object.values(bb.animations.find(a=>a.name===client.animations[name]).animators).find(a=>a.type==='effect')
+   const expected=Object.values(fx).flat()
+   assert.equal(editableFX.keyframes.length,expected.length)
+   for(const {effect,locator} of expected){
+    assert(locators.has(locator)&&locEditors.has(locator),id+' missing nozzle '+locator)
+    const alias=client.particle_effects[effect].split(':')[1],def=JSON.parse(Buffer.from(zip['RP/particles/'+alias+'.particle.json'])).particle_effect
+    const params=def.description.basic_render_parameters
+    assert.equal(params.material,'particles_blend')
+    const png=PNG.sync.read(Buffer.from(zip['RP/'+params.texture+'.png']))
+    const shades=new Set(Array.from({length:png.width*png.height},(_,i)=>png.data[4*i+3]))
+    assert(shades.has(0)&&[...shades].filter(a=>a>0&&a<255).length>=8,id+' particle feathering absent')
+    assert.match(def.components['minecraft:particle_appearance_tinting'].color[3],/particle_age/)
+   }
+   for(const bone of ['flame_0l','flame_0r','flame_1'])assert(allZero(get(name)[bone].scale),id+' solid exhaust still visible')
+   assert.equal(expected.some(e=>e.locator==='nitro_tail'),name==='nitro')
    assert(Math.min(...Object.values(get(name).chassis.position).map(x=>x[1]))<0,id+' boost does not load the springs')
   }
   assert(v('nitro','nitro','position',1.25)[2]>0&&v('boost','nitro','position',1.0)[2]===0,id+' second stage timing')

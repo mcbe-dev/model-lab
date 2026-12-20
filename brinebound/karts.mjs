@@ -1,3 +1,5 @@
+import {thrustEvents} from './kart-thrust.mjs'
+
 // Kart racers. Every kart shares one clip set and one controller layout, scaled to its own parts.
 //
 // Base states (one at a time): idle, start, drive, reverse, boost, nitro, spin, slip, bump, airborne, land,
@@ -38,8 +40,8 @@ export function kartClips(p){
  const k=p.kart,bike=!!k.bike,clips={}
  const rollTurns=k.rollTurns
  const add=(name,len,loop=false,extra={})=>{
-  const bones={},n=Math.round(len*20)
-  clips['animation.modelling.'+p.id+'.'+name]={animation_length:len,loop:loop===true?true:loop||'hold_on_last_frame',...extra,bones}
+  const bones={},n=Math.round(len*20),effects=thrustEvents(name)
+  clips['animation.modelling.'+p.id+'.'+name]={animation_length:len,loop:loop===true?true:loop||'hold_on_last_frame',...extra,...Object.keys(effects).length?{particle_effects:effects}:{},bones}
   return (bone,f,channel='rotation')=>{
    const target=bones[bone]??={}
    target[channel]=times(n,s=>{const v=f(s);return channel==='rotation'?[-v[0],v[1],-v[2]]:v})
@@ -50,7 +52,7 @@ export function kartClips(p){
  const {booster:B}=k
  const rise=B.top+1.5-(B.y-2.5)
  // Stage one: the hatches swing out, then the booster rises through the well and slides back.
- function deploy(key,{hatch,stage1,stage2=()=>0,flame0=()=>0,flame1=()=>0}){
+ function deploy(key,{hatch,stage1,stage2=()=>0}){
   key('hatch_l',s=>[0,0,150*hatch(s)])
   key('hatch_r',s=>[0,0,-150*hatch(s)])
   key('booster',s=>[0,rise*stage1(s),1.5*stage1(s)],'position')
@@ -61,14 +63,8 @@ export function kartClips(p){
   key('tank_r',s=>[4.5*stage2(s),.5*stage2(s),0],'position')
   key('tank_l',s=>[-12*ramp(stage2(s),.5,1),0,0])
   key('tank_r',s=>[-12*ramp(stage2(s),.5,1),0,0])
-  // Flames start at the nozzle, stretch backward and flicker between 88 and 100 percent.
-  flameKeys(key,'flame_0l',flame0,[0,0,6.5],9,1.3)
-  flameKeys(key,'flame_0r',flame0,[0,0,6.5],9,1.3)
-  flameKeys(key,'flame_1',flame1,[0,0,6],11,1.8)
- }
- function flameKeys(key,name,f,out,rate,stretch=1){
-  key(name,s=>mul(out,f(s)),'position')
-  key(name,s=>{const v=f(s)*(.94+.06*Math.cos(TAU*rate*s));return [v,v,v*stretch]},'scale')
+  // Keep the original texture layout; the retired effect meshes are never exposed by a deployment.
+  for(const name of ['flame_0l','flame_0r','flame_1'])key(name,()=>[0,0,0],'scale')
  }
  const hatchesShut=key=>deploy(key,{hatch:()=>0,stage1:()=>0})
   // Exhaust: three puffs leave the tailpipe, grow, drift back and fade by scale before they jump home.
@@ -188,7 +184,7 @@ export function kartClips(p){
  // ---- one-shot actions ----------------------------------------------------------------------------------
  {
   const len=actions.boost,key=add('boost',len)
-  deploy(key,{hatch:s=>motionWindow(s,0,.22,1.55,1.8),stage1:s=>motionWindow(s,.14,.46,1.28,1.61),flame0:s=>motionWindow(s,.43,.6,1.06,1.27)})
+  deploy(key,{hatch:s=>motionWindow(s,0,.22,1.55,1.8),stage1:s=>motionWindow(s,.14,.46,1.28,1.61)})
   // Load builds once after the booster extends and releases before the hatches shut.
   const thrust=s=>motionWindow(s,.44,.69,1.08,1.52)
   key('chassis',s=>[0,-(bike?.09:.2)*thrust(s),.38*thrust(s)],'position')
@@ -199,8 +195,7 @@ export function kartClips(p){
   // Nitro runs stage one exactly like the boost, then continues into stage two.
   const len=actions.nitro,key=add('nitro',len)
   const st2=s=>motionWindow(s,.63,1.02,2.31,2.67)
-  deploy(key,{hatch:s=>motionWindow(s,0,.22,2.86,3.2),stage1:s=>motionWindow(s,.14,.46,2.62,2.96),stage2:st2,
-   flame0:s=>motionWindow(s,.43,.60,.98,1.15),flame1:s=>motionWindow(s,.95,1.16,2.10,2.33)})
+  deploy(key,{hatch:s=>motionWindow(s,0,.22,2.86,3.2),stage1:s=>motionWindow(s,.14,.46,2.62,2.96),stage2:st2})
   const thrust=s=>.48*motionWindow(s,.44,.68,2.18,2.57)+.52*motionWindow(s,.94,1.22,2.1,2.42)
   key('chassis',s=>[0,-(bike?.12:.28)*thrust(s),.48*thrust(s)],'position')
   key('chassis',s=>[(bike?.9:1.5)*thrust(s),0,0])

@@ -72,6 +72,12 @@
       "spawn_egg": {
         "base_color": "#509b7d",
         "overlay_color": "#eeff59"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:brinebound_boost_plume",
+        "nitro_plume": "modelling:brinebound_nitro_plume",
+        "boost_embers": "modelling:brinebound_boost_embers",
+        "nitro_embers": "modelling:brinebound_nitro_embers"
       }
     }
   }

@@ -11,6 +11,7 @@ import {spells,emitSpell,gem,shapes} from './spells.mjs'
 import './simulate.mjs'
 import {flames} from './fire.mjs'
 import {dying,sensor} from './death.mjs'
+import {karts,clips as kartClips,actions,actionIndex,nitroDeployed} from './karts.mjs'
 process.chdir(import.meta.dirname)
 const uuids=new Set()
 function pack(file){
@@ -29,6 +30,62 @@ function pack(file){
  return zip
 }
 const all=pack('meridian_vault')
+// Racers: wheels read one shared angle in every state clip, layers never touch the wheels, hidden parts
+// rest inside the bodywork, actions are property states and the drift layer restarts per drift.
+function racer(id,K,{client,controllers,clips,entity,model,geo}){
+ const name=k=>'animation.modelling.'+id+'.'+k,states=controllers[client.animations.state].states
+ assert.deepEqual(Object.keys(clips).map(k=>k.split('.').pop()).sort(),[...kartClips.map(c=>c.key),'death'].sort())
+ for(const {key,kind,loop,length} of [...kartClips,{key:'death',kind:'death',length:2.2}]){
+  const clip=clips[name(key)]
+  assert.equal(clip.animation_length,length)
+  assert.equal(clip.loop,loop?true:'hold_on_last_frame')
+  for(const w of K.wheels){
+   const track=clip.bones[w.bone]?.rotation
+   if(kind==='layer'||kind==='drift'){assert(!track,key+' turns '+w.bone);continue}
+   assert(track,key+' misses '+w.bone)
+   for(const v of Object.values(track))assert.equal(v[0],'v.roll_'+w.r)
+  }
+  // Editor loops close on whole wheel turns.
+  if(loop){
+   const edit=model.animations.find(a=>a.name===name(key))
+   for(const w of K.wheels){
+    const keys=Object.values(edit.animators).find(a=>a.name===w.bone)?.keyframes??[]
+    const end=keys.find(k=>Math.abs(k.time-length)<1e-6)
+    if(end)assert.equal(Math.abs(Number(end.data_points[0].x))%360,0,key+' '+w.bone)
+   }
+  }
+ }
+ for(const [key,n] of actions.map(a=>[a,actionIndex(a)])){
+  assert.deepEqual(states[key].animations,[key])
+  assert(states[key].on_entry.includes('v.done = '+n+';'))
+  assert(states.idle.transitions.some(t=>t[key]?.includes("q.property('modelling:act') == "+n)))
+  const event=entity.events['modelling:'+key].sequence[0]
+  assert.equal(event.set_property['modelling:act'],n)
+  assert.equal(entity.component_groups['modelling:act_'+key]['minecraft:timer'].time,clips[name(key)].animation_length)
+ }
+ assert(states.boost.transitions.some(t=>t.nitro))
+ assert.equal(clips[name('nitro')].anim_time_update,'math.max(q.anim_time + q.delta_time, v.nitro_start)')
+ assert(states.boost.on_exit[0].includes(String(nitroDeployed)))
+ assert.equal(entity.description.properties['modelling:act'].client_sync,true)
+ assert(entity.events['modelling:death'].remove.component_groups.includes('modelling:act_boost'))
+ assert.equal(entity.events['modelling:death'].set_property['modelling:act'],0)
+ const drift=controllers[client.animations.drift].states
+ assert.deepEqual(Object.keys(drift),['grip','drift_left','drift_right'])
+ for(const s of ['drift_left','drift_right'])assert.deepEqual(drift[s].animations,[s])
+ assert(entity.component_groups['modelling:roam']['minecraft:input_ground_controlled'])
+ for(const r of new Set(K.wheels.map(w=>w.r)))assert(client.scripts.pre_animation.some(l=>l.startsWith('v.roll_'+r+' = math.mod(')))
+ // Hidden parts rest fully inside other cubes of the bodywork.
+ const bones=Object.fromEntries(geo.bones.map(b=>[b.name,b]))
+ const world=b=>b.cubes.map(c=>({lo:c.origin,hi:c.origin.map((v,i)=>v+c.size[i])}))
+ const solid=geo.bones.filter(b=>!/^(booster|flame|tank_|fin_|jet_|orb|smoke|spark|flare)/.test(b.name)).flatMap(world)
+ for(const b of geo.bones.filter(b=>/^(booster|flame|tank_|fin_|jet_|orb|smoke|spark|flare)/.test(b.name)))for(const c of world(b)){
+  assert(solid.some(s=>s.lo.every((v,i)=>v<=c.lo[i]+1e-6)&&s.hi.every((v,i)=>v>=c.hi[i]-1e-6))||
+   // Inside the round core of a tire: within its width and the inscribed circle.
+   geo.bones.some(t=>t.name.startsWith('wheel_')&&(()=>{const [x,y,z]=t.pivot,core=t.cubes[0],w=core.size[0]/2,r=core.size[1]/2-1
+    return Math.abs(c.lo[0]-x)<=w+1e-6&&Math.abs(c.hi[0]-x)<=w+1e-6&&[[c.lo[1],c.lo[2]],[c.hi[1],c.hi[2]],[c.lo[1],c.hi[2]],[c.hi[1],c.lo[2]]].every(([Y,Z])=>Math.hypot(Y-y,Z-z)<=r+1e-6)})()),
+   id+' '+b.name+' shows at rest')
+ }
+}
 for(const {id,bones} of products){
  const file=id+'/'+id,zip=pack(file)
  const read=key=>JSON.parse(Buffer.from(zip[key]))
@@ -77,7 +134,12 @@ for(const {id,bones} of products){
   assert(frames.size>1)
  }
  const controllers=read('RP/animation_controllers/'+id+'.json').animation_controllers
- for(const alias of client.scripts.animate)assert(controllers[client.animations[alias]])
+ for(const entry of client.scripts.animate){
+  if(typeof entry==='string'){assert(controllers[client.animations[entry]]);continue}
+  // Weighted layers name a clip and a weight expression.
+  const [alias,weight]=Object.entries(entry)[0]
+  assert(client.animations[alias]&&/v\.free$/.test(weight),alias)
+ }
  const clips=read('RP/animations/'+id+'.animation.json').animations
  for(const [key,clip] of Object.entries(clips)){
   for(const bone in clip.bones)assert(names.has(bone))
@@ -97,7 +159,7 @@ for(const {id,bones} of products){
  assert.equal(entity.events['modelling:death'].set_property['modelling:dying'],true)
  assert.equal(entity.component_groups['modelling:fading']['minecraft:timer'].time,fall.animation_length+.5)
  assert.equal(entity.events['modelling:remove'].add.component_groups[0],'modelling:gone')
- assert.deepEqual(entity.events['modelling:death'].remove.component_groups,spells[id]?['modelling:roam','modelling:locked']:['modelling:roam'])
+ assert.deepEqual(entity.events['modelling:death'].remove.component_groups.slice(0,spells[id]?2:1),spells[id]?['modelling:roam','modelling:locked']:['modelling:roam'])
  // Fatal damage starts the death event and a dying body takes no damage, so vanilla death never runs.
  assert.deepEqual(entity.components['minecraft:damage_sensor'].triggers.slice(0,2),sensor)
  assert.equal(sensor[0].on_damage.event,'modelling:death')
@@ -105,15 +167,17 @@ for(const {id,bones} of products){
  // Nothing that moves, wanders or casts stays on a dying body or can be added back.
  for(const key of ['minecraft:behavior.random_stroll','minecraft:behavior.random_look_around','minecraft:behavior.nearest_attackable_target','minecraft:behavior.melee_attack'])
   assert(!entity.components[key],key)
- assert(entity.component_groups['modelling:roam']['minecraft:behavior.random_stroll'])
+ if(karts[id])assert(entity.component_groups['modelling:roam']['minecraft:rideable'].seats.length===1)
+ else assert(entity.component_groups['modelling:roam']['minecraft:behavior.random_stroll'])
  assert.equal(entity.component_groups['modelling:fading']['minecraft:movement'].value,0)
  for(const [name,event] of Object.entries(entity.events))if(event.sequence||name==='minecraft:entity_spawned'){
   assert.deepEqual(event.sequence[0].filters,{test:'bool_property',domain:'modelling:dying',operator:'!=',value:true},name)
  }
  for(const event of ['modelling:resume','modelling:anchor'])if(spells[id])assert(entity.events[event].sequence,event)
  const walk=clips[client.animations.walk].bones
- const ritual=controllers[client.animations.state].states.ritual.animations[0]
+ const ritual=karts[id]?'show_off':controllers[client.animations.state].states.ritual.animations[0]
  const action=clips[client.animations[ritual]].bones
+ if(karts[id])racer(id,karts[id],{client,controllers,clips,entity,model,geo})
  if(id==='vesper_arbiter'){
   for(const [t,v] of Object.entries(action.balance.rotation))
    for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)

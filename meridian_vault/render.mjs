@@ -13,6 +13,7 @@ import gifenc from 'gifenc'
 import {products} from './models.mjs'
 import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
+import {clips as kartClips,wheelTurn,reference} from './karts.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
@@ -59,7 +60,35 @@ for(const p of products){
  p.out=dir+'previews/'+id+'-'
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
-function pose(p,clip,t){
+// Racers: a layer clip previews on top of the forward drive, wheels follow the clip's wheel speed and
+// whole turns of the body wrap so the reel blends the short way.
+const kartKind=key=>kartClips.find(c=>c.key===key)?.kind
+function racePose(p,clip,t,turn){
+ const kind=kartKind(clip),layered=kind==='layer'||kind==='drift'
+ const result=plain(p,clip,t)
+ if(layered){
+  const under=plain(p,'walk',t%2)
+  for(const [name,b] of Object.entries(result)){
+   const u=under[name]
+   b.rotation=b.rotation.map((v,i)=>v+u.rotation[i])
+   b.position=b.position.map((v,i)=>v+u.position[i])
+   b.scale=b.scale.map((v,i)=>v*u.scale[i])
+  }
+ }
+ const angle=turn??wheelTurn(layered?'walk':clip,layered?t%2:t)
+ for(const w of p.kart.wheels){
+  const track=p.clips[clip]?.bones[w.bone]?.rotation
+  const z=track?sample(Object.fromEntries(Object.entries(track).map(([k,v])=>[k,[0,0,+v[2]||0]])),t)[2]:0
+  result[w.bone].rotation=[angle*reference/w.r,0,z]
+ }
+ result.heart.rotation=result.heart.rotation.map(v=>((v%360)+540)%360-180)
+ return result
+}
+function pose(p,clip,t,turn){
+ if(p.kart&&clip)return racePose(p,clip,t,turn)
+ return plain(p,clip,t)
+}
+function plain(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
   const track=p.clips[clip]?.bones[b.name]
   if(b.name==='glass'&&p.id==='aeon_spindle'){
@@ -261,19 +290,27 @@ if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--stil
   })
  }
  const draw=(key,t,rig)=>render(rig,352,p.yaw,p.pitch,key,t,'hero',1.13)
+ // Racer clips that happen behind the seat (booster, drift sparks, smoke) use a rear three-quarter view.
+ const behind=new Set(['start','drift_left','drift_right','boost','nitro','slip','item','finish'])
  function focused(key,t){
+  if(p.kart&&behind.has(key))return render(p,352,p.yaw+1.75,p.pitch+.08,key,t,'hero',1.13)
   if(!spells[p.id]?.some(s=>s.key===key))return draw(key,t,p)
   const span={pulse:118,lance:155,trident:253,cross:185,stasis:122,echo:105}[key]
   const c=camera(432,432,key==='trident'?.69:.48,.52,span,14)
   c.place(p,key,t,[0,0,key==='pulse'?0:span*.29])
   return c.im
  }
- let phase=0,inverted=false
+ let phase=0,inverted=false,wheels=0
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
   (reelPose,key,t,index)=>{
    if(index!==undefined&&p.id==='aeon_spindle'){
     if(key==='invert')inverted=true
     else if(inverted)reelPose.glass.rotation=[180,0,0]
+   }
+   if(p.kart&&index!==undefined){
+    reelPose=Object.assign(reelPose,Object.fromEntries(p.kart.wheels.map(w=>[w.bone,{...reelPose[w.bone],rotation:[wheels*reference/w.r,0,reelPose[w.bone].rotation[2]]}])))
+    const kind=kartKind(key),k=kind==='layer'||kind==='drift'?'walk':key,clip=kartClips.find(c=>c.key===k)
+    wheels+=clip?.loop?wheelTurn(k,.05):wheelTurn(k,Math.min(t+.05,clip?.length??2.2))-wheelTurn(k,t)
    }
    const rotor=rotors[p.id]
    if(rotor&&index!==undefined){

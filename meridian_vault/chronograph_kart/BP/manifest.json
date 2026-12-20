@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chronograph Kart BP",
+    "description": "Meridian Vault • Chronograph Kart",
+    "uuid": "7dadf4fe-cc2d-4199-83cb-7e415c0c6a05",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2287f6e0-ec53-46d4-8387-e5e4597119e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "912cf941-8bd2-4a25-8e57-b8ec06b6e5dc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,itemFiles,icon} from './items.mjs'
+import {wire,ride} from './karts.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='meridian_vault'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
@@ -111,8 +112,10 @@ for(const p of products){
  if(id==='vigil_cantor')installFire({height,id,bones,elements,groups,uuid,files,client:files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description})
  const client=files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description
  const states=files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states
+ if(p.kart)wire({p,client,states,clips,ctl,files})
  arm({id,bones,elements,groups,uuid,files,client,states,clips,animations})
  expire({id,files,states,clips})
+ if(p.kart)ride({p,files})
  drive(id,clips,states,client.scripts)
  client.scripts.pre_animation??=[]
  client.scripts.pre_animation.push('v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;')

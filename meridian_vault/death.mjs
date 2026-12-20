@@ -2,7 +2,8 @@ import {radians} from '../_build/sides.mjs'
 import {hover} from './motion.mjs'
 import {deaths as keeperDeaths} from './keepers.mjs'
 import {deaths as machineDeaths} from './machines.mjs'
-const deaths={...keeperDeaths,...machineDeaths}
+import {deaths as kartDeaths} from './karts.mjs'
+const deaths={...keeperDeaths,...machineDeaths,...kartDeaths}
 
 // Each custodian runs down once and keeps its final pose until the entity is removed.
 const {sin,cos,PI,max,min,abs,exp}=Math

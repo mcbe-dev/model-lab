@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ledger Roadster BP",
+    "description": "Meridian Vault • Ledger Roadster",
+    "uuid": "56712cdc-5f00-4f31-8129-e95d5b4e1aff",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0a570583-52eb-41b1-838b-9b5a4b572376",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "73f04c87-c7f2-4170-858e-e39d6aca8fa9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 // keeps around ten bones. Clips are sampled at 20 fps from the functions below.
 import {gaits as keeperGaits,keepers} from './keepers.mjs'
 import {gaits as machineGaits,machines} from './machines.mjs'
+import {racers,clips as kartClips,motions as kartMotions,wheelTurn} from './karts.mjs'
 import {TAU,clamp,smooth,hump,hold,shut,sides,poser,sample,sink,stride,brace,recoil,diagonal,quad} from './kit.mjs'
 const {sin,cos,PI,max,min,abs}=Math
 
@@ -371,7 +372,17 @@ export const gaits={
 
 Object.assign(gaits,keeperGaits,machineGaits)
 
+// Racers sample every clip from the shared kart motions. Drive and action clips roll the wheels too.
+function race(p){
+ const K=p.kart,out={}
+ for(const {key,length,kind,loop} of kartClips)out['animation.modelling.'+p.id+'.'+key]=sample(length,(q,u,t)=>{
+  kartMotions[key](q,u,K)
+  if(kind!=='layer'&&kind!=='drift')for(const w of K.wheels)q.turn(w.bone,-wheelTurn(key,t)*3/w.r)
+ },loop||'hold_on_last_frame')
+ return out
+}
 export function perform(p){
+ if(p.kart)return race(p)
  const g=gaits[p.id],name=k=>'animation.modelling.'+p.id+'.'+k
  return {
   [name('idle')]:sample(g.idle[0],g.idle[1],true),
@@ -641,4 +652,5 @@ export function menagerie(rig,products){
  }
  keepers({make,tag,legs})
  machines({make,tag})
+ racers({make,tag,products})
 }

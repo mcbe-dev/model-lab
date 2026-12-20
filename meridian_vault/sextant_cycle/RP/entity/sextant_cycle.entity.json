@@ -1,0 +1,82 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:sextant_cycle",
+      "geometry": {
+        "default": "geometry.modelling.sextant_cycle"
+      },
+      "textures": {
+        "default": "textures/entity/sextant_cycle"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.sextant_cycle.idle",
+        "walk": "animation.modelling.sextant_cycle.walk",
+        "reverse": "animation.modelling.sextant_cycle.reverse",
+        "start": "animation.modelling.sextant_cycle.start",
+        "steer_left": "animation.modelling.sextant_cycle.steer_left",
+        "steer_right": "animation.modelling.sextant_cycle.steer_right",
+        "drift_left": "animation.modelling.sextant_cycle.drift_left",
+        "drift_right": "animation.modelling.sextant_cycle.drift_right",
+        "squat": "animation.modelling.sextant_cycle.squat",
+        "dive": "animation.modelling.sextant_cycle.dive",
+        "boost": "animation.modelling.sextant_cycle.boost",
+        "nitro": "animation.modelling.sextant_cycle.nitro",
+        "ramp": "animation.modelling.sextant_cycle.ramp",
+        "bump": "animation.modelling.sextant_cycle.bump",
+        "slip": "animation.modelling.sextant_cycle.slip",
+        "spin": "animation.modelling.sextant_cycle.spin",
+        "launch": "animation.modelling.sextant_cycle.launch",
+        "respawn": "animation.modelling.sextant_cycle.respawn",
+        "item": "animation.modelling.sextant_cycle.item",
+        "show_off": "animation.modelling.sextant_cycle.show_off",
+        "finish": "animation.modelling.sextant_cycle.finish",
+        "hit": "animation.modelling.sextant_cycle.hit",
+        "death": "animation.modelling.sextant_cycle.death",
+        "state": "controller.animation.modelling.sextant_cycle",
+        "drift": "controller.animation.modelling.sextant_cycle.drift"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "drift",
+          {
+            "steer_left": "math.max(0.0, -v.turn) * v.free"
+          },
+          {
+            "steer_right": "math.max(0.0, v.turn) * v.free"
+          },
+          {
+            "squat": "math.max(0.0, v.accel) * v.free"
+          },
+          {
+            "dive": "math.max(0.0, -v.accel) * v.free"
+          }
+        ],
+        "pre_animation": [
+          "v.fwd = -math.sin(q.body_y_rotation) * q.position_delta(0) + math.cos(q.body_y_rotation) * q.position_delta(2);",
+          "v.vel = math.lerp(v.vel ?? 0.0, (v.fwd < -0.002 ? -1.0 : 1.0) * q.ground_speed, 0.2);",
+          "v.dyaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540.0, 360.0) - 180.0;",
+          "v.yaw = q.body_y_rotation;",
+          "v.turn = math.lerp(v.turn ?? 0.0, math.clamp(v.dyaw / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) * math.min(1.0, q.ground_speed / 2.0), 0.15);",
+          "v.accel = math.lerp(v.accel ?? 0.0, math.clamp((q.ground_speed - (v.speed ?? 0.0)) / math.max(q.delta_time, 0.01) / 6.0, -1.0, 1.0), 0.1);",
+          "v.speed = q.ground_speed;",
+          "v.free = math.lerp(v.free ?? 1.0, q.property('modelling:act') == 0 && !(!q.is_alive || q.property('modelling:dying')) ? 1.0 : 0.0, 0.2);",
+          "v.done = q.property('modelling:act') == 0 ? 0 : (v.done ?? 0);",
+          "v.roll_4 = math.mod((v.roll_4 ?? 0.0) + q.delta_time * v.vel * 229.183, 360.0);",
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.sextant_cycle"
+      ],
+      "spawn_egg": {
+        "base_color": "#1e192e",
+        "overlay_color": "#e2a95a"
+      }
+    }
+  }
+}

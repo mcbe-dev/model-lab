@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Orrery Racer BP",
+    "description": "Meridian Vault • Orrery Racer",
+    "uuid": "8a8a60f2-c11f-440d-8bb8-ee90ba536b4c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "121b6a89-b225-44ce-8c2b-8ad3287f37b7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "f2403a18-4153-4472-8a94-994d13ca555b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

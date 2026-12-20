@@ -1,0 +1,83 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:orrery_racer",
+      "geometry": {
+        "default": "geometry.modelling.orrery_racer"
+      },
+      "textures": {
+        "default": "textures/entity/orrery_racer"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.orrery_racer.idle",
+        "walk": "animation.modelling.orrery_racer.walk",
+        "reverse": "animation.modelling.orrery_racer.reverse",
+        "start": "animation.modelling.orrery_racer.start",
+        "steer_left": "animation.modelling.orrery_racer.steer_left",
+        "steer_right": "animation.modelling.orrery_racer.steer_right",
+        "drift_left": "animation.modelling.orrery_racer.drift_left",
+        "drift_right": "animation.modelling.orrery_racer.drift_right",
+        "squat": "animation.modelling.orrery_racer.squat",
+        "dive": "animation.modelling.orrery_racer.dive",
+        "boost": "animation.modelling.orrery_racer.boost",
+        "nitro": "animation.modelling.orrery_racer.nitro",
+        "ramp": "animation.modelling.orrery_racer.ramp",
+        "bump": "animation.modelling.orrery_racer.bump",
+        "slip": "animation.modelling.orrery_racer.slip",
+        "spin": "animation.modelling.orrery_racer.spin",
+        "launch": "animation.modelling.orrery_racer.launch",
+        "respawn": "animation.modelling.orrery_racer.respawn",
+        "item": "animation.modelling.orrery_racer.item",
+        "show_off": "animation.modelling.orrery_racer.show_off",
+        "finish": "animation.modelling.orrery_racer.finish",
+        "hit": "animation.modelling.orrery_racer.hit",
+        "death": "animation.modelling.orrery_racer.death",
+        "state": "controller.animation.modelling.orrery_racer",
+        "drift": "controller.animation.modelling.orrery_racer.drift"
+      },
+      "scripts": {
+        "animate": [
+          "state",
+          "drift",
+          {
+            "steer_left": "math.max(0.0, -v.turn) * v.free"
+          },
+          {
+            "steer_right": "math.max(0.0, v.turn) * v.free"
+          },
+          {
+            "squat": "math.max(0.0, v.accel) * v.free"
+          },
+          {
+            "dive": "math.max(0.0, -v.accel) * v.free"
+          }
+        ],
+        "pre_animation": [
+          "v.fwd = -math.sin(q.body_y_rotation) * q.position_delta(0) + math.cos(q.body_y_rotation) * q.position_delta(2);",
+          "v.vel = math.lerp(v.vel ?? 0.0, (v.fwd < -0.002 ? -1.0 : 1.0) * q.ground_speed, 0.2);",
+          "v.dyaw = math.mod(q.body_y_rotation - (v.yaw ?? q.body_y_rotation) + 540.0, 360.0) - 180.0;",
+          "v.yaw = q.body_y_rotation;",
+          "v.turn = math.lerp(v.turn ?? 0.0, math.clamp(v.dyaw / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) * math.min(1.0, q.ground_speed / 2.0), 0.15);",
+          "v.accel = math.lerp(v.accel ?? 0.0, math.clamp((q.ground_speed - (v.speed ?? 0.0)) / math.max(q.delta_time, 0.01) / 6.0, -1.0, 1.0), 0.1);",
+          "v.speed = q.ground_speed;",
+          "v.free = math.lerp(v.free ?? 1.0, q.property('modelling:act') == 0 && !(!q.is_alive || q.property('modelling:dying')) ? 1.0 : 0.0, 0.2);",
+          "v.done = q.property('modelling:act') == 0 ? 0 : (v.done ?? 0);",
+          "v.roll_3 = math.mod((v.roll_3 ?? 0.0) + q.delta_time * v.vel * 305.577, 360.0);",
+          "v.roll_4 = math.mod((v.roll_4 ?? 0.0) + q.delta_time * v.vel * 229.183, 360.0);",
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.orrery_racer"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b243b",
+        "overlay_color": "#16c7aa"
+      }
+    }
+  }
+}

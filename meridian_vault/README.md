@@ -41,6 +41,10 @@
 | [Clock Hopper](clock_hopper/) | ![Clock Hopper](clock_hopper/previews/clock_hopper-3d.png) | ![Clock Hopper full animation](clock_hopper/previews/clock_hopper-all.gif) |
 | [Chart Skiff](chart_skiff/) | ![Chart Skiff](chart_skiff/previews/chart_skiff-3d.png) | ![Chart Skiff full animation](chart_skiff/previews/chart_skiff-all.gif) |
 | [Dome Walker](dome_walker/) | ![Dome Walker](dome_walker/previews/dome_walker-3d.png) | ![Dome Walker full animation](dome_walker/previews/dome_walker-all.gif) |
+| [Orrery Racer](orrery_racer/) | ![Orrery Racer](orrery_racer/previews/orrery_racer-3d.png) | ![Orrery Racer full animation](orrery_racer/previews/orrery_racer-all.gif) |
+| [Ledger Roadster](ledger_roadster/) | ![Ledger Roadster](ledger_roadster/previews/ledger_roadster-3d.png) | ![Ledger Roadster full animation](ledger_roadster/previews/ledger_roadster-all.gif) |
+| [Chronograph Kart](chronograph_kart/) | ![Chronograph Kart](chronograph_kart/previews/chronograph_kart-3d.png) | ![Chronograph Kart full animation](chronograph_kart/previews/chronograph_kart-all.gif) |
+| [Sextant Cycle](sextant_cycle/) | ![Sextant Cycle](sextant_cycle/previews/sextant_cycle-3d.png) | ![Sextant Cycle full animation](sextant_cycle/previews/sextant_cycle-all.gif) |
 | [Archive Marble](archive_marble/) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) |
 | [Gear Tile](gear_tile/) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) |
 | [Star Scroll Shelf](star_scroll_shelf/) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) |
@@ -52,7 +56,7 @@
 | [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) |
 | [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) |
 
-[Download all thirty-seven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all forty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
@@ -63,6 +67,8 @@ Between watches the menagerie keeps the stacks. A hound with a planet on its tai
 The stack keepers walk the lower galleries. A corgi sights the lamps with the sextant on its saddle, a dachshund rings the bells along its back and a bulldog braces the end of every shelf. A cat bats the astrolabe ring that hangs from its tail, a mole digs out lost ledgers and a candle snail carries the night's hour on its shell. A meerkat watches the dark aisles through its telescope, a lemur greets the morning lamps beneath three orbit rings, a squid with a gold nib writes the night log in the air and a wind-up bear marches in place until its key is wound.
 
 The vault machines run themselves. A starlight lantern patrols the high stacks under its rotor and a twin-rotor lifter winches crates of ledgers to the top shelves. A card catalog rolls to whoever needs a card, a longcase clock hops on its piston to ring the hour, a chart skiff drifts along the map galleries on its stern fan and a small observatory walks to the open skylights on two brass legs.
+
+The vault racers are kart-racer machines with a seat for a driver. The Orrery Racer is an open-wheeler with an orrery ring over its engine, the Ledger Roadster carries a hood of stacked ledgers and drawer-front doors, the Chronograph Kart wears a pocket watch for a nose and the Sextant Cycle is a motorbike with a sextant arc around its headlamp. Each one hides a booster inside its engine that slides out only when it boosts.
 
 ## Playing in Bedrock
 
@@ -106,6 +112,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:clock_hopper ~ ~ ~
 /summon modelling:chart_skiff ~ ~ ~
 /summon modelling:dome_walker ~ ~ ~
+/summon modelling:orrery_racer ~ ~ ~
+/summon modelling:ledger_roadster ~ ~ ~
+/summon modelling:chronograph_kart ~ ~ ~
+/summon modelling:sextant_cycle ~ ~ ~
 /give @s modelling:archive_marble
 /give @s modelling:gear_tile
 /give @s modelling:star_scroll_shelf
@@ -163,8 +173,28 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Clock Hopper](clock_hopper/) | The hands race and stop. The piston buckles and the clock falls flat on its back with the bell still. | 2.2 s |
 | [Chart Skiff](chart_skiff/) | The fan winds down. The skiff loses its lift, drops onto its keel and lists to one side. | 2 s |
 | [Dome Walker](dome_walker/) | The dome grinds to a halt. Both legs fold and the observatory sits down hard, the scope dropping last. | 2.4 s |
+| [Orrery Racer](orrery_racer/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
+| [Ledger Roadster](ledger_roadster/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
+| [Chronograph Kart](chronograph_kart/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
+| [Sextant Cycle](sextant_cycle/) | The engine coughs and dies. The bike wobbles, loses its balance and lies down on its side. | 2.2 s |
 
-The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other twenty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other thirty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
+
+## Driving the racers
+
+Ride a racer like a horse and steer it with the movement keys. The racers never wander on their own. All motion is mechanical: suspension, steering, wheels, a spinning part and the hidden booster. Nothing lifts its nose or moves like a creature.
+
+| Group | Clips | How it plays |
+| --- | --- | --- |
+| Drive states | idle, walk (forward), reverse | One state machine picks them from the signed ground speed. Every state clip reads the same wheel angle, so the wheels keep turning across every change of state. |
+| Layers | steer_left, steer_right, squat, dive | Weighted overlays on top of the drive state. Steering follows the turn rate, squat follows acceleration and dive follows braking. Each weight eases in and out. |
+| Drift layer | drift_left, drift_right | Its own controller. The clip restarts with every drift, so the sparks always build from teal to copper. Entering and leaving blends over 0.3 s. |
+| Actions | start, boost, nitro, ramp, bump, slip, spin, launch, respawn, item, show_off, finish | One-shot states. The show-off also plays by itself every twelve seconds while parked. |
+| Reactions | hit, death | The house hit reaction and the death that ends on the floor. |
+
+Trigger an action with its event, for example `/event entity @e[type=modelling:orrery_racer,c=1] modelling:boost`. The event sets the synced `modelling:act` property for the length of the clip. Layers fade out while an action plays and fade back in afterwards. Boost deploys the hidden booster for one short flame and retracts it. Nitro runs the same deploy and then raises a second stage of two canisters with fins and jets. Nitro fired during a boost starts 0.34 s into its clip, where the booster is already out, so the unit never retracts in between. Spins, rolls and other whole turns end on full turns and blend the short way back to driving.
+
+The racers also take `modelling:death` like every custodian. Riders are dismounted when it starts.
 
 ## Building with the blocks
 

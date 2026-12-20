@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Shard Cycle BP",
+    "description": "Void Hollow • Shard Cycle",
+    "uuid": "7c2d8fe9-c9ea-413e-8d4d-f87a222d6d72",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "5a68209a-3be7-4fd7-80d9-9d140a353afd",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "2a33a3c0-7839-49a0-8d53-22dacc9febb8",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,155 @@
+# Halo Roadster
+
+A long basalt roadster with the engine fan turning in its hood. Side pipes run along the flanks and a ring of ivory-tipped blades stands behind the open seat.
+
+Roadsters copy the halo beacons that float over the shrine paths. Drivers say the ring slows the wind at their backs on the long straight.
+
+![Halo Roadster 3d](previews/halo_roadster-3d.png)
+
+[Blockbench project](halo_roadster.bbmodel) · [Individual add-on](halo_roadster.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+
+91 cubes · 33 bones · 128×128 atlas · [32×32 gallery icon](halo_roadster.png)
+
+## Ride it
+
+The open seat behind the steering wheel holds one rider. Use the kart to mount it. Movement keys drive and the camera turns it. A kart is a machine, not a creature: it has no autonomous movement, it ignores fall damage and a fatal hit removes it without the vanilla death animation.
+
+Speed lives in component groups. Cruise is 0.35, Boost 0.5 and Nitro 0.65 for the length of their clips. Spin, hit, slip, bump and respawn drop to 0.08 until the clip ends. Every action is a behavior event that sets the synced `modelling:action` property and starts a timer that resets it. Drifting is the `modelling:drift` property.
+
+### Low light
+
+![Halo Roadster night](previews/halo_roadster-night.png)
+
+The headlight eye, crystals and flames glow through the collection emission material. Everything else is lit normally.
+
+<!-- clips:start -->
+
+## Animation gallery · 19 clips
+
+### All animations · 44.5 s
+
+![halo_roadster full animation reel](previews/halo_roadster-all.gif)
+
+idle → drive ×3 → reverse ×2 → steer → pitch → drift ×3 → drift fx → start → boost → nitro → spin → slip → bump → ramp jump → respawn → showoff → finish → item → hit
+
+The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
+
+### Individual clips
+
+Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
+
+| [Idle](previews/halo_roadster-idle.gif) · 2 s · loop | [Drive](previews/halo_roadster-drive.gif) · 0.9 s · loop |
+|:---:|:---:|
+| ![halo_roadster idle](previews/halo_roadster-idle.gif) | ![halo_roadster drive](previews/halo_roadster-drive.gif) |
+
+| [Reverse](previews/halo_roadster-reverse.gif) · 1.8 s · loop | [Steer](previews/halo_roadster-steer.gif) · 1.8 s · hold |
+|:---:|:---:|
+| ![halo_roadster reverse](previews/halo_roadster-reverse.gif) | ![halo_roadster steer](previews/halo_roadster-steer.gif) |
+
+| [Pitch](previews/halo_roadster-pitch.gif) · 1.8 s · hold | [Drift](previews/halo_roadster-drift.gif) · 0.9 s · loop |
+|:---:|:---:|
+| ![halo_roadster pitch](previews/halo_roadster-pitch.gif) | ![halo_roadster drift](previews/halo_roadster-drift.gif) |
+
+| [Drift fx](previews/halo_roadster-drift_fx.gif) · 2.7 s · hold | [Start](previews/halo_roadster-start.gif) · 2.4 s · hold |
+|:---:|:---:|
+| ![halo_roadster drift_fx](previews/halo_roadster-drift_fx.gif) | ![halo_roadster start](previews/halo_roadster-start.gif) |
+
+| [Boost](previews/halo_roadster-boost.gif) · 1.8 s · hold | [Nitro](previews/halo_roadster-nitro.gif) · 2.7 s · hold |
+|:---:|:---:|
+| ![halo_roadster boost](previews/halo_roadster-boost.gif) | ![halo_roadster nitro](previews/halo_roadster-nitro.gif) |
+
+| [Spin](previews/halo_roadster-spin.gif) · 1.8 s · hold | [Slip](previews/halo_roadster-slip.gif) · 1.8 s · hold |
+|:---:|:---:|
+| ![halo_roadster spin](previews/halo_roadster-spin.gif) | ![halo_roadster slip](previews/halo_roadster-slip.gif) |
+
+| [Bump](previews/halo_roadster-bump.gif) · 0.9 s · hold | [Ramp jump](previews/halo_roadster-ramp_jump.gif) · 1.8 s · hold |
+|:---:|:---:|
+| ![halo_roadster bump](previews/halo_roadster-bump.gif) | ![halo_roadster ramp_jump](previews/halo_roadster-ramp_jump.gif) |
+
+| [Respawn](previews/halo_roadster-respawn.gif) · 2 s · hold | [Showoff](previews/halo_roadster-showoff.gif) · 2.7 s · hold |
+|:---:|:---:|
+| ![halo_roadster respawn](previews/halo_roadster-respawn.gif) | ![halo_roadster showoff](previews/halo_roadster-showoff.gif) |
+
+| [Finish](previews/halo_roadster-finish.gif) · 2.7 s · hold | [Item](previews/halo_roadster-item.gif) · 1.8 s · hold |
+|:---:|:---:|
+| ![halo_roadster finish](previews/halo_roadster-finish.gif) | ![halo_roadster item](previews/halo_roadster-item.gif) |
+
+[Hit](previews/halo_roadster-hit.gif) · 1.8 s · hold
+
+![halo_roadster hit](previews/halo_roadster-hit.gif)
+
+<!-- clips:end -->
+
+## Animation design
+
+Three base loops carry the wheel and fan turns. In game the wheels follow the ground speed and the fan follows a smoothed engine speed, so changing between idle, drive and reverse never resets or reverses a wheel. The editor and the GIFs bake whole turns for each clip.
+
+Four layers play on top of the base loop all the time. The steering, throttle and drift time inputs choose the frame of their layer, and the drift weight eases toward the drift input, so every layer blends in and out instead of snapping. The GIFs sweep each input: steering to full right, full left and back, and drift with a steady half right turn.
+
+Actions play once on top of whatever loop is running and start and end in the rest pose, so they blend in from and back to driving. Each hidden part rests inside its housing. The booster, nitro canisters, flag and orb only leave it during their own clips.
+
+| Clip | Kind | Length | Motion |
+| --- | --- | --- | --- |
+| idle | Base loop | 2 s | Engine vibration at rest. The wheels stand still and the fan idles. |
+| drive | Base loop | 0.9 s | Wheels roll forward and a light road buzz runs through the frame. Each loop ends on whole wheel turns. |
+| reverse | Base loop | 1.8 s | Wheels roll backwards at half pace with a softer buzz. |
+| steer | Layer | 1.8 s | Layer. The front wheels turn up to 20 degrees, the steering wheel follows and the frame rolls a little to the outside. The motorbike leans into the turn and its fork turns instead. The steering input picks the frame of the clip, so it eases in and out with the input. |
+| pitch | Layer | 1.8 s | Layer. Braking dips the nose on the springs. Throttle squats the frame without lifting the nose. The acceleration input picks the frame. |
+| drift | Layer | 0.9 s | Layer. The kart yaws into the corner and the front wheels counter-steer. The weight follows the drift input, signed by the steering direction, and fades in and out. |
+| drift fx | Layer | 2.7 s | Layer. Tire smoke rolls off both rear wheels. Sparks change from violet to pink to white as the drift is held past 0.85 and 1.75 seconds. The drift time picks the frame, and the last stage repeats. |
+| start | Action | 2.4 s | Three revs on the starting line, each louder, then the clutch drops into a short squat. |
+| boost | Action | 1.8 s | A hidden exhaust housing slides out of the engine bay, fires a short flame and retracts. |
+| nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then two canisters leave the side pods and push their nozzles back. All three fire a long flame before everything retracts in reverse order. |
+| spin | Action | 1.8 s | A banana spin: two full turns that ease out, a wobble on the springs, then the kart settles. |
+| hit | Action | 1.8 s | An item hit launches the kart into one barrel roll about its center. It lands hard and the springs settle. |
+| slip | Action | 1.8 s | Oil slip: the tail swings left and right with decreasing amplitude and the kart drifts sideways. |
+| bump | Action | 0.9 s | Wall contact pushes the kart back and the frame dips forward on its springs. The nose never rises. |
+| ramp jump | Action | 1.8 s | The springs compress, the kart flies level with the wheels hanging, then it lands and settles. |
+| respawn | Action | 2 s | The kart drops back onto the track, bounces twice and settles. |
+| showoff | Action | 2.7 s | Hydraulic hops: one straight, one on the left springs, one on the right. The fan screams and the booster peeks out once. |
+| finish | Action | 2.7 s | A checkered flag rises out of the seat back and waves, the kart bounces twice, then the flag folds away. |
+| item | Action | 1.8 s | The nose hatch opens, a crystal orb climbs out and flies ahead, then the hatch closes on the empty bay. |
+
+A motion review samples every clip at 20 Hz with full steering to both sides and rejects parts that cut into each other or sink into the floor. Wheels, fan and spinning parts end every clip on whole turns.
+
+## Test in Bedrock
+
+Import either the standalone add-on or the combined collection. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+
+```mcfunction
+/summon modelling:halo_roadster ~ ~ ~4
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:start
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:boost
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:nitro
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:spin
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:hit
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:slip
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:bump
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:ramp_jump
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:respawn
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:showoff
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:finish
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:item
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:drift_start
+/event entity @e[type=modelling:halo_roadster,c=1] modelling:drift_end
+```
+
+Run one action at a time and let it finish. Drift while steering to see the drift layer and the spark stages. The rider seat position, steering response and the speed-driven wheel turns are offline estimates and remain unverified in game.
+
+## Six views at rest
+
+| Front | Back | Left |
+|:---:|:---:|:---:|
+| ![Halo Roadster front](previews/halo_roadster-front.png) | ![Halo Roadster back](previews/halo_roadster-back.png) | ![Halo Roadster left](previews/halo_roadster-left.png) |
+| **Right** | **Top** | **Bottom** |
+| ![Halo Roadster right](previews/halo_roadster-right.png) | ![Halo Roadster top](previews/halo_roadster-top.png) | ![Halo Roadster bottom](previews/halo_roadster-bottom.png) |
+
+## Texture and gallery icon
+
+| Enlarged atlas | Enlarged icon |
+|:---:|:---:|
+| ![Halo Roadster texture](previews/halo_roadster-texture.png) | ![Halo Roadster icon](previews/halo_roadster-icon.png) |
+
+Repeated parts share UV islands. The images are offline renders. In-game appearance and behavior remain unverified.
+
+Source generation and validation are shared across [Void Hollow](../). Preserve manual edits before running the generator.

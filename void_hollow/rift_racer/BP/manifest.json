@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Rift Racer BP",
+    "description": "Void Hollow • Rift Racer",
+    "uuid": "375b258a-3115-4704-81f7-49171728939c",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "85c5af2e-040d-465c-8397-3bac246b5ea6",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "da52ed80-c444-4dde-8484-17c81ebcd77d",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

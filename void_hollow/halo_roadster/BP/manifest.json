@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Halo Roadster BP",
+    "description": "Void Hollow • Halo Roadster",
+    "uuid": "e24c968e-9eba-447b-836e-70833dd132b9",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "df1800fe-0eaf-4a83-86bb-bc8d6e05d2a9",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "023ffd45-6c67-426b-80c7-e60d6d8774c7",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

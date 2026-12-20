@@ -34,7 +34,7 @@ for(const [k,b] of Object.entries(watcher)){
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
-assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,39)
+assert.equal(Object.keys(bundle).filter(k=>k.startsWith('BP/entities/')).length,43)
 // Compare every texture stage against the atlas used by the client.
 for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const root=id+'/RP/',client=json(root+'entity/'+id+'.entity.json')['minecraft:client_entity'].description

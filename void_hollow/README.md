@@ -2,7 +2,7 @@
 
 ![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)
 
-**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)
+**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, four racing karts, eight blocks and five items · [Repository](../README.md)
 
 ## The night the star fell
 
@@ -17,6 +17,8 @@ Ten newer residents share the garden. A hound and a corgi patrol the paths, a ne
 Ten more followed the light. A pug and a dachshund join the patrols, a mole and a snail tend the planters, a ram, a lynx and a stag roam the terraces, a crab and a heron work the dark pools, and a dragonfly skims the crystals.
 
 Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.
+
+Four racing machines run laps around the terraces. Rift Racer, Geode Buggy and Halo Roadster are open-seat karts, and Shard Cycle is a motorbike. Each one hides a booster in its engine bay and two nitro canisters in its side pods.
 
 ## Inhabitants and landmarks
 
@@ -61,6 +63,10 @@ Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail t
 | [Eclipse Seed](eclipse_seed/) | ![Eclipse Seed](eclipse_seed/previews/eclipse_seed-3d.png) | ![Eclipse Seed full animation](eclipse_seed/previews/eclipse_seed-all.gif) |
 | [Rift Wyrm](rift_wyrm/) | ![Rift Wyrm](rift_wyrm/previews/rift_wyrm-3d.png) | ![Rift Wyrm full animation](rift_wyrm/previews/rift_wyrm-all.gif) |
 | [Eclipse Engine](eclipse_engine/) | ![Eclipse Engine](eclipse_engine/previews/eclipse_engine-3d.png) | ![Eclipse Engine full animation](eclipse_engine/previews/eclipse_engine-all.gif) |
+| [Rift Racer](rift_racer/) | ![Rift Racer](rift_racer/previews/rift_racer-3d.png) | ![Rift Racer full animation](rift_racer/previews/rift_racer-all.gif) |
+| [Geode Buggy](geode_buggy/) | ![Geode Buggy](geode_buggy/previews/geode_buggy-3d.png) | ![Geode Buggy full animation](geode_buggy/previews/geode_buggy-all.gif) |
+| [Halo Roadster](halo_roadster/) | ![Halo Roadster](halo_roadster/previews/halo_roadster-3d.png) | ![Halo Roadster full animation](halo_roadster/previews/halo_roadster-all.gif) |
+| [Shard Cycle](shard_cycle/) | ![Shard Cycle](shard_cycle/previews/shard_cycle-3d.png) | ![Shard Cycle full animation](shard_cycle/previews/shard_cycle-all.gif) |
 | [Rift Cluster](rift_cluster/) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) | ![Rift Cluster](rift_cluster/previews/rift_cluster-3d.png) |
 | [Duskcap](duskcap/) | ![Duskcap](duskcap/previews/duskcap-3d.png) | ![Duskcap](duskcap/previews/duskcap-3d.png) |
 | [Eye Reliquary](eye_reliquary/) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) | ![Eye Reliquary](eye_reliquary/previews/eye_reliquary-3d.png) |
@@ -127,6 +133,10 @@ Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test wo
 /summon modelling:duskmoss_mower ~4 ~ ~44
 /summon modelling:lamp_unicycle ~-4 ~ ~48
 /summon modelling:gyre_top ~ ~ ~48
+/summon modelling:rift_racer ~4 ~ ~48
+/summon modelling:geode_buggy ~-4 ~ ~52
+/summon modelling:halo_roadster ~ ~ ~52
+/summon modelling:shard_cycle ~4 ~ ~52
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:attack
 /event entity @e[type=modelling:hollow_sentinel,c=1] modelling:ranged
 /summon modelling:rift_wyrmling ~-5 ~ ~32
@@ -156,6 +166,6 @@ The story describes the garden. The add-on provides summonable animation studies
 
 [Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.
 
-Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all forty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
+Use Node.js 22 or later. Install dependencies at the repository root with `npm ci`, then `npm run build` in this directory to regenerate all fifty product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run `node docs.mjs` to regenerate the galleries and `npm test` to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.
 
 The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.

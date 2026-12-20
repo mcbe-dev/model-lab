@@ -20,6 +20,8 @@ import {repaint,blockRules,items,itemIcon,enlargeIcon} from './blocks.mjs'
 import {animate} from './motion.mjs'
 import {models} from './held.mjs'
 import {sensor,living,grounded} from './sensor-build.mjs'
+import {karts} from './karts.mjs'
+import {buildKart} from './kart-build.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='void_hollow'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
@@ -208,6 +210,14 @@ for(const item of items){
  bundle(id,title,files,[{...item,item:true}])
  console.log(id,'item',width,height,elements.length)
 }
+// Racing karts are rideable machines with their own clips, layers and controllers.
+for(const k of karts){
+ const {id,title}=k,{files,elements,outliner,animations,width,height,editorPng}=buildKart(k,uuid)
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[5,4,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+editorPng.toString('base64')}],animations}))
+ Object.assign(all,files)
+ bundle(id,title,files,[k])
+ console.log(id,'kart',width,height,elements.length)
+}
 // Rebuild the standalone rig first. Only the collection owns manifests and language tables.
 execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
 for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/void_watcher.mcaddon')))){
@@ -216,4 +226,4 @@ for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/v
  if(key in all)throw Error('Duplicate collection path '+key)
  all[key]=Buffer.from(data)
 }
-bundle('void_hollow','Void Hollow',all,[...products,...items.map(i=>({...i,item:true})),{id:'void_watcher',title:'Void Watcher',mob:true}])
+bundle('void_hollow','Void Hollow',all,[...products,...karts,...items.map(i=>({...i,item:true})),{id:'void_watcher',title:'Void Watcher',mob:true}])

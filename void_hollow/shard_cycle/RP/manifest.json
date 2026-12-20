@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Shard Cycle RP",
+    "description": "Void Hollow • Shard Cycle",
+    "uuid": "2a33a3c0-7839-49a0-8d53-22dacc9febb8",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "5a323589-67ed-4de1-8507-6d5eaf800b3f",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

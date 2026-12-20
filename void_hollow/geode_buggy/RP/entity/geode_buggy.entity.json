@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:geode_buggy",
+      "geometry": {
+        "default": "geometry.modelling.geode_buggy"
+      },
+      "textures": {
+        "default": "textures/entity/geode_buggy"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.geode_buggy.idle",
+        "drive": "animation.modelling.geode_buggy.drive",
+        "reverse": "animation.modelling.geode_buggy.reverse",
+        "steer": "animation.modelling.geode_buggy.steer",
+        "pitch": "animation.modelling.geode_buggy.pitch",
+        "drift": "animation.modelling.geode_buggy.drift",
+        "drift_fx": "animation.modelling.geode_buggy.drift_fx",
+        "start": "animation.modelling.geode_buggy.start",
+        "boost": "animation.modelling.geode_buggy.boost",
+        "nitro": "animation.modelling.geode_buggy.nitro",
+        "spin": "animation.modelling.geode_buggy.spin",
+        "hit": "animation.modelling.geode_buggy.hit",
+        "slip": "animation.modelling.geode_buggy.slip",
+        "bump": "animation.modelling.geode_buggy.bump",
+        "ramp_jump": "animation.modelling.geode_buggy.ramp_jump",
+        "respawn": "animation.modelling.geode_buggy.respawn",
+        "showoff": "animation.modelling.geode_buggy.showoff",
+        "finish": "animation.modelling.geode_buggy.finish",
+        "item": "animation.modelling.geode_buggy.item",
+        "motion": "controller.animation.modelling.geode_buggy.motion",
+        "action": "controller.animation.modelling.geode_buggy.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.yaw = q.body_y_rotation;",
+          "v.speed = 0.0;",
+          "v.accel = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_time = 0.0;",
+          "v.drift_fx = 0.0;",
+          "v.rev = 360.0;",
+          "v.spin_rotor = 0.0;",
+          "v.spin_wheel_fr = 0.0;",
+          "v.spin_wheel_rr = 0.0;",
+          "v.spin_wheel_fl = 0.0;",
+          "v.spin_wheel_rl = 0.0;"
+        ],
+        "pre_animation": [
+          "v.dt = math.clamp(q.delta_time, 0.001, 0.25);",
+          "v.k = math.min(1.0, v.dt * 6.0);",
+          "v.dyaw = q.body_y_rotation - v.yaw;",
+          "v.dyaw = v.dyaw - 360.0 * math.round(v.dyaw / 360.0);",
+          "v.yaw = q.body_y_rotation;",
+          "v.fwd = math.cos(v.yaw) * q.movement_direction(2) - math.sin(v.yaw) * q.movement_direction(0);",
+          "v.last = v.speed;",
+          "v.speed = v.speed + ((v.fwd < -0.3 ? -1.0 : 1.0) * q.ground_speed - v.speed) * v.k;",
+          "v.accel = v.accel + (math.clamp((v.speed - v.last) / v.dt / 6.0, -1.0, 1.0) - v.accel) * v.k;",
+          "v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) - v.steer) * v.k;",
+          "v.drifting = q.property('modelling:drift');",
+          "v.drift = v.drift + ((v.drifting ? (v.steer < 0.0 ? -1.0 : 1.0) : 0.0) - v.drift) * math.min(1.0, v.dt * 8.0);",
+          "v.drift_time = v.drifting ? v.drift_time + v.dt : 0.0;",
+          "v.drift_fx = v.drifting ? (v.drift_time < 1.75 ? v.drift_time + 0.05 : 1.8 + math.mod(v.drift_time - 1.75, 0.9)) : 0.0;",
+          "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
+          "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
+          "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
+          "v.spin_wheel_fr = math.mod(v.spin_wheel_fr + v.dt * v.speed * 183.346, 360.0);",
+          "v.spin_wheel_rr = math.mod(v.spin_wheel_rr + v.dt * v.speed * 183.346, 360.0);",
+          "v.spin_wheel_fl = math.mod(v.spin_wheel_fl + v.dt * v.speed * 183.346, 360.0);",
+          "v.spin_wheel_rl = math.mod(v.spin_wheel_rl + v.dt * v.speed * 183.346, 360.0);"
+        ],
+        "animate": [
+          "motion",
+          "action",
+          "steer",
+          "pitch",
+          {
+            "drift": "v.drift"
+          },
+          "drift_fx"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.geode_buggy"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

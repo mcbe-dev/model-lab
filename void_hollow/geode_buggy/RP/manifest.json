@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Buggy RP",
+    "description": "Void Hollow • Geode Buggy",
+    "uuid": "b85efce4-e3c1-48e3-899e-2bdfde1b48cb",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0121d580-aebb-4eb0-8888-775914866bbe",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

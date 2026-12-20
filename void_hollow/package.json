@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "Bedrock creatures and terrain of the Void Hollow",
   "scripts": {
-    "test": "node check.mjs && npm --prefix void_watcher test",
-    "build": "node build.mjs && node void_watcher/render.mjs && node render.mjs && node docs.mjs"
+    "test": "node check.mjs && node kart-check.mjs && npm --prefix void_watcher test",
+    "build": "node build.mjs && node void_watcher/render.mjs && node render.mjs && node kart-render.mjs && node docs.mjs"
   },
   "type": "commonjs",
   "private": true,

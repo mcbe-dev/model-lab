@@ -1,0 +1,677 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:rift_racer",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:action": {
+          "type": "enum",
+          "values": [
+            "none",
+            "start",
+            "boost",
+            "nitro",
+            "spin",
+            "hit",
+            "slip",
+            "bump",
+            "ramp_jump",
+            "respawn",
+            "showoff",
+            "finish",
+            "item"
+          ],
+          "default": "none",
+          "client_sync": true
+        },
+        "modelling:drift": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "kart",
+          "vehicle",
+          "inanimate"
+        ]
+      },
+      "minecraft:collision_box": {
+        "width": 1.4,
+        "height": 0.9
+      },
+      "minecraft:health": {
+        "value": 30,
+        "max": 30
+      },
+      "minecraft:physics": {
+        "has_gravity": true,
+        "has_collision": true
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:knockback_resistance": {
+        "value": 1
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:jump.static": {},
+      "minecraft:input_ground_controlled": {},
+      "minecraft:rideable": {
+        "seat_count": 1,
+        "family_types": [
+          "player"
+        ],
+        "interact_text": "action.interact.ride.boat",
+        "pull_in_entities": false,
+        "seats": [
+          {
+            "position": [
+              0,
+              0.35,
+              0.15
+            ]
+          }
+        ]
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "fall",
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "has_damage",
+                "value": "fatal"
+              },
+              "event": "modelling:wreck"
+            },
+            "deals_damage": "no"
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "modelling:cruise": {
+        "minecraft:movement": {
+          "value": 0.35
+        }
+      },
+      "modelling:boost": {
+        "minecraft:movement": {
+          "value": 0.5
+        }
+      },
+      "modelling:nitro": {
+        "minecraft:movement": {
+          "value": 0.65
+        }
+      },
+      "modelling:stall": {
+        "minecraft:movement": {
+          "value": 0.08
+        }
+      },
+      "modelling:start_timer": {
+        "minecraft:timer": {
+          "time": 2.3,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:boost_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:nitro_timer": {
+        "minecraft:timer": {
+          "time": 2.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:spin_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:hit_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:slip_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:bump_timer": {
+        "minecraft:timer": {
+          "time": 0.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:ramp_jump_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:respawn_timer": {
+        "minecraft:timer": {
+          "time": 1.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:showoff_timer": {
+        "minecraft:timer": {
+          "time": 2.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:finish_timer": {
+        "minecraft:timer": {
+          "time": 2.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:item_timer": {
+        "minecraft:timer": {
+          "time": 1.7,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:reset",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:cruise"
+          ]
+        }
+      },
+      "modelling:reset": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "none"
+        }
+      },
+      "modelling:start": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:start_timer",
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "start"
+        }
+      },
+      "modelling:boost": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:boost_timer",
+            "modelling:boost"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "boost"
+        }
+      },
+      "modelling:nitro": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:nitro_timer",
+            "modelling:nitro"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "nitro"
+        }
+      },
+      "modelling:spin": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:spin_timer",
+            "modelling:stall"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "spin"
+        }
+      },
+      "modelling:hit": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:hit_timer",
+            "modelling:stall"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "hit"
+        }
+      },
+      "modelling:slip": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:slip_timer",
+            "modelling:stall"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "slip"
+        }
+      },
+      "modelling:bump": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:bump_timer",
+            "modelling:stall"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "bump"
+        }
+      },
+      "modelling:ramp_jump": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:ramp_jump_timer",
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "ramp_jump"
+        }
+      },
+      "modelling:respawn": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:respawn_timer",
+            "modelling:stall"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "respawn"
+        }
+      },
+      "modelling:showoff": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:showoff_timer",
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "showoff"
+        }
+      },
+      "modelling:finish": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:finish_timer",
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "finish"
+        }
+      },
+      "modelling:item": {
+        "remove": {
+          "component_groups": [
+            "modelling:cruise",
+            "modelling:boost",
+            "modelling:nitro",
+            "modelling:stall",
+            "modelling:start_timer",
+            "modelling:boost_timer",
+            "modelling:nitro_timer",
+            "modelling:spin_timer",
+            "modelling:hit_timer",
+            "modelling:slip_timer",
+            "modelling:bump_timer",
+            "modelling:ramp_jump_timer",
+            "modelling:respawn_timer",
+            "modelling:showoff_timer",
+            "modelling:finish_timer",
+            "modelling:item_timer"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:item_timer",
+            "modelling:cruise"
+          ]
+        },
+        "set_property": {
+          "modelling:action": "item"
+        }
+      },
+      "modelling:drift_start": {
+        "set_property": {
+          "modelling:drift": true
+        }
+      },
+      "modelling:drift_end": {
+        "set_property": {
+          "modelling:drift": false
+        }
+      },
+      "modelling:wreck": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        }
+      }
+    }
+  }
+}

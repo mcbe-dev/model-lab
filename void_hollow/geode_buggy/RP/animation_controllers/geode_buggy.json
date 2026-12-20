@@ -1,0 +1,238 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.geode_buggy.motion": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "drive": "v.speed > 0.4"
+            },
+            {
+              "reverse": "v.speed < -0.4"
+            }
+          ]
+        },
+        "drive": {
+          "animations": [
+            "drive"
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "idle": "v.speed < 0.25"
+            }
+          ]
+        },
+        "reverse": {
+          "animations": [
+            "reverse"
+          ],
+          "blend_transition": 0.3,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "idle": "v.speed > -0.25"
+            }
+          ]
+        }
+      }
+    },
+    "controller.animation.modelling.geode_buggy.action": {
+      "initial_state": "none",
+      "states": {
+        "none": {
+          "transitions": [
+            {
+              "start": "q.property('modelling:action') == 'start'"
+            },
+            {
+              "boost": "q.property('modelling:action') == 'boost'"
+            },
+            {
+              "nitro": "q.property('modelling:action') == 'nitro'"
+            },
+            {
+              "spin": "q.property('modelling:action') == 'spin'"
+            },
+            {
+              "hit": "q.property('modelling:action') == 'hit'"
+            },
+            {
+              "slip": "q.property('modelling:action') == 'slip'"
+            },
+            {
+              "bump": "q.property('modelling:action') == 'bump'"
+            },
+            {
+              "ramp_jump": "q.property('modelling:action') == 'ramp_jump'"
+            },
+            {
+              "respawn": "q.property('modelling:action') == 'respawn'"
+            },
+            {
+              "showoff": "q.property('modelling:action') == 'showoff'"
+            },
+            {
+              "finish": "q.property('modelling:action') == 'finish'"
+            },
+            {
+              "item": "q.property('modelling:action') == 'item'"
+            }
+          ]
+        },
+        "start": {
+          "animations": [
+            "start"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'start'"
+            }
+          ]
+        },
+        "boost": {
+          "animations": [
+            "boost"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'boost'"
+            }
+          ]
+        },
+        "nitro": {
+          "animations": [
+            "nitro"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'nitro'"
+            }
+          ]
+        },
+        "spin": {
+          "animations": [
+            "spin"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'spin'"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'hit'"
+            }
+          ]
+        },
+        "slip": {
+          "animations": [
+            "slip"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'slip'"
+            }
+          ]
+        },
+        "bump": {
+          "animations": [
+            "bump"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'bump'"
+            }
+          ]
+        },
+        "ramp_jump": {
+          "animations": [
+            "ramp_jump"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'ramp_jump'"
+            }
+          ]
+        },
+        "respawn": {
+          "animations": [
+            "respawn"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'respawn'"
+            }
+          ]
+        },
+        "showoff": {
+          "animations": [
+            "showoff"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'showoff'"
+            }
+          ]
+        },
+        "finish": {
+          "animations": [
+            "finish"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'finish'"
+            }
+          ]
+        },
+        "item": {
+          "animations": [
+            "item"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "none": "q.all_animations_finished || q.property('modelling:action') != 'item'"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

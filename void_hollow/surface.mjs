@@ -31,6 +31,23 @@ export function surface(style,side,x,y,w,h){
   if(w>=6&&h>=5&&(x===1||x===w-2)&&(y===1||y===h-2))return horn[4]
   return (x*7+y*13+side*5)%9===0?E[0]:(x+2*y+side)%7===0?E[3]:E[1]
  }
+ // Kart parts. Tread grooves cross the rolling faces, exhaust flames glow from a white core,
+ // smoke is matte violet ash and the finish flag alternates basalt and ivory checks.
+ if(style==='tread'){
+  if(side>=4)return stone[edge===0?4:2]
+  return stone[(x+y)%3===0?1:edge===0?5:3]
+ }
+ // A headlight eye: a violet lens with a slit pupil and one catchlight.
+ if(style==='lamp'&&side===1){
+  const ex=(x+.5-w/2)/(w/2),ey=(y+.5-h/2)/(h/2),r=ex*ex+ey*ey
+  if(r>1.1)return stone[1]
+  if(Math.abs(x+.5-w/2)<1&&Math.abs(ey)<.8)return rgba('080411')
+  if(x===1&&y===1)return light[7]
+  return light[r>.75?(lit?3:1):y<h/2?6:4]
+ }
+ if(style==='flame')return light[edge===0?(lit?5:3):7]
+ if(style==='smoke')return rgba(side===4?'a87a92':'815975')
+ if(style==='checker')return (Math.floor(x/2)+Math.floor(y/2))%2?stone[1]:horn[4]
  // Basalt blades end in an ivory tip behind a matte violet band.
  if(style==='blade'){
   const long=w>=h,q=long?x:y,n=long?w:h,across=long?y:x,m=long?h:w

@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:halo_roadster",
+      "geometry": {
+        "default": "geometry.modelling.halo_roadster"
+      },
+      "textures": {
+        "default": "textures/entity/halo_roadster"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.halo_roadster.idle",
+        "drive": "animation.modelling.halo_roadster.drive",
+        "reverse": "animation.modelling.halo_roadster.reverse",
+        "steer": "animation.modelling.halo_roadster.steer",
+        "pitch": "animation.modelling.halo_roadster.pitch",
+        "drift": "animation.modelling.halo_roadster.drift",
+        "drift_fx": "animation.modelling.halo_roadster.drift_fx",
+        "start": "animation.modelling.halo_roadster.start",
+        "boost": "animation.modelling.halo_roadster.boost",
+        "nitro": "animation.modelling.halo_roadster.nitro",
+        "spin": "animation.modelling.halo_roadster.spin",
+        "hit": "animation.modelling.halo_roadster.hit",
+        "slip": "animation.modelling.halo_roadster.slip",
+        "bump": "animation.modelling.halo_roadster.bump",
+        "ramp_jump": "animation.modelling.halo_roadster.ramp_jump",
+        "respawn": "animation.modelling.halo_roadster.respawn",
+        "showoff": "animation.modelling.halo_roadster.showoff",
+        "finish": "animation.modelling.halo_roadster.finish",
+        "item": "animation.modelling.halo_roadster.item",
+        "motion": "controller.animation.modelling.halo_roadster.motion",
+        "action": "controller.animation.modelling.halo_roadster.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.yaw = q.body_y_rotation;",
+          "v.speed = 0.0;",
+          "v.accel = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_time = 0.0;",
+          "v.drift_fx = 0.0;",
+          "v.rev = 360.0;",
+          "v.spin_rotor = 0.0;",
+          "v.spin_wheel_fr = 0.0;",
+          "v.spin_wheel_rr = 0.0;",
+          "v.spin_wheel_fl = 0.0;",
+          "v.spin_wheel_rl = 0.0;"
+        ],
+        "pre_animation": [
+          "v.dt = math.clamp(q.delta_time, 0.001, 0.25);",
+          "v.k = math.min(1.0, v.dt * 6.0);",
+          "v.dyaw = q.body_y_rotation - v.yaw;",
+          "v.dyaw = v.dyaw - 360.0 * math.round(v.dyaw / 360.0);",
+          "v.yaw = q.body_y_rotation;",
+          "v.fwd = math.cos(v.yaw) * q.movement_direction(2) - math.sin(v.yaw) * q.movement_direction(0);",
+          "v.last = v.speed;",
+          "v.speed = v.speed + ((v.fwd < -0.3 ? -1.0 : 1.0) * q.ground_speed - v.speed) * v.k;",
+          "v.accel = v.accel + (math.clamp((v.speed - v.last) / v.dt / 6.0, -1.0, 1.0) - v.accel) * v.k;",
+          "v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) - v.steer) * v.k;",
+          "v.drifting = q.property('modelling:drift');",
+          "v.drift = v.drift + ((v.drifting ? (v.steer < 0.0 ? -1.0 : 1.0) : 0.0) - v.drift) * math.min(1.0, v.dt * 8.0);",
+          "v.drift_time = v.drifting ? v.drift_time + v.dt : 0.0;",
+          "v.drift_fx = v.drifting ? (v.drift_time < 1.75 ? v.drift_time + 0.05 : 1.8 + math.mod(v.drift_time - 1.75, 0.9)) : 0.0;",
+          "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
+          "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
+          "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
+          "v.spin_wheel_fr = math.mod(v.spin_wheel_fr + v.dt * v.speed * 229.183, 360.0);",
+          "v.spin_wheel_rr = math.mod(v.spin_wheel_rr + v.dt * v.speed * 152.789, 360.0);",
+          "v.spin_wheel_fl = math.mod(v.spin_wheel_fl + v.dt * v.speed * 229.183, 360.0);",
+          "v.spin_wheel_rl = math.mod(v.spin_wheel_rl + v.dt * v.speed * 152.789, 360.0);"
+        ],
+        "animate": [
+          "motion",
+          "action",
+          "steer",
+          "pitch",
+          {
+            "drift": "v.drift"
+          },
+          "drift_fx"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.halo_roadster"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

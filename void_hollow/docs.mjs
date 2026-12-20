@@ -5,6 +5,8 @@ import {products} from './models.mjs'
 import {items,blockRules} from './blocks.mjs'
 import {models} from './held.mjs'
 import {corners} from '../_build/depth.mjs'
+import {karts} from './karts.mjs'
+import {kartDocs} from './kart-docs.mjs'
 process.chdir(import.meta.dirname)
 const code=s=>'\x60'+s+'\x60'
 const commands=lines=>'\x60\x60\x60mcfunction\n'+lines.join('\n')+'\n\x60\x60\x60'
@@ -126,11 +128,12 @@ for(const item of items){
   '## Asset references','| View | Files |\n| --- | --- |\n| Inventory | '+files+' |\n| Held prop | [Attachable](RP/attachables/'+id+'.json) → [Geometry](RP/models/entity/'+id+'.geo.json) + [Hand poses](RP/animations/'+id+'.animation.json) + ['+tex.width+'×'+tex.height+' texture](RP/textures/entity/'+id+'.png) |',
   'Source generation is shared across [Void Hollow](../). Preserve manual edits before running the generator.'].join('\n\n')+'\n')
 }
-const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...products.filter(p=>!p.mob)]
+kartDocs()
+const members=[{id:'void_watcher',title:'Void Watcher',mob:true},...products.filter(p=>p.mob),...karts,...products.filter(p=>!p.mob)]
 const table=[...members,...items]
 const text=['# Void Hollow',
  '![Two bosses tower over a floating basalt garden around the Eye Reliquary](previews/void_hollow.png)',
- '**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, eight blocks and five items · [Repository](../README.md)',
+ '**[Download Void Hollow 1.11.0](void_hollow.mcaddon)** · Twenty-nine creatures, two juveniles, two bosses, four racing karts, eight blocks and five items · [Repository](../README.md)',
  '## The night the star fell',
  'A star struck the garden and broke into singing crystals. The island has drifted a little lower every night since. High above the shrine, the Void Watcher sends its four satellites out to search for the missing notes.',
  'Listen for three quick knocks. A bun has found a shard. The Sentinel opens the path, a fox lights the way, and a tortoise carries the humming stone home. When the Eye Reliquary finally sings in tune, a little whale will take the first new star back to the sky.',
@@ -138,6 +141,7 @@ const text=['# Void Hollow',
  'Ten newer residents share the garden. A hound and a corgi patrol the paths, a newt and a beetle work the basalt seams, and a hedgehog, a toad and a crow gather shards. A jelly, a bat and a ray keep watch from the air.',
  'Ten more followed the light. A pug and a dachshund join the patrols, a mole and a snail tend the planters, a ram, a lynx and a stag roam the terraces, a crab and a heron work the dark pools, and a dragonfly skims the crystals.',
  'Rift Wyrmlings shelter in the lee of the dragon’s wings. Eclipse Seeds trail the turning lens. Each juvenile uses its own summon identifier and appears at one third of the original model scale.',
+ 'Four racing machines run laps around the terraces. Rift Racer, Geode Buggy and Halo Roadster are open-seat karts, and Shard Cycle is a motorbike. Each one hides a booster in its engine bay and two nitro canisters in its side pods.',
  '## Inhabitants and landmarks',collectionTable(table),
  'Open a name for its story, editable model, individual clips and test commands. Blocks and items show the same still in both columns. The island and its lighting belong to the concept scene.',
  '## Building the Hollow',
@@ -152,6 +156,6 @@ const text=['# Void Hollow',
  'The story describes the garden. The add-on provides summonable animation studies, placeable blocks and held items. Attacks play on command. There is no automatic quest, pathfinding, outgoing attack damage or terrain generation.',
  '## Rebuild and verification',
  '[Void Hollow art and animation guide](GUIDE.md) · Shared silhouette, pixel palette, emission masks, animation timings and review procedure.',
- 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all forty-six product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
+ 'Use Node.js 22 or later. Install dependencies at the repository root with '+code('npm ci')+', then '+code('npm run build')+' in this directory to regenerate all fifty product directories and their previews. The generator overwrites generated assets. Save manual changes first. All creature renderers use the external particle cache described in its README. Run '+code('node docs.mjs')+' to regenerate the galleries and '+code('npm test')+' to validate packs, embedded artwork, UV bounds, keyframe parity and GIF timings.',
  'The gallery is rendered from exported geometry with offline lighting. Game import, actual block lighting, collision and entity behavior have not been tested in Bedrock.']
 fs.writeFileSync('README.md',text.join('\n\n')+'\n')

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Geode Buggy BP",
+    "description": "Void Hollow • Geode Buggy",
+    "uuid": "6c3ed97b-3fbb-41fc-831d-5162a10b7383",
+    "version": [
+      1,
+      5,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "97705e5f-6216-470a-82fd-f7550b9aaef5",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b85efce4-e3c1-48e3-899e-2bdfde1b48cb",
+      "version": [
+        1,
+        5,
+        0
+      ]
+    }
+  ]
+}

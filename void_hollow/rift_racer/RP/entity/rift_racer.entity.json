@@ -1,0 +1,97 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:rift_racer",
+      "geometry": {
+        "default": "geometry.modelling.rift_racer"
+      },
+      "textures": {
+        "default": "textures/entity/rift_racer"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.rift_racer.idle",
+        "drive": "animation.modelling.rift_racer.drive",
+        "reverse": "animation.modelling.rift_racer.reverse",
+        "steer": "animation.modelling.rift_racer.steer",
+        "pitch": "animation.modelling.rift_racer.pitch",
+        "drift": "animation.modelling.rift_racer.drift",
+        "drift_fx": "animation.modelling.rift_racer.drift_fx",
+        "start": "animation.modelling.rift_racer.start",
+        "boost": "animation.modelling.rift_racer.boost",
+        "nitro": "animation.modelling.rift_racer.nitro",
+        "spin": "animation.modelling.rift_racer.spin",
+        "hit": "animation.modelling.rift_racer.hit",
+        "slip": "animation.modelling.rift_racer.slip",
+        "bump": "animation.modelling.rift_racer.bump",
+        "ramp_jump": "animation.modelling.rift_racer.ramp_jump",
+        "respawn": "animation.modelling.rift_racer.respawn",
+        "showoff": "animation.modelling.rift_racer.showoff",
+        "finish": "animation.modelling.rift_racer.finish",
+        "item": "animation.modelling.rift_racer.item",
+        "motion": "controller.animation.modelling.rift_racer.motion",
+        "action": "controller.animation.modelling.rift_racer.action"
+      },
+      "scripts": {
+        "initialize": [
+          "v.yaw = q.body_y_rotation;",
+          "v.speed = 0.0;",
+          "v.accel = 0.0;",
+          "v.steer = 0.0;",
+          "v.drift = 0.0;",
+          "v.drift_time = 0.0;",
+          "v.drift_fx = 0.0;",
+          "v.rev = 360.0;",
+          "v.spin_rotor = 0.0;",
+          "v.spin_wheel_fr = 0.0;",
+          "v.spin_wheel_rr = 0.0;",
+          "v.spin_wheel_fl = 0.0;",
+          "v.spin_wheel_rl = 0.0;"
+        ],
+        "pre_animation": [
+          "v.dt = math.clamp(q.delta_time, 0.001, 0.25);",
+          "v.k = math.min(1.0, v.dt * 6.0);",
+          "v.dyaw = q.body_y_rotation - v.yaw;",
+          "v.dyaw = v.dyaw - 360.0 * math.round(v.dyaw / 360.0);",
+          "v.yaw = q.body_y_rotation;",
+          "v.fwd = math.cos(v.yaw) * q.movement_direction(2) - math.sin(v.yaw) * q.movement_direction(0);",
+          "v.last = v.speed;",
+          "v.speed = v.speed + ((v.fwd < -0.3 ? -1.0 : 1.0) * q.ground_speed - v.speed) * v.k;",
+          "v.accel = v.accel + (math.clamp((v.speed - v.last) / v.dt / 6.0, -1.0, 1.0) - v.accel) * v.k;",
+          "v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) - v.steer) * v.k;",
+          "v.drifting = q.property('modelling:drift');",
+          "v.drift = v.drift + ((v.drifting ? (v.steer < 0.0 ? -1.0 : 1.0) : 0.0) - v.drift) * math.min(1.0, v.dt * 8.0);",
+          "v.drift_time = v.drifting ? v.drift_time + v.dt : 0.0;",
+          "v.drift_fx = v.drifting ? (v.drift_time < 1.75 ? v.drift_time + 0.05 : 1.8 + math.mod(v.drift_time - 1.75, 0.9)) : 0.0;",
+          "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
+          "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
+          "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
+          "v.spin_wheel_fr = math.mod(v.spin_wheel_fr + v.dt * v.speed * 305.577, 360.0);",
+          "v.spin_wheel_rr = math.mod(v.spin_wheel_rr + v.dt * v.speed * 203.718, 360.0);",
+          "v.spin_wheel_fl = math.mod(v.spin_wheel_fl + v.dt * v.speed * 305.577, 360.0);",
+          "v.spin_wheel_rl = math.mod(v.spin_wheel_rl + v.dt * v.speed * 203.718, 360.0);"
+        ],
+        "animate": [
+          "motion",
+          "action",
+          "steer",
+          "pitch",
+          {
+            "drift": "v.drift"
+          },
+          "drift_fx"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.rift_racer"
+      ],
+      "spawn_egg": {
+        "base_color": "#231833",
+        "overlay_color": "#dc48ee"
+      }
+    }
+  }
+}

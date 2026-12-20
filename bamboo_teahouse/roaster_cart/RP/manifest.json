@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Roaster Cart RP",
+    "description": "Bamboo Teahouse • Roaster Cart",
+    "uuid": "0faa55bb-ebe4-4252-8f31-a84b735739d8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "62913590-f75e-43e4-881f-24af9eb8d358",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

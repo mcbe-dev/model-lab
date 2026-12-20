@@ -1091,6 +1091,77 @@ function dumpling(f, i) {
  }
  return cream(f)
 }
+// Teahouse machines: cast-iron stoves with one fire window, brass rivets, red lacquer and bamboo vanes.
+// A rivet sits two texels in from each corner of a large face.
+function rivet(f, head, shadow) {
+ const {x, y, W, H} = f
+ if (W < 6 || H < 5) return
+ const X = Math.min(x, W - 1 - x), Y = Math.min(y, H - 1 - y)
+ if (X === 1 && Y === 1) return head
+ if (X === 1 && Y === 2 && y > H / 2 || X === 2 && Y === 1 && x > W / 2) return shadow
+}
+const castiron = (f, base = 2) => shade('iron', base, f, {lift: .4, grain: .26})
+// Fire behind a window: a white-gold core that glows in the dark, then orange and red flame towards the frame.
+function fire(f, cx, cy) {
+ const d = Math.hypot(f.x + .5 - cx, (f.y + .5 - cy) * 1.15) + (cluster(f.x, f.y, f.W, f.H, 31, 1) - .5) * .9
+ if (d < 1.6) return ramps.ember[d < .9 ? 3 : 2]
+ if (d < 2.6) return ramps.ember[1]
+ return ramps.lamp[clamp(6.2 - d * .9, 6)]
+}
+Object.assign(styles, {
+ firebox(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 1) return castiron(f)
+  const edge = rim(f)
+  if (edge === 0) return ramps.iron[x === 0 || y === 0 ? 4 : 1]
+  if (edge === 1) return rivet(f, ramps.gold[5], ramps.iron[0]) ?? grain('gold', x === 1 || y === 1 ? 4 : 2, f, .2)
+  if (edge === 2) return ramps.ink[(x + y) % 3 ? 0 : 1]
+  if (y === 3 && H > 8) return ramps.lamp[x % 3 ? 1 : 0]
+  return fire(f, W / 2, H * .6)
+ },
+ // Tetsubin skin: rows of raised hobnails with a lit top texel, on a grained iron field.
+ arare(f) {
+  const {x, y, side} = f
+  if (side > 3) return castiron(f, side === 4 ? 2 : 1)
+  if (f.y === 0) return ramps.iron[4]
+  const row = Math.floor(y / 3), bump = (x + row * 2) % 4
+  if (y % 3 === 1 && bump === 1) return ramps.iron[4]
+  if (y % 3 === 2 && bump === 1) return ramps.iron[0]
+  return castiron(f)
+ },
+ enamel(f) {
+  const {x, y, side} = f
+  if (rim(f) === 0 && side < 4 && (y === 0 || x === 0)) return ramps.gold[3]
+  return rivet(f, ramps.gold[5], ramps.scarlet[0]) ?? shade('scarlet', 3, f, {grain: .24})
+ },
+ brassplate: f => rivet(f, ramps.gold[5], ramps.gold[0]) ?? shade('gold', 3, f, {grain: .26}),
+ jadeplate: f => rivet(f, ramps.gold[5], ramps.jade[0]) ?? shade('jade', 3, f, {grain: .26}),
+ // Bamboo vane: a long culm blade with dark ink node bands every six texels, like a toy bamboo dragonfly.
+ vane(f) {
+  const along = f.W > f.H ? f.x : f.y
+  if (along % 6 === 2 || along % 6 === 3) return ramps.ink[3 - along % 2]
+  return grain('bamboo', f.side === 4 ? 5 : 4, f, .26)
+ },
+ steam(f) {
+  const n = cluster(f.x, f.y, f.W, f.H, f.side + 5, 1)
+  return ramps.linen[clamp((f.side === 4 ? 5 : f.side === 5 ? 2 : 4.2 - f.y / f.H) + (n > .75 ? 1 : n < .2 ? -1 : 0), 5)]
+ },
+ // Roasting drum: bamboo staves along the axle with dark seams and a brass hoop at each end.
+ roaster(f) {
+  const {x, y, W, side} = f
+  if (side === 0 || side === 2) return Math.hypot(x + .5 - W / 2, y + .5 - f.H / 2) < 1.6 ? ramps.gold[4] : castiron(f, 1)
+  if (x === 0 || x === W - 1) return ramps.gold[x ? 2 : 4]
+  if (y % 3 === 2) return ramps.bamboo[1]
+  return grain('bamboo', y % 3 ? 4 : 5, f, .26)
+ },
+ // Stove grille: horizontal slots with a warm glow deep inside.
+ grille(f) {
+  const {y, H, side} = f
+  if (side !== 1 && side !== 3 || f.W < 5 || H < 4) return castiron(f)
+  if (rim(f) === 0) return ramps.iron[4]
+  return y % 2 ? ramps.lamp[1 + (f.x % 4 === 1 ? 1 : 0)] : ramps.iron[1]
+ }
+})
 export function color(paint, face) {
  const [style, option] = paint.split(':')
  if (style === 'frame') return frame(face, option)

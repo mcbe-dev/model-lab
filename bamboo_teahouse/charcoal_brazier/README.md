@@ -6,7 +6,7 @@ An iron brazier that keeps the kettle warm between orders. Its vents glow red wh
 
 [Standalone add-on](charcoal_brazier.mcaddon) · [Blockbench project](charcoal_brazier.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/give @s modelling:charcoal_brazier`. The model has 16 cubes. The block emits light level 12 and has a solid collision box.
+Enable both packs and run `/give @s modelling:charcoal_brazier`. The model has 25 cubes. The block emits light level 12 and has a solid collision box.
 
 ## Orthographic views
 

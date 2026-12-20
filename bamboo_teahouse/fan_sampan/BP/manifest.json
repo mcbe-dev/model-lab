@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fan Sampan BP",
+    "description": "Bamboo Teahouse • Fan Sampan",
+    "uuid": "f4d14aa9-52bd-4936-80f9-1f1c8372f555",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "674e09ad-24b7-4535-828f-fa1ec4a58a7e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "11dce6d2-5c38-495d-896e-479c1b17a41a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

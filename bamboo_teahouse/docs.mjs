@@ -11,11 +11,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Bamboo Teahouse
 
-![A panda chef, twenty-nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, thirty-five kitchen creatures and machines and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all fifty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-six members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
@@ -24,6 +24,8 @@ Smaller guests came with the groceries. Three dumplings left their basket, a chi
 The second wave of guests arrived with the spring tea. A packhorse brings pressed tea cakes up the old road, a shiba lights the way home with a lantern on its harness and a tabby picks leaves under a hat twice her width. A hedgehog with whisk tines froths the matcha, a mandarin drake waddles between the tables and a mantis offers dumplings with its chopsticks. A hamster guards a stolen sesame ball, a piglet sleeps in a teacup, a pekingese opens its fan for anyone who admires it and a moth wakes whenever the lanterns are lit.
 
 The third wave came for the harvest festival. A corgi delivers mooncakes in a gift box, a dachshund carries a bowl of noodles the length of its back and a puppy wears the lion dance head it never returned. A red panda guards the soup pot with a ladle strapped on like a sword, a pangolin wears porcelain spoons for scales and a tanuki keeps the accounts on its abacus. A goat brings herbs from the terraces, a rooster wakes the kitchen, a water buffalo hauls the rice harvest and a swallow flies like the paper kites over the courtyard.
+
+The kitchen stoves started running errands on their own. A cast-iron kettle flies on a bamboo dragonfly rotor and brings hot water to any table that waves. A charcoal stove between two rotors lowers steamer baskets on a cord, and a tea roaster rolls the yard turning oolong in its bamboo drum. A river sampan rides a cushion of steam behind its stern fan, a lantern stove walks to the night market on two bamboo stilts with a pinwheel on its roof, and a rice cooker hops about on one bamboo spring, rattling its lid each time it lands.
 
 ## Playing in Bedrock
 
@@ -35,7 +37,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty creatures are passive. Silk Magpie, Lantern Moth and Kite Swallow move with ground navigation while their models hover. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
+All thirty-six creatures are passive. Silk Magpie, Lantern Moth, Kite Swallow, Kettle Copter, Steamer Drone and Fan Sampan move with ground navigation while their models hover. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

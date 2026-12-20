@@ -37,7 +37,9 @@ export function renderScene(models) {
   ['teacup_piglet', 136, 0, -76, .6, .4, 10, 6], ['chopstick_mantis', -116, 0, -26, -1, .8, 14, 6], ['fan_pekingese', 140, 0, -14, .9, .5, 14, 7],
   ['paddy_buffalo', 98, 0, -30, .8, .5, 26, 12], ['mooncake_corgi', -60, 0, -30, -.5, .4, 12, 7], ['noodle_dachshund', 62, 0, -22, .5, .3, 14, 6],
   ['lion_dance_pup', -46, 0, 8, -.3, .6, 12, 7], ['ladle_red_panda', -140, 0, -34, -.9, .5, 12, 7], ['spoon_pangolin', 108, 0, -58, .6, .3, 10, 6],
-  ['abacus_tanuki', -128, 0, 4, -.8, .5, 12, 7], ['herb_goat', -84, 0, -4, -.4, .5, 12, 7]
+  ['abacus_tanuki', -128, 0, 4, -.8, .5, 12, 7], ['herb_goat', -84, 0, -4, -.4, .5, 12, 7],
+  ['roaster_cart', 70, 0, -46, .6, .4, 12, 14], ['lantern_strider', 122, 0, -2, .6, .5, 8, 8],
+  ['cooker_hopper', -108, 0, -10, -.5, .6, 8, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .5)
  for (const s of sides) view.shadow([s * 146, 0, 46], 14, 6, .5)
@@ -61,6 +63,9 @@ export function renderScene(models) {
  put('dumpling_trio', 62, 78, 6, -.1, .3, 'hop')
  put('dawn_rooster', -72, 16, 64, -.3, .4)
  put('kite_swallow', -14, 100, 40, -.4, .5)
+ put('kettle_copter', -40, 120, 20, .5, .3)
+ put('steamer_drone', -106, 92, 4, -.9, .5)
+ put('fan_sampan', 40, 104, 20, .9, .4)
  view.halo(3.6, .45)
  return view.finish()
 }

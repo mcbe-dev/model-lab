@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:roaster_cart",
+      "geometry": {
+        "default": "geometry.modelling.roaster_cart"
+      },
+      "textures": {
+        "default": "textures/entity/roaster_cart",
+        "dim1": "textures/entity/roaster_cart_dim1",
+        "dim2": "textures/entity/roaster_cart_dim2",
+        "dim3": "textures/entity/roaster_cart_dim3",
+        "dim4": "textures/entity/roaster_cart_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.roaster_cart.idle",
+        "roll": "animation.modelling.roaster_cart.roll",
+        "roast": "animation.modelling.roaster_cart.roast",
+        "hit": "animation.modelling.roaster_cart.hit",
+        "death": "animation.modelling.roaster_cart.death",
+        "state": "controller.animation.modelling.roaster_cart"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.roaster_cart"
+      ],
+      "spawn_egg": {
+        "base_color": "#31343e",
+        "overlay_color": "#c68e4a"
+      }
+    }
+  }
+}

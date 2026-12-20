@@ -6,7 +6,7 @@ import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
-import {vertices, bounds, poseAt} from './rig.mjs'
+import {vertices, bounds, poseAt, effect} from './rig.mjs'
 import {clashes} from './clearance.mjs'
 import {items} from './items.mjs'
 
@@ -130,7 +130,7 @@ function checkMotion({id, bones}, clips, view) {
    assert(growth < 1.8, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 20)
   }
   for (let i = 0; i <= clip.animation_length * 20; i++) {
-   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20)))
+   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20), bone => !effect(bone.name)))
    assert(low[1] > -1, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
    assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
    for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')

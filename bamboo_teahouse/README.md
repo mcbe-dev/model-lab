@@ -1,6 +1,6 @@
 # Bamboo Teahouse
 
-![A panda chef, twenty-nine kitchen creatures and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
+![A panda chef, thirty-five kitchen creatures and machines and the teahouse blocks on a jade stage](previews/bamboo_teahouse.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -34,6 +34,12 @@
 | [Dawn Rooster](dawn_rooster/) | ![Dawn Rooster](dawn_rooster/previews/dawn_rooster-3d.png) | ![Dawn Rooster full animation](dawn_rooster/previews/dawn_rooster-all.gif) |
 | [Paddy Buffalo](paddy_buffalo/) | ![Paddy Buffalo](paddy_buffalo/previews/paddy_buffalo-3d.png) | ![Paddy Buffalo full animation](paddy_buffalo/previews/paddy_buffalo-all.gif) |
 | [Kite Swallow](kite_swallow/) | ![Kite Swallow](kite_swallow/previews/kite_swallow-3d.png) | ![Kite Swallow full animation](kite_swallow/previews/kite_swallow-all.gif) |
+| [Kettle Copter](kettle_copter/) | ![Kettle Copter](kettle_copter/previews/kettle_copter-3d.png) | ![Kettle Copter full animation](kettle_copter/previews/kettle_copter-all.gif) |
+| [Steamer Drone](steamer_drone/) | ![Steamer Drone](steamer_drone/previews/steamer_drone-3d.png) | ![Steamer Drone full animation](steamer_drone/previews/steamer_drone-all.gif) |
+| [Roaster Cart](roaster_cart/) | ![Roaster Cart](roaster_cart/previews/roaster_cart-3d.png) | ![Roaster Cart full animation](roaster_cart/previews/roaster_cart-all.gif) |
+| [Fan Sampan](fan_sampan/) | ![Fan Sampan](fan_sampan/previews/fan_sampan-3d.png) | ![Fan Sampan full animation](fan_sampan/previews/fan_sampan-all.gif) |
+| [Lantern Strider](lantern_strider/) | ![Lantern Strider](lantern_strider/previews/lantern_strider-3d.png) | ![Lantern Strider full animation](lantern_strider/previews/lantern_strider-all.gif) |
+| [Cooker Hopper](cooker_hopper/) | ![Cooker Hopper](cooker_hopper/previews/cooker_hopper-3d.png) | ![Cooker Hopper full animation](cooker_hopper/previews/cooker_hopper-all.gif) |
 | [Steamer Stack](steamer_stack/) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) | ![Steamer Stack](steamer_stack/previews/steamer_stack-3d.png) |
 | [Scallion Pot](scallion_pot/) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) | ![Scallion Pot](scallion_pot/previews/scallion_pot-3d.png) |
 | [Bamboo Stalk](bamboo_stalk/) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) | ![Bamboo Stalk](bamboo_stalk/previews/bamboo_stalk-3d.png) |
@@ -55,7 +61,7 @@
 | [Kitchen Cleaver](kitchen_cleaver/) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) | ![Kitchen Cleaver](kitchen_cleaver/previews/kitchen_cleaver-3d.png) |
 | [Blossom Charm](blossom_charm/) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) | ![Blossom Charm](blossom_charm/previews/blossom_charm-3d.png) |
 
-[Download all fifty members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-six members](bamboo_teahouse.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The teahouse stands where the mountain road runs out of excuses. A panda cooks, a boar delivers and a magpie takes the orders. The sage in the corner arrived for lunch three hundred years ago and has not finished the bowl.
 
@@ -64,6 +70,8 @@ Smaller guests came with the groceries. Three dumplings left their basket, a chi
 The second wave of guests arrived with the spring tea. A packhorse brings pressed tea cakes up the old road, a shiba lights the way home with a lantern on its harness and a tabby picks leaves under a hat twice her width. A hedgehog with whisk tines froths the matcha, a mandarin drake waddles between the tables and a mantis offers dumplings with its chopsticks. A hamster guards a stolen sesame ball, a piglet sleeps in a teacup, a pekingese opens its fan for anyone who admires it and a moth wakes whenever the lanterns are lit.
 
 The third wave came for the harvest festival. A corgi delivers mooncakes in a gift box, a dachshund carries a bowl of noodles the length of its back and a puppy wears the lion dance head it never returned. A red panda guards the soup pot with a ladle strapped on like a sword, a pangolin wears porcelain spoons for scales and a tanuki keeps the accounts on its abacus. A goat brings herbs from the terraces, a rooster wakes the kitchen, a water buffalo hauls the rice harvest and a swallow flies like the paper kites over the courtyard.
+
+The kitchen stoves started running errands on their own. A cast-iron kettle flies on a bamboo dragonfly rotor and brings hot water to any table that waves. A charcoal stove between two rotors lowers steamer baskets on a cord, and a tea roaster rolls the yard turning oolong in its bamboo drum. A river sampan rides a cushion of steam behind its stern fan, a lantern stove walks to the night market on two bamboo stilts with a pinwheel on its roof, and a rice cooker hops about on one bamboo spring, rattling its lid each time it lands.
 
 ## Playing in Bedrock
 
@@ -100,6 +108,12 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:dawn_rooster ~ ~ ~
 /summon modelling:paddy_buffalo ~ ~ ~
 /summon modelling:kite_swallow ~ ~ ~
+/summon modelling:kettle_copter ~ ~ ~
+/summon modelling:steamer_drone ~ ~ ~
+/summon modelling:roaster_cart ~ ~ ~
+/summon modelling:fan_sampan ~ ~ ~
+/summon modelling:lantern_strider ~ ~ ~
+/summon modelling:cooker_hopper ~ ~ ~
 /give @s modelling:steamer_stack
 /give @s modelling:scallion_pot
 /give @s modelling:bamboo_stalk
@@ -122,7 +136,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:blossom_charm
 ```
 
-All thirty creatures are passive. Silk Magpie, Lantern Moth and Kite Swallow move with ground navigation while their models hover. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
+All thirty-six creatures are passive. Silk Magpie, Lantern Moth, Kite Swallow, Kettle Copter, Steamer Drone and Fan Sampan move with ground navigation while their models hover. Each creature performs its signature gesture every twelve seconds while it rests. The attack clips of Wok Panda, Steamer Boar and Noodle Sage are animation studies. They run on command and deal no damage.
 
 ```text
 /event entity @e[type=modelling:wok_panda,c=1] modelling:slam

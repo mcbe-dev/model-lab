@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lantern Strider BP",
+    "description": "Bamboo Teahouse • Lantern Strider",
+    "uuid": "4aa329ad-a9ae-41a1-8bb8-a0ca409cdf09",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3fb53cce-24cc-465b-8802-392e83cd0d23",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c1d6a4a5-c57e-4d80-8ec2-718bd2148eed",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

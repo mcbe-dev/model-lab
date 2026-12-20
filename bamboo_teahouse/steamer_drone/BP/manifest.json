@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamer Drone BP",
+    "description": "Bamboo Teahouse • Steamer Drone",
+    "uuid": "66af1cb5-f945-4afb-8dc6-5e08e47973ef",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "dbe2d8ba-4207-4130-8549-51e618edd78a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "10525309-f05f-4f56-888a-a2e513019ac7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

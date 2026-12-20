@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kettle Copter BP",
+    "description": "Bamboo Teahouse • Kettle Copter",
+    "uuid": "5a9336b3-c2c4-4bf4-831d-029b2df7d516",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2e1a23bf-6799-4aaf-886c-bf57922ebfc5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "0e7dc15e-6a12-43c9-89a1-8a22e0f57fce",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cooker_hopper",
+      "geometry": {
+        "default": "geometry.modelling.cooker_hopper"
+      },
+      "textures": {
+        "default": "textures/entity/cooker_hopper",
+        "dim1": "textures/entity/cooker_hopper_dim1",
+        "dim2": "textures/entity/cooker_hopper_dim2",
+        "dim3": "textures/entity/cooker_hopper_dim3",
+        "dim4": "textures/entity/cooker_hopper_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cooker_hopper.idle",
+        "hop": "animation.modelling.cooker_hopper.hop",
+        "boil": "animation.modelling.cooker_hopper.boil",
+        "hit": "animation.modelling.cooker_hopper.hit",
+        "death": "animation.modelling.cooker_hopper.death",
+        "state": "controller.animation.modelling.cooker_hopper"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cooker_hopper"
+      ],
+      "spawn_egg": {
+        "base_color": "#cc3836",
+        "overlay_color": "#24262e"
+      }
+    }
+  }
+}

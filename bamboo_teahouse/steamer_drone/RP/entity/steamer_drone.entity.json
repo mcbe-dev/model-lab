@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:steamer_drone",
+      "geometry": {
+        "default": "geometry.modelling.steamer_drone"
+      },
+      "textures": {
+        "default": "textures/entity/steamer_drone",
+        "dim1": "textures/entity/steamer_drone_dim1",
+        "dim2": "textures/entity/steamer_drone_dim2",
+        "dim3": "textures/entity/steamer_drone_dim3",
+        "dim4": "textures/entity/steamer_drone_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.steamer_drone.idle",
+        "fly": "animation.modelling.steamer_drone.fly",
+        "deliver": "animation.modelling.steamer_drone.deliver",
+        "hit": "animation.modelling.steamer_drone.hit",
+        "death": "animation.modelling.steamer_drone.death",
+        "state": "controller.animation.modelling.steamer_drone"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.steamer_drone"
+      ],
+      "spawn_egg": {
+        "base_color": "#b4282c",
+        "overlay_color": "#eac27c"
+      }
+    }
+  }
+}

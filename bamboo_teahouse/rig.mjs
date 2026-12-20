@@ -38,10 +38,12 @@ export function poseAt(bones, clip, time) {
 export function transforms(bones, pose) {
  const table = {}
  for (const {name, pivot, parent} of bones) {
-  const {position, rotation} = pose?.[name] ?? still()
+  const {position, rotation, scale} = {...still(), ...pose?.[name]}
   const turn = handed(rotation)
   table[name] = (point, direction = false) => {
-   const moved = direction ? rotate(point, turn) : add(add(rotate(subtract(point, pivot), turn), pivot), position)
+   const moved = direction
+    ? rotate(point, turn)
+    : add(add(rotate(subtract(point, pivot).map((v, i) => v * scale[i]), turn), pivot), position)
    return parent ? table[parent](moved, direction) : moved
   }
  }
@@ -72,3 +74,5 @@ export function bounds(points) {
  })
  return {low, high}
 }
+// Steam puffs grow from nothing and drift away: they never collide or touch the ground.
+export const effect = name => /^steam_/.test(name)

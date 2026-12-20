@@ -4,7 +4,7 @@ The wok panda's spare cleaver. A broad iron blade on a bamboo handle, sharp enou
 
 ![Three-quarter view of Kitchen Cleaver](previews/kitchen_cleaver-3d.png)
 
-**3 wide × 15 high × 7.5 deep** · 5 cubes · [Blockbench project](kitchen_cleaver.bbmodel) · [Standalone add-on](kitchen_cleaver.mcaddon) · [Bamboo Teahouse](../)
+**3 wide × 16 high × 7.5 deep** · 6 cubes · [Blockbench project](kitchen_cleaver.bbmodel) · [Standalone add-on](kitchen_cleaver.mcaddon) · [Bamboo Teahouse](../)
 
 ## Hand poses
 

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:fan_sampan",
+      "geometry": {
+        "default": "geometry.modelling.fan_sampan"
+      },
+      "textures": {
+        "default": "textures/entity/fan_sampan",
+        "dim1": "textures/entity/fan_sampan_dim1",
+        "dim2": "textures/entity/fan_sampan_dim2",
+        "dim3": "textures/entity/fan_sampan_dim3",
+        "dim4": "textures/entity/fan_sampan_dim4"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.fan_sampan.idle",
+        "glide": "animation.modelling.fan_sampan.glide",
+        "swerve": "animation.modelling.fan_sampan.swerve",
+        "hit": "animation.modelling.fan_sampan.hit",
+        "death": "animation.modelling.fan_sampan.death",
+        "state": "controller.animation.modelling.fan_sampan"
+      },
+      "scripts": {
+        "initialize": [
+          "v.fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.fan_sampan"
+      ],
+      "spawn_egg": {
+        "base_color": "#85542e",
+        "overlay_color": "#cc3836"
+      }
+    }
+  }
+}

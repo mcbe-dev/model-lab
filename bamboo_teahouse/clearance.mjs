@@ -1,4 +1,4 @@
-import {transforms, cubeSpace} from './rig.mjs'
+import {transforms, cubeSpace, effect} from './rig.mjs'
 
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
@@ -32,7 +32,8 @@ function depth(a, b) {
  }
  return least
 }
-export function clashes(bones, poses) {
+export function clashes(rig, poses) {
+ const bones = rig.filter(({name}) => !effect(name))
  const rest = solids(bones), worst = {}
  const pairs = rest.flatMap((a, i) => rest.slice(i + 1).flatMap((b, k) =>
   a.bone === b.bone ? [] : [[i, i + 1 + k, depth(a, b)]]))

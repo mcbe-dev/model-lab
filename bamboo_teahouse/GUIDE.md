@@ -1,6 +1,6 @@
 # Bamboo Teahouse art and animation guide
 
-Use this guide for new members of the kitchen. The [gallery](README.md) shows the thirty creatures, fifteen blocks and five items that set the style.
+Use this guide for new members of the kitchen. The [gallery](README.md) shows the thirty-six creatures, fifteen blocks and five items that set the style.
 
 ## Shape and rig
 
@@ -10,6 +10,7 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
 - Use flat planes for ribbons, bibs, banners and fringes. Keep hands and paws as plain blocks. Give shoulder armor a bone of its own beside the arm so that it stays still while the arm turns.
 - Keep block models within 30 units on each axis and on a single bone.
+- Build the kitchen machines like appliances, never animals: one cast-iron stove with a single `firebox` window for a face, brass rivets, red `enamel` lacquer, bamboo `vane` blades with ink node bands and one part that spins or pumps. Name their vapor bones `steam_0` to `steam_2`; the checks and `p.land` ignore them.
 - Model items as hand props between 4 and 18 units tall in [items.mjs](items.mjs). Start each with a `grip_root` bone at the point the hand holds; the build binds it to the hand and writes the attachable and its first- and third-person `hold` pose. Build round props such as cups and buns from stepped slabs that do not overlap, so their outlines stay crisp at hand scale.
 - Build blocks from the kitchen's own materials: cured bamboo, dark wood, red lacquer, jade glaze, porcelain, charcoal tile and iron. Keep faces and creature silhouettes on the creatures. Full cubes such as Bamboo Slats and Roof Tile use `wrapNoise` in [paint.mjs](paint.mjs) so their patterns repeat across neighboring blocks.
 
@@ -36,10 +37,10 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 | Orange | `a44a10 cc6c18 ee8e24 fcae3c ffcc66` | Carrots, beaks and yolk |
 | Pink | `8e3e4c b45a66 cf7680 e4949a f4b4b4` | Cheeks, snout, mouths and the lotus bud |
 | Glow | `58e89c 84f8b4 acffd0 d8ffe8` | Mint eyes |
-| Ember | `f0c43c ffdc64 fff09c fffad0` | Yellow eyes |
-| Lamp | `a81818 cc2420 ec3c28 ff6438 ffb454 ffe890 fffbd8` | Lantern silk |
+| Ember | `f0c43c ffdc64 fff09c fffad0` | Yellow eyes and the hot core of a machine's fire window |
+| Lamp | `a81818 cc2420 ec3c28 ff6438 ffb454 ffe890 fffbd8` | Lantern silk and the flames around a fire window |
 
-Three drawings in [motifs.mjs](motifs.mjs) tie the members together. The four-petal blossom marks house property such as the counter, banner, lantern, teapot and apron. The square spiral marks travelers and cookware. The bun belongs to the chef. Each motif has odd and even sizes so that it lands on whole pixels. Reserve the glow and ember ramps for eyes.
+Three drawings in [motifs.mjs](motifs.mjs) tie the members together. The four-petal blossom marks house property such as the counter, banner, lantern, teapot and apron. The square spiral marks travelers and cookware. The bun belongs to the chef. Each motif has odd and even sizes so that it lands on whole pixels. Reserve the glow and ember ramps for eyes and the core of a machine's fire window.
 
 ## Emission
 
@@ -56,7 +57,7 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 | Hit | Recoil for 0.4 seconds with closed eyes. |
 | Death | Stagger, topple as one body, bounce once and hold. |
 
-[motion.mjs](motion.mjs) writes keys from these curves at 20 fps and drops the keys that a straight line already covers. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. List a root bone in `settle` to rest its lowest corner on the ground in every frame.
+[motion.mjs](motion.mjs) writes keys from these curves at 20 fps and drops the keys that a straight line already covers. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. List a root bone in `settle` to rest its lowest corner on the ground in every frame. Machines call `p.land` instead, and `puffs` grows each steam bone from nothing, drifts it and shrinks it away with the `scale` channel.
 
 Lids sit inside the head and slide forward to close, so the eyes need no extra textures. The wok rises slightly as it tilts to stay clear of the paw. Use the same idea wherever a held object turns on a hand.
 

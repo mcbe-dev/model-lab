@@ -48,7 +48,7 @@ export function paint(p){
      if(H>4&&y>=H-1-(x*7+Math.floor(x/2)*5)%3)t-=1
      if(m==='wax'&&y<2+(x*3)%5)t=4
     }
-    let pal=m==='script'?'wax':symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
+    let pal=m==='window'?'gold':m==='enamel'?'robe':m==='blade'?'ivory':m==='script'?'wax':symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
     if(m==='prism'){
      const top=b===0&&a===d
      t=(top?[5,4,4,3]:[3,2,1,0])[y*W+x]
@@ -112,6 +112,20 @@ export function paint(p){
     if(m==='jade'&&W>2&&H>2){
      if(i===0||j===0)hex=ramps.teal[bevel?4:2]
      else if(x+y===Math.floor(W/2)+Math.floor(H/2)-1)hex=ramps.star[4]
+    }
+    if(m==='window'&&front){
+     // The machine face: a gold bezel, a dark inner frame and starlight that brightens toward a low center.
+     const cx=(W-1)/2,cy=(H-1)*.56,r=Math.hypot((x-cx)/(W/2),(y-cy)/(H/2))+((x+y)%2?.06:0)
+     if(i===0||j===0)hex=ramps.gold[bevel?4:2]
+     else if(i===1||j===1)hex=ramps.ink[i===1&&j===1?1:0]
+     else hex=r<.22?ramps.star[5]:r<.4?ramps.star[1]:r<.6?ramps.jade[4]:r<.8?ramps.jade[2]:ramps.teal[1]
+     if(i>2&&j>2&&r>.4&&patch%13===4)hex=ramps.star[3]
+    }
+    if(m==='enamel'&&W>=5&&H>=5&&i===1&&j===1)hex=ramps.ivory[4]
+    if(m==='blade'){
+     // Two ink bands near each end of the long side, like a painted propeller tip.
+     const L=Math.max(W,H),pos=W>=H?x:y,end=Math.min(pos,L-1-pos)
+     if(L>=7&&(end===1||end===3))hex=ramps.ink[W>=H&&y===0||H>W&&x===0?3:1]
     }
     if(mark==='eyes'&&front){
      // Wide-set 2x1 eyes at or below the middle: a dark pupil with the white on the outer side.

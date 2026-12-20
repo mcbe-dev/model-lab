@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:catalog_cart",
+      "geometry": {
+        "default": "geometry.modelling.catalog_cart"
+      },
+      "textures": {
+        "default": "textures/entity/catalog_cart"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.catalog_cart.idle",
+        "walk": "animation.modelling.catalog_cart.walk",
+        "file": "animation.modelling.catalog_cart.file",
+        "hit": "animation.modelling.catalog_cart.hit",
+        "death": "animation.modelling.catalog_cart.death",
+        "state": "controller.animation.modelling.catalog_cart"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.catalog_cart"
+      ],
+      "spawn_egg": {
+        "base_color": "#98643e",
+        "overlay_color": "#4df4ce"
+      }
+    }
+  }
+}

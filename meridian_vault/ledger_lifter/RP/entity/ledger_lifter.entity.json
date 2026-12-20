@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ledger_lifter",
+      "geometry": {
+        "default": "geometry.modelling.ledger_lifter"
+      },
+      "textures": {
+        "default": "textures/entity/ledger_lifter"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ledger_lifter.idle",
+        "walk": "animation.modelling.ledger_lifter.walk",
+        "winch": "animation.modelling.ledger_lifter.winch",
+        "hit": "animation.modelling.ledger_lifter.hit",
+        "death": "animation.modelling.ledger_lifter.death",
+        "state": "controller.animation.modelling.ledger_lifter"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ledger_lifter"
+      ],
+      "spawn_egg": {
+        "base_color": "#1e192e",
+        "overlay_color": "#e2a95a"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Chart Skiff BP",
+    "description": "Meridian Vault • Chart Skiff",
+    "uuid": "fd8097ea-4b97-461d-81cf-da5c01a2f676",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "9ae4f268-7b4d-4633-8fda-125a70293351",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "635de8a4-6ddf-4d6a-8657-b22c46256bf7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

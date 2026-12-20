@@ -35,6 +35,12 @@
 | [Orbit Lemur](orbit_lemur/) | ![Orbit Lemur](orbit_lemur/previews/orbit_lemur-3d.png) | ![Orbit Lemur full animation](orbit_lemur/previews/orbit_lemur-all.gif) |
 | [Nib Squid](nib_squid/) | ![Nib Squid](nib_squid/previews/nib_squid-3d.png) | ![Nib Squid full animation](nib_squid/previews/nib_squid-all.gif) |
 | [Windup Bear](windup_bear/) | ![Windup Bear](windup_bear/previews/windup_bear-3d.png) | ![Windup Bear full animation](windup_bear/previews/windup_bear-all.gif) |
+| [Lumen Rotor](lumen_rotor/) | ![Lumen Rotor](lumen_rotor/previews/lumen_rotor-3d.png) | ![Lumen Rotor full animation](lumen_rotor/previews/lumen_rotor-all.gif) |
+| [Ledger Lifter](ledger_lifter/) | ![Ledger Lifter](ledger_lifter/previews/ledger_lifter-3d.png) | ![Ledger Lifter full animation](ledger_lifter/previews/ledger_lifter-all.gif) |
+| [Catalog Cart](catalog_cart/) | ![Catalog Cart](catalog_cart/previews/catalog_cart-3d.png) | ![Catalog Cart full animation](catalog_cart/previews/catalog_cart-all.gif) |
+| [Clock Hopper](clock_hopper/) | ![Clock Hopper](clock_hopper/previews/clock_hopper-3d.png) | ![Clock Hopper full animation](clock_hopper/previews/clock_hopper-all.gif) |
+| [Chart Skiff](chart_skiff/) | ![Chart Skiff](chart_skiff/previews/chart_skiff-3d.png) | ![Chart Skiff full animation](chart_skiff/previews/chart_skiff-all.gif) |
+| [Dome Walker](dome_walker/) | ![Dome Walker](dome_walker/previews/dome_walker-3d.png) | ![Dome Walker full animation](dome_walker/previews/dome_walker-all.gif) |
 | [Archive Marble](archive_marble/) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) | ![Archive Marble](archive_marble/previews/archive_marble-3d.png) |
 | [Gear Tile](gear_tile/) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) | ![Gear Tile](gear_tile/previews/gear_tile-3d.png) |
 | [Star Scroll Shelf](star_scroll_shelf/) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) | ![Star Scroll Shelf](star_scroll_shelf/previews/star_scroll_shelf-3d.png) |
@@ -46,7 +52,7 @@
 | [Hourglass Cordial](hourglass_cordial/) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) | ![Hourglass Cordial](hourglass_cordial/previews/hourglass_cordial-3d.png) |
 | [Pocket Astrolabe](pocket_astrolabe/) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) | ![Pocket Astrolabe](pocket_astrolabe/previews/pocket_astrolabe-3d.png) |
 
-[Download all thirty-one entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
+[Download all thirty-seven entities, five blocks and five items](meridian_vault.mcaddon) · [All collections](../README.md)
 
 At the last sunset of each year, the vault loses one minute. The keeper turns the sky dial while a stag measures the light. A ray clears the charts, a crab repairs the clock, and a hare brings the missing page. The cantor rings the hour with blue fire.
 
@@ -55,6 +61,8 @@ During that minute the second watch awakens. The lens finds the lost star, the a
 Between watches the menagerie keeps the stacks. A hound with a planet on its tail howls at returning stars, and a tortoise carries the sundial. An owl in brass spectacles reads two shelves at once while a comet moth dusts the ceiling. A fox keeps time with its metronome tail and a lantern jelly lights the deep aisles. A beetle opens its wing cases on the hour dial, a ferret unrolls star charts, an ibis sounds the floor for hidden drawers, and a cog hedgehog rolls away when startled.
 
 The stack keepers walk the lower galleries. A corgi sights the lamps with the sextant on its saddle, a dachshund rings the bells along its back and a bulldog braces the end of every shelf. A cat bats the astrolabe ring that hangs from its tail, a mole digs out lost ledgers and a candle snail carries the night's hour on its shell. A meerkat watches the dark aisles through its telescope, a lemur greets the morning lamps beneath three orbit rings, a squid with a gold nib writes the night log in the air and a wind-up bear marches in place until its key is wound.
+
+The vault machines run themselves. A starlight lantern patrols the high stacks under its rotor and a twin-rotor lifter winches crates of ledgers to the top shelves. A card catalog rolls to whoever needs a card, a longcase clock hops on its piston to ring the hour, a chart skiff drifts along the map galleries on its stern fan and a small observatory walks to the open skylights on two brass legs.
 
 ## Playing in Bedrock
 
@@ -92,6 +100,12 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:orbit_lemur ~ ~ ~
 /summon modelling:nib_squid ~ ~ ~
 /summon modelling:windup_bear ~ ~ ~
+/summon modelling:lumen_rotor ~ ~ ~
+/summon modelling:ledger_lifter ~ ~ ~
+/summon modelling:catalog_cart ~ ~ ~
+/summon modelling:clock_hopper ~ ~ ~
+/summon modelling:chart_skiff ~ ~ ~
+/summon modelling:dome_walker ~ ~ ~
 /give @s modelling:archive_marble
 /give @s modelling:gear_tile
 /give @s modelling:star_scroll_shelf
@@ -143,6 +157,12 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
 | [Windup Bear](windup_bear/) | The key slows and stops. The toy bear takes one last stiff step and tips over onto its side. | 2.2 s |
+| [Lumen Rotor](lumen_rotor/) | The rotor sputters and slows. The lantern drops, tips onto its side and its window dims to a glow. | 2 s |
+| [Ledger Lifter](ledger_lifter/) | Both rotors stall. The lifter reels its crate in and settles nose down on the floor. | 2.2 s |
+| [Catalog Cart](catalog_cart/) | The lamp flickers out. The cart jolts, the drawer slides open and it tips over onto its side. | 2 s |
+| [Clock Hopper](clock_hopper/) | The hands race and stop. The piston buckles and the clock falls flat on its back with the bell still. | 2.2 s |
+| [Chart Skiff](chart_skiff/) | The fan winds down. The skiff loses its lift, drops onto its keel and lists to one side. | 2 s |
+| [Dome Walker](dome_walker/) | The dome grinds to a halt. Both legs fold and the observatory sits down hard, the scope dropping last. | 2.4 s |
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other twenty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 

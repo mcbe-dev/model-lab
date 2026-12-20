@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:lumen_rotor",
+      "geometry": {
+        "default": "geometry.modelling.lumen_rotor"
+      },
+      "textures": {
+        "default": "textures/entity/lumen_rotor"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.lumen_rotor.idle",
+        "walk": "animation.modelling.lumen_rotor.walk",
+        "beacon": "animation.modelling.lumen_rotor.beacon",
+        "hit": "animation.modelling.lumen_rotor.hit",
+        "death": "animation.modelling.lumen_rotor.death",
+        "state": "controller.animation.modelling.lumen_rotor"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.lumen_rotor"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b243b",
+        "overlay_color": "#16c7aa"
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@
 // Each one starts from a vanilla body plan, carries one exaggerated feature and
 // keeps around ten bones. Clips are sampled at 20 fps from the functions below.
 import {gaits as keeperGaits,keepers} from './keepers.mjs'
+import {gaits as machineGaits,machines} from './machines.mjs'
 import {TAU,clamp,smooth,hump,hold,shut,sides,poser,sample,sink,stride,brace,recoil,diagonal,quad} from './kit.mjs'
 const {sin,cos,PI,max,min,abs}=Math
 
@@ -368,7 +369,7 @@ export const gaits={
  }
 }
 
-Object.assign(gaits,keeperGaits)
+Object.assign(gaits,keeperGaits,machineGaits)
 
 export function perform(p){
  const g=gaits[p.id],name=k=>'animation.modelling.'+p.id+'.'+k
@@ -639,4 +640,5 @@ export function menagerie(rig,products){
   tag('cog_hedgehog',['#bf904e','#2b243b'])
  }
  keepers({make,tag,legs})
+ machines({make,tag})
 }

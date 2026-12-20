@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lumen Rotor RP",
+    "description": "Meridian Vault • Lumen Rotor",
+    "uuid": "adf440a5-d6c4-47ab-8bb6-6690575aad7a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "e8e72170-bcf3-4280-88c1-6057107f13c5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

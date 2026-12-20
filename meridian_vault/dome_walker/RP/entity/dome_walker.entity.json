@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:dome_walker",
+      "geometry": {
+        "default": "geometry.modelling.dome_walker"
+      },
+      "textures": {
+        "default": "textures/entity/dome_walker"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.dome_walker.idle",
+        "walk": "animation.modelling.dome_walker.walk",
+        "sight": "animation.modelling.dome_walker.sight",
+        "hit": "animation.modelling.dome_walker.hit",
+        "death": "animation.modelling.dome_walker.death",
+        "state": "controller.animation.modelling.dome_walker"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.dome_walker"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b243b",
+        "overlay_color": "#bf904e"
+      }
+    }
+  }
+}

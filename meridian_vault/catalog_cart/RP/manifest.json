@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Catalog Cart RP",
+    "description": "Meridian Vault • Catalog Cart",
+    "uuid": "269d1baa-9603-427d-86b4-eda5630aab62",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "a9caf129-7eeb-41d4-8aac-21f51cf83052",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

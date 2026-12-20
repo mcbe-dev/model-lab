@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:clock_hopper",
+      "geometry": {
+        "default": "geometry.modelling.clock_hopper"
+      },
+      "textures": {
+        "default": "textures/entity/clock_hopper"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.clock_hopper.idle",
+        "walk": "animation.modelling.clock_hopper.walk",
+        "chime": "animation.modelling.clock_hopper.chime",
+        "hit": "animation.modelling.clock_hopper.hit",
+        "death": "animation.modelling.clock_hopper.death",
+        "state": "controller.animation.modelling.clock_hopper"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.clock_hopper"
+      ],
+      "spawn_egg": {
+        "base_color": "#98643e",
+        "overlay_color": "#9effdf"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:chart_skiff",
+      "geometry": {
+        "default": "geometry.modelling.chart_skiff"
+      },
+      "textures": {
+        "default": "textures/entity/chart_skiff"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.chart_skiff.idle",
+        "walk": "animation.modelling.chart_skiff.walk",
+        "survey": "animation.modelling.chart_skiff.survey",
+        "hit": "animation.modelling.chart_skiff.hit",
+        "death": "animation.modelling.chart_skiff.death",
+        "state": "controller.animation.modelling.chart_skiff"
+      },
+      "scripts": {
+        "animate": [
+          "state"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.chart_skiff"
+      ],
+      "spawn_egg": {
+        "base_color": "#bf904e",
+        "overlay_color": "#243249"
+      }
+    }
+  }
+}

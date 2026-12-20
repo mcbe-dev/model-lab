@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Dome Walker BP",
+    "description": "Meridian Vault • Dome Walker",
+    "uuid": "58ee3469-b70e-4cbe-871b-3e3846b4ff42",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a35643ad-986f-40a4-86f8-53ff2702d9e2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e8d933ef-ac83-402a-82cf-305da469bb75",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

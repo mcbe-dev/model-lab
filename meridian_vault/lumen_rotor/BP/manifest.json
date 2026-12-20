@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Lumen Rotor BP",
+    "description": "Meridian Vault • Lumen Rotor",
+    "uuid": "4b078eb1-a229-4783-8157-b1831866b5c8",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "d41c1cee-3c07-4811-8de7-82adb205df3d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "adf440a5-d6c4-47ab-8bb6-6690575aad7a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

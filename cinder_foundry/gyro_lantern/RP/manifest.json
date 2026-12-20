@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gyro Lantern RP",
+    "description": "Cinder Foundry • Gyro Lantern",
+    "uuid": "cec4e1cd-efdf-49bb-870b-f84c9bcd3952",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b446e8d6-9cfe-412d-8272-89cc4f5c9fa7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

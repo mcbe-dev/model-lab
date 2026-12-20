@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Auger Buggy BP",
+    "description": "Cinder Foundry • Auger Buggy",
+    "uuid": "74265719-3ac2-4668-8c32-5072495b66c3",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "0a69e179-a093-49e0-8ea4-b8b955fae507",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7639ed28-08e2-4099-8338-0e8b05935a22",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

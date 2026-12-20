@@ -1,6 +1,6 @@
 # Cinder Foundry
 
-![Thirty foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Thirty-six foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
@@ -34,6 +34,12 @@
 | [Smelter Mole](smelter_mole/) | ![Smelter Mole](smelter_mole/previews/smelter_mole-3d.png) | ![Smelter Mole full animation](smelter_mole/previews/smelter_mole-all.gif) |
 | [Pipe Serpent](pipe_serpent/) | ![Pipe Serpent](pipe_serpent/previews/pipe_serpent-3d.png) | ![Pipe Serpent full animation](pipe_serpent/previews/pipe_serpent-all.gif) |
 | [Billet Rhino](billet_rhino/) | ![Billet Rhino](billet_rhino/previews/billet_rhino-3d.png) | ![Billet Rhino full animation](billet_rhino/previews/billet_rhino-all.gif) |
+| [Tandem Hauler](tandem_hauler/) | ![Tandem Hauler](tandem_hauler/previews/tandem_hauler-3d.png) | ![Tandem Hauler full animation](tandem_hauler/previews/tandem_hauler-all.gif) |
+| [Gyro Lantern](gyro_lantern/) | ![Gyro Lantern](gyro_lantern/previews/gyro_lantern-3d.png) | ![Gyro Lantern full animation](gyro_lantern/previews/gyro_lantern-all.gif) |
+| [Piston Hopper](piston_hopper/) | ![Piston Hopper](piston_hopper/previews/piston_hopper-3d.png) | ![Piston Hopper full animation](piston_hopper/previews/piston_hopper-all.gif) |
+| [Auger Buggy](auger_buggy/) | ![Auger Buggy](auger_buggy/previews/auger_buggy-3d.png) | ![Auger Buggy full animation](auger_buggy/previews/auger_buggy-all.gif) |
+| [Fan Skiff](fan_skiff/) | ![Fan Skiff](fan_skiff/previews/fan_skiff-3d.png) | ![Fan Skiff full animation](fan_skiff/previews/fan_skiff-all.gif) |
+| [Stilt Boiler](stilt_boiler/) | ![Stilt Boiler](stilt_boiler/previews/stilt_boiler-3d.png) | ![Stilt Boiler full animation](stilt_boiler/previews/stilt_boiler-all.gif) |
 | [Foundry Anvil](foundry_anvil/) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) | ![Foundry Anvil](foundry_anvil/previews/foundry_anvil-3d.png) |
 | [Ingot Crate](ingot_crate/) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) | ![Ingot Crate](ingot_crate/previews/ingot_crate-3d.png) |
 | [Quench Barrel](quench_barrel/) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) | ![Quench Barrel](quench_barrel/previews/quench_barrel-3d.png) |
@@ -54,7 +60,7 @@
 | [Forge Hammer](forge_hammer/) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) | ![Forge Hammer](forge_hammer/previews/forge_hammer-3d.png) |
 | [Shift Token](shift_token/) | ![Shift Token](shift_token/previews/shift_token-3d.png) | ![Shift Token](shift_token/previews/shift_token-3d.png) |
 
-[Download all forty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-five members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
@@ -63,6 +69,8 @@ The animals came in for the warmth and put on whatever scrap they found. The boa
 The second shift brought more. A hound with a firebox in its chest walks the furnace line, and its pup chases the sparks. A pelican carries molten metal in a ladle bill, a beetle wears a hex bolt for a horn and a salamander sleeps in the sprue channels. A runaway coal tub rolls itself to the hearth. A moth with hot eye spots circles the lamps, an old tortoise turns a flywheel on its shell, a toad wears an ingot mold and a bear carries a lit kiln on its back.
 
 The third shift filled the yard. A bulldog wears forge bellows on its ribs and a dachshund noses for clinker in the ash pit. The crane grew legs and walks the gantry as a giraffe with the hook in its mouth. A ram with steam-pipe horns guards the coke heap, a squirrel polishes rivets in the rafters and a crow struts about with a stolen wrench. An owl reads the boilers through gauge eyes, a mole bores ore with a drill for a nose, a length of steam pipe crawls the floor like a snake and a rhinoceros wears a hot billet for a horn.
+
+The fourth shift is pure machinery, built in the mold of the flying stove. A tandem hauler hangs a crate of hot ingots between two rotors and lowers it on a winch. A lantern stove drifts inside two spinning gimbal rings. A stove that lost its legs gets about on a single piston and puffs smoke when it lands. A drill buggy bores the quarry wall with a striped auger, a fan skiff rides a cushion of hot air behind its stern fan and a boiler on two long pistons walks the gantry, blowing its whistle at the start of every shift.
 
 ## Playing in Bedrock
 
@@ -99,6 +107,12 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:smelter_mole ~ ~ ~
 /summon modelling:pipe_serpent ~ ~ ~
 /summon modelling:billet_rhino ~ ~ ~
+/summon modelling:tandem_hauler ~ ~ ~
+/summon modelling:gyro_lantern ~ ~ ~
+/summon modelling:piston_hopper ~ ~ ~
+/summon modelling:auger_buggy ~ ~ ~
+/summon modelling:fan_skiff ~ ~ ~
+/summon modelling:stilt_boiler ~ ~ ~
 /give @s modelling:foundry_anvil
 /give @s modelling:ingot_crate
 /give @s modelling:quench_barrel
@@ -120,7 +134,7 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /give @s modelling:shift_token
 ```
 
-All thirty creatures are passive. Bellows Bat, Ember Rotor and Ember Moth hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All thirty-six creatures are passive. Bellows Bat, Ember Rotor, Ember Moth, Tandem Hauler, Gyro Lantern and Fan Skiff hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 ```text
 /event entity @e[type=modelling:furnace_titan,c=1] modelling:slam

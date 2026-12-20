@@ -11,11 +11,11 @@ const list = rows => rows.join('\n')
 
 fs.writeFileSync('README.md', `# Cinder Foundry
 
-![Thirty foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
+![Thirty-six foundry creatures around a smelter and a channel of molten slag](previews/cinder_foundry.png)
 
 ${collectionTable([...products, ...items])}
 
-[Download all forty-nine members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
+[Download all fifty-five members](cinder_foundry.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
 The foundry never closed. Its owners left one winter and the furnaces kept burning, so the machines learned to run the shifts themselves. A titan with two chimneys swings the hammer. A thin smith holds the tongs, a bat fans the coals and a flying stove inspects the flues.
 
@@ -24,6 +24,8 @@ The animals came in for the warmth and put on whatever scrap they found. The boa
 The second shift brought more. A hound with a firebox in its chest walks the furnace line, and its pup chases the sparks. A pelican carries molten metal in a ladle bill, a beetle wears a hex bolt for a horn and a salamander sleeps in the sprue channels. A runaway coal tub rolls itself to the hearth. A moth with hot eye spots circles the lamps, an old tortoise turns a flywheel on its shell, a toad wears an ingot mold and a bear carries a lit kiln on its back.
 
 The third shift filled the yard. A bulldog wears forge bellows on its ribs and a dachshund noses for clinker in the ash pit. The crane grew legs and walks the gantry as a giraffe with the hook in its mouth. A ram with steam-pipe horns guards the coke heap, a squirrel polishes rivets in the rafters and a crow struts about with a stolen wrench. An owl reads the boilers through gauge eyes, a mole bores ore with a drill for a nose, a length of steam pipe crawls the floor like a snake and a rhinoceros wears a hot billet for a horn.
+
+The fourth shift is pure machinery, built in the mold of the flying stove. A tandem hauler hangs a crate of hot ingots between two rotors and lowers it on a winch. A lantern stove drifts inside two spinning gimbal rings. A stove that lost its legs gets about on a single piston and puffs smoke when it lands. A drill buggy bores the quarry wall with a striped auger, a fan skiff rides a cushion of hot air behind its stern fan and a boiler on two long pistons walks the gantry, blowing its whistle at the start of every shift.
 
 ## Playing in Bedrock
 
@@ -35,7 +37,7 @@ ${list(blocks.map(p => '/give @s modelling:' + p.id))}
 ${list(items.map(p => '/give @s modelling:' + p.id))}
 \`\`\`
 
-All thirty creatures are passive. Bellows Bat, Ember Rotor and Ember Moth hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
+All thirty-six creatures are passive. Bellows Bat, Ember Rotor, Ember Moth, Tandem Hauler, Gyro Lantern and Fan Skiff hover in their own rigs and move with ground navigation. Each creature performs its signature gesture every twelve seconds while it rests. The command clips of Furnace Titan, Tongs Smith and Rivet Boar are animation studies. They deal no damage.
 
 \`\`\`text
 ${list(creatures.flatMap(p => triggers(p.id).map(key => '/event entity @e[type=modelling:' + p.id + ',c=1] modelling:' + key)))}

@@ -44,7 +44,9 @@ export function renderScene(models) {
   ['bellows_bulldog', 100, 0, -34, -.6, .4, 12, 10], ['clinker_dachshund', -100, 0, -62, .8, .2, 8, 14],
   ['coke_ram', 104, 0, 66, -.7, .6, 14, 12], ['rivet_squirrel', 52, 0, -46, -.2, .5, 6, 6],
   ['spanner_crow', 6, 0, -40, .3, .3, 6, 6], ['gauge_owl', 140, 0, 6, -.9, .4, 8, 8],
-  ['smelter_mole', -40, 0, -6, .4, .3, 10, 10], ['pipe_serpent', 100, 0, -70, -.9, .3, 8, 16]
+  ['smelter_mole', -40, 0, -6, .4, .3, 10, 10], ['pipe_serpent', 100, 0, -70, -.9, .3, 8, 16],
+  ['piston_hopper', -84, 0, -40, .5, .6, 8, 8], ['auger_buggy', 70, 0, -82, -.5, .4, 12, 14],
+  ['fan_skiff', -140, 0, -76, .7, .5, 12, 14], ['stilt_boiler', 132, 0, -20, -.8, .5, 8, 8]
  ]
  for (const [, x, , z, , , rx, rz] of cast) view.shadow([x, 0, z], rx, rz, .55)
  for (let i = -wide + 1; i < wide; i++) put('slag_channel', i * tile, -7, channelRow * tile, Math.PI / 2)
@@ -63,6 +65,8 @@ export function renderScene(models) {
  put('bellows_bat', -84, 74, 10, -.35, .25)
  put('ember_rotor', 92, 78, 10, .45, .3)
  put('ember_moth', -26, 84, 4, .3, .4)
+ put('tandem_hauler', -36, 94, 44, 1.1, .5)
+ put('gyro_lantern', 44, 96, 8, -.2, .2)
  view.halo(4, .45)
  return view.finish()
 }

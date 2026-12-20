@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:fan_skiff",
+      "geometry": {
+        "default": "geometry.modelling.fan_skiff"
+      },
+      "textures": {
+        "default": "textures/entity/fan_skiff",
+        "dim1": "textures/entity/fan_skiff_dim1",
+        "dim2": "textures/entity/fan_skiff_dim2",
+        "dim3": "textures/entity/fan_skiff_dim3",
+        "dim4": "textures/entity/fan_skiff_dim4",
+        "dim5": "textures/entity/fan_skiff_dim5",
+        "dim6": "textures/entity/fan_skiff_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.fan_skiff.idle",
+        "glide": "animation.modelling.fan_skiff.glide",
+        "swerve": "animation.modelling.fan_skiff.swerve",
+        "hit": "animation.modelling.fan_skiff.hit",
+        "death": "animation.modelling.fan_skiff.death",
+        "state": "controller.animation.modelling.fan_skiff"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.fan_skiff"
+      ],
+      "spawn_egg": {
+        "base_color": "#8a2e2c",
+        "overlay_color": "#e2c08c"
+      }
+    }
+  }
+}

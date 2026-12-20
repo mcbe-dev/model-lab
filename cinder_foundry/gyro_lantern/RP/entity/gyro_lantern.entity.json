@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:gyro_lantern",
+      "geometry": {
+        "default": "geometry.modelling.gyro_lantern"
+      },
+      "textures": {
+        "default": "textures/entity/gyro_lantern",
+        "dim1": "textures/entity/gyro_lantern_dim1",
+        "dim2": "textures/entity/gyro_lantern_dim2",
+        "dim3": "textures/entity/gyro_lantern_dim3",
+        "dim4": "textures/entity/gyro_lantern_dim4",
+        "dim5": "textures/entity/gyro_lantern_dim5",
+        "dim6": "textures/entity/gyro_lantern_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.gyro_lantern.idle",
+        "drift": "animation.modelling.gyro_lantern.drift",
+        "level": "animation.modelling.gyro_lantern.level",
+        "hit": "animation.modelling.gyro_lantern.hit",
+        "death": "animation.modelling.gyro_lantern.death",
+        "state": "controller.animation.modelling.gyro_lantern"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.gyro_lantern"
+      ],
+      "spawn_egg": {
+        "base_color": "#e2c08c",
+        "overlay_color": "#fa8e16"
+      }
+    }
+  }
+}

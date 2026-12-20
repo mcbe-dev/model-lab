@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:piston_hopper",
+      "geometry": {
+        "default": "geometry.modelling.piston_hopper"
+      },
+      "textures": {
+        "default": "textures/entity/piston_hopper",
+        "dim1": "textures/entity/piston_hopper_dim1",
+        "dim2": "textures/entity/piston_hopper_dim2",
+        "dim3": "textures/entity/piston_hopper_dim3",
+        "dim4": "textures/entity/piston_hopper_dim4",
+        "dim5": "textures/entity/piston_hopper_dim5",
+        "dim6": "textures/entity/piston_hopper_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.piston_hopper.idle",
+        "hop": "animation.modelling.piston_hopper.hop",
+        "vent": "animation.modelling.piston_hopper.vent",
+        "hit": "animation.modelling.piston_hopper.hit",
+        "death": "animation.modelling.piston_hopper.death",
+        "state": "controller.animation.modelling.piston_hopper"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.piston_hopper"
+      ],
+      "spawn_egg": {
+        "base_color": "#2b252f",
+        "overlay_color": "#96939a"
+      }
+    }
+  }
+}

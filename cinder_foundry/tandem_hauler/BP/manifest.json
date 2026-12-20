@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tandem Hauler BP",
+    "description": "Cinder Foundry • Tandem Hauler",
+    "uuid": "5286fd9d-a432-4b6d-8d87-7539182f3d0c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1355ed18-8f2e-43d6-8cdb-f6dba5c9fef9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e138e4f1-03e0-495e-8ae6-29301b0c68a6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

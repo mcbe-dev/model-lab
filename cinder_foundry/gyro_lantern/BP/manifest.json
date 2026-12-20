@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Gyro Lantern BP",
+    "description": "Cinder Foundry • Gyro Lantern",
+    "uuid": "fe3a4a63-9c22-442f-8fc9-7b305620339f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "134eb887-cd79-4b82-8e82-e7969e8f3494",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "cec4e1cd-efdf-49bb-870b-f84c9bcd3952",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

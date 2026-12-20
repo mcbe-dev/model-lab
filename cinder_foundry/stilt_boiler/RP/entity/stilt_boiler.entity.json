@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:stilt_boiler",
+      "geometry": {
+        "default": "geometry.modelling.stilt_boiler"
+      },
+      "textures": {
+        "default": "textures/entity/stilt_boiler",
+        "dim1": "textures/entity/stilt_boiler_dim1",
+        "dim2": "textures/entity/stilt_boiler_dim2",
+        "dim3": "textures/entity/stilt_boiler_dim3",
+        "dim4": "textures/entity/stilt_boiler_dim4",
+        "dim5": "textures/entity/stilt_boiler_dim5",
+        "dim6": "textures/entity/stilt_boiler_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.stilt_boiler.idle",
+        "walk": "animation.modelling.stilt_boiler.walk",
+        "whistle": "animation.modelling.stilt_boiler.whistle",
+        "hit": "animation.modelling.stilt_boiler.hit",
+        "death": "animation.modelling.stilt_boiler.death",
+        "state": "controller.animation.modelling.stilt_boiler"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.stilt_boiler"
+      ],
+      "spawn_egg": {
+        "base_color": "#a53e36",
+        "overlay_color": "#5d5662"
+      }
+    }
+  }
+}

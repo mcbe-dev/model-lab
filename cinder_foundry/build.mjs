@@ -109,7 +109,9 @@ const eggs = {
  bellows_bulldog: ['#38313c', '#704428'], clinker_dachshund: ['#2b252f', '#c05648'], hoist_giraffe: ['#96939a', '#fdb626'],
  coke_ram: ['#201b24', '#b86e3a'], rivet_squirrel: ['#8a2e2c', '#fed84a'], spanner_crow: ['#201b24', '#b0adb2'],
  gauge_owl: ['#474049', '#d0cdce'], smelter_mole: ['#2b252f', '#fdb626'], pipe_serpent: ['#38313c', '#d8924e'],
- billet_rhino: ['#5d5662', '#fcc844']
+ billet_rhino: ['#5d5662', '#fcc844'],
+ tandem_hauler: ['#38313c', '#e2c08c'], gyro_lantern: ['#e2c08c', '#fa8e16'], piston_hopper: ['#2b252f', '#96939a'],
+ auger_buggy: ['#a53e36', '#d0cdce'], fan_skiff: ['#8a2e2c', '#e2c08c'], stilt_boiler: ['#a53e36', '#5d5662']
 }
 function entityFiles(p, clips, files) {
  const {id, health, collision} = p, type = 'modelling:' + id

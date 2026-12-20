@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:auger_buggy",
+      "geometry": {
+        "default": "geometry.modelling.auger_buggy"
+      },
+      "textures": {
+        "default": "textures/entity/auger_buggy",
+        "dim1": "textures/entity/auger_buggy_dim1",
+        "dim2": "textures/entity/auger_buggy_dim2",
+        "dim3": "textures/entity/auger_buggy_dim3",
+        "dim4": "textures/entity/auger_buggy_dim4",
+        "dim5": "textures/entity/auger_buggy_dim5",
+        "dim6": "textures/entity/auger_buggy_dim6"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.auger_buggy.idle",
+        "roll": "animation.modelling.auger_buggy.roll",
+        "bore": "animation.modelling.auger_buggy.bore",
+        "hit": "animation.modelling.auger_buggy.hit",
+        "death": "animation.modelling.auger_buggy.death",
+        "state": "controller.animation.modelling.auger_buggy"
+      },
+      "scripts": {
+        "initialize": [
+          "v.cinder_fade = 0.0;"
+        ],
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.auger_buggy"
+      ],
+      "spawn_egg": {
+        "base_color": "#a53e36",
+        "overlay_color": "#d0cdce"
+      }
+    }
+  }
+}

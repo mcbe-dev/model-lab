@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Auger Buggy RP",
+    "description": "Cinder Foundry • Auger Buggy",
+    "uuid": "7639ed28-08e2-4099-8338-0e8b05935a22",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "c3bb0f40-66d4-4315-8d4a-db33eeaea36e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

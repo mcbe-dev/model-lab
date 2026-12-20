@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fan Skiff BP",
+    "description": "Cinder Foundry • Fan Skiff",
+    "uuid": "aae7e850-9eaa-477d-8c60-77225b7f0d42",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6ec61700-152b-4195-86af-87db44c28113",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "34658fca-6e95-453e-80ba-f29f72165f89",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

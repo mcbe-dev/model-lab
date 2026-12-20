@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Stilt Boiler BP",
+    "description": "Cinder Foundry • Stilt Boiler",
+    "uuid": "04b5992a-226f-4438-816f-0909a333a238",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c00ac478-520e-463e-8787-93a38f3518d3",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "400ab0f4-a237-4693-8547-370250adbebe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

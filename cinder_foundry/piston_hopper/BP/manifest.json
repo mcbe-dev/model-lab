@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Piston Hopper BP",
+    "description": "Cinder Foundry • Piston Hopper",
+    "uuid": "b044e4e4-8da0-403d-84b8-cc4a0c707e75",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "50115525-2af1-4c55-8e1e-8379099a8cbd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "652c6ecc-de84-46df-84c5-e7e0aebb07cc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

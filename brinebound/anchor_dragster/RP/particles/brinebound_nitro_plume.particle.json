@@ -67,7 +67,7 @@
           "math.lerp(math.lerp(0.89, 0.35, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 0.47, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
           "math.lerp(math.lerp(0.94, 0.59, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 0.29, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
           "math.lerp(math.lerp(1, 1, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 0, 1)), 0.94, math.clamp(2 * math.clamp(v.particle_age / v.particle_lifetime, 0, 1) - 1, 0, 1))",
-          "(0.76 + 0.11 * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 3)) * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 1.65)"
+          "math.lerp(1, (0.76 + 0.11 * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 3)) * math.pow(1 - math.clamp(v.particle_age / v.particle_lifetime, 0, 1), 1.65), math.clamp((v.particle_age - 0.08) / 0.05, 0, 1))"
         ]
       }
     }

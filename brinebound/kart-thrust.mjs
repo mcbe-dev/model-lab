@@ -12,12 +12,16 @@ const profiles={
  nitro_embers:{count:2,life:.30,speed:4.9,spread:.30,size:.063,alpha:.91,colors:[[.82,.95,1],[.54,.67,1],[.67,.39,1]]}
 }
 const clamp=x=>Math.min(1,Math.max(0,x))
-// Lift the fresh plume only. A cubic falloff leaves the older, distant tail nearly unchanged.
+// Keep a short opaque core at the nozzle, then merge into the original translucent trail.
+const coreHold=.08,coreEnd=.13
+const coreBlend=seconds=>clamp((seconds-coreHold)/(coreEnd-coreHold))
+const plumeFade=(alpha,seconds)=>1+coreBlend(seconds)*(alpha-1)
 const fade=(age,alpha,near=0)=>{const r=1-clamp(age);return (alpha+near*r**3)*r**1.65}
 export const thrustAlpha=(u,v,spark=false)=>{
  const mask=masks[spark?'ember':'plume']
  if(u<0||u>=1||v<0||v>=1)return 0
- return alphaSteps[Number(mask[Math.floor(v*mask.length)][Math.floor(u*mask[0].length)])]
+ const step=Number(mask[Math.floor(v*mask.length)][Math.floor(u*mask[0].length)])
+ return !spark&&step===8?1:alphaSteps[step]
 }
 export const thrustAliases=Object.fromEntries(Object.keys(profiles).map(p=>[p,'modelling:brinebound_'+p]))
 export function thrustLocators({x,y,z,nozzle,core=2.6}){
@@ -48,7 +52,8 @@ export function thrustAssets(){
  }
  for(const [name,p] of Object.entries(profiles)){
   const spark=name.endsWith('_embers'),kind=spark?'ember':'plume',N=masks[kind].length,age='math.clamp(v.particle_age / v.particle_lifetime, 0, 1)'
-  const opacity=(p.near?'('+p.alpha+' + '+p.near+' * math.pow(1 - '+age+', 3))':String(p.alpha))+' * math.pow(1 - '+age+', 1.65)'
+  const trailOpacity=(p.near?'('+p.alpha+' + '+p.near+' * math.pow(1 - '+age+', 3))':String(p.alpha))+' * math.pow(1 - '+age+', 1.65)'
+  const opacity=spark?trailOpacity:'math.lerp(1, '+trailOpacity+', math.clamp((v.particle_age - '+coreHold+') / '+(coreEnd-coreHold).toFixed(2)+', 0, 1))'
   const tint=(i)=>'math.lerp(math.lerp('+p.colors[0][i]+', '+p.colors[1][i]+', math.clamp(2 * '+age+', 0, 1)), '+p.colors[2][i]+', math.clamp(2 * '+age+' - 1, 0, 1))'
   const size=p.size+' * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, '+(spark?.48:1.72)+', '+age+')'
   assets['RP/particles/brinebound_'+name+'.particle.json']={format_version:'1.10.0',particle_effect:{
@@ -89,7 +94,7 @@ export function previewThrust(events,time,origin){
     const rgb=p.colors[0].map((a,j)=>Math.round(255*((a*(1-v)+p.colors[1][j]*v)*(1-w)+p.colors[2][j]*w)))
     const dx=p.spread*(2*rnd(seed,1)-1),dy=p.spread*(2*rnd(seed,2)-1)
     const xyz=ray[0].map((coord,j)=>coord+distance*(ray[1][j]+dx*ray[2][j]+dy*ray[3][j])+(j===1?2*age*age:0))
-    out.push({xyz,forward:ray[1],stretch:spark?1:1.65,spark,radius:p.size*16*(.83+.34*rnd(seed,2))*(1+((spark?.48:1.72)-1)*u),rgb,alpha:fade(u,p.alpha,p.near)})
+    out.push({xyz,forward:ray[1],stretch:spark?1:1.65,spark,radius:p.size*16*(.83+.34*rnd(seed,2))*(1+((spark?.48:1.72)-1)*u),rgb,alpha:spark?fade(u,p.alpha,p.near):plumeFade(fade(u,p.alpha,p.near),Math.max(0,age))})
    }
   }
  }

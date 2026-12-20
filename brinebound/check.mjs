@@ -135,8 +135,13 @@ for(const {id} of products){
     assert.equal(params.material,'particles_blend')
     const png=PNG.sync.read(Buffer.from(zip['RP/'+params.texture+'.png']))
     const shades=new Set(Array.from({length:png.width*png.height},(_,i)=>png.data[4*i+3]))
-    assert(shades.has(0)&&[...shades].filter(a=>a>0&&a<255).length>=8,id+' particle feathering absent')
-    assert.match(def.components['minecraft:particle_appearance_tinting'].color[3],/particle_age/)
+    assert(shades.has(0)&&[...shades].filter(a=>a>0&&a<255).length>=(effect.endsWith('_plume')?7:8),id+' particle feathering absent')
+    const opacity=def.components['minecraft:particle_appearance_tinting'].color[3]
+    assert.match(opacity,/particle_age/)
+    if(effect.endsWith('_plume')){
+     assert(shades.has(255),id+' plume is missing the fully opaque core')
+     assert.match(opacity,/^math\.lerp\(1,.*v\.particle_age - 0\.08\)/)
+    }else assert(!shades.has(255),id+' embers must stay translucent')
    }
    for(const bone of ['flame_0l','flame_0r','flame_1'])assert(allZero(get(name)[bone].scale),id+' solid exhaust still visible')
    assert.equal(expected.some(e=>e.locator==='nitro_tail'),name==='nitro')

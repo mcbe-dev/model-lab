@@ -1,0 +1,33 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "workshop:mechanical_press",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/mechanical_press"
+      },
+      "geometry": {
+        "default": "geometry.workshop.mechanical_press"
+      },
+      "animations": {
+        "press": "animation.workshop.mechanical_press.press",
+        "drive": "controller.animation.workshop.press"
+      },
+      "scripts": {
+        "animate": [
+          "drive"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#494745",
+        "overlay_color": "#ba833e"
+      }
+    }
+  }
+}

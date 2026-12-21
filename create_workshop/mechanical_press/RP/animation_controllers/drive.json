@@ -1,0 +1,27 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.workshop.press": {
+      "initial_state": "ready",
+      "states": {
+        "ready": {
+          "transitions": [
+            {
+              "working": "q.variant == 1"
+            }
+          ]
+        },
+        "working": {
+          "animations": [
+            "press"
+          ],
+          "transitions": [
+            {
+              "ready": "q.variant == 0"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

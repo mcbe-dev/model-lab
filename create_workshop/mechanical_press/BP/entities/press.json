@@ -1,0 +1,80 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "workshop:mechanical_press",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false
+    },
+    "components": {
+      "minecraft:collision_box": {
+        "width": 1.45,
+        "height": 2
+      },
+      "minecraft:physics": {
+        "has_gravity": false,
+        "has_collision": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:pushable": {
+        "is_pushable": false,
+        "is_pushable_by_piston": false
+      },
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "test": "has_equipment",
+                "subject": "other",
+                "domain": "hand",
+                "value": "minecraft:iron_ingot"
+              },
+              "target": "self",
+              "event": "workshop:start"
+            },
+            "cooldown": 2,
+            "use_item": true,
+            "spawn_items": {
+              "table": "loot_tables/press.json",
+              "y_offset": 0.4
+            },
+            "interact_text": "Press iron"
+          }
+        ]
+      }
+    },
+    "component_groups": {
+      "workshop:running": {
+        "minecraft:variant": {
+          "value": 1
+        },
+        "minecraft:timer": {
+          "time": 1.8,
+          "looping": false,
+          "time_down_event": {
+            "event": "workshop:stop",
+            "target": "self"
+          }
+        }
+      }
+    },
+    "events": {
+      "workshop:start": {
+        "add": {
+          "component_groups": [
+            "workshop:running"
+          ]
+        }
+      },
+      "workshop:stop": {
+        "remove": {
+          "component_groups": [
+            "workshop:running"
+          ]
+        }
+      }
+    }
+  }
+}

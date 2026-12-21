@@ -54,13 +54,6 @@ function steer(q,K,a){
 }
 const spinner=(q,K,deg)=>K.spin==='yaw'?q.turn(K.spinner,0,deg):q.turn(K.spinner,0,0,deg)
 function booster(q,K,d){q.move('booster',0,-.5*d,K.out*d)}
-// A flame or jet starts inside its nozzle. It slides out to the mouth and stretches.
-function flame(q,name,f,stretch,u,shift=3,grow=.5){
- if(f<=0)return
- const out=smooth(f/.35),w=1+grow*out*f
- q.move(name,0,0,shift*out)
- q.size(name,w*(1+.12*f*sin(TAU*9*u)),w*(1+.12*f*sin(TAU*9*u+1)),1+stretch*f*(1+.18*sin(TAU*11*u)))
-}
 // Stage two of nitro: the twin canisters rise (cars) or slide out (bike), splay and open their fins.
 function tanks(q,K,e,g,h){
  for(const s of sides){
@@ -97,17 +90,12 @@ const vibe=(q,u,cycles,amp)=>{q.move('body',0,amp*sin(TAU*cycles*u),0);q.turn('b
 
 export const motions={
  idle(q,u,K){
-  vibe(q,u,10,.12)
   spinner(q,K,180*u*K.spinSign)
  },
  walk(q,u,K){
-  vibe(q,u,24,.08)
-  q.turn('body',-.4)
   spinner(q,K,720*u*K.spinSign)
  },
  reverse(q,u,K){
-  vibe(q,u,32,.06)
-  q.turn('body',.5)
   spinner(q,K,-360*u*K.spinSign)
  },
  // Waiting on the grid: three throttle blips, each squatting the rear springs, then a hard launch.
@@ -115,7 +103,6 @@ export const motions={
   let blip=0
   for(const at of [.08,.32,.56])blip=max(blip,hump(u,at,at+.18))
   const go=hump(u,.8,1)
-  vibe(q,u,30,.06+.12*blip+.08*smooth((u-.6)/.2)*(1-smooth((u-.9)/.1)))
   q.turn('body',.9*blip+1.2*go)
   q.move('body',0,-.25*blip-.35*go,0)
   q.move('heart',0,0,-.8*go)
@@ -149,27 +136,22 @@ export const motions={
   q.move('body',0,-.3*a,0)
  },
  boost(q,u,K){
-  const d=hold(u,0,.2,.72,.92),f=hold(u,.17,.24,.58,.7),kick=hump(u,.15,.55)
+  const d=hold(u,0,.2,.72,.92),kick=hump(u,.15,.55)
   booster(q,K,d)
-  flame(q,'flame',f,1.4,u,K.shift,.5)
   q.turn('body',1.4*kick)
   q.move('body',0,-.3*kick,0)
   q.move('heart',0,0,-.7*kick)
-  vibe(q,u,30,.1*f)
   spinner(q,K,K.spinSign*1080*smooth(u))
  },
  // Stage one matches boost. Stage two raises the canisters, splays them and opens the fins.
  nitro(q,u,K){
   const d=hold(u,0,.12,.8,.92),e=hold(u,.12,.22,.72,.8),g=hold(u,.2,.27,.66,.73),h=hold(u,.25,.32,.62,.68)
-  const f=hold(u,.1,.14,.62,.7),j=hold(u,.3,.35,.6,.66),kick=hump(u,.08,.45)+.6*hump(u,.3,.7)
+  const kick=hump(u,.08,.45)+.6*hump(u,.3,.7)
   booster(q,K,d)
   tanks(q,K,e,g,h)
-  flame(q,'flame',f,2.1,u,K.shift,.8)
-  for(const s of sides)flame(q,'jet_'+side(s),j,1.4,u+s*.1,3,.9)
   q.turn('body',1.6*min(1,kick))
   q.move('body',0,-.35*min(1,kick),0)
   q.move('heart',0,0,-1.1*min(1,kick))
-  vibe(q,u,34,.12*f)
   spinner(q,K,K.spinSign*1800*smooth(u))
  },
  // A ramp jump: the springs load, the kart flies level, lands on all wheels and the springs absorb it.
@@ -238,7 +220,7 @@ export const motions={
  },
  // Showing off in the pits: the suspension pumps side to side, the engine revs and the wheels wiggle.
  show_off(q,u,K){
-  const w=hold(u,0,.1,.85,1)
+  const w=hold(u,0,.14,.80,1)
   q.move('body',0,(K.bike?.45:.9)*w*sin(TAU*3*u),0)
   if(K.bike){q.turn('heart',0,0,6*w*sin(TAU*1.5*u))}
   else q.turn('body',1.5*w*sin(TAU*3*u+PI/2),0,3*w*sin(TAU*1.5*u))
@@ -252,7 +234,6 @@ export const motions={
   booster(q,K,d)
   let pop=0
   for(const at of [.2,.36,.52])pop=max(pop,hump(u,at,at+.1))
-  flame(q,'flame',pop,.9,u,K.shift,.4)
   q.turn('body',-1.2*hump(u,.6,.95)+.6*pop)
   q.move('body',0,.4*sin(TAU*2*u)*hold(u,.2,.3,.6,.9),0)
   spinner(q,K,K.spinSign*1080*smooth(u))
@@ -341,7 +322,6 @@ function bay(j,b,K,{y,back,center,nozzle,tankX,tankY,fin=1.5}){
  b('star',0,y,start+.5,2,2,1)
  b('jade',0,y,start+1.5,2,2,1)
  if(nozzle>3)b('teal',0,y,start+2.5,1,1,1)
- K.shift=nozzle-1
  for(const s of sides){
   const n=side(s),x=s*tankX,z=back-.5-2
   j('tank_'+n,x,tankY,z,'body')
@@ -606,7 +586,7 @@ export function wire({p,client,states,clips:anim,ctl,files}){
  states.boost.on_exit=["v.nitro_start = "+act+" == "+actionIndex('nitro')+" ? "+nitroDeployed+" : 0.0;"]
  states.nitro.on_entry.push('v.nitro_start = v.nitro_start;')
  anim[name('nitro')].anim_time_update='math.max(q.anim_time + q.delta_time, v.nitro_start)'
- states.hit={animations:['hit'],transitions:[{idle:'q.all_animations_finished'}]}
+ states.hit={animations:['hit'],blend_transition:.12,blend_via_shortest_path:true,transitions:leave}
  // The drift layer restarts its clip on every drift so the spark stages build from zero.
  const drift='controller.animation.modelling.'+p.id+'.drift'
  const into=s=>act+' == 0 && v.turn '+(s<0?'< -':'> ')+'0.55 && q.ground_speed > 3.0 && !'+dyingNow

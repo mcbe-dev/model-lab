@@ -71,6 +71,17 @@ for(const cutoff of [100,160]){
  assert.equal(transitions.some(([,id])=>id===5),cutoff===160)
  assert.deepEqual(transitions.slice(-2),[[192,6],[208,0]])
 }
+for(const state of ['idle','defense_idle']){
+ const orb=clips[state].bones.orb
+ assert.deepEqual(orb.position['0.00'],orb.position['2.00'])
+ assert(Object.values(orb.position).every(([x,y,z])=>Math.abs(x)<=.22&&y>=0&&y<=.62&&Math.abs(z)<=.22))
+}
+for(const state of ['attack','defense_attack']){
+ const orb=clips[state].bones.orb
+ assert(orb.position['0.40'][2]>0&&orb.position['0.80'][2]<-4)
+ assert.deepEqual(orb.position['2.00'],[0,0,0])
+ assert.deepEqual(orb.scale['2.00'],[1,1,1])
+}
 const sequence=['defense','defense_idle','defense_attack','defense_end']
 assert.equal(clips.defense_idle.loop,true)
 for(const name of ['ward0','ward1','ward2']){

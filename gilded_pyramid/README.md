@@ -59,7 +59,7 @@ All seven are hostile. They hunt players within 20 blocks, 32 for the colossus, 
 | [Serket Scorpion](serket_scorpion/) | 28 | 5 | 2 per cast, weight 3 |
 | [Babi Baboon](babi_baboon/) | 34 | 6 | 2 per cast, weight 2 |
 
-Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly, drops its loot and then despawns. The `modelling:death` event starts the same sequence on demand. The colossus drops a [Golden Ankh](golden_ankh/), [Scarab Amulets](scarab_amulet/), gold ingots and lapis lazuli. The others sometimes drop an amulet, a [Canopic Jar](canopic_jar/), [Date Flatbread](date_flatbread/) or a [Bronze Khopesh](bronze_khopesh/).
+Idle animation lives in the head, tail or crest while the guardian stays planted. Walk cycles keep the legs grounded at support and distinguish the colossus’s weight, the scorpion’s low gait and Apep’s traveling coil motion. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly, drops its loot and then despawns. The `modelling:death` event starts the same sequence on demand. The colossus drops a [Golden Ankh](golden_ankh/), [Scarab Amulets](scarab_amulet/), gold ingots and lapis lazuli. The others sometimes drop an amulet, a [Canopic Jar](canopic_jar/), [Date Flatbread](date_flatbread/) or a [Bronze Khopesh](bronze_khopesh/).
 
 ## Building the tomb
 

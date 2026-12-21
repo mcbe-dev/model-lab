@@ -21,7 +21,7 @@
 
 ## Reward chests
 
-Treasure Trove gathers animated reward chests in one pack. Eight chests borrow the palette and motifs of the other collections and four are original treasure designs. Every chest shares one rig. Each chest has its own key item. The key turns in the lock before the lid swings back past its stop and the loot rises out of the dark lining. The floating topper keeps its own period, phase and delay, so it reacts after the chest instead of moving in step with it.
+Treasure Trove gathers animated reward chests in one pack. Eight chests borrow the palette and motifs of the other collections and four are original treasure designs. Every chest shares one rig. Each chest has its own key item. The key turns before the lid releases; then the loot rises out of the dark lining, with the topper following a beat later. The shell stays planted, and the hinge holds still in the closed and open states. The loot retracts before the lid reaches its seat.
 
 | Chest | Style | Loot | Topper | Key |
 | --- | --- | --- | --- | :---: |

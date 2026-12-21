@@ -2,6 +2,8 @@ import {hiddenFaces} from '../_build/faces.mjs'
 import {PNG} from 'pngjs'
 import {transforms, cubeSpace, bounds} from './rig.mjs'
 
+import {thrustAlpha} from './kart-exhaust.mjs'
+
 const {sin, cos} = Math
 const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 const faces = [
@@ -87,6 +89,25 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
   }
  }
 
+ function exhaust(particles) {
+  const layers = particles.map(({xyz, forward, ...sprite}) => {
+   const at = project(xyz), aim = project(xyz.map((v, i) => v + forward[i]))
+   const dx = aim[0] - at[0], dy = aim[1] - at[1], length = Math.hypot(dx, dy)
+   return {...sprite, at, axis: length > .001 ? [dx / length, dy / length] : [1, 0]}
+  }).sort((a, b) => a.at[2] - b.at[2])
+  for (const {at: [sx, sy, z], axis: [vx, vy], rgb, alpha, radius, stretch, spark} of layers) {
+   const r = Math.max(1, radius * scale), extent = r * stretch
+   const x0 = Math.max(0, Math.floor(sx - extent)), x1 = Math.min(W, Math.ceil(sx + extent))
+   const y0 = Math.max(0, Math.floor(sy - extent)), y1 = Math.min(H, Math.ceil(sy + extent))
+   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const cell = y * W + x;if (z < depth[cell]) continue
+    const dx = x + .5 - sx, dy = y + .5 - sy
+    const weight = alpha * thrustAlpha(.5 + (dx * vx + dy * vy) / (2 * extent), .5 + (-dx * vy + dy * vx) / (2 * r), spark)
+    for (let c = 0; c < 3; c++) color[4 * cell + c] += (rgb[c] - color[4 * cell + c]) * weight
+   }
+  }
+ }
+
  function halo(radius, strength) {
   let light = new Float32Array(W * H * 3)
   for (let i = 0; i < W * H; i++) if (glow[i] > .35) for (let c = 0; c < 3; c++) light[3 * i + c] = color[4 * i + c] * glow[i]
@@ -110,7 +131,7 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
    glow[j * W + i] = level
   }
  }
- return {place, shadow, halo, finish, project, pixel: dot2, scale, W, H}
+ return {place, shadow, halo, exhaust, finish, project, pixel: dot2, scale, W, H}
 }
 
 function lampLevel(data, k) {

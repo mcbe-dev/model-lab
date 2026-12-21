@@ -1,5 +1,6 @@
 import {hiddenFaces} from '../_build/faces.mjs'
 import {PNG} from 'pngjs'
+import {thrustAlpha} from './kart-thrust.mjs'
 import {transforms, cubeSpace, bounds} from './rig.mjs'
 import {luminous} from './paint.mjs'
 
@@ -88,6 +89,26 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
   }
  }
 
+ function sparks(sprites) {
+  const stack = sprites.map(p => {
+   const at = project(p.xyz), tip = project(p.xyz.map((c, i) => c + 2 * p.forward[i]))
+   const dx = tip[0] - at[0], dy = tip[1] - at[1], norm = Math.hypot(dx, dy)
+   return {...p, at, axis: norm > .0001 ? [dx / norm, dy / norm] : [1, 0]}
+  }).sort((a, b) => a.at[2] - b.at[2])
+  for (const {at: [sx, sy, z], axis: [ax, ay], rgb, alpha, radius, stretch, spark} of stack) {
+   const r = Math.max(1, radius * scale), wing = r * stretch, extent = Math.hypot(wing, r)
+   for (let y = Math.max(0, Math.floor(sy - extent)); y < Math.min(H, Math.ceil(sy + extent)); y++) {
+    for (let x = Math.max(0, Math.floor(sx - extent)); x < Math.min(W, Math.ceil(sx + extent)); x++) {
+     const i = y * W + x
+     if (z < depth[i]) continue
+     const dx = x + .5 - sx, dy = y + .5 - sy
+     const a = alpha * thrustAlpha(.5 + (dx * ax + dy * ay) / (2 * wing), .5 + (-dx * ay + dy * ax) / (2 * r), spark)
+     for (let c = 0; c < 3; c++) color[4 * i + c] += (rgb[c] - color[4 * i + c]) * a
+    }
+   }
+  }
+ }
+
  function halo(radius, strength) {
   let light = new Float32Array(W * H * 3)
   for (let i = 0; i < W * H; i++) if (glow[i] > .35) for (let c = 0; c < 3; c++) light[3 * i + c] = color[4 * i + c] * glow[i]
@@ -111,7 +132,7 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
    glow[j * W + i] = level
   }
  }
- return {place, shadow, halo, finish, project, pixel: dot2, scale, W, H}
+ return {place, sparks, shadow, halo, finish, project, pixel: dot2, scale, W, H}
 }
 
 const lamps = new Map([...luminous].map(([hex, alpha]) => [parseInt(hex, 16), 1 - alpha / 255]))

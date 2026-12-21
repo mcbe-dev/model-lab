@@ -8,12 +8,25 @@ import {gifTicks} from '../_motion/gif-ticks.mjs'
 import {conflicts} from '../_build/depth.mjs'
 import {clearance} from './spacing.mjs'
 import {editorArt} from './material.mjs'
-import {karts,clips,actions,spinning} from './karts.mjs'
+import {karts,clips,actions,spinning,clipPose} from './karts.mjs'
+import {thrustAliases,thrustEvents} from './kart-thrust.mjs'
+import {products} from './models.mjs'
 import {review} from './kart-motion.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon')
 const deploy=/^(booster|flame_|nitro_|hatch|orb|flag|cloth|puff|smoke_|spark_)/
+// The wheels and tool can animate while the chassis stays planted.
+for(const id of ['geode_auger','duskmoss_mower']){
+ const {machine}=products.find(p=>p.id===id)
+ const clips=json(id+'/RP/animations/'+id+'.animation.json').animations
+ for(const action of ['idle','walk','run']){
+  const rest=machine.pose(action,0).body
+  for(let i=0;i<=20;i++)assert.deepEqual(machine.pose(action,i/20).body,rest,id+' steady '+action)
+  const tracks=clips['animation.modelling.'+id+'.'+action].bones.body
+  for(const channel of ['position','rotation'])assert(Object.values(tracks[channel]).every(p=>p.every((v,i)=>v===rest[channel][i])),id+' exported '+action)
+ }
+}
 for(const k of karts){
  const {id}=k,r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  for(const [key,b] of Object.entries(a)){
@@ -49,6 +62,24 @@ for(const k of karts){
  const pack=json(r+'RP/animations/'+id+'.animation.json').animations
  const client=json(r+'RP/entity/'+id+'.entity.json')['minecraft:client_entity'].description
  const controllers=json(r+'RP/animation_controllers/'+id+'.json').animation_controllers
+ assert.deepEqual(client.particle_effects,thrustAliases)
+ const locators=Object.fromEntries(g.bones.flatMap(b=>Object.entries(b.locators??{})))
+ for(const [name,pos] of Object.entries(locators)){
+  const locator=project.elements.find(e=>e.type==='locator'&&e.name===name)
+  assert.deepEqual(locator?.position,[-pos[0]||0,pos[1],pos[2]])
+ }
+ for(const [alias,identifier] of Object.entries(thrustAliases)){
+  const file='RP/particles/'+identifier.split(':')[1]+'.particle.json'
+  const def=json(r+file).particle_effect
+  assert.equal(def.description.identifier,identifier)
+  const {material,texture}=def.description.basic_render_parameters
+  assert.equal(material,'particles_blend')
+  const im=PNG.sync.read(fs.readFileSync(r+'RP/'+texture+'.png'))
+  const alpha=new Set(Array.from({length:im.width*im.height},(_,i)=>im.data[i*4+3]))
+  assert(alpha.has(0)&&[...alpha].some(v=>v>0&&v<255))
+  assert.equal(alpha.has(255),alias.endsWith('_plume'))
+  if(alias.endsWith('_plume'))assert.match(def.components['minecraft:particle_appearance_tinting'].color[3],/particle_lifetime - 0\.68\) \/ 0\.32/)
+ }
  assert.equal(project.animations.length,Object.keys(clips).length)
  for(const [clip,c] of Object.entries(clips)){
   const name='animation.modelling.'+id+'.'+clip,out=pack[name],edit=project.animations.find(x=>x.name===name)
@@ -56,6 +87,18 @@ for(const k of karts){
   assert.equal(client.animations[clip],name)
   assert.equal(out.animation_length,c.length);assert.equal(edit.length,c.length)
   assert.equal(out.loop,c.loop?true:'hold_on_last_frame')
+  if(c.base){
+   for(let i=0;i<=c.length*20;i++)assert.deepEqual(clipPose(k,clip,i/20),{},id+' stable '+clip)
+   assert(!out.bones.body,'exported base loop shakes '+name)
+  }
+  const effects=thrustEvents(clip)
+  if(Object.keys(effects).length){
+   assert.deepEqual(out.particle_effects,effects)
+   const expected=Object.entries(effects).flatMap(([t,list])=>list.map(({effect,locator})=>[+t,effect,locator]))
+   assert(expected.every(([t,effect,locator])=>t>0&&t<c.length-.3&&locators[locator]&&client.particle_effects[effect]))
+   assert.deepEqual(edit.animators.effects.keyframes.map(({time,data_points:[{effect,locator}]})=>[time,effect,locator]),expected)
+   assert(!Object.keys(out.bones).some(b=>b.startsWith('flame_')),name+' exposed a legacy flame cube')
+  }else assert(!out.particle_effects,name+' emitted outside boost')
   if(c.layer==='time')assert.equal(out.anim_time_update,c.time)
   // Only the base loops turn the wheels and the fan, so stacked clips never add turns.
   for(const part of Object.keys(spinning(k))){

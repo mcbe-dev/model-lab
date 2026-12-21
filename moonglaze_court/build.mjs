@@ -11,6 +11,8 @@ import {vertices, bounds, poseAt} from './rig.mjs'
 import {items, icon, enlarge} from './items.mjs'
 import {layers, actions, driveSpeed, rollDistance, layerCombos, compose} from './kart-motion.mjs'
 
+import {addExhaustClips,addExhaustLocators,exhaustAnimator,thrustAssets,thrustAliases} from './kart-exhaust.mjs'
+
 process.chdir(import.meta.dirname)
 const collection = 'moonglaze_court', collectionTitle = 'Moonglaze Court', version = [1, 0, 0]
 const uuid = seed => createHash('sha256').update('modelling.moonglaze.' + seed).digest('hex').slice(0, 32)
@@ -73,13 +75,13 @@ function editorClips(id, clips) {
  return Object.entries(clips).map(([name, clip]) => ({
   name, uuid: uuid(name), length: clip.animation_length, snapping: 20,
   loop: clip.loop === true ? 'loop' : clip.loop ? 'hold' : 'once',
-  animators: Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
+  animators: {...Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
    name: bone, type: 'bone',
    keyframes: Object.entries(channels).flatMap(([channel, track]) => Object.entries(track).map(([time, [x, y, z]]) => ({
     channel, time: Number(time), uuid: uuid(name + bone + channel + time), interpolation: 'linear',
     data_points: [{x: String(x), y: String(y), z: String(z)}]
    })))
-  }]))
+  }])), ...exhaustAnimator(name, clip, uuid)}
  }))
 }
 
@@ -272,6 +274,7 @@ function kartFiles(p, clips, files) {
  files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
   identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
   materials: {default: 'entity_emissive_alpha'},
+  particle_effects: thrustAliases,
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
   scripts: {
    initialize: ['v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;'],
@@ -363,6 +366,11 @@ for (const p of products) {
  const tree = editorTree(p)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
  const clips = mob ? animate(id) : {}
+ if (p.kart) {
+  addExhaustClips(clips)
+  addExhaustLocators(p, tree, uuid)
+  Object.assign(files, thrustAssets())
+ }
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
  const view = mob ? visibleBounds(bones, clips, p.kart) : {}

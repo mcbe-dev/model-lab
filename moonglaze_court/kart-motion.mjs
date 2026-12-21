@@ -92,7 +92,6 @@ export function kartMotion(product) {
   p.move('body', 0, y)
   p.turn('body', pitch, yaw, roll)
  }
- const vibrate = (p, u, amount, cycles = 16) => body(p, amount * wave(u, 0, cycles), .25 * amount * wave(u, .3, cycles / 2), .3 * amount * wave(u, .1, cycles / 4))
  const stand = (p, down) => {
   if (!has('stand')) return
   p.turn('stand', 60 * down, 0, 20 * down)
@@ -108,14 +107,6 @@ export function kartMotion(product) {
    p.turn('pod_' + sideOf(s), 0, -s * 12 * k)
   }
  }
- const flames = (p, u, k, names, length, cycles = 10) => {
-  for (const [i, name] of names.entries()) {
-   const k2 = k * (1 + .18 * wave(u, i * .25, cycles))
-   p.grow(name, k > .01 ? min(1.4, .6 + .6 * k) : 0, k > .01 ? min(1.4, .6 + .6 * k) : 0, k2 * length)
-   p.move(name, 0, 0, k > .01 ? 2 + 1.2 * length * k : 0)
-  }
- }
- const boostFlames = ['flame_left', 'flame_right'], nitroJets = ['jet_left', 'jet_right']
  const spinTrim = (p, angle) => has('trim') && p.turn('trim', 0, angle)
 
  const motion = {
@@ -129,16 +120,13 @@ export function kartMotion(product) {
    {key: 'showoff', length: 2.6, gesture: true}, {key: 'hit', length: .4}, {key: 'death', length: 2.4}
   ],
   idle(p, u) {
-   vibrate(p, u, .14)
    stand(p, 1)
    exhaust(p, u, {cycles: 2, strength: .8})
   },
   drive(p, u) {
-   body(p, .22 * wave(u, 0, 6) + .12 * wave(u, .2, 2), .35 * wave(u, .1, 2), .35 * wave(u, .4, 3))
    exhaust(p, u, {cycles: 3, travel: [0, 1, 8]})
   },
   reverse(p, u) {
-   body(p, .14 * wave(u, 0, 4), -.6, .2 * wave(u, .3, 2))
    exhaust(p, u, {cycles: 2, strength: .8, travel: [0, 1.5, 3]})
   },
   airborne(p, u) {
@@ -191,22 +179,19 @@ export function kartMotion(product) {
   },
   boost(p, u) {
    const k = hold(u, 0, .16, .74, .94), f = hold(u, .14, .22, .66, .76)
-   body(p, .15 * wave(u, 0, 14), 1.4 * f, .2 * wave(u, .2, 6))
+   body(p, -.09 * f, 1.2 * f)
    p.move('body', 0, 0, .6 * f)
    deploy(p, k)
-   flames(p, u, f, boostFlames, 1)
    exhaust(p, u, {cycles: 3, strength: 1.2, travel: [0, 1, 9]})
    spinTrim(p, 360 * 2 * smooth(u))
   },
   nitro(p, u) {
    const k = hold(u, 0, .08, .86, .96), k2 = hold(u, .1, .2, .74, .86)
    const f = hold(u, .07, .12, .8, .86), j = hold(u, .2, .26, .7, .78)
-   body(p, .2 * wave(u, 0, 28), 2 * f + 1 * j, .3 * wave(u, .2, 12))
+   body(p, -.12 * f - .07 * j, .85 * f + .7 * j)
    p.move('body', 0, 0, .6 * f + .5 * j)
    deploy(p, k)
    pods(p, k2)
-   flames(p, u, f, boostFlames, 1.2, 20)
-   flames(p, u, j, nitroJets, 2.4, 20)
    exhaust(p, u, {cycles: 6, strength: 1.3, travel: [0, 1, 10]})
    spinTrim(p, 360 * 4 * smooth(u))
   },

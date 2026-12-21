@@ -9,6 +9,7 @@ import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {kartFiles} from './kart-files.mjs'
+import {installThrust,stripMesh} from './kart-thrust.mjs'
 import {items, itemFiles, icon, enlarge, heldModels, holdClip, grip} from './items.mjs'
 
 process.chdir(import.meta.dirname)
@@ -50,8 +51,8 @@ function bundle(id, title, files, members) {
  write(folder + '/' + id + '.mcaddon', zipSync(pack, {mtime: new Date(2026, 0, 1)}))
 }
 
-function editorTree({id, bones}) {
- const elements = [], outliner = [], groups = {}
+function editorTree({id, bones}, groups = {}) {
+ const elements = [], outliner = []
  for (const {name, pivot: [x, y, z], parent, cubes} of bones) {
   const group = groups[name] = {name, origin: [-x, y, z], uuid: uuid(id + name), children: []}
   ;(parent ? groups[parent].children : outliner).push(group)
@@ -131,14 +132,16 @@ function entityFiles(p, clips, files) {
   ...commands.map((key, i) => ({[key]: action + ' == ' + (i + 1)}))
  ]
  const hurt = {hit: 'v.hurt'}
+ const moving = 'q.ground_speed > 0.08', done = 'q.all_animations_finished'
+ const resume = {[move]: done + ' && ' + moving}
  files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
   initial_state: 'idle',
   states: {
    idle: {animations: ['idle'], blend_transition: .2, blend_via_shortest_path: true, transitions: [...urgent, hurt, {[move]: 'q.ground_speed > 0.08'}, {[idleAction]: 'math.mod(q.life_time, 12) > 11.8'}]},
    [move]: {animations: [move], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {idle: 'q.ground_speed < 0.03'}]},
-   [idleAction]: {animations: [idleAction], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, {idle: 'q.all_animations_finished'}]},
-   ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, blend_via_shortest_path: true, transitions: [urgent[0], {idle: action + ' == 0'}]}])),
-   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, {idle: 'q.all_animations_finished'}]},
+   [idleAction]: {animations: [idleAction], blend_transition: .15, blend_via_shortest_path: true, transitions: [...urgent, hurt, resume, {idle: done}]},
+   ...Object.fromEntries(commands.map(key => [key, {animations: [key], blend_transition: .15, blend_via_shortest_path: true, transitions: [urgent[0], {[move]: action + ' == 0 && ' + moving}, {idle: action + ' == 0'}]}])),
+   hit: {animations: ['hit'], blend_transition: .1, blend_via_shortest_path: true, transitions: [...urgent, resume, {idle: done}]},
    death: {animations: ['death']}
   }
  }}}
@@ -232,11 +235,14 @@ for (const p of products) {
  const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
- const tree = editorTree(p)
+ const groups = {}, tree = editorTree(p, groups)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
  const clips = mob ? animate(id) : {}
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
+ const animations = editorClips(id, clips)
+ const editor = {...tree, animations}
+ if(p.kart)stripMesh(p,editor,groups,/^flame_/)
  const view = mob ? visibleBounds(bones, clips) : {}
  files['RP/models/' + kind + '/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
   description: {identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height, ...view}, bones
@@ -246,6 +252,10 @@ for (const p of products) {
   for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = PNG.sync.write(emissive(image, i / dimSteps))
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
   entityFiles(p, clips, files)
+  if(p.kart){
+   const client=files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description
+   installThrust({p,files,clips,editor,groups,uuid,client})
+  }
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},
@@ -253,7 +263,7 @@ for (const p of products) {
   visible_box: mob ? [view.visible_bounds_width, view.visible_bounds_height, view.visible_bounds_offset[1]] : [2, 2, 1],
   resolution: {width, height}, ...tree,
   textures: [{name: id + '.png', id: '0', uuid: uuid(id + 'texture'), mode: 'bitmap', source: 'data:image/png;base64,' + png.toString('base64')}],
-  animations: editorClips(id, clips)
+  animations
  }))
  Object.assign(combined, files)
  bundle(id, title, files, [p])

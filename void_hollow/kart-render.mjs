@@ -7,6 +7,7 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {karts,clips,previewPose,spinning,rate} from './karts.mjs'
+import {thrustAlpha,thrustEvents,previewThrust} from './kart-thrust.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f))
@@ -104,9 +105,32 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
   }
  }
- return {im,place,shade,project,scale}
+ function thrust(k,clip,t,offset){
+  const locators=Object.fromEntries(k.bones.flatMap(b=>Object.entries(b.locators??{}).map(([name,p])=>[name,[b.name,p]])))
+  const frames=new Map()
+  const sprites=previewThrust(thrustEvents(clip),t,(name,birth)=>{
+   const locator=locators[name];if(!locator)return null
+   if(!frames.has(birth))frames.set(birth,boneMatrices(k.bones,previewPose(k,clip,birth,{turns:false})))
+   const m=frames.get(birth)[locator[0]],pos=apply(m,locator[1]).map((v,i)=>v+offset[i])
+   return [pos,linear(m,[0,0,1]),linear(m,[1,0,0]),linear(m,[0,1,0])]
+  }).map(({xyz,forward,...data})=>{
+   const at=project(xyz),tip=project(xyz.map((x,i)=>x+forward[i])),dx=tip[0]-at[0],dy=tip[1]-at[1]
+   const length=Math.hypot(dx,dy)||1
+   return {...data,at,axis:[dx/length,dy/length]}
+  }).sort((a,b)=>a.at[2]-b.at[2])
+  for(const {at:[sx,sy,z],axis:[vx,vy],radius,stretch,spark,alpha,rgb} of sprites){
+   const r=Math.max(1.2,radius*scale),extent=r*stretch
+   for(let y=Math.max(0,Math.floor(sy-extent));y<Math.min(h,Math.ceil(sy+extent));y++)for(let x=Math.max(0,Math.floor(sx-extent));x<Math.min(w,Math.ceil(sx+extent));x++){
+    const i=y*w+x;if(z<zbuf[i])continue
+    const dx=x+.5-sx,dy=y+.5-sy
+    const a=alpha*thrustAlpha(.5+(dx*vx+dy*vy)/(2*extent),.5+(-dx*vy+dy*vx)/(2*r),spark)
+    for(let ch=0;ch<3;ch++)buf[i*4+ch]=Math.round(buf[i*4+ch]*(1-a)+rgb[ch]*a)
+   }
+  }
+ }
+ return {im,place,shade,project,scale,thrust}
 }
-export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0]){
+export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0],clip='',t=0){
  const c=camera(n,n,yaw,pitch,k.span*extra,k.center,mode)
  if(pitch>0&&pitch<1&&mode!=='icon'){
   const [x,y]=c.project(offset)
@@ -115,6 +139,7 @@ export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0]){
  const moved=Object.fromEntries(Object.entries(pose).map(([b,p])=>[b,b==='root'?{...p,position:p.position.map((v,i)=>v+offset[i])}:p]))
  if(!moved.root)moved.root={position:offset,rotation:[0,0,0],scale:[1,1,1]}
  c.place(k,moved,mode==='night')
+ if((clip==='nitro'||clip==='boost')&&mode==='hero')c.thrust(k,clip,t,offset)
  return c.im
 }
 function enlarge(src,n){
@@ -164,9 +189,9 @@ if(process.argv[1]===import.meta.filename)for(const base of karts){
  }
  if(!flags.has('--stills-only')&&!flags.has('--reels-only'))for(const clip of Object.keys(clips)){
   if(want.length&&!want.includes(clip))continue
-  const extra=['hit','respawn','ramp_jump'].includes(clip)?1.75:['nitro','boost','item','finish','drift_fx','spin','slip'].includes(clip)?1.3:1.15
+  const extra=['hit','respawn','ramp_jump'].includes(clip)?1.75:['boost','nitro'].includes(clip)?1.58:['item','finish','drift_fx','spin','slip'].includes(clip)?1.3:1.15
   const offset=['hit','respawn','ramp_jump'].includes(clip)?[0,-8,0]:[0,0,0]
-  gif(k.out+clip,Math.round(clips[clip].length*20),t=>render(k,384,yaw,pitch,previewPose(k,clip,t),'hero',extra,offset))
+  gif(k.out+clip,Math.round(clips[clip].length*20),t=>render(k,384,yaw,pitch,previewPose(k,clip,t),'hero',extra,offset,clip,t))
  }
  if(!flags.has('--stills-only')&&!want.length){
   // Pack clips for the shared reel: each key keeps its length and loop flag.
@@ -181,7 +206,7 @@ if(process.argv[1]===import.meta.filename)for(const base of karts){
      phases[part]=(phases[part]+rate(k,part,clip)/20)%360
     }
    }
-   return render(k,384,yaw,pitch,pose,'hero',1.75,[0,-8,0])
+   return render(k,384,yaw,pitch,pose,'hero',1.75,[0,-8,0],clip,t)
   })
  }
 }

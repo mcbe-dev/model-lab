@@ -1,3 +1,4 @@
+import {writeMotionOnly} from '../../_motion/standalone-motion.mjs'
 import {fall} from '../../_motion/fall.mjs'
 import {locomotion,cycle} from '../../_motion/gaits.mjs'
 import {animateWard,wardPivotY} from './wards.mjs'
@@ -7,9 +8,10 @@ import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
 process.chdir(import.meta.dirname)
+const animationOnly=process.argv.includes('--animation-only')
 const id='moss_mage', ns='modelling:'+id, geo='geometry.modelling.'+id
 const uuid=s=>createHash('sha256').update(id+s).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
-const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{recursive:true});fs.writeFileSync(file,data)}
+const save=(file,data)=>{if(animationOnly)return;fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{recursive:true});fs.writeFileSync(file,data)}
 const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
 const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:128,height:96})
 function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
@@ -106,6 +108,16 @@ function clip(type,length,loop){
 
 const spells=['idle','attack','defense','healing','defense_idle','defense_attack','defense_end'],zero=[0,0,0]
 const states={},aliases={},ctl='controller.animation.modelling.moss_mage'
+// Per-tick Hermite keys ease through the wind-up, release and recovery without changing cast timing.
+function eased(keys){
+ const end=keys.at(-1)[0]
+ return Array.from({length:Math.round(end*20)+1},(_,i)=>{
+  const t=i/20,j=keys.findIndex(([at])=>at>=t)
+  const [a,from]=keys[Math.max(0,j-1)],[b,to]=keys[j]
+  const u=b===a?1:(t-a)/(b-a),w=u*u*(3-2*u)
+  return [t,from.map((x,k)=>x+(to[k]-x)*w)]
+ })
+}
 for(const [i,key] of spells.entries()){
  const length=i===6?.8:2
  const put=clip(key,length,i===0||i===4||'hold_on_last_frame')
@@ -115,11 +127,19 @@ for(const [i,key] of spells.entries()){
   for(const b of ['orb','hat','mask'])put(b,'position',[[0,zero],[.3,[0,b==='orb'?.8:.25,0]],[.8,zero]])
  }else{
 
- const lift=casting?3:1.3
- put('orb','position',[[0,zero],[.5,[0,lift,-1]],[1,[0,0,casting?-5:0]],[1.5,[0,-1,0]],[2,zero]])
- put('orb','rotation',[[0,zero],[.5,[0,25,8]],[1,[0,-10,-6]],[1.5,[0,-20,0]],[2,zero]])
- if(casting)scale('orb',[[0,1],[.5,1.23],[.8,.85],[1.25,1],[2,1]])
- for(const b of ['hat','mask'])put(b,'position',[[0,zero],[.5,[0,casting?.75:.28,0]],[1,zero],[1.5,[0,.12,0]],[2,zero]])
+ if(casting){
+  const release=i===1||i===5
+  put('orb','position',eased([[0,zero],[.4,[0,2.3,1.1]],[.8,[0,1.05,release?-4.2:-.8]],[1.05,[0,-.38,.45]],[1.65,zero],[2,zero]]))
+  put('orb','rotation',eased([[0,zero],[.4,[-4,12,4]],[.8,[10,-11,-6]],[1.15,[-2,4,1]],[1.65,zero],[2,zero]]))
+  put('orb','scale',eased([[0,uniform(1)],[.45,uniform(1.16)],[.8,uniform(.91)],[1.2,uniform(1)],[2,uniform(1)]]))
+  put('mask','position',eased([[0,zero],[.35,[0,.28,.1]],[.80,[0,.44,-.22]],[1.15,zero],[2,zero]]))
+  put('hat','position',eased([[0,zero],[.40,[0,.32,.1]],[.85,[0,.48,-.19]],[1.2,zero],[2,zero]]))
+ }else{
+  put('orb','position',cycle(2,a=>[.22*Math.sin(a),.62*(1-Math.cos(a))/2,.22*Math.sin(a)]))
+  put('orb','rotation',cycle(2,a=>[1.6*Math.sin(a),4.5*Math.sin(a),2.1*Math.sin(a)]))
+  put('mask','position',cycle(2,a=>[0,.12*(1-Math.cos(a))/2,0]))
+  put('hat','position',cycle(2,a=>[0,.13*(1-Math.cos(a-.28))/2-.13*(1-Math.cos(.28))/2,0]))
+ }
  }
  for(const b of bones.map(b=>b.name).filter(n=>/^(bolt|ward|heal)/.test(n))){
  const k=+b.at(-1)||0
@@ -184,6 +204,7 @@ const reaction={
  ready:{transitions:[{hurt:'v.hurt && q.is_alive'}]},
  hurt:{animations:['hit'],blend_transition:.08,blend_via_shortest_path:true,transitions:[{ready:'!q.is_alive || q.all_animations_finished'}]}
 }
+if(animationOnly){writeMotionOnly(id,animations,clips);process.exit(0)}
 json('RP/models/entity/moss_mage.geo.json',{format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:128,texture_height:96,visible_bounds_width:6,visible_bounds_height:3,visible_bounds_offset:[0,1,-.75]},bones}]})
 json('RP/animations/moss_mage.animation.json',{format_version:'1.8.0',animations})
 json(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,3,1],resolution:{width:128,height:96},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})

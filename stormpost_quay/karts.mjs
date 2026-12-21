@@ -299,13 +299,11 @@ const wheelBones = id => isBike(id) ? ['wheel_front', 'wheel_rear'] : sides.flat
 const suffixes = id => isBike(id) ? ['rear'] : sides.map(side)
 
 // Exhaust stages: slide 0 is stowed, 4 is the boost and 7 is the nitro reach.
-function exhaustPose(p, id, {open = 0, slide = 0, spread = 0, boost = 0, nitro = 0, flicker = 0}) {
+function exhaustPose(p, id, {open = 0, slide = 0, spread = 0}) {
  p.turn('shutter', -100 * open)
  p.move('booster', 0, 0, slide)
  for (const s of sides) p.turn('wing_' + side(s), 0, s * 42 * spread)
- const f = boost * (1 + .12 * flicker)
- p.grow('flame_boost', max(.01, f * (1 + .25 * nitro)), max(.01, f * (1 + .25 * nitro)), max(.01, f * (1 + 1.2 * nitro)))
- for (const s of sides) p.grow('flame_nitro_' + side(s), max(.01, nitro * (1 - .12 * flicker)), max(.01, nitro), max(.01, nitro * (1.4 + .3 * flicker)))
+
 }
 
 // The bike leans about the middle of its tyres; lift it by the tyre's half width
@@ -401,17 +399,14 @@ function clipPose(p, id, key, u, length) {
  const bike = isBike(id)
  switch (key) {
   case 'idle': {
-   vibrate(p, u, .22, 12)
    if (bike) {
     p.turn('lean', 0, 0, -5)
     p.turn('kickstand', 84)
    }
    break
   }
-  case 'drive': vibrate(p, u, .18, 8); break
+  case 'drive': break
   case 'reverse': {
-   vibrate(p, u, .12, 8)
-   p.turn('body', -1)
    break
   }
   case 'air': {
@@ -458,7 +453,6 @@ function clipPose(p, id, key, u, length) {
    // Three revs on the line, each one harder; the last holds until the lights.
    const revs = [.18, .42, .66].map((at, i) => strike(u, at, .1) * (.6 + .3 * i)).reduce((a, b) => a + b)
    const holdRev = hold(u, .72, .8, .9, .98)
-   vibrate(p, u, .2 + .5 * revs + .35 * holdRev, 24)
    p.turn('body', 1.2 * revs + .8 * holdRev)
    p.move('body', 0, -.6 * holdRev)
    if (!bike) p.turn('steering', 0, 0, 6 * wave(u, 0, 3) * hold(u, .05, .15, .6, .7))
@@ -466,8 +460,7 @@ function clipPose(p, id, key, u, length) {
   }
   case 'boost': {
    const thrust = hold(u, .2, .28, .7, .8)
-   exhaustPose(p, id, {open: hold(u, 0, .1, .84, .96), slide: 4 * hold(u, .06, .2, .74, .88), boost: thrust, flicker: wave(u, 0, 16)})
-   vibrate(p, u, .1 + .3 * thrust, 16)
+   exhaustPose(p, id, {open: hold(u, 0, .1, .84, .96), slide: 4 * hold(u, .06, .2, .74, .88)})
    p.move('body', 0, -.4 * thrust, .35 * thrust)
    p.turn('body', .8 * thrust)
    break
@@ -476,8 +469,7 @@ function clipPose(p, id, key, u, length) {
    // Boost first, then the rail runs out further and the side nozzles unfold.
    const thrust = hold(u, .12, .18, .82, .88), second = hold(u, .3, .36, .78, .82)
    const slide = 4 * hold(u, .03, .12, .86, .94) + 3 * hold(u, .15, .24, .8, .88)
-   exhaustPose(p, id, {open: hold(u, 0, .06, .9, .98), slide, spread: hold(u, .22, .32, .76, .84), boost: thrust, nitro: second, flicker: wave(u, 0, 26)})
-   vibrate(p, u, .1 + .25 * thrust + .3 * second, 26)
+   exhaustPose(p, id, {open: hold(u, 0, .06, .9, .98), slide, spread: hold(u, .22, .32, .76, .84)})
    p.move('body', 0, -.4 * thrust - .3 * second, .35 * thrust + .2 * second)
    p.turn('body', .8 * thrust + .6 * second)
    break
@@ -574,12 +566,9 @@ function clipPose(p, id, key, u, length) {
   const lean = {drive: 8, boost: 14, nitro: 20, air: 6, item: 8}[key] ?? 0
   const jolt = {bump: 16, land: 10, hit: 8, launch: 6, respawn: 8, spin: 6}[key] ?? 0
   const whip = key === 'boost' || key === 'nitro' ? hold(u, .15, .3, .7, .9) : 1
-  p.turn('antenna', lean * whip - jolt * (1 - u) * wave(u, 0, 4) + (key === 'drive' ? 2 * wave(u, 0, 4) : 0), 0, key === 'idle' ? 1.5 * wave(u, 0, 2) : 0)
+  p.turn('antenna', lean * whip - jolt * (1 - u) * wave(u, 0, 4))
  }
- // Effects that this clip does not show stay folded away in its own keys.
- for (const name of solid(id).map(b => b.name)) {
-  if (flames.test(name) && key !== 'boost' && key !== 'nitro') p.grow(name, .01)
- }
+
 }
 
 function track(id, key, length, step) {
@@ -644,7 +633,7 @@ export function kartSampler(id, bones, clips) {
   for (const name of wheels) pose[name].rotation[0] += wrap(360 * turns)
   const stage = clip.layer === 'drift' ? Math.min(3, 1 + Math.floor(3 * u)) : 0
   const smoke = clip.layer === 'drift' || (key === 'showoff' && isBike(id)) || key === 'finish'
-  const visible = name => flames.test(name) ? key === 'boost' || key === 'nitro'
+  const visible = name => flames.test(name) ? false
    : smokes.test(name) ? smoke
    : blues.test(name) ? stage === 2 : golds.test(name) ? stage === 3 : true
   return {pose, visible}

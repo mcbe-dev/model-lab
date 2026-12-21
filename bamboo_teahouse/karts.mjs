@@ -4,7 +4,7 @@ import {side} from '../_build/sides.mjs'
 // Teahouse racing karts: kitchen machines built to be driven. Each one keeps the stove style of the
 // kettle copter and roaster cart (one fire window, cast iron, brass rivets, red lacquer, bamboo) and adds
 // an open seat for the rider. Every effect part rests sealed inside a housing: the booster and nitro unit
-// behind the rear hatch, the item launcher under the bonnet, flames inside the nozzles, tire smoke and
+// behind the rear hatch, the item launcher under the bonnet, locator-based exhaust, tire smoke and
 // drift sparks inside the axle case, whistle steam inside the whistle. Only the tailpipe steam is visible
 // at rest, because the base clips always animate it.
 const facet = Math.SQRT2 - 1
@@ -19,16 +19,12 @@ function wheel(bone, box, name, parent, x, y, z, across, width, s) {
 }
 
 // The rear housing is hollow with a hinged hatch. Inside it rest the booster, the nitro core it carries,
-// two folding fins and both flame sets. Box centers are given for the booster center (bx, by, bz).
+// two folding fins and particle outlets. Box centers are given for the booster center (bx, by, bz).
 function booster(bone, box, parent, {bx, by, bz, hinge, width = 7, opening = 10}) {
  bone('hatch', ...hinge, parent)
  box('grille', bx, hinge[1] - 3, hinge[2] - .5, opening, 6, 1)
  bone('booster', bx, by, bz, parent)
  box('iron', bx, by, bz, width, 5, 5)
- for (let i = 0; i < 3; i++) {
-  bone('flame_' + i, bx, by, bz, 'booster')
-  box('flame', bx, by, bz, 3 - (i > 1 ? 2 : 0), 3 - (i > 1 ? 2 : 0), 3)
- }
  // The nozzle rides on the nitro core, so the second stage carries it out of the booster body.
  bone('nitro', bx, by, bz, 'booster')
  box('brassplate', bx, by, bz, width - 2, 3, 4)
@@ -36,10 +32,6 @@ function booster(bone, box, parent, {bx, by, bz, hinge, width = 7, opening = 10}
  for (const s of sides) {
   bone('fin_' + side(s), bx + s * (width / 2 - 1.5), by, bz, 'nitro')
   box('enamel', bx + s * (width / 2 - 1.5), by, bz, 1, 3, 4)
- }
- for (let i = 3; i < 6; i++) {
-  bone('flame_' + i, bx, by, bz, 'nitro')
-  box('nitroflame', bx, by, bz, 3 - (i > 4 ? 2 : 0), 3 - (i > 4 ? 2 : 0), 3)
  }
 }
 // The item launcher: a brass mortar tube under a bonnet hinged at its front edge.

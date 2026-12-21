@@ -155,7 +155,7 @@ export function addMachines(product,products){
  {
   const {bone,child,p}=create('geode_auger','A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a threaded auger that bores through the terraces.',11,40,
    'The cart backs up, spins the auger to a howl and drives it forward.',
-   'The wheels roll without a bob. The auger keeps turning and the cab only shivers from the motor.',1.1,1.3)
+   'The cart tracks level on its wheels while the auger turns. The cab compresses only when the drill bites.',1.1,1.3)
   const body=bone('body',0,8,0)
   body(0,4,1,12,5,18,'plate')
   body(0,9,4,14,14,10,'plate')
@@ -187,12 +187,7 @@ export function addMachines(product,products){
    pose(action,u){
     const out={body:{position:[0,0,0],rotation:[0,0,0]}}
     let lift=0,shove=0
-    if(action==='idle')out.body.position=[0,.15*wave(u,0,16),0]
-    if(action==='walk')out.body.position=[0,.12*wave(u,0,4),0]
-    if(action==='run'){
-     out.body.position=[0,.15*wave(u,0,4),0]
-     out.body.rotation=[2,0,0]
-    }
+    if(action==='run')out.body.rotation=[2,0,0]
     if(action==='jump'){
      lift=3*sin(PI*clamp(u/.8))
      out.body.rotation=[-6*sin(PI*clamp(u/.8)),0,0]
@@ -201,7 +196,8 @@ export function addMachines(product,products){
      const back=hold(u,.05,.3,.35,.45),lunge=hold(u,.38,.48,.65,.9)
      shove=3*back-8*lunge
      out.body.rotation=[-3*back+4*lunge,0,0]
-     out.body.position=[0,.3*lunge*wave(u,0,24),0]
+     const bite=hold(u,.46,.52,.65,.83)
+     out.body.position=[0,-.28*bite,0]
     }
     if(action==='hit'){
      const k=recoil(u)
@@ -217,7 +213,7 @@ export function addMachines(product,products){
  {
   const {bone,child,p}=create('duskmoss_mower','A low basalt reel mower that trims the duskmoss terraces. Its bladed reel spins under the eye and the clippings fill an enamel catcher bag.',9,40,
    'The mower revs its reel, rears on the back rollers and drops onto the target.',
-   'It rolls on two rear rollers while the reel churns in front. The handle shakes with the motor.',1,1.2)
+   'It rolls on two rear rollers with a steady frame while the reel churns in front.',1,1.2)
   const body=bone('body',0,8,0)
   body(0,3,2,14,14,12,'plate')
   window(body,5,-4)
@@ -250,9 +246,7 @@ export function addMachines(product,products){
    pose(action,u){
     const out={body:{position:[0,0,0],rotation:[0,0,0]}}
     let lift=0,shove=0
-    if(action==='idle')out.body.position=[0,.12*wave(u,0,16),0]
-    if(action==='walk')out.body.rotation=[.6*wave(u,0,4),0,0]
-    if(action==='run')out.body.rotation=[1.5+.8*wave(u,0,4),0,0]
+    if(action==='run')out.body.rotation=[1.5,0,0]
     if(action==='jump'){
      lift=2.5*sin(PI*clamp(u/.8))
      out.body.rotation=[-5*sin(PI*clamp(u/.8)),0,0]

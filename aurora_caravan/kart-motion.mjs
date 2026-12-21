@@ -88,16 +88,6 @@ export function kartMotion(id) {
    p.grow(bone, strength * flicker * (1 + .2 * tier), strength * flicker * (1 + .2 * tier), strength * flicker * (1.2 + .35 * tier))
   }
  }
- // Flames trail from a nozzle in three tongues of different length.
- const flames = (p, prefix, t, fire, size) => {
-  for (let i = 0; i < 3; i++) {
-   const flick = 1 + .18 * sin(2 * PI * (t * 9 + i * .37)) + .1 * sin(2 * PI * (t * 23 + i * .21))
-   const s = fire * flick * (1 - .2 * i) * size
-   p.move(prefix + '_' + i, 0, 0, fire * (1.5 + i * 2.6 * size))
-   p.grow(prefix + '_' + i, s, s, s * (1.4 + .5 * i))
-  }
- }
- const flamesOff = (p, prefix) => { for (let i = 0; i < 3; i++) p.grow(prefix + '_' + i, 0) }
  // Turn a bone about a point instead of its pivot, by adding the offset the
  // turn would give that point. Only Y and Z are moved.
  const about = (p, name, center, pitch) => {
@@ -118,28 +108,22 @@ export function kartMotion(id) {
    p.turn('steering', 0, 0, angle * 2.4)
   }
  }
- const deploy = (p, t, {open, out}) => {
+ const deploy = (p, {open, out}) => {
   p.turn('hatch', -100 * open)
   p.move('booster', 0, 0, (k.boost.small ? 5 : 6) * out)
  }
  const clips = {
   idle(p, u) {
-   p.move('body', 0, .15 * wave(u, 0, 16))
-   p.turn('body', 0, 0, .3 * wave(u, .2, 8))
    spinTrim(p, 360 * u)
    exhaust(p, u, 2, .8)
   },
   drive(p, u) {
    roll(p, -720 * u)
-   p.move('body', 0, .22 * wave(u, 0, 4) + .1 * wave(u, .3, 10))
-   p.turn('body', .35 * wave(u, .1, 2), 0, .25 * wave(u, .4, 3))
    spinTrim(p, 720 * u)
    exhaust(p, u, 3, 1)
   },
   reverse(p, u) {
    roll(p, 360 * u)
-   p.move('body', 0, .15 * wave(u, 0, 4))
-   p.turn('body', 0, 0, .2 * wave(u, .3, 2))
    spinTrim(p, -360 * u)
    exhaust(p, u, 2, .9)
   },
@@ -167,8 +151,8 @@ export function kartMotion(id) {
   },
   start(p, u) {
    const t = u * 3, rev = bump(t, .4, .3) + bump(t, 1.2, .3) + bump(t, 2, .3) + window(t, 2.3, 2.5, 2.85, 3)
-   p.move('body', 0, (.12 + .35 * rev) * wave(u, 0, 60))
-   p.turn('body', .9 * rev, 0, .4 * rev * wave(u, .2, 45))
+   const load = window(t, 2.28, 2.55, 2.78, 3)
+   squat(p, .95 * load, -.22 * load, .32 * load)
    spinTrim(p, 1080 * ramp(t, 0, 3))
    exhaust(p, u, 9, .8 + .7 * rev)
    roll(p, -720 * max(0, (t - 2.3) / .7) ** 2, rearWheels)
@@ -176,24 +160,19 @@ export function kartMotion(id) {
   },
   boost(p, u) {
    const t = u * 1.6
-   deploy(p, t, {open: window(t, 0, .18, 1.38, 1.58), out: window(t, .12, .32, 1.18, 1.42)})
+   deploy(p, {open: window(t, 0, .18, 1.38, 1.58), out: window(t, .12, .32, 1.18, 1.42)})
    const fire = window(t, .3, .42, 1, 1.2)
-   flames(p, 'flame', t, fire, 1.7)
-   flamesOff(p, 'blast')
    squat(p, 1.4 * fire, -.2 * fire, .4 * fire)
   },
   nitro(p, u) {
    const t = u * 3
-   deploy(p, t, {open: window(t, 0, .18, 2.78, 2.98), out: window(t, .12, .32, 2.6, 2.82)})
+   deploy(p, {open: window(t, 0, .18, 2.78, 2.98), out: window(t, .12, .32, 2.6, 2.82)})
    const stage = window(t, .5, .75, 2.38, 2.62), fins = window(t, .7, .9, 2.22, 2.42)
    p.move('nitro', 0, 0, (k.boost.small ? 4 : 5) * stage)
    p.turn('fin_left', 0, 0, -90 * fins)
    p.turn('fin_right', 0, 0, 90 * fins)
    const lit = window(t, .32, .45, 2.3, 2.5), blast = window(t, .8, .95, 2.2, 2.4)
-   flames(p, 'flame', t, lit * (1 + .3 * blast), 1.4)
-   flames(p, 'blast', t + .13, blast, 2.4)
    squat(p, 1.2 * lit + 1.4 * blast, -.2 * lit - .2 * blast, .4 * lit + .4 * blast)
-   p.turn('body', 0, 0, .5 * blast * wave(t, 0, 30))
   },
   item(p, u) {
    const t = u * 1.2, {rise, toss} = k.tray
@@ -264,7 +243,6 @@ export function kartMotion(id) {
   show_off(p, u) {
    const t = u * 2.6, pump = window(t, .1, .3, 2.2, 2.5)
    p.move('body', 0, 1.6 * pump * (1 - cos(2 * PI * 3 * ramp(t, .2, 2.3))) / 2)
-   p.move('body', 0, .2 * pump * wave(u, 0, 40))
    spinTrim(p, 1440 * ramp(t, .1, 2.5))
    exhaust(p, u, 10, .8 + .8 * pump)
   },

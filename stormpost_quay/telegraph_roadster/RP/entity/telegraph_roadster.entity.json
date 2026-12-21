@@ -43,7 +43,7 @@
       },
       "scripts": {
         "initialize": [
-          "v.post_fade = 0.0; v.steer = 0.0; v.throttle = 0.0; v.drift_l = 0.0; v.drift_r = 0.0; v.air = 0.0; v.speed = 0.0; v.yaw = q.body_y_rotation;",
+          "v.post_fade = 0.0; v.nitro_offset = 0.0; v.steer = 0.0; v.throttle = 0.0; v.drift_l = 0.0; v.drift_r = 0.0; v.air = 0.0; v.speed = 0.0; v.yaw = q.body_y_rotation;",
           "v.wheel_front_right = 0.0; v.wheel_rear_right = 0.0; v.wheel_front_left = 0.0; v.wheel_rear_left = 0.0;"
         ],
         "pre_animation": [
@@ -77,6 +77,12 @@
       "spawn_egg": {
         "base_color": "#ece0cb",
         "overlay_color": "#c93a35"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:stormpost_boost_plume",
+        "nitro_plume": "modelling:stormpost_nitro_plume",
+        "boost_embers": "modelling:stormpost_boost_embers",
+        "nitro_embers": "modelling:stormpost_nitro_embers"
       }
     }
   }

@@ -57,6 +57,9 @@
               "hit": "v.hurt"
             },
             {
+              "scamper": "q.all_animations_finished && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.all_animations_finished"
             }
           ]
@@ -70,6 +73,9 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "scamper": "q.all_animations_finished && q.ground_speed > 0.08"
             },
             {
               "idle": "q.all_animations_finished"

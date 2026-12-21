@@ -97,6 +97,23 @@ for(const {id} of products){
  for(const bone of ['lid','loot','topper'])assert(names.has(bone),id+' missing '+bone)
  const lid=clips[client.animations.open].bones.lid.rotation
  assert(Math.abs(Object.values(lid).at(-1)[0])>=100,id+' lid must open')
+ const bones=key=>clips[client.animations[key]].bones
+ const hinge=key=>Object.entries(bones(key).lid.rotation).map(([time,[x]])=>[+time,-x])
+ for(const key of ['idle','unlock','open','opened','close','hit']){
+  assert(!bones(key).body,id+' '+key+' moves the planted shell')
+  assert(hinge(key).every(([,x])=>x>=0&&x<=112),id+' '+key+' exceeds the hinge limits')
+ }
+ assert(hinge('idle').every(([,x])=>x===0),id+' latch must stay seated in idle')
+ assert(hinge('opened').every(([,x])=>x===108),id+' lid must hold its open stop')
+ assert.equal(hinge('close').at(-1)[1]||0,0,id+' lid must finish shut')
+ const track=(key,part,channel)=>Object.values(bones(key)[part][channel])
+ for(const part of ['lid','loot','topper','key'])for(const channel of Object.keys(bones('opened')[part]))
+  assert.deepEqual(track('open',part,channel).at(-1),track('opened',part,channel)[0],id+' open-to-opened discontinuity: '+part+' '+channel)
+ const lift=Object.entries(bones('open').loot.position).find(([,v])=>v[1]>0)
+ const reveal=hinge('open').find(([,x])=>x>=55)
+ assert(reveal&&lift&&reveal[0]<+lift[0],id+' loot must wait for the lid to clear')
+ const settle=hinge('close').slice(1,-1).findIndex(([t,x])=>t>.55&&x<=.1)
+ assert(settle>=0&&hinge('close').slice(settle+2).some(([,x])=>x>=1&&x<=4),id+' lid must rebound above the seat once')
  const played=new Set()
  for(const state of Object.values(ctl.states)){
   for(const key of state.animations){assert(clips[client.animations[key]]);played.add(client.animations[key])}

@@ -93,7 +93,7 @@ function effects(k,a){
  const boost=bone('booster','body',bx,by,bz)
  boost(bx,by-2.5,bz-3,6,5,5,'enamel')
  boost(bx,by-2,bz,4,4,1,'auger')
- // The flame tapers from a white core to a dark violet tip. It rests inside the housing.
+ // Retain the parked inserts and UVs; locator particles replace deployable flame geometry.
  const flame=bone('flame_b','booster',bx,by,bz-4)
  flame(bx,by-1.5,bz-3.5,3,3,1,'flame')
  flame(bx,by-1,bz-2,2,2,2,'pink')
@@ -378,18 +378,7 @@ export function clipPose(k,clip,t){
  const bike=!!k.bike
  const [fx,fy,fz,fr]=k.wheels.front,[rx,ry,rz,rr]=k.wheels.rear
  const center=[0,k.center*.7,0]
- if(clip==='idle'){
-  set('body','position',[0,.12*sin(tau*10*t/1),0])
-  set('body','rotation',[0,0,.3*sin(tau*5*t)])
- }
- if(clip==='drive'){
-  set('body','position',[0,.15*sin(tau*6*t/L),0])
-  set('body','rotation',[.25*sin(tau*4*t/L),0,.2*sin(tau*3*t/L)])
- }
- if(clip==='reverse'){
-  set('body','position',[0,.1*sin(tau*4*t/L),0])
-  set('body','rotation',[.15*sin(tau*2*t/L),0,0])
- }
+ // Base loops turn only the wheels and fan; the frame does not buzz at constant speed.
  if(clip==='steer'){
   const s=(t-.9)/.9
   if(bike){
@@ -410,18 +399,16 @@ export function clipPose(k,clip,t){
   if(bike)set('cowl','position',[0,-.8*brake,0])
  }
  if(clip==='drift'){
-  const j=sin(tau*6*t/L)
+  // Hold the weight shift while the drift layer blends; do not rattle the chassis.
   if(bike){
    set('root','rotation',[0,8,0])
    set('lean','rotation',[0,0,-14])
    set('fork','rotation',[0,-8,0])
-   set('body','position',[0,.15*j,0])
   }else{
    set('root','rotation',[0,22,0])
    lr(s=>set('steer_'+name(s),'rotation',[0,-12,0]))
    set('helm','rotation',[0,0,50])
-   set('body','rotation',[0,0,4+.4*j])
-   set('body','position',[0,.15*j,0])
+   set('body','rotation',[0,0,4])
   }
  }
  if(clip==='drift_fx'&&t>=.05){
@@ -446,9 +433,8 @@ export function clipPose(k,clip,t){
  if(clip==='start'){
   // Three revs on the line, each louder, then the clutch drops.
   const rev=[0,1,2].reduce((n,i)=>n+(1+.5*i)*hold(t,.2+.6*i,.32+.6*i,.5+.6*i,.75+.6*i),0)
-  const calm=end(t,L,.3)
-  set('body','position',[0,.1*sin(tau*12*t)*(1+rev)*calm-.25*rev,.2*rev])
-  set('body','rotation',[0,0,1.2*rev+.25*sin(tau*9*t)*calm])
+  set('body','position',[0,-.25*rev,.2*rev])
+  set('body','rotation',[0,0,.8*rev])
   const launch=hold(t,1.95,2.05,2.15,2.4)
   add('body','position',[0,-.7*launch,.6*launch])
   const puff=[0,1,2].map(i=>clamp((t-.3-.6*i)/.45)).find(v=>v>0&&v<1)
@@ -460,20 +446,16 @@ export function clipPose(k,clip,t){
  if(clip==='boost'||clip==='nitro'){
   const big=clip==='nitro',out=big?hold(t,0,.2,2.2,2.5):hold(t,0,.2,1.35,1.6)
   set('booster','position',[0,0,7*out])
-  const f=big?hold(t,.15,.3,2.05,2.25):hold(t,.15,.3,1.15,1.35),flick=1+.12*sin(tau*15*t)
-  set('flame_b','position',[0,0,a.flameShift*smooth(f*3)])
-  set('flame_b','scale',[1+.6*f*(big?1.4:1),1+.6*f*(big?1.4:1),1+(big?4:2.6)*f*flick])
+  // Nozzle hardware deploys here; the thrust itself is a locator effect.
   const squat=big?hold(t,.1,.35,2,2.4):hold(t,.1,.3,1.1,1.5)
   set('body','position',[0,-.5*squat,(big?.9:.6)*squat])
   if(big){
    // Stage two: the canisters climb out of the pods, then the nozzles slide back and fire.
-   const rise=hold(t,.35,.6,2.2,2.45),reach=hold(t,.55,.8,2.05,2.25),fire=hold(t,.75,.9,1.95,2.1)
+   const rise=hold(t,.35,.6,2.2,2.45),reach=hold(t,.55,.8,2.05,2.25)
    lr((s,n)=>{
     set('nitro_'+n,'position',[s*(a.nitroOut??0)*rise,a.nitroRise*rise,0])
     if(a.rod)set('nitro_rod_'+n,'position',[0,a.nitroRise*rise*.55,0])
     set('nitro_tip_'+n,'position',[0,0,a.nitroReach*reach])
-    set('flame_'+n,'position',[0,0,a.nitroShift*smooth(fire*3)])
-    set('flame_'+n,'scale',[1+.8*fire,1+.8*fire,1+4*fire*(1+.15*sin(tau*13*t+s))])
    })
   }
  }

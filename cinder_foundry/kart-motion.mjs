@@ -64,7 +64,6 @@ export function kartMotion(product) {
  const wheels = names.filter(n => n.startsWith('wheel_'))
  const knuckles = names.filter(n => n.startsWith('knuckle_'))
  const stacks = Object.values(Object.groupBy(names.filter(n => /^smoke_(?!tire_)/.test(n)), n => n.replace(/_\d+$/, '')))
- const flames = names.filter(n => n.startsWith('ember_flame_'))
  const bone = name => bones.find(b => b.name === name)
  const rear = bone(wheels.find(n => n.startsWith('wheel_rear')))
  const front = bone(wheels.find(n => n.startsWith('wheel_front')))
@@ -112,35 +111,20 @@ export function kartMotion(product) {
    p.turn('steering', 0, 0, 40 * k)
    p.turn('body', 0, 0, 2 * k)
   }
-  p.move('body', 0, .12 * wave(u, 0, 18))
   tireSmoke(p, u, 3, 1.1)
   for (const s of sides) for (let i = 1; i <= 3; i++) p.grow('ember_spark_' + side(s) + '_' + i, 1 + .45 * wave(u, i * .3 + (s > 0 ? 0 : .5), 30))
  }
  const deploy = (p, d) => p.move('booster', 0, 0, (bike ? 5 : 6) * d)
- const flame = (p, u, f, length, size) => flames.forEach((name, i) => {
-  p.move(name, 0, 0, (length[0] + length[1] * i) * f)
-  const s = f * (size - .15 * i) * (1 + .12 * wave(u, i * .25, 20))
-  p.grow(name, s, s, s * 1.7)
- })
- const vibe = (p, u, amount, cycles) => {
-  p.move('body', 0, amount * wave(u, 0, cycles))
-  p.turn('body', 0, 0, amount * 2 * wave(u, .25, cycles - 2))
- }
 
  const motion = {
   clips: kartClips, kart: true,
   idle(p, u) {
-   vibe(p, u, .15, 16)
    exhaust(p, u, 2, .9)
   },
   drive(p, u) {
-   vibe(p, u, .18, 10)
-   p.turn('body', .4 * wave(u, .1, 3))
    exhaust(p, u, 2, 1, [0, 5, 10])
   },
   reverse(p, u) {
-   vibe(p, u, .15, 10)
-   p.move('body', 0, 0, -.3)
    exhaust(p, u, 2, .9, [0, 8, -3])
   },
   wheels(p, u) {
@@ -180,17 +164,15 @@ export function kartMotion(product) {
    exhaust(p, u, 1, 1, [0, 5, 8])
   },
   start(p, u) {
-   const rev = bounce(u, .2, .1) + bounce(u, .45, .1) + bounce(u, .7, .12), fade = 1 - smooth((u - .88) / .12)
-   vibe(p, u, (.15 + .3 * rev) * fade, 40)
-   p.move('body', 0, -.35 * rev, .3 * rev)
+   const rev = bounce(u, .2, .1) + bounce(u, .45, .1) + bounce(u, .7, .12)
+   const load = hold(u, .68, .78, .86, 1)
+   p.move('body', 0, -.29 * load, .35 * load)
    exhaust(p, u, 6, .9 + .8 * rev, [0, 8, 6])
   },
   boost(p, u) {
    const d = smooth(u / .16) * (1 - smooth((u - .78) / .22)), f = hold(u, .14, .2, .68, .78)
    deploy(p, d)
-   flame(p, u, f, [2.5, 2.5], 1.1)
    p.move('body', 0, -.3 * f, .4 * f)
-   vibe(p, u, .15 + .1 * f, 24)
    exhaust(p, u, 3, 1 + .4 * f, [0, 4, 12])
   },
   // Nitro starts with the same deploy as boost and adds a second stage: the sleeve
@@ -206,16 +188,13 @@ export function kartMotion(product) {
     p.move(name, s * dx * smooth((d2 - .35) / .65), dy * smooth(d2 / .4), 0)
     p.turn(name, -20 * smooth((d2 - .5) / .5))
    }
-   flame(p, u, f, [3, 3.5], 1.6)
    p.move('body', 0, -.4 * f, .6 * f)
-   vibe(p, u, .15 + .15 * f, 40)
    exhaust(p, u, 5, 1 + .6 * f, [0, 4, 14])
   },
   item(p, u) {
    const open = hold(u, .04, .2, .55, .8), kick = bounce(u, .24, .12)
    p.turn('hatch', 105 * open)
    p.move('body', 0, -.3 * kick, .6 * kick)
-   vibe(p, u, .15, 8)
    exhaust(p, u, 1, 1 + .5 * kick)
   },
   showoff(p, u) {

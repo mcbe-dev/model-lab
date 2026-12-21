@@ -1,5 +1,6 @@
 import {gifTicks} from '../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
+import {thrustAliases} from './kart-exhaust.mjs'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
@@ -216,7 +217,7 @@ for (const {id, mob} of products) {
  const texture = PNG.sync.read(Buffer.from(zip['RP/textures/' + kind + '/' + id + '.png']))
  const {bones, description} = geometry
  assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
- assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ assert.equal(project.elements.filter(e => e.type !== 'locator').length, bones.flatMap(b => b.cubes).length)
  if (mob) checkDimming(id, json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description, zip, texture)
  for (let i = 3; i < texture.data.length; i += 4) if (mob && emission.has(texture.data[i])) texture.data[i] = 255
  assert(texture.data.equals(atlas.data))
@@ -234,6 +235,36 @@ for (const {id, mob} of products) {
   const client = json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description
   const server = json(zip['BP/entities/' + id + '.json'])['minecraft:entity']
   const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+  if (products.find(p => p.id === id).kart) {
+   assert.deepEqual(client.particle_effects, thrustAliases)
+   const ports = new Map(bones.flatMap(b => Object.entries(b.locators ?? {})))
+   assert.equal(ports.size, 4)
+   assert.equal(project.elements.filter(e => e.type === 'locator').length, ports.size)
+   const byKey = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
+   for (const key of ['idle', 'drive', 'reverse']) {
+    assert(!byKey[key].bones.body, id + ' steady body shake in ' + key)
+    assert(!byKey[key].particle_effects)
+   }
+   for (const key of ['boost', 'nitro']) {
+    const events = Object.entries(byKey[key].particle_effects)
+    const animator = project.animations.find(a => a.name.endsWith('.'+key)).animators.effects
+    assert.equal(animator.keyframes.length, events.reduce((n, [, list]) => n + list.length, 0))
+    for (const [at, list] of events) {
+     assert(+at > 0 && +at < byKey[key].animation_length)
+     for (const {effect, locator} of list) assert(thrustAliases[effect] && ports.has(locator))
+    }
+   }
+   for (const [effect, name] of Object.entries(thrustAliases)) {
+    const fx = json(zip['RP/particles/' + name.split(':')[1] + '.particle.json']).particle_effect
+    assert.equal(fx.description.identifier, name)
+    assert.equal(fx.description.basic_render_parameters.material, 'particles_blend')
+    const png = PNG.sync.read(Buffer.from(zip['RP/' + fx.description.basic_render_parameters.texture + '.png']))
+    const alpha = new Set(png.data.filter((_, i) => i % 4 === 3))
+    assert(alpha.has(0) && alpha.size > 7)
+    assert.equal(alpha.has(255), effect.endsWith('_plume'))
+    if (effect.endsWith('_plume')) assert.match(fx.components['minecraft:particle_appearance_tinting'].color[3], /particle_lifetime - 0\.68/)
+   }
+  }
   const controllers = json(zip['RP/animation_controllers/' + id + '.json']).animation_controllers
   assert.equal(client.identifier, 'modelling:' + id)
   assert.equal(server.description.identifier, client.identifier)

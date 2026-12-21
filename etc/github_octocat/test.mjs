@@ -24,6 +24,12 @@ for(const clip of Object.values(clips)){
  for(const arm of arms)assert(clip.bones[arm])
 }
 assert.equal(new Set(arms.map(name=>JSON.stringify(clips.idle.bones[name].position))).size,8)
+assert(Object.values(clips.idle.bones.body.position).every(v=>v.every(x=>x===0)))
+for(const clip of ['walk','run'])for(const arm of arms){
+ const t=clips[clip].bones[arm]
+ assert(Object.entries(t.position).some(([k,p])=>p[1]===0&&t.rotation[k].every(v=>v===0)))
+ assert(Object.values(t.position).some(p=>p[1]>.9))
+}
 for(const bone of geo.bones)for(const {size:[w,h,d],uv:[u,v]} of bone.cubes){
  for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
  assert(x>=0&&y>=0&&x<128&&y<64&&!occupied.has(y*128+x))

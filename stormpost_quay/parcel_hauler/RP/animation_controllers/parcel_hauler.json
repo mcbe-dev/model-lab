@@ -258,6 +258,12 @@
               "hit": "v.hurt"
             },
             {
+              "reverse": "q.all_animations_finished && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.all_animations_finished && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.all_animations_finished"
             }
           ]
@@ -271,6 +277,12 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -288,8 +300,23 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "nitro": "q.property('modelling:action') == 3"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
+          ],
+          "on_entry": [
+            "v.boost_started = q.life_time;"
+          ],
+          "on_exit": [
+            "v.nitro_offset = q.property('modelling:action') == 3 && q.life_time - v.boost_started >= 0.32 && q.life_time - v.boost_started <= 1.184 ? 0.32 : 0.0;"
           ]
         },
         "nitro": {
@@ -303,8 +330,17 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
+          ],
+          "on_exit": [
+            "v.nitro_offset = 0.0;"
           ]
         },
         "item": {
@@ -316,6 +352,12 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -333,6 +375,12 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
           ]
@@ -346,6 +394,12 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -363,6 +417,12 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
           ]
@@ -376,6 +436,12 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -393,6 +459,12 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
           ]
@@ -406,6 +478,12 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "reverse": "q.property('modelling:action') == 0 && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -451,6 +529,12 @@
             },
             {
               "showoff": "q.property('modelling:action') == 10"
+            },
+            {
+              "reverse": "q.all_animations_finished && q.ground_speed > 0.08 && v.back"
+            },
+            {
+              "drive": "q.all_animations_finished && q.ground_speed > 0.08"
             },
             {
               "idle": "q.all_animations_finished"

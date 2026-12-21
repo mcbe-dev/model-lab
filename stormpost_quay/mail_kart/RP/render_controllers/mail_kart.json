@@ -27,15 +27,6 @@
           "*": true
         },
         {
-          "flame_boost": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
-        },
-        {
-          "flame_nitro_right": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
-        },
-        {
-          "flame_nitro_left": "q.property('modelling:action') == 2 || q.property('modelling:action') == 3"
-        },
-        {
           "smoke_right_0": "v.drift_l + v.drift_r > 0.1 || q.property('modelling:action') == 9"
         },
         {

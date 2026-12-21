@@ -10,6 +10,17 @@ const shudder=(t,end=.22,rate=7)=>Math.sin(2*Math.PI*rate*t)*fade(t,0,end)
 // A soft landing: the curve arrives at b, rebounds slightly and settles by c.
 const land=(t,a,b,c=b+.18)=>ramp(t,a,b)-.1*Math.sin(Math.PI*Math.min(1,Math.max(0,(t-b)/(c-b))))
 const sides=[[-1,'l'],[1,'r']]
+// Stone is weighty; a low stalker, a lumbering boss and a scorpion
+// should not all carry the same whole-body pendulum. phase is in cycles.
+const gaitProfiles={
+ pharaoh_colossus:{pitch:1.1,yaw:1.4,roll:1.6,limb:.83,idle:.25,follow:.8},
+ apep_serpent:{pitch:0,yaw:0,roll:0,limb:1,idle:.36,follow:1.12},
+ sha_stalker:{pitch:1.1,yaw:.4,roll:.7,limb:.92,idle:.46,follow:1.1},
+ ammit_devourer:{pitch:.65,yaw:.8,roll:1.3,limb:.82,idle:.42,follow:1.03},
+ sekhmet_lioness:{pitch:.85,yaw:1.05,roll:1.15,limb:.95,idle:.4,follow:1.05},
+ serket_scorpion:{pitch:.2,yaw:.28,roll:.42,limb:.92,idle:.48,follow:1.18},
+ babi_baboon:{pitch:1.3,yaw:.55,roll:.95,limb:.88,idle:.44,follow:1.12}
+}
 // Angles below are in model space: +x tips the top toward the tail and swings a hanging limb forward,
 // +z swings a hanging limb toward +x and +y turns the face toward -x.
 export function animate(p){
@@ -25,18 +36,25 @@ export function animate(p){
    })
   }
  }
- const slither=p.id==='apep_serpent'
+ const slither=p.id==='apep_serpent',gait=gaitProfiles[p.id]
  for(const moving of [false,true]){
-  const key=add(moving?'walk':'idle',moving?p.stride??20:52,true)
-  // Legged rigs bob twice per stride. The serpent sways instead.
-  key('body',t=>[0,moving&&!slither?.7*Math.abs(wave(t)):.25*wave(t),0],'position')
-  key('body',t=>slither?[0,(moving?5:2)*wave(t),(moving?2:.6)*wave(t-.25)]:[moving?1.5*wave(2*t):1.2*wave(t),(moving?2:1.5)*wave(t),(moving?2.5+(p.roll??0):.8)*wave(t)])
-  for(const [name,{wave:w,phase,gait,flex}] of Object.entries(p.joints)){
-   const k=gait?(moving?1:.05):(moving?1.4:1)
-   if(w.every(v=>!v)&&!flex)continue
-   // The swing half of the stride is where the limb angle rises.
-   const lift=t=>moving&&flex?Math.max(0,Math.cos(2*Math.PI*(t-phase))):0
-   key(name,t=>w.map((v,i)=>v*wave(t-phase)*k+(flex?.[i]??0)*lift(t)))
+  const name=moving?'walk':'idle',n=moving?p.stride??20:52
+  const key=add(name,n,true)
+  // No steady body bob at rest. Read the head, tail, or crest first.
+  key('body',t=>moving?[gait.pitch*wave(2*t-.125),gait.yaw*wave(t-.075),gait.roll*wave(t)]:[0,0,0])
+  for(const [joint,{wave:w,phase,gait:limb,flex}] of Object.entries(p.joints)){
+   if((limb&&!moving)||(w.every(v=>!v)&&!flex))continue
+   const k=limb?gait.limb:moving?gait.follow:gait.idle
+   // Ease into and out of a lifted step. Keep idle coils and feet anchored.
+   const lift=t=>moving&&flex?Math.max(0,Math.cos(2*Math.PI*(t-phase)))**2:0
+   const along=slither&&joint.startsWith('tail')?(moving?1.16:0):1
+   key(joint,t=>w.map((v,i)=>(v*wave(t-phase)*k+(flex?.[i]??0)*lift(t)*k)*along))
+  }
+  if(moving&&!slither){
+   // Track the lowest support point as the weight transfers. This removes the
+   // shared synthetic bounce and prevents feet from passing through the floor.
+   const clip=clips['animation.modelling.'+p.id+'.'+name]
+   clip.bones.body.position=Object.fromEntries(Object.keys(clip.bones.body.rotation).map(time=>[time,[0,+(-lowest(p,clip,time)).toFixed(3)||0,0]]))
   }
  }
  for(const [name,[length,,move]] of Object.entries(actions[p.id]))move(add(name,length*20),p)
@@ -94,17 +112,17 @@ export const actions={
    k('head',t=>[10*up(t)-12*down(t),0,0])
    k('sun',t=>[0,0,90*ramp(t,.4,.6)])
   }],
-  summon:[3.2,'The summoning spreads both arms, lifts the head and the winged sun and turns the chest disk a full circle while minions rise around the colossus.',(k,p)=>{
+  summon:[3.2,'The summoning spreads both arms, lifts the head and the winged sun and turns the chest disk a full circle while minions rise around the colossus. The planted body stays steady and the halo follows the lifting arms.',(k,p)=>{
    const H=t=>ramp(t,.08,.32)*fade(t,.8,.98)
    k('body',t=>[3*H(t),0,0])
-   k('body',t=>[0,.3*Math.sin(2*Math.PI*4*t)*H(t),0],'position')
    for(const [s,c] of sides){
     k('arm_'+c,t=>[30*H(t),0,s*98*H(t)])
     k('forearm_'+c,t=>[-24*H(t),0,s*18*H(t)])
    }
    k('head',t=>[14*H(t),0,0])
-   k('halo',t=>[0,1*H(t),-3*H(t)],'position')
-   k('halo',t=>[-10*H(t),0,0])
+   const follow=t=>ramp(t,.16,.45)*fade(t,.83,1)
+   k('halo',t=>[0,1.3*follow(t),-3*follow(t)],'position')
+   k('halo',t=>[-10*follow(t),0,0])
    k('sun',t=>[0,0,360*ramp(t,.15,.85)])
   }]
  },

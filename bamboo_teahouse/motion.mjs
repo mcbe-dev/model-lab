@@ -757,15 +757,16 @@ const frog = {
   }
  },
  catch(p, u, t) {
-  const aim = hold(u, .05, .24, .6, .76), shoot = arc((u - .34) / .18), gulp = hold(u, .52, .58, .64, .8)
+  const aim = hold(u, .06, .27, .48, .72), shoot = hold(u, .35, .40, .43, .55), gulp = hold(u, .53, .62, .66, .82)
+  const jaw = hold(u, .31, .38, .48, .57), settle = hold(u, .62, .71, .75, .91)
   leafy(p, u, .5)
   p.squat(four, .8 * aim)
   p.turn('head', 12 * aim - 6 * gulp, 6 * hold(u, .05, .2, .3, .4))
-  p.turn('jaw', -16 * shoot)
+  p.turn('jaw', -16 * jaw)
   p.move('tongue', 0, 0, -14 * shoot)
   p.move('jaw', 0, -.8 * gulp)
-  p.move('hat', 0, 1.2 * gulp)
-  p.turn('hat', 0, 0, 6 * gulp * wave(u, 0, 6))
+  p.move('hat', 0, .9 * settle)
+  p.turn('hat', 0, 0, 4 * settle - 1.5 * hold(u, .78, .83, .86, .96))
   p.blink(t, .4, 1.9)
  },
  hit(p, u) {
@@ -1899,13 +1900,11 @@ const roaster = {
  },
  idle(p, u) {
   p.turn('drum', -360 * u)
-  p.turn('heart', 0, 0, .6 * wave(u, 0, 2))
   puffs(p, u, {cycles: 2, strength: .8, travel: [1, 10, 3]})
  },
  roll(p, u) {
   roaster.wheels(p, -360 * u)
   p.turn('drum', -720 * u)
-  p.turn('heart', .6 * wave(u, 0, 4))
   puffs(p, u, {cycles: 1, strength: 1, travel: [0, 8, 10]})
  },
  roast(p, u) {

@@ -37,7 +37,7 @@ function wing(name,s,x,y,z,parent,m='feather',size=1){
 }
 // The shared chest: feet, banded body, hinged lid and a lock plate.
 function start(id,theme,story,pal,{lid='barrel',hue='#c9a23a',spot='#fff0a0',yaw=.55,pitch=.3}={}){
- p={id,title:title(id),theme,story,pal,span:46,center:16,collision:{width:1,height:1},color:hue,spot,yaw,pitch,mob:true,bones:[],joints:{}}
+ p={id,title:title(id),theme,story,pal,span:46,center:16,lidStyle:lid,collision:{width:1,height:1},color:hue,spot,yaw,pitch,mob:true,bones:[],joints:{}}
  products.push(p)
  joint('root',[0,0,0],null)
  joint('body',[0,0,0])

@@ -1979,24 +1979,19 @@ const buggy = {
   for (const name of buggyWheels) p.turn(name, angle)
  },
  idle(p, u) {
-  p.turn('drill', 0, 0, 360 * u)
-  p.turn('heart', 0, 0, .6 * wave(u, 0, 2))
   exhaust(p, u, 2, .9)
   puffs(p, embers, u, {cycles: 1, strength: 0, travel: [0, 0, 0]})
  },
  roll(p, u) {
   buggy.wheels(p, -360 * u)
-  p.turn('drill', 0, 0, 720 * u)
-  p.turn('heart', .6 * wave(u, 0, 4))
   exhaust(p, u, 1, 1.1, 10, [0, 12])
   puffs(p, embers, u, {cycles: 1, strength: 0, travel: [0, 0, 0]})
  },
  bore(p, u) {
   const spin = smooth(u / .3) * (1 - smooth((u - .82) / .18)), push = hold(u, .25, .38, .72, .86)
-  const buzz = push * wave(u, 0, 24)
-  p.turn('drill', 0, 0, 360 * u + 1080 * smooth((u - .25) / .6))
-  p.move('heart', .25 * buzz, 0, -3 * push)
-  p.turn('heart', -2 * push, 0, .8 * buzz)
+  p.turn('drill', 0, 0, 1440 * smooth((u - .05) / .88))
+  p.move('heart', 0, 0, -3 * push)
+  p.turn('heart', -2 * push)
   buggy.wheels(p, -90 * push)
   exhaust(p, u, 3, 1 + .6 * spin, 14 + 6 * spin)
   puffs(p, embers, u, {cycles: 6, strength: 1.2 * push, travel: [3, 6, -5], spread: .37})

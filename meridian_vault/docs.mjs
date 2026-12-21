@@ -22,7 +22,7 @@ Ride it like a horse and steer with the movement keys. The seat is ${k.bike?'the
 | --- | --- | --- |
 ${kartActions.map(a=>'| '+a.replaceAll('_',' ')+' | `modelling:'+a+'` | '+actionIndex(a)+' |').join('\n')}
 
-The booster, the nitro canisters, the item orb, the tire smoke and the drift sparks all wait inside the bodywork until a clip brings them out. Steering, drift and drive previews show each layer on top of the forward drive. Booster, drift and item clips use a rear three-quarter view.
+The booster and nitro canisters stow behind the bodywork until needed. Their exhaust uses teal and starlight-blue pixel particles with solid cores that fade near the end of each trail. The chassis stays still at rest and at steady speed. The item orb, tire smoke and drift sparks remain hidden until used. Steering, drift and drive previews show each layer on top of the forward drive. Booster, drift and item clips use a rear three-quarter view.
 
 `
 }

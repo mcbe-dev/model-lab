@@ -10,7 +10,11 @@ const out=x=>1-(1-clamp(x))**3
 // Overshoots by about ten percent before settling.
 const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
 const span=(t,a,b)=>clamp((t-a)/(b-a))
-const bump=(t,a,b)=>Math.sin(Math.PI*span(t,a,b))
+const bump=(t,a,b)=>Math.sin(Math.PI*span(t,a,b))**2
+// A lid has a physical stop. A heavy slab takes longer to release and rebounds less.
+const hingeProfiles={flat:{travel:.50,overshoot:2,rebound:2},barrel:{travel:.43,overshoot:3,rebound:3},peak:{travel:.47,overshoot:4,rebound:4}}
+const softWave=(t,n=1)=>wave(t,n)**3
+const hover=(t,n=1)=>(1-Math.cos(2*Math.PI*n*t))*.5
 export const LID=108,RISE=9,LIFT=8,GROW=1.25,TURN=90,DRAW=6
 // Spinners turn with the entity clock plus a per-clip offset. Every offset
 // starts at zero and ends on whole turns, so a state blend never has to
@@ -55,6 +59,7 @@ export function animate(p){
   key.raw=(bone,channel,v)=>{(bones[bone]??={})[channel]=v}
   return key
  }
+ const hinge=hingeProfiles[p.lidStyle]
  const joints=Object.entries(p.joints)
  const each=(kind,fn)=>{for(const [name,j] of joints)if(j.kind===kind)fn(name,j)}
  const axis=(a,v)=>a==='x'?[v,0,0]:a==='y'?[0,v,0]:[0,0,v]
@@ -69,24 +74,21 @@ export function animate(p){
  const idle=add('idle',48,true)
  idle('topper',t=>[.45*wave(t,1,.1),.8*wave(t,1,.62),.35*wave(t,2,.3)],'position')
  idle('topper',t=>[3*wave(t,3,.15),18*wave(t,1,.4),2*wave(t,2,.7)])
- // The lid lifts twice for a peek at the glow inside.
- idle('lid',t=>[4*bump(t,.5,.62)+2.5*bump(t,.66,.76),0,0])
- // Chest wings beat slowly and pause for the peek. Topper wings flutter faster.
- each('wing',(name,{side,floating})=>idle(name,t=>[0,0,side*(floating?16*wave(t,5,.35):11*wave(t,2,.05)*(1-.6*bump(t,.5,.76)))]))
+ // The latch and shell stay seated; only the floating topper can flutter at rest.
+ idle('lid',()=>[0,0,0])
+ each('wing',(name,{side,floating})=>idle(name,t=>[0,0,side*(floating?12*wave(t,5,.35):0)]))
  each('petal',(name,{open})=>idle(name,t=>mul(open,.05*(1-Math.cos(4*Math.PI*t)))))
- each('sway',name=>idle(name,t=>[5*wave(t,1,.25),0,8*wave(t,2,.6)]))
+ each('sway',name=>idle(name,t=>[2*wave(t,1,.25),0,4*wave(t,2,.6)]))
  hidden(idle)
  spin(idle,'idle')
 
- // The key slides in, turns a quarter, clicks and the chest jolts. The topper
- // notices late and bounces back to rest before the lid moves.
+ // The key seats and turns against the latch. A small hinge release follows;
+ // the floating topper notices it late, without moving the planted shell.
  const unlock=add('unlock',30)
  unlock('key',t=>{const s=back(span(t,0,.14));return [s,s,s]},'scale')
  unlock('key',t=>[0,0,-DRAW*(1-ease(span(t,.14,.4)))],'position')
- unlock('key',t=>[0,0,TURN*back(span(t,.44,.66))])
- unlock('body',t=>[0,.9*bump(t,.66,.8)-.3*bump(t,.8,.9),0],'position')
- unlock('body',t=>[3*bump(t,.66,.82),0,-2.5*bump(t,.7,.9)])
- unlock('lid',t=>[7*bump(t,.68,.84)+2*bump(t,.86,.96),0,0])
+ unlock('key',t=>[0,0,TURN*ease(span(t,.43,.69))+3*bump(t,.65,.81)])
+ unlock('lid',t=>[2.5*bump(t,.69,.94),0,0])
  unlock('topper',t=>[0,-1.4*bump(t,.5,.72)+2.6*bump(t,.72,1),0],'position')
  unlock('topper',t=>[-6*bump(t,.74,1),0,9*bump(t,.6,.78)-5*bump(t,.82,1)])
  each('wing',(name,{side,floating})=>unlock(name,t=>[0,0,side*(floating?26*Math.sin(6*Math.PI*span(t,.72,1)):20*bump(t,.66,.8)-8*bump(t,.8,.95))]))
@@ -95,63 +97,60 @@ export function animate(p){
  spin(unlock,'unlock')
 
  const open=add('open',28)
- // Squash, pop, then the lid swings past its stop and settles.
- open('body',t=>{
-  const s=-.08*bump(t,0,.16)+.06*bump(t,.16,.4)
-  return [1-s*.6,1+s,1-s*.6]
- },'scale')
- open('lid',t=>[LID*back(span(t,.14,.62)),0,0])
- open('loot',t=>[0,RISE*back(span(t,.24,.8)),0],'position')
- open('loot',t=>[0,180*out(span(t,.24,1)),0])
- open('loot',t=>{const s=1+(GROW-1)*out(span(t,.3,.9));return [s,s,s]},'scale')
+ // The case remains planted as the hinge opens and settles.
+ const hingeOpen=t=>LID*ease(span(t,.08,.08+hinge.travel))+hinge.overshoot*bump(t,.08+hinge.travel*.83,.74)
+ open('lid',t=>[hingeOpen(t),0,0])
+ // Wait until the mouth is clear before lifting the reward, then settle it once.
+ open('loot',t=>[0,RISE*ease(span(t,.36,.84))+.55*bump(t,.76,1),0],'position')
+ open('loot',t=>[0,180*ease(span(t,.36,1)),0])
+ open('loot',t=>{const s=1+(GROW-1)*ease(span(t,.42,.93));return [s,s,s]},'scale')
  // The topper ducks as the lid swings, then rises after the loot.
- open('topper',t=>[0,-1.6*bump(t,.04,.36)+LIFT*back(span(t,.36,.92)),0],'position')
- open('topper',t=>[8*bump(t,.36,.7)-4*bump(t,.7,1),720*out(span(t,.3,1)),0])
- open('topper',t=>{const s=1+.2*out(span(t,.4,.95));return [s,s,s]},'scale')
- each('wing',(name,{side,floating})=>open(name,t=>[0,0,side*(floating?30*Math.sin(Math.PI*7*span(t,.3,1)):34*Math.sin(Math.PI*4*t)*Math.sin(Math.PI*t))]))
- each('petal',(name,{open:o})=>open(name,t=>mul(o,back(span(t,.42,.95)))))
+ open('topper',t=>[0,-1.3*bump(t,.04,.38)+LIFT*ease(span(t,.47,.98)),0],'position')
+ open('topper',t=>[5*bump(t,.44,.86),720*ease(span(t,.45,1)),0])
+ open('topper',t=>{const s=1+.2*ease(span(t,.50,1));return [s,s,s]},'scale')
+ each('wing',(name,{side,floating})=>open(name,t=>[0,0,side*(floating?22*softWave(span(t,.48,1),2):25*bump(t,.29,.79))]))
+ each('petal',(name,{open:o})=>open(name,t=>mul(o,ease(span(t,.47,.96))+.045*bump(t,.79,1))))
  each('sway',name=>open(name,t=>[14*Math.sin(Math.PI*2.5*t)*(1-t),0,-10*Math.sin(Math.PI*3*t)*(1-t)]))
  held(open)
  spin(open,'open')
 
  const opened=add('opened',40,true)
- opened('lid',t=>[LID+2.5*wave(t,1,.5),0,0])
- opened('loot',t=>[0,RISE+.8*wave(t),0],'position')
- opened('loot',t=>[0,180+10*wave(t,1,.25),0])
+ // The hinge is parked; the hovering reward and its topper carry the motion.
+ opened('lid',()=>[LID,0,0])
+ opened('loot',t=>[0,RISE+.65*hover(t),0],'position')
+ opened('loot',t=>[0,180+7*softWave(t),0])
  opened('loot',()=>[GROW,GROW,GROW],'scale')
- opened('topper',t=>[.5*wave(t,1,.6),LIFT+.9*wave(t,2,.35),.4*wave(t,1,.85)],'position')
- opened('topper',t=>[3*wave(t,3,.1),720+14*wave(t,1,.55),2*wave(t,2,.8)])
+ opened('topper',t=>[.35*softWave(t),LIFT+.8*hover(t,2),.25*softWave(t,2)],'position')
+ opened('topper',t=>[2*softWave(t,3),720+10*softWave(t),1.5*softWave(t,2)])
  opened('topper',()=>[1.2,1.2,1.2],'scale')
- each('wing',(name,{side,floating})=>opened(name,t=>[0,0,side*(floating?22*wave(t,7,.4):24*wave(t,3))]))
- each('petal',(name,{open:o})=>opened(name,t=>mul(o,1+.06*wave(t,2,.2))))
- each('sway',name=>opened(name,t=>[6*wave(t,1,.6),0,10*wave(t,1,.85)]))
+ each('wing',(name,{side,floating})=>opened(name,t=>[0,0,side*(floating?16*softWave(t,5):0)]))
+ each('petal',(name,{open:o})=>opened(name,t=>mul(o,1+.04*hover(t,2))))
+ each('sway',name=>opened(name,t=>[3*softWave(t),0,6*softWave(t)]))
  held(opened)
  spin(opened,'opened')
 
  const close=add('close',18)
- // The key pops out, the loot sinks and the lid slams before the topper lands.
- const slam=t=>t<.6?LID*(1-ease(span(t,.12,.6))**1.6):-3*bump(t,.6,.82)
+ // Let the loot sink first. The lid never closes through its seat; it rebounds
+ // slightly upward once and parks, with no squash or motion of the shell.
+ const seat=t=>LID*(1-ease(span(t,.32,.72)))+hinge.rebound*bump(t,.72,.94)
  close('key',t=>{const s=1-ease(span(t,0,.28));return [s,s,s]},'scale')
  close('key',t=>[0,0,-3*out(span(t,0,.28))],'position')
  close('key',t=>[0,0,TURN*(1-span(t,0,.2))])
- close('lid',t=>[slam(t),0,0])
- close('loot',t=>[0,RISE*(1-ease(span(t,0,.5))),0],'position')
- close('loot',t=>[0,180+180*ease(span(t,0,.5)),0])
- close('loot',t=>{const s=GROW-(GROW-1)*ease(span(t,0,.45));return [s,s,s]},'scale')
+ close('lid',t=>[seat(t),0,0])
+ close('loot',t=>[0,RISE*(1-ease(span(t,0,.43))),0],'position')
+ close('loot',t=>[0,180+180*ease(span(t,0,.43)),0])
+ close('loot',t=>{const s=GROW-(GROW-1)*ease(span(t,0,.42));return [s,s,s]},'scale')
  close('topper',t=>[0,LIFT*(1-ease(span(t,.3,1)))+.8*bump(t,.6,.8),0],'position')
  close('topper',t=>[-5*bump(t,.62,.9),720+360*out(span(t,.1,1)),0])
  close('topper',t=>{const s=1.2-.2*ease(span(t,.3,1));return [s,s,s]},'scale')
- close('body',t=>{const s=-.06*bump(t,.58,.86);return [1-s*.6,1+s,1-s*.6]},'scale')
  each('wing',(name,{side,floating})=>close(name,t=>[0,0,side*(floating?20*Math.sin(Math.PI*6*t)*(1-t):24*Math.sin(Math.PI*4*t)*(1-t))]))
  each('petal',(name,{open:o})=>close(name,t=>mul(o,1-ease(span(t,0,.55)))))
  each('sway',name=>close(name,t=>[0,0,12*Math.sin(Math.PI*3*t)*(1-t)]))
  spin(close,'close')
 
  const hit=add('hit',9)
- hit('body',t=>mul([-10,0,-8],Math.sin(Math.PI*t**.6)))
- hit('body',t=>[0,.8*Math.sin(Math.PI*t),1.2*Math.sin(Math.PI*t)],'position')
- hit('lid',t=>[12*Math.sin(Math.PI*t),0,0])
- hit('topper',t=>[0,0,14*bump(t,.2,1)])
+ hit('lid',t=>[(hinge.rebound+3)*bump(t,0,.69),0,0])
+ hit('topper',t=>[0,0,8*bump(t,.22,1)])
  hidden(hit)
  spin(hit,'hit')
  return clips

@@ -1,4 +1,5 @@
 import {wanted} from '../_build/select.mjs'
+import {exhaustSprites} from './kart-thrust.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
@@ -45,10 +46,11 @@ function enlarge(source, n) {
  }
  return image
 }
-function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
+function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true, sprites} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
  view.place(p, pose)
+ if (sprites?.length) view.sparks(sprites)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -78,6 +80,14 @@ function motionFrame(p) {
   vertices(p.bones, sampleClip(p, key, clip.animation_length * i / 8)))).flat()
  // Karts are filmed from a rear quarter so the booster and drift smoke show.
  const yaw = p.reelYaw ?? p.yaw
+ for (const [key, clip] of Object.entries(p.clips)) if (clip.particle_effects) {
+  for (let t = 0; t < clip.animation_length; t += .1) {
+   for (const {xyz, radius, stretch} of exhaustSprites(p.bones, clip, t, at => sampleClip(p, key, at))) {
+    const edge = radius * stretch
+    for (const x of [-edge, edge]) for (const y of [-edge, edge]) for (const z of [-edge, edge]) points.push([xyz[0] + x, xyz[1] + y, xyz[2] + z])
+   }
+  }
+ }
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
@@ -95,7 +105,8 @@ function animations(p) {
  const frame = motionFrame(p)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 400, frame, pose, {glow: false})
+  const sprites = exhaustSprites(p.bones, p.clips[key], time, at => sampleClip(p, key, at))
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 400, frame, pose, {glow: false, sprites})
  }
  renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sampleClip(p, key, time), draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {

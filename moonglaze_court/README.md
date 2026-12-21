@@ -162,6 +162,8 @@ Use a kart to take its seat. It drives with the ground vehicle controls and has 
 | `drift_left`, `drift_right` | a hard turn at speed | The tail slides out, the front counter-steers and the rear tyres smoke |
 | `sparks` | time in the drift | Blue sparks after 0.6 seconds, bright sparks after 1.6 seconds |
 
+The sprung body stays steady when parked or rolling straight. The exhaust uses ice-blue pixels for boost and violet for nitro. Its center stays opaque for roughly two-thirds of each particle's lifetime, then fades out, with translucent edges and separate embers.
+
 Steering and drifting fade in and out over a fraction of a second, and they fade out while a spin, launch, slip, bump or respawn takes the wheel. The race actions run from entity events. `boost` slides the hidden exhaust unit out of the tail and fires a short moonfire flame. `nitro` starts the same way, then opens the two nitro pods inside the unit for a longer, larger flame, and folds them away before the unit retracts. Boost and nitro raise the driving speed while they run.
 
 ```text

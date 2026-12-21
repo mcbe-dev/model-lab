@@ -43,22 +43,16 @@ function fx(bone, box, x, y, z, big = 2) {
  }
  back()
 }
-// The booster housing (w × 4 × 6) sits inside the deck; its nitro pods and flames sit inside it.
+// The booster housing (w × 4 × 6) sits inside the deck; its nitro pods sit inside it and expose the particle outlets.
 function booster(bone, box, y, z, w = 8) {
  const nozzle = Math.max(w / 2 - 2, 1.25)
  bone('booster', 0, y, z, 'body')
  box('cloison', 0, y, z, w, 4, 6)
  for (const s of sides) box('brass', s * nozzle, y, z + 2, 2, 2, 1)
  for (const s of sides) {
-  bone('flame_' + side(s), s * nozzle, y, z + 1, 'booster')
-  box('jet', s * nozzle, y, z + 1, 2, 2, 3)
- }
- for (const s of sides) {
   const x = s * (w / 2 - 1.5)
   bone('pod_' + side(s), x, y, z, 'booster')
   box('blade', x, y, z, 2, 2, 5)
-  bone('jet_' + side(s), x, y, z + 1, 'pod_' + side(s))
-  box('jet', x, y, z + 1, 1, 1, 3)
  }
  back()
 }

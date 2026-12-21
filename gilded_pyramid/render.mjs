@@ -36,7 +36,11 @@ const members=[...products,...blocks,...items]
 for(const p of members){
  const {id,mob}=p,k=mob||p.item?'entity':'blocks',dir=id+'/'
  p.dir=dir
- p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
+ const {bones,description}=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0]
+ p.bones=bones
+ // Audit the exported culling box, in model units; the colossus has its own box.
+ const {visible_bounds_width:w=8,visible_bounds_height:h=7,visible_bounds_offset:o=[0,1,0]}=description
+ p.culling={center:o.map(v=>16*v),radii:[8*w,8*h,8*w]}
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
  p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
  p.out=dir+'previews/'+id+'-'
@@ -104,8 +108,8 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     const point=world(transform((local?orient(v):v).map((n,i)=>n+cube.origin[i]+cube.size[i]/2)))
     const screen=project(point)
     if(audit){
-     const [x,y,z]=point
-     if(Math.abs(x)>=64||Math.abs(y-16)>=56||Math.abs(z)>=64)throw Error(p.id+' outside geometry bounds')
+     const {center,radii}=p.culling
+     if(point.some((coord,i)=>Math.abs(coord-center[i])>=radii[i]))throw Error(p.id+' '+clip+' @ '+t+' outside exported geometry bounds')
      p.edge=Math.min(p.edge,screen[0],screen[1],w-screen[0],h-screen[1])
     }
     return screen

@@ -65,7 +65,7 @@ Death takes priority over hits and attacks. A hit interrupts the visual attack. 
 
 ## Movement
 
-The companion and monster share the same rig. A wave travels through alternating arms during each step. The run increases lift and leans the head forward. The tentacles spread in the air and settle into the current gait on landing. Combat and death take priority over movement.
+The companion and monster share the same rig. At rest, the body stays planted while the head and tentacles shift slightly. A wave travels through alternating arms during each step, and their tips curl during the lift rather than on ground contact. Running increases lift and leans the head forward. The tentacles spread in the air and settle into the current gait on landing. Combat and death take priority over movement.
 
 ## Views
 

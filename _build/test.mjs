@@ -14,5 +14,5 @@ const tasks=(names.length?names:owners).map(dir=>async()=>{
  }
 })
 await parallel(tasks)
-await parallel(['check-docs.mjs','check-textures.mjs','_motion/check.mjs','_build/audit.mjs','_build/check.mjs','_build/game.mjs','_motion/reels.mjs'].map(file=>()=>run(file,['--check'])))
+await parallel(['check-docs.mjs','check-textures.mjs','_motion/check.mjs','_motion/voxel-thrust.test.mjs','_build/audit.mjs','_build/check.mjs','_build/game.mjs','_motion/reels.mjs'].map(file=>()=>run(file,['--check'])))
 console.log('PASS workspace and shared checks')

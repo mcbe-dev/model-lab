@@ -155,6 +155,42 @@ function checkLayers(id, bones, animations) {
  }
 }
 
+function checkThrust(id, bones, clips, client, project, zip) {
+ const at = key => clips['animation.modelling.' + id + '.' + key]
+ for (const key of ['idle', 'drive', 'reverse']) {
+  assert(!at(key).bones.body?.position && !at(key).bones.body?.rotation, id + ' frame shakes at ' + key)
+  assert(!at(key).particle_effects)
+ }
+ const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
+ assert.deepEqual(new Set(project.elements.filter(e => e.type === 'locator').map(e => e.name)), locators)
+ assert(!bones.some(b => /^(flame|blast|ember_flame)_\d+$/.test(b.name)), id + ' retains solid boost geometry')
+ for (const key of ['boost','nitro']) {
+  const entries = Object.entries(at(key).particle_effects)
+  assert(entries.length >= 6)
+  assert(entries.every(([t]) => +t > 0 && +t < at(key).animation_length - .25))
+  const bb = project.animations.find(a => a.name.endsWith('.' + key)).animators.effects.keyframes
+  assert.deepEqual(bb.map(k => [k.time, k.data_points[0].effect, k.data_points[0].locator]),
+   entries.flatMap(([t, list]) => list.map(e => [+t, e.effect, e.locator])))
+  const effects = entries.flatMap(([, list]) => list)
+  assert(effects.every(e => locators.has(e.locator) && client.particle_effects[e.effect]))
+  assert(effects.some(e => e.effect.endsWith('_plume')) && effects.some(e => e.effect.endsWith('_embers')))
+ }
+ for (const [alias, effect] of Object.entries(client.particle_effects)) {
+  const definition = json(zip['RP/particles/' + effect.split(':')[1] + '.particle.json']).particle_effect
+  assert.equal(definition.description.identifier, effect)
+  const params = definition.description.basic_render_parameters
+  assert.equal(params.material, 'particles_blend')
+  const png = PNG.sync.read(Buffer.from(zip['RP/' + params.texture + '.png']))
+  const levels = new Set(Array.from({length: png.width * png.height}, (_, i) => png.data[4 * i + 3]))
+  assert(levels.has(0) && [...levels].some(a => a > 0 && a < 255))
+  assert.equal(levels.has(255), alias.endsWith('_plume'))
+  if (alias.endsWith('_plume')) {
+   const fade = definition.components['minecraft:particle_appearance_tinting'].color[3]
+   assert.match(fade, /v\.particle_age \/ v\.particle_lifetime - 0\.68/)
+  }
+ }
+}
+
 const combined = openPack('cinder_foundry.mcaddon')
 for (const {id, mob} of products) {
  const zip = openPack(id + '/' + id + '.mcaddon')
@@ -169,7 +205,7 @@ for (const {id, mob} of products) {
  const texture = PNG.sync.read(Buffer.from(zip['RP/textures/' + kind + '/' + id + '.png']))
  const {bones, description} = geometry
  assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
- assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ assert.equal(project.elements.filter(e => e.type !== 'locator').length, bones.flatMap(b => b.cubes).length)
  if (mob) checkDimming(id, json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description, zip, texture)
  for (let i = 3; i < texture.data.length; i += 4) if (mob && emission.has(texture.data[i])) texture.data[i] = 255
  assert(texture.data.equals(atlas.data))
@@ -196,7 +232,10 @@ for (const {id, mob} of products) {
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
   checkStates(id, client, server, controllers[client.animations.state], clips, controllers)
   checkMotion({id, bones}, clips, description)
-  if (server.components['minecraft:rideable']) checkLayers(id, bones, clips)
+  if (server.components['minecraft:rideable']) {
+   checkLayers(id, bones, clips)
+   checkThrust(id, bones, clips, client, project, zip)
+  }
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

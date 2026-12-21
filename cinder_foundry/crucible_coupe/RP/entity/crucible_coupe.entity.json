@@ -87,6 +87,12 @@
       "spawn_egg": {
         "base_color": "#8a2e2c",
         "overlay_color": "#fa8e16"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:cinder_foundry_boost_plume",
+        "nitro_plume": "modelling:cinder_foundry_nitro_plume",
+        "boost_embers": "modelling:cinder_foundry_boost_embers",
+        "nitro_embers": "modelling:cinder_foundry_nitro_embers"
       }
     }
   }

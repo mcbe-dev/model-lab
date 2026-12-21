@@ -20,7 +20,7 @@ Speed lives in component groups. Cruise is 0.35, Boost 0.5 and Nitro 0.65 for th
 
 ![Geode Buggy night](previews/geode_buggy-night.png)
 
-The headlight eye, crystals and flames glow through the collection emission material. Everything else is lit normally.
+The headlight eye and crystal inlays glow through the collection emission material. Everything else is lit normally.
 
 <!-- clips:start -->
 
@@ -90,16 +90,16 @@ Actions play once on top of whatever loop is running and start and end in the re
 
 | Clip | Kind | Length | Motion |
 | --- | --- | --- | --- |
-| idle | Base loop | 2 s | Engine vibration at rest. The wheels stand still and the fan idles. |
-| drive | Base loop | 0.9 s | Wheels roll forward and a light road buzz runs through the frame. Each loop ends on whole wheel turns. |
-| reverse | Base loop | 1.8 s | Wheels roll backwards at half pace with a softer buzz. |
+| idle | Base loop | 2 s | The frame and wheels stay still while the fan idles. |
+| drive | Base loop | 0.9 s | The wheels roll forward while the frame stays level. Each loop ends on whole wheel turns. |
+| reverse | Base loop | 1.8 s | The wheels roll backward without shaking the frame. |
 | steer | Layer | 1.8 s | Layer. The front wheels turn up to 20 degrees, the steering wheel follows and the frame rolls a little to the outside. The motorbike leans into the turn and its fork turns instead. The steering input picks the frame of the clip, so it eases in and out with the input. |
 | pitch | Layer | 1.8 s | Layer. Braking dips the nose on the springs. Throttle squats the frame without lifting the nose. The acceleration input picks the frame. |
 | drift | Layer | 0.9 s | Layer. The kart yaws into the corner and the front wheels counter-steer. The weight follows the drift input, signed by the steering direction, and fades in and out. |
 | drift fx | Layer | 2.7 s | Layer. Tire smoke rolls off both rear wheels. Sparks change from violet to pink to white as the drift is held past 0.85 and 1.75 seconds. The drift time picks the frame, and the last stage repeats. |
 | start | Action | 2.4 s | Three revs on the starting line, each louder, then the clutch drops into a short squat. |
-| boost | Action | 1.8 s | A hidden exhaust housing slides out of the engine bay, fires a short flame and retracts. |
-| nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then two canisters leave the side pods and push their nozzles back. All three fire a long flame before everything retracts in reverse order. |
+| boost | Action | 1.8 s | A hidden exhaust housing slides out, releases a violet-pink pixel trail and retracts. |
+| nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then two canisters leave the side pods and push their nozzles back. The center jet is pink-violet; the side jets are cooler and shed separate sparks. The bright pixel cores hold their opacity for about two thirds of each particle lifetime, then fade at the tail. |
 | spin | Action | 1.8 s | A banana spin: two full turns that ease out, a wobble on the springs, then the kart settles. |
 | hit | Action | 1.8 s | An item hit launches the kart into one barrel roll about its center. It lands hard and the springs settle. |
 | slip | Action | 1.8 s | Oil slip: the tail swings left and right with decreasing amplitude and the kart drifts sideways. |
@@ -134,7 +134,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:geode_buggy,c=1] modelling:drift_end
 ```
 
-Run one action at a time and let it finish. Drift while steering to see the drift layer and the spark stages. The rider seat position, steering response and the speed-driven wheel turns are offline estimates and remain unverified in game.
+Run one action at a time and let it finish. Drift while steering to see the drift layer and the spark stages. The rider seat position, steering response and the speed-driven wheel turns and exhaust rendering are offline estimates and remain unverified in game.
 
 ## Six views at rest
 

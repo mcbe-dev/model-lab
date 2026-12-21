@@ -66,6 +66,9 @@
               "hit": "v.hurt"
             },
             {
+              "walk": "q.all_animations_finished && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.all_animations_finished"
             }
           ]
@@ -79,6 +82,9 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "walk": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -97,6 +103,9 @@
             },
             {
               "charge": "q.property('modelling:action') == 1"
+            },
+            {
+              "walk": "q.all_animations_finished && q.ground_speed > 0.08"
             },
             {
               "idle": "q.all_animations_finished"

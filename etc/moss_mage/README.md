@@ -62,7 +62,7 @@ Use Survival or Adventure within 12 blocks. The mage starts with 28 health and c
 
 The fire bolt deals 5 points of magic damage. Defense grants Resistance II for 5 seconds. Healing restores up to 6 health.
 
-Attack and healing take effect at tick 16. The bolt shows the casting direction. The [server script](BP/scripts/main.js) checks the target and line of sight independently of the animated bolt.
+The orb drifts gently at rest. During a cast it draws back, pulses at release and eases to rest; the hat follows the caster a beat later. Attack and healing still take effect at tick 16. The bolt shows the casting direction. The [server script](BP/scripts/main.js) checks the target and line of sight independently of the animated bolt.
 
 ### Three-way defense
 

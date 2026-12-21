@@ -522,9 +522,17 @@
           "animations": [
             "hit"
           ],
+          "blend_transition": 0.12,
+          "blend_via_shortest_path": true,
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "walk": "q.all_animations_finished && v.vel > 0.4"
+            },
+            {
+              "reverse": "q.all_animations_finished && v.vel < -0.4"
             },
             {
               "idle": "q.all_animations_finished"

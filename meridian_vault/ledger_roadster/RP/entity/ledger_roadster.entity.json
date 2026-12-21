@@ -77,6 +77,12 @@
       "spawn_egg": {
         "base_color": "#243249",
         "overlay_color": "#b74932"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:meridian_boost_plume",
+        "nitro_plume": "modelling:meridian_nitro_plume",
+        "boost_embers": "modelling:meridian_boost_embers",
+        "nitro_embers": "modelling:meridian_nitro_embers"
       }
     }
   }

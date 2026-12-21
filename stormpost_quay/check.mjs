@@ -67,7 +67,8 @@ function checkGif(id, key, count) {
   if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i], pixels)
   frames.add(pixels.toString('base64'))
  }
- assert(frames.size > 1, key)
+ if (key === 'idle' && kartIds.includes(id)) assert.equal(frames.size, 1, id + ' parked pose must be still')
+ else assert(frames.size > 1, key)
 }
 function checkStates(id, client, server, controller, clips) {
  const {states, initial_state} = controller
@@ -190,6 +191,37 @@ function checkKart({id, bones}, clips) {
  }
 }
 
+// Validate the packaged locator/effect graph and the deliberately late alpha fade.
+function checkExhaust(id, bones, project, clips, client, assets, steady, oldFlame) {
+ const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
+ assert.equal(locators.size, 3, id)
+ assert.deepEqual([...locators].sort(), project.elements.filter(e => e.type === 'locator').map(e => e.name).sort(), id)
+ assert(bones.filter(b => oldFlame.test(b.name)).every(b => !b.cubes.length), id)
+ for (const key of steady) {
+  const clip = clips[client.animations[key]]
+  assert(!clip.particle_effects && !clip.bones.body?.position && !clip.bones.body?.rotation, id + ' should not vibrate in ' + key)
+ }
+ for (const key of ['boost', 'nitro']) {
+  const clip = clips[client.animations[key]]
+  assert(Object.keys(clip.particle_effects).length > 3, id)
+  const editor = project.animations.find(a => a.name === client.animations[key]).animators.effects
+  assert.equal(editor.keyframes.length, Object.values(clip.particle_effects).flat().length)
+  for (const {effect, locator} of Object.values(clip.particle_effects).flat()) {
+   assert(locators.has(locator), id + ' unknown locator: ' + locator)
+   const match = client.particle_effects[effect]
+   const def = JSON.parse(Buffer.from(assets['RP/particles/' + match.split(':')[1] + '.particle.json'])).particle_effect
+   assert.equal(def.description.identifier, match)
+   const render = def.description.basic_render_parameters
+   assert.equal(render.material, 'particles_blend')
+   const png = PNG.sync.read(Buffer.from(assets['RP/' + render.texture + '.png']))
+   const alpha = new Set(Array.from(png.data).filter((_, i) => i % 4 === 3))
+   assert(alpha.has(0) && [...alpha].filter(a => a > 0 && a < 255).length >= 7)
+   assert.equal(alpha.has(255), effect.endsWith('_plume'))
+   if (effect.endsWith('_plume')) assert(def.components['minecraft:particle_appearance_tinting'].color[3].includes('v.particle_lifetime - 0.68) / 0.32'))
+  }
+ }
+}
+
 const combined = openPack('stormpost_quay.mcaddon')
 for (const {id, mob} of products) {
  const zip = openPack(id + '/' + id + '.mcaddon')
@@ -204,7 +236,7 @@ for (const {id, mob} of products) {
  const texture = PNG.sync.read(Buffer.from(zip['RP/textures/' + kind + '/' + id + '.png']))
  const {bones, description} = geometry
  assert.deepEqual([description.texture_width, description.texture_height], [atlas.width, atlas.height])
- assert.equal(project.elements.length, bones.flatMap(b => b.cubes).length)
+ assert.equal(project.elements.filter(e => e.type === 'cube').length, bones.flatMap(b => b.cubes).length)
  if (mob) checkDimming(id, json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description, zip, texture)
  for (let i = 3; i < texture.data.length; i += 4) if (mob && emission.has(texture.data[i])) texture.data[i] = 255
  assert(texture.data.equals(atlas.data))
@@ -231,7 +263,10 @@ for (const {id, mob} of products) {
   assert.deepEqual(Object.keys(clips).sort(), project.animations.map(a => a.name).sort())
   checkStates(id, client, server, controllers[client.animations.state], clips)
   checkMotion({id, bones}, clips, description)
-  if (kartIds.includes(id)) checkKart({id, bones}, clips)
+  if (kartIds.includes(id)) {
+   checkKart({id, bones}, clips)
+   checkExhaust(id,bones,project,clips,client,zip,['idle','drive','reverse'],/^flame_/)
+  }
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {
   const block = json(zip['BP/blocks/' + id + '.json'])['minecraft:block']

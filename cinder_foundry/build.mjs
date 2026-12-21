@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
+import {editorEffects, packThrust, rigThrust} from './kart-thrust.mjs'
 import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
@@ -52,9 +53,14 @@ function bundle(id, title, files, members) {
 
 function editorTree({id, bones}) {
  const elements = [], outliner = [], groups = {}
- for (const {name, pivot: [x, y, z], parent, cubes} of bones) {
+ for (const {name, pivot: [x, y, z], parent, cubes, locators} of bones) {
   const group = groups[name] = {name, origin: [-x, y, z], uuid: uuid(id + name), children: []}
   ;(parent ? groups[parent].children : outliner).push(group)
+  for (const [locator, [lx, ly, lz]] of Object.entries(locators ?? {})) {
+   const key = uuid(id + locator)
+   group.children.push(key)
+   elements.push({name: locator, uuid: key, type: 'locator', position: [-lx, ly, lz]})
+  }
   for (const {paint, inflate, origin: [a, b, c], size: [w, h, d], uv, rotation, pivot} of cubes) {
    const key = uuid(id + 'cube' + elements.length)
    group.children.push(key)
@@ -73,13 +79,13 @@ function editorClips(id, clips) {
  return Object.entries(clips).map(([name, clip]) => ({
   name, uuid: uuid(name), length: clip.animation_length, snapping: 20,
   loop: clip.loop === true ? 'loop' : clip.loop ? 'hold' : 'once',
-  animators: Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
+  animators: {...editorEffects(name, clip, uuid), ...Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
    name: bone, type: 'bone',
    keyframes: Object.entries(channels).flatMap(([channel, track]) => Object.entries(track).map(([time, [x, y, z]]) => ({
     channel, time: Number(time), uuid: uuid(name + bone + channel + time), interpolation: 'linear',
     data_points: [{x: String(x), y: String(y), z: String(z)}]
    })))
-  }]))
+  }]))}
  }))
 }
 
@@ -227,6 +233,7 @@ for (const p of products) {
  const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
+ if (p.kart) rigThrust(p)
  const tree = editorTree(p)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
  const clips = mob ? animate(p) : {}
@@ -242,6 +249,7 @@ for (const p of products) {
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
   if (p.kart) kartFiles(p, clips, files, {dimSteps, dimInterval, egg: eggs[id]})
   else entityFiles(p, clips, files)
+  if (p.kart) packThrust(id, clips, files)
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

@@ -12,6 +12,8 @@ import {dimSteps, dimStep, paint} from './paint.mjs'
 import {items} from './items.mjs'
 import {product} from './kit.mjs'
 
+import {exhaustSprites,exhaustPoints} from './kart-exhaust.mjs'
+
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
 const picked = process.argv.slice(2).filter(a => !a.startsWith('--'))
@@ -44,10 +46,11 @@ function enlarge(source, n) {
  }
  return image
 }
-function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
+function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true, sprites = []} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
  view.place(p, pose, {lit: !p.mob})
+ if (sprites.length) view.exhaust(sprites)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -92,6 +95,7 @@ function holdShots(p, item) {
 function motionFrame(p, sample) {
  const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 33}, (_, i) =>
   vertices(p.bones, sample(key, clip.animation_length * i / 32)))).flat()
+ if (p.motionYaw !== undefined) points.push(...exhaustPoints(p, sample))
  // Karts are filmed from behind the left rear wheel so the booster, flames, smoke and sparks stay in view.
  const yaw = p.motionYaw ?? p.yaw
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
@@ -112,7 +116,8 @@ function animations(p) {
  const frame = motionFrame(p, sample)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
+  const sprites = exhaustSprites(p, key, time, sample)
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false, sprites})
  }
  renderReel(gifenc, p.out + 'all.gif', p.clips, sample, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {

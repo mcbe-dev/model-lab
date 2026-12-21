@@ -5,6 +5,7 @@ import {paint} from './paint.mjs'
 import {material} from './material.mjs'
 import {gem} from './void_watcher/palette.mjs'
 import {clips,clipPose,spinning,rate,actions} from './karts.mjs'
+import {bindThrustRig,thrustAliases,thrustAssets,thrustEvents} from './kart-thrust.mjs'
 const ramp=gem.map(hex=>parseInt(hex+'ff',16))
 const round=v=>+(+v).toFixed(3)||0
 const at=t=>t.toFixed(2)
@@ -36,7 +37,7 @@ function outline(id,bones,uuid){
    elements.push(element)
   }
  }
- return {elements,outliner}
+ return {elements,outliner,groups}
 }
 // Sample a clip at 20 Hz and keep only the channels that move or leave the rest pose.
 function track(k,clip){
@@ -55,7 +56,8 @@ export function buildKart(k,uuid){
  separateFaces(id,bones,{step:clearance(id)})
  const im=paint({bones,mob:true}),png=PNG.sync.write(glow(im)),{width,height}=im
  const editorPng=PNG.sync.write(im)
- const {elements,outliner}=outline(id,bones,uuid)
+ const {elements,outliner,groups:editorGroups}=outline(id,bones,uuid)
+ bindThrustRig(k,bones,elements,editorGroups,uuid)
  const spin=spinning(k)
  // Editor clips bake the turns of the base loop. The resource pack drives them from speed.
  const editor={},pack={}
@@ -71,6 +73,8 @@ export function buildKart(k,uuid){
   editor[name]={length,loop:c.loop?'loop':'hold',bones:baked}
   const out=pack[name]={loop:c.loop?true:'hold_on_last_frame',animation_length:length}
   if(c.layer==='time')out.anim_time_update=c.time
+  const effects=thrustEvents(clip)
+  if(Object.keys(effects).length)out.particle_effects=effects
   out.bones=own
   if(c.base)for(const [part,{axis}] of Object.entries(spin))(own[part]??={}).rotation={'0.00':[0,1,2].map(i=>i===axis?'v.spin_'+part:0)}
  }
@@ -83,6 +87,10 @@ export function buildKart(k,uuid){
     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
    }
   }
+  const effects=pack[name].particle_effects
+  if(effects)animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(effects).flatMap(([time,list])=>list.map(({effect,locator})=>({
+   channel:'particle',time:+time,uuid:uuid(name+time+effect+locator),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]
+  })))}
   return {name,uuid:uuid(name),length,loop,snapping:20,animators}
  })
  const key=c=>'animation.modelling.'+id+'.'+c
@@ -127,7 +135,7 @@ export function buildKart(k,uuid){
   animate:['motion','action','steer','pitch',{drift:'v.drift'},'drift_fx']
  }
  const rc='controller.render.modelling.'+id
- const files={}
+ const files=thrustAssets()
  files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:width,texture_height:height,visible_bounds_width:5,visible_bounds_height:4,visible_bounds_offset:[0,1,0]},bones}]}
  files['RP/textures/entity/'+id+'.png']=png
  files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:pack}
@@ -136,7 +144,7 @@ export function buildKart(k,uuid){
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:material},
   animations:{...Object.fromEntries(Object.keys(clips).map(c=>[c,key(c)])),motion:ctl+'.motion',action:ctl+'.action'},
-  scripts,render_controllers:[rc],spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
+  scripts,particle_effects:thrustAliases,render_controllers:[rc],spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
  }}}
  // Movement speed lives in component groups so a boost can replace it and the reset can restore it.
  const timer=time=>({'minecraft:timer':{time,looping:false,time_down_event:{event:'modelling:reset',target:'self'}}})

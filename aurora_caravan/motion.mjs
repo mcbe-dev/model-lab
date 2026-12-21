@@ -2058,20 +2058,19 @@ const aerosled = {
  ],
  idle(p, u) {
   p.turn('propeller', 0, 0, 720 * u)
-  p.turn('heart', 0, 0, .5 * wave(u, 0, 2))
   plume(p, 'steam', u, {cycles: 2, strength: .8, travel: [0, 9, 4]})
   return 1
  },
  glide(p, u) {
   p.turn('propeller', 0, 0, 2160 * u)
-  p.turn('heart', 1.5 + .4 * wave(u, 0, 2), 0, wave(u))
+  p.turn('heart', 1.2)
   plume(p, 'steam', u, {cycles: 1, strength: 1, travel: [0, 7, 14]})
   return 1
  },
  rev(p, u) {
-  const k = hold(u, .06, .3, .7, .92), shake = k * wave(u, 0, 16)
+  const k = hold(u, .06, .3, .7, .92)
   p.turn('propeller', 0, 0, 360 * u + 1800 * smooth((u - .05) / .85))
-  p.turn('heart', 3 * k, 0, shake)
+  p.turn('heart', 2 * k)
   plume(p, 'steam', u, {cycles: 4, strength: 1 + .6 * k, travel: [0, 12, 6 + 8 * k]})
   return 1
  },
@@ -2102,15 +2101,12 @@ const crawler = {
   for (const name of crawlerWheels) p.turn(name, angle)
  },
  idle(p, u) {
-  p.turn('heart', 0, 0, .5 * wave(u, 0, 2))
-  p.turn('plough', 1.5 * wave(u, .2))
   plume(p, 'steam', u, {cycles: 2, strength: .9, travel: [1, 12, 3]})
   quiet(p, 'spray')
   return 1
  },
  crawl(p, u) {
   crawler.wheels(p, -720 * u)
-  p.turn('heart', .5 * wave(u, 0, 4))
   p.turn('plough', 4)
   plume(p, 'steam', u, {cycles: 1, strength: 1.1, travel: [0, 10, 10]})
   plume(p, 'spray', u, {cycles: 3, strength: .8, travel: [0, 5, -6]})
@@ -2119,7 +2115,7 @@ const crawler = {
  plow(p, u) {
   const lower = hold(u, .06, .22, .66, .8), push = hold(u, .25, .4, .6, .75), dump = hold(u, .7, .8, .86, .96)
   p.move('plough', 0, -1.5 * lower + 2.5 * dump)
-  p.turn('plough', 10 * dump)
+  p.turn('plough', -3 * lower + 10 * dump)
   p.move('heart', 0, 0, -3 * push)
   crawler.wheels(p, -69 * push)
   plume(p, 'steam', u, {cycles: 3, strength: 1 + .6 * push, travel: [1, 14, 4]})

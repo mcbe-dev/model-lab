@@ -16,6 +16,12 @@
       "materials": {
         "default": "entity_emissive_alpha"
       },
+      "particle_effects": {
+        "boost_plume": "modelling:bamboo_teahouse_boost_plume",
+        "nitro_plume": "modelling:bamboo_teahouse_nitro_plume",
+        "boost_embers": "modelling:bamboo_teahouse_boost_embers",
+        "nitro_embers": "modelling:bamboo_teahouse_nitro_embers"
+      },
       "animations": {
         "idle": "animation.modelling.steamer_racer.idle",
         "drive": "animation.modelling.steamer_racer.drive",

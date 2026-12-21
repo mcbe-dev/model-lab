@@ -4,6 +4,7 @@ import {envelope} from './bounds.mjs'
 import {tracked} from './files.mjs'
 import assert from 'node:assert/strict'
 import {unzipSync} from 'fflate'
+import {PNG} from 'pngjs'
 import fs from 'node:fs'
 import path from 'node:path'
 
@@ -61,19 +62,38 @@ for(const dir of products){
   }
  }
  for(const file of list.filter(f=>f.endsWith('.particle.json'))){
-  const c=json(file).particle_effect.components
-  assert(c['minecraft:emitter_rate_instant']?.num_particles===1,file)
-  assert(c['minecraft:particle_lifetime_expression']?.max_lifetime>0,file)
+  const {description,components:c}=json(file).particle_effect
+  const amount=c['minecraft:emitter_rate_instant']?.num_particles
+  const life=c['minecraft:particle_lifetime_expression']?.max_lifetime
+  if(/_(boost|nitro)_(plume|embers)\.particle\.json$/.test(file)){
+   assert(Number.isInteger(amount)&&amount>=1&&amount<=4,file)
+   assert.match(life,/^([0-9.]+) \* \(0\.84 \+ 0\.22 \* v\.particle_random_3\)$/,file)
+   assert(Number.parseFloat(life)>0&&Number.parseFloat(life)*1.06<=.35,file)
+   assert(c['minecraft:emitter_lifetime_once']?.active_time>0&&c['minecraft:emitter_lifetime_once'].active_time<=.05,file)
+   const {material,texture}=description.basic_render_parameters
+   assert.equal(material,'particles_blend',file)
+   const sprite=PNG.sync.read(fs.readFileSync(dir+'/RP/'+texture+'.png'))
+   const levels=new Set(Array.from({length:sprite.width*sprite.height},(_,i)=>sprite.data[4*i+3]))
+   const plume=file.endsWith('_plume.particle.json')
+   assert(levels.has(0)&&[...levels].filter(a=>a>0&&a<255).length>=7,file)
+   assert.equal(levels.has(255),plume,file)
+   if(plume)assert.match(c['minecraft:particle_appearance_tinting'].color[3],/particle_age \/ v\.particle_lifetime - 0\.68/,file)
+  }else{
+   assert.equal(amount,1,file)
+   assert(life>0,file)
+  }
   particles++
  }
 }
 for(const archive of files.filter(f=>f.endsWith('.mcaddon'))){
  const dir=path.dirname(archive),entries=unzipSync(fs.readFileSync(archive))
  for(const [name,data] of Object.entries(entries)){
-  if(!/\.(geo|animation)\.json$/.test(name))continue
+  if(!/\.(geo|animation|particle)\.json$/.test(name))continue
   const matches=files.filter(f=>f.startsWith(dir+'/')&&f.endsWith('/'+name))
-  assert.equal(matches.length,1,archive+' '+name)
-  assert(fs.readFileSync(matches[0]).equals(data),archive+' '+name)
+  // Multiple standalone vehicles can share the same texture and emitter in one collection pack.
+  if(name.endsWith('.particle.json'))assert(matches.length>0,archive+' '+name)
+  else assert.equal(matches.length,1,archive+' '+name)
+  for(const match of matches)assert(fs.readFileSync(match).equals(data),archive+' '+name)
  }
 }
 console.log({cubes,faces,bones,unused,hidden,constants,boxes,particles})

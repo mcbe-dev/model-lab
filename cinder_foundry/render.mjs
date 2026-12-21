@@ -1,4 +1,5 @@
 import {wanted} from '../_build/select.mjs'
+import {exhaustSprites} from './kart-thrust.mjs'
 import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
@@ -46,10 +47,11 @@ function enlarge(source, n) {
  }
  return image
 }
-function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
+function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true, sprites} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
  view.place(p, pose, {lit: !p.mob && !p.item})
+ if (sprites?.length) view.sparks(sprites)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -73,10 +75,18 @@ const sampler = p => motions[p.id]?.kart
  ? (key, time) => preview(p.bones, p.clips, key, time)
  : (key, time) => poseAt(p.bones, p.clips[key], time)
 function motionFrame(p) {
- const sample = sampler(p)
+ const sampleClip = sampler(p)
  const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
-  vertices(p.bones, sample(key, clip.animation_length * i / 8)))).flat()
+  vertices(p.bones, sampleClip(key, clip.animation_length * i / 8)))).flat()
  const yaw = p.motionYaw ?? p.yaw
+ for (const [key, clip] of Object.entries(p.clips)) if (clip.particle_effects) {
+  for (let t = 0; t < clip.animation_length; t += .1) {
+   for (const {xyz, radius, stretch} of exhaustSprites(p.bones, clip, t, at => sampleClip(key, at))) {
+    const edge = radius * stretch
+    for (const x of [-edge, edge]) for (const y of [-edge, edge]) for (const z of [-edge, edge]) points.push([xyz[0] + x, xyz[1] + y, xyz[2] + z])
+   }
+  }
+ }
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
@@ -91,15 +101,16 @@ function gif(file, count, draw) {
  save(file, Buffer.from(encoder.bytes()))
 }
 function animations(p) {
+ const sampleClip = sampler(p)
  const frame = motionFrame(p)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
+  const sprites = exhaustSprites(p.bones, p.clips[key], time, at => sampleClip(key, at))
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false, sprites})
  }
- const sample = sampler(p)
- renderReel(gifenc, p.out + 'all.gif', p.clips, sample, draw)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, sampleClip, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time), key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sampleClip(key, time), key, time))
  }
 }
 

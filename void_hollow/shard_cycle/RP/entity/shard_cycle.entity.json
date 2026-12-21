@@ -87,6 +87,12 @@
       "spawn_egg": {
         "base_color": "#231833",
         "overlay_color": "#dc48ee"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:void_hollow_kart_boost_plume",
+        "nitro_plume": "modelling:void_hollow_kart_nitro_plume",
+        "boost_embers": "modelling:void_hollow_kart_boost_embers",
+        "nitro_embers": "modelling:void_hollow_kart_nitro_embers"
       }
     }
   }

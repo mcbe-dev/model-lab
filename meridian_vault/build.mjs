@@ -14,6 +14,7 @@ import {animate} from './motion.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,itemFiles,icon} from './items.mjs'
 import {wire,ride} from './karts.mjs'
+import {installThrust,stripMesh} from './kart-thrust.mjs'
 process.chdir(import.meta.dirname)
 const root=id=>id==='meridian_vault'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
@@ -88,12 +89,12 @@ for(const p of products){
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
- const hurt={hit:'v.hurt'},done={idle:'q.all_animations_finished'}
+ const hurt={hit:'v.hurt'},done={idle:'q.all_animations_finished'},resume={walk:'q.all_animations_finished && q.ground_speed > 0.08'}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
   idle:{animations:['idle'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{walk:'q.ground_speed > 0.08'},{ritual:'math.mod(q.life_time, 8) > 6.6'}]},
   walk:{animations:['walk'],blend_transition:.15,blend_via_shortest_path:true,transitions:[hurt,{idle:'q.ground_speed < 0.03'}]},
-  ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[hurt,done]},
-  hit:{animations:['hit'],transitions:[{idle:'q.all_animations_finished'}]}
+  ritual:{animations:[p.action],blend_transition:.1,blend_via_shortest_path:true,transitions:[hurt,resume,done]},
+  hit:{animations:['hit'],blend_transition:.12,blend_via_shortest_path:true,transitions:[resume,done]}
  }}}}
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
@@ -120,7 +121,13 @@ for(const p of products){
  client.scripts.pre_animation??=[]
  client.scripts.pre_animation.push('v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;')
  if(id==='vigil_cantor')states.death.on_entry.push('v.dying_at = q.life_time;')
- write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:id!=='vigil_cantor'},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
+ const editor={meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:id!=='vigil_cantor'},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}
+ if(p.kart){
+  const parents=Object.fromEntries(groups)
+  stripMesh(p,editor,parents,/^(flame$|jet_)/)
+  installThrust({p,files,clips,editor,groups:parents,uuid,client})
+ }
+ write(root(id)+'/'+id+'.bbmodel',encode(editor))
  Object.assign(all,files)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)

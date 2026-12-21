@@ -4,7 +4,8 @@ import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
-import {vertices, poseAt} from './rig.mjs'
+import {transforms, vertices, poseAt} from './rig.mjs'
+import {previewThrust} from './kart-thrust.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive} from './paint.mjs'
@@ -52,10 +53,11 @@ function enlarge(source, n) {
  }
  return image
 }
-function shot(p, size, frame, pose, {quality = 1, backdrop = true, flat = false, glow = true} = {}) {
+function shot(p, size, frame, pose, {quality = 1, backdrop = true, flat = false, glow = true, particles = []} = {}) {
  const view = stage(size, size, frame, {quality, backdrop, flat})
  if (backdrop && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .26)
  view.place(p, pose)
+ if (particles.length) view.particles(particles)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -122,6 +124,7 @@ function motionFrame(p) {
   const {pose, visible} = sample(key, clip.animation_length * i / 8)
   return vertices(p.bones, pose, b => visible(b.name))
  })).flat()
+ if (p.kart) points.push([-12, 10, 48], [12, 10, 48], [0, 19, 44])
  return {yaw: p.yaw, pitch: p.pitch, ...fit(points, p.yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {
@@ -137,14 +140,25 @@ function gif(file, count, draw) {
 }
 function animations(p) {
  const frame = motionFrame(p), sample = sampler(p)
- const draw = (pose, key, time) => {
+ const locators = Object.fromEntries(p.bones.flatMap(b => Object.entries(b.locators ?? {}).map(([name, point]) => [name, [b.name, point]])))
+ const exhaust = Object.values(p.clips).some(c => c.particle_effects)
+ const rear = exhaust ? {yaw: p.yaw + 1.6, pitch: p.pitch + .08,
+  ...fit([...vertices(p.bones), [0, 14, 54], [-12, 10, 50], [12, 10, 50]], p.yaw + 1.6, p.pitch + .08, 1, 1.16)} : frame
+ const draw = (pose, key, time, focused = false) => {
   const step = key === 'death' ? dimStep(time) : 0
   const shown = p.kart ? strip(p, sample(key, time).visible) : p
-  return shot(step ? {...shown, texture: p.dims[step - 1]} : shown, 352, frame, pose, {flat: true, glow: false})
+  const track = p.clips[key].particle_effects, poses = new Map()
+  const particles = track ? previewThrust(track, time, (name, birth) => {
+   const [bone, point] = locators[name]
+   if (!poses.has(birth)) poses.set(birth, transforms(p.bones, sample(key, birth).pose))
+   const tf = poses.get(birth)[bone]
+   return [tf(point), tf([0, 0, 1], true), tf([1, 0, 0], true), tf([0, 1, 0], true)]
+  }) : []
+  return shot(step ? {...shown, texture: p.dims[step - 1]} : shown, 352, focused && track ? rear : frame, pose, {flat: true, glow: false, particles})
  }
- renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sample(key, time).pose, draw)
+ renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sample(key, time).pose, (pose, key, time) => draw(pose,key,time))
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {
-  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time).pose, key, time))
+  gif(p.out + key + '.gif', Math.round(clip.animation_length * 20), time => draw(sample(key, time).pose, key, time, true))
  }
 }
 

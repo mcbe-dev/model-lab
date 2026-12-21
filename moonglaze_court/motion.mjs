@@ -402,11 +402,13 @@ const toad = {
   p.turn('pad', -10 * air * cos(PI * (u - .2) / .6) + 8 * crouch)
  },
  croak(p, u) {
-  const puff = max(hold(u, .08, .22, .32, .44), hold(u, .5, .62, .74, .9))
-  p.move('throat', 0, -.6 * puff, -3.4 * puff)
-  p.turn('head', 8 * puff)
-  p.move('pad', 0, puff)
-  p.turn('pad', 0, 0, 5 * puff * wave(u, 0, 4))
+  const breath = hold(u, .05, .19, .22, .34) + .72 * hold(u, .46, .57, .61, .72)
+  const note = hold(u, .19, .26, .31, .44) + .72 * hold(u, .57, .65, .72, .87)
+  const pad = hold(u, .25, .32, .36, .51) - .65 * hold(u, .64, .73, .77, .94)
+  p.move('throat', 0, -.6 * breath, -3.4 * breath)
+  p.turn('head', 6 * note + 2 * breath)
+  p.move('pad', 0, .8 * note)
+  p.turn('pad', 0, 0, 5 * pad)
  },
  hit(p, u) {
   const k = breath(u)
@@ -1877,21 +1879,19 @@ const teapot = {
   for (const name of potWheels) p.turn(name, angle)
  },
  idle(p, u) {
-  p.turn('heart', 0, 0, .6 * wave(u, 0, 2))
-  p.turn('spout', 2 * wave(u))
+  p.turn('spout', .9 * wave(u))
   puffs(p, steam, u, {cycles: 2, strength: .8, travel: [0, 7, -2]})
   p.land(1, /wheel_/)
  },
  roll(p, u) {
   teapot.wheels(p, -360 * u)
-  p.turn('heart', .6 * wave(u, 0, 4))
-  p.turn('spout', 2 * wave(u, .2, 2))
+  p.turn('spout', 1.2 * wave(u, .2))
   puffs(p, steam, u, {travel: [0, 7, 2]})
   p.land(1, /wheel_/)
  },
  pour(p, u) {
   const tilt = hold(u, .1, .3, .7, .9)
-  p.turn('heart', -12 * tilt, 0, .8 * tilt * wave(u, 0, 12))
+  p.turn('heart', -12 * tilt)
   p.turn('spout', -10 * tilt)
   teapot.wheels(p, 20 * tilt)
   puffs(p, steam, u, {cycles: 4, strength: 1 + .8 * tilt, travel: [0, 7 + 5 * tilt, -3]})

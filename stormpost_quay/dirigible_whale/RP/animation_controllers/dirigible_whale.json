@@ -75,6 +75,9 @@
               "hit": "v.hurt"
             },
             {
+              "fly": "q.all_animations_finished && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.all_animations_finished"
             }
           ]
@@ -90,6 +93,9 @@
               "death": "!q.is_alive || q.property('modelling:dying')"
             },
             {
+              "fly": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
+            },
+            {
               "idle": "q.property('modelling:action') == 0"
             }
           ]
@@ -103,6 +109,9 @@
           "transitions": [
             {
               "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "fly": "q.property('modelling:action') == 0 && q.ground_speed > 0.08"
             },
             {
               "idle": "q.property('modelling:action') == 0"
@@ -124,6 +133,9 @@
             },
             {
               "slap": "q.property('modelling:action') == 2"
+            },
+            {
+              "fly": "q.all_animations_finished && q.ground_speed > 0.08"
             },
             {
               "idle": "q.all_animations_finished"

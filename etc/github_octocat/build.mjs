@@ -1,3 +1,4 @@
+import {writeMotionOnly} from '../../_motion/standalone-motion.mjs'
 import {fall} from '../../_motion/fall.mjs'
 import {locomotion,cycle} from '../../_motion/gaits.mjs'
 import {separateFaces} from '../../_build/depth.mjs'
@@ -6,9 +7,11 @@ import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {zipSync} from 'fflate'
 process.chdir(import.meta.dirname)
+const animationOnly=process.argv.includes('--animation-only')
 const id='github_octocat', geo='geometry.modelling.'+id
 const uuid=s=>createHash('sha256').update(id+s).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 function save(path,data){
+ if(animationOnly)return
  fs.mkdirSync('./'+path.substring(0,path.lastIndexOf('/')),{recursive:true})
  fs.writeFileSync(path,Buffer.isBuffer(data)?data:JSON.stringify(data,null,2)+'\n')
 }
@@ -171,16 +174,18 @@ function motion(type,length,loop,body){
  return type==='attack'?[off(0),[.1,3*s,-9,-5,0,0,0,.45],[.25,9*s,-6,-7,0,0,45*s,1],[.35,10*s,-4,-10,0,0,90*s,1.15],[.5,.5*s,-4,-19,0,0,180*s,1.25],[.55,-2*s,-4,-19,0,0,180*s,0],[.7,-2*s,-4,-20,0,0,225*s,0],off(1)]:[off(0),off(length)]
  })
 }
-motion('idle',2,true,(bone,i)=>Array.from({length:9},(_,j)=>{
- const a=j*Math.PI/4,b=a-i*Math.PI/4
- const y=.43*(1-Math.cos(a))
+// Let individual tentacles read as weight shifts without lifting the whole rig.
+motion('idle',2,true,(bone,i)=>cycle(2,a=>{
  if(i>=0){
- const [dx,dz]=ring[i],sway=3+3*Math.sin(b)
- return [j/4,0,y+.35*(1+Math.cos(b)),0,-dz*sway,0,dx*sway]
+  const [dx,dz]=ring[i],flex=Math.max(0,Math.cos(a-i*Math.PI/4))**4
+  return [0,.25*flex,0,-dz*.75*flex,0,dx*.75*flex]
  }
- if(bone==='head')return [j/4,0,y,0,2*Math.sin(a),7*Math.sin(a),3*Math.sin(a)]
- return [j/4,0,y,0]
-}))
+ if(bone==='head'){
+  const focus=(1-Math.cos(a))/2
+  return [0,.18*focus,0,.9*focus,2.8*Math.sin(a),.8*Math.sin(a+.3)]
+ }
+ return [0,0,0,0,0,0]
+}).map(([t,v])=>[t,...v]))
 motion('summon',summonLength,'hold_on_last_frame',(bone,i)=>{
  const spread=i<0?0:ring[i][0]*8
  return [[0,0,13,0,0,0,0,0],[1.85,0,13,0,0,0,0,0],[2.05,0,13,0,0,0,0,.25],
@@ -198,18 +203,19 @@ motion('death',.9,'hold_on_last_frame',bone=>topple[bone])
 for(const [type,length] of [['walk',.8],['run',.5]]){
  const fast=type==='run'
  motion(type,length,true,(bone,i)=>cycle(length,a=>{
-  const bob=(fast?1.25:.55)*(1-Math.cos(2*a))
-  if(i<0)return [0,bob,0,fast?-9:-2,bone==='head'?4*Math.sin(a):0,3*Math.cos(a)]
+  const bob=(fast?.48:.22)*(1-Math.cos(2*a))
+  if(i<0)return [0,bob,0,fast?-9:-2,bone==='head'?4*Math.sin(a):0,(fast?1.4:.8)*Math.cos(a)]
   // Wave travels from the front pair to the back, alternating left and right.
   const [x,z]=ring[i],phase=a+(x<0?Math.PI:0)-z*.56
-  const swing=Math.cos(phase),lift=Math.max(0,Math.sin(phase))
-  return [0,(fast?2.6:1.6)*lift,(fast?1.5:1)*swing,(fast?22:13)*swing,0,x*lift*5]
+  const swing=Math.cos(phase),lift=Math.max(0,Math.sin(phase))**2
+  return [0,(fast?2.1:1.25)*lift,(fast?1.5:1)*swing,(fast?18:9)*swing*lift,0,x*lift*3]
  }).map(([t,v])=>[t,...v]))
 }
 motion('jump',.5,'hold_on_last_frame',(bone,i)=>{
  const [x,z]=ring[i]??[0,0]
  return [[0],[.1,0,0,0,i<0?-9:8*z,0,-4*x],[.25,0,i<0?.5:2,0,-13*z,0,12*x],[.5,0,i<0?0:1,0,i<0?8:-6*z,0,6*x]]
 })
+if(animationOnly){writeMotionOnly(id,animations,clips);process.exit(0)}
 save('RP/animations/'+id+'.animation.json',{format_version:'1.8.0',animations})
 save(id+'.bbmodel',{meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,5,1],resolution:{width:128,height:64},elements,outliner:groups,textures:[{name:id+'.png',id:'0',uuid:uuid('tex'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations:clips})
 const controller='controller.animation.modelling.'+id

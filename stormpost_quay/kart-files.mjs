@@ -20,6 +20,8 @@ export function kartFiles(p, clips, files, egg) {
  const urgent = [{death: dying}, ...commands.map(key => ({[key]: is(key)}))]
  const hurt = {hit: 'v.hurt'}, air = {air: 'v.air > 0.25'}
  const moving = 'q.ground_speed > 0.08', stopped = 'q.ground_speed < 0.03'
+ const landDone = 'q.all_animations_finished', actionDone = action + ' == 0'
+ const resume = done => [{reverse: done + ' && ' + moving + ' && v.back'}, {drive: done + ' && ' + moving}, {idle: done}]
  const state = (animations, transitions, blend = .15) => ({animations, blend_transition: blend, blend_via_shortest_path: true, transitions})
  files['RP/animation_controllers/' + id + '.json'] = {format_version: '1.10.0', animation_controllers: {[controller]: {
   initial_state: 'idle',
@@ -28,14 +30,21 @@ export function kartFiles(p, clips, files, egg) {
    drive: state(['drive'], [...urgent, hurt, air, {reverse: 'v.back'}, {idle: stopped}], .25),
    reverse: state(['reverse'], [...urgent, hurt, air, {drive: '!v.back && ' + moving}, {idle: stopped}], .25),
    air: state(['air'], [...urgent, hurt, {land: 'q.is_on_ground'}], .2),
-   land: state(['land'], [...urgent, hurt, {idle: 'q.all_animations_finished'}], .1),
-   ...Object.fromEntries(commands.map(key => [key, state([key], [urgent[0], {idle: action + ' == 0'}], key === 'nitro' ? .2 : .15)])),
-   hit: state(['hit'], [...urgent, {idle: 'q.all_animations_finished'}], .1),
+   land: state(['land'], [...urgent, hurt, ...resume(landDone)], .1),
+   ...Object.fromEntries(commands.map(key => [key, state([key], [urgent[0], ...resume(actionDone)], key === 'nitro' ? .2 : .15)])),
+   hit: state(['hit'], [...urgent, ...resume(landDone)], .1),
    death: {animations: ['death']}
   }
  }}}
 
- // Drift smoke, spark stages and flames show only while they are in use.
+ const states=files['RP/animation_controllers/' + id + '.json'].animation_controllers[controller].states
+ states.boost.on_entry=['v.boost_started = q.life_time;']
+ states.boost.transitions.splice(1, 0, {nitro: is('nitro')})
+ states.boost.on_exit=['v.nitro_offset = ' + is('nitro') + ' && q.life_time - v.boost_started >= 0.32 && q.life_time - v.boost_started <= 1.184 ? 0.32 : 0.0;']
+ states.nitro.on_exit=['v.nitro_offset = 0.0;']
+ clips['animation.modelling.' + id + '.nitro'].anim_time_update='math.max(q.anim_time + q.delta_time, v.nitro_offset)'
+
+ // Drift smoke and spark stages show only while they are in use.
  const names = p.bones.map(b => b.name), only = (pattern, test) => names.filter(n => pattern.test(n)).map(n => ({[n]: test}))
  const smoke = ['v.drift_l + v.drift_r > 0.1', is('finish'), ...isBike(id) ? [is('showoff')] : []].join(' || ')
  files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
@@ -44,7 +53,6 @@ export function kartFiles(p, clips, files, egg) {
   textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.post_fade / ' + dimInterval + '))]'],
   part_visibility: [
    {'*': true},
-   ...only(/^flame_/, is('boost') + ' || ' + is('nitro')),
    ...only(/^smoke_/, smoke),
    ...only(/^spark_blue_/, 'math.abs(' + drift + ') == 2'),
    ...only(/^spark_gold_/, 'math.abs(' + drift + ') == 3')
@@ -59,7 +67,7 @@ export function kartFiles(p, clips, files, egg) {
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
   scripts: {
    initialize: [
-    'v.post_fade = 0.0; v.steer = 0.0; v.throttle = 0.0; v.drift_l = 0.0; v.drift_r = 0.0; v.air = 0.0; v.speed = 0.0; v.yaw = q.body_y_rotation;',
+    'v.post_fade = 0.0; v.nitro_offset = 0.0; v.steer = 0.0; v.throttle = 0.0; v.drift_l = 0.0; v.drift_r = 0.0; v.air = 0.0; v.speed = 0.0; v.yaw = q.body_y_rotation;',
     wheelBones(id).map(name => 'v.' + name + ' = 0.0;').join(' ')
    ],
    pre_animation: [

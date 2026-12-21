@@ -11,6 +11,8 @@ import {dimSteps, dimStep} from './paint.mjs'
 import {items} from './items.mjs'
 import {previewLayers, layerCombos, compose} from './kart-motion.mjs'
 
+import {exhaustSprites,exhaustPoints} from './kart-exhaust.mjs'
+
 process.chdir(import.meta.dirname)
 const flags = new Set(process.argv.slice(2).filter(a => a.startsWith('--')))
 const picked = process.argv.slice(2).filter(a => !a.startsWith('--'))
@@ -44,10 +46,11 @@ function enlarge(source, n) {
  }
  return image
 }
-function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true} = {}) {
+function shot(p, size, frame, pose, {quality = 1, backdrop = true, glow = true, ground = true, sprites = []} = {}) {
  const view = stage(size, size, frame, {quality, backdrop})
  if (backdrop && ground && frame.pitch > 0 && frame.pitch < 1) view.shadow([0, 0, 0], frame.span * .36, frame.span * .1, .5)
  view.place(p, pose, {lit: !p.mob && !p.item})
+ if (sprites.length) view.exhaust(sprites)
  if (glow) view.halo(frame.span / 70, .42)
  return view.finish()
 }
@@ -87,6 +90,7 @@ function motionFrame(p) {
  const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
   vertices(p.bones, clipPose(p, key, clip.animation_length * i / 8)))).flat()
  if (p.kart) for (const combo of layerCombos(p.clips)) points.push(...vertices(p.bones, compose(combo.map(([key, t]) => poseAt(p.bones, p.clips[key], t)))))
+ if (p.kart) points.push(...exhaustPoints(p, (name, t) => clipPose(p, name, t)))
  // Karts are filmed from a rear three-quarter view, where the booster and the drift smoke show.
  const yaw = p.kart ? p.yaw + (p.kart.bike ? 1 : 1.8) : p.yaw
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
@@ -106,7 +110,8 @@ function animations(p) {
  const frame = motionFrame(p)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false})
+  const sprites = exhaustSprites(p, key, time, (name, t) => clipPose(p, name, t))
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false, sprites})
  }
  renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => clipPose(p, key, time), draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {

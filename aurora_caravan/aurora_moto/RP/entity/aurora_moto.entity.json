@@ -96,6 +96,12 @@
       "spawn_egg": {
         "base_color": "#ea7420",
         "overlay_color": "#2edcae"
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:aurora_caravan_boost_plume",
+        "nitro_plume": "modelling:aurora_caravan_nitro_plume",
+        "boost_embers": "modelling:aurora_caravan_boost_embers",
+        "nitro_embers": "modelling:aurora_caravan_nitro_embers"
       }
     }
   }

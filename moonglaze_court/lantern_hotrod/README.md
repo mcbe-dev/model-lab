@@ -6,7 +6,7 @@ A long-hooded hot rod with two lanterns for headlamps and a pagoda roof for a wi
 
 [Standalone add-on](lantern_hotrod.mcaddon) · [Blockbench project](lantern_hotrod.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lantern_hotrod ~ ~ ~`. This kart rig has 35 bones and 111 cubes. The entity has 45 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lantern_hotrod ~ ~ ~`. This kart rig has 31 bones and 107 cubes. The entity has 45 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 

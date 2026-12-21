@@ -88,6 +88,19 @@ for(const {id} of products){
  const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
  // Hostile behavior: the delayed attack lasts exactly as long as the attack clip and targets players only.
  const p=products.find(q=>q.id===id),roam=bp.component_groups['modelling:roaming']
+ const idle=clips[client.animations.idle].bones,walk=clips[client.animations.walk].bones
+ assert(!idle.body.position&&!idle.root&&Object.values(idle.body.rotation).every(v=>v.every(x=>x===0)),id+' idle body must stay rooted')
+ for(const [bone,joint] of Object.entries(p.joints))if(joint.gait)assert(!idle[bone],id+' '+bone+' should not cycle at rest')
+ assert(!walk.root,id+' walking must not move the simulation root')
+ if(id==='apep_serpent'){
+  assert(!walk.body.position&&walk.neck0&&walk.tail4,id+' slither should follow the chain, not bob the base')
+  assert.notDeepEqual(walk.tail3.rotation,walk.tail4.rotation,id+' tail joints need offset phases')
+ }else{
+  const steps=Object.values(walk.body.position)
+  assert(steps.every(([x,y,z])=>x===0&&z===0&&Math.abs(y)<4),id+' support correction outside model limits')
+  assert(new Set(steps.map(v=>v[1])).size>3,id+' walking support curve must vary across the stride')
+ }
+ if(p.boss)assert(!clips[client.animations.summon].bones.body.position,id+' summon must not bounce the base')
  const strike=roam['minecraft:behavior.delayed_attack']
  assert.equal(strike.attack_duration,clips[client.animations.attack].animation_length)
  assert(strike.hit_delay_pct>.3&&strike.hit_delay_pct<.6)

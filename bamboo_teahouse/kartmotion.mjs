@@ -101,14 +101,6 @@ export function kartMotions(products, h) {
    p.turn('hatch', -105 * open)
    p.move('booster', 0, 0, 7.5 * slide)
   }
-  function flames(p, u, names, amount, reach, size) {
-   names.forEach((name, i) => {
-    const flicker = 1 + .22 * wave(u, i * .31, 14 + 3 * i)
-    p.move(name, 0, 0, (reach + 2.6 * i) * min(1, 3 * amount) + .5 * amount)
-    p.grow(name, amount * size * flicker * (1 - .18 * i), amount * size * flicker * (1 - .18 * i), amount * size * (1.4 + .5 * i) * flicker)
-   })
-  }
-  const flameA = ['flame_0', 'flame_1', 'flame_2'], flameB = ['flame_3', 'flame_4', 'flame_5']
   const pump = (u, at, width = .16) => arc((u - at) / width)
 
   const motion = {
@@ -138,17 +130,14 @@ export function kartMotions(products, h) {
     {key: 'death', length: 2.4}
    ],
    idle(p, u) {
-    engine(p, u, 8, .14)
     puffs(p, u, tailpipe, {cycles: 2, strength: .7, travel: bike ? [0, 3, 6] : [0, 8, 2]})
    },
    drive(p, u) {
     roller(p, u)
-    engine(p, u, 2 * max(1, round(driveLength * 3)), .08)
     puffs(p, u, tailpipe, {cycles: max(1, round(driveLength * 1.5)), strength: .9, travel: blowback})
    },
    reverse(p, u) {
     roller(p, -u)
-    engine(p, u, 2 * max(1, round(reverseLength * 2.5)), .1)
     puffs(p, u, tailpipe, {cycles: max(1, round(reverseLength)), strength: .8, travel: bike ? [0, 3, 4] : [0, 7, 3]})
    },
    steer_left: p => steer(p, 1),
@@ -166,26 +155,24 @@ export function kartMotions(products, h) {
     for (const name of rears) p.turn(name, -720 * smooth((u - .78) / .22))
    },
    boost(p, u) {
-    const open = hold(u, 0, .1, .9, 1), slide = hold(u, .06, .24, .76, .94), fire = hold(u, .22, .3, .7, .78)
+    const open = hold(u, 0, .15, .87, 1), slide = hold(u, .08, .25, .76, .94), fire = hold(u, .23, .43, .71, .92)
     deploy(p, open, slide)
-    flames(p, u, flameA, fire, 4, 2)
-    p.move('body', 0, 0, .6 * fire)
-    engine(p, u, 20, .12 * fire)
+    p.move('body', 0, -.08 * fire, .4 * fire)
+    p.turn('body', 1.05 * fire)
    },
    // Nitro runs the booster out first, then pushes the nitro core further and opens its fins: a second stage.
    nitro(p, u) {
     const open = hold(u, 0, .05, .95, 1), slide = hold(u, .03, .12, .88, .97), stage = hold(u, .13, .23, .77, .87)
-    const small = hold(u, .11, .15, .2, .25), fire = hold(u, .22, .28, .74, .79)
+    const small = hold(u, .105, .17, .68, .8), fire = hold(u, .21, .32, .73, .88)
     deploy(p, open, slide)
     p.move('nitro', 0, 0, 5 * stage)
     for (const s of sides) {
      p.move('fin_' + side(s), s * 2 * stage, 0, 0)
      p.turn('fin_' + side(s), 0, s * 60 * stage)
     }
-    flames(p, u, flameA, small + .6 * fire, 4, 1.4)
-    flames(p, u, flameB, fire, 4, 2.2)
-    p.move('body', 0, 0, .5 * small + 1 * fire)
-    engine(p, u, 40, .1 + .12 * fire)
+    const thrust = .45 * small + .55 * fire
+    p.move('body', 0, -.13 * thrust, .55 * thrust)
+    p.turn('body', 1.4 * thrust)
    },
    // A ramp hop: the suspension loads, the kart leaves the ground level, the wheels drop on their springs and it lands.
    ramp_jump(p, u) {
@@ -257,8 +244,7 @@ export function kartMotions(products, h) {
     else p.turn('helm', 0, 0, 360 * smooth((u - .08) / .5))
     const tease = hold(u, .66, .74, .86, .96)
     deploy(p, tease, .4 * hold(u, .7, .76, .84, .92))
-    flames(p, u, flameA, hold(u, .76, .78, .82, .84), 2, 1)
-    engine(p, u, 30, .05 + .15 * tease)
+    p.turn('body', .4 * tease)
    },
    // Finish: three long blasts on the steam whistle, the springs bouncing with each one.
    finish(p, u) {

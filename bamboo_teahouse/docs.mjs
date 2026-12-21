@@ -52,6 +52,8 @@ Every creature accepts the \`modelling:death\` event, which plays the full death
 
 ${karts.map(p => '[' + p.title + '](' + p.id + '/)').join(', ').replace(/, ([^,]*)$/, ' and $1')} are vehicles, not creatures. They never roam. Right-click one to sit in its seat and steer it with the movement keys. Damage, the death event and the fading body work as for the creatures, and the rider is dismounted when the kart breaks down.
 
+The body stays steady when parked or travelling straight. The exhaust uses amber furnace pixels for boost and a mint plume for nitro. The center of each plume particle stays opaque for roughly two-thirds of its lifetime, then fades out behind the kart. Feathered edges and separate embers keep the exhaust from looking like a solid box.
+
 The clips run in three groups at once. The base clips \`idle\`, \`drive\` and \`reverse\` follow speed and direction, and the wheels in \`drive\` and \`reverse\` turn faster as the kart goes faster. Steering and drift are layers on top of the base. The kart's turn rate eases the \`steer_left\` and \`steer_right\` weights in and out. A hard turn at speed, or the \`modelling:drift\` property, starts \`drift_left\` or \`drift_right\` with tire smoke. After one second of drifting, \`spark_1\` adds mint sparks, and after 2.2 seconds \`spark_2\` turns them gold. One action at a time plays over both: \`boost\` slides the hidden booster out of the rear hatch for a short flame, and \`nitro\` runs it out, pushes the nitro core further, opens its fins and burns a long mint flame before both fold away. Boost and nitro also raise the movement speed while they run. Every action starts and ends at the rest pose, and spins end on whole turns.
 
 \`\`\`text

@@ -59,6 +59,12 @@ The adult Eclipse Engine has twelve vanes at 30 degree intervals. Mount the two 
 
 For optional regeneration, check out PixelFX revision 5294518ce7c72e48b6100a744596e0acf57f2826 beside this repository in a folder named pixelfx. Run **node void_hollow/bake-fx.mjs** from the modeling repository before rebuilding. The regular build consumes the checked-in sheet.
 
+### Ground machines and racing exhaust
+
+Keep the Geode Auger and Duskmoss Mower chassis still at idle and level at steady speed. Let the drill and reel turn independently. The Auger compresses once at contact before recovering. Preserve the hover and balance cycles that explain how the flying and single-wheel machines stay up.
+
+The four racing karts hold a stable frame at rest and during steady forward and reverse motion. Steering, braking, drift and boost still shift their weight. The booster housing and nitro nozzles deploy before their locator flashes begin. The pink-violet center jet and cool-purple side jets keep an opaque pixel core for about two thirds of each particle's lifetime and fade smoothly at the tail. Separate sparks travel in world space. The shared voxel-thrust code drives both Bedrock assets and offline previews. Engine lighting, live particle facing and rider alignment still need a Bedrock test.
+
 ## Blocks and items
 
 Blocks and held props are building pieces of the garden, not creatures. Follow the block rules in the [style guide](../STYLE.md).

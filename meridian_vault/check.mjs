@@ -30,6 +30,37 @@ function pack(file){
  return zip
 }
 const all=pack('meridian_vault')
+// Validate the packaged locator/effect graph and the deliberately late alpha fade.
+function checkExhaust(id, bones, project, clips, client, assets, steady, oldFlame) {
+ const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
+ assert.equal(locators.size, 3, id)
+ assert.deepEqual([...locators].sort(), project.elements.filter(e => e.type === 'locator').map(e => e.name).sort(), id)
+ assert(bones.filter(b => oldFlame.test(b.name)).every(b => !b.cubes.length), id)
+ for (const key of steady) {
+  const clip = clips[client.animations[key]]
+  assert(!clip.particle_effects && !clip.bones.body?.position && !clip.bones.body?.rotation, id + ' should not vibrate in ' + key)
+ }
+ for (const key of ['boost', 'nitro']) {
+  const clip = clips[client.animations[key]]
+  assert(Object.keys(clip.particle_effects).length > 3, id)
+  const editor = project.animations.find(a => a.name === client.animations[key]).animators.effects
+  assert.equal(editor.keyframes.length, Object.values(clip.particle_effects).flat().length)
+  for (const {effect, locator} of Object.values(clip.particle_effects).flat()) {
+   assert(locators.has(locator), id + ' unknown locator: ' + locator)
+   const match = client.particle_effects[effect]
+   const def = JSON.parse(Buffer.from(assets['RP/particles/' + match.split(':')[1] + '.particle.json'])).particle_effect
+   assert.equal(def.description.identifier, match)
+   const render = def.description.basic_render_parameters
+   assert.equal(render.material, 'particles_blend')
+   const png = PNG.sync.read(Buffer.from(assets['RP/' + render.texture + '.png']))
+   const alpha = new Set(Array.from(png.data).filter((_, i) => i % 4 === 3))
+   assert(alpha.has(0) && [...alpha].filter(a => a > 0 && a < 255).length >= 7)
+   assert.equal(alpha.has(255), effect.endsWith('_plume'))
+   if (effect.endsWith('_plume')) assert(def.components['minecraft:particle_appearance_tinting'].color[3].includes('v.particle_lifetime - 0.68) / 0.32'))
+  }
+ }
+}
+
 // Racers: wheels read one shared angle in every state clip, layers never touch the wheels, hidden parts
 // rest inside the bodywork, actions are property states and the drift layer restarts per drift.
 function racer(id,K,{client,controllers,clips,entity,model,geo}){
@@ -177,7 +208,10 @@ for(const {id,bones} of products){
  const walk=clips[client.animations.walk].bones
  const ritual=karts[id]?'show_off':controllers[client.animations.state].states.ritual.animations[0]
  const action=clips[client.animations[ritual]].bones
- if(karts[id])racer(id,karts[id],{client,controllers,clips,entity,model,geo})
+ if(karts[id]){
+  racer(id,karts[id],{client,controllers,clips,entity,model,geo})
+  checkExhaust(id,geo.bones,model,clips,client,zip,['idle','walk','reverse'],/^(flame$|jet_)/)
+ }
  if(id==='vesper_arbiter'){
   for(const [t,v] of Object.entries(action.balance.rotation))
    for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)

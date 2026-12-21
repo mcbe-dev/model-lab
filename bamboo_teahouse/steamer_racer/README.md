@@ -6,7 +6,7 @@ A low racer built around a stack of bamboo steamers. The buns in the top basket 
 
 [Standalone add-on](steamer_racer.mcaddon) · [Blockbench project](steamer_racer.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:steamer_racer ~ ~ ~`, then right-click it to ride. This kart rig has 43 bones and 94 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:steamer_racer ~ ~ ~`, then right-click it to ride. This kart rig has 37 bones and 88 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 

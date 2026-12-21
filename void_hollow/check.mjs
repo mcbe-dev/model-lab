@@ -140,8 +140,13 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  // Independent audit of all 13 exported alpha channels against the source art.
  const source=PNG.sync.read(Buffer.from(json(id+'/'+id+'.bbmodel').textures[0].source.split(',')[1],'base64'))
  assert.deepEqual(source.data,data)
+ // Audit texels the mesh samples, not the edge gutters used for filtering.
+ const sampled=new Set()
+ for(const b of bones)for(const {size:[w,h,d],uv:[u,v]} of b.cubes??[]){
+  for(let j=0;j<h+d;j++)for(let i=0;i<2*(w+d);i++)sampled.add(4*((v+j)*width+u+i))
+ }
  let irisPixels=0,accentPixels=0
- for(let k=0;k<data.length;k+=4){
+ for(const k of sampled){
   const painted=colors.has(source.data.readUInt32BE(k))&&!effects.has(k)
   const a=n=>exports[n].data[k+3]
   if(!painted){
@@ -189,7 +194,7 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  const open=bones.find(b=>b.name==='lid_0').cubes[0]
  const [ox,oy]=open.uv,[ow,oh]=open.size
  let livePixels=0
- for(let k=0;k<data.length;k+=4){
+ for(const k of sampled){
   const x=k/4%width,y=Math.floor(k/4/width)
   const eye=x>=ox&&x<ox+2*ow&&y>=oy&&y<oy+oh
   const active=eye&&colors.has(data.readUInt32BE(k))||images[5].data.readUInt32BE(k)!==data.readUInt32BE(k)
@@ -204,7 +209,7 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
  }
  assert(livePixels>0)
  let changed=0
- for(let k=0;k<data.length;k+=4){
+ for(const k of sampled){
   const color=data.readUInt32BE(k),off=images[5].data.readUInt32BE(k)
   if(color===off)continue
   assert(!protectedUV.has(k),id+' effect or iris at '+k)

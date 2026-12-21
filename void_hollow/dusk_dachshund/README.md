@@ -8,7 +8,7 @@ Dachshunds fit into the narrow terrace paths where no hound can turn around. The
 
 [Blockbench project](dusk_dachshund.bbmodel) · [Individual add-on](dusk_dachshund.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-55 cubes · 49 bones · 256×256 atlas · [32×32 gallery icon](dusk_dachshund.png)
+55 cubes · 49 bones · 208×304 atlas · [32×32 gallery icon](dusk_dachshund.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

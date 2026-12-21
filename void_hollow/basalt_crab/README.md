@@ -8,7 +8,7 @@ Crabs sort the pebbles in the dark pools under the ledges. The ones with the mos
 
 [Blockbench project](basalt_crab.bbmodel) · [Individual add-on](basalt_crab.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-64 cubes · 52 bones · 256×256 atlas · [32×32 gallery icon](basalt_crab.png)
+64 cubes · 52 bones · 208×296 atlas · [32×32 gallery icon](basalt_crab.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

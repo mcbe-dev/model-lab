@@ -8,7 +8,7 @@ Cycle riders carry messages between the terraces when the paths are too narrow f
 
 [Blockbench project](shard_cycle.bbmodel) · [Individual add-on](shard_cycle.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-58 cubes · 20 bones · 128×64 atlas · [32×32 gallery icon](shard_cycle.png)
+58 cubes · 20 bones · 128×60 atlas · [32×32 gallery icon](shard_cycle.png)
 
 ## Ride it
 

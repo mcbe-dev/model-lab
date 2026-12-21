@@ -44,7 +44,7 @@ for(const {id} of products){
  assert(texture.data.equals(PNG.sync.read(emissive(atlas)).data))
  assert.equal(atlas.width,geo.description.texture_width)
  assert.equal(atlas.height,geo.description.texture_height)
- const used=new Set(),names=new Set(),groups=new Map()
+ const used=new Map(),names=new Set(),groups=new Map()
  function visit(list){
   for(const g of list)if(typeof g==='object'){groups.set(g.name,g);visit(g.children)}
  }
@@ -64,7 +64,9 @@ for(const {id} of products){
    assert(u>=0&&v>=0&&u+2*(w+d)<=atlas.width&&v+h+d<=atlas.height)
    for(let y=v;y<v+h+d;y++)for(let x=u;x<u+2*(w+d);x++){
     const k=y*atlas.width+x
-    assert(!used.has(k));used.add(k)
+    const island=[u,v,w,h,d].join(',')
+    if(used.has(k))assert.equal(used.get(k),island)
+    used.set(k,island)
     if(y>=v+d||x>=u+d&&x<u+d+2*w)assert.equal(atlas.data[4*k+3],255)
    }
   }

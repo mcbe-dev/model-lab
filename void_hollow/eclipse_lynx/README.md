@@ -8,7 +8,7 @@ The lynx walks the top of the garden walls and never misses a step. Bats leave t
 
 [Blockbench project](eclipse_lynx.bbmodel) · [Individual add-on](eclipse_lynx.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-60 cubes · 51 bones · 256×256 atlas · [32×32 gallery icon](eclipse_lynx.png)
+60 cubes · 51 bones · 208×300 atlas · [32×32 gallery icon](eclipse_lynx.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

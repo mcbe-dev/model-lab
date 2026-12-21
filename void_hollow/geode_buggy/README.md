@@ -8,7 +8,7 @@ Buggies were built to haul geodes up from the lower terraces. Racing started whe
 
 [Blockbench project](geode_buggy.bbmodel) · [Individual add-on](geode_buggy.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-74 cubes · 22 bones · 128×128 atlas · [32×32 gallery icon](geode_buggy.png)
+74 cubes · 22 bones · 128×88 atlas · [32×32 gallery icon](geode_buggy.png)
 
 ## Ride it
 

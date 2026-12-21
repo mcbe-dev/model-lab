@@ -8,7 +8,7 @@ Moles loosen the soil under the planters so new shards can root. A pink nose in 
 
 [Blockbench project](void_mole.bbmodel) · [Individual add-on](void_mole.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-57 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](void_mole.png)
+57 cubes · 50 bones · 208×296 atlas · [32×32 gallery icon](void_mole.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

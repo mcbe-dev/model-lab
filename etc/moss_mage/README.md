@@ -91,7 +91,7 @@ The movement layer adds diagonal steps or a quicker trot to the current spell. T
 | Right | Top | Bottom |
 | ![Right](previews/moss_mage-right.png) | ![Top](previews/moss_mage-top.png) | ![Bottom](previews/moss_mage-bottom.png) |
 
-| [128 × 96 atlas](RP/textures/entity/moss_mage.png) | [16 × 16 pack icon](moss_mage.png) |
+| [128 × 72 atlas](RP/textures/entity/moss_mage.png) | [16 × 16 pack icon](moss_mage.png) |
 | --- | --- |
 | ![Enlarged texture](previews/moss_mage-texture.png) | ![Enlarged icon](previews/moss_mage-icon.png) |
 

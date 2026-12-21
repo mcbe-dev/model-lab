@@ -8,7 +8,7 @@ A pug once fell asleep inside the Eye Reliquary and woke up with a crystal bead 
 
 [Blockbench project](crater_pug.bbmodel) · [Individual add-on](crater_pug.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](crater_pug.png)
+54 cubes · 50 bones · 208×300 atlas · [32×32 gallery icon](crater_pug.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

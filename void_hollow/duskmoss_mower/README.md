@@ -8,7 +8,7 @@ The mowers keep the duskmoss short on the terraces so the buns can find dropped 
 
 [Blockbench project](duskmoss_mower.bbmodel) · [Individual add-on](duskmoss_mower.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-71 cubes · 47 bones · 256×256 atlas · [32×32 gallery icon](duskmoss_mower.png)
+71 cubes · 47 bones · 208×308 atlas · [32×32 gallery icon](duskmoss_mower.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

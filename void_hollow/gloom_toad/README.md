@@ -8,7 +8,7 @@ At dusk the toads sing from the planters. Each throat sac rings a different note
 
 [Blockbench project](gloom_toad.bbmodel) · [Individual add-on](gloom_toad.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-50 cubes · 47 bones · 256×256 atlas · [32×32 gallery icon](gloom_toad.png)
+50 cubes · 47 bones · 208×300 atlas · [32×32 gallery icon](gloom_toad.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

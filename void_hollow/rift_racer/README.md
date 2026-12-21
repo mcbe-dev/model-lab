@@ -8,7 +8,7 @@ The first racers were lamp boxes that learned to roll. Their eyes still watch th
 
 [Blockbench project](rift_racer.bbmodel) · [Individual add-on](rift_racer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-78 cubes · 24 bones · 128×128 atlas · [32×32 gallery icon](rift_racer.png)
+78 cubes · 24 bones · 112×108 atlas · [32×32 gallery icon](rift_racer.png)
 
 ## Ride it
 

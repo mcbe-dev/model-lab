@@ -84,7 +84,7 @@ function reduce(track,animator,channel){
 // Preserve the painted atlas slot and stable UUIDs. Only this reviewed shell is eligible.
 function trimMaw(bb,geo){
  const body=geo['minecraft:geometry'][0].bones.find(b=>b.name==='body')
- const index=body.cubes.findIndex(c=>String(c.uv)==='220,33')
+ const index=body.cubes.findIndex(c=>String(c.uv)==='220,33'&&String(c.origin)==='-6,11,-7'&&String(c.size)==='12,8,2')
  if(index<0)return
  const [shell,inner]=[0,index].map(i=>({...body.cubes[i],inflate:undefined}))
  assert.deepEqual(shell,{origin:[-7.5,11,-9.5],size:[15,12,21],inflate:undefined,uv:[0,0]})

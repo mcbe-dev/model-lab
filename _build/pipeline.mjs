@@ -30,7 +30,8 @@ async function optimize(kind,paths){
  if(!paths.length)return
  const manifest=path.resolve(cache,process.pid+'-'+kind+'.json')
  fs.writeFileSync(manifest,JSON.stringify(paths))
- try{await run('optimize-'+kind+'.mjs',kind==='models'?['--write']:[],{MODEL_FILES:manifest})}
+ const writer=['models','entity-atlases'].includes(kind)
+ try{await run('optimize-'+kind+'.mjs',writer?['--write']:[],{MODEL_FILES:manifest})}
  finally{fs.unlinkSync(manifest)}
 }
 for(const owner of targets){
@@ -51,7 +52,9 @@ if(!tasks.length){console.log('Up to date, 0 render jobs');process.exit(0)}
 if(!baseline){
  await parallel(tasks.filter(t=>t.compile).map(t=>()=>run(t.build)))
  const rebuilt=tasks.filter(t=>t.compile||t.dirty.length)
- await optimize('models',files().filter(f=>rebuilt.some(t=>own(f,t.owner))&&/\.(bbmodel|mcaddon|geo.json|animation.json)$/.test(f)))
+ const rebuiltFiles=files().filter(f=>rebuilt.some(t=>own(f,t.owner)))
+ await optimize('models',rebuiltFiles.filter(f=>/\.(bbmodel|mcaddon|geo.json|animation.json)$/.test(f)))
+ await optimize('entity-atlases',rebuiltFiles)
 }
 const current=files()
 const jobs=[]

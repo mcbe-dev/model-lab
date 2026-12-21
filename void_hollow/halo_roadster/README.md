@@ -8,7 +8,7 @@ Roadsters copy the halo beacons that float over the shrine paths. Drivers say th
 
 [Blockbench project](halo_roadster.bbmodel) · [Individual add-on](halo_roadster.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-80 cubes · 22 bones · 128×128 atlas · [32×32 gallery icon](halo_roadster.png)
+80 cubes · 22 bones · 128×108 atlas · [32×32 gallery icon](halo_roadster.png)
 
 ## Ride it
 

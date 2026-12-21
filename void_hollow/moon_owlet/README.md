@@ -8,7 +8,7 @@ From the highest basalt column, the owlet listens for the note missing from the 
 
 [Blockbench project](moon_owlet.bbmodel) · [Individual add-on](moon_owlet.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](moon_owlet.png)
+54 cubes · 46 bones · 208×312 atlas · [32×32 gallery icon](moon_owlet.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

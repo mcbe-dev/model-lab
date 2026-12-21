@@ -8,7 +8,7 @@ A unicycle carries a lit lamp along the narrowest garden wall. It keeps its bala
 
 [Blockbench project](lamp_unicycle.bbmodel) · [Individual add-on](lamp_unicycle.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-68 cubes · 42 bones · 256×256 atlas · [32×32 gallery icon](lamp_unicycle.png)
+68 cubes · 42 bones · 208×308 atlas · [32×32 gallery icon](lamp_unicycle.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

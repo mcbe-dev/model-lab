@@ -61,6 +61,23 @@ The [Blockbench style guide](https://blockbench.net/wiki/guides/minecraft-style-
 
 For Vibrant Visuals or RTX, verify support in the target rendering mode. Place a matching `.texture_set.json` beside the color PNG and specify `color` and the optional maps. Choose either `normal` or `heightmap`. MER stores metalness in red, emission in green and roughness in blue. MERS adds subsurface scattering in alpha for Vibrant Visuals. Use one of MER or MERS at a time. Preserve readability in the default mode and compare emission and gloss across modes. Tide Lantern uses no additional maps.
 
+## Reuse entity texture islands
+
+Use one Box UV region for identical part dimensions and paint: wheels, horns,
+paws, links, and other repeated fittings. Keep distinctive faces, labels, and
+asymmetric details separate. If two repeated parts need independent edits later,
+give the new art its own region before repainting.
+
+Run `node optimize-entity-atlases.mjs` to preview the changes, or add
+`--write` to update the canonical model, embedded editor texture, atlas preview,
+and individual and collection add-ons together. Append a collection or product
+path to limit the pass. The shared build runs this step on rebuilt collections.
+The pass shares only byte-identical RGBA box islands of the same dimensions
+across every skin, glow or fade variant; it never resamples model texels. It
+keeps orientation and adds an edge gutter when repacking. Block/item/particle
+textures, mixed UV and mesh layouts, and unsupported client layouts are not
+repacked by this pass. Test the game separately, especially distant rendering.
+
 ## Lossless PNG compression
 
 After rebuilding assets, run `npm ci` to install the PNG and ZIP libraries. Put oxipng on PATH (tested with 9.1.2) and run `node optimize-png.mjs` from the repository root. Stage new assets first so Git lists them. The script checks decoded RGBA pixels before replacing smaller PNGs, including textures embedded in Blockbench projects and Bedrock add-ons. It skips GIFs. Verify the results with `node check-textures.mjs` and the affected pack tests.

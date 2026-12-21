@@ -8,7 +8,7 @@ A corgi sleeps on the warmest crystal bed it can find. Over many nights a few sh
 
 [Blockbench project](geode_corgi.bbmodel) · [Individual add-on](geode_corgi.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-57 cubes · 51 bones · 256×256 atlas · [32×32 gallery icon](geode_corgi.png)
+57 cubes · 51 bones · 208×300 atlas · [32×32 gallery icon](geode_corgi.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

@@ -8,7 +8,7 @@ Dragonflies hatch in the pools where crystal dust settles. Their wings ring fain
 
 [Blockbench project](crystal_dragonfly.bbmodel) · [Individual add-on](crystal_dragonfly.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-51 cubes · 49 bones · 256×256 atlas · [32×32 gallery icon](crystal_dragonfly.png)
+51 cubes · 49 bones · 208×292 atlas · [32×32 gallery icon](crystal_dragonfly.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

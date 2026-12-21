@@ -132,7 +132,7 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 
 ## Texture and icon
 
-| [256×256 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
+| [208×308 atlas](RP/textures/entity/void_watcher.png) | [16×16 project icon](void_watcher.png) |
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 

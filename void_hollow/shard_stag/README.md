@@ -8,7 +8,7 @@ A stag sheds its crystal antlers once a year. The Sentinels set the fallen tines
 
 [Blockbench project](shard_stag.bbmodel) · [Individual add-on](shard_stag.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-68 cubes · 51 bones · 256×256 atlas · [32×32 gallery icon](shard_stag.png)
+68 cubes · 51 bones · 208×300 atlas · [32×32 gallery icon](shard_stag.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

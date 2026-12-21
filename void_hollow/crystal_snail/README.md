@@ -8,7 +8,7 @@ Each crystal on the snail’s whorl marks a night it spent beside a Rift Cluster
 
 [Blockbench project](crystal_snail.bbmodel) · [Individual add-on](crystal_snail.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-52 cubes · 47 bones · 256×256 atlas · [32×32 gallery icon](crystal_snail.png)
+52 cubes · 47 bones · 208×304 atlas · [32×32 gallery icon](crystal_snail.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

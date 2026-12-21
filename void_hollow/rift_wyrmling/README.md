@@ -8,7 +8,7 @@ Before the star fell, the wyrmlings kept the ledges warm with short bursts of vi
 
 [Blockbench project](rift_wyrmling.bbmodel) · [Individual add-on](rift_wyrmling.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-168 cubes · 67 bones · 512×512 atlas · [32×32 gallery icon](rift_wyrmling.png)
+168 cubes · 67 bones · 448×344 atlas · [32×32 gallery icon](rift_wyrmling.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

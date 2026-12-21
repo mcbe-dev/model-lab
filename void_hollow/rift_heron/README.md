@@ -8,7 +8,7 @@ Herons stand in the dark pools for hours, waiting for a falling crystal to rippl
 
 [Blockbench project](rift_heron.bbmodel) · [Individual add-on](rift_heron.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-52 cubes · 47 bones · 256×256 atlas · [32×32 gallery icon](rift_heron.png)
+52 cubes · 47 bones · 208×300 atlas · [32×32 gallery icon](rift_heron.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 

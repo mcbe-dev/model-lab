@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {renderReel} from '../../_motion/reel.mjs'
-import {gallery,collectionTable} from '../../_motion/catalog.mjs'
+import {gallery} from '../../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 const id='mechanical_press', stem='previews/'+id+'-'
 const read=f=>JSON.parse(fs.readFileSync(f))
@@ -82,7 +82,7 @@ if(!process.argv.includes('--reels-only')){
  for(const [view,y,p] of [['3d',26,16],['front',0,0],['back',180,0],['left',-90,0],['right',90,0],['top',0,90],['bottom',0,-90]])
   save(stem+view,draw(sample('',0),y,p,600))
  fs.mkdirSync('../previews',{recursive:true})
- save('../previews/create_workshop',draw(sample('',.2),18,14,520,true))
+ save('../previews/skygear_workshop',draw(sample('',.2),18,14,520,true))
  const gif=gifenc.GIFEncoder()
  for(let i=0;i<32;i++){
   const im=draw(sample('',i/20)),palette=gifenc.quantize(im.data,256)
@@ -90,7 +90,6 @@ if(!process.argv.includes('--reels-only')){
  }
  gif.finish()
  fs.writeFileSync(stem+'press.gif',gif.bytes())
- fs.writeFileSync('../README.md','# Create Workshop\n\n![Press workshop](previews/create_workshop.png)\n\n'+collectionTable([{id,title:'Mechanical Press'}])+'\n\n[Gear specification and texture guide](GUIDE.md)\n\nAn independent Bedrock study of mechanical processing with original artwork. [Download the press](mechanical_press/mechanical_press.mcaddon).\n')
 }
 
 const docs=fs.readFileSync('README.md','utf8').replace(/<!-- clips:start -->[\s\S]*?<!-- clips:end -->/,()=>gallery(id))

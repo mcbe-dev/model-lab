@@ -1,10 +1,10 @@
-# Create Workshop design guide
+# SkyGear Workshop design guide
 
 [Workshop](README.md) · [Press reference](mechanical_press/) · [Materials](materials.py) · [Gear math](gears.mjs)
 
 ## Material language
 
-Build each machine as a timber structure with iron joints. Let a single working feature carry the warmest color. Inspect the machine at one and two blocks high against planks and masonry in the [workshop scene](previews/create_workshop.png). The scene is a custom offline render.
+Build each machine as a timber structure with iron joints. Let a single working feature carry the warmest color. Inspect the machine at one and two blocks high against planks and masonry in the [workshop scene](previews/skygear_workshop.png). The scene is a custom offline render.
 
 | Material | Shadow | Body | Light | Use |
 | --- | --- | --- | --- | --- |
@@ -61,8 +61,8 @@ Only parallel, coplanar external contacts are covered. The diagonal distance is 
 Run from the repository root after installing the press and GitHub Octocat dependencies.
 
 ~~~sh
-node create_workshop/check-gears.mjs
-python create_workshop/mechanical_press/check.py
+node skygear_workshop/check-gears.mjs
+python skygear_workshop/mechanical_press/check.py
 node check-textures.mjs
 node _motion/reels.mjs --check mechanical_press
 node check-docs.mjs

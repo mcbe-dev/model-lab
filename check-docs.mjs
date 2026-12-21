@@ -6,7 +6,7 @@ import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 
 process.chdir(import.meta.dirname)
-const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {encoding:'utf8'}).split('\0').filter(Boolean)
+const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {encoding:'utf8', maxBuffer:16 * 1024 * 1024}).split('\0').filter(Boolean)
 const tracked = new Set(files)
 let clips = 0, docs = 0, examples = 0, images = 0, links = 0
 for (const file of files.filter(f => f.endsWith('.md'))) {

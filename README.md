@@ -1,14 +1,26 @@
 # Minecraft Bedrock modeling and textures
 
-Browse eleven themed add-ons and 36 [individual projects](etc/). Open a collection for its models, animation reels and summon commands.
+Browse eleven themed collections and three [individual projects](etc/). Open a collection for its models, animation reels and setup instructions.
 
-### [Create Workshop](create_workshop/)
+## [SkyGear Workshop](skygear_workshop/)
 
-![Create Workshop](create_workshop/previews/create_workshop.png)
+![SkyGear Workshop](skygear_workshop/previews/skygear_workshop.png)
 
-[Mechanical Press](create_workshop/mechanical_press/) · [Download](create_workshop/mechanical_press/mechanical_press.mcaddon) · Feed iron ingots into a geared press to make sheets.
+[Mechanical Press](skygear_workshop/mechanical_press/) · [Download the standalone press](skygear_workshop/mechanical_press/mechanical_press.mcaddon)
 
-### Themed collections
+The following projects use the SkyGear server and its resource pack.
+
+**Research and automation** · [Sieve](skygear_workshop/skygear_sieve/) · [Essence Extractor](skygear_workshop/skygear_essence_extractor/) · [Research Table](skygear_workshop/skygear_research_table/) · [Item Vacuum](skygear_workshop/skygear_item_vacuum/) · [Auto Miner](skygear_workshop/skygear_auto_miner/) · [Harvester](skygear_workshop/skygear_harvester/) · [Crusher](skygear_workshop/skygear_crusher/) · [Ore Washer](skygear_workshop/skygear_ore_washer/) · [Auto Crafter](skygear_workshop/skygear_auto_crafter/) · [Tree Feller](skygear_workshop/skygear_tree_feller/)
+
+**Power and storage** · [Combustion Generator](skygear_workshop/skygear_generator/) · [Lava Generator](skygear_workshop/skygear_lava_generator/) · [Hydro Generator](skygear_workshop/skygear_hydro_generator/) · [Solar Generator](skygear_workshop/skygear_solar_generator/) · [Energy Cell](skygear_workshop/skygear_energy_cell/)
+
+**Crafting, combat and fluids** · [Equipment Workbench](skygear_workshop/skygear_tinker_table/) · [Relic Table](skygear_workshop/skygear_relic_table/) · [Mob Simulator](skygear_workshop/skygear_mob_simulator/) · [Essence Collector](skygear_workshop/skygear_essence_collector/) · [Fluid Tank](skygear_workshop/skygear_fluid_tank/)
+
+**Relics** · [Spinning Blade](skygear_workshop/skygear_relic_spin_blade/) · [Repeating Crossbow](skygear_workshop/skygear_relic_crossbow/) · [Flame Ring](skygear_workshop/skygear_relic_flame_ring/) · [Lightning Staff](skygear_workshop/skygear_relic_lightning_staff/) · [Frost Boomerang](skygear_workshop/skygear_relic_frost_boomerang/) · [Life Charm](skygear_workshop/skygear_relic_life_charm/) · [Wind Boots](skygear_workshop/skygear_relic_wind_boots/) · [Magnet Ring](skygear_workshop/skygear_relic_magnet_ring/) · [Hourglass Charm](skygear_workshop/skygear_relic_hourglass_charm/) · [Magnifier](skygear_workshop/skygear_relic_magnifier/) · [Regeneration Necklace](skygear_workshop/skygear_relic_regen_necklace/)
+
+**Fairy tools** · [Fairy Board](skygear_workshop/skygear_fairy_board/) · [Dimension Stone](skygear_workshop/skygear_dimension_stone/)
+
+## Other themed collections
 
 | [Brinebound](brinebound/) · [Download](brinebound/brinebound.mcaddon) | [Meridian Vault](meridian_vault/) · [Download](meridian_vault/meridian_vault.mcaddon) |
 |:---:|:---:|
@@ -65,138 +77,6 @@ Browse eleven themed add-ons and 36 [individual projects](etc/). Open a collecti
 | [GitHub Octocat](etc/github_octocat/) | [Moss Mage](etc/moss_mage/) | [Tide Lantern](etc/tide_lantern/) |
 |:---:|:---:|:---:|
 | ![GitHub Octocat](etc/github_octocat/previews/github_octocat-3d.png) | ![Moss Mage](etc/moss_mage/previews/moss_mage-3d.png) | ![Tide Lantern](etc/tide_lantern/previews/tide-3d.png) |
-
-### [SkyGear Sieve](etc/skygear_sieve/)
-
-![SkyGear Sieve](etc/skygear_sieve/previews/skygear_sieve-3d.png)
-
-### [SkyGear Essence Extractor](etc/skygear_essence_extractor/)
-
-![SkyGear Essence Extractor](etc/skygear_essence_extractor/previews/skygear_essence_extractor-3d.png)
-
-### [SkyGear Research Table](etc/skygear_research_table/)
-
-![SkyGear Research Table](etc/skygear_research_table/previews/skygear_research_table-3d.png)
-
-### [SkyGear Item Vacuum](etc/skygear_item_vacuum/)
-
-![Item Vacuum](etc/skygear_item_vacuum/previews/skygear_item_vacuum-3d.png)
-
-### [SkyGear Auto Miner](etc/skygear_auto_miner/)
-
-![Auto Miner](etc/skygear_auto_miner/previews/skygear_auto_miner-3d.png)
-
-### [SkyGear Harvester](etc/skygear_harvester/)
-
-![Harvester](etc/skygear_harvester/previews/skygear_harvester-3d.png)
-
-### [SkyGear Crusher](etc/skygear_crusher/)
-
-![Crusher](etc/skygear_crusher/previews/skygear_crusher-3d.png)
-
-### [SkyGear Ore Washer](etc/skygear_ore_washer/)
-
-![Ore Washer](etc/skygear_ore_washer/previews/skygear_ore_washer-3d.png)
-
-### [SkyGear Auto Crafter](etc/skygear_auto_crafter/)
-
-![Auto Crafter](etc/skygear_auto_crafter/previews/skygear_auto_crafter-3d.png)
-
-### [SkyGear Tree Feller](etc/skygear_tree_feller/)
-
-![Tree Feller](etc/skygear_tree_feller/previews/skygear_tree_feller-3d.png)
-
-### [SkyGear Combustion Generator](etc/skygear_generator/)
-
-![Combustion Generator](etc/skygear_generator/previews/skygear_generator-3d.png)
-
-### [SkyGear Lava Generator](etc/skygear_lava_generator/)
-
-![Lava Generator](etc/skygear_lava_generator/previews/skygear_lava_generator-3d.png)
-
-### [SkyGear Hydro Generator](etc/skygear_hydro_generator/)
-
-![Hydro Generator](etc/skygear_hydro_generator/previews/skygear_hydro_generator-3d.png)
-
-### [SkyGear Solar Generator](etc/skygear_solar_generator/)
-
-![Solar Generator](etc/skygear_solar_generator/previews/skygear_solar_generator-3d.png)
-
-### [SkyGear Energy Cell](etc/skygear_energy_cell/)
-
-![Energy Cell](etc/skygear_energy_cell/previews/skygear_energy_cell-3d.png)
-
-### [SkyGear Equipment Workbench](etc/skygear_tinker_table/)
-
-![Equipment Workbench](etc/skygear_tinker_table/previews/skygear_tinker_table-3d.png)
-
-### [SkyGear Relic Table](etc/skygear_relic_table/)
-
-![Relic Table](etc/skygear_relic_table/previews/skygear_relic_table-3d.png)
-
-### [SkyGear Mob Simulator](etc/skygear_mob_simulator/)
-
-![Mob Simulator](etc/skygear_mob_simulator/previews/skygear_mob_simulator-3d.png)
-
-### [SkyGear Essence Collector](etc/skygear_essence_collector/)
-
-![Essence Collector](etc/skygear_essence_collector/previews/skygear_essence_collector-3d.png)
-
-### [SkyGear Fluid Tank](etc/skygear_fluid_tank/)
-
-![Fluid Tank](etc/skygear_fluid_tank/previews/skygear_fluid_tank-3d.png)
-
-### [SkyGear Spinning Blade](etc/skygear_relic_spin_blade/)
-
-![Spinning Blade](etc/skygear_relic_spin_blade/previews/skygear_relic_spin_blade-3d.png)
-
-### [SkyGear Repeating Crossbow](etc/skygear_relic_crossbow/)
-
-![Repeating Crossbow](etc/skygear_relic_crossbow/previews/skygear_relic_crossbow-3d.png)
-
-### [SkyGear Flame Ring](etc/skygear_relic_flame_ring/)
-
-![Flame Ring](etc/skygear_relic_flame_ring/previews/skygear_relic_flame_ring-3d.png)
-
-### [SkyGear Lightning Staff](etc/skygear_relic_lightning_staff/)
-
-![Lightning Staff](etc/skygear_relic_lightning_staff/previews/skygear_relic_lightning_staff-3d.png)
-
-### [SkyGear Frost Boomerang](etc/skygear_relic_frost_boomerang/)
-
-![Frost Boomerang](etc/skygear_relic_frost_boomerang/previews/skygear_relic_frost_boomerang-3d.png)
-
-### [SkyGear Life Charm](etc/skygear_relic_life_charm/)
-
-![Life Charm](etc/skygear_relic_life_charm/previews/skygear_relic_life_charm-3d.png)
-
-### [SkyGear Wind Boots](etc/skygear_relic_wind_boots/)
-
-![Wind Boots](etc/skygear_relic_wind_boots/previews/skygear_relic_wind_boots-3d.png)
-
-### [SkyGear Magnet Ring](etc/skygear_relic_magnet_ring/)
-
-![Magnet Ring](etc/skygear_relic_magnet_ring/previews/skygear_relic_magnet_ring-3d.png)
-
-### [SkyGear Hourglass Charm](etc/skygear_relic_hourglass_charm/)
-
-![Hourglass Charm](etc/skygear_relic_hourglass_charm/previews/skygear_relic_hourglass_charm-3d.png)
-
-### [SkyGear Magnifier](etc/skygear_relic_magnifier/)
-
-![Magnifier](etc/skygear_relic_magnifier/previews/skygear_relic_magnifier-3d.png)
-
-### [SkyGear Regeneration Necklace](etc/skygear_relic_regen_necklace/)
-
-![Regeneration Necklace](etc/skygear_relic_regen_necklace/previews/skygear_relic_regen_necklace-3d.png)
-
-### [SkyGear Fairy Board](etc/skygear_fairy_board/)
-
-![Fairy Board](etc/skygear_fairy_board/previews/skygear_fairy_board-3d.png)
-
-### [SkyGear Dimension Stone](etc/skygear_dimension_stone/)
-
-![Dimension Stone](etc/skygear_dimension_stone/previews/skygear_dimension_stone-3d.png)
 
 ## Working with the models
 

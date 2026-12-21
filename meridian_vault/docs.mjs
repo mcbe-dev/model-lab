@@ -22,7 +22,7 @@ Ride it like a horse and steer with the movement keys. The seat is ${k.bike?'the
 | --- | --- | --- |
 ${kartActions.map(a=>'| '+a.replaceAll('_',' ')+' | `modelling:'+a+'` | '+actionIndex(a)+' |').join('\n')}
 
-The booster and nitro canisters stow behind the bodywork until needed. Their exhaust uses teal and starlight-blue pixel particles with solid cores that fade near the end of each trail. The chassis stays still at rest and at steady speed. The item orb, tire smoke and drift sparks remain hidden until used. Steering, drift and drive previews show each layer on top of the forward drive. Booster, drift and item clips use a rear three-quarter view.
+The booster and nitro canisters stow behind the bodywork until needed. Their exhaust uses teal and starlight-blue pixel particles with solid cores that fade near the end of each trail. The chassis stays still at rest and at steady speed. The item orb remains a moving part; tire dust, smoke and drift sparks use the built-in Bedrock particles. Offline tire previews use the vanilla atlas when cached and approximate particle motion. Steering, drift and drive previews show each layer on top of the forward drive. Booster, drift and item clips use a rear three-quarter view.
 
 `
 }
@@ -76,7 +76,7 @@ Ride a racer like a horse and steer it with the movement keys. The racers never 
 | --- | --- | --- |
 | Drive states | idle, walk (forward), reverse | One state machine picks them from the signed ground speed. Every state clip reads the same wheel angle, so the wheels keep turning across every change of state. |
 | Layers | steer_left, steer_right, squat, dive | Weighted overlays on top of the drive state. Steering follows the turn rate, squat follows acceleration and dive follows braking. Each weight eases in and out. |
-| Drift layer | drift_left, drift_right | Its own controller. The clip restarts with every drift, so the sparks always build from teal to copper. Entering and leaving blends over 0.3 s. |
+| Drift layer | drift_left, drift_right | Its own controller. The clip restarts with every drift, so the effect builds from tire dust to electric sparks to crit debris. Entering and leaving blends over 0.3 s. |
 | Actions | ${kartActions.join(', ')} | One-shot states. The show-off also plays by itself every twelve seconds while parked. |
 | Reactions | hit, death | The house hit reaction and the death that ends on the floor. |
 

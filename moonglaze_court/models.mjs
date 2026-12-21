@@ -1435,10 +1435,6 @@ function wheel(box, x, y, z) {
  box('glaze', 0, 11, -7.5, 4, 3, 3)
  box('glaze', 0, 13, -9.5, 3, 3, 3, {pitch: 35})
  box('ivory', 0, 15, -11, 2, 2, 2)
- for (let i = 0; i < 3; i++) {
-  bone('steam_' + i, .25, 16.25, -11.25, 'spout')
-  box('mist', .25, 16.25, -11.25, 3 - i, 3 - i, 3 - i)
- }
  for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 7]]) {
   bone('wheel_' + name + '_' + side(s), s * 7.5, 4.5, z)
   wheel(box, s * 7.5, 4.5, z)

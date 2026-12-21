@@ -10,7 +10,7 @@
         "visible_bounds_height": 4,
         "visible_bounds_offset": [
           0,
-          1.32,
+          1.29,
           0
         ]
       },
@@ -42,7 +42,39 @@
             0
           ],
           "cubes": [],
-          "parent": "heart"
+          "parent": "heart",
+          "locators": {
+            "stock_smoke_right": [
+              -10,
+              1.7,
+              10.15
+            ],
+            "stock_skid_right": [
+              -10,
+              1.7,
+              10.15
+            ],
+            "stock_spark_right": [
+              -10,
+              1.7,
+              10.15
+            ],
+            "stock_smoke_left": [
+              10,
+              1.7,
+              10.15
+            ],
+            "stock_skid_left": [
+              10,
+              1.7,
+              10.15
+            ],
+            "stock_spark_left": [
+              10,
+              1.7,
+              10.15
+            ]
+          }
         },
         {
           "name": "body",
@@ -410,7 +442,14 @@
               ]
             }
           ],
-          "parent": "lean"
+          "parent": "lean",
+          "locators": {
+            "stock_puff": [
+              0,
+              18.5,
+              10
+            ]
+          }
         },
         {
           "name": "steering",
@@ -754,87 +793,6 @@
             }
           ],
           "parent": "nitro"
-        },
-        {
-          "name": "puff_0",
-          "pivot": [
-            0,
-            18.5,
-            10
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -1.5,
-                17,
-                8.5
-              ],
-              "size": [
-                3,
-                3,
-                3
-              ],
-              "uv": [
-                40,
-                52
-              ]
-            }
-          ],
-          "parent": "body"
-        },
-        {
-          "name": "puff_1",
-          "pivot": [
-            0,
-            18.5,
-            10
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -1,
-                17.5,
-                9
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "body"
-        },
-        {
-          "name": "puff_2",
-          "pivot": [
-            0,
-            18.5,
-            10
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -0.5,
-                18,
-                9.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                56,
-                66
-              ]
-            }
-          ],
-          "parent": "body"
         },
         {
           "name": "flag_pole",
@@ -1354,588 +1312,6 @@
               "uv": [
                 120,
                 50
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_right_0",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_right_1",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_right_2",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_right_0",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_right_1",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_right_2",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark1_right",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -10.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                80,
-                65
-              ]
-            },
-            {
-              "origin": [
-                -11,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                0,
-                67
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark2_right",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -10.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                86,
-                65
-              ]
-            },
-            {
-              "origin": [
-                -11,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                6,
-                67
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark3_right",
-          "pivot": [
-            -10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -10.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                92,
-                65
-              ]
-            },
-            {
-              "origin": [
-                -11,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                12,
-                67
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_left_0",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_left_1",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "smoke_left_2",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_left_0",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_left_1",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "skid_left_2",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9,
-                3,
-                8
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                28,
-                63
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark1_left",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                80,
-                65
-              ]
-            },
-            {
-              "origin": [
-                9,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                0,
-                67
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark2_left",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                86,
-                65
-              ]
-            },
-            {
-              "origin": [
-                9,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                6,
-                67
-              ]
-            }
-          ],
-          "parent": "lean"
-        },
-        {
-          "name": "spark3_left",
-          "pivot": [
-            10,
-            4,
-            9
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                7.5
-              ],
-              "size": [
-                1,
-                1,
-                2
-              ],
-              "uv": [
-                92,
-                65
-              ]
-            },
-            {
-              "origin": [
-                9,
-                3,
-                9
-              ],
-              "size": [
-                2,
-                1,
-                1
-              ],
-              "uv": [
-                12,
-                67
               ]
             }
           ],

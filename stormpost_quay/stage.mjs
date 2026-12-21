@@ -95,14 +95,15 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, flat =
    const dx = tip[0] - at[0], dy = tip[1] - at[1], len = Math.hypot(dx, dy)
    return {...s, at, axis: len < .001 ? [1, 0] : [dx / len, dy / len]}
   }).sort((a, b) => a.at[2] - b.at[2])
-  for (const {at: [sx, sy, z], axis: [vx, vy], radius, stretch, spark, alpha, rgb} of screen) {
+  for (const {at: [sx, sy, z], axis: [vx, vy], radius, stretch, spark, alpha, rgb, mask} of screen) {
    const r = Math.max(1.2, radius * scale), extent = r * stretch
    for (let y = Math.max(0, Math.floor(sy - extent)); y < Math.min(H, Math.ceil(sy + extent)); y++)
     for (let x = Math.max(0, Math.floor(sx - extent)); x < Math.min(W, Math.ceil(sx + extent)); x++) {
      const i = y * W + x
      if (z < depth[i]) continue
      const dx = x + .5 - sx, dy = y + .5 - sy
-     const blend = alpha * thrustAlpha(.5 + (dx * vx + dy * vy) / (2 * extent), .5 + (-dx * vy + dy * vx) / (2 * r), spark)
+     const u = .5 + (dx * vx + dy * vy) / (2 * extent), v = .5 + (-dx * vy + dy * vx) / (2 * r)
+     const blend = alpha * (mask ? mask(u,v) : thrustAlpha(u,v,spark))
      for (let c = 0; c < 3; c++) color[4 * i + c] = color[4 * i + c] * (1 - blend) + rgb[c] * blend
     }
   }

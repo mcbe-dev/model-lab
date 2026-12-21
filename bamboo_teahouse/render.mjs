@@ -95,7 +95,7 @@ function holdShots(p, item) {
 function motionFrame(p, sample) {
  const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 33}, (_, i) =>
   vertices(p.bones, sample(key, clip.animation_length * i / 32)))).flat()
- if (p.motionYaw !== undefined) points.push(...exhaustPoints(p, sample))
+ points.push(...exhaustPoints(p, sample))
  // Karts are filmed from behind the left rear wheel so the booster, flames, smoke and sparks stay in view.
  const yaw = p.motionYaw ?? p.yaw
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}

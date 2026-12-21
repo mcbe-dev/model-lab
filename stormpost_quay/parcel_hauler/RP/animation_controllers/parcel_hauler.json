@@ -547,6 +547,218 @@
           ]
         }
       }
+    },
+    "controller.animation.modelling.parcel_hauler.tire_fx": {
+      "initial_state": "none",
+      "states": {
+        "none": {
+          "transitions": [
+            {
+              "tire_dust_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 1"
+            },
+            {
+              "tire_spark_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 2"
+            },
+            {
+              "tire_debris_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 3"
+            }
+          ]
+        },
+        "tire_dust_a": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_dust",
+              "locator": "tire_right",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_dust",
+              "locator": "tire_left",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_spark_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 2"
+            },
+            {
+              "tire_debris_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 3"
+            },
+            {
+              "tire_dust_b": "q.life_time - v.tire_fx_at >= 0.42"
+            }
+          ]
+        },
+        "tire_dust_b": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_dust",
+              "locator": "tire_right",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_dust",
+              "locator": "tire_left",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_spark_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 2"
+            },
+            {
+              "tire_debris_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 3"
+            },
+            {
+              "tire_dust_a": "q.life_time - v.tire_fx_at >= 0.42"
+            }
+          ]
+        },
+        "tire_spark_a": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_spark",
+              "locator": "tire_right",
+              "pre_effect_script": "v.direction.x = -0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_spark",
+              "locator": "tire_left",
+              "pre_effect_script": "v.direction.x = 0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_dust_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 1"
+            },
+            {
+              "tire_debris_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 3"
+            },
+            {
+              "tire_spark_b": "q.life_time - v.tire_fx_at >= 0.28"
+            }
+          ]
+        },
+        "tire_spark_b": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_spark",
+              "locator": "tire_right",
+              "pre_effect_script": "v.direction.x = -0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_spark",
+              "locator": "tire_left",
+              "pre_effect_script": "v.direction.x = 0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_dust_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 1"
+            },
+            {
+              "tire_debris_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 3"
+            },
+            {
+              "tire_spark_a": "q.life_time - v.tire_fx_at >= 0.28"
+            }
+          ]
+        },
+        "tire_debris_a": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_debris",
+              "locator": "tire_right",
+              "pre_effect_script": "v.direction.x = -0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_debris",
+              "locator": "tire_left",
+              "pre_effect_script": "v.direction.x = 0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_dust_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 1"
+            },
+            {
+              "tire_spark_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 2"
+            },
+            {
+              "tire_debris_b": "q.life_time - v.tire_fx_at >= 0.27"
+            }
+          ]
+        },
+        "tire_debris_b": {
+          "on_entry": [
+            "v.tire_fx_at = q.life_time;"
+          ],
+          "particle_effects": [
+            {
+              "effect": "tire_debris",
+              "locator": "tire_right",
+              "pre_effect_script": "v.direction.x = -0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            },
+            {
+              "effect": "tire_debris",
+              "locator": "tire_left",
+              "pre_effect_script": "v.direction.x = 0.55; v.direction.y = 0.35; v.direction.z = 1.0;",
+              "bind_to_actor": false
+            }
+          ],
+          "transitions": [
+            {
+              "none": "!(q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08) || math.abs(q.property('modelling:drift')) == 0"
+            },
+            {
+              "tire_dust_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 1"
+            },
+            {
+              "tire_spark_a": "q.is_alive && !q.property('modelling:dying') && q.ground_speed > 0.08 && math.abs(q.property('modelling:drift')) == 2"
+            },
+            {
+              "tire_debris_a": "q.life_time - v.tire_fx_at >= 0.27"
+            }
+          ]
+        }
+      }
     }
   }
 }

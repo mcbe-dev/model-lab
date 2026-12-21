@@ -552,6 +552,9 @@
       "initial_state": "grip",
       "states": {
         "grip": {
+          "on_entry": [
+            "v.drift_active = 0.0;"
+          ],
           "blend_transition": 0.3,
           "blend_via_shortest_path": true,
           "transitions": [
@@ -564,6 +567,9 @@
           ]
         },
         "drift_left": {
+          "on_entry": [
+            "v.drift_active = 1.0;"
+          ],
           "animations": [
             "drift_left"
           ],
@@ -576,6 +582,9 @@
           ]
         },
         "drift_right": {
+          "on_entry": [
+            "v.drift_active = 1.0;"
+          ],
           "animations": [
             "drift_right"
           ],

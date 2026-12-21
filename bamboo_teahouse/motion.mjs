@@ -737,7 +737,7 @@ function leafy(p, u, sway = 1) {
 }
 const frog = {
  clips: [
-  {key: 'idle', length: 3.6, loop: true}, {key: 'walk', length: 1, loop: true, settle: ['heart']},
+  {key: 'idle', length: 3.6, loop: true}, {key: 'hop', length: 1.2, loop: true, travel: true},
   {key: 'catch', length: 2.4, gesture: true}, hit(), death(2.2)
  ],
  idle(p, u, t) {
@@ -747,14 +747,21 @@ const frog = {
   p.turn('head', 2 * wave(u, .1), 5 * wave(u, .25))
   p.blink(t, 1.2, 2.8, 3.05)
  },
- walk(p, u) {
-  leafy(p, u, 1.6)
-  p.turn('heart', 0, 3 * wave(u), 2 * wave(u, .25))
-  p.turn('head', 2 * wave(u, .1, 2), -3 * wave(u))
+ hop(p, u) {
+  const coil = hold(u, 0, .16, .21, .28), air = unit((u - .25) / .51), height = arc(air)
+  const land = hold(u, .72, .78, .85, .98)
+  leafy(p, u, 1.1)
+  p.squat(four, 1.1 * coil + .62 * land)
+  p.turn('heart', -5 * coil - 10 * height * (1 - air) + 10 * height * air + 3 * land)
+  p.turn('head', 5 * coil + 7 * height * (1 - 2 * air))
   for (const leg of four) {
-   p.turn(leg, 16 * wave(u, diagonal(leg)) + (leg.includes('front') ? 4 : 0))
-   p.move(leg, 0, 1.2 * lift(u, diagonal(leg)))
+   const rear = leg.includes('rear')
+   p.turn(leg, (rear ? -28 : 18) * height + (rear ? 20 : -9) * coil)
+   p.move(leg, 0, rear ? .9 * height * air : .6 * height, rear ? 1.2 * height : -.8 * height)
   }
+  p.turn('hat', 6 * hold(u, .32, .49, .59, .7) - 5 * land)
+  p.land(1, /^leg_/)
+  p.move('heart', 0, 4.5 * height)
  },
  catch(p, u, t) {
   const aim = hold(u, .06, .27, .48, .72), shoot = hold(u, .35, .40, .43, .55), gulp = hold(u, .53, .62, .66, .82)
@@ -1892,7 +1899,7 @@ const drone = {
 const cartWheels = ['front', 'rear'].flatMap(n => sides.map(s => 'wheel_' + n + '_' + side(s)))
 const roaster = {
  clips: [
-  {key: 'idle', length: 2.4, loop: true}, {key: 'roll', length: .8, loop: true, travel: true},
+  {key: 'idle', length: 2.4, loop: true}, {key: 'roll', length: 2.4, loop: true, travel: true},
   {key: 'roast', length: 3, gesture: true}, hit(), machineDeath(2)
  ],
  wheels(p, angle) {
@@ -1900,19 +1907,16 @@ const roaster = {
  },
  idle(p, u) {
   p.turn('drum', -360 * u)
-  puffs(p, u, {cycles: 2, strength: .8, travel: [1, 10, 3]})
  },
  roll(p, u) {
-  roaster.wheels(p, -360 * u)
-  p.turn('drum', -720 * u)
-  puffs(p, u, {cycles: 1, strength: 1, travel: [0, 8, 10]})
+  roaster.wheels(p, -1080 * u)
+  p.turn('drum', -360 * u)
  },
  roast(p, u) {
   const spin = hold(u, .1, .3, .75, .92), buzz = spin * wave(u, 0, 20)
   p.turn('drum', -360 * u - 1440 * smooth((u - .1) / .82))
   p.move('heart', .2 * buzz, .3 * spin * lift(u, 0, 10))
   p.turn('heart', 1.5 * spin, 0, .8 * buzz)
-  puffs(p, u, {cycles: 4, strength: .8 + .8 * spin, travel: [1, 12 + 6 * spin, 3]})
  },
  hit(p, u) {
   const k = recoil(u)
@@ -1920,7 +1924,6 @@ const roaster = {
   p.move('heart', 0, 0, 2 * k)
   p.turn('drum', -90 * u)
   roaster.wheels(p, 30 * k)
-  puffs(p, u, {cycles: 1, strength: k, travel: [0, 7, 0]})
   p.land(1, /wheel_/)
  },
  death(p, u) {
@@ -1928,7 +1931,6 @@ const roaster = {
   p.turn('heart', 4 * rock, 0, -6 * rock + 88 * fall - 4 * bounce(u, .6, .07))
   p.turn('drum', -360 * (1 - (1 - min(1, u / .5)) ** 2))
   roaster.wheels(p, -40 * smooth(u / .6))
-  puffs(p, u, {cycles: 2, strength: 1 - smooth(u / .5), travel: [1, 10, 3]})
   p.land()
  }
 }

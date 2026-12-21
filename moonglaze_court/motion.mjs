@@ -1869,7 +1869,6 @@ const sampan = {
 }
 
 const potWheels = ['front', 'rear'].flatMap(name => sides.map(s => 'wheel_' + name + '_' + side(s)))
-const steam = [0, 1, 2].map(i => 'steam_' + i)
 const teapot = {
  clips: [
   {key: 'idle', length: 2.4, loop: true}, {key: 'roll', length: .8, loop: true, travel: true},
@@ -1880,13 +1879,11 @@ const teapot = {
  },
  idle(p, u) {
   p.turn('spout', .9 * wave(u))
-  puffs(p, steam, u, {cycles: 2, strength: .8, travel: [0, 7, -2]})
   p.land(1, /wheel_/)
  },
  roll(p, u) {
   teapot.wheels(p, -360 * u)
   p.turn('spout', 1.2 * wave(u, .2))
-  puffs(p, steam, u, {travel: [0, 7, 2]})
   p.land(1, /wheel_/)
  },
  pour(p, u) {
@@ -1894,7 +1891,6 @@ const teapot = {
   p.turn('heart', -12 * tilt)
   p.turn('spout', -10 * tilt)
   teapot.wheels(p, 20 * tilt)
-  puffs(p, steam, u, {cycles: 4, strength: 1 + .8 * tilt, travel: [0, 7 + 5 * tilt, -3]})
   p.land(1, /wheel_front/)
  },
  hit(p, u) {
@@ -1902,7 +1898,6 @@ const teapot = {
   p.turn('heart', 5 * k)
   p.move('heart', 0, 0, 2 * k)
   teapot.wheels(p, 30 * k)
-  puffs(p, steam, u, {travel: [0, 6, 0]})
   p.land(1, /wheel_/)
  },
  death(p, u) {
@@ -1910,7 +1905,6 @@ const teapot = {
   p.turn('heart', 4 * rock, 0, -6 * rock + 88 * over - 4 * strike(u, .6, .07))
   p.turn('spout', -8 * smooth(u / .5))
   teapot.wheels(p, -40 * smooth(u / .6))
-  puffs(p, steam, u, {cycles: 2, strength: 1 - smooth(u / .5), travel: [0, 6, 0]})
   p.land()
  }
 }

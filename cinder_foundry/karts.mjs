@@ -21,10 +21,11 @@ function tire(box, x, y, z, w, size, out, k = Math.round(size * .3)) {
 
 // Exhaust stack: a copper collar, an iron cap and three puffs that rise from it.
 function stack(bone, box, tag, x, y, z, parent) {
+ bone('exhaust_' + tag, x, y, z, parent)
  box('copper', x, y, z, 3, 3, 3)
  box('iron', x, y + 2.5, z, 2, 2, 2)
  for (let i = 0; i < 3; i++) {
-  bone('smoke_' + tag + '_' + i, x, y + 5, z, parent)
+  bone('smoke_' + tag + '_' + i, x, y + 3.65, z, 'exhaust_' + tag)
   box('smoke', x, y + 5, z, 3 - i, 3 - i, 3 - i)
  }
 }
@@ -198,6 +199,7 @@ export function addKarts(creature) {
   box('iron', 0, 11, 12.5, 10, 10, 7)
   box('guard', 0, 16.5, 12.5, 11, 1, 8)
   ;[-3.5, 0, 3.5].forEach((x, i) => stack(bone, box, String(i), x, 18.5, 10.5, 'body'))
+  bone('rear_wing', 0, 19.5, 15, 'body')
   for (const s of sides) box('steel', s * 4, 19.5, 15, 1, 5, 2)
   box('blade', 0, 22.5, 15, 16, 1, 4)
   booster(bone, box, {y: 10, z: 13, canister: [3, 13.5, 12, 2, 2, 5]})

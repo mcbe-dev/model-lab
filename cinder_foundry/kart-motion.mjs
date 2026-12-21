@@ -104,11 +104,11 @@ export function kartMotion(product) {
    p.turn('heart', 0, -20 * k)
    p.turn('lean', 0, 0, -6 * k)
    p.move('lean', 0, .2 * abs(k))
-   p.turn('fork', 0, 14 * k)
+   p.turn('fork', 0, -15 * k)
   } else {
    p.turn('heart', 0, -24 * k)
-   for (const name of knuckles) p.turn(name, 0, 30 * k)
-   p.turn('steering', 0, 0, 40 * k)
+   for (const name of knuckles) p.turn(name, 0, -31 * k)
+   p.turn('steering', 0, 0, -72 * k)
    p.turn('body', 0, 0, 2 * k)
   }
   tireSmoke(p, u, 3, 1.1)
@@ -229,7 +229,9 @@ export function kartMotion(product) {
   },
   launch(p, u) {
    const air = u < .6 ? sin(PI * u / .6) : 0, hop = u > .6 && u < .78 ? sin(PI * (u - .6) / .18) : 0
-   p.move('heart', 0, 12 * air + 2 * hop)
+   // Give the fixed tall spoiler clearance at the inverted apex.
+   const wingClearance = names.includes('rear_wing') ? 2.1 * hold(u, .23, .30, .36, .46) : 0
+   p.move('heart', 0, 12 * air + 2 * hop + wingClearance)
    if (bike) {
     p.turn('heart', 0, 360 * smooth((u - .08) / .46))
     p.turn('lean', 0, 0, 10 * sin(PI * smooth((u - .08) / .46)))
@@ -308,10 +310,9 @@ export function preview(bones, clips, key, time) {
   case 'wheels': return layered(bones, clips, 'idle', time, [], time)
   case 'steer_left': case 'steer_right': case 'accelerate': case 'brake': return drive([[key, fade]])
   case 'drift_left': case 'drift_right': {
-   const turn = key === 'drift_left' ? 'steer_left' : 'steer_right'
-   return drive([[turn, fade], [key, fade], ['drift_charge', fade]])
+   return drive([[key, fade], ['drift_charge', fade]])
   }
-  case 'drift_charge': return drive([['steer_left', 1], ['drift_left', 1, time], [key, 1]])
+  case 'drift_charge': return drive([['drift_left', 1, time], [key, 1]])
   default: return layered(bones, clips, key, time, [], (pace[key] ?? 0) * time)
  }
 }
@@ -322,8 +323,8 @@ export function combinations(clips) {
  const stacks = [
   [], [['steer_left', 1]], [['steer_right', 1]], [['accelerate', 1]], [['brake', 1]],
   [['steer_left', 1], ['brake', 1]], [['steer_right', 1], ['accelerate', 1]],
-  [['steer_left', 1], ['drift_left', 1], ['drift_charge', 1, 3]],
-  [['steer_right', 1], ['drift_right', 1], ['drift_charge', 1, 3]]
+  [['drift_left', 1], ['drift_charge', 1, 3]],
+  [['drift_right', 1], ['drift_charge', 1, 3]]
  ]
  return bases.flatMap(base => stacks.map(stack => ({
   label: [base, ...stack.map(([k]) => k)].join(' + '), base, stack, length: clips[base].animation_length

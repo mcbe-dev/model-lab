@@ -1,6 +1,7 @@
 import {gifTicks} from '../_motion/gif-ticks.mjs'
 import fs from 'node:fs'
 import {thrustAliases} from './kart-exhaust.mjs'
+import {stockAliases,hasStockSmoke} from './stock-smoke.mjs'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
@@ -235,15 +236,48 @@ for (const {id, mob} of products) {
   const client = json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description
   const server = json(zip['BP/entities/' + id + '.json'])['minecraft:entity']
   const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
-  if (products.find(p => p.id === id).kart) {
-   assert.deepEqual(client.particle_effects, thrustAliases)
+  const productMeta=products.find(p=>p.id===id)
+  if (hasStockSmoke(productMeta)) {
+   assert(!bones.some(b=>/^(smoke_|spark_|puff_|steam_)/.test(b.name)),id+' retains geometric smoke')
+   const ports=new Set(bones.flatMap(b=>Object.keys(b.locators??{})))
+   for(const alias of Object.keys(stockAliases))assert.equal(client.particle_effects[alias],'minecraft:balloon_gas_particle')
+   for(const key of ['idle',productMeta.kart?'drive':'roll']) {
+    const clip=clips[client.animations[key]],events=Object.values(clip.particle_effects).flat()
+    assert(events.length>0&&events.every(e=>ports.has(e.locator)&&e.effect==='stack'),id+' '+key+' particle anchors')
+   }
+  }
+  if (productMeta.kart) {
+   assert.deepEqual(client.particle_effects, {...thrustAliases,...stockAliases})
    const ports = new Map(bones.flatMap(b => Object.entries(b.locators ?? {})))
-   assert.equal(ports.size, 4)
+   assert.equal(ports.size, productMeta.kart.bike ? 6 : 8)
    assert.equal(project.elements.filter(e => e.type === 'locator').length, ports.size)
    const byKey = Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip]))
    for (const key of ['idle', 'drive', 'reverse']) {
     assert(!byKey[key].bones.body, id + ' steady body shake in ' + key)
-    assert(!byKey[key].particle_effects)
+    assert(Object.values(byKey[key].particle_effects).flat().every(e => e.effect === 'stack'))
+   }
+   const steering = bones.find(b=>b.name==='steering'||b.name==='helm')
+   if(steering)assert(steering.cubes.every(c=>Math.abs(c.inflate??0)<.25),id+' steering aperture was filled by face inflation')
+   const fronts = bones.filter(b=>b.name.startsWith('wheel_front'))
+   for (const side of ['left','right']) {
+    const sign=side==='left'?-1:1
+    const steer=poseAt(bones,byKey.steer,side==='left'?0:2)
+    const drift=poseAt(bones,byKey['drift_'+side],0)
+    const controlled=fronts.length?fronts:bones.filter(b=>b.name==='fork')
+    assert(controlled.length>0)
+    for(const wheel of controlled){
+     assert(steer[wheel.name].rotation[1]*sign>8,id+' steering heading')
+     assert(drift[wheel.name].rotation[1]*sign< -8,id+' counter-steer heading')
+    }
+    if(fronts.length===2){
+     const near=fronts.find(b=>b.name.endsWith(side)), far=fronts.find(b=>b!==near)
+     assert(Math.abs(steer[near.name].rotation[1])>Math.abs(steer[far.name].rotation[1]),id+' inner wheel should tuck farther')
+    }
+    if(steering){
+     const a=steer[steering.name], b=drift[steering.name]
+     assert(a.rotation[0]===0&&a.rotation[1]===0&&a.rotation[2]*b.rotation[2]<0,id+' control must rotate on its shaft')
+     assert(a.position.every(v=>v===0)&&b.position.every(v=>v===0))
+    }
    }
    for (const key of ['boost', 'nitro']) {
     const events = Object.entries(byKey[key].particle_effects)

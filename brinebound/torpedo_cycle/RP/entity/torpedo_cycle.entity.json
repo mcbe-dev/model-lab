@@ -41,7 +41,6 @@
         "death": "animation.modelling.torpedo_cycle.death",
         "state": "controller.animation.modelling.torpedo_cycle",
         "steer": "controller.animation.modelling.torpedo_cycle.steer",
-        "drift": "controller.animation.modelling.torpedo_cycle.drift",
         "sparks": "controller.animation.modelling.torpedo_cycle.sparks",
         "pitch": "controller.animation.modelling.torpedo_cycle.pitch"
       },
@@ -61,7 +60,6 @@
           "rev",
           "state",
           "steer",
-          "drift",
           "sparks",
           "pitch"
         ]
@@ -69,15 +67,20 @@
       "render_controllers": [
         "controller.render.modelling.torpedo_cycle"
       ],
-      "spawn_egg": {
-        "base_color": "#205052",
-        "overlay_color": "#eeff59"
-      },
       "particle_effects": {
+        "smoke": "minecraft:balloon_gas_particle",
+        "grit": "minecraft:balloon_gas_particle",
+        "spark": "minecraft:electric_spark_particle",
+        "water_drop": "minecraft:water_splash_particle",
+        "water_bubble": "minecraft:basic_bubble_particle",
         "boost_plume": "modelling:brinebound_boost_plume",
         "nitro_plume": "modelling:brinebound_nitro_plume",
         "boost_embers": "modelling:brinebound_boost_embers",
         "nitro_embers": "modelling:brinebound_nitro_embers"
+      },
+      "spawn_egg": {
+        "base_color": "#205052",
+        "overlay_color": "#eeff59"
       }
     }
   }

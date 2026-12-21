@@ -6,7 +6,7 @@ A bamboo-framed motorbike with a paper lantern for a headlamp and a charcoal sto
 
 [Standalone add-on](lantern_bike.mcaddon) · [Blockbench project](lantern_bike.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:lantern_bike ~ ~ ~`, then right-click it to ride. This kart rig has 35 bones and 74 cubes. The entity has 24 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:lantern_bike ~ ~ ~`, then right-click it to ride. This kart rig has 18 bones and 56 cubes. The entity has 24 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 

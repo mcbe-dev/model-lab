@@ -95,14 +95,14 @@ export function stage(w, h, {yaw, pitch, span, center}, {backdrop = true, qualit
    const dx = tip[0] - at[0], dy = tip[1] - at[1], norm = Math.hypot(dx, dy)
    return {...p, at, axis: norm > .0001 ? [dx / norm, dy / norm] : [1, 0]}
   }).sort((a, b) => a.at[2] - b.at[2])
-  for (const {at: [sx, sy, z], axis: [ax, ay], rgb, alpha, radius, stretch, spark} of stack) {
+  for (const {at: [sx, sy, z], axis: [ax, ay], rgb, alpha, radius, stretch, spark, alphaSample} of stack) {
    const r = Math.max(1, radius * scale), wing = r * stretch, extent = Math.hypot(wing, r)
    for (let y = Math.max(0, Math.floor(sy - extent)); y < Math.min(H, Math.ceil(sy + extent)); y++) {
     for (let x = Math.max(0, Math.floor(sx - extent)); x < Math.min(W, Math.ceil(sx + extent)); x++) {
      const i = y * W + x
      if (z < depth[i]) continue
      const dx = x + .5 - sx, dy = y + .5 - sy
-     const a = alpha * thrustAlpha(.5 + (dx * ax + dy * ay) / (2 * wing), .5 + (-dx * ay + dy * ax) / (2 * r), spark)
+     const a = alpha * (alphaSample ?? thrustAlpha)(.5 + (dx * ax + dy * ay) / (2 * wing), .5 + (-dx * ay + dy * ax) / (2 * r), spark)
      for (let c = 0; c < 3; c++) color[4 * i + c] += (rgb[c] - color[4 * i + c]) * a
     }
    }

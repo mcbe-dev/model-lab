@@ -44,10 +44,10 @@
           "state",
           "drift",
           {
-            "steer_left": "math.max(0.0, -v.turn) * v.free"
+            "steer_left": "math.max(0.0, -v.turn) * v.free * (1 - v.drift_steer)"
           },
           {
-            "steer_right": "math.max(0.0, v.turn) * v.free"
+            "steer_right": "math.max(0.0, v.turn) * v.free * (1 - v.drift_steer)"
           },
           {
             "squat": "math.max(0.0, v.accel) * v.free"
@@ -64,6 +64,7 @@
           "v.turn = math.lerp(v.turn ?? 0.0, math.clamp(v.dyaw / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) * math.min(1.0, q.ground_speed / 2.0), 0.15);",
           "v.accel = math.lerp(v.accel ?? 0.0, math.clamp((q.ground_speed - (v.speed ?? 0.0)) / math.max(q.delta_time, 0.01) / 6.0, -1.0, 1.0), 0.1);",
           "v.speed = q.ground_speed;",
+          "v.drift_steer = math.lerp(v.drift_steer ?? 0.0, v.drift_active ?? 0.0, math.min(1.0, q.delta_time * 7.0));",
           "v.free = math.lerp(v.free ?? 1.0, q.property('modelling:act') == 0 && !(!q.is_alive || q.property('modelling:dying')) ? 1.0 : 0.0, 0.2);",
           "v.done = q.property('modelling:act') == 0 ? 0 : (v.done ?? 0);",
           "v.roll_4 = math.mod((v.roll_4 ?? 0.0) + q.delta_time * v.vel * 229.183, 360.0);",
@@ -81,7 +82,11 @@
         "boost_plume": "modelling:meridian_boost_plume",
         "nitro_plume": "modelling:meridian_nitro_plume",
         "boost_embers": "modelling:meridian_boost_embers",
-        "nitro_embers": "modelling:meridian_nitro_embers"
+        "nitro_embers": "modelling:meridian_nitro_embers",
+        "tire_smoke": "minecraft:balloon_gas_particle",
+        "tire_dust": "minecraft:dust_plume",
+        "tire_spark": "minecraft:electric_spark_particle",
+        "tire_debris": "minecraft:basic_crit_particle"
       }
     }
   }

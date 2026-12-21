@@ -27,22 +27,6 @@ function tyre(bone, box, name, x, r, z, width) {
  box('ivory', x, r, z, width - 1, 1, Math.round(2 * r - 2))
  if (x) box('brass', x + s * (width / 2 + .5), r, z, 1, 3, 3)
 }
-// Smoke and spark bones start inside a housing so they stay hidden until a layer pushes them out.
-function fx(bone, box, x, y, z, big = 2) {
- for (const s of x ? sides : [1]) {
-  const at = s * x
-  for (let i = 0; i < 3; i++) {
-   bone('smoke_' + side(s) + '_' + i, at, y, z)
-   const n = Math.max(1, big - (i > 1 ? 1 : 0))
-   box('mist', at, y, z, n, n, n)
-  }
-  bone('spark_' + side(s) + '_0', at, y, z)
-  box('pane', at, y, z, 1, 1, 1)
-  bone('spark_' + side(s) + '_1', at, y, z)
-  box('lamp', at, y, z, big - 1 || 1, big - 1 || 1, big)
- }
- back()
-}
 // The booster housing (w × 4 × 6) sits inside the deck; its nitro pods sit inside it and expose the particle outlets.
 function booster(bone, box, y, z, w = 8) {
  const nozzle = Math.max(w / 2 - 2, 1.25)
@@ -58,10 +42,7 @@ function booster(bone, box, y, z, w = 8) {
 }
 function exhaust(bone, box, pipes) {
  for (const [x, y, z] of pipes) box('brass', x, y, z, 2, 2, 5)
- pipes.forEach(([x, y, z], i) => {
-  bone('puff_' + i, x, y, z + 1.5, 'body')
-  box('mist', x, y, z + 1.5, 1, 1, 1)
- })
+ pipes.forEach(([x, y, z], i) => bone('exhaust_mount_' + i, x, y + .6, z + 2.55, 'body'))
  back()
 }
 function seatBack(bone, box, y, z, w = 8, h = 8) {
@@ -80,14 +61,18 @@ function launcher(bone, box, y, z, top) {
  box('cloison', 0, top + .5, z, 4, 1, 4)
  back()
 }
-function wheelRing(bone, box, y, z, column = 5, radius = 2) {
- bone('steering', 0, y, z, 'body')
+function wheelRing(bone, box, y, z, column, style) {
+ // The column is fixed; only the wheel and its spokes rotate around the shaft.
  box('brass', 0, y - .4 * column, z - .3 * column, 1, 1, column, {pitch: -53})
+ bone('steering', 0, y, z, 'body')
+ const {rim, cap, spoke} = style, radius = 2.55
  for (let i = 0; i < 8; i++) {
   const a = i * Math.PI / 4
-  box(i % 2 ? 'brass' : 'glaze', radius * Math.sin(a), y + radius * Math.cos(a), z, 2, 1, 1, {roll: -i * 45})
+  // Neighboring grip faces sit on separate planes to prevent the depth pass filling the ring.
+  box(i % 2 ? rim : cap, radius * Math.sin(a), y + radius * Math.cos(a), z + (i % 2 ? .34 : -.34), 2, 1, 1, {roll: -i * 45})
  }
- box('pearl', 0, y, z, 1, 1, 1)
+ box(spoke, 0, y - .72, z - .74, 1, 3, 1)
+ box(cap, 0, y, z + .33, 1, 1, 1)
  back()
 }
 function trim(bone, box, y, z, parent = 'body') {
@@ -125,9 +110,8 @@ export function addKarts(creature) {
   seatBack(bone, box, 6, 9)
   booster(bone, box, 8.5, 13.5)
   launcher(bone, box, 7, -9.5, 9)
-  wheelRing(bone, box, 14, -5, 6)
+  wheelRing(bone, box, 14, -5, 6, {rim: 'brass', cap: 'blade', spoke: 'cloison'})
   trim(bone, box, 9, -15)
-  fx(bone, box, 5.5, 4, 13)
   for (const s of sides) for (const [name, z] of [['front', -11], ['rear', 13]]) tyre(bone, box, name + '_' + side(s), s * 9, 4, z, 3)
  }
 
@@ -165,9 +149,8 @@ export function addKarts(creature) {
   seatBack(bone, box, 9, 8.5, 6, 6)
   booster(bone, box, 10, 15)
   launcher(bone, box, 8, -9, 9.5)
-  wheelRing(bone, box, 17, -5, 8)
+  wheelRing(bone, box, 17, -5, 8, {rim: 'ivory', cap: 'glaze', spoke: 'brass'})
   trim(bone, box, 13.5, 15)
-  fx(bone, box, 4.5, 3.5, 10)
   for (const s of sides) for (const [name, z] of [['front', -10], ['rear', 10]]) tyre(bone, box, name + '_' + side(s), s * 8, 3.5, z, 3)
  }
 
@@ -202,9 +185,8 @@ export function addKarts(creature) {
   seatBack(bone, box, 8, 8.5, 8, 7)
   booster(bone, box, 10, 13)
   launcher(bone, box, 8, -12, 10)
-  wheelRing(bone, box, 15.5, -5, 8)
+  wheelRing(bone, box, 15.5, -5, 8, {rim: 'tyre', cap: 'brass', spoke: 'louver'})
   trim(bone, box, 19.5, 15)
-  fx(bone, box, 5.5, 5, 11)
   for (const s of sides) {
    tyre(bone, box, 'front_' + side(s), s * 8, 4, -12, 3)
    tyre(bone, box, 'rear_' + side(s), s * 9.5, 5, 11, 4)
@@ -240,7 +222,6 @@ export function addKarts(creature) {
   bone('stand', -4, 6, 1, 'body')
   box('brass', -4, 6, 3.5, 1, 1, 5)
   box('brass', -4, 6, 6.5, 2, 1, 2)
-  fx(bone, box, 2.5, 5, 7, 1)
   bone('wheel_front', 0, 5, -16)
   for (const s of sides) box('brass', s * 2.5, 11, -16, 1, 12, 1, {pitch: 34, pivot: [s * 2.5, 5, -16]})
   box('brass', 0, 15.5, -9.3, 10, 1, 1)

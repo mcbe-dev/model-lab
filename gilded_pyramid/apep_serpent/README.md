@@ -1,6 +1,6 @@
 # Apep Serpent
 
-Apep, the serpent of chaos who swallows the sun each night, sends a coiled shade of itself to the tomb. It rears and strikes with a mouth that glows like a dying ember.
+Apep, the serpent of chaos who swallows the sun each night, sends a long-tailed shade of itself to the tomb. It rears and strikes with a mouth that glows like a dying ember.
 
 ![Apep Serpent 3d](previews/apep_serpent-3d.png)
 
@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:apep_serpent,c=1] modelling:death
 ```
 
-The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 40 health. The collision box measures 1.6 blocks across and 2 blocks high. The attack draws the neck back into an S, spreads the hood and strikes forward with the jaw wide. The delayed attack deals 6 damage 45 percent of the way through the clip. The death clip thrashes the neck, then lets it fall across the coil with the jaw open. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 40 health. The collision box measures 1.6 blocks across and 2 blocks high. The attack draws the neck back into an S, spreads the hood and strikes forward with the jaw wide. The delayed attack deals 6 damage 45 percent of the way through the clip. The death clip thrashes the neck, then lets it collapse toward the trail with the jaw open. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 

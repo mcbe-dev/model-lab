@@ -12,11 +12,11 @@ Enable both packs and run `/summon modelling:lotus_frog ~ ~ ~`. This creature ri
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.5 s
+### All animations · 11.9 s
 
 ![lotus_frog full animation reel](previews/lotus_frog-all.gif)
 
-idle → walk ×3 → catch → hit → death
+idle → hop ×2 → catch → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,9 +24,9 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lotus_frog-idle.gif) · 3.6 s · loop | [Walk](previews/lotus_frog-walk.gif) · 1 s · loop |
+| [Idle](previews/lotus_frog-idle.gif) · 3.6 s · loop | [Hop](previews/lotus_frog-hop.gif) · 1.2 s · loop |
 |:---:|:---:|
-| ![lotus_frog idle](previews/lotus_frog-idle.gif) | ![lotus_frog walk](previews/lotus_frog-walk.gif) |
+| ![lotus_frog idle](previews/lotus_frog-idle.gif) | ![lotus_frog hop](previews/lotus_frog-hop.gif) |
 
 | [Catch](previews/lotus_frog-catch.gif) · 2.4 s · hold | [Hit](previews/lotus_frog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|

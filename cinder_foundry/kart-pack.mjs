@@ -59,7 +59,7 @@ export function kartFiles(p, clips, files, {dimSteps, dimInterval, egg}) {
   materials: {default: 'entity_emissive_alpha'},
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller, drift_layer: layer},
   scripts: {
-   initialize: ['v.cinder_fade = 0.0; v.rate = 0.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0;'],
+   initialize: ['v.cinder_fade = 0.0; v.rate = 0.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0; v.drift_lock = 0.0;'],
    pre_animation: [
     'v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
     'v.cinder_fade = (' + dying + ') ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;',
@@ -69,13 +69,14 @@ export function kartFiles(p, clips, files, {dimSteps, dimInterval, egg}) {
     'v.rate = math.lerp(v.rate, (v.dir < -0.3 ? -1.0 : 1.0) * q.ground_speed / ' + circumference + ', ' + ease(6) + ');',
     'v.air = q.is_on_ground ? 0.0 : v.air + q.delta_time;',
     'v.steady = math.lerp(v.steady, (!(' + dying + ') && v.air < 0.25 && ' + steady + ') ? 1.0 : 0.0, ' + ease(6) + ');',
+    'v.drift_lock = math.lerp(v.drift_lock, (' + drift + ' != 0 && v.steady > 0.5) ? 1.0 : 0.0, ' + ease(9) + ');',
     'v.turn = math.lerp(v.turn, math.clamp(q.yaw_speed / 90.0, -1.0, 1.0), ' + ease(8) + '); v.left = math.max(0.0, -v.turn); v.right = math.max(0.0, v.turn);',
     'v.gain = math.lerp(v.gain, (q.ground_speed - v.last) / math.max(q.delta_time, 0.01), ' + ease(4) + '); v.last = q.ground_speed;',
     'v.push = math.clamp(v.gain / 6.0, 0.0, 1.0); v.drag = math.clamp(-v.gain / 6.0, 0.0, 1.0);'
    ],
    animate: [
     'state', 'drift_layer', 'wheels',
-    {steer_left: 'v.left * v.steady'}, {steer_right: 'v.right * v.steady'},
+    {steer_left: 'v.left * v.steady * (1 - v.drift_lock)'}, {steer_right: 'v.right * v.steady * (1 - v.drift_lock)'},
     {accelerate: 'v.push * v.steady'}, {brake: 'v.drag * v.steady'}
    ]
   },

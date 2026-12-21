@@ -28,5 +28,5 @@ export async function vanillaDust(){
  const sampler=billboardSampler(def,sheet)
  assert.deepEqual(sampler.cells.map(c=>c.x),[56,48,40,32,24,16,8,0])
  console.log(identifier,version,sampler.cells.length,'frames from verified external PNG')
- return sampler
+ return {...sampler,sheet}
 }

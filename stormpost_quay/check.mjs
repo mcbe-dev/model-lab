@@ -81,7 +81,7 @@ function checkStates(id, client, server, controller, clips) {
   }
   for (const target of (state.transitions ?? []).flatMap(Object.keys)) assert(states[target], target)
  }
- for (const entry of client.scripts.animate) for (const key of typeof entry === 'string' ? [entry] : Object.keys(entry)) if (key !== 'state') played.add(key)
+ for (const entry of client.scripts.animate) for (const key of typeof entry === 'string' ? [entry] : Object.keys(entry)) if (key !== 'state' && key !== 'tire_fx') played.add(key)
  assert.equal(played.size, Object.keys(clips).length)
  const {events, component_groups} = server
  for (const event of Object.values(events)) {
@@ -192,9 +192,56 @@ function checkKart({id, bones}, clips) {
 }
 
 // Validate the packaged locator/effect graph and the deliberately late alpha fade.
+function checkTires(id,bones,project,clips,client,zip,controllers){
+ // Turning is tested on the actual exported joints and their parent chains, not by clip names.
+ const front=bones.filter(b=>/^wheel_f/.test(b.name)), bike=front.length===1
+ const aliases=Object.fromEntries(Object.entries(client.particle_effects).filter(([name])=>name.startsWith('tire_')))
+ assert.deepEqual(aliases,{tire_smoke:'minecraft:balloon_gas_particle',tire_dust:'minecraft:dust_plume',
+  tire_spark:'minecraft:electric_spark_particle',tire_debris:'minecraft:basic_crit_particle'})
+ const roots=bones.find(b=>b.name==='heart').locators
+ const contacts=Object.entries(roots).filter(([name])=>name.startsWith('tire_'))
+ assert.equal(contacts.length,bike?1:2)
+ for(const [,point] of contacts)assert(point[1]>0&&point[1]<2)
+ for(const [dir,sign] of [['left',-1],['right',1]]){
+  const drift=clips[client.animations['drift_'+dir]]
+  const width=clip=>front.map(b=>clip.bones[b.parent]?.rotation)
+  const angle=(track,t,axis)=>Object.entries(track).reduce((best,entry)=>Math.abs(+entry[0]-t)<Math.abs(+best[0]-t)?entry:best)[1][axis]
+  const steering={clip:clips[client.animations.steer],time:dir==='left'?1:3}
+  for(const track of width(steering.clip))assert.equal(Math.sign(angle(track,steering.time,1)),sign)
+  for(const track of width(drift)){
+   const local=angle(track,1.5,1), root=angle(drift.bones.heart.rotation,1.5,1)
+   assert.equal(Math.sign(local),sign,id+' front axle steers outward on '+dir)
+   assert.equal(Math.sign(local+root),sign,id+' chassis cancels the steering on '+dir)
+  }
+  if(bike){
+   assert(front.every(b=>b.parent==='fork'))
+   const fork=bones.find(b=>b.name==='fork')
+   assert(fork.cubes.some(c=>c.size[0]>=7&&c.origin[1]>fork.pivot[1]),id+' fork does not carry the full handlebar')
+  }else{
+   assert.equal(Math.sign(angle(steering.clip.bones['steering'].rotation,steering.time,2)),sign)
+   assert.equal(Math.sign(angle(drift.bones['steering'].rotation,1.5,2)),sign)
+  }
+ }
+
+ const fx=controllers[client.animations.tire_fx]
+ assert(client.scripts.animate.includes('tire_fx'))
+ for(const [i,name] of ['tire_dust','tire_spark','tire_debris'].entries()){
+  assert(fx.states.none.transitions.some(x=>x[name+'_a']?.endsWith(' == '+(i+1))))
+  for(const [phase,other] of [['a','b'],['b','a']]){
+   const state=fx.states[name+'_'+phase]
+   assert(state.transitions.at(-1)[name+'_'+other]?.includes('v.tire_fx_at'))
+   assert(state.particle_effects.length===contacts.length&&state.particle_effects.every(e=>e.effect===name&&roots[e.locator]&&e.bind_to_actor===false))
+  }
+ }
+ for(const key of ['drift_left','drift_right']){
+  assert.equal(clips[client.animations[key]].particle_effects,undefined,id+' doubles the drift layer particles')
+  assert(project.animations.find(a=>a.name===client.animations[key]).animators.effects.keyframes.length>0)
+ }
+}
+
 function checkExhaust(id, bones, project, clips, client, assets, steady, oldFlame) {
  const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
- assert.equal(locators.size, 3, id)
+ assert.equal(locators.size,id==='dispatch_bike'?4:5,id)
  assert.deepEqual([...locators].sort(), project.elements.filter(e => e.type === 'locator').map(e => e.name).sort(), id)
  assert(bones.filter(b => oldFlame.test(b.name)).every(b => !b.cubes.length), id)
  for (const key of steady) {
@@ -265,7 +312,8 @@ for (const {id, mob} of products) {
   checkMotion({id, bones}, clips, description)
   if (kartIds.includes(id)) {
    checkKart({id, bones}, clips)
-   checkExhaust(id,bones,project,clips,client,zip,['idle','drive','reverse'],/^flame_/)
+   checkExhaust(id,bones,project,clips,client,zip,['idle','drive','reverse'],/^(flame|smoke|spark)_/)
+   checkTires(id,bones,project,clips,client,zip,controllers)
   }
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {

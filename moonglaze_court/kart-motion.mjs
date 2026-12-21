@@ -59,10 +59,6 @@ export function kartMotion(product) {
  const tires = bones.filter(b => b.name.startsWith('tire_')).map(b => b.name)
  const front = bones.filter(b => /^wheel_front/.test(b.name)).map(b => b.name)
  const sideOf = s => side(s)
- const smoke = s => [0, 1, 2].map(i => 'smoke_' + sideOf(s) + '_' + i)
- const housing = bones.find(b => b.name === 'smoke_left_0').pivot
- const rear = bones.find(b => /^tire_rear/.test(b.name)).pivot
- const radius = kart.radius
  // Barrel rolls turn about the middle of the rest silhouette and rise just enough to clear its corners.
  const corners = bones.flatMap(b => b.cubes.flatMap(c => [0, 1].flatMap(i => [0, 1].map(j => [c.origin[0] + i * c.size[0], c.origin[1] + j * c.size[1]]))))
  const centre = (Math.min(...corners.map(c => c[1])) + Math.max(...corners.map(c => c[1]))) / 2
@@ -78,16 +74,6 @@ export function kartMotion(product) {
  const big = Math.max(...Object.values(radii))
  const cycle = [1, 2, 3, 4, 5, 6, 7, 8].find(k => Object.values(radii).every(r => Math.abs(k * big / r - Math.round(k * big / r)) < 1e-6))
  const turns = name => Math.round(cycle * big / radii[name])
- // Offsets from the hidden housing to the back of the rear tyre at the floor.
- const out = s => [bike ? s * 1.2 : s * (abs(rear[0]) - abs(housing[0]) + .5), 1 - housing[1], rear[2] - housing[2] + radius * .7]
- const puffs = (p, list, u, {cycles = 1, strength = 1, travel = [0, 0, 0], start = [0, 0, 0]} = {}) => list.forEach((name, i) => {
-  if (!has(name)) return
-  const t = ((cycles * u + i / list.length) % 1 + 1) % 1, k = max(0, strength * pop(t))
-  p.grow(name, k)
-  p.move(name, ...start.map((v, j) => (k > .01 ? v : 0) + travel[j] * t))
- })
- const exhaust = (p, u, o = {}) => puffs(p, ['puff_0', 'puff_1'], u, {travel: [0, 1.5, 6], start: [0, 0, 2.5], ...o})
- const smokes = (p, u, s, o = {}) => puffs(p, smoke(s), u, {travel: [s * 1.5, 3, 5], start: out(s), ...o})
  const body = (p, y = 0, pitch = 0, roll = 0, yaw = 0) => {
   p.move('body', 0, y)
   p.turn('body', pitch, yaw, roll)
@@ -121,21 +107,16 @@ export function kartMotion(product) {
   ],
   idle(p, u) {
    stand(p, 1)
-   exhaust(p, u, {cycles: 2, strength: .8})
   },
   drive(p, u) {
-   exhaust(p, u, {cycles: 3, travel: [0, 1, 8]})
   },
   reverse(p, u) {
-   exhaust(p, u, {cycles: 2, strength: .8, travel: [0, 1.5, 3]})
   },
   airborne(p, u) {
    body(p, 1.1 + .1 * wave(u), .4 * wave(u, .25), .5 * wave(u, .1))
   },
   land(p, u) {
    body(p, 1.1 * (1 - smooth(u / .15)) - bounce(u, .2, 1.8) * (bike ? .7 : 1), -1.2 * strike(u, .22, .2))
-   smokes(p, min(1, u * 1.6), 1, {strength: 1.1 * (1 - smooth((u - .5) / .5)), cycles: 1})
-   smokes(p, min(1, u * 1.6), -1, {strength: 1.1 * (1 - smooth((u - .5) / .5)), cycles: 1})
   },
   wheels(p, u) {
    for (const name of tires) p.turn(name, -360 * turns(name) * u)
@@ -144,7 +125,7 @@ export function kartMotion(product) {
   },
   steer(p, t) {
    const s = 2 * t - 1
-   for (const name of front) p.turn(name, 0, (bike ? 14 : 26) * s)
+   for (const name of front) p.turn(name, 0, (bike ? 14 : 26 * (name.endsWith(side(-Math.sign(s))) ? 1.12 : .86)) * s)
    if (has('steering')) p.turn('steering', 0, 0, -80 * s)
    if (bike) tilt(p, 24 * s)
    else body(p, 0, 0, -2.5 * s)
@@ -157,32 +138,18 @@ export function kartMotion(product) {
   drift(p, u, s) {
    p.turn('heart', 0, (bike ? 18 : 24) * s)
    if (bike) tilt(p, 12 * s)
-   for (const name of front) p.turn(name, 0, -(bike ? 14 : 38) * s)
+   for (const name of front) p.turn(name, 0, -(bike ? 14 : 34 * (name.endsWith(side(Math.sign(s))) ? 1.1 : .93)) * s)
    if (has('steering')) p.turn('steering', 0, 0, 120 * s)
    body(p, .12 * wave(u, 0, 8), 0, bike ? 0 : -2.5 * s + .3 * wave(u, .2, 4))
-   for (const e of sides) smokes(p, u, e, {cycles: 2, strength: e === s ? 1.5 : 2})
   },
   drift_left(p, u) { motion.drift(p, u, -1) },
   drift_right(p, u) { motion.drift(p, u, 1) },
-  sparks(p, t) {
-   const time = 3 * t
-   const one = smooth((time - .6) / .3) * (1 - .6 * smooth((time - 1.6) / .3)), two = smooth((time - 1.6) / .3)
-   const flicker = time >= 2 ? .25 * wave(time - 2, 0, 5) : 0
-   for (const s of sides) {
-    const [x, y, z] = out(s)
-    const name = i => 'spark_' + sideOf(s) + '_' + i
-    p.grow(name(0), one > .01 ? max(.01, 1 + .6 * one + flicker) : 0)
-    p.move(name(0), ...(one > .01 ? [x, y, z + 1] : [0, 0, 0]))
-    p.grow(name(1), two > .01 ? max(.01, .5 + .8 * two + flicker) : 0)
-    p.move(name(1), ...(two > .01 ? [x, y + .4, z + 1.5] : [0, 0, 0]))
-   }
-  },
+  sparks() {},
   boost(p, u) {
    const k = hold(u, 0, .16, .74, .94), f = hold(u, .14, .22, .66, .76)
    body(p, -.09 * f, 1.2 * f)
    p.move('body', 0, 0, .6 * f)
    deploy(p, k)
-   exhaust(p, u, {cycles: 3, strength: 1.2, travel: [0, 1, 9]})
    spinTrim(p, 360 * 2 * smooth(u))
   },
   nitro(p, u) {
@@ -192,7 +159,6 @@ export function kartMotion(product) {
    p.move('body', 0, 0, .6 * f + .5 * j)
    deploy(p, k)
    pods(p, k2)
-   exhaust(p, u, {cycles: 6, strength: 1.3, travel: [0, 1, 10]})
    spinTrim(p, 360 * 4 * smooth(u))
   },
   spin(p, u) {
@@ -200,7 +166,6 @@ export function kartMotion(product) {
    p.turn('heart', 0, 720 * turn)
    tilt(p, (bike ? 8 : 3) * sin(PI * turn) * wave(u, 0, 3))
    body(p, -.6 * sin(PI * turn) + bounce(u, .84, .8), 0, (bike ? 0 : 4) * sin(PI * turn))
-   for (const s of sides) smokes(p, u, s, {cycles: 3, strength: 1.3 * (1 - smooth((u - .7) / .3))})
    spinTrim(p, 720 * turn)
   },
   launch(p, u) {
@@ -210,7 +175,6 @@ export function kartMotion(product) {
    p.turn('heart', 0, 0, roll)
    body(p, 1.1 * up - bounce(u, .67, 2), 0)
    spinTrim(p, 1080 * smooth(air))
-   for (const s of sides) smokes(p, u, s, {cycles: 1, strength: u > .6 ? 1.2 * (1 - smooth((u - .6) / .4)) : 0})
   },
   slip(p, u) {
    const fade = (1 - smooth((u - .55) / .4))
@@ -218,7 +182,6 @@ export function kartMotion(product) {
    if (bike) tilt(p, 10 * wave(u, .1, 2) * fade)
    body(p, .2 * wave(u, 0, 10), 0, (bike ? 0 : -3) * wave(u, 0, 2) * fade)
    for (const name of front) p.turn(name, 0, -20 * wave(u, .1, 2) * fade)
-   for (const s of sides) smokes(p, u, s, {cycles: 3, strength: 1 * fade})
   },
   bump(p, u) {
    const hitK = strike(u, .12, .14), back = hold(u, .1, .3, .5, .9)
@@ -226,19 +189,16 @@ export function kartMotion(product) {
    body(p, -.4 * hitK, -4 * hitK + 1.2 * strike(u, .32, .14), (bike ? 0 : 2) * strike(u, .3, .2))
    p.move('body', 0, 0, 1.4 * hitK)
    if (bike) tilt(p, 5 * strike(u, .35, .3))
-   exhaust(p, u, {cycles: 2, strength: 1.2, travel: [0, 2, 5]})
   },
   respawn(p, u) {
    const drop = span(u, 0, .42)
    p.move('heart', 0, 8 * (1 - drop * drop))
    body(p, 1.1 * (1 - smooth((u - .4) / .08)) - bounce(u, .46, 2) - bounce(u, .7, .6), 0)
    spinTrim(p, 720 * smooth(u))
-   for (const s of sides) smokes(p, u, s, {cycles: 1, strength: u > .42 ? 1.2 * (1 - smooth((u - .42) / .5)) : 0})
   },
   rev(p, u) {
    const pulses = [.15, .45, .75].reduce((sum, at) => sum + strike(u, at, .14), 0)
    body(p, -.4 * pulses + .1 * wave(u, 0, 24), 1.4 * pulses, .6 * pulses * wave(u, 0, 12))
-   exhaust(p, u, {cycles: 6, strength: .8 + .8 * pulses, travel: [0, 2, 6]})
    stand(p, 1 - smooth(u / .3) + smooth((u - .7) / .3))
    spinTrim(p, 360 * 3 * u)
   },
@@ -248,7 +208,6 @@ export function kartMotion(product) {
    p.turn('pennant', 0, (25 + 12 * wave(u, 0, 6)) * up)
    body(p, 1.6 * hop - .5 * (strike(u, .38, .06) + strike(u, .58, .06)), 0)
    spinTrim(p, 360 * 3 * smooth(u))
-   exhaust(p, u, {cycles: 3, strength: 1})
   },
   item(p, u) {
    const lid = hold(u, .02, .2, .7, .9), rise = hold(u, .14, .3, .62, .8), kick = strike(u, .42, .08)
@@ -263,7 +222,6 @@ export function kartMotion(product) {
    body(p, 2.2 * pump - .4 * strike(u, .7, .05) + .1 * wave(u, 0, 20), 0, (bike ? 0 : 5) * tilt * wave(u, .1, 2))
    if (bike) body(p, 0, 0, 0, 0)
    spinTrim(p, 360 * 4 * smooth(u))
-   exhaust(p, u, {cycles: 5, strength: .6 + .9 * pump})
    stand(p, 1)
   },
   hit(p, u) {
@@ -273,7 +231,6 @@ export function kartMotion(product) {
   death(p, u) {
    const cough = [.08, .22, .36].reduce((sum, at) => sum + strike(u, at, .06), 0)
    const sag = smooth(span(u, .4, .7))
-   exhaust(p, u, {cycles: 4, strength: 1.4 * (1 - smooth((u - .3) / .2)), travel: [0, 2, 4]})
    if (bike) {
     stand(p, 1 - sag)
     tilt(p, 82 * smooth(span(u, .45, .75)) - 3 * strike(u, .8, .06))

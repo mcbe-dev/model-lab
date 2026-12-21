@@ -15,6 +15,7 @@ import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
 import {clips as kartClips,wheelTurn,reference} from './karts.mjs'
 import {previewThrust,thrustAlpha} from './kart-thrust.mjs'
+import {previewTires} from './tire-preview.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
@@ -244,22 +245,25 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   if(p.kart&&mode==='hero'&&p.clips[clip]?.particle_effects){
    const locators=Object.fromEntries(bones.flatMap(bone=>Object.entries(bone.locators??{}).map(([name,point])=>[name,[bone.name,point]])))
    const births=new Map()
-   const sprites=previewThrust(p.clips[clip].particle_effects,t,(name,birth)=>{
+   const origin=(name,birth)=>{
     const locator=locators[name];if(!locator)return null
     if(!births.has(birth))births.set(birth,boneTransforms(bones,pose(p,clip,birth)))
     const tf=births.get(birth)[locator[0]]
     return [tf(locator[1]),tf([0,0,1],true),tf([1,0,0],true),tf([0,1,0],true)]
-   }).map(({xyz,forward,...rest})=>{
+   }
+   const events=p.clips[clip].particle_effects
+   const sprites=[...previewThrust(events,t,origin),...previewTires(events,t,(name,birth)=>origin(name,birth)[0])].map(({xyz,forward,...rest})=>{
     const at=project(world(xyz)),tip=project(world(xyz.map((c,j)=>c+forward[j]*2)))
     const dx=tip[0]-at[0],dy=tip[1]-at[1],length=Math.hypot(dx,dy)||1
     return {...rest,at,axis:[dx/length,dy/length]}
    }).sort((a,b)=>a.at[2]-b.at[2])
-   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch,spark} of sprites){
+   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch,spark,mask} of sprites){
     const r=Math.max(1.2,radius*scale*factor),extent=r*stretch
     for(let y=Math.max(0,Math.floor(sy-extent));y<Math.min(h,Math.ceil(sy+extent));y++)for(let x=Math.max(0,Math.floor(sx-extent));x<Math.min(w,Math.ceil(sx+extent));x++){
      const i=y*w+x;if(z<zbuf[i])continue
      const dx=x+.5-sx,dy=y+.5-sy
-     const blend=alpha*thrustAlpha(.5+(dx*vx+dy*vy)/(2*extent),.5+(-dx*vy+dy*vx)/(2*r),spark)
+     const u=.5+(dx*vx+dy*vy)/(2*extent),v=.5+(-dx*vy+dy*vx)/(2*r)
+     const blend=alpha*(mask?mask(u,v):thrustAlpha(u,v,spark))
      for(let c=0;c<3;c++)buf[4*i+c]=Math.round(buf[4*i+c]*(1-blend)+rgb[c]*blend)
     }
    }

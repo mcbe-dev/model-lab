@@ -21,6 +21,9 @@
         "death": "animation.modelling.pharaoh_colossus.death",
         "state": "controller.animation.modelling.pharaoh_colossus"
       },
+      "particle_effects": {
+        "fist_dust": "minecraft:falling_dust_sand_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"

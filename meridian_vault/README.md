@@ -188,7 +188,7 @@ Ride a racer like a horse and steer it with the movement keys. The racers never 
 | --- | --- | --- |
 | Drive states | idle, walk (forward), reverse | One state machine picks them from the signed ground speed. Every state clip reads the same wheel angle, so the wheels keep turning across every change of state. |
 | Layers | steer_left, steer_right, squat, dive | Weighted overlays on top of the drive state. Steering follows the turn rate, squat follows acceleration and dive follows braking. Each weight eases in and out. |
-| Drift layer | drift_left, drift_right | Its own controller. The clip restarts with every drift, so the sparks always build from teal to copper. Entering and leaving blends over 0.3 s. |
+| Drift layer | drift_left, drift_right | Its own controller. The clip restarts with every drift, so the effect builds from tire dust to electric sparks to crit debris. Entering and leaving blends over 0.3 s. |
 | Actions | start, boost, nitro, ramp, bump, slip, spin, launch, respawn, item, show_off, finish | One-shot states. The show-off also plays by itself every twelve seconds while parked. |
 | Reactions | hit, death | The house hit reaction and the death that ends on the floor. |
 

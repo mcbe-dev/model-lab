@@ -39,7 +39,8 @@
         "showoff": "animation.modelling.parcel_hauler.showoff",
         "hit": "animation.modelling.parcel_hauler.hit",
         "death": "animation.modelling.parcel_hauler.death",
-        "state": "controller.animation.modelling.parcel_hauler"
+        "state": "controller.animation.modelling.parcel_hauler",
+        "tire_fx": "controller.animation.modelling.parcel_hauler.tire_fx"
       },
       "scripts": {
         "initialize": [
@@ -68,7 +69,8 @@
           },
           {
             "drift_right": "v.drift_r"
-          }
+          },
+          "tire_fx"
         ]
       },
       "render_controllers": [
@@ -82,7 +84,11 @@
         "boost_plume": "modelling:stormpost_boost_plume",
         "nitro_plume": "modelling:stormpost_nitro_plume",
         "boost_embers": "modelling:stormpost_boost_embers",
-        "nitro_embers": "modelling:stormpost_nitro_embers"
+        "nitro_embers": "modelling:stormpost_nitro_embers",
+        "tire_smoke": "minecraft:balloon_gas_particle",
+        "tire_dust": "minecraft:dust_plume",
+        "tire_spark": "minecraft:electric_spark_particle",
+        "tire_debris": "minecraft:basic_crit_particle"
       }
     }
   }

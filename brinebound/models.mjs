@@ -954,7 +954,7 @@ box('pearl',0,1.5,8.5,4,2,4)
 // The fourth crew is machinery in the mold of Cinder Foundry's Ember Rotor: a harbor appliance that runs
 // itself, one lit porthole for a face, verdigris plate with bronze trim and rose enamel, ivory blades with
 // dark bands and one part that spins. Spinning bones start with wheel_ so their loops may close whole
-// turns away. Bubble and smoke cubes ride their own bones and fade in and out by scale.
+// turns away. Their water and smoke use stock particles at an outlet locator.
 function rotor(name,x,y,z,reach){
  joint(name,[x,y,z],'body')
  box('dark',x,y,z,5,2,5)
@@ -966,12 +966,7 @@ function rotor(name,x,y,z,reach){
   box('blade',x,y,z+s*(7.5+reach/2),3,1,reach)
  }
 }
-function plume(prefix,x,y,z,paint,sizes=[3,2,1]){
- sizes.forEach((n,i)=>{
-  joint(prefix+i,[x,y,z],'body')
-  box(paint,x,y,z,n,n,n)
- })
-}
+function stockOutlet(effect,x,y,z){p.stockEmitter={effect,point:[x,y,z]}}
 function rivets(y,z,dx,dy){
  for(const s of sides)for(const t of sides)box('gold',s*dx,y+t*dy,z,1,1,1)
 }
@@ -1002,7 +997,7 @@ joint('handle',[8.5,25,1],'body')
 box('dark',8.5,27.5,1,1,5,1)
 box('pearl',8.5,30.5,-1.5,1,1,6)
 rotor('wheel_rotor',0,31,0,10)
-plume('drip_',-9.25,11.75,-.75,'foam',[2,2,1])
+stockOutlet('water_drop',-9.25,11.75,-.75)
 p.note='The rotor turns three times per idle loop and twice per one-second travel loop.'
 
 start('screw_sub','dive','A one-seat salvage submarine that learned to steer itself. It cruises a hand above the seabed with its screw turning and noses into a dive whenever the periscope spots something shiny.',44,16,1,1.3,'#509b7d',.78,.24)
@@ -1035,7 +1030,7 @@ for(const s of sides){
  box('blade',0,16+s*4,15.5,2,5,1)
  box('blade',s*4,16,15.5,5,2,1)
 }
-plume('bubble_',.25,16.25,17.25,'foam')
+stockOutlet('water_bubble',.25,16.25,17.25)
 p.note='The screw turns three times per idle loop and four times per one-second travel loop.'
 
 start('paddle_tug','toot','A harbor tug that came ashore on its own paddle wheels. It rolls along the quay at a steady clip and gives a cheerful toot from its funnel whenever it passes another boat.',57,9,1.2,1.5,'#d83356',.7,.24,true)
@@ -1063,7 +1058,7 @@ wheels(6.5,7.5,[0],'rose',(x,y,z,s)=>{
  box('blade',x+s*1.25,y,z,1,2,11)
  box('bronze',x+s*2,y,z,1,3,3)
 })
-plume('smoke_',.25,21.75,6.25,'foam')
+stockOutlet('smoke',.25,21.75,6.25)
 p.wheel=6.5
 p.note='The carriage rolls level on two paddle wheels. Each wheel makes one full turn per one-second travel loop, about 2.6 blocks of rolling.'
 
@@ -1150,7 +1145,7 @@ for(const s of sides){
  box('bronze',s*4,1.5,-1,5,3,7)
  box('pearl',s*4,1,-5,5,2,1)
 }
-plume('bubble_',.25,39.75,.25,'foam')
+stockOutlet('water_bubble',.25,39.75,.25)
 p.note='The legs carry the bell in a stiff two-beat stride.'
 
 // The fifth crew races. Each kart is a machine in the same mold as the fourth crew: porthole lamps,
@@ -1299,22 +1294,6 @@ function mastRig({x,y,z,top,reach=[6,4]}){
  p.kart.mast={x,y,z,top,reach}
  use('chassis')
 }
-// Exhaust puffs, drift smoke and three stages of drift sparks wait inside the deck.
-function fxRig(park){
- for(let i=0;i<3;i++)parked('puff_'+i,park,'chassis'),box('foam',...park,[2,2,1][i],[2,2,1][i],[2,2,1][i])
- for(const w of p.kart.rear){
-  const t=w.x<0?'l':'r'
-  for(let i=0;i<2;i++)parked('smoke_'+t+i,park,'chassis'),box('foam',...park,3-i,3-i,3-i)
-  for(const [k,paint] of [['a','azure'],['b','flare'],['c','violet']]){
-   parked('spark_'+k+t,park,'chassis')
-   box(paint,...park,1,1,2)
-   box(paint,park[0],park[1]+1,park[2]+1,1,1,1)
-   box(paint,park[0],park[1]-1,park[2]+1,1,1,1)
-  }
- }
- p.kart.fxPark=park
- use('chassis')
-}
 function fan(x,y,z,reach){
  joint('wheel_fan',[x,y,z],'chassis')
  box('dark',x,y,z,2,2,1)
@@ -1354,7 +1333,6 @@ boosterRig({y:6,z:11,top:10,hw:4,len:8})
 launcherRig({y:7,z:-12.5,top:10})
 mastRig({x:0,y:9,z:5.5,top:14.5})
 fan(0,5.5,16.6,2)
-fxRig([0,6,10])
 p.note='The wheels make one turn per meter of rolling driven by the measured speed, so they never wind backwards between states.'
 
 // Bathy Buggy: a bathysphere crew cab on four balloon tires with snorkel exhausts.
@@ -1391,7 +1369,6 @@ boosterRig({y:9.5,z:11,top:13,hw:4,len:8})
 launcherRig({y:8.5,z:-13,top:13})
 mastRig({x:0,y:12,z:4.5,top:17.5})
 fan(0,9.5,16.6,2)
-fxRig([0,9,11])
 p.note='The balloon tires turn once per 1.96 meters, driven by the measured speed.'
 
 // Anchor Dragster: a long, low rail with a ship's anchor for a rear wing.
@@ -1429,7 +1406,6 @@ boosterRig({y:7,z:10.5,top:10,hw:4,len:7,core:2.4})
 launcherRig({y:6,z:-13,top:9})
 mastRig({x:0,y:8,z:5.5,top:13.5})
 fan(0,7,15.4,2)
-fxRig([0,7,10])
 p.note='The rear slicks turn once per 1.96 meters and the small front wheels twice, both driven by the measured speed.'
 
 // Torpedo Cycle: a practice torpedo with a saddle, two wheels and a lamp on the fork.
@@ -1464,5 +1440,4 @@ boosterRig({y:15,z:11.5,top:18,hw:4,len:7})
 launcherRig({y:12,z:-13,top:14.5,lid:4,parent:'fork'})
 mastRig({x:0,y:15,z:7,top:18})
 fan(0,15,17.1,2)
-fxRig([0,14.5,11])
 p.note='Both wheels turn once per 1.77 meters, driven by the measured speed. The bike leans into turns instead of turning a pair of front wheels.'

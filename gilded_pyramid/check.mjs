@@ -59,19 +59,26 @@ for(const {id} of products){
  assert(texture.data.equals(PNG.sync.read(emissive(atlas)).data))
  assert.equal(atlas.width,geo.description.texture_width)
  assert.equal(atlas.height,geo.description.texture_height)
- const used=new Set(),names=new Set(),groups=new Map()
+ const used=new Set(),names=new Set(),groups=new Map(),locators=new Map()
+ const cubesInEditor=bb.elements.filter(e=>e.type==='cube')
  function visit(list){
   for(const g of list)if(typeof g==='object'){groups.set(g.name,g);visit(g.children)}
  }
  visit(bb.outliner)
  let i=0
- for(const {name,parent,cubes,pivot} of geo.bones){
+ for(const {name,parent,cubes,pivot,locators:anchors} of geo.bones){
   assert(!names.has(name)&&(!parent||names.has(parent)))
   names.add(name)
   const group=groups.get(name)
   assert.deepEqual(group.origin,[-pivot[0]||0,pivot[1],pivot[2]])
+  for(const [id,[x,y,z]] of Object.entries(anchors??{})){
+   const e=bb.elements.find(e=>e.type==='locator'&&e.name===id)
+   assert(e&&group.children.includes(e.uuid),id+' must be under its forearm')
+   assert.deepEqual(e.position,[-x||0,y,z])
+   locators.set(id,name)
+  }
   for(const c of cubes){
-   const e=bb.elements[i++]
+   const e=cubesInEditor[i++]
    assert(group.children.includes(e.uuid))
    assert.deepEqual(e.uv_offset,c.uv)
    assert(c.size.every(n=>n>0&&Number.isInteger(n)))
@@ -84,7 +91,8 @@ for(const {id} of products){
    }
   }
  }
- assert.equal(i,bb.elements.length)
+ assert.equal(i,cubesInEditor.length)
+ assert.equal(locators.size,bb.elements.length-i)
  const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
  // Hostile behavior: the delayed attack lasts exactly as long as the attack clip and targets players only.
  const p=products.find(q=>q.id===id),roam=bp.component_groups['modelling:roaming']
@@ -94,13 +102,41 @@ for(const {id} of products){
  assert(!walk.root,id+' walking must not move the simulation root')
  if(id==='apep_serpent'){
   assert(!walk.body.position&&walk.neck0&&walk.tail4,id+' slither should follow the chain, not bob the base')
+  for(const bone of ['body','neck0','neck1','neck2','neck3','hood','head','jaw'])
+   assert(Object.values(walk[bone].rotation).every(v=>v.every(x=>x===0)),id+' front stays aimed during travel: '+bone)
   assert.notDeepEqual(walk.tail3.rotation,walk.tail4.rotation,id+' tail joints need offset phases')
+  assert.equal(geo.bones.find(b=>b.name==='body').cubes.length,2,id+' neck pedestal belongs to the body')
+  for(const bone of ['tail0','tail1'])assert(Object.values(walk[bone].rotation).every(v=>v.every(x=>x===0)),id+' tail base is planted: '+bone)
+  let prev=0
+  for(let i=0;i<8;i++){
+   const tail=geo.bones.find(b=>b.name==='tail'+i)
+   assert(tail.pivot[2]>prev&&tail.cubes.every(c=>c.origin[2]>=-.1),id+' tail must not carry any forward body geometry')
+   assert(Object.values(idle['tail'+i].rotation).every(v=>v.every(x=>x===0)))
+   prev=tail.pivot[2]
+  }
  }else{
   const steps=Object.values(walk.body.position)
   assert(steps.every(([x,y,z])=>x===0&&z===0&&Math.abs(y)<4),id+' support correction outside model limits')
   assert(new Set(steps.map(v=>v[1])).size>3,id+' walking support curve must vary across the stride')
  }
- if(p.boss)assert(!clips[client.animations.summon].bones.body.position,id+' summon must not bounce the base')
+ if(p.boss){
+  assert(!clips[client.animations.summon].bones.body.position,id+' summon must not bounce the base')
+  assert.equal(client.particle_effects.fist_dust,'minecraft:falling_dust_sand_particle')
+  assert.equal(locators.size,2)
+  for(const side of ['l','r']){
+   assert.equal(locators.get('fist_dust_'+side),'forearm_'+side)
+   const fore=geo.bones.find(b=>b.name==='forearm_'+side)
+   assert.equal(fore.cubes.length,4,'only a single solid fist and cuff remain')
+  }
+ }
+ if(id==='ammit_devourer'){
+  const y=Object.values(walk.body.position).map(v=>v[1]);assert(Math.max(...y)-Math.min(...y)<.8,'Ammit stride must stay low')
+  assert(Math.max(...geo.bones.find(b=>b.name==='jaw').cubes.map(c=>c.size[1]))===1,'Ammit should not have a chunky lower jaw')
+ }
+ if(id==='babi_baboon'){
+  const [base,mid,tip]=['tail','tail_mid','tail_tip'].map(name=>geo.bones.find(b=>b.name===name).pivot)
+  assert(base[2]<mid[2]&&mid[2]<tip[2]&&base[1]<mid[1]&&tip[1]<mid[1],id+' needs a raised root and downward tip')
+ }
  const strike=roam['minecraft:behavior.delayed_attack']
  assert.equal(strike.attack_duration,clips[client.animations.attack].animation_length)
  assert(strike.hit_delay_pct>.3&&strike.hit_delay_pct<.6)
@@ -126,6 +162,14 @@ for(const {id} of products){
  for(const [name,clip] of Object.entries(clips)){
   const anim=bb.animations.find(a=>a.name===name)
   assert.equal(clip.animation_length,anim.length)
+  if(clip.particle_effects){
+   const keys=anim.animators.effects.keyframes
+   assert.equal(keys.length,6)
+   for(const [t,events] of Object.entries(clip.particle_effects))for(const event of events){
+    assert(client.particle_effects[event.effect]&&locators.has(event.locator))
+    assert(keys.some(k=>k.channel==='particle'&&k.time===+t&&k.data_points[0].effect===event.effect&&k.data_points[0].locator===event.locator))
+   }
+  }
   for(const [bone,tracks] of Object.entries(clip.bones)){
    assert(names.has(bone))
    const keys=anim.animators[groups.get(bone).uuid].keyframes

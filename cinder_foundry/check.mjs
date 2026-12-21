@@ -7,7 +7,7 @@ import {GifReader} from 'omggif'
 import {products} from './models.mjs'
 import {items} from './items.mjs'
 import {emission, dimSteps} from './paint.mjs'
-import {vertices, bounds, poseAt, effect} from './rig.mjs'
+import {vertices, bounds, poseAt, effect, transforms} from './rig.mjs'
 import {clashes} from './clearance.mjs'
 import {layered, combinations} from './kart-motion.mjs'
 
@@ -155,19 +155,57 @@ function checkLayers(id, bones, animations) {
  }
 }
 
+function checkStock(id,bones,clips,client,project) {
+ const stock = Object.entries(client.particle_effects ?? {}).filter(([key]) => key.startsWith('stock_'))
+ const aliases = new Set(stock.map(([key,name]) => {
+  assert(['minecraft:balloon_gas_particle','minecraft:falling_dust_top_snow_particle',
+   'minecraft:basic_crit_particle','minecraft:electric_spark_particle'].includes(name), id + ' unverified stock effect')
+  return key
+ }))
+ const existing = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
+ if (aliases.size) assert(!bones.some(b => /^(smoke_|steam_|skid_|spray_|puff_|spark(?:\d+)?_|ember_)/.test(b.name)),id + ' retains FX geometry')
+ const seen = new Set()
+ for (const [name,clip] of Object.entries(clips)) {
+  const bb = project.animations.find(a => a.name === name).animators.effects?.keyframes ?? []
+  for (const [time,events] of Object.entries(clip.particle_effects ?? {})) for (const {effect,locator,pre_effect_script} of events) {
+   if (!effect.startsWith('stock_')) continue
+   assert(aliases.has(effect) && existing.has(locator),id + ' missing stock alias or attachment')
+   assert(+time > 0 && +time < clip.animation_length)
+   assert(bb.some(k => k.time === +time && k.data_points.some(p => p.effect === effect && p.locator === locator && p.script === (pre_effect_script ?? ''))),
+    id + ' stock Blockbench event differs')
+   seen.add(effect)
+  }
+ }
+ assert.deepEqual(seen,aliases)
+}
+function checkSteering(id,bones,clips) {
+ const wheel = bones.find(b => b.name.startsWith('knuckle_front')) ?? bones.find(b => b.name==='fork') ?? bones.find(b => b.name.startsWith('wheel_front'))
+ const control = bones.find(b => b.name==='steering')
+ for (const action of ['steer','drift']) for (const side of ['left','right']) {
+  const clip = clips['animation.modelling.' + id + '.' + action + '_' + side]
+  const local = poseAt(bones,clip,clip.animation_length/2)
+  const names = [wheel,control].filter(Boolean).map(b => b.name)
+  const xf = transforms(bones,Object.fromEntries(names.map(n => [n,local[n]])))
+  const sign = side==='left'?1:-1
+  assert(sign * xf[wheel.name]([0,0,-1], true)[0] > .1, id + ' front wheel sign: ' + action + '_' + side)
+  if (control) assert(sign * xf[control.name]([0,1,0], true)[0] > .1,id + ' handwheel sign: ' + action + '_' + side)
+ }
+}
+
 function checkThrust(id, bones, clips, client, project, zip) {
  const at = key => clips['animation.modelling.' + id + '.' + key]
  for (const key of ['idle', 'drive', 'reverse']) {
   assert(!at(key).bones.body?.position && !at(key).bones.body?.rotation, id + ' frame shakes at ' + key)
-  assert(!at(key).particle_effects)
+  assert(Object.values(at(key).particle_effects ?? {}).flat().every(e => e.effect.startsWith('stock_')))
  }
  const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
  assert.deepEqual(new Set(project.elements.filter(e => e.type === 'locator').map(e => e.name)), locators)
  assert(!bones.some(b => /^(flame|blast|ember_flame)_\d+$/.test(b.name)), id + ' retains solid boost geometry')
  for (const key of ['boost','nitro']) {
   const entries = Object.entries(at(key).particle_effects)
-  assert(entries.length >= 6)
-  assert(entries.every(([t]) => +t > 0 && +t < at(key).animation_length - .25))
+  const thrust = entries.filter(([,list]) => list.some(e => !e.effect.startsWith('stock_')))
+  assert(thrust.length >= 6)
+  assert(thrust.every(([t]) => +t > 0 && +t < at(key).animation_length - .25))
   const bb = project.animations.find(a => a.name.endsWith('.' + key)).animators.effects.keyframes
   assert.deepEqual(bb.map(k => [k.time, k.data_points[0].effect, k.data_points[0].locator]),
    entries.flatMap(([t, list]) => list.map(e => [+t, e.effect, e.locator])))
@@ -176,6 +214,7 @@ function checkThrust(id, bones, clips, client, project, zip) {
   assert(effects.some(e => e.effect.endsWith('_plume')) && effects.some(e => e.effect.endsWith('_embers')))
  }
  for (const [alias, effect] of Object.entries(client.particle_effects)) {
+  if (effect.startsWith('minecraft:')) continue
   const definition = json(zip['RP/particles/' + effect.split(':')[1] + '.particle.json']).particle_effect
   assert.equal(definition.description.identifier, effect)
   const params = definition.description.basic_render_parameters
@@ -235,6 +274,28 @@ for (const {id, mob} of products) {
   if (server.components['minecraft:rideable']) {
    checkLayers(id, bones, clips)
    checkThrust(id, bones, clips, client, project, zip)
+   checkSteering(id,bones,clips)
+  }
+  checkStock(id,bones,clips,client,project)
+  if (id === 'auger_buggy') {
+   assert.deepEqual(bones.find(b => b.name === 'drill').locators.stock_drill_tip,[0,8,-18])
+   const bore = clips[client.animations.bore]
+   const debris = Object.values(bore.particle_effects).flat().filter(e => e.locator === 'stock_drill_tip')
+   assert(debris.length && debris.every(e => e.effect === 'stock_spark' && /direction.z = -0.86/.test(e.pre_effect_script)))
+  }
+  if (id === 'anvil_dragster' || id === 'crucible_coupe') {
+   const hard = bones.filter(b => b.name.startsWith('exhaust_') || b.name === 'rear_wing')
+   assert.equal(hard.length,id === 'anvil_dragster' ? 4 : 2)
+   for (const b of hard) {
+    assert.equal(b.parent,'body')
+    assert(b.cubes.length >= 2)
+    assert(Object.values(clips).every(clip => !clip.bones[b.name]),id + ' exhaust or wing animates as FX')
+   }
+   if (id === 'anvil_dragster') {
+    assert.match(client.particle_effects.nitro_plume, /anvil_nitro_plume$/)
+    assert(bones.find(b => b.name === 'booster_ext').locators.nitro_left)
+    assert(bones.find(b => b.name === 'booster_ext').locators.nitro_right)
+   }
   }
   for (const [name, clip] of Object.entries(clips)) checkGif(id, name.split('.').at(-1), Math.round(clip.animation_length * 20))
  } else {

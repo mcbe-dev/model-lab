@@ -31,6 +31,13 @@
       "render_controllers": [
         "controller.render.modelling.bell_strider"
       ],
+      "particle_effects": {
+        "smoke": "minecraft:balloon_gas_particle",
+        "grit": "minecraft:balloon_gas_particle",
+        "spark": "minecraft:electric_spark_particle",
+        "water_drop": "minecraft:water_splash_particle",
+        "water_bubble": "minecraft:basic_bubble_particle"
+      },
       "spawn_egg": {
         "base_color": "#205052",
         "overlay_color": "#eeff59"

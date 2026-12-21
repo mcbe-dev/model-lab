@@ -33,7 +33,8 @@
         "finish": "animation.modelling.halo_roadster.finish",
         "item": "animation.modelling.halo_roadster.item",
         "motion": "controller.animation.modelling.halo_roadster.motion",
-        "action": "controller.animation.modelling.halo_roadster.action"
+        "action": "controller.animation.modelling.halo_roadster.action",
+        "tire_fx": "controller.animation.modelling.halo_roadster.tire_fx"
       },
       "scripts": {
         "initialize": [
@@ -41,9 +42,10 @@
           "v.speed = 0.0;",
           "v.accel = 0.0;",
           "v.steer = 0.0;",
-          "v.drift = 0.0;",
-          "v.drift_time = 0.0;",
-          "v.drift_fx = 0.0;",
+          "v.front_steer = 0.0;",
+          "v.drift_signed = 0.0;",
+          "v.drift_dir = 0.0;",
+          "v.drifting = 0.0;",
           "v.rev = 360.0;",
           "v.spin_rotor = 0.0;",
           "v.spin_wheel_fr = 0.0;",
@@ -61,11 +63,11 @@
           "v.last = v.speed;",
           "v.speed = v.speed + ((v.fwd < -0.3 ? -1.0 : 1.0) * q.ground_speed - v.speed) * v.k;",
           "v.accel = v.accel + (math.clamp((v.speed - v.last) / v.dt / 6.0, -1.0, 1.0) - v.accel) * v.k;",
-          "v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) - v.steer) * v.k;",
+          "v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) * (v.speed < -0.25 ? -1.0 : 1.0) - v.steer) * v.k;",
           "v.drifting = q.property('modelling:drift');",
-          "v.drift = v.drift + ((v.drifting ? (v.steer < 0.0 ? -1.0 : 1.0) : 0.0) - v.drift) * math.min(1.0, v.dt * 8.0);",
-          "v.drift_time = v.drifting ? v.drift_time + v.dt : 0.0;",
-          "v.drift_fx = v.drifting ? (v.drift_time < 1.75 ? v.drift_time + 0.05 : 1.8 + math.mod(v.drift_time - 1.75, 0.9)) : 0.0;",
+          "v.drift_dir = ((!v.drifting || v.drift_dir == 0.0) && math.abs(v.steer) > 0.08) ? (v.steer > 0.0 ? 1.0 : -1.0) : v.drift_dir;",
+          "v.drift_signed = v.drift_signed + ((v.drifting ? v.drift_dir : 0.0) - v.drift_signed) * math.min(1.0, v.dt * 8.0);",
+          "v.front_steer = v.steer * (1.0 - math.abs(v.drift_signed)) - 0.8 * v.drift_signed;",
           "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
           "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
           "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
@@ -79,11 +81,17 @@
           "action",
           "steer",
           "pitch",
-          {
-            "drift": "v.drift"
-          },
-          "drift_fx"
+          "drift",
+          "tire_fx"
         ]
+      },
+      "particle_effects": {
+        "boost_plume": "modelling:void_hollow_kart_boost_plume",
+        "nitro_plume": "modelling:void_hollow_kart_nitro_plume",
+        "boost_embers": "modelling:void_hollow_kart_boost_embers",
+        "nitro_embers": "modelling:void_hollow_kart_nitro_embers",
+        "starter_vapor": "minecraft:balloon_gas_particle",
+        "tire_dust": "minecraft:falling_dust"
       },
       "render_controllers": [
         "controller.render.modelling.halo_roadster"
@@ -91,12 +99,6 @@
       "spawn_egg": {
         "base_color": "#231833",
         "overlay_color": "#dc48ee"
-      },
-      "particle_effects": {
-        "boost_plume": "modelling:void_hollow_kart_boost_plume",
-        "nitro_plume": "modelling:void_hollow_kart_nitro_plume",
-        "boost_embers": "modelling:void_hollow_kart_boost_embers",
-        "nitro_embers": "modelling:void_hollow_kart_nitro_embers"
       }
     }
   }

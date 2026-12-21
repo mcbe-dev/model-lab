@@ -1225,7 +1225,6 @@ function steam(bone, box, x, y, z, parent = 'heart', size = 4, flat = false) {
   box('iron', s * 7.5, 4.5, z, 3, 6, 6, {pitch: 45})
   box('brassplate', s * 9.2, 4.5, z, 1, 3, 3)
  }
- steam(bone, box, 3, 26.5, -2)
 }
 
 {

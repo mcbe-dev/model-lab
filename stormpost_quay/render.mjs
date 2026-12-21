@@ -5,7 +5,8 @@ import gifenc from 'gifenc'
 import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
 import {transforms, vertices, poseAt} from './rig.mjs'
-import {previewThrust} from './kart-thrust.mjs'
+import {previewThrust,tirePreviewEvents} from './kart-thrust.mjs'
+import {previewTires} from './tire-preview.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive} from './paint.mjs'
@@ -23,7 +24,7 @@ function save(file, bytes) {
 const savePng = (file, image) => save(file, PNG.sync.write(image))
 
 const effect = /^(flame|smoke|spark)_/
-// Kart effects are hidden by the render controller unless they are in use.
+// Keep the preview's still rig separate from any legacy effect joint.
 export const strip = (p, visible = name => !effect.test(name)) => ({...p, bones: p.bones.map(b => visible(b.name) ? b : {...b, cubes: []})})
 export function load({id, mob, item, light, yaw, pitch, kart}) {
  const kind = mob || item ? 'entity' : 'blocks', folder = id + '/'
@@ -144,17 +145,26 @@ function animations(p) {
  const exhaust = Object.values(p.clips).some(c => c.particle_effects)
  const rear = exhaust ? {yaw: p.yaw + 1.6, pitch: p.pitch + .08,
   ...fit([...vertices(p.bones), [0, 14, 54], [-12, 10, 50], [12, 10, 50]], p.yaw + 1.6, p.pitch + .08, 1, 1.16)} : frame
+ // Tail-only framing crops a bike leaned hard into a drift. Fit the sampled
+ // wheel/body envelope separately from the stationary booster nozzle view.
+ const yaw = p.yaw + .85, pitch = p.pitch + .08
+ const tireFrame = p.kart ? {yaw,pitch,...fit(Object.entries(p.clips)
+  .filter(([key])=>key.startsWith('drift_')||key==='finish'||key==='showoff')
+  .flatMap(([key,clip])=>Array.from({length:9},(_,i)=>vertices(p.bones,sample(key,clip.animation_length*i/8).pose)).flat())
+  .concat([[-10,8,27],[10,8,27]]),yaw,pitch,1,1.19)} : frame
  const draw = (pose, key, time, focused = false) => {
   const step = key === 'death' ? dimStep(time) : 0
   const shown = p.kart ? strip(p, sample(key, time).visible) : p
   const track = p.clips[key].particle_effects, poses = new Map()
-  const particles = track ? previewThrust(track, time, (name, birth) => {
+  const origin = (name, birth) => {
    const [bone, point] = locators[name]
    if (!poses.has(birth)) poses.set(birth, transforms(p.bones, sample(key, birth).pose))
    const tf = poses.get(birth)[bone]
    return [tf(point), tf([0, 0, 1], true), tf([1, 0, 0], true), tf([0, 1, 0], true)]
-  }) : []
-  return shot(step ? {...shown, texture: p.dims[step - 1]} : shown, 352, focused && track ? rear : frame, pose, {flat: true, glow: false, particles})
+  }
+  const ground = key.startsWith('drift_') && p.kart ? tirePreviewEvents(key, Object.keys(locators).filter(l=>l.startsWith('tire_'))) : track
+  const particles = [...previewThrust(track,time,origin), ...previewTires(ground,time,(name,birth)=>origin(name,birth)[0])]
+  return shot(step ? {...shown, texture: p.dims[step - 1]} : shown, 352, focused ? (['boost', 'nitro'].includes(key) ? rear : ground ? tireFrame : frame) : frame, pose, {flat: true, glow: false, particles})
  }
  renderReel(gifenc, p.out + 'all.gif', p.clips, (key, time) => sample(key, time).pose, (pose, key, time) => draw(pose,key,time))
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {

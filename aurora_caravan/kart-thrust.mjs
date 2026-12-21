@@ -32,15 +32,19 @@ export function rigThrust(p) {
  for (let i = bones.length - 1; i >= 0; i--) if (/^(flame|blast)_\d+$/.test(bones[i].name)) bones.splice(i, 1)
 }
 export function packThrust(id, clips, files) {
- for (const key of ['boost', 'nitro']) clips['animation.modelling.' + id + '.' + key].particle_effects = events(key)
+ for (const key of ['boost', 'nitro']) {
+  const clip = clips['animation.modelling.' + id + '.' + key]
+  for (const [t,list] of Object.entries(events(key))) (clip.particle_effects ??= {})[t] = [...clip.particle_effects[t] ?? [], ...list]
+  clip.particle_effects = Object.fromEntries(Object.entries(clip.particle_effects).sort(([a],[b]) => a-b))
+ }
  files['RP/entity/' + id + '.entity.json']['minecraft:client_entity'].description.particle_effects = thrustAliases
  Object.assign(files, thrustAssets())
 }
 export function editorEffects(name, clip, uuid) {
  if (!clip.particle_effects) return {}
- const keyframes = Object.entries(clip.particle_effects).flatMap(([time, items]) => items.map(({effect, locator}, i) => ({
+ const keyframes = Object.entries(clip.particle_effects).flatMap(([time, items]) => items.map(({effect, locator, pre_effect_script}, i) => ({
   channel: 'particle', time: +time, uuid: uuid(name + time + ':' + i), interpolation: 'linear',
-  data_points: [{effect, locator, file: '', script: ''}]
+  data_points: [{effect, locator, file: '', script: pre_effect_script ?? ''}]
  })))
  return {effects: {name: 'Effects', type: 'effect', keyframes}}
 }

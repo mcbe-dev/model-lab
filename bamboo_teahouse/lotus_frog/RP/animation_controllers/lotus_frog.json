@@ -18,16 +18,16 @@
               "hit": "v.hurt"
             },
             {
-              "walk": "q.ground_speed > 0.08"
+              "hop": "q.ground_speed > 0.08"
             },
             {
               "catch": "math.mod(q.life_time, 12) > 11.8"
             }
           ]
         },
-        "walk": {
+        "hop": {
           "animations": [
-            "walk"
+            "hop"
           ],
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,

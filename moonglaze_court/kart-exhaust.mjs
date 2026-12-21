@@ -1,5 +1,6 @@
 import {makeVoxelThrust} from '../_motion/voxel-thrust.mjs'
 import {transforms} from './rig.mjs'
+import {stockSprites} from './stock-smoke.mjs'
 
 // Palette fractions match the pack's existing ceramics or furnace enamel.
 export const {thrustAssets,thrustAliases,thrustAlpha,previewThrust}=makeVoxelThrust({
@@ -25,12 +26,15 @@ export function addExhaustClips(clips){
 }
 
 export function addExhaustLocators({id,bones},tree,uuid){
- const booster=bones.find(b=>b.name==='booster'),[,y,z]=booster.pivot
- const outletX=Math.abs(bones.find(b=>b.name==='pod_left').pivot[0])+.5
- booster.locators={boost_left:[outletX,y,z+3.1],boost_right:[-outletX,y,z+3.1]}
- for(const bone of bones.filter(b=>b.name.startsWith('pod_'))){
-  const [x,py,pz]=bone.pivot
-  bone.locators={['nitro_'+bone.name.slice(4)]:[x,py,pz+2.6]}
+ const booster=bones.find(b=>b.name==='booster')
+ if(booster){
+  const [,y,z]=booster.pivot
+  const outletX=Math.abs(bones.find(b=>b.name==='pod_left').pivot[0])+.5
+  booster.locators={boost_left:[outletX,y,z+3.1],boost_right:[-outletX,y,z+3.1]}
+  for(const bone of bones.filter(b=>b.name.startsWith('pod_'))){
+   const [x,py,pz]=bone.pivot
+   bone.locators={['nitro_'+bone.name.slice(4)]:[x,py,pz+2.6]}
+  }
  }
  const group=(nodes,name)=>{
   for(const node of nodes)if(typeof node==='object'){
@@ -58,12 +62,13 @@ export function exhaustSprites(p,key,time,poseAt){
  const locators=Object.fromEntries(p.bones.flatMap(({name,locators})=>
   Object.entries(locators??{}).map(([port,xyz])=>[port,[name,xyz]])))
  const births=new Map()
- return previewThrust(events,time,(port,birth)=>{
+ const origin=(port,birth)=>{
   const loc=locators[port];if(!loc)return null
   if(!births.has(birth))births.set(birth,transforms(p.bones,poseAt(key,birth)))
   const tf=births.get(birth)[loc[0]]
   return [tf(loc[1]),tf([0,0,1],true),tf([1,0,0],true),tf([0,1,0],true)]
- })
+ }
+ return [...previewThrust(events,time,origin),...stockSprites(events,time,origin)]
 }
 
 export function exhaustPoints(p,poseAt){

@@ -6,7 +6,7 @@ import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
-import {animate} from './motion.mjs'
+import {animate,dustParticle} from './motion.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,styles,itemIcon} from './items.mjs'
 process.chdir(import.meta.dirname)
@@ -52,9 +52,14 @@ for(const p of products){
   groups.set(bone.name,group)
   if(bone.parent)groups.get(bone.parent).children.push(group)
   else outliner.push(group)
+  for(const [name,[lx,ly,lz]] of Object.entries(bone.locators??{})){
+   const key=uuid(id+'locator'+name)
+   children.push(key)
+   elements.push({name,type:'locator',uuid:key,position:[-lx,ly,lz]})
+  }
   for(const cube of bone.cubes){
    const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
-   const key=uuid(id+'cube'+elements.length)
+   const key=uuid(id+'cube'+elements.filter(e=>e.type==='cube').length)
    children.push(key)
    elements.push({inflate:cube.inflate,name:paint+'_'+elements.length,type:'cube',uuid:key,from:[-a-w,b,c],to:[-a,b+h,c+d],origin,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(k=>[k,{texture:0,uv:[0,0,1,1]}]))})
    if(cube.rotation){
@@ -79,6 +84,7 @@ for(const p of products){
      keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
     }
    }
+   if(clip.particle_effects)animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(clip.particle_effects).flatMap(([time,events])=>events.map(({effect,locator},i)=>({channel:'particle',time:+time,uuid:uuid(name+'particle'+time+i),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]})))}
    animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
@@ -100,7 +106,7 @@ for(const p of products){
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
-  animations:{...aliases,state:ctl},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state']},render_controllers:[rc],
+  animations:{...aliases,state:ctl},...p.boss?{particle_effects:{fist_dust:dustParticle}}:{},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:'#f3c234'}
  }}}
  const strike=clips['animation.modelling.'+id+'.attack'].animation_length

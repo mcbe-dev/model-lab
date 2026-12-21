@@ -11,6 +11,7 @@ import {vertices, bounds, poseAt} from './rig.mjs'
 import {items, itemFiles, itemIcon} from './items.mjs'
 
 import {addExhaustClips,addExhaustLocators,exhaustAnimator,thrustAssets,thrustAliases} from './kart-exhaust.mjs'
+import {stockAliases,hasStockSmoke,addStockSmoke} from './stock-smoke.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'bamboo_teahouse', collectionTitle = 'Bamboo Teahouse', version = [1, 0, 0]
@@ -156,6 +157,7 @@ function entityFiles(p, clips, files) {
    pre_animation: ['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;', 'v.fade = (' + dying + ') ? math.min(2.0, v.fade + q.delta_time) : 0.0;'],
    animate: ['state']
   },
+  ...(hasStockSmoke(p) ? {particle_effects:stockAliases} : {}),
   render_controllers: [render],
   spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
  }}}
@@ -252,7 +254,7 @@ function kartFiles(p, clips, files) {
  files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
   identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
   materials: {default: 'entity_emissive_alpha'},
-  particle_effects: thrustAliases,
+  particle_effects: {...thrustAliases,...stockAliases},
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), base, action: act},
   scripts: {
    initialize: ['v.fade = 0.0;', 'v.steer = 0.0;', 'v.drift = 0.0;', 'v.drift_side = 1.0;', 'v.drift_time = 0.0;', 'v.yaw = q.body_y_rotation;'],
@@ -368,8 +370,11 @@ for (const p of products) {
  const clips = mob ? animate(id) : {}
  if (p.kart) {
   addExhaustClips(clips)
-  addExhaustLocators(p, tree, uuid)
   Object.assign(files, thrustAssets())
+ }
+ if (hasStockSmoke(p)) {
+  addStockSmoke(p,clips)
+  addExhaustLocators(p, tree, uuid)
  }
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)

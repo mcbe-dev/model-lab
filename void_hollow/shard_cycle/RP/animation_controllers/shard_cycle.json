@@ -45,6 +45,28 @@
         }
       }
     },
+    "controller.animation.modelling.shard_cycle.tire_fx": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "v.drifting"
+            }
+          ]
+        },
+        "on": {
+          "animations": [
+            "drift_fx"
+          ],
+          "transitions": [
+            {
+              "off": "!v.drifting"
+            }
+          ]
+        }
+      }
+    },
     "controller.animation.modelling.shard_cycle.action": {
       "initial_state": "none",
       "states": {

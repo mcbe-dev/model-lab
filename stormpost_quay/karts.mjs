@@ -17,7 +17,6 @@ const smooth = t => {
 const ramp = (u, from, to) => smooth((u - from) / (to - from))
 const hold = (u, rise, peak, fall, end) => ramp(u, rise, peak) * (1 - ramp(u, fall, end))
 const strike = (u, at, width) => max(0, 1 - abs(u - at) / width) ** 2
-const frac = x => x - Math.floor(x)
 // 0 -> -1 -> 1 -> 0 over a four-second scrub clip; the middle two seconds are linear,
 // so the game can scrub with anim_time_update = 2 + value.
 const sweep = t => t < 1 ? -smooth(t) : t < 3 ? t - 2 : 1 - smooth(t - 3)
@@ -293,10 +292,9 @@ function poser(id) {
  }
 }
 
-const flames = /^flame_/, smokes = /^smoke_/, blues = /^spark_blue_/, golds = /^spark_gold_/
+const legacyEffect = /^(flame|smoke|spark)_/
 const isBike = id => specs[id].kind === 'bike'
 const wheelBones = id => isBike(id) ? ['wheel_front', 'wheel_rear'] : sides.flatMap(s => ['wheel_front_' + side(s), 'wheel_rear_' + side(s)])
-const suffixes = id => isBike(id) ? ['rear'] : sides.map(side)
 
 // Exhaust stages: slide 0 is stowed, 4 is the boost and 7 is the nitro reach.
 function exhaustPose(p, id, {open = 0, slide = 0, spread = 0}) {
@@ -315,11 +313,11 @@ function bikeLean(p, angle) {
 function steerPose(p, id, s) {
  if (isBike(id)) {
   bikeLean(p, 22 * s)
-  p.turn('fork', 0, 10 * s)
+  p.turn('fork', 0, 18 * s)
   return
  }
  for (const name of sides.map(side)) p.turn('knuckle_' + name, 0, 26 * s)
- p.turn('steering', 0, 0, 90 * s)
+ p.turn('steering', 0, 0, -90 * s)
  p.turn('body', 0, 0, -2.5 * s)
 }
 function surgePose(p, id, a) {
@@ -327,39 +325,19 @@ function surgePose(p, id, a) {
  p.move('body', 0, -.2 * abs(a), .5 * a)
 }
 
-// Smoke puffs rise and drift back on a half-second cycle; two puffs per tyre run half
-// a cycle apart. Sparks flicker in place.
-function smokePose(p, id, u, cycles, amount = 1) {
- for (const name of suffixes(id)) {
-  const s = name === 'left' ? 1 : name === 'right' ? -1 : 0
-  for (const k of [0, 1]) {
-   const q = frac(cycles * u + k / 2), b = 'smoke_' + name + '_' + k
-   p.move(b, s * 2 * q, 2.5 * q, 6 * q)
-   p.grow(b, max(.01, 1.4 * sin(PI * q) * amount))
-  }
- }
-}
-function sparkPose(p, id, u) {
- for (const name of suffixes(id)) for (const [b, phase] of [['spark_blue_' + name, 0], ['spark_gold_' + name, .25]]) {
-  p.turn(b, 0, 25 * wave(u, phase, 15), 12 * wave(u, phase + .1, 10))
-  p.grow(b, .75 + .35 * abs(wave(u, phase, 9)))
- }
-}
-
+// The body points into the slide while front wheels and controls countersteer together.
 function driftPose(p, id, u, d) {
  const sway = wave(u, 0, 3)
  if (isBike(id)) {
-  p.turn('heart', 0, (16 + 2 * sway) * d)
+  p.turn('heart', 0, -(12 + 2 * sway) * d)
   bikeLean(p, (30 + 2 * wave(u, .2, 3)) * d)
-  p.turn('fork', 0, -10 * d)
+  p.turn('fork', 0, (23 + 2 * sway) * d)
  } else {
-  p.turn('heart', 0, (22 + 3 * sway) * d)
-  for (const name of sides.map(side)) p.turn('knuckle_' + name, 0, -14 * d - 3 * sway * d)
-  p.turn('steering', 0, 0, -45 * d - 10 * sway * d)
+  p.turn('heart', 0, -(15 + 2 * sway) * d)
+  for (const name of sides.map(side)) p.turn('knuckle_' + name, 0, (25 + sway) * d)
+  p.turn('steering', 0, 0, -(65 + 10 * sway) * d)
   p.turn('body', 0, 0, (-5 - wave(u, .2, 3)) * d)
  }
- smokePose(p, id, u, 6)
- sparkPose(p, id, u)
 }
 
 function vibrate(p, u, amount, cycles) {
@@ -528,7 +506,6 @@ function clipPose(p, id, key, u, length) {
     vibrate(p, u, .2 + .35 * k, 24)
     p.move('body', 0, -1 * k * (.5 + .5 * wave(u, 0, 6)))
     p.turn('body', 1.5 * k)
-    smokePose(p, id, u, 5, k)
     // The stationary rear tyre spins in place: six whole turns, so it blends out cleanly.
     p.turn('wheel_rear', -360 * 6 * ramp(u, .05, .9))
    } else {
@@ -553,7 +530,6 @@ function clipPose(p, id, key, u, length) {
    }
    const hops = strike(u, .75, .07) + strike(u, .88, .07)
    p.move('body', 0, 2.2 * hops)
-   smokePose(p, id, u, 6, hold(u, .04, .12, .56, .66))
    break
   }
   case 'steer': steerPose(p, id, sweep(4 * u)); break
@@ -602,7 +578,7 @@ export function kartClips(id) {
    continue
   }
   const entry = {animation_length: length, loop, bones: track(id, key, length, step)}
-  if (key === 'steer') entry.anim_time_update = '2 + v.steer'
+  if (key === 'steer') entry.anim_time_update = '2 + v.steer * (1 - math.clamp(v.drift_l + v.drift_r, 0, 1))'
   if (key === 'throttle') entry.anim_time_update = '2 + v.throttle'
   if (key === 'drive') entry.anim_time_update = 'q.anim_time + q.delta_time * math.clamp(q.ground_speed / 4, 0.4, 2.5)'
   out[name] = entry
@@ -631,11 +607,7 @@ export function kartSampler(id, bones, clips) {
   let turns = clip.turns?.(u) ?? 0
   if (clip.over) turns = 2 * time / clips[clip.over].animation_length
   for (const name of wheels) pose[name].rotation[0] += wrap(360 * turns)
-  const stage = clip.layer === 'drift' ? Math.min(3, 1 + Math.floor(3 * u)) : 0
-  const smoke = clip.layer === 'drift' || (key === 'showoff' && isBike(id)) || key === 'finish'
-  const visible = name => flames.test(name) ? false
-   : smokes.test(name) ? smoke
-   : blues.test(name) ? stage === 2 : golds.test(name) ? stage === 3 : true
+  const visible = name => !legacyEffect.test(name)
   return {pose, visible}
  }
 }

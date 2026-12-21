@@ -16,7 +16,7 @@ const gaitProfiles={
  pharaoh_colossus:{pitch:1.1,yaw:1.4,roll:1.6,limb:.83,idle:.25,follow:.8},
  apep_serpent:{pitch:0,yaw:0,roll:0,limb:1,idle:.36,follow:1.12},
  sha_stalker:{pitch:1.1,yaw:.4,roll:.7,limb:.92,idle:.46,follow:1.1},
- ammit_devourer:{pitch:.65,yaw:.8,roll:1.3,limb:.82,idle:.42,follow:1.03},
+ ammit_devourer:{pitch:.23,yaw:.28,roll:.35,limb:.54,idle:.4,follow:.83},
  sekhmet_lioness:{pitch:.85,yaw:1.05,roll:1.15,limb:.95,idle:.4,follow:1.05},
  serket_scorpion:{pitch:.2,yaw:.28,roll:.42,limb:.92,idle:.48,follow:1.18},
  babi_baboon:{pitch:1.3,yaw:.55,roll:.95,limb:.88,idle:.44,follow:1.12}
@@ -42,13 +42,21 @@ export function animate(p){
   const key=add(name,n,true)
   // No steady body bob at rest. Read the head, tail, or crest first.
   key('body',t=>moving?[gait.pitch*wave(2*t-.125),gait.yaw*wave(t-.075),gait.roll*wave(t)]:[0,0,0])
+  if(slither){
+   // Relative yaw differences produce one traveling wave, not eight additive swings.
+   // Global yaw per segment stays within 14 degrees of the neutral trailing chain.
+   // Plant both proximal joints, then ease the wave in across joints two and three.
+   const heading=(i,t)=>i<2?0:14*wave(t-i*.105)*(.62+.38*i/7)*Math.min(1,(i-1)/3)
+   for(let i=0;i<8;i++)key('tail'+i,t=>[0,moving?heading(i,t)-heading(i-1,t):0,0])
+  }
   for(const [joint,{wave:w,phase,gait:limb,flex}] of Object.entries(p.joints)){
    if((limb&&!moving)||(w.every(v=>!v)&&!flex))continue
+   // The raised front stays facing forward during locomotion; only the tail carries the wave.
+   if(slither&&moving&&/^(neck\d|hood|head|jaw)$/.test(joint)){key(joint,()=>[0,0,0]);continue}
    const k=limb?gait.limb:moving?gait.follow:gait.idle
    // Ease into and out of a lifted step. Keep idle coils and feet anchored.
    const lift=t=>moving&&flex?Math.max(0,Math.cos(2*Math.PI*(t-phase)))**2:0
-   const along=slither&&joint.startsWith('tail')?(moving?1.16:0):1
-   key(joint,t=>w.map((v,i)=>(v*wave(t-phase)*k+(flex?.[i]??0)*lift(t)*k)*along))
+   key(joint,t=>w.map((v,i)=>v*wave(t-phase)*k+(flex?.[i]??0)*lift(t)*k))
   }
   if(moving&&!slither){
    // Track the lowest support point as the weight transfers. This removes the
@@ -58,6 +66,7 @@ export function animate(p){
   }
  }
  for(const [name,[length,,move]] of Object.entries(actions[p.id]))move(add(name,length*20),p)
+ if(p.boss)clips['animation.modelling.'+p.id+'.attack'].particle_effects=impactDust()
  const hit=add('hit',9)
  hit('body',t=>mul([12,0,-8],Math.sin(Math.PI*t**.6)))
  hit('body',t=>[0,.8*Math.sin(t*Math.PI),1.5*Math.sin(t*Math.PI)],'position')
@@ -66,6 +75,8 @@ export function animate(p){
  if(contact!==undefined)rest(p,clips['animation.modelling.'+p.id+'.death'],contact)
  return clips
 }
+export const dustParticle='minecraft:falling_dust_sand_particle'
+const impactDust=()=>Object.fromEntries(['0.95','1.00','1.10'].map(time=>[time,sides.map(([,side])=>({effect:'fist_dust',locator:'fist_dust_'+side}))]))
 // Lowest point of the posed rig, in model pixels, at keyframe time. Bones turn the way the game and the
 // offline renderer turn them: exported X and Z against the axes, Y with them, applied X then Y then Z.
 function lowest(p,clip,time){
@@ -155,7 +166,7 @@ export const actions={
    k('body',t=>[6*rear(t)-6*snap(t),0,0])
    k('body',t=>[0,1*rear(t)-.5*snap(t),-3*snap(t)],'position')
    k('head',t=>[18*rear(t)-14*snap(t),0,0])
-   k('jaw',t=>[-48*rear(t)*fade(t,.42,.5),0,0])
+   k('jaw',t=>[-36*rear(t)*fade(t,.42,.5),0,0])
    k('mane',t=>[-6*rear(t),0,0])
    for(const [s,c] of sides)k('leg_f'+c,t=>[-12*rear(t)+14*snap(t),0,0])
   }]
@@ -194,6 +205,9 @@ export const actions={
     k('leg_'+c,t=>[-24*rear(t)+6*pound(t),0,0])
    }
    k('head',t=>[-14*rear(t)+6*pound(t),0,0])
+   k('tail',t=>[-5*rear(t)+5*pound(t),0,0])
+   k('tail_mid',t=>[8*hump(t,.19,.62)-5*hump(t,.56,.91),0,0])
+   k('tail_tip',t=>[11*hump(t,.25,.66)-8*hump(t,.61,.95),0,0])
   }]
  }
 }
@@ -214,7 +228,7 @@ export const deaths={
   k('halo',t=>[50*ramp(t,.1,.4),0,0])
   k('sun',t=>[0,0,40*fade(t,0,.4)])
  },.74],
- apep_serpent:[2.2,'The death clip thrashes the neck, then lets it fall across the coil with the jaw open.',(k,p)=>{
+ apep_serpent:[2.2,'The death clip thrashes the neck, then lets it collapse toward the trail with the jaw open.',(k,p)=>{
   k('body',t=>[0,20*shudder(t,.3,4),-30*ramp(t,.35,.8)])
   for(let i=0;i<4;i++)k('neck'+i,t=>[(i===0?-70:-12)*land(t,.25+i*.05,.7+i*.04)+10*shudder(t,.3,5),6*shudder(t,.35,4),0])
   k('head',t=>[-10*ramp(t,.4,.8),30*ramp(t,.5,.9),0])
@@ -269,5 +283,7 @@ export const deaths={
    k('leg_'+c,t=>[-16*ramp(t,.4,.85),0,s*8*ramp(t,.4,.85)])
   }
   k('head',t=>[-12*ramp(t,.4,.9),0,-16*ramp(t,.5,.9)])
+  k('tail_mid',t=>[9*land(t,.34,.78),0,0])
+  k('tail_tip',t=>[14*land(t,.39,.87),0,0])
  },.66]
 }

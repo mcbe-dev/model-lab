@@ -6,7 +6,7 @@ A tea roaster on four wheels. It turns fresh leaves in its bamboo drum over a ch
 
 [Standalone add-on](roaster_cart.mcaddon) · [Blockbench project](roaster_cart.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:roaster_cart ~ ~ ~`. This creature rig has 9 bones and 33 cubes. The entity has 34 health. It plays `roast` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:roaster_cart ~ ~ ~`. This creature rig has 6 bones and 30 cubes. The entity has 34 health. It plays `roast` every twelve seconds at rest.
 
 <!-- clips:start -->
 
@@ -16,7 +16,7 @@ Enable both packs and run `/summon modelling:roaster_cart ~ ~ ~`. This creature 
 
 ![roaster_cart full animation reel](previews/roaster_cart-all.gif)
 
-idle → roll ×3 → roast → hit → death
+idle → roll → roast → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/roaster_cart-idle.gif) · 2.4 s · loop | [Roll](previews/roaster_cart-roll.gif) · 0.8 s · loop |
+| [Idle](previews/roaster_cart-idle.gif) · 2.4 s · loop | [Roll](previews/roaster_cart-roll.gif) · 2.4 s · loop |
 |:---:|:---:|
 | ![roaster_cart idle](previews/roaster_cart-idle.gif) | ![roaster_cart roll](previews/roaster_cart-roll.gif) |
 

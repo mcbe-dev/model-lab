@@ -35,40 +35,24 @@ function booster(bone, box, parent, {bx, by, bz, hinge, width = 7, opening = 10}
  }
 }
 // The item launcher: a brass mortar tube under a bonnet hinged at its front edge.
-function launcher(bone, box, parent, {x, y, z, hinge, lid, width = 12, length = 8, tube = 5}) {
- bone('bonnet', ...hinge, parent)
+function launcher(bone, box, parent, {x, y, z, hinge, lid, width = 12, length = 8, tube = 5, reverse = false}) {
+ bone('bonnet', hinge[0], hinge[1], hinge[2] + (reverse ? length : 0), parent)
  box(lid, x, hinge[1] + .5, hinge[2] + length / 2, width, 1, length)
  box('brassplate', x, hinge[1] + 1.5, hinge[2] + length / 2, 2, 1, 2)
  bone('launcher', x, y - 2, z, parent)
  box('brassplate', x, y, z, 3, tube, 3)
  box('iron', x, y + tube / 2 - .5, z, 1, 1, 1)
 }
-// The axle case holds the tire smoke and both spark stages.
 function axleCase(bone, box, parent, [x, y, z], [w, h, d]) {
  bone('axle_case', x, y, z, parent)
  box('iron', x, y, z, w, h, d)
- for (let i = 0; i < 4; i++) {
-  bone('smoke_' + i, x, y, z, parent)
-  box('smoke', x, y, z, 2, 2, 2)
- }
- for (let i = 0; i < 8; i++) {
-  bone('spark_' + i, x, y, z, parent)
-  box(i < 4 ? 'sparkmint' : 'sparkgold', x, y, z, 1, 1, 1)
- }
 }
-// Tailpipe steam for the base clips, whistle steam for the actions.
+// Only physical valves remain in the rig. Emitters sit on fixed mount points.
 function exhaust(bone, box, parent, pipe, whistle) {
- for (let i = 0; i < 3; i++) {
-  bone('steam_' + i, ...pipe, parent)
-  box('steam', ...pipe, 3 - (i > 1 ? 1 : 0), 3 - (i > 1 ? 1 : 0), 3 - (i > 1 ? 1 : 0))
- }
+ bone('exhaust_mount', ...pipe, parent)
  bone('whistle', ...whistle, parent)
  box('brassplate', ...whistle, 3, 3, 3)
  box('iron', whistle[0], whistle[1] + 2, whistle[2], 1, 1, 1)
- for (let i = 3; i < 6; i++) {
-  bone('steam_' + i, ...whistle, parent)
-  box('steam', ...whistle, 2, 2, 2)
- }
 }
 
 // Shared car frame: floor pan, hollow nose and rear housings, cockpit with seat and steering wheel.
@@ -99,7 +83,7 @@ function car(bone, box, look) {
  box('brassplate', 0, 10.5, -3.5, 6, 1, 1)
  for (const s of sides) box('iron', s * 2.5, 13, -3.5, 1, 4, 1)
  box('enamel', 0, 13, -3.5, 2, 2, 1)
- launcher(bone, box, 'body', {x: 0, y: 11, z: -10.5, hinge: [0, 14, -nose], lid: look.bonnet, length: nose - 7})
+ launcher(bone, box, 'body', {x: 0, y: 11, z: -10.5, hinge: [0, 14, -nose], lid: look.bonnet, length: nose - 7, reverse: look.reverseBonnet})
  exhaust(bone, box, 'body', look.pipe, look.whistle)
  axleCase(bone, box, 'heart', [0, Math.min(rear.r - 1, 4.5), rear.z], [6, 4, 5])
  for (const s of sides) {
@@ -139,8 +123,8 @@ export function addKarts(products) {
   })
   car(bone, box, {
    front: {z: 9, r: 4, w: 4}, rear: {z: 9.5, r: 6, w: 5}, track: 11, deck: 8.5,
-   pan: 'steamer', shell: 'enamel', rail: 'weave', roof: 'weave', bonnet: 'weave',
-   pipe: [-4, 20, 9.5], whistle: [4, 17.5, 9]
+   pan: 'steamer', shell: 'enamel', rail: 'weave', roof: 'weave', bonnet: 'weave', reverseBonnet: true,
+   pipe: [-4, 20.3, 9.5], whistle: [4, 17.5, 9]
   })
   bone('trim', 0, 7, 0, 'body')
   box('rod', -4, 17.5, 9.5, 2, 5, 2)

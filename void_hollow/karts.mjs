@@ -121,16 +121,7 @@ function effects(k,a){
  const mast=a.mast??8
  bone('flag','body',fx,fy,fz)(fx,fy,fz,1,mast,1,'rock')
  bone('cloth','flag',fx+.5,fy+mast-2,fz)(fx+2,fy+mast-3.5,fz,3,3,1,'checker')
- // Exhaust puff inside the right exhaust pipe.
- const [px,py,pz]=a.puff
- bone('puff','body',px,py+.5,pz)(px,py,pz,1,1,1,'smoke')
- // Drift smoke and three spark stages wait in the rear hubs.
- for(const s of sides){
-  const [wx,wy,wz]=a.rear,x=s*wx
-  const x2=k.bike?0:x
-  for(const n of [1,2])bone('smoke_'+name(s)+'_'+n,a.base??'root',x2,wy,wz)(x2,wy-.5,wz,1,1,1,'smoke')
-  for(const [n,paint] of [[1,'amethyst'],[2,'pink'],[3,'spark']])bone('spark_'+name(s)+'_'+n,a.base??'root',x2,wy,wz)(x2,wy-.5,wz,1,1,1,paint)
- }
+ // Particle locators are attached in kart-thrust.mjs; no smoke or debris boxes.
  k.anchor=a
  k.mark=cube=>housing.add(cube)
 }
@@ -172,9 +163,9 @@ function effects(k,a){
  for(const c of [nose,engine,back,...pods,pipes[0]])k.mark(c)
 }
 
-// Geode Buggy: a tall off-road buggy in a basalt roll cage, raw geodes on its pods.
+// Geode Buggy: a tall open-seat off-road buggy with raw geodes on its pods.
 {
- const k=kart('geode_buggy','A tall basalt buggy on four big tread wheels. A roll cage of basalt bars surrounds the open seat, raw geodes ride on the side pods and a fan turns on the engine deck.',
+ const k=kart('geode_buggy','A tall basalt buggy on four big tread wheels. The raised bucket seat is open, with raw geodes on its side pods and a turning fan on the rear deck.',
   'Buggies were built to haul geodes up from the lower terraces. Racing started when two drivers took the long way home at the same time.',
   {center:12,span:60,collision:{width:1.6,height:1.2},seat:[0,.5,-.2],wheels:{front:[11,5,-11,5,4],rear:[11,5,11,5,4]}})
  const {bone}=k
@@ -189,15 +180,9 @@ function effects(k,a){
   pods.push(body(s*5.5,7,3,4,5,12,'enamel'))
   body(s*5.5,12,-1.5,2,2,2,'crystal')
   body(s*5,12,-2.5,1,3,1,'pink')
-  body(s*6,7,-5,1,12,1,'rock')
-  body(s*6,7,11,1,13,1,'rock')
-  body(s*6,19,3,1,1,15,'rock')
   pipes.push(body(s*4.5,8,20,2,2,2,'rock'))
   body(s*5,14,18,2,3,2,'crystal')
  }
- body(0,19,-5,11,1,1,'rock')
- body(0,20,11,11,1,1,'rock')
- for(const s of sides)body(s*6,20,-5,1,1,1,'ivory')
  body(0,7,-9,10,4,6,'plate')
  body(0,11,-7,1,2,3,'rock')
  body(0,7,4,8,2,6,'rock')
@@ -330,10 +315,10 @@ export const clips={
  idle:{length:2,loop:true,base:'idle'},
  drive:{length:.9,loop:true,base:'drive'},
  reverse:{length:1.8,loop:true,base:'reverse'},
- steer:{length:1.8,layer:'time',over:'drive',time:'0.9 + 0.9 * v.steer'},
+ steer:{length:1.8,layer:'time',over:'drive',time:'0.9 + 0.9 * v.front_steer'},
  pitch:{length:1.8,layer:'time',over:'drive',time:'0.9 + 0.9 * v.accel'},
- drift:{length:.9,loop:true,layer:'weight',over:'drive'},
- drift_fx:{length:2.7,layer:'time',over:'drive',time:'v.drift_fx'},
+ drift:{length:.9,layer:'time',over:'drive',time:'0.45 + 0.45 * v.drift_signed'},
+ drift_fx:{length:2.7,loop:true,layer:'effect',over:'drive'},
  start:{length:2.4,over:'idle',rotor:1500},
  boost:{length:1.8,over:'drive',rotor:2400},
  nitro:{length:2.7,over:'drive',rotor:2400},
@@ -384,9 +369,11 @@ export function clipPose(k,clip,t){
   if(bike){
    set('lean','rotation',[0,0,-16*s])
    set('lean','position',[0,.5*abs(s),0])
-   set('fork','rotation',[0,9*s,0])
+   set('fork','rotation',[0,14*s,0])
   }else{
-   lr(s2=>set('steer_'+name(s2),'rotation',[0,20*s,0]))
+   // Facing -Z, negative model X is the driver's right (positive heading yaw).
+   // The inside wheel has the tighter radius; the outside wheel has less yaw.
+   lr((side,suffix)=>set('steer_'+suffix,'rotation',[0,s*(16-5*side*s),0]))
    set('helm','rotation',[0,0,-90*s])
    set('body','rotation',[0,0,3*s])
   }
@@ -399,36 +386,10 @@ export function clipPose(k,clip,t){
   if(bike)set('cowl','position',[0,-.8*brake,0])
  }
  if(clip==='drift'){
-  // Hold the weight shift while the drift layer blends; do not rattle the chassis.
-  if(bike){
-   set('root','rotation',[0,8,0])
-   set('lean','rotation',[0,0,-14])
-   set('fork','rotation',[0,-8,0])
-  }else{
-   set('root','rotation',[0,22,0])
-   lr(s=>set('steer_'+name(s),'rotation',[0,-12,0]))
-   set('helm','rotation',[0,0,50])
-   set('body','rotation',[0,0,4])
-  }
- }
- if(clip==='drift_fx'&&t>=.05){
-  // Smoke cycles every 0.3 s from the tire patch. Sparks change color every 0.85 s.
-  const stage=t<.9?1:t<1.8?2:3
-  lr((s,n)=>{
-   const q=((t-.05+.15)%.3)/.3
-   const fade=v=>(2+4.5*v)*(1-smooth((v-.7)/.3))
-   const tread=[s*.5,-ry+1,rr+.8]
-   for(const m of [1,2]){
-    const p=((t-.05+.15*(m-1))%.3)/.3
-    set('smoke_'+n+'_'+m,'position',[tread[0]+s*(1+2.5*p),tread[1]+1.5+4*p,tread[2]+2+7*p])
-    set('smoke_'+n+'_'+m,'scale',Array(3).fill(fade(p)||1e-3))
-   }
-   for(const m of [1,2,3]){
-    const on=m===stage,flick=(Math.floor(t*20)+m+(s>0?1:0))%2
-    set('spark_'+n+'_'+m,'position',on?[tread[0]-s*.4*flick,tread[1]+.3*flick,tread[2]+1.5+.8*q]:[0,0,0])
-    set('spark_'+n+'_'+m,'scale',on?[2+.6*flick,2,4+2*flick]:[1,1,1])
-   }
-  })
+  const s=(t-.45)/.45
+  set('root','rotation',[0,(bike?8:17)*s,0])
+  if(bike)set('lean','rotation',[0,0,-11*s])
+  else set('body','rotation',[0,0,4*s])
  }
  if(clip==='start'){
   // Three revs on the line, each louder, then the clutch drops.
@@ -437,11 +398,7 @@ export function clipPose(k,clip,t){
   set('body','rotation',[0,0,.8*rev])
   const launch=hold(t,1.95,2.05,2.15,2.4)
   add('body','position',[0,-.7*launch,.6*launch])
-  const puff=[0,1,2].map(i=>clamp((t-.3-.6*i)/.45)).find(v=>v>0&&v<1)
-  if(puff!==undefined){
-   set('puff','position',[0,1.5+3*puff,2+3*puff])
-   set('puff','scale',Array(3).fill(1.5+2*puff))
-  }
+
  }
  if(clip==='boost'||clip==='nitro'){
   const big=clip==='nitro',out=big?hold(t,0,.2,2.2,2.5):hold(t,0,.2,1.35,1.6)
@@ -554,13 +511,17 @@ const basePose=(k,clip,t)=>{
 }
 // Preview inputs for the layers: the steering sweeps right, left and back to center.
 export const sweep=t=>sin(tau*t/1.8)
+// Blend toward counter-steering, rather than adding a second wheel/helm transform.
+export const driftSteer=(steer,direction)=>steer*(1-abs(direction))-.8*direction
 // Everything the GIF of a clip shows at time t, with baked turns of the wheels and fan.
 export function previewPose(k,clip,t,{turns=true}={}){
  const c=clips[clip],parts=[basePose(k,clip,t)]
  if(clip==='steer')parts.push(clipPose(k,'steer',.9+.9*sweep(t)))
  else if(clip==='pitch')parts.push(clipPose(k,'pitch',.9+.9*sweep(t)))
- else if(clip==='drift')parts.push(clipPose(k,'steer',.9+.45),clipPose(k,'drift',t))
- else if(clip==='drift_fx')parts.push(clipPose(k,'steer',.9+.45),clipPose(k,'drift',t%.9),clipPose(k,'drift_fx',t))
+ else if(clip==='drift'||clip==='drift_fx'){
+  const d=sweep(1.8*t/c.length)
+  parts.push(clipPose(k,'steer',.9+.9*driftSteer(.55*d,d)),clipPose(k,'drift',.45+.45*d))
+ }
  else if(!c.base)parts.push(clipPose(k,clip,t))
  const pose=compose(...parts)
  if(turns)for(const [part,{axis}] of Object.entries(spinning(k))){

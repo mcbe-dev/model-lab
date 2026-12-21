@@ -54,7 +54,7 @@
           "v.caravan_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.caravan_fade + q.delta_time) : 0.0;",
           "v.turn = q.body_y_rotation - (v.yaw ?? q.body_y_rotation); v.turn = v.turn - 360 * math.round(v.turn / 360); v.yaw = q.body_y_rotation;",
           "t.k = math.min(1, q.delta_time * 6); v.steer = math.lerp(v.steer ?? 0, math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90, -1, 1), t.k); v.steer_left = math.max(0, -v.steer); v.steer_right = math.max(0, v.steer);",
-          "t.d = q.property('modelling:drift'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0;",
+          "t.d = q.property('modelling:drift'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0; v.steer_share = 1 - math.clamp(v.drift_left + v.drift_right, 0, 1);",
           "v.spark_1 = math.lerp(v.spark_1 ?? 0, v.drift_time > 0.8 && v.drift_time <= 1.8, t.k); v.spark_2 = math.lerp(v.spark_2 ?? 0, v.drift_time > 1.8 && v.drift_time <= 3, t.k); v.spark_3 = math.lerp(v.spark_3 ?? 0, v.drift_time > 3, t.k);",
           "t.a = (q.ground_speed - (v.last_speed ?? q.ground_speed)) / math.max(q.delta_time, 0.01); v.last_speed = q.ground_speed; v.accel = math.lerp(v.accel ?? 0, math.clamp(t.a / 4, -1, 1), math.min(1, q.delta_time * 4)); v.surge = math.max(0, v.accel); v.brake = math.max(0, -v.accel);",
           "v.backing = (q.position_delta(2) * math.cos(q.body_y_rotation) - q.position_delta(0) * math.sin(q.body_y_rotation)) < -0.003;"
@@ -62,10 +62,10 @@
         "animate": [
           "state",
           {
-            "steer_left": "v.steer_left"
+            "steer_left": "v.steer_left * v.steer_share"
           },
           {
-            "steer_right": "v.steer_right"
+            "steer_right": "v.steer_right * v.steer_share"
           },
           {
             "drift_left": "v.drift_left"
@@ -101,7 +101,10 @@
         "boost_plume": "modelling:aurora_caravan_boost_plume",
         "nitro_plume": "modelling:aurora_caravan_nitro_plume",
         "boost_embers": "modelling:aurora_caravan_boost_embers",
-        "nitro_embers": "modelling:aurora_caravan_nitro_embers"
+        "nitro_embers": "modelling:aurora_caravan_nitro_embers",
+        "stock_steam": "minecraft:balloon_gas_particle",
+        "stock_smoke": "minecraft:balloon_gas_particle",
+        "stock_spark": "minecraft:basic_crit_particle"
       }
     }
   }

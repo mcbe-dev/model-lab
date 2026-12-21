@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Sha Stalker texture](previews/sha_stalker-texture.png) | ![Sha Stalker icon](previews/sha_stalker-icon.png) |
 
-The editable project contains 36 cubes. Inspect the [geometry](RP/models/entity/sha_stalker.geo.json), [texture](RP/textures/entity/sha_stalker.png), [clips](RP/animations/sha_stalker.animation.json), [controller](RP/animation_controllers/sha_stalker.json) and [behavior](BP/entities/sha_stalker.json) and [loot](BP/loot_tables/entities/sha_stalker.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 54 cubes. Inspect the [geometry](RP/models/entity/sha_stalker.geo.json), [texture](RP/textures/entity/sha_stalker.png), [clips](RP/animations/sha_stalker.animation.json), [controller](RP/animation_controllers/sha_stalker.json) and [behavior](BP/entities/sha_stalker.json) and [loot](BP/loot_tables/entities/sha_stalker.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

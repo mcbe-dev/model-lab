@@ -3,6 +3,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {editorEffects, packThrust, rigThrust} from './kart-thrust.mjs'
+import {replaceSolidFx} from './vanilla-fx.mjs'
 import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
@@ -234,9 +235,10 @@ for (const p of products) {
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
  if (p.kart) rigThrust(p)
+ const clips = mob ? animate(p) : {}
+ const stock = mob ? replaceSolidFx(p, clips) : {}
  const tree = editorTree(p)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
- const clips = mob ? animate(p) : {}
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
  const view = mob ? visibleBounds(bones, clips) : {}
@@ -250,6 +252,10 @@ for (const p of products) {
   if (p.kart) kartFiles(p, clips, files, {dimSteps, dimInterval, egg: eggs[id]})
   else entityFiles(p, clips, files)
   if (p.kart) packThrust(id, clips, files)
+  if (Object.keys(stock).length) {
+   const client = files['RP/entity/' + id + '.entity.json']['minecraft:client_entity'].description
+   client.particle_effects = {...client.particle_effects, ...stock}
+  }
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

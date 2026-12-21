@@ -2,6 +2,8 @@ import {shell,rock,gem,eye,ivory,membrane} from './void_watcher/palette.mjs'
 const rgba=hex=>parseInt(hex+'ff',16)
 const web=membrane.map(rgba)
 const stone=rock.map(rgba),light=gem.map(rgba),horn=ivory.map(rgba)
+export const machinePanelPalette={iron:['221b2d','342a46','544365','746080','a491a9','c3afba'],violet:['35223f','57365d','754c80','9467a0']}
+const panelIron=machinePanelPalette.iron.map(rgba),panelViolet=machinePanelPalette.violet.map(rgba)
 export function surface(style,side,x,y,w,h){
  const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2)
  const edge=Math.min(x,y,w-1-x,h-1-y),top=side===4
@@ -23,6 +25,32 @@ export function surface(style,side,x,y,w,h){
    return web[base+hem>75?0:base+hem>62?1:2]
   }
   return web[y<h*.33?0:y<h*.65?1:2]
+ }
+ // Purpose-built panels: a removable auger cowl, the reel service hatch and catcher lid.
+ // Reserve brighter violet for upper bevels; bolts are iron, and recessed seams stay dark.
+ if(style==='auger_cowl'||style==='mower_service'||style==='mower_catcher'){
+  const iron=panelIron,violet=panelViolet
+  if(!top)return surface(style==='mower_catcher'?'trim':'enamel',side,x,y,w,h)
+  const center=x===w/2-1||x===w/2
+  if(edge===0)return lit?iron[3]:iron[0]
+  if(style==='mower_catcher'){
+   if(y===h-2&&(x===2||x===w-3))return iron[4] // catcher hinges
+   if(y===1&&center)return iron[5] // release latch
+   return y===2?iron[0]:violet[y<h/2?2:1]
+  }
+  if((x===1||x===w-2)&&(y===1||y===h-2))return iron[y===1?5:4]
+  if(edge===1)return iron[lit?2:0]
+  if(style==='auger_cowl'){
+   if(center)return iron[y===2?5:y===h-3?3:1] // lift spine
+   if((x===3||x===w-4)&&y>1&&y<h-2)return iron[y%2===0?0:3] // paired cooling slots
+   if(y===2||y===h-3)return violet[y===2?3:0]
+   return (x<w/2)===(y<h/2)?violet[1]:violet[2]
+  }
+  if(y===2&&(x===3||x===w-4))return iron[5] // two latch pins
+  if(center)return y===3?iron[4]:y===4?iron[0]:violet[1]
+  if(y===h-3&&(x===2||x===3||x===w-3||x===w-4))return iron[3]
+  if(x===2||x===w-3)return violet[x<w/2?3:0]
+  return y<h/2?violet[2]:violet[1]
  }
  // Machine enamel is the matte violet of the closed eyelid seam, so it never glows.
  if(style==='enamel'){

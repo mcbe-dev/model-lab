@@ -143,6 +143,12 @@ The salvagers carry [Sea Pearls](sea_pearl/), [Tarnished Doubloons](tarnished_do
 /give @s modelling:salvage_hook
 ```
 
+## Steering and particles
+
+Front knuckles have distinct inner/outer steering angles. The wheel or bike fork follows the named direction in both steering and drift; a single controller selects the normal steering pose or drift pose so the two cannot add together. The body still yaws into the drift.
+
+Tailpipes and wheel contacts use stock Bedrock [vapor](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/balloon_gas.json) and [sparks](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/electric_spark.json). The harbor machines use stock bubbles, splash and vapor. No engine hardware is attached to the effects. The custom pixel boost and nitro plumes are unchanged. Offline GIFs approximate the stock particles and do not replace a live client check.
+
 ## Rebuild and review
 
 Run these commands from this directory with Node.js 24. The build writes the editable Blockbench sources, standalone packs, combined archive, previews and galleries. Save hand edits separately before rebuilding.

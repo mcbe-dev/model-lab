@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Pharaoh Colossus texture](previews/pharaoh_colossus-texture.png) | ![Pharaoh Colossus icon](previews/pharaoh_colossus-icon.png) |
 
-The editable project contains 138 cubes. Inspect the [geometry](RP/models/entity/pharaoh_colossus.geo.json), [texture](RP/textures/entity/pharaoh_colossus.png), [clips](RP/animations/pharaoh_colossus.animation.json), [controller](RP/animation_controllers/pharaoh_colossus.json) and [behavior](BP/entities/pharaoh_colossus.json) and [loot](BP/loot_tables/entities/pharaoh_colossus.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 122 cubes. Inspect the [geometry](RP/models/entity/pharaoh_colossus.geo.json), [texture](RP/textures/entity/pharaoh_colossus.png), [clips](RP/animations/pharaoh_colossus.animation.json), [controller](RP/animation_controllers/pharaoh_colossus.json) and [behavior](BP/entities/pharaoh_colossus.json) and [loot](BP/loot_tables/entities/pharaoh_colossus.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

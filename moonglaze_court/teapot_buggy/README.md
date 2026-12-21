@@ -6,7 +6,7 @@ A cobalt teapot on four wheels. It brings tea to anyone sitting alone on the ter
 
 [Standalone add-on](teapot_buggy.mcaddon) · [Blockbench project](teapot_buggy.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:teapot_buggy ~ ~ ~`. This creature rig has 9 bones and 61 cubes. The entity has 30 health. It plays `pour` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teapot_buggy ~ ~ ~`. This creature rig has 6 bones and 58 cubes. The entity has 30 health. It plays `pour` every twelve seconds at rest.
 
 <!-- clips:start -->
 

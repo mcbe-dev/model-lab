@@ -9,6 +9,7 @@ import {items,arm,styles,orient} from './items.mjs'
 import {renderScene} from './scene.mjs'
 import {previews,fade} from './karts.mjs'
 import {previewThrust,thrustAlpha} from './kart-thrust.mjs'
+import {previewStock,stockAlpha} from './vanilla-effects.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
 const {sin,cos,PI}=Math
@@ -183,25 +184,41 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  }
   }
 
-  if(!audit&&p.kart&&mode==='hero'&&p.clips[clip]?.particle_effects){
+  if(!audit&&mode==='hero'&&p.clips[clip]&&(p.kart||p.clips[clip].particle_effects)){
    const locators=Object.fromEntries(bones.flatMap(bone=>Object.entries(bone.locators??{}).map(([name,point])=>[name,[bone.name,point]])))
    const births=new Map()
-   const sprites=previewThrust(p.clips[clip].particle_effects,t,(name,birth)=>{
+   const origin=(name,birth)=>{
     const locator=locators[name];if(!locator)return null
     if(!births.has(birth))births.set(birth,boneTransforms(bones,pose(p,clip,birth)))
     const tf=births.get(birth)[locator[0]]
     return [tf(locator[1]),tf([0,0,1],true),tf([1,0,0],true),tf([0,1,0],true)]
-   }).map(({xyz,forward,...rest})=>{
+   }
+   const animation=p.clips[clip]
+   const items=[...previewThrust(animation.particle_effects,t,origin),
+    ...previewStock(animation.particle_effects,t,origin,animation.loop===true?animation.animation_length:0)]
+   if(p.kart&&previews[clip]?.base){
+    const base=p.clips[previews[clip].base],phase=t%base.animation_length
+    items.push(...previewStock(base.particle_effects,phase,(name,birth)=>origin(name,Math.max(0,t-phase+birth)),base.animation_length))
+   }
+   if(p.kart&&/^drift_(left|right)$/.test(clip)){
+    items.push(...previewStock(p.clips.drift_sparks.particle_effects,t,origin))
+   }
+   if(clip==='drift_sparks'&&p.kart){
+    const base=p.clips.drive,phase=t%base.animation_length
+    items.push(...previewStock(base.particle_effects,phase,origin,base.animation_length))
+   }
+   const sprites=items.map(({xyz,forward,...rest})=>{
     const at=project(world(xyz)),tip=project(world(xyz.map((c,j)=>c+forward[j]*2)))
     const dx=tip[0]-at[0],dy=tip[1]-at[1],length=Math.hypot(dx,dy)||1
-    return {...rest,at,axis:[dx/length,dy/length]}
+    return {...rest,at,axis:rest.screenFacing?[1,0]:[dx/length,dy/length]}
    }).sort((a,b)=>a.at[2]-b.at[2])
-   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch,spark} of sprites){
+   for(const {at:[sx,sy,z],axis:[vx,vy],rgb,alpha,radius,stretch,spark,stock,frame} of sprites){
     const r=Math.max(1.2,radius*scale*factor),extent=r*stretch
     for(let y=Math.max(0,Math.floor(sy-extent));y<Math.min(h,Math.ceil(sy+extent));y++)for(let x=Math.max(0,Math.floor(sx-extent));x<Math.min(w,Math.ceil(sx+extent));x++){
      const i=y*w+x;if(z<zbuf[i])continue
      const dx=x+.5-sx,dy=y+.5-sy
-     const blend=alpha*thrustAlpha(.5+(dx*vx+dy*vy)/(2*extent),.5+(-dx*vy+dy*vx)/(2*r),spark)
+     const u=.5+(dx*vx+dy*vy)/(2*extent),v=.5+(-dx*vy+dy*vx)/(2*r)
+     const blend=alpha*(stock?stockAlpha(stock,u,v,frame):thrustAlpha(u,v,spark))
      for(let c=0;c<3;c++)buf[4*i+c]=Math.round(buf[4*i+c]*(1-blend)+rgb[c]*blend)
     }
    }
@@ -297,7 +314,7 @@ if(!process.argv.includes('--still'))for(const p of selected.filter(p=>p.mob)){
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
    (reelPose,key,t)=>draw(key,t,{...p,reelPose}))
  if(!reelsOnly)for(const [key,clip] of Object.entries(p.clips))
-  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>clip.particle_effects&&p.kart?render(p,352,2.12,p.pitch,key,t,'hero',1.36):draw(key,t,p))
+  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>p.kart&&['boost','nitro'].includes(key)?render(p,352,2.12,p.pitch,key,t,'hero',1.36):draw(key,t,p))
 }
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

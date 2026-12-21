@@ -44,19 +44,10 @@ export function kartFiles(p, clips, files, egg) {
  states.nitro.on_exit=['v.nitro_offset = 0.0;']
  clips['animation.modelling.' + id + '.nitro'].anim_time_update='math.max(q.anim_time + q.delta_time, v.nitro_offset)'
 
- // Drift smoke and spark stages show only while they are in use.
- const names = p.bones.map(b => b.name), only = (pattern, test) => names.filter(n => pattern.test(n)).map(n => ({[n]: test}))
- const smoke = ['v.drift_l + v.drift_r > 0.1', is('finish'), ...isBike(id) ? [is('showoff')] : []].join(' || ')
  files['RP/render_controllers/' + id + '.json'] = {format_version: '1.8.0', render_controllers: {[render]: {
   geometry: 'Geometry.default', materials: [{'*': 'Material.default'}],
   arrays: {textures: {'Array.glow': Object.keys(textures).map(key => 'Texture.' + key)}},
-  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.post_fade / ' + dimInterval + '))]'],
-  part_visibility: [
-   {'*': true},
-   ...only(/^smoke_/, smoke),
-   ...only(/^spark_blue_/, 'math.abs(' + drift + ') == 2'),
-   ...only(/^spark_gold_/, 'math.abs(' + drift + ') == 3')
-  ]
+  textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.post_fade / ' + dimInterval + '))]']
  }}}
 
  const ease = (name, goal, rate) => `v.${name} = v.${name} + (${goal} - v.${name}) * math.min(1.0, q.delta_time * ${rate});`

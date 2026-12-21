@@ -2,13 +2,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
-import {zipSync} from 'fflate'
+import {zipSync,unzipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate} from './motion.mjs'
 import {kartClips,kartClient,kartBehavior} from './karts.mjs'
-import {thrustAssets,thrustAliases,bindThrustRig} from './kart-thrust.mjs'
+import {thrustAssets,thrustAliases,bindParticleRig} from './kart-thrust.mjs'
+import {stockAliases} from './vanilla-effects.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,styles,itemIcon} from './items.mjs'
 process.chdir(import.meta.dirname)
@@ -41,8 +42,10 @@ function bundle(id,title,files,entries){
  }
  write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
 }
+const revise=process.argv.includes('--vehicle-effects')
+const subset=new Set(process.argv.slice(2).filter(a=>!a.startsWith('--')))
 const all={}
-for(const p of products){
+for(const p of products.filter(p=>!revise||(p.kart||p.stockEmitter)&&(!subset.size||subset.has(p.id)))){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
  separateFaces(id,bones)
  const im=paint(p),groups=new Map()
@@ -101,7 +104,7 @@ for(const p of products){
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
   animations:{...aliases,...kart?kart.names:{state:ctl}},scripts:{pre_animation:kart?kart.pre:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:kart?kart.animate:['state']},render_controllers:[rc],
-  ...kart?{particle_effects:thrustAliases}:{},spawn_egg:{base_color:p.color,overlay_color:'#eeff59'}
+  ...kart||p.stockEmitter?{particle_effects:{...stockAliases,...kart?thrustAliases:{}}}:{},spawn_egg:{base_color:p.color,overlay_color:'#eeff59'}
  }}}
  const drive=p.kart&&kartBehavior(p,clips)
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
@@ -134,11 +137,18 @@ for(const p of products){
  }}
 
  const editor={meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}
- if(kart){bindThrustRig(p,bones,editor,uuid);Object.assign(files,thrustAssets())}
+ if(kart||p.stockEmitter)bindParticleRig(p,bones,editor,uuid,clips)
+ if(kart)Object.assign(files,thrustAssets())
  write(root(id)+'/'+id+'.bbmodel',encode(editor))
  Object.assign(all,files)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
+}
+if(revise){
+ const existing=unzipSync(fs.readFileSync('brinebound.mcaddon'))
+ for(const [file,value] of Object.entries(all))existing[file]=encode(value)
+ write('brinebound.mcaddon',zipSync(existing,{mtime:new Date(2025,0,1)}))
+ process.exit(0)
 }
 // Blocks keep one fixed orientation and use the terrain atlas.
 for(const p of blocks){

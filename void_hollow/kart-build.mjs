@@ -5,7 +5,7 @@ import {paint} from './paint.mjs'
 import {material} from './material.mjs'
 import {gem} from './void_watcher/palette.mjs'
 import {clips,clipPose,spinning,rate,actions} from './karts.mjs'
-import {bindThrustRig,thrustAliases,thrustAssets,thrustEvents} from './kart-thrust.mjs'
+import {bindThrustRig,thrustAliases,thrustAssets,thrustEvents,driveEvents,vanillaAliases} from './kart-thrust.mjs'
 const ramp=gem.map(hex=>parseInt(hex+'ff',16))
 const round=v=>+(+v).toFixed(3)||0
 const at=t=>t.toFixed(2)
@@ -73,7 +73,7 @@ export function buildKart(k,uuid){
   editor[name]={length,loop:c.loop?'loop':'hold',bones:baked}
   const out=pack[name]={loop:c.loop?true:'hold_on_last_frame',animation_length:length}
   if(c.layer==='time')out.anim_time_update=c.time
-  const effects=thrustEvents(clip)
+  const effects={...thrustEvents(clip),...driveEvents(k,clip)}
   if(Object.keys(effects).length)out.particle_effects=effects
   out.bones=own
   if(c.base)for(const [part,{axis}] of Object.entries(spin))(own[part]??={}).rotation={'0.00':[0,1,2].map(i=>i===axis?'v.spin_'+part:0)}
@@ -84,12 +84,12 @@ export function buildKart(k,uuid){
    const keyframes=[]
    animators[uuid(id+bone)]={name:bone,type:'bone',keyframes}
    for(const [channel,data] of Object.entries(channels))for(const [time,v] of Object.entries(data)){
-    keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+    keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
    }
   }
   const effects=pack[name].particle_effects
-  if(effects)animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(effects).flatMap(([time,list])=>list.map(({effect,locator})=>({
-   channel:'particle',time:+time,uuid:uuid(name+time+effect+locator),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]
+  if(effects)animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(effects).flatMap(([time,list])=>list.map(({effect,locator,pre_effect_script})=>({
+   channel:'particle',time:+time,uuid:uuid(name+time+effect+locator),interpolation:'linear',data_points:[{effect,locator,file:'',script:pre_effect_script??''}]
   })))}
   return {name,uuid:uuid(name),length,loop,snapping:20,animators}
  })
@@ -103,6 +103,10 @@ export function buildKart(k,uuid){
    drive:{animations:['drive'],...blend,transitions:[{idle:'v.speed < 0.25'}]},
    reverse:{animations:['reverse'],...blend,transitions:[{idle:'v.speed > -0.25'}]}
   }},
+  [ctl+'.tire_fx']:{initial_state:'off',states:{
+   off:{transitions:[{on:'v.drifting'}]},
+   on:{animations:['drift_fx'],transitions:[{off:'!v.drifting'}]}
+  }},
   [ctl+'.action']:{initial_state:'none',states:{
    none:{transitions:actions.map(a=>({[a]:action+" == '"+a+"'"}))},
    ...Object.fromEntries(actions.map(a=>[a,{animations:[a],blend_transition:.15,blend_via_shortest_path:true,transitions:[{none:'q.all_animations_finished || '+action+" != '"+a+"'"}]}]))
@@ -112,7 +116,7 @@ export function buildKart(k,uuid){
  const deg=180/Math.PI
  const revs={start:1500,boost:2400,nitro:2400,showoff:2000}
  const scripts={
-  initialize:['v.yaw = q.body_y_rotation;','v.speed = 0.0;','v.accel = 0.0;','v.steer = 0.0;','v.drift = 0.0;','v.drift_time = 0.0;','v.drift_fx = 0.0;','v.rev = 360.0;',...Object.keys(spin).map(p=>'v.spin_'+p+' = 0.0;')],
+  initialize:['v.yaw = q.body_y_rotation;','v.speed = 0.0;','v.accel = 0.0;','v.steer = 0.0;','v.front_steer = 0.0;','v.drift_signed = 0.0;','v.drift_dir = 0.0;','v.drifting = 0.0;','v.rev = 360.0;',...Object.keys(spin).map(p=>'v.spin_'+p+' = 0.0;')],
   pre_animation:[
    'v.dt = math.clamp(q.delta_time, 0.001, 0.25);',
    'v.k = math.min(1.0, v.dt * 6.0);',
@@ -123,16 +127,17 @@ export function buildKart(k,uuid){
    'v.last = v.speed;',
    'v.speed = v.speed + ((v.fwd < -0.3 ? -1.0 : 1.0) * q.ground_speed - v.speed) * v.k;',
    'v.accel = v.accel + (math.clamp((v.speed - v.last) / v.dt / 6.0, -1.0, 1.0) - v.accel) * v.k;',
-   'v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) - v.steer) * v.k;',
+   // Body yaw changes opposite to the wheel angle in reverse.
+   'v.steer = v.steer + (math.clamp(v.dyaw / v.dt / 90.0, -1.0, 1.0) * (v.speed < -0.25 ? -1.0 : 1.0) - v.steer) * v.k;',
    "v.drifting = q.property('modelling:drift');",
-   'v.drift = v.drift + ((v.drifting ? (v.steer < 0.0 ? -1.0 : 1.0) : 0.0) - v.drift) * math.min(1.0, v.dt * 8.0);',
-   'v.drift_time = v.drifting ? v.drift_time + v.dt : 0.0;',
-   'v.drift_fx = v.drifting ? (v.drift_time < 1.75 ? v.drift_time + 0.05 : 1.8 + math.mod(v.drift_time - 1.75, 0.9)) : 0.0;',
+   'v.drift_dir = ((!v.drifting || v.drift_dir == 0.0) && math.abs(v.steer) > 0.08) ? (v.steer > 0.0 ? 1.0 : -1.0) : v.drift_dir;',
+   'v.drift_signed = v.drift_signed + ((v.drifting ? v.drift_dir : 0.0) - v.drift_signed) * math.min(1.0, v.dt * 8.0);',
+   'v.front_steer = v.steer * (1.0 - math.abs(v.drift_signed)) - 0.8 * v.drift_signed;',
    'v.rev_target = 360.0 + math.abs(v.speed) * 120.0'+Object.entries(revs).map(([a,r])=>' + ('+action+" == '"+a+"' ? "+r.toFixed(1)+' : 0.0)').join('')+';',
    'v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);',
    ...Object.entries(spin).map(([p,s])=>'v.spin_'+p+' = math.mod(v.spin_'+p+' + v.dt * '+(p==='rotor'?'v.rev':'v.speed * '+(16*deg/s.radius).toFixed(3))+', 360.0);')
   ],
-  animate:['motion','action','steer','pitch',{drift:'v.drift'},'drift_fx']
+  animate:['motion','action','steer','pitch','drift','tire_fx']
  }
  const rc='controller.render.modelling.'+id
  const files=thrustAssets()
@@ -143,8 +148,8 @@ export function buildKart(k,uuid){
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],textures:['Texture.default']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:material},
-  animations:{...Object.fromEntries(Object.keys(clips).map(c=>[c,key(c)])),motion:ctl+'.motion',action:ctl+'.action'},
-  scripts,particle_effects:thrustAliases,render_controllers:[rc],spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
+  animations:{...Object.fromEntries(Object.keys(clips).map(c=>[c,key(c)])),motion:ctl+'.motion',action:ctl+'.action',tire_fx:ctl+'.tire_fx'},
+  scripts,particle_effects:{...thrustAliases,...vanillaAliases},render_controllers:[rc],spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
  }}}
  // Movement speed lives in component groups so a boost can replace it and the reset can restore it.
  const timer=time=>({'minecraft:timer':{time,looping:false,time_down_event:{event:'modelling:reset',target:'self'}}})

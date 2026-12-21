@@ -199,7 +199,7 @@ All forty-one creatures and vehicles are passive. The floating creatures move wi
 
 ## Racing the karts
 
-Ride a kart with the interact button and drive it like a horse. The karts never wander on their own. The wheels turn by the distance travelled, so they speed up and slow down with the kart and never spin backwards when a clip changes. Steering follows the turn rate and the springs follow the change of speed. Both play as layers over the driving clip, together with a left or right drift that blends in and out. A race script sets the drift stage through events: the first stage shows tyre smoke, the second blue sparks and the third gold sparks. The commanded clips run the start, the boost and nitro, item use, bumps, spins, item hits, respawns and the finish.
+Ride a kart with the interact button and drive it like a horse. The karts never wander on their own. The wheels turn by the distance travelled, so they speed up and slow down with the kart and never spin backwards when a clip changes. Steering follows the turn rate and the springs follow the change of speed. Both play as layers over the driving clip, together with a left or right drift that blends in and out. A race script sets the drift stage through events: the first stage emits vanilla tire dust, the second vanilla electric sparks and the third vanilla crit debris. Burnout smoke also uses vanilla particles. Offline previews use the vanilla atlas when cached and approximate particle motion. The commanded clips run the start, the boost and nitro, item use, bumps, spins, item hits, respawns and the finish.
 
 ```text
 /event entity @e[type=modelling:mail_kart,c=1] modelling:drift_left

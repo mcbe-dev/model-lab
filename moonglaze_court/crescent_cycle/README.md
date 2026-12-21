@@ -6,7 +6,7 @@ A racing motorcycle with a crescent-moon windscreen. It leans on a gilt kickstan
 
 [Standalone add-on](crescent_cycle.mcaddon) · [Blockbench project](crescent_cycle.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:crescent_cycle ~ ~ ~`. This kart rig has 27 bones and 68 cubes. The entity has 35 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:crescent_cycle ~ ~ ~`. This kart rig has 17 bones and 57 cubes. The entity has 35 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 

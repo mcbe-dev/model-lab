@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 64 | Preview icon · 32 × 32 |
+| Box UV · 128 × 128 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Sekhmet Lioness texture](previews/sekhmet_lioness-texture.png) | ![Sekhmet Lioness icon](previews/sekhmet_lioness-icon.png) |
 
-The editable project contains 45 cubes. Inspect the [geometry](RP/models/entity/sekhmet_lioness.geo.json), [texture](RP/textures/entity/sekhmet_lioness.png), [clips](RP/animations/sekhmet_lioness.animation.json), [controller](RP/animation_controllers/sekhmet_lioness.json) and [behavior](BP/entities/sekhmet_lioness.json) and [loot](BP/loot_tables/entities/sekhmet_lioness.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 46 cubes. Inspect the [geometry](RP/models/entity/sekhmet_lioness.geo.json), [texture](RP/textures/entity/sekhmet_lioness.png), [clips](RP/animations/sekhmet_lioness.animation.json), [controller](RP/animation_controllers/sekhmet_lioness.json) and [behavior](BP/entities/sekhmet_lioness.json) and [loot](BP/loot_tables/entities/sekhmet_lioness.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

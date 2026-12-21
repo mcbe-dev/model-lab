@@ -1,6 +1,6 @@
 # Geode Buggy
 
-A tall basalt buggy on four big tread wheels. A roll cage of basalt bars surrounds the open seat, raw geodes ride on the side pods and a fan turns on the engine deck.
+A tall basalt buggy on four big tread wheels. The raised bucket seat is open, with raw geodes on its side pods and a turning fan on the rear deck.
 
 Buggies were built to haul geodes up from the lower terraces. Racing started when two drivers took the long way home at the same time.
 
@@ -8,7 +8,7 @@ Buggies were built to haul geodes up from the lower terraces. Racing started whe
 
 [Blockbench project](geode_buggy.bbmodel) · [Individual add-on](geode_buggy.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-95 cubes · 33 bones · 128×128 atlas · [32×32 gallery icon](geode_buggy.png)
+74 cubes · 22 bones · 128×128 atlas · [32×32 gallery icon](geode_buggy.png)
 
 ## Ride it
 
@@ -26,11 +26,11 @@ The headlight eye and crystal inlays glow through the collection emission materi
 
 ## Animation gallery · 19 clips
 
-### All animations · 44.5 s
+### All animations · 42.7 s
 
 ![geode_buggy full animation reel](previews/geode_buggy-all.gif)
 
-idle → drive ×3 → reverse ×2 → steer → pitch → drift ×3 → drift fx → start → boost → nitro → spin → slip → bump → ramp jump → respawn → showoff → finish → item → hit
+idle → drive ×3 → reverse ×2 → steer → pitch → drift → drift fx → start → boost → nitro → spin → slip → bump → ramp jump → respawn → showoff → finish → item → hit
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -46,11 +46,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![geode_buggy reverse](previews/geode_buggy-reverse.gif) | ![geode_buggy steer](previews/geode_buggy-steer.gif) |
 
-| [Pitch](previews/geode_buggy-pitch.gif) · 1.8 s · hold | [Drift](previews/geode_buggy-drift.gif) · 0.9 s · loop |
+| [Pitch](previews/geode_buggy-pitch.gif) · 1.8 s · hold | [Drift](previews/geode_buggy-drift.gif) · 0.9 s · hold |
 |:---:|:---:|
 | ![geode_buggy pitch](previews/geode_buggy-pitch.gif) | ![geode_buggy drift](previews/geode_buggy-drift.gif) |
 
-| [Drift fx](previews/geode_buggy-drift_fx.gif) · 2.7 s · hold | [Start](previews/geode_buggy-start.gif) · 2.4 s · hold |
+| [Drift fx](previews/geode_buggy-drift_fx.gif) · 2.7 s · loop | [Start](previews/geode_buggy-start.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![geode_buggy drift_fx](previews/geode_buggy-drift_fx.gif) | ![geode_buggy start](previews/geode_buggy-start.gif) |
 
@@ -84,7 +84,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 Three base loops carry the wheel and fan turns. In game the wheels follow the ground speed and the fan follows a smoothed engine speed, so changing between idle, drive and reverse never resets or reverses a wheel. The editor and the GIFs bake whole turns for each clip.
 
-Four layers play on top of the base loop all the time. The steering, throttle and drift time inputs choose the frame of their layer, and the drift weight eases toward the drift input, so every layer blends in and out instead of snapping. The GIFs sweep each input: steering to full right, full left and back, and drift with a steady half right turn.
+The steering, acceleration and drift attitude inputs sample separate poses. Drifting blends the requested turn into counter-steering in the same front wheel and control-wheel sampler. Dust runs in its own controller while the drift state is active. The GIFs sweep both left and right.
 
 Actions play once on top of whatever loop is running and start and end in the rest pose, so they blend in from and back to driving. Each hidden part rests inside its housing. The booster, nitro canisters, flag and orb only leave it during their own clips.
 
@@ -93,11 +93,11 @@ Actions play once on top of whatever loop is running and start and end in the re
 | idle | Base loop | 2 s | The frame and wheels stay still while the fan idles. |
 | drive | Base loop | 0.9 s | The wheels roll forward while the frame stays level. Each loop ends on whole wheel turns. |
 | reverse | Base loop | 1.8 s | The wheels roll backward without shaking the frame. |
-| steer | Layer | 1.8 s | Layer. The front wheels turn up to 20 degrees, the steering wheel follows and the frame rolls a little to the outside. The motorbike leans into the turn and its fork turns instead. The steering input picks the frame of the clip, so it eases in and out with the input. |
+| steer | Layer | 1.8 s | Layer. The inside front wheel turns a little farther than the outside wheel. The control wheel follows the actual wheel yaw and the frame rolls outward. The motorbike leans into the turn and its fork turns instead. The steering input picks the frame of the clip, so it eases in and out with the input. |
 | pitch | Layer | 1.8 s | Layer. Braking dips the nose on the springs. Throttle squats the frame without lifting the nose. The acceleration input picks the frame. |
-| drift | Layer | 0.9 s | Layer. The kart yaws into the corner and the front wheels counter-steer. The weight follows the drift input, signed by the steering direction, and fades in and out. |
-| drift fx | Layer | 2.7 s | Layer. Tire smoke rolls off both rear wheels. Sparks change from violet to pink to white as the drift is held past 0.85 and 1.75 seconds. The drift time picks the frame, and the last stage repeats. |
-| start | Action | 2.4 s | Three revs on the starting line, each louder, then the clutch drops into a short squat. |
+| drift | Layer | 0.9 s | Layer. The kart yaws into the corner and the front wheels counter-steer. A separate signed pose samples the bank and yaw. Wheel yaw and the control wheel share one counter-steering input. |
+| drift fx | Layer | 2.7 s | Layer. The vanilla falling dust emitter marks the rear tire patches only while drifting. The motorbike has one rear contact patch. |
+| start | Action | 2.4 s | Three revs and small vanilla vapor puffs come from the starter exhaust, then the clutch drops into a short squat. |
 | boost | Action | 1.8 s | A hidden exhaust housing slides out, releases a violet-pink pixel trail and retracts. |
 | nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then two canisters leave the side pods and push their nozzles back. The center jet is pink-violet; the side jets are cooler and shed separate sparks. The bright pixel cores hold their opacity for about two thirds of each particle lifetime, then fade at the tail. |
 | spin | Action | 1.8 s | A banana spin: two full turns that ease out, a wobble on the springs, then the kart settles. |
@@ -134,7 +134,7 @@ Import either the standalone add-on or the combined collection. Enable both pack
 /event entity @e[type=modelling:geode_buggy,c=1] modelling:drift_end
 ```
 
-Run one action at a time and let it finish. Drift while steering to see the drift layer and the spark stages. The rider seat position, steering response and the speed-driven wheel turns and exhaust rendering are offline estimates and remain unverified in game.
+Run one action at a time and let it finish. Drift while steering to see the counter-steer and vanilla dust. The rider seat position, steering response and the speed-driven wheel turns and exhaust rendering are offline estimates and remain unverified in game.
 
 ## Six views at rest
 

@@ -15,8 +15,8 @@ const apply=(m,[x,y,z])=>[m[0]*x+m[1]*y+m[2]*z+m[3],m[4]*x+m[5]*y+m[6]*z+m[7],m[
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]
 // Parts that leave a housing during their own clip, and effects that only show in motion.
-const deploy=/^(booster|flame_|nitro_|hatch|orb|flag|cloth|puff|smoke_|spark_)/
-const effect=/^(flame_|puff|smoke_|spark_)/
+const deploy=/^(booster|flame_|nitro_|hatch|orb|flag|cloth)/
+const effect=/^flame_/
 function boxes(k,pose){
  const mats=boneMatrices(k.bones,pose),out=[]
  for(const bone of k.bones)for(const cube of bone.cubes){
@@ -75,7 +75,6 @@ export function review(k,{limit=.25}={}){
   if(family.get(a.bone).has(b.bone)||family.get(b.bone).has(a.bone))return deploy.test(a.bone)||deploy.test(b.bone)
   for(const [x,y] of [[a,b],[b,a]]){
    if(deploy.test(x.bone)&&k.housing.has(y.cube))return true
-   if(/^(smoke_|spark_)/.test(x.bone)&&/^wheel/.test(y.bone))return true
    if(/^nitro_rod/.test(x.bone)&&/^nitro_/.test(y.bone))return true
   }
   return false
@@ -84,7 +83,7 @@ export function review(k,{limit=.25}={}){
  const seen=new Set()
  for(const clip of Object.keys(clips)){
   const ticks=Math.round(clips[clip].length*20)
-  for(const s of clip==='steer'||clips[clip].base?[0]:steering)for(let f=0;f<=ticks;f++){
+  for(const s of ['steer','drift','drift_fx'].includes(clip)||clips[clip].base?[0]:steering)for(let f=0;f<=ticks;f++){
    const t=f/20
    let pose=previewPose(k,clip,t)
    if(s)pose=compose(pose,clipPose(k,'steer',.9+.9*s))

@@ -18,6 +18,41 @@ const points=bones=>{
  }
  return result
 }
+// Mojang Bedrock samples v1.21.90.3, d2c831e. The RP refers to built-ins only.
+export const tireAliases = {
+ tire_smoke:'minecraft:balloon_gas_particle', tire_dust:'minecraft:dust_plume',
+ tire_spark:'minecraft:electric_spark_particle', tire_debris:'minecraft:basic_crit_particle'
+}
+const sparkScript=side=>'v.direction.x = '+side+'; v.direction.y = 0.35; v.direction.z = 1.0;'
+const tireLanes = {
+ start:[[1.67,2.18,.24,'tire_dust']], slip:[[.15,1.16,.29,'tire_dust']],
+ spin:[[.18,1.01,.30,'tire_dust']], death:[[.24,.59,.35,'tire_smoke']],
+ drift_left:[[.08,2.85,.38,'tire_dust'],[.97,1.80,.23,'tire_spark'],[1.96,2.94,.25,'tire_debris']]
+}
+tireLanes.drift_right=tireLanes.drift_left
+function schedule(lanes,locators){
+ const frames={}
+ for(const [start,end,step,kind] of lanes)for(let i=0;start+i*step<=end+.001;i++){
+  const at=(start+i*step).toFixed(2), list=frames[at]??=[]
+  for(const locator of locators){
+   const side=locator.endsWith('left')?.55:locator.endsWith('right')?-.55:0
+   list.push({effect:kind,locator,.../spark|debris|smoke/.test(kind)?{pre_effect_script:sparkScript(side)}:{}})
+  }
+ }
+ return frames
+}
+function tirePoints(p){
+ let marks=p.bones.filter(b=>/^smoke_[lr]$/.test(b.name))
+ if(p.kart.bike)marks=[marks[0]]
+ return Object.fromEntries(marks.map(({pivot:[x,y,z]})=>{
+  const label=marks.length===1?'center':x>0?'left':'right'
+  return ['tire_'+label,['heart',[marks.length===1?0:x,1.05,z+2.1]]]
+ }))
+}
+export function tirePreviewEvents(key,locators){
+ return schedule(tireLanes[key]??[],locators)
+}
+function lanesFor(p,key){return tireLanes[key]??[]}
 function events(key){
  const frames={}
  for(const [start,end,kind,locators] of lanes[key]??[]){
@@ -32,7 +67,7 @@ function events(key){
  return Object.fromEntries(Object.entries(frames).sort(([a],[b])=>a-b))
 }
 export function installThrust({p,files,clips,editor,groups,uuid,client}){
- const locators=points(p.bones)
+ const locators={...points(p.bones),...tirePoints(p)}
  for(const [name,[parent,point]] of Object.entries(locators)){
   const bone=p.bones.find(b=>b.name===parent)
   ;(bone.locators??={})[name]=point
@@ -42,16 +77,17 @@ export function installThrust({p,files,clips,editor,groups,uuid,client}){
  }
  for(const [name,clip] of Object.entries(clips)){
   const key=name.split('.').at(-1)
-  if(!lanes[key])continue
-  const schedule=events(key)
-  clip.particle_effects=schedule
+  const ground=schedule(lanesFor(p,key),Object.keys(locators).filter(l=>l.startsWith('tire_')))
+  const exhaust=events(key), joined={...ground,...exhaust}
+  if(!Object.keys(joined).length)continue
+  clip.particle_effects=Object.fromEntries(Object.entries(joined).sort(([a],[b])=>a-b))
   const animation=editor.animations.find(a=>a.name===name)
-  animation.animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(schedule).flatMap(([time,batch])=>batch.map(({effect,locator},i)=>({
+  animation.animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(clip.particle_effects).flatMap(([time,batch])=>batch.map(({effect,locator,pre_effect_script},i)=>({
    channel:'particle',time:+time,uuid:uuid(name+'-thrust-'+time+'-'+i),interpolation:'linear',
-   data_points:[{effect,locator,file:'',script:''}]
+   data_points:[{effect,locator,file:'',script:pre_effect_script??''}]
   })))}
  }
- client.particle_effects={...client.particle_effects,...thrustAliases}
+ client.particle_effects={...client.particle_effects,...thrustAliases,...tireAliases}
  Object.assign(files,thrustAssets())
 }
 // Use the pre-allocated atlas but drop the old boxed flame cubes from both exports.

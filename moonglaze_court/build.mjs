@@ -12,6 +12,7 @@ import {items, icon, enlarge} from './items.mjs'
 import {layers, actions, driveSpeed, rollDistance, layerCombos, compose} from './kart-motion.mjs'
 
 import {addExhaustClips,addExhaustLocators,exhaustAnimator,thrustAssets,thrustAliases} from './kart-exhaust.mjs'
+import {stockAliases,hasStockSmoke,addStockSmoke} from './stock-smoke.mjs'
 
 process.chdir(import.meta.dirname)
 const collection = 'moonglaze_court', collectionTitle = 'Moonglaze Court', version = [1, 0, 0]
@@ -166,6 +167,7 @@ function entityFiles(p, clips, files) {
    pre_animation: ['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;', 'v.court_fade = (' + dying + ') ? math.min(2.0, v.court_fade + q.delta_time) : 0.0;'],
    animate: ['state']
   },
+  ...(hasStockSmoke(p) ? {particle_effects:stockAliases} : {}),
   render_controllers: [render],
   spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
  }}}
@@ -274,7 +276,7 @@ function kartFiles(p, clips, files) {
  files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
   identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
   materials: {default: 'entity_emissive_alpha'},
-  particle_effects: thrustAliases,
+  particle_effects: {...thrustAliases,...stockAliases},
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller},
   scripts: {
    initialize: ['v.court_fade = 0.0; v.kart_roll = 0.0; v.kart_steer = 0.0; v.kart_lean = 0.0; v.kart_air = 0.0; v.drifting = 0.0; v.drift_dir = 0.0; v.drift_left = 0.0; v.drift_right = 0.0; v.drift_time = 0.0;'],
@@ -368,8 +370,11 @@ for (const p of products) {
  const clips = mob ? animate(id) : {}
  if (p.kart) {
   addExhaustClips(clips)
-  addExhaustLocators(p, tree, uuid)
   Object.assign(files, thrustAssets())
+ }
+ if (hasStockSmoke(p)) {
+  addStockSmoke(p,clips)
+  addExhaustLocators(p, tree, uuid)
  }
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)

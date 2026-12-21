@@ -1,5 +1,6 @@
 // Short-lived locator bursts create a feathered exhaust instead of opaque geometry.
 import {PNG} from 'pngjs'
+import {stockLocators} from './vanilla-effects.mjs'
 
 const textures={plume:'textures/particle/brinebound_thrust',ember:'textures/particle/brinebound_thrust_ember'}
 // Hand-stepped, nearest-neighbor masks: clear pixel edges with actual partial alpha.
@@ -104,8 +105,9 @@ export function previewThrust(events,time,origin){
 }
 
 
-export function bindThrustRig(p,bones,editor,uid){
- for(const [name,points] of Object.entries(thrustLocators(p.kart.booster))){
+export function bindParticleRig(p,bones,editor,uid,clips){
+ const locators={...stockLocators(p),...p.kart?thrustLocators(p.kart.booster):{}}
+ for(const [name,points] of Object.entries(locators)){
   const bone=bones.find(b=>b.name===name),group=findGroup(editor.outliner,name)
   bone.locators={...bone.locators,...points}
   for(const [locator,[x,y,z]] of Object.entries(points)){
@@ -117,10 +119,10 @@ export function bindThrustRig(p,bones,editor,uid){
   }
  }
  for(const anim of editor.animations){
-  const events=thrustEvents(anim.name.split('.').at(-1))
+  const events=clips[anim.name].particle_effects??{}
   if(!Object.keys(events).length)continue
-  anim.animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(events).flatMap(([time,items])=>items.map(({effect,locator},i)=>({
-   channel:'particle',time:+time,uuid:uid(anim.name+':particle:'+time+':'+i),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]
+  anim.animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(events).flatMap(([time,items])=>items.map(({effect,locator,pre_effect_script},i)=>({
+   channel:'particle',time:+time,uuid:uid(anim.name+':particle:'+time+':'+i),interpolation:'linear',data_points:[{effect,locator,file:'',script:pre_effect_script??''}]
   })))}
  }
 }

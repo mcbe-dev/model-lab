@@ -9,20 +9,14 @@ import {side} from '../_build/sides.mjs'
 
 export function kartMotions(products, h) {
  const {wave, smooth, hold, arc, bounce, unit} = h
- const {sin, cos, PI, max, min, round} = Math
+ const {sin, cos, PI, max, round} = Math
  const ease = t => 1 - (1 - unit(t)) ** 2.4
  const out = {}
  for (const kart of products.filter(p => p.kart)) {
   const {id, bike, bones, front, rear, wheelTurns: [frontTurns, rearTurns]} = kart
-  const pivot = name => bones.find(b => b.name === name).pivot
   const fronts = bones.filter(b => b.name.startsWith('wheel_front')).map(b => b.name)
   const rears = bones.filter(b => b.name.startsWith('wheel_rear')).map(b => b.name)
   const knuckles = bones.filter(b => b.name.startsWith('knuckle_')).map(b => b.name)
-  const caseAt = pivot('smoke_0'), pipeAt = pivot('steam_0')
-  const contacts = rears.map(name => {
-   const [x, , z] = pivot(name)
-   return [x, 1, z + rear.r * .7]
-  })
   const nominal = 4, distance = rearTurns * 2 * PI * rear.r / 16
   const driveLength = round(distance / nominal * 20) / 20, reverseLength = 2 * driveLength
   const rate = length => 'q.anim_time + q.delta_time * math.clamp(q.ground_speed * ' + +(length / distance).toFixed(4) + ', 0.1, 4.0)'
@@ -30,17 +24,6 @@ export function kartMotions(products, h) {
    for (const name of fronts) p.turn(name, -360 * turns * frontTurns)
    for (const name of rears) p.turn(name, -360 * turns * rearTurns)
   }
-  // Effect bones rest inside a housing; these move them from there to a world point plus a drift.
-  const from = (p, name, rest, [x, y, z], amount = 1) => p.move(name, (x - rest[0]) * amount, (y - rest[1]) * amount, (z - rest[2]) * amount)
-  function puffs(p, u, names, {cycles, strength = 1, travel: [x, y, z], spread = 1 / names.length, offset = 0}) {
-   names.forEach((name, i) => {
-    const phase = ((u * cycles + i * spread + offset) % 1 + 1) % 1
-    p.move(name, x * phase, y * phase, z * phase)
-    p.grow(name, strength * smooth((phase - .06) / .2) * (1 - smooth((phase - .55) / .39)))
-   })
-  }
-  const tailpipe = ['steam_0', 'steam_1', 'steam_2'], whistle = ['steam_3', 'steam_4', 'steam_5']
-  const blowback = bike ? [0, 3, 8] : [0, 6, 7]
   // Rotate the heart about a raised center instead of its ground pivot, so a roll does not swing the body through the floor.
   function rollAbout(p, angle, height) {
    const a = angle * PI / 180
@@ -61,7 +44,7 @@ export function kartMotions(products, h) {
     p.turn('fork', 0, -14 * s)
     lean(p, -16 * s)
    } else {
-    for (const name of knuckles) p.turn(name, 0, -22 * s)
+    for (const name of knuckles) p.turn(name, 0, -22 * s * (name.endsWith(side(s)) ? 1.12 : .86))
     p.turn('helm', 0, 0, -70 * s)
     p.turn('body', 0, 0, 2.5 * s)
    }
@@ -73,27 +56,9 @@ export function kartMotions(products, h) {
     p.turn('fork', 0, 22 * s)
    } else {
     p.turn('heart', 0, -24 * s)
-    for (const name of knuckles) p.turn(name, 0, 34 * s)
+    for (const name of knuckles) p.turn(name, 0, 30 * s * (name.endsWith(side(-s)) ? 1.1 : .93))
     p.turn('helm', 0, 0, 100 * s)
     p.turn('body', 0, 0, 1.5 * s)
-   }
-   // Tire smoke: two puffs per rear wheel roll back from the contact patch and grow.
-   for (let i = 0; i < 4; i++) {
-    const contact = contacts[i % contacts.length], phase = ((u * 4 + i * .25) % 1 + 1) % 1
-    const name = 'smoke_' + i
-    from(p, name, caseAt, contact)
-    p.move(name, s * 2 * phase, 5 * phase, 9 * phase)
-    p.grow(name, 2.2 * smooth((phase - .04) / .16) * (1 - smooth((phase - .6) / .4)))
-   }
-  }
-  function sparks(p, u, stage) {
-   for (let k = 0; k < 4; k++) {
-    const name = 'spark_' + (k + 4 * (stage - 1)), contact = contacts[k % contacts.length]
-    const phase = ((u * 10 + k * .37) % 1 + 1) % 1
-    from(p, name, caseAt, contact)
-    p.move(name, ((k % 2) - .5) * 3 * phase, 3 * sin(PI * phase) + .5, 6 * phase)
-    const size = stage === 1 ? 2.4 : 3
-    p.grow(name, size, size, size * (1 + 1.5 * phase))
    }
   }
   // Hatch and bonnet both open with negative pitch: the hatch swings its foot back and up, the bonnet lifts its back edge.
@@ -129,29 +94,24 @@ export function kartMotions(products, h) {
     {key: 'hit', length: .5, under: ['idle']},
     {key: 'death', length: 2.4}
    ],
-   idle(p, u) {
-    puffs(p, u, tailpipe, {cycles: 2, strength: .7, travel: bike ? [0, 3, 6] : [0, 8, 2]})
-   },
+   idle() {},
    drive(p, u) {
     roller(p, u)
-    puffs(p, u, tailpipe, {cycles: max(1, round(driveLength * 1.5)), strength: .9, travel: blowback})
    },
    reverse(p, u) {
     roller(p, -u)
-    puffs(p, u, tailpipe, {cycles: max(1, round(reverseLength)), strength: .8, travel: bike ? [0, 3, 4] : [0, 7, 3]})
    },
    steer_left: p => steer(p, 1),
    steer_right: p => steer(p, -1),
    drift_left: (p, u) => drift(p, u, 1),
    drift_right: (p, u) => drift(p, u, -1),
-   spark_1: (p, u) => sparks(p, u, 1),
-   spark_2: (p, u) => sparks(p, u, 2),
+   spark_1() {},
+   spark_2() {},
    // Start-line revving: three throttle blips shake the engine and pop the steam valve, then the rear wheels break loose.
    rev(p, u) {
     const blip = pump(u, .1, .14) + pump(u, .34, .14) + pump(u, .58, .2)
     engine(p, u, 24, .08 + .3 * blip)
     p.move('body', 0, -.4 * blip)
-    puffs(p, u, whistle, {cycles: 3, strength: 1.2 * min(1, blip + .2) * (1 - smooth((u - .82) / .16)), travel: [0, 10, 1], offset: .9})
     for (const name of rears) p.turn(name, -720 * smooth((u - .78) / .22))
    },
    boost(p, u) {
@@ -205,9 +165,9 @@ export function kartMotions(products, h) {
    launch(p, u) {
     const air = u / .56
     p.move('heart', 0, 18 * arc(air) + 1.4 * arc((u - .6) / .14))
-    rollAbout(p, 360 * smooth(air), 9)
+    if (id !== 'steamer_racer') rollAbout(p, 360 * smooth(air), 9)
     p.move('body', 0, -.9 * bounce(u, .6, .07) - .4 * bounce(u, .78, .05))
-    p.turn('body', 0, 0, 3 * wave(u, .6, 3) * hold(u, .56, .6, .7, .95))
+    if (id !== 'steamer_racer') p.turn('body', 0, 0, 3 * wave(u, .6, 3) * hold(u, .56, .6, .7, .95))
    },
    // Wall: stopped dead, knocked back, nose dips on the springs and the panels rattle.
    bump(p, u) {
@@ -218,20 +178,18 @@ export function kartMotions(products, h) {
     const rattle = wave(u, 0, 8) * (1 - smooth(u / .6))
     p.turn('body', 0, 0, 1.6 * rattle)
     p.turn('hatch', -6 * max(0, rattle))
-    p.turn('bonnet', -8 * max(0, -rattle))
-    puffs(p, u, whistle, {cycles: 1, strength: 1.3 * hold(u, 0, .05, .3, .7), travel: [0, 9, 3]})
+    p.turn('bonnet', (id === 'steamer_racer' ? 8 : -8) * max(0, -rattle))
    },
    // Respawn: dropped back onto the track from above, two bounces on the springs.
    respawn(p, u) {
     const fall = unit(u / .3)
     p.move('heart', 0, 22 * (1 - fall * fall) + 3 * arc((u - .3) / .2) + .8 * arc((u - .52) / .12))
     p.move('body', 0, -1.2 * bounce(u, .31, .06) - .6 * bounce(u, .51, .05))
-    puffs(p, u, whistle, {cycles: 1, strength: 1.4 * hold(u, .28, .34, .5, .8), travel: [0, 8, 0], offset: -.28})
    },
    // Item: the bonnet lifts, the brass launcher rises, fires with a recoil, sinks back and the bonnet shuts.
    item(p, u) {
     const open = hold(u, 0, .12, .8, .92), rise = hold(u, .1, .24, .64, .8), kick = bounce(u, .43, .05)
-    p.turn('bonnet', -75 * open)
+    p.turn('bonnet', (id === 'steamer_racer' ? 70 : -75) * open)
     p.move('launcher', 0, (bike ? 4 : 5) * rise - 1.2 * kick)
     p.turn('launcher', 12 * rise)
     p.move('body', 0, -.5 * kick)
@@ -250,7 +208,6 @@ export function kartMotions(products, h) {
    finish(p, u) {
     const blasts = pump(u, .06, .2) + pump(u, .34, .2) + pump(u, .62, .24)
     p.move('body', 0, 1.1 * blasts)
-    puffs(p, u, whistle, {cycles: 3, strength: 2 * blasts, travel: [0, 16, 2], spread: .12})
    },
    hit(p, u) {
     const k = h.recoil(u)
@@ -263,8 +220,6 @@ export function kartMotions(products, h) {
    death(p, u) {
     const sputter = 1 - smooth(u / .5), sag = smooth((u - .3) / .3)
     engine(p, u, 20, .25 * sputter)
-    puffs(p, u, tailpipe, {cycles: 3, strength: sputter, travel: blowback})
-    puffs(p, u, whistle, {cycles: 2, strength: 1.5 * hold(u, .3, .4, .7, .95), travel: [0, 10, 1]})
     p.turn('hatch', -40 * smooth((u - .25) / .18) + 8 * bounce(u, .48, .06))
     if (bike) {
      const tip = unit((u - .3) / .3) ** 2
@@ -274,7 +229,8 @@ export function kartMotions(products, h) {
      p.move('body', 0, -1 * sag)
      p.turn('body', 0, 0, -2 * sag)
      p.turn('knuckle_front_left', 0, 10 * sag, 12 * smooth((u - .45) / .2))
-     p.turn('bonnet', -10 * smooth((u - .4) / .15) + 6 * bounce(u, .58, .05))
+     const lid = -10 * smooth((u - .4) / .15) + 6 * bounce(u, .58, .05)
+     p.turn('bonnet', id === 'steamer_racer' ? -lid : lid)
     }
     p.land()
    }

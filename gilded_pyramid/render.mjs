@@ -77,11 +77,11 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    for(let c=0;c<3;c++){const k=(j*w+i)*4+c;buf[k]=Math.round(buf[k]*(1-v)+tint[c]*v)}
   }
  }
- function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0){
+ function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0,locators=null){
   const {bones,tex}=p,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   const transforms={}
-  for(const {name,pivot,parent,cubes=[]} of bones){
+  for(const {name,pivot,parent,cubes=[],locators:anchors} of bones){
    const {rotation,position,scale:size}=poses[name]
    const rot=rotation.map((x,i)=>x*(i===1?1:-1)*PI/180)
    const [a,b,c]=rot
@@ -93,6 +93,10 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    const transform=transforms[name]=(point,normal=false)=>{
     const v=normal?turn(point):turn(sub(point,pivot).map((v,i)=>v*size[i])).map((n,i)=>n+pivot[i]+position[i])
     return parent?transforms[parent](v,normal):v
+   }
+   if(locators){
+    for(const [name,anchor] of Object.entries(anchors??{}))locators[name]=world(transform(anchor))
+    continue
    }
    for(const cube of cubes){
    const [W,H,D]=cube.size,[u,v]=cube.uv
@@ -146,7 +150,21 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  }
   }
  }
- return {im,place,shade,project,scale}
+ // Compact traced billboard for offline timing only. Bedrock uses the vanilla sand emitter.
+ function dust(point,age){
+  const [cx,cy,z]=project([point[0],point[1]-8*age*age,point[2]])
+  const k=Math.max(1,Math.round(scale*.45)),opacity=.85*(1-age/.6)
+  const pixels=['0110','1221','1221','0110']
+  for(let row=0;row<4;row++)for(let col=0;col<4;col++)if(+pixels[row][col]){
+   for(let dy=0;dy<k;dy++)for(let dx=0;dx<k;dx++){
+    const x=Math.floor(cx)+(col-2)*k+dx,y=Math.floor(cy)+(row-2)*k+dy
+    if(x<0||x>=w||y<0||y>=h||z<zbuf[y*w+x])continue
+    const off=4*(y*w+x),color=pixels[row][col]==='2'?[219,203,155]:[168,148,103]
+    for(let ch=0;ch<3;ch++)buf[off+ch]=Math.round(buf[off+ch]*(1-opacity)+opacity*color[ch])
+   }
+  }
+ }
+ return {im,place,shade,project,scale,dust}
 }
 function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
  const c=camera(n,n,yaw,pitch,p.span*extra,p.center,mode)
@@ -155,6 +173,13 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
   c.shade(x,y,n*.41,n*.09,.55,[3,6,15])
  }
  c.place(p,clip,t,offset)
+ for(const [key,events] of Object.entries(p.clips[clip]?.particle_effects??{})){
+  const age=t-Number(key)
+  if(age<0||age>=.6)continue
+  const anchors={}
+  c.place({...p,reelPose:null},clip,+key,offset,1,0,anchors)
+  for(const {locator} of events)c.dust(anchors[locator],age)
+ }
  return c.im
 }
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]

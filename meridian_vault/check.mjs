@@ -31,11 +31,51 @@ function pack(file){
 }
 const all=pack('meridian_vault')
 // Validate the packaged locator/effect graph and the deliberately late alpha fade.
+function checkTires(id,bones,project,clips,client){
+ // Turning is tested on the actual exported joints and their parent chains, not by clip names.
+ const front=bones.filter(b=>/^wheel_f/.test(b.name)), bike=front.length===1
+ const aliases=Object.fromEntries(Object.entries(client.particle_effects).filter(([name])=>name.startsWith('tire_')))
+ assert.deepEqual(aliases,{tire_smoke:'minecraft:balloon_gas_particle',tire_dust:'minecraft:dust_plume',
+  tire_spark:'minecraft:electric_spark_particle',tire_debris:'minecraft:basic_crit_particle'})
+ const roots=bones.find(b=>b.name==='heart').locators
+ const contacts=Object.entries(roots).filter(([name])=>name.startsWith('tire_'))
+ assert.equal(contacts.length,bike?1:2)
+ for(const [,point] of contacts)assert(point[1]>0&&point[1]<2)
+ for(const [dir,sign] of [['left',-1],['right',1]]){
+  const drift=clips[client.animations['drift_'+dir]]
+  const width=clip=>front.map(b=>clip.bones[b.parent]?.rotation)
+  const angle=(track,t,axis)=>Object.entries(track).reduce((best,entry)=>Math.abs(+entry[0]-t)<Math.abs(+best[0]-t)?entry:best)[1][axis]
+  const steering={clip:clips[client.animations['steer_'+dir]],time:.45}
+  for(const track of width(steering.clip))assert.equal(Math.sign(angle(track,steering.time,1)),sign)
+  for(const track of width(drift)){
+   const local=angle(track,1.5,1), root=angle(drift.bones.heart.rotation,1.5,1)
+   assert.equal(Math.sign(local),sign,id+' front axle steers outward on '+dir)
+   assert.equal(Math.sign(local+root),sign,id+' chassis cancels the steering on '+dir)
+  }
+  if(bike){
+   assert(front.every(b=>b.parent==='fork'))
+   const fork=bones.find(b=>b.name==='fork')
+   assert(fork.cubes.some(c=>c.size[0]>=7&&c.origin[1]>fork.pivot[1]),id+' fork does not carry the full handlebar')
+  }else{
+   assert.equal(Math.sign(angle(steering.clip.bones['helm'].rotation,steering.time,2)),sign)
+   assert.equal(Math.sign(angle(drift.bones['helm'].rotation,1.5,2)),sign)
+  }
+ }
+
+ for(const key of ['start','slip','spin','death','drift_left','drift_right']){
+  const clip=clips[client.animations[key]]
+  const events=Object.values(clip.particle_effects).flat()
+  assert(events.length>0&&events.every(e=>aliases[e.effect]?.startsWith('minecraft:')&&roots[e.locator]))
+  assert.equal(project.animations.find(a=>a.name===client.animations[key]).animators.effects.keyframes.length,events.length)
+ }
+}
+
 function checkExhaust(id, bones, project, clips, client, assets, steady, oldFlame) {
  const locators = new Set(bones.flatMap(b => Object.keys(b.locators ?? {})))
- assert.equal(locators.size, 3, id)
+ assert.equal(locators.size, id==='sextant_cycle'?4:5,id)
  assert.deepEqual([...locators].sort(), project.elements.filter(e => e.type === 'locator').map(e => e.name).sort(), id)
  assert(bones.filter(b => oldFlame.test(b.name)).every(b => !b.cubes.length), id)
+ checkTires(id,bones,project,clips,client)
  for (const key of steady) {
   const clip = clips[client.animations[key]]
   assert(!clip.particle_effects && !clip.bones.body?.position && !clip.bones.body?.rotation, id + ' should not vibrate in ' + key)
@@ -169,7 +209,7 @@ for(const {id,bones} of products){
   if(typeof entry==='string'){assert(controllers[client.animations[entry]]);continue}
   // Weighted layers name a clip and a weight expression.
   const [alias,weight]=Object.entries(entry)[0]
-  assert(client.animations[alias]&&/v\.free$/.test(weight),alias)
+  assert(client.animations[alias]&&/v\.free(?: \* \(1 - v\.drift_steer\))?$/.test(weight),alias)
  }
  const clips=read('RP/animations/'+id+'.animation.json').animations
  for(const [key,clip] of Object.entries(clips)){
@@ -210,7 +250,7 @@ for(const {id,bones} of products){
  const action=clips[client.animations[ritual]].bones
  if(karts[id]){
   racer(id,karts[id],{client,controllers,clips,entity,model,geo})
-  checkExhaust(id,geo.bones,model,clips,client,zip,['idle','walk','reverse'],/^(flame$|jet_)/)
+  checkExhaust(id,geo.bones,model,clips,client,zip,['idle','walk','reverse'],/^(flame$|jet_|smoke_|spark_|flare_)/)
  }
  if(id==='vesper_arbiter'){
   for(const [t,v] of Object.entries(action.balance.rotation))

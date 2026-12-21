@@ -111,6 +111,17 @@ for(const {id} of products){
   assert(cargo.length>=2&&cargo.every(e=>groups.get('body').children.includes(e.uuid)))
   assert(clips[client.animations.reveal].bones.lid.rotation)
  }
+ const source=products.find(p=>p.id===id)
+ if(source?.stockEmitter){
+  const effect=source.stockEmitter.effect
+  assert(!geo.bones.some(b=>/^(bubble|drip|smoke)_/.test(b.name)),id)
+  assert(geo.bones.some(b=>b.locators?.outlet),id)
+  assert.match(client.particle_effects[effect],/^minecraft:/)
+  for(const name of ['idle','walk',source.action]){
+   const events=Object.values(clips[client.animations[name]].particle_effects).flat()
+   assert(events.every(e=>e.effect===effect&&e.locator==='outlet'&&e.pre_effect_script),id)
+  }
+ }
  // Vehicle motion contracts are checked against the actual Bedrock exports.
  if(kart){
   const get=name=>clips[client.animations[name]].bones
@@ -128,7 +139,42 @@ for(const {id} of products){
   const allZero=track=>Object.values(track??{}).every(values=>values.every(n=>n===0))
   for(const bone of ['chassis','body','booster','hatch_l','hatch_r','wheel_fan'])for(const channel of ['position','rotation'])
    assert(allZero(get('idle')[bone]?.[channel]),id+' idle moves '+bone)
-  for(let i=0;i<3;i++)assert(allZero(get('idle')['puff_'+i].scale),id+' idle exhaust is visible')
+  assert(!clips[client.animations.idle].particle_effects,id+' idle exhaust is not quiet')
+  assert(!geo.bones.some(b=>/^(puff|smoke|spark)_/.test(b.name)),id+' leftover FX cube')
+  const byBone=Object.fromEntries(geo.bones.map(b=>[b.name,b]))
+  const steerState=load('animation_controllers').animation_controllers['controller.animation.modelling.'+id+'.steer']
+  assert.deepEqual(steerState.states.slide_left.animations,['drift_left'])
+  assert.deepEqual(steerState.states.slide_right.animations,['drift_right'])
+  assert(!client.scripts.animate.includes('drift'),id+' independent drift layer doubles steering')
+  for(const [side,sign] of [['left',-1],['right',1]])for(const action of ['steer','drift']){
+   const clip=action+'_'+side
+   const yaw=bone=>v(clip,bone,'rotation',0)[1]
+   if(kart.bike){
+    assert.equal(Math.sign(yaw('fork')),sign)
+    assert.equal(byBone.wheel_f.parent,'fork')
+   }else{
+    assert.equal(Math.sign(yaw('knuckle_l')),sign)
+    assert.equal(Math.sign(yaw('knuckle_r')),sign)
+    assert.notEqual(yaw('knuckle_l'),yaw('knuckle_r'))
+    // Bedrock negates Z on export, so the physical control turns with the geometry, not against it.
+    assert.equal(-Math.sign(v(clip,'helm','rotation',0)[2]),sign)
+    assert.equal(byBone.wheel_fl.parent,'knuckle_l')
+    assert.equal(byBone.wheel_fr.parent,'knuckle_r')
+   }
+  }
+  assert.equal(client.particle_effects.smoke,'minecraft:balloon_gas_particle')
+  assert.equal(client.particle_effects.spark,'minecraft:electric_spark_particle')
+  const locatorNames=new Set(geo.bones.flatMap(b=>Object.keys(b.locators??{})))
+  for(const name of ['drive','accel','drift_sparks','death']){
+   const fx=Object.values(clips[client.animations[name]].particle_effects??{}).flat()
+   assert(fx.length>0,id+' missing smoke or sparks')
+   for(const e of fx){
+    assert.match(client.particle_effects[e.effect],/^minecraft:/)
+    assert(e.pre_effect_script&&locatorNames.has(e.locator))
+    const anim=bb.animations.find(a=>a.name.endsWith('.'+name))
+    assert(anim.animators.effects.keyframes.some(k=>k.data_points.some(d=>d.effect===e.effect&&d.locator===e.locator&&d.script===e.pre_effect_script)),e.locator)
+   }
+  }
   for(const name of ['drive','reverse'])for(const channel of ['position','rotation'])
    assert(allZero(get(name).chassis?.[channel]),id+' '+name+' moves the chassis at constant speed')
   for(const name of ['drift_left','drift_right'])for(const channel of ['position','rotation']){

@@ -124,7 +124,7 @@ for(const p of products){
  const editor={meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:id!=='vigil_cantor'},name:id,model_identifier:'modelling.'+id,visible_box:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}
  if(p.kart){
   const parents=Object.fromEntries(groups)
-  stripMesh(p,editor,parents,/^(flame$|jet_)/)
+  stripMesh(p,editor,parents,/^(flame$|jet_|smoke_|spark_|flare_)/)
   installThrust({p,files,clips,editor,groups:parents,uuid,client})
  }
  write(root(id)+'/'+id+'.bbmodel',encode(editor))

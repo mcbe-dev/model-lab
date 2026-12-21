@@ -90,9 +90,10 @@ function motionFrame(p) {
  const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
   vertices(p.bones, clipPose(p, key, clip.animation_length * i / 8)))).flat()
  if (p.kart) for (const combo of layerCombos(p.clips)) points.push(...vertices(p.bones, compose(combo.map(([key, t]) => poseAt(p.bones, p.clips[key], t)))))
- if (p.kart) points.push(...exhaustPoints(p, (name, t) => clipPose(p, name, t)))
+ points.push(...exhaustPoints(p, (name, t) => clipPose(p, name, t)))
  // Karts are filmed from a rear three-quarter view, where the booster and the drift smoke show.
- const yaw = p.kart ? p.yaw + (p.kart.bike ? 1 : 1.8) : p.yaw
+ // The cycle's exhaust is on the other side; show the actual pipe rather than obscuring it behind the frame.
+ const yaw = p.kart ? p.yaw + (p.kart.bike ? Math.PI : 1.8) : p.yaw
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
 }
 function gif(file, count, draw) {

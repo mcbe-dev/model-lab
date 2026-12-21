@@ -136,7 +136,7 @@ export function kartMotion(id) {
    const sway = wave(u, 0, 2)
    p.turn('heart', 0, -22 * d - 1.5 * d * sway)
    if (bike) p.turn('lean', 0, 0, -16 * d)
-   steerWheels(p, 14 * d)
+   steerWheels(p, -30 * d)
    if (!bike) p.turn('body', 0, 0, 4 * d + .6 * d * sway)
    smoke(p, u, 4, 1, 'smoke')
   },
@@ -324,7 +324,7 @@ export function kartStacks() {
  const layers = ['steer_left', 'steer_right', 'drift_left', 'drift_right', 'spark_1', 'spark_2', 'spark_3', 'surge', 'brake']
  for (const layer of layers) stacks.push(['drive', layer])
  for (const d of ['left', 'right']) {
-  const turn = ['steer_' + d, 'drift_' + d, 'spark_3']
+  const turn = ['drift_' + d, 'spark_3']
   stacks.push(['drive', ...turn, 'surge'], ['drive', ...turn, 'brake'], ['idle', 'steer_' + d], ['reverse', 'steer_' + d])
   // A wrecked kart stops turning, so its layers fade before the death clip.
   for (const clip of kartClips.filter(c => c.trigger || c.key === 'hit')) {

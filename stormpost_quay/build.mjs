@@ -242,7 +242,7 @@ for (const p of products) {
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
  const animations = editorClips(id, clips)
  const editor = {...tree, animations}
- if(p.kart)stripMesh(p,editor,groups,/^flame_/)
+ if(p.kart)stripMesh(p,editor,groups,/^(flame|smoke|spark)_/)
  const view = mob ? visibleBounds(bones, clips) : {}
  files['RP/models/' + kind + '/' + id + '.geo.json'] = {format_version: '1.16.0', 'minecraft:geometry': [{
   description: {identifier: 'geometry.modelling.' + id, texture_width: width, texture_height: height, ...view}, bones

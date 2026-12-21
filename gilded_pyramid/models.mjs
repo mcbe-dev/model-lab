@@ -112,8 +112,8 @@ for(const s of sides){
  box('gold',s*17,27,0,9,5,10)
  box('lapis',s*17,27,0,10,1,11)
  box('sand',s*17,19,-.5,10,8,10)
- // Sand runs out between the knuckles in thin streams.
- for(const [x,z,n] of [[-2,-3,3],[2,1,2],[0,-1,4]])for(let k=0;k<n;k++)box('sand',s*17+x,14-k*2.2,z,1,2,1)
+ // One carved block fist; the impact trail is a timed vanilla dust burst.
+ b.locators={['fist_dust_'+side(s)]:[s*17,14.5,-.5]}
  joint('leg_'+side(s),[s*7,26,0],'body',{wave:[26,0,0],phase:s<0?.5:0,gait:true})
  box('sand',s*7,20.5,0,9,11,10)
  box('gold',s*7,15.5,0,9,2,10)
@@ -124,20 +124,22 @@ for(const s of sides){
 }
 
 // ── Apep Serpent ─────────────────────────────────────────────────────────────────────────────────
-// The serpent of chaos rears from a loose coil. Gold bands mark the segments.
-start('apep_serpent',{hip:3,span:66,center:14,width:1.6,height:2,color:'#211a27',yaw:.9,pitch:.3,
- action:'attack',story:'Apep, the serpent of chaos who swallows the sun each night, sends a coiled shade of itself to the tomb. It rears and strikes with a mouth that glows like a dying ember.'})
-// The coil lies flat in a ring of seven joints that sway in turn, tapering toward the tail tip.
+// The serpent of chaos rears from a long trailing body. Gold bands mark the segments.
+start('apep_serpent',{hip:3,span:78,center:14,width:1.6,height:2,color:'#211a27',yaw:.9,pitch:.3,
+ action:'attack',story:'Apep, the serpent of chaos who swallows the sun each night, sends a long-tailed shade of itself to the tomb. It rears and strikes with a mouth that glows like a dying ember.'})
+// Each pivot starts where the preceding segment ends. +Z trails behind the head.
 let parent='body'
-const coil=Array.from({length:9},(_,i)=>{const a=(-90+i*42)*rad,r=8-i*.35;return [r*Math.cos(a),r*Math.sin(a)+7]})
+const trail=[[0,1],[.5,5],[1.4,9.3],[1.3,13.5],[.3,17.7],[-1.1,21.9],[-1.2,25.9],[-.4,29.7],[.2,33]]
 for(let i=0;i<8;i++){
- const [x,z]=coil[i],[X,Z]=coil[i+1],w=7-i*.6|0,h=Math.max(2,6-(i*.6|0))
- joint('tail'+i,[x,h/2,z],parent,{wave:[0,1.5,0],phase:i*.1})
+ const [x,z]=trail[i],[X,Z]=trail[i+1],w=Math.max(2,7-Math.floor(i*.72)),h=Math.max(2,6-Math.floor(i*.7))
+ joint('tail'+i,[x,h/2,z],parent)
  flat('dark',[x,h/2,z],[X,h/2,Z],w,h)
  flat('red',[x,.5,z],[X,.5,Z],Math.max(1,w-2),1)
- if(i%2===0)box('gold',x,h/2,z,w+1,h+1,2,0,0,Math.atan2(X-x,Z-z)/rad)
+ if(i%2===0)box('gold',x,h/2+.35,z,w+1,h+1,2,0,0,Math.atan2(X-x,Z-z)/rad)
  parent='tail'+i
 }
+// The fixed neck base and its red face belong to the body, not the last tail joint.
+use('body')
 box('dark',0,3,-2,8,6,8)
 box('red',0,3,-6.2,6,4,1)
 const neck=[[3,-2],[8,-4],[13,-4],[18,-2],[22,-3]]
@@ -174,22 +176,28 @@ for(const s of sides)box('linen',s*1.8,21.5,-12.3,1,3,1)
 // The Set animal: a deep-chested red hound with a curved snout, square-tipped ears and a stiff forked tail.
 start('sha_stalker',{hip:14,span:62,center:14,width:1.1,height:1.6,color:'#75171f',yaw:.7,pitch:.24,
  action:'attack',story:'The beast of Set, god of storms and the red desert. Nobody knows what animal it is. It runs ahead of the sandstorm and howls the colossus awake.'})
-box('red',0,15,1,8,7,15)
-box('red',0,15.5,-4.5,10,9,7)
-box('red',0,12.5,-4,8,3,6)
-box('collar',0,17,-8.6,10,5,2)
-box('red',0,15.5,7.5,8,6,4)
-box('dark',0,19.1,2,4,1,12)
-box('gold',0,19.3,-3,5,1,3)
+box('red',0,15,1,7,6,13)
+box('red',0,15.5,-4.5,10,8,8)
+box('red',0,12,-4,7,3,6)
+box('collar',0,17,-8.7,10,5,2,0,8)
+box('red',0,15.4,6.8,8,6,5,0,-9)
+box('dark',0,18.9,2.3,4,2,10,0,4)
+box('gold',0,20,-3.7,5,1,3,0,-5)
+for(const s of sides){
+ box('red',s*3.9,17,-3.8,2,5,6,s*18,0,s*9)
+ box('red',s*3.4,15.5,5.3,2,4,5,-s*14,0,-s*8)
+}
 for(const s of sides){
  for(const [z,k] of [[-5,'f'],[6,'h']]){
   const name='leg_'+k+side(s),y=13
   joint(name,[s*3,y,z],'body',{wave:[28,0,0],phase:(k==='f')===(s<0)?0:.5,gait:true})
-  box('red',s*3.5,9.5,z,3,7,k==='h'?5:4)
+  box('red',s*3.5,10,z,k==='h'?4:3,6,k==='h'?5:4,0,k==='h'?-17:5)
+  box('dark',s*3.5,7.2,z+(k==='h'?.6:0),3,2,3,0,k==='h'?10:0)
   joint('shin_'+k+side(s),[s*3.5,6,z],name,{phase:(k==='f')===(s<0)?0:.5,gait:true,flex:[k==='f'?-40:-30,0,0]})
   box('red',s*3.5,3.5,z+(k==='h'?1:0),2,5,3)
   box('gold',s*3.5,5.5,z+(k==='h'?1:0),3,1,4)
-  box('dark',s*3.5,.5,z-.5+(k==='h'?1:0),3,1,4)
+  box('dark',s*3.5,.75,z-.6+(k==='h'?1:0),3,1,4)
+  box('red',s*3.5,1.35,z-.9+(k==='h'?1:0),2,1,3)
  }
 }
 joint('tail',[0,17,9],'body',{wave:[0,0,8],phase:.3})
@@ -197,12 +205,16 @@ box('red',0,21,10,2,9,2,0,-10)
 for(const s of sides)box('dark',s*1.5,26.5,11,1,3,2,-s*25)
 joint('head',[0,19,-8],'body',{wave:[5,10,0],phase:.15})
 box('red',0,21,-10.5,6,6,6)
-box('red',0,20,-15,4,4,5,0,-15)
-box('red',0,18.5,-18,3,2,3,0,-35)
+box('red',0,20,-14.6,4,4,5,0,-15)
+box('red',0,18.8,-17.2,3,2,3,0,-27)
+box('dark',0,18.4,-18.7,3,1,2,0,-24)
+box('dark',0,22,-13.8,4,2,2,0,-12)
 for(const s of sides){
- box('blaze',s*2.4,22,-13.6,1,1,1)
- box('red',s*2,26,-9,2,5,2,-s*6)
- box('dark',s*2.2,29,-9,3,2,2,-s*6)
+ box('red',s*2.8,20.8,-11.2,2,3,4,s*15,0,s*14)
+ box('dark',s*2,22.65,-13.3,2,1,2,s*12)
+ box('blaze',s*2.4,22,-13.8,1,1,1)
+ box('red',s*2.2,25.6,-9.7,2,5,2,-s*11,9)
+ box('dark',s*2.8,28.4,-9.2,3,2,2,-s*11,9)
 }
 joint('jaw',[0,18.5,-12],'head',{wave:[2,0,0]})
 box('red',0,17.5,-15,3,1,6,0,-8)
@@ -242,19 +254,23 @@ for(const s of sides){
 }
 box('croc',0,20,-12,6,1,4)
 joint('jaw',[0,16.5,-11],'head',{wave:[3,0,0],phase:.3})
-box('croc',0,15.5,-17,6,2,10)
-for(const s of sides)for(const z of [-20,-17])box('linen',s*2.4,17,z,1,1,1)
+// Taper the lower jaw into the upper snout, with the shadow tucked beneath.
+box('croc',0,15.9,-15.1,5,1,7,0,-2)
+box('croc',0,15.98,-19.25,4,1,2,0,4)
+box('dark',0,15.76,-17,3,1,6)
+for(const s of sides)box('linen',s*1.65,16.55,-18.5,1,1,1)
 
 // ── Sekhmet Lioness ──────────────────────────────────────────────────────────────────────────────
 // A lion-headed warrior with a sun disk and a bronze khopesh.
 start('sekhmet_lioness',{hip:19,span:76,center:21,width:.9,height:2.6,color:'#c98839',yaw:.45,pitch:.2,
  action:'attack',story:'Sekhmet, the lioness whose breath is the desert wind. Ra once sent her to punish the world and she would not stop. The tomb keeps one of her shadows on a short leash.'})
-box('red',0,20,0,8,5,5)
-box('gold',0,23,0,9,2,6)
-box('red',0,27,0,9,10,5)
-box('collar',0,31,-2.6,11,3,1)
-box('collar',0,31.5,0,12,2,6)
-box('red',0,17.5,-1.5,7,6,3,0,-8)
+box('red',0,20,0,10,5,7)
+box('gold',0,23,0,11,2,8)
+box('red',0,27.5,0,12,9,8)
+box('hide',0,30,1,12,5,8)
+box('collar',0,31,-4.2,13,3,1)
+box('collar',0,31.5,0,15,2,9)
+box('red',0,17.5,-2,8,6,3,0,-8)
 joint('head',[0,33,0],'body',{wave:[4,8,0],phase:.15})
 box('hide',0,37,-.5,7,7,7)
 box('hide',0,37,2,10,10,5)
@@ -274,23 +290,23 @@ box('blaze',0,47,.2,5,5,1)
 box('turq',0,42.5,-3.5,2,2,2)
 box('turq',0,44.5,-3.5,2,2,1)
 for(const s of sides){
- joint('arm_'+side(s),[s*5,30,0],'body',{wave:[18,0,0],phase:s<0?0:.5,gait:true})
- box('hide',s*5.5,27.5,0,3,6,3)
- box('gold',s*5.5,25,0,4,2,4)
- joint('fore_'+side(s),[s*5.5,24,0],'arm_'+side(s),{wave:[-10,0,0],phase:s<0?.1:.6,gait:true})
- box('hide',s*5.5,21,0,3,6,3)
- box('hide',s*5.5,17,-.5,3,3,4)
- joint('leg_'+side(s),[s*2,18,0],'body',{wave:[24,0,0],phase:s<0?.5:0,gait:true})
- box('red',s*2,15,0,3,6,4)
- box('hide',s*2,8,0,3,8,3)
- box('gold',s*2,4.5,0,4,1,4)
- box('hide',s*2,1.5,-1,3,3,5)
+ joint('arm_'+side(s),[s*6.5,30,0],'body',{wave:[18,0,0],phase:s<0?0:.5,gait:true})
+ box('hide',s*7,28.5,0,5,6,5)
+ box('gold',s*7,26,0,5,2,5)
+ joint('fore_'+side(s),[s*7,24,0],'arm_'+side(s),{wave:[-10,0,0],phase:s<0?.1:.6,gait:true})
+ box('hide',s*7,21,0,4,6,4)
+ box('hide',s*7,17,-.5,4,3,5)
+ joint('leg_'+side(s),[s*2.6,18,0],'body',{wave:[24,0,0],phase:s<0?.5:0,gait:true})
+ box('red',s*2.6,15,0,4,6,5)
+ box('hide',s*2.6,8,0,4,8,4)
+ box('gold',s*2.6,4.5,0,5,1,5)
+ box('hide',s*2.6,1.5,-1,4,3,6)
 }
-joint('khopesh',[5.5,17,-1],'fore_r',{wave:[0,0,0]})
-box('dark',5.5,17,-1,2,5,2)
-box('gold',5.5,17,-2.5,2,2,2)
+joint('khopesh',[7,17,-1],'fore_r',{wave:[0,0,0]})
+box('dark',7,17,-1,2,5,2)
+box('gold',7,17,-2.5,2,2,2)
 // The sickle blade runs forward from the grip and hooks down.
-for(const [a,c] of [[[5.5,17.5,-3],[5.5,18,-9]],[[5.5,18,-9],[5.5,16.5,-13]],[[5.5,16.5,-13],[5.5,13,-14.5]],[[5.5,13,-14.5],[5.5,10.5,-13]]])seg('gold',a,c,1,2)
+for(const [a,c] of [[[7,17.5,-3],[7,18,-9]],[[7,18,-9],[7,16.5,-13]],[[7,16.5,-13],[7,13,-14.5]],[[7,13,-14.5],[7,10.5,-13]]])seg('gold',a,c,1,2)
 
 // ── Serket Scorpion ──────────────────────────────────────────────────────────────────────────────
 start('serket_scorpion',{hip:6,span:72,center:10,width:1.4,height:1.2,color:'#2f2535',yaw:.78,pitch:.36,
@@ -336,7 +352,7 @@ box('light',0,19.5,-.2,1,2,1,0,-60)
 
 // ── Babi Baboon ──────────────────────────────────────────────────────────────────────────────────
 // The bull of the baboons who devours the unworthy. He walks on all fours on flat palms with the shoulders
-// carried higher than the hips, a silver cape of mane and a tail that arches up before it hangs.
+// carried higher than the hips, a silver cape of mane and a short tail with a raised root and hanging tip.
 start('babi_baboon',{hip:15,span:66,center:14,width:1.2,height:1.7,color:'#836c75',yaw:.62,pitch:.22,roll:3,
  action:'attack',story:'Babi, the bull of the baboons, guards the dark of the underworld and feeds on the unworthy. He prowls the tomb on all fours and pounds the floor when something living comes near.'})
 box('hippo',0,15.5,5,9,7,10,0,-8)
@@ -344,10 +360,12 @@ box('linen',0,18.5,-3,13,10,10,0,-6)
 box('linen',0,21.5,2,10,4,7,0,-14)
 box('red',0,14.5,10.3,5,4,1,0,-8)
 box('gold',0,15.5,-2.5,13,2,11,0,-6)
-joint('tail',[0,17,10],'body',{wave:[6,0,8],phase:.3})
-box('hippo',0,19,11.5,2,5,2,0,-30)
-box('hippo',0,20,15,2,2,5,0,20)
-box('hippo',0,17.5,18,2,5,2,0,20)
+joint('tail',[0,16.7,9],'body',{wave:[2,3,1],phase:.24})
+seg('hippo',[0,16.7,9],[0,20.3,12],2,2)
+joint('tail_mid',[0,20.3,12],'tail',{wave:[3,3,2],phase:.36})
+seg('hippo',[0,20.3,12],[0,17.9,14.5],2,2)
+joint('tail_tip',[0,17.9,14.5],'tail_mid',{wave:[4,4,2],phase:.48})
+seg('hippo',[0,17.9,14.5],[0,13.3,15.7],1,2)
 joint('head',[0,21,-8],'body',{wave:[4,10,0],phase:.1})
 box('hippo',0,21.5,-10,7,7,5)
 box('linen',0,24.5,-9,9,2,5)

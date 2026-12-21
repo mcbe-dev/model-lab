@@ -7,9 +7,10 @@ import fs from 'node:fs'
 import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {karts,clips,previewPose,spinning,rate} from './karts.mjs'
-import {thrustAlpha,thrustEvents,previewThrust} from './kart-thrust.mjs'
+import {thrustAlpha,thrustEvents,previewThrust,driveEvents} from './kart-thrust.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
+let vanilla
 const read=f=>JSON.parse(fs.readFileSync(f))
 const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
@@ -128,7 +129,17 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
   }
  }
- return {im,place,shade,project,scale,thrust}
+ function dust(k,clip,t,offset){
+  if(!vanilla)return
+  const locators=Object.fromEntries(k.bones.flatMap(b=>Object.entries(b.locators??{}).map(([name,p])=>[name,[b.name,p]])))
+  const frames=new Map()
+  vanilla(driveEvents(k,clip),t,clip==='drift_fx'?clips[clip].length:0,(name,birth)=>{
+   const loc=locators[name];if(!loc)return null
+   if(!frames.has(birth))frames.set(birth,boneMatrices(k.bones,previewPose(k,clip,birth,{turns:false})))
+   return apply(frames.get(birth)[loc[0]],loc[1]).map((p,i)=>p+offset[i])
+  },project,scale,im,zbuf,offset[1])
+ }
+ return {im,place,shade,project,scale,thrust,dust}
 }
 export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0],clip='',t=0){
  const c=camera(n,n,yaw,pitch,k.span*extra,k.center,mode)
@@ -140,6 +151,7 @@ export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0],cli
  if(!moved.root)moved.root={position:offset,rotation:[0,0,0],scale:[1,1,1]}
  c.place(k,moved,mode==='night')
  if((clip==='nitro'||clip==='boost')&&mode==='hero')c.thrust(k,clip,t,offset)
+ if((clip==='start'||clip==='drift_fx')&&mode==='hero')c.dust(k,clip,t,offset)
  return c.im
 }
 function enlarge(src,n){
@@ -172,6 +184,10 @@ const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top
 const only=process.env.KART?.split(',')
 const want=process.argv.slice(2).filter(a=>!a.startsWith('--'))
 const flags=new Set(process.argv.slice(2).filter(a=>a.startsWith('--')))
+if(process.argv[1]===import.meta.filename&&!flags.has('--stills-only')&&(want.length===0||want.some(c=>c==='start'||c==='drift_fx'))){
+ const {drivePreview}=await import('./kart-drive-preview.mjs')
+ vanilla=await drivePreview()
+}
 if(process.argv[1]===import.meta.filename)for(const base of karts){
  if(only&&!only.includes(base.id))continue
  const k=load(base),rest=previewPose(k,'idle',0,{turns:false})

@@ -1,3 +1,4 @@
+import {stockEvents} from './vanilla-effects.mjs'
 import {corners} from '../_build/depth.mjs'
 const times=(n,f)=>Object.fromEntries(Array.from({length:n+1},(_,i)=>[(i/20).toFixed(2),f(i/n).map(x=>+x.toFixed(3))]))
 const mul=(v,k)=>v.map(a=>a*k)
@@ -7,7 +8,8 @@ export function animate(p){
  const clips={}
  const add=(name,n,loop='hold_on_last_frame')=>{
   const bones={}
-  clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones}
+  const effects=stockEvents(p,name)
+  clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones,...Object.keys(effects).length?{particle_effects:effects}:{}}
   return (bone,f,channel='rotation')=>{
    const target=bones[bone]??={}
    target[channel]=times(n,t=>{
@@ -448,16 +450,7 @@ Object.assign(deaths,{
 // The fourth crew: machines in the Ember Rotor mold. Each engine overrides the tracks it names in the idle,
 // walk, signature and hit clips. Spinners close their loops on whole turns. Bubbles and smoke rise from
 // their emitter, grow in and shrink away, so the jump back to the emitter happens while they are invisible.
-const frac=x=>(x%1+1)%1
 const out=x=>1-(1-Math.max(0,Math.min(1,x)))**2
-function plume(k,prefix,count,{cycles=1,travel=[0,8,0],strength=()=>1,spread=1/count}={}){
- for(let i=0;i<count;i++){
-  const f=t=>frac(cycles*t+i*spread)
-  k(prefix+i,t=>mul(travel,f(t)),'position')
-  k(prefix+i,t=>{const s=+(strength(t)*ease(f(t)/.16)*(1-ease((f(t)-.5)/.5))).toFixed(3);return [s,s,s]},'scale')
- }
-}
-const still=(k,prefix,count)=>{for(let i=0;i<count;i++)k(prefix+i,()=>[0,0,0],'scale')}
 const nod=(k,{sway=1.5,bob=1,cycles=1})=>{
  k('body',t=>[sway*wave(cycles*t-.2),2*wave(t-.1),sway*wave(cycles*t-.4)])
  k('body',t=>[0,bob*wave(cycles*t),0],'position')
@@ -476,35 +469,29 @@ export const engines={
   idle(k){
    spin(k,'wheel_rotor',[0,1,0],t=>1080*t)
    k('handle',t=>[6*wave(t-.3),0,0])
-   plume(k,'drip_',3,{cycles:2,travel:[0,-9,0]})
   },
   walk(k){
    spin(k,'wheel_rotor',[0,1,0],t=>720*t)
    k('handle',t=>[-10+4*wave(2*t),0,0])
-   plume(k,'drip_',3,{cycles:1,travel:[0,-8,5]})
   },
   action(k,{drive}){
    spin(k,'wheel_rotor',[0,1,0],t=>360*t+720*ease(t))
    k('handle',t=>[-40*drive(t)*(.5+.5*Math.cos(8*Math.PI*t)),0,0])
    k('body',t=>[0,1.5*drive(t)*wave(4*t),0],'position')
-   plume(k,'drip_',3,{cycles:6,travel:[-3,-10,0],strength:t=>.6+.9*drive(t)})
   },
   hit(k){
    spin(k,'wheel_rotor',[0,1,0],t=>140*t)
-   still(k,'drip_',3)
   }
  },
  screw_sub:{
   idle(k){
    spin(k,'wheel_screw',[0,0,1],t=>1080*t)
    k('periscope',t=>[0,40*wave(t),0])
-   plume(k,'bubble_',3,{cycles:2,travel:[0,9,6]})
   },
   walk(k){
    spin(k,'wheel_screw',[0,0,1],t=>1440*t)
    k('body',t=>[-3,0,3*wave(t)])
    k('periscope',t=>[0,10*wave(t),0])
-   plume(k,'bubble_',3,{cycles:2,travel:[0,7,12]})
   },
   action(k,{drive}){
    const dip=t=>Math.sin(Math.PI*ramp(t,.1,.85))
@@ -513,32 +500,26 @@ export const engines={
    k('body',t=>[0,-3*dip(t),0],'position')
    k('periscope',t=>[0,90*drive(t),0])
    k('periscope',t=>[0,-4*drive(t),0],'position')
-   plume(k,'bubble_',3,{cycles:4,travel:[0,10,9],strength:t=>.7+.6*drive(t)})
   },
   hit(k){
    spin(k,'wheel_screw',[0,0,1],t=>180*t)
-   still(k,'bubble_',3)
   }
  },
  paddle_tug:{
   idle(k){
    k('body',t=>[.8*wave(t),0,1.2*wave(t-.25)])
-   plume(k,'smoke_',3,{cycles:2,travel:[0,12,5]})
   },
   walk(k){
    for(const s of ['l','r'])spin(k,'wheel_'+s,[1,0,0],t=>-360*t)
    k('body',t=>[.8*wave(2*t),0,0])
-   plume(k,'smoke_',3,{cycles:2,travel:[0,10,12]})
   },
   action(k,{drive}){
    const toot=t=>ramp(t,.2,.3)*fade(t,.55,.7)
    k('body',t=>[-5*toot(t)+2*Math.sin(Math.PI*ramp(t,.6,.9)),0,1.5*toot(t)*wave(6*t)])
    for(const s of ['l','r'])spin(k,'wheel_'+s,[1,0,0],t=>12*drive(t)*wave(t))
-   plume(k,'smoke_',3,{cycles:3,travel:[0,16,3],strength:t=>.8+.9*toot(t)})
   },
   hit(k){
    for(const s of ['l','r'])spin(k,'wheel_'+s,[1,0,0],t=>20*Math.sin(Math.PI*t))
-   still(k,'smoke_',3)
   }
  },
  winch_crawler:{
@@ -597,12 +578,10 @@ export const engines={
    }
    k('body',t=>[0,-21*(1-Math.cos(4*(.5+.5*wave(t))*Math.PI/180))-.4*(.5+.5*wave(t)),0],'position')
    k('body',t=>[1.5*wave(t-.3),4*wave(t),0])
-   plume(k,'bubble_',3,{cycles:1,travel:[1,10,2],strength:()=>.7})
   },
   walk(k){
    stride(k,0,{})
    k('body',t=>[0,5*wave(t),2.5*wave(t)])
-   plume(k,'bubble_',3,{cycles:1,travel:[0,9,8],strength:()=>.7})
   },
   action(k,{drive}){
    for(const s of ['l','r']){
@@ -610,11 +589,9 @@ export const engines={
     k('shin_'+s,t=>[28*drive(t),0,0])
    }
    k('body',t=>[-6*drive(t),0,1.5*drive(t)*wave(6*t)])
-   plume(k,'bubble_',3,{cycles:5,travel:[0,16,0],strength:t=>.6+.9*drive(t)})
   },
   hit(k){
    for(const s of ['l','r'])k('shin_'+s,t=>[14*Math.sin(Math.PI*t),0,0])
-   still(k,'bubble_',3)
   }
  }
 }
@@ -624,7 +601,6 @@ Object.assign(deaths,{
   k('body',t=>[0,1.5*Math.sin(Math.PI*ramp(t,0,.2))-14*land(t,.2,.55),0],'position')
   k('body',t=>[4*shudder(t,.25,6),20*ramp(t,.1,.6),78*land(t,.5,.8,.92)])
   k('handle',t=>[30*ramp(t,.55,.9),0,0])
-  still(k,'drip_',3)
  },.6],
  screw_sub:[2,'The death clip lets the screw spin down, sinks the submarine nose first onto the seabed and rolls it onto its side.',(k,p)=>{
   spin(k,'wheel_screw',[0,0,1],t=>720*out(t/.5))
@@ -632,13 +608,11 @@ Object.assign(deaths,{
   k('body',t=>[-16*Math.sin(Math.PI*ramp(t,.1,.6)),10*ramp(t,.2,.8),-62*land(t,.5,.85,.95)])
   k('periscope',t=>[0,0,0],'position')
   k('periscope',t=>[-30*ramp(t,.3,.7),0,0])
-  still(k,'bubble_',3)
  },.55],
  paddle_tug:[2,'The death clip gives a last weak toot, lets the tug lurch forward on its wheels and tips it over onto one paddle box.',(k,p)=>{
   for(const s of ['l','r'])spin(k,'wheel_'+s,[1,0,0],t=>-80*out(t/.4))
   k('body',t=>[6*Math.sin(Math.PI*ramp(t,.05,.35)),0,64*land(t,.35,.7,.85)])
   k('body',t=>[0,0,0],'position')
-  plume(k,'smoke_',3,{cycles:2,travel:[0,12,4],strength:t=>fade(t,0,.45)})
  },.65],
  winch_crawler:[2.2,'The death clip lets the hook drop to the floor, sags the crane arm and tips the crawler over onto its side.',(k,p)=>{
   const drop=t=>12*ramp(t,.05,.35)
@@ -662,6 +636,5 @@ Object.assign(deaths,{
   }
   k('body',t=>[0,-14*ramp(t,.05,.45),0],'position')
   k('body',t=>[4*shudder(t,.3,5)-30*land(t,.5,.8,.9),0,0])
-  still(k,'bubble_',3)
  },.5]
 })

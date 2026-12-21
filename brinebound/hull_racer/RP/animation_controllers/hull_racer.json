@@ -527,81 +527,106 @@
       "initial_state": "straight",
       "states": {
         "straight": {
+          "blend_transition": 0.22,
+          "blend_via_shortest_path": true,
           "transitions": [
+            {
+              "slide_left": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.85 && q.ground_speed > 6))"
+            },
+            {
+              "slide_right": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.85 && q.ground_speed > 6))"
+            },
             {
               "left": "v.steer > 0.3"
             },
             {
               "right": "v.steer < -0.3"
             }
-          ],
-          "blend_transition": 0.25,
-          "blend_via_shortest_path": true
+          ]
         },
         "left": {
+          "blend_transition": 0.22,
+          "blend_via_shortest_path": true,
           "animations": [
             "steer_left"
           ],
           "transitions": [
             {
-              "straight": "v.steer < 0.15"
-            }
-          ],
-          "blend_transition": 0.25,
-          "blend_via_shortest_path": true
-        },
-        "right": {
-          "animations": [
-            "steer_right"
-          ],
-          "transitions": [
-            {
-              "straight": "v.steer > -0.15"
-            }
-          ],
-          "blend_transition": 0.25,
-          "blend_via_shortest_path": true
-        }
-      }
-    },
-    "controller.animation.modelling.hull_racer.drift": {
-      "initial_state": "grip",
-      "states": {
-        "grip": {
-          "transitions": [
-            {
-              "left": "q.property('modelling:drift') == 'left' || (v.steer > 0.85 && q.ground_speed > 6)"
+              "slide_left": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.85 && q.ground_speed > 6))"
             },
             {
-              "right": "q.property('modelling:drift') == 'right' || (v.steer < -0.85 && q.ground_speed > 6)"
+              "slide_right": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.85 && q.ground_speed > 6))"
+            },
+            {
+              "right": "v.steer < -0.3"
+            },
+            {
+              "straight": "v.steer < 0.15"
             }
-          ],
-          "blend_transition": 0.3,
-          "blend_via_shortest_path": true
+          ]
         },
-        "left": {
+        "slide_left": {
+          "blend_transition": 0.22,
+          "blend_via_shortest_path": true,
           "animations": [
             "drift_left"
           ],
           "transitions": [
             {
-              "grip": "q.property('modelling:drift') != 'left' && (v.steer < 0.6 || q.ground_speed < 4)"
+              "slide_right": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.85 && q.ground_speed > 6))"
+            },
+            {
+              "left": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.6 && q.ground_speed > 4))) && v.steer > 0.3"
+            },
+            {
+              "right": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.6 && q.ground_speed > 4))) && v.steer < -0.3"
+            },
+            {
+              "straight": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.6 && q.ground_speed > 4)))"
             }
-          ],
-          "blend_transition": 0.3,
-          "blend_via_shortest_path": true
+          ]
         },
         "right": {
+          "blend_transition": 0.22,
+          "blend_via_shortest_path": true,
+          "animations": [
+            "steer_right"
+          ],
+          "transitions": [
+            {
+              "slide_left": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.85 && q.ground_speed > 6))"
+            },
+            {
+              "slide_right": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.85 && q.ground_speed > 6))"
+            },
+            {
+              "left": "v.steer > 0.3"
+            },
+            {
+              "straight": "v.steer > -0.15"
+            }
+          ]
+        },
+        "slide_right": {
+          "blend_transition": 0.22,
+          "blend_via_shortest_path": true,
           "animations": [
             "drift_right"
           ],
           "transitions": [
             {
-              "grip": "q.property('modelling:drift') != 'right' && (v.steer > -0.6 || q.ground_speed < 4)"
+              "slide_left": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.85 && q.ground_speed > 6))"
+            },
+            {
+              "left": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.6 && q.ground_speed > 4))) && v.steer > 0.3"
+            },
+            {
+              "right": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.6 && q.ground_speed > 4))) && v.steer < -0.3"
+            },
+            {
+              "straight": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.6 && q.ground_speed > 4)))"
             }
-          ],
-          "blend_transition": 0.3,
-          "blend_via_shortest_path": true
+          ]
         }
       }
     },
@@ -611,7 +636,7 @@
         "off": {
           "transitions": [
             {
-              "on": "q.property('modelling:drift') != 'none' || (math.abs(v.steer) > 0.85 && q.ground_speed > 6)"
+              "on": "q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.85 && q.ground_speed > 6)) || q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.85 && q.ground_speed > 6))"
             }
           ]
         },
@@ -621,7 +646,7 @@
           ],
           "transitions": [
             {
-              "off": "q.property('modelling:drift') == 'none' && (math.abs(v.steer) < 0.6 || q.ground_speed < 4)"
+              "off": "!(q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'left' || (q.property('modelling:drift') == 'none' && v.steer > 0.6 && q.ground_speed > 4)) || q.is_on_ground && q.ground_speed > 0.2 && (q.property('modelling:drift') == 'right' || (q.property('modelling:drift') == 'none' && v.steer < -0.6 && q.ground_speed > 4)))"
             }
           ]
         }

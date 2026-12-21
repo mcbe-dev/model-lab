@@ -21,23 +21,6 @@
       },
       "textures": [
         "Array.glow[math.min(4.0, math.floor(v.post_fade / 0.2))]"
-      ],
-      "part_visibility": [
-        {
-          "*": true
-        },
-        {
-          "smoke_rear_0": "v.drift_l + v.drift_r > 0.1 || q.property('modelling:action') == 9 || q.property('modelling:action') == 10"
-        },
-        {
-          "smoke_rear_1": "v.drift_l + v.drift_r > 0.1 || q.property('modelling:action') == 9 || q.property('modelling:action') == 10"
-        },
-        {
-          "spark_blue_rear": "math.abs(q.property('modelling:drift')) == 2"
-        },
-        {
-          "spark_gold_rear": "math.abs(q.property('modelling:drift')) == 3"
-        }
       ]
     }
   }

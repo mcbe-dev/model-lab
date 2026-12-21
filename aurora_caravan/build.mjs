@@ -3,6 +3,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
 import {editorEffects, packThrust, rigThrust} from './kart-thrust.mjs'
+import {replaceSolidFx} from './vanilla-fx.mjs'
 import {zipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
@@ -218,7 +219,7 @@ function entityFiles(p, clips, files) {
 // suspension pitch are weighted layers added over the base state. Boost,
 // nitro and the other race actions come from entity events.
 const kartLayers = {
- steer_left: 'v.steer_left', steer_right: 'v.steer_right', drift_left: 'v.drift_left', drift_right: 'v.drift_right',
+ steer_left: 'v.steer_left * v.steer_share', steer_right: 'v.steer_right * v.steer_share', drift_left: 'v.drift_left', drift_right: 'v.drift_right',
  spark_1: 'v.spark_1', spark_2: 'v.spark_2', spark_3: 'v.spark_3', surge: 'v.surge', brake: 'v.brake'
 }
 export const kartScripts = [
@@ -227,7 +228,7 @@ export const kartScripts = [
  // Yaw rate in degrees per second; positive turns right. Full lock at 90.
  'v.turn = q.body_y_rotation - (v.yaw ?? q.body_y_rotation); v.turn = v.turn - 360 * math.round(v.turn / 360); v.yaw = q.body_y_rotation;',
  't.k = math.min(1, q.delta_time * 6); v.steer = math.lerp(v.steer ?? 0, math.clamp(v.turn / math.max(q.delta_time, 0.01) / 90, -1, 1), t.k); v.steer_left = math.max(0, -v.steer); v.steer_right = math.max(0, v.steer);',
- 't.d = q.property(\'modelling:drift\'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0;',
+ 't.d = q.property(\'modelling:drift\'); t.k = math.min(1, q.delta_time * 5); v.drift_left = math.lerp(v.drift_left ?? 0, t.d < 0, t.k); v.drift_right = math.lerp(v.drift_right ?? 0, t.d > 0, t.k); v.drift_time = t.d != 0 ? (v.drift_time ?? 0) + q.delta_time : 0; v.steer_share = 1 - math.clamp(v.drift_left + v.drift_right, 0, 1);',
  'v.spark_1 = math.lerp(v.spark_1 ?? 0, v.drift_time > 0.8 && v.drift_time <= 1.8, t.k); v.spark_2 = math.lerp(v.spark_2 ?? 0, v.drift_time > 1.8 && v.drift_time <= 3, t.k); v.spark_3 = math.lerp(v.spark_3 ?? 0, v.drift_time > 3, t.k);',
  't.a = (q.ground_speed - (v.last_speed ?? q.ground_speed)) / math.max(q.delta_time, 0.01); v.last_speed = q.ground_speed; v.accel = math.lerp(v.accel ?? 0, math.clamp(t.a / 4, -1, 1), math.min(1, q.delta_time * 4)); v.surge = math.max(0, v.accel); v.brake = math.max(0, -v.accel);',
  // Backing up when the motion points against the facing.
@@ -350,9 +351,10 @@ for (const p of products) {
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
  if (p.kart) rigThrust(p)
+ const clips = mob ? animate(id, bones) : {}
+ const stock = mob ? replaceSolidFx(p, clips) : {}
  const tree = editorTree(p)
  for (const cube of bones.flatMap(b => b.cubes)) delete cube.paint
- const clips = mob ? animate(id, bones) : {}
  const known = new Set(bones.map(b => b.name))
  for (const [name, clip] of Object.entries(clips)) for (const bone of Object.keys(clip.bones)) if (!known.has(bone)) throw Error(name + ' moves unknown bone ' + bone)
  const view = mob ? visibleBounds(bones, clips) : {}
@@ -365,6 +367,10 @@ for (const p of products) {
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
   ;(p.kart ? kartFiles : entityFiles)(p, clips, files)
   if (p.kart) packThrust(id, clips, files)
+  if (Object.keys(stock).length) {
+   const client = files['RP/entity/' + id + '.entity.json']['minecraft:client_entity'].description
+   client.particle_effects = {...client.particle_effects, ...stock}
+  }
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},

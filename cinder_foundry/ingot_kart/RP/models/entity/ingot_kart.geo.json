@@ -6,11 +6,11 @@
         "identifier": "geometry.modelling.ingot_kart",
         "texture_width": 128,
         "texture_height": 80,
-        "visible_bounds_width": 5,
+        "visible_bounds_width": 4,
         "visible_bounds_height": 4,
         "visible_bounds_offset": [
           0,
-          1.22,
+          1.14,
           0
         ]
       },
@@ -135,7 +135,29 @@
                 68
               ]
             }
-          ]
+          ],
+          "locators": {
+            "stock_smoke_tire_right": [
+              -10.5,
+              1.7,
+              12.15
+            ],
+            "stock_ember_spark_right": [
+              -10.5,
+              1.7,
+              12.15
+            ],
+            "stock_smoke_tire_left": [
+              10.5,
+              1.7,
+              12.15
+            ],
+            "stock_ember_spark_left": [
+              10.5,
+              1.7,
+              12.15
+            ]
+          }
         },
         {
           "name": "body",
@@ -394,7 +416,18 @@
                 114,
                 53
               ]
-            },
+            }
+          ],
+          "parent": "heart"
+        },
+        {
+          "name": "exhaust_stack",
+          "pivot": [
+            -3.5,
+            15.5,
+            12
+          ],
+          "cubes": [
             {
               "origin": [
                 -5,
@@ -428,88 +461,14 @@
               ]
             }
           ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_stack_0",
-          "pivot": [
-            -3.5,
-            20.5,
-            12
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -5,
-                19,
-                10.5
-              ],
-              "size": [
-                3,
-                3,
-                3
-              ],
-              "uv": [
-                78,
-                61
-              ]
-            }
-          ],
-          "parent": "body"
-        },
-        {
-          "name": "smoke_stack_1",
-          "pivot": [
-            -3.5,
-            20.5,
-            12
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -4.5,
-                19.5,
-                11
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "body"
-        },
-        {
-          "name": "smoke_stack_2",
-          "pivot": [
-            -3.5,
-            20.5,
-            12
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -4,
-                20,
-                11.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                88,
-                72
-              ]
-            }
-          ],
-          "parent": "body"
+          "parent": "body",
+          "locators": {
+            "stock_smoke_stack": [
+              -3.5,
+              19.15,
+              12
+            ]
+          }
         },
         {
           "name": "booster",
@@ -1349,330 +1308,6 @@
               "uv": [
                 106,
                 62
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_right_0",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_right_1",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_right_2",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_right_1",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                92,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_right_2",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                110,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_right_3",
-          "pivot": [
-            -10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                -11,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                12,
-                73
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_left_0",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_left_1",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "smoke_tire_left_2",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                9.5,
-                4,
-                10
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                58,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_left_1",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                10,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                92,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_left_2",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                10,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                110,
-                72
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "ember_spark_left_3",
-          "pivot": [
-            10.5,
-            5,
-            11
-          ],
-          "cubes": [
-            {
-              "origin": [
-                10,
-                4.5,
-                10.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                12,
-                73
               ]
             }
           ],

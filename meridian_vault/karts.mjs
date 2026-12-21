@@ -46,11 +46,11 @@ export function wheelTurn(key,t){
 
 export const karts={}
 const roll=(q,K,A)=>{for(const w of K.wheels)q.turn(w.bone,-A*reference/w.r)}
-// Steering angle a in degrees at the front wheels; the bike turns its fork less and leans instead.
+// Positive input means rider-left. The front wheel and handlebar share the bike's fork.
 function steer(q,K,a){
- if(K.bike){q.turn('fork',0,.4*a);return}
- for(const s of sides)q.turn('hub_f'+side(s),0,a)
- q.turn('helm',0,0,-1.8*a)
+ if(K.bike){q.turn('fork',0,-.72*a);return}
+ for(const s of sides)q.turn('hub_f'+side(s),0,-a)
+ q.turn('helm',0,0,1.8*a)
 }
 const spinner=(q,K,deg)=>K.spin==='yaw'?q.turn(K.spinner,0,deg):q.turn(K.spinner,0,0,deg)
 function booster(q,K,d){q.move('booster',0,-.5*d,K.out*d)}
@@ -61,29 +61,6 @@ function tanks(q,K,e,g,h){
   q.move('tank_'+n,s*K.tank[0]*e,K.tank[1]*e,0)
   q.turn('tank_'+n,0,0,s*K.splay*g)
   q.turn('fin_'+n,0,0,s*80*h)
- }
-}
-// Tire smoke puffs roll back from the rear wheels and shrink away. amp 0 keeps them inside the tire.
-function smoke(q,K,u,cycles,amp){
- const r=K.rear
- for(const s of sides)for(const i of [0,1]){
-  const name='smoke_'+side(s)+(i?'2':''),f=(u*cycles+i/2+(s>0?.25:0))%1
-  q.move(name,s*.6*f*amp,(1-r+1.4*f)*amp,(r+1+5*f)*amp)
-  const k=1+(2.4*sin(PI*f)-1)*amp
-  q.size(name,k,k,k)
- }
-}
-// Drift sparks: stage one (teal) then stage two (starlight) at the rear contact patch.
-function sparks(q,K,u,one,two){
- const r=K.rear
- for(const s of sides){
-  const n=side(s)
-  for(const [name,a,phase] of [['spark_'+n,one,0],['flare_'+n,two,1.3]]){
-   if(a<=0)continue
-   q.move(name,s*.3*a,(.6-r)*a,(r+.6)*a)
-   const k=1+.45*a*sin(TAU*14*u+phase+s)
-   q.size(name,k,1,k*(1+.6*a))
-  }
  }
 }
 const vibe=(q,u,cycles,amp)=>{q.move('body',0,amp*sin(TAU*cycles*u),0);q.turn('body',0,0,amp*1.5*sin(TAU*cycles*u+1.1))}
@@ -107,7 +84,7 @@ export const motions={
   q.move('body',0,-.25*blip-.35*go,0)
   q.move('heart',0,0,-.8*go)
   spinner(q,K,K.spinSign*(1440*smooth(u)))
-  smoke(q,K,u,3,hump(u,.62,1))
+
  },
  steer_left(q,u,K){
   const a=smooth(u/.8)
@@ -179,7 +156,7 @@ export const motions={
   steer(q,K,-16*sin(TAU*2*u-.5)*decay)
   if(K.bike)q.turn('heart',0,0,10*sin(TAU*2*u-.4)*decay)
   else q.turn('body',0,0,-2*sin(TAU*2*u-.3)*decay)
-  smoke(q,K,u,2,hump(u,0,.85))
+
  },
  // A banana: two flat turns that slow down, with the springs rocking, then straight again.
  spin(q,u,K){
@@ -188,7 +165,7 @@ export const motions={
   if(K.bike)q.turn('heart',0,0,-8*hump(u,0,.9))
   else q.turn('body',0,0,-3*hump(u,0,.8))
   steer(q,K,18*hump(u,.05,.7))
-  smoke(q,K,u,3,hump(u,0,.8))
+
  },
  // Hit by an item: popped into the air, one barrel roll, a hard landing and a small hop.
  launch(q,u,K){
@@ -247,13 +224,12 @@ export const motions={
  }
 }
 function drift(q,u,K,s){
- const a=smooth(u/.12),one=hold(u,.3,.34,.62,.66),two=smooth((u-.64)/.04)
+ const a=smooth(u/.12)
  q.turn('heart',0,s*20*a+s*2*sin(TAU*3*u)*a)
- steer(q,K,-s*16*a)
+ steer(q,K,s*34*a)
  if(K.bike)q.turn('heart',0,0,-s*18*a)
  else q.turn('body',0,0,s*2.8*a)
- smoke(q,K,u,6,a)
- sparks(q,K,u,one,two)
+
 }
 
 // Deaths use the shared poser (turn, move, land). Nothing is scaled.
@@ -269,9 +245,6 @@ function carDeath(p,u,K){
   p.move('hub_f'+n,s*.8*splay,0,0)
   p.turn('wheel_r'+n,0,0,s*10*splay)
   p.move('wheel_r'+n,s*.8*splay,0,0)
-  // A last puff of smoke from each rear wheel. Everything tucked in the tire follows its splay.
-  for(const fx of ['smoke_'+n,'smoke_'+n+'2','spark_'+n,'flare_'+n])p.move(fx,s*.8*splay,0,0)
-  p.move('smoke_'+n,0,(1-K.rear+2.4*splay)*hump(u,.05,.9),(K.rear+2+3*splay)*hump(u,.05,.9))
  }
  p.move('booster',0,-.5*hump(u,.1,.5),2*hump(u,.1,.5))
  p.land()
@@ -592,13 +565,13 @@ export function wire({p,client,states,clips:anim,ctl,files}){
  const into=s=>act+' == 0 && v.turn '+(s<0?'< -':'> ')+'0.55 && q.ground_speed > 3.0 && !'+dyingNow
  const out=s=>'v.turn '+(s<0?'> -':'< ')+'0.3 || q.ground_speed < 2.0 || '+act+' != 0 || '+dyingNow
  files['RP/animation_controllers/'+p.id+'.json'].animation_controllers[drift]={initial_state:'grip',states:{
-  grip:{blend_transition:.3,blend_via_shortest_path:true,transitions:[{drift_left:into(-1)},{drift_right:into(1)}]},
-  drift_left:{animations:['drift_left'],blend_transition:.3,blend_via_shortest_path:true,transitions:[{grip:out(-1)}]},
-  drift_right:{animations:['drift_right'],blend_transition:.3,blend_via_shortest_path:true,transitions:[{grip:out(1)}]}
+  grip:{on_entry:['v.drift_active = 0.0;'],blend_transition:.3,blend_via_shortest_path:true,transitions:[{drift_left:into(-1)},{drift_right:into(1)}]},
+  drift_left:{on_entry:['v.drift_active = 1.0;'],animations:['drift_left'],blend_transition:.3,blend_via_shortest_path:true,transitions:[{grip:out(-1)}]},
+  drift_right:{on_entry:['v.drift_active = 1.0;'],animations:['drift_right'],blend_transition:.3,blend_via_shortest_path:true,transitions:[{grip:out(1)}]}
  }}
  client.animations.drift=drift
  client.scripts.animate=['state','drift',
-  {steer_left:'math.max(0.0, -v.turn) * v.free'},{steer_right:'math.max(0.0, v.turn) * v.free'},
+  {steer_left:'math.max(0.0, -v.turn) * v.free * (1 - v.drift_steer)'},{steer_right:'math.max(0.0, v.turn) * v.free * (1 - v.drift_steer)'},
   {squat:'math.max(0.0, v.accel) * v.free'},{dive:'math.max(0.0, -v.accel) * v.free'}]
  client.scripts.pre_animation=[
   'v.fwd = -math.sin(q.body_y_rotation) * q.position_delta(0) + math.cos(q.body_y_rotation) * q.position_delta(2);',
@@ -608,6 +581,7 @@ export function wire({p,client,states,clips:anim,ctl,files}){
   'v.turn = math.lerp(v.turn ?? 0.0, math.clamp(v.dyaw / math.max(q.delta_time, 0.01) / 90.0, -1.0, 1.0) * math.min(1.0, q.ground_speed / 2.0), 0.15);',
   'v.accel = math.lerp(v.accel ?? 0.0, math.clamp((q.ground_speed - (v.speed ?? 0.0)) / math.max(q.delta_time, 0.01) / 6.0, -1.0, 1.0), 0.1);',
   'v.speed = q.ground_speed;',
+  'v.drift_steer = math.lerp(v.drift_steer ?? 0.0, v.drift_active ?? 0.0, math.min(1.0, q.delta_time * 7.0));',
   'v.free = math.lerp(v.free ?? 1.0, '+act+' == 0 && !'+dyingNow+' ? 1.0 : 0.0, 0.2);',
   'v.done = '+act+' == 0 ? 0 : (v.done ?? 0);',
   ...radii.map(r=>'v.roll_'+r+' = math.mod((v.roll_'+r+' ?? 0.0) + q.delta_time * v.vel * '+(360*16/(2*PI*r)).toFixed(3)+', 360.0);')

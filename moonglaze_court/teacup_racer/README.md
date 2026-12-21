@@ -6,7 +6,7 @@ A racing teacup on a gilt saucer. The driver sits inside the cup, the saucer rim
 
 [Standalone add-on](teacup_racer.mcaddon) · [Blockbench project](teacup_racer.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:teacup_racer ~ ~ ~`. This kart rig has 31 bones and 112 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teacup_racer ~ ~ ~`. This kart rig has 21 bones and 101 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 

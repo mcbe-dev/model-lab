@@ -14,6 +14,7 @@ import {conflicts} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {dyingSafe} from './sensor-check.mjs'
 import {rates} from './machines.mjs'
+import {machinePanelPalette} from './surface.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()
@@ -224,6 +225,7 @@ function validateGif(f,duration){
  }
 }
 const hollowColors=new Set(['10091b',...seam,...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
+const panelColors=new Set(Object.values(machinePanelPalette).flat().map(c=>parseInt(c+'ff',16)))
 const countBody=rig=>rig.bones.reduce((n,b)=>n+b.cubes.length,0)
 for(const adult of products.filter(p=>p.adult)){
  const young=products.find(p=>p.family===adult.id)
@@ -240,7 +242,15 @@ for(const {id,mob,friend,boss,young,adult} of products){
  const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
  if(friend){
   const {data}=editorArt(PNG.sync.read(tex))
-  for(let i=0;i<data.length;i+=4)if(data[i+3])assert(hollowColors.has(data.readUInt32BE(i)),id+' outside the Watcher palette')
+  const panel=['geode_auger','duskmoss_mower'].includes(id)
+  let accents=0
+  for(let i=0;i<data.length;i+=4)if(data[i+3]){
+   const color=data.readUInt32BE(i)
+   const local=panel&&panelColors.has(color)&&!hollowColors.has(color)
+   assert(hollowColors.has(color)||local,id+' outside its palette')
+   if(local)accents++
+  }
+  if(panel)assert(accents>=24,id+' lacks authored panel accents')
   assert.equal(project.elements.filter(c=>c.name.startsWith('iris_')).length,1)
  }
  assert.deepEqual(editorArt(PNG.sync.read(tex)).data,PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1],'base64')).data)

@@ -20,7 +20,10 @@
         "boost_plume": "modelling:moonglaze_court_boost_plume",
         "nitro_plume": "modelling:moonglaze_court_nitro_plume",
         "boost_embers": "modelling:moonglaze_court_boost_embers",
-        "nitro_embers": "modelling:moonglaze_court_nitro_embers"
+        "nitro_embers": "modelling:moonglaze_court_nitro_embers",
+        "stack": "minecraft:balloon_gas_particle",
+        "tire": "minecraft:balloon_gas_particle",
+        "skid_spark": "minecraft:balloon_gas_particle"
       },
       "animations": {
         "idle": "animation.modelling.crescent_cycle.idle",

@@ -45,6 +45,28 @@
         }
       }
     },
+    "controller.animation.modelling.halo_roadster.tire_fx": {
+      "initial_state": "off",
+      "states": {
+        "off": {
+          "transitions": [
+            {
+              "on": "v.drifting"
+            }
+          ]
+        },
+        "on": {
+          "animations": [
+            "drift_fx"
+          ],
+          "transitions": [
+            {
+              "off": "!v.drifting"
+            }
+          ]
+        }
+      }
+    },
     "controller.animation.modelling.halo_roadster.action": {
       "initial_state": "none",
       "states": {

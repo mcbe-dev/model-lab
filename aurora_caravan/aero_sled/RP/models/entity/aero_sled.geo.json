@@ -6,11 +6,11 @@
         "identifier": "geometry.modelling.aero_sled",
         "texture_width": 128,
         "texture_height": 64,
-        "visible_bounds_width": 5,
-        "visible_bounds_height": 4,
+        "visible_bounds_width": 4,
+        "visible_bounds_height": 3,
         "visible_bounds_offset": [
           0,
-          1.18,
+          0.92,
           0
         ]
       },
@@ -533,88 +533,14 @@
               ]
             }
           ],
-          "parent": "root"
-        },
-        {
-          "name": "steam_0",
-          "pivot": [
-            3,
-            26.5,
-            2
-          ],
-          "cubes": [
-            {
-              "origin": [
-                1.5,
-                25,
-                0.5
-              ],
-              "size": [
-                3,
-                3,
-                3
-              ],
-              "uv": [
-                34,
-                42
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "steam_1",
-          "pivot": [
-            3,
-            26.5,
-            2
-          ],
-          "cubes": [
-            {
-              "origin": [
-                2,
-                25.5,
-                1
-              ],
-              "size": [
-                2,
-                2,
-                2
-              ],
-              "uv": [
-                38,
-                48
-              ]
-            }
-          ],
-          "parent": "heart"
-        },
-        {
-          "name": "steam_2",
-          "pivot": [
-            3,
-            26.5,
-            2
-          ],
-          "cubes": [
-            {
-              "origin": [
-                2.5,
-                26,
-                1.5
-              ],
-              "size": [
-                1,
-                1,
-                1
-              ],
-              "uv": [
-                124,
-                0
-              ]
-            }
-          ],
-          "parent": "heart"
+          "parent": "root",
+          "locators": {
+            "stock_steam": [
+              3,
+              26.5,
+              2
+            ]
+          }
         },
         {
           "name": "propeller",

@@ -4,8 +4,8 @@ import math
 
 # Shadow, reflected edge, body, highlight and glint.
 STOCK={
-'g':'492131 863b20 c57121 f6bf4e fff4a7',
-'G':'703419 b06426 f6aa31 ffd272 fff8c7',
+'g':'462e21 83532b b78236 dba945 f4db7c',
+'G':'69431f 98642a d29b40 ecc45f fff0a9',
 's':'191626 333247 606178 969aaa dde6df',
 'S':'28283c 505776 809ab3 c5e3e4 fffcef',
 'w':'240f19 44202c 834238 b5653b e8ab63',
@@ -36,23 +36,19 @@ def coating(key,c,part,face,x,y,w,h,n):
     along,across=(x,y) if horizontal else (y,x)
     side=face in ('east','west')
     if c in 'gGsS23':
-        # Directional glints run across the bevel rather than following UV islands.
-        a=(along+across//2+2*n)%12
-        b=2 if a not in (0,1,5,6,7) else 3 if a<=1 else 1
-        if min(w,h)>=4:
-            if x==0 or y==0:b=3+(a<4)
-            if x==w-1 or y==h-1:b=1
-            if x==w-1 and y==h-1:b=0
-            if y==1 and h>7:b=2
-        elif across==0:b+=1
-        if c=='3':b+=1
-        if key=='spin_blade' and part=='edge' and not side:
-            b=([4,3,2,1,0] if n%2 else [0,1,2,3,4])[int(u*5)]
-            if (y+2*x)%17<2:b+=1
+        # One broad reflection, leaving the middle of a metal surface quiet.
+        b=2
+        if u<.26 or v<.22:b=3
+        if v>.78 or u>.85:b=1
+        if c=='3':b=3+int(u+v<.65)
+        if c in 'sS' and u+v<.4:b=4
+        if part=='chain':b=2 if c=='g' else 3
+        if part=='edge' and not side:b=2+int(u<.55)+int(.21<v<.38)
+        if key=='frost_boomerang':b=3
         if key=='lightning_staff' and c=='G':
             b=4 if x==0 else 3 if y==0 or x+y==3 else 1 if x==w-1 else 2
         if key=='hourglass_charm' and c=='G' and horizontal and h>=3:
-            b=1 if y==h-1 else 4 if y==0 else 3 if (x+1)%6<3 else 2
+            b=1 if v>.75 else 3 if v<.25 else 2
     elif c in 'wWdD':
         b=[1,2,2,2,3,2,2][(across+along//5+n)%7]
         if w>=4 and x in (0,w-1):b=1
@@ -73,8 +69,12 @@ def coating(key,c,part,face,x,y,w,h,n):
             if x==0 or y==0:b=1
         if key=='spin_blade' and part=='edge':
             b=1 if x==0 or x==w-1 else 2 if x<w//2 else 3
-            if abs(x-w//2)<1.1 and y%9 in (1,2,3,5):b=4
-        if key=='flame_ring':
+            if c=='A':b=3 if v<.68 else 2
+            if .22<v<.35 and u<.7:b+=1
+        if key=='frost_boomerang':
+            b=(1 if u>.70 else 3 if u<.23 else 2) if w>=h else (1 if v<.35 else 3 if v>.75 else 2)
+            if not side and n in (1,9) and .23<u<.6 and .3<v<.6:b=4
+        if key=='flame_ring' and c in 'aA':
             b=1+int(2*v)+int(u+v>.95)+int(u>.65 and v>.25) if not side else 1+int(2*v)
             if x==0:b-=1
         if key=='life_charm' and c=='a':
@@ -95,7 +95,7 @@ def coating(key,c,part,face,x,y,w,h,n):
             if x<3:b+=1
         if key=='dimension_stone':
             b=[1,2,3,2,1][int(u*5)]
-            if x+y//2 in (w//3,w//3+1):b+=1
+            if w>12 and u<.38 and v<.55:b+=1
             if y==h-1:b-=1
     if face=='down':b-=1
     if face=='up' and edge>0:b+=1
@@ -131,7 +131,7 @@ def unwrap(key,index,bones):
             skyline[left:left+w]=[top+h]*w
             packed.append((left,top,w,h,spec))
         return packed
-    for density in (4,3.5,3,2.5,2,1.75,1.5):
+    for density in (2,1.75,1.5):
         packed=layout(density)
         if packed:break
     assert packed,key

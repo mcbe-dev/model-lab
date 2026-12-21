@@ -6,7 +6,7 @@ A bolt sits on a wooden stock between reinforced limbs below a raised magazine.
 
 ## In SkyGear
 
-Hold `skygear:relic_crossbow` to display the [hand model](RP/models/entity/relic_crossbow.geo.json). Its [attachable](RP/attachables/relic_crossbow.json) selects a [fixed pose](RP/animations/relic_crossbow.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_crossbow` to display the [hand model](RP/models/entity/relic_crossbow.geo.json). Its [attachable](RP/attachables/relic_crossbow.json) selects a [fixed pose](RP/animations/relic_crossbow.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_crossbow.bbmodel) · [Model texture](RP/textures/entity/relic_crossbow.png) · [Inventory sprite](RP/textures/items/relic_crossbow.png)
 

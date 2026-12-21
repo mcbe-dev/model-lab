@@ -1,12 +1,12 @@
 # SkyGear Magnet Ring
 
-Red and blue magnetic poles meet over a steel band.
+Silver tips cap the red and blue poles of the magnet.
 
 ![Magnet Ring](previews/skygear_relic_magnet_ring-3d.png)
 
 ## In SkyGear
 
-Hold `skygear:relic_magnet_ring` to display the [hand model](RP/models/entity/relic_magnet_ring.geo.json). Its [attachable](RP/attachables/relic_magnet_ring.json) selects a [fixed pose](RP/animations/relic_magnet_ring.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_magnet_ring` to display the [hand model](RP/models/entity/relic_magnet_ring.geo.json). Its [attachable](RP/attachables/relic_magnet_ring.json) selects a [fixed pose](RP/animations/relic_magnet_ring.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_magnet_ring.bbmodel) · [Model texture](RP/textures/entity/relic_magnet_ring.png) · [Inventory sprite](RP/textures/items/relic_magnet_ring.png)
 

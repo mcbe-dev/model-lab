@@ -19,7 +19,7 @@ palette = dict(zip('0123456789abcdefghiABCDEFGHIJK', (
 '24171a 39201c 522c20 693b25 8c4b2c ab6737 c88747 e9ae60 '
 '7b411e c57d26 f9bf46 fff299 10292e 164445 22625c 388579 76b69b '
 '851f30 cb3841 '
-'6b4b36 a27547 c89c60 e1bb7b f6d99a ffeabb fff5d0 '
+'6b4b36 a27547 c89c60 e1bb7b eed29a f3dfb0 f8eac4 '
 '202538 354671 527495 9ac1be').split()))
 def paint(rows):
     assert len(rows)==16

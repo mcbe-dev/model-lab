@@ -6,7 +6,7 @@ A short chain carries a rose pendant and two emerald leaves.
 
 ## In SkyGear
 
-Hold `skygear:relic_regen_necklace` to display the [hand model](RP/models/entity/relic_regen_necklace.geo.json). Its [attachable](RP/attachables/relic_regen_necklace.json) selects a [fixed pose](RP/animations/relic_regen_necklace.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_regen_necklace` to display the [hand model](RP/models/entity/relic_regen_necklace.geo.json). Its [attachable](RP/attachables/relic_regen_necklace.json) selects a [fixed pose](RP/animations/relic_regen_necklace.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_regen_necklace.bbmodel) · [Model texture](RP/textures/entity/relic_regen_necklace.png) · [Inventory sprite](RP/textures/items/relic_regen_necklace.png)
 

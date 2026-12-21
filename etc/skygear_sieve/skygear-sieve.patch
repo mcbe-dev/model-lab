@@ -2279,44 +2279,45 @@ index 69931a12..0a5d40fc 100644
                }
 diff --git a/assets/resourcepack/skygear/textures/blocks/auto_sieve.png b/assets/resourcepack/skygear/textures/blocks/auto_sieve.png
 new file mode 100644
-index 0000000000000000000000000000000000000000..9b00fb4632fde07b24ea02cdb7845df38fd96944
+index 0000000000000000000000000000000000000000..12270abc57adf671d7e5a478d08d8851cce833c6
 GIT binary patch
-literal 604
-zcmV-i0;BzjP)<h;3K|Lk000e1NJLTq000mG000mO0ssI2kdbIM0006bNkl<Zc${of
-zO=}Zj5T5OBny+qFHd{#=nva5M6$vTi5bD9L8mc!ziyoAMhoZkg`~_Z%UOjpc^Ar3?
-zPJux6pro{kXxR8}Vz)`iZg=-3*%(;{VhzsWWuBR5*=Ob%?(LgbrE+Cc-YAtT@NZyo
-zQ{DgoOoSirnH$#%+pEwsEC5h68ejAQfXD~1BJzRak^AxP?!8jEl4V-#)|Nbf+EFw*
-zu$*?!CSCe_!gTufz;c8jXAehQbfwqTbwdY$e8R(AT)PxoiV>B-|6-=Kx0B&8J9wD}
-zfWmW=s6<Zq<BPuPQ9mmBA+>xVz1*m`h)VW$GLjTxvzhF>XTe%k(a6Bl?X>3;>ye4b
-z2fnEW@Aovc(cL?@bVF}8f1dXYg#{mn?CsYS0E!O;*#B-p1SiIrZcovusC2nnRhjla
-z><_S!T@eBL06<i7c7|j;%+}%Z&6FJ;nmK8FJtw?4jIBo|ey_)*?$RD!iQT`NS`)dn
-z#0@ORHwUcO>nnb7a?%(8o_++wFsMOI>U?UR^4>X<I+khK!;zxVcF!*4Q_PdckI>QE
-z39G4elku=5g-%Y~ts}&D3SFmBD{gbfY=mcvu5maJKN&BDSO8FUH^CPn60pe0avmjR
-znN~6${#<K`d|;{sq5G?aRiv@!LXvLije0BUwW<flLXazeJtn{OPTxLk_VAn(jW)Cq
-q(*E8ON}3Tcb--X)r2Pp10RR7A#6D*ZBiXS40000<MNUMnLSTY^@*CX%
+literal 624
+zcmV-$0+0QPP)<h;3K|Lk000e1NJLTq000mG000mO0ssI2kdbIM0006vNkl<Zc${of
+zQBTuQ82w6H)(*O9DF#^B7*UwUEF<B8;Dbda=$nZed@&?G5cLlje}S(=-;6)Nz)#Rf
+zpNM<V2h0d;8k>$=CZ(NgSzFhRnertQ7w^N(cTP`p&pqcd>+jxfDq9Qk{HC%6|1KmK
+z<aq$VA^GD2b?e6BgK4lF7XUQFPY-hdAPRA0L?OPh7yZ1ty1c1u6{sq`v?TW**EGX#
+zxZ#225z{~EP_??(aKq#P<Fx{2bkZ_y+pz&)F2honb5~MhDWVhj-|G3awvuOX+Ic+%
+z0E;i1L??2FPY-j&z51xgLw5Yq)Oe*_B|2GK$xBj#F60aEUksFrnn4<@Sv%;@%#3tI
+zA^uHw1fH!J!To!8Y{ypB{R?a>Impr9-{eb0ZRg^%_3dCe_lq@aLI0rF3W(_oJZqis
+z=w4O#&$ATQ2TZA`VQPx<DVO_=SrsNlfI0vWot(YHM0$uW!`0ha&nfTCO6{Ao$yd9n
+znUM}3W1D^y+M{c!hu5<?k(rX1h8uEyK*wU-#&$R>wE^JyM{pd+cl@RwepZi#SYOi*
+z-KOic0?qIbEN^ixOFez^7#qEtaaGNnNDoO;;^^qq_bJ4^3!|pdE2h~~Ho~)HR2*JN
+z=(NWYGyv#!G~kX91xPZoJcpJFRCOXf^rci4g?QHq!sw{MX_V3D5|ZuMm2!17<`#Dj
+zlLL(M^^p9uYjtl|weUG<hF>uPl>L26XsO3Qw*iNuQT8VQ0RR67^+?_?4KPCh0000<
+KMNUMnLSTXqQY4lD
 
 literal 0
 HcmV?d00001
 
 diff --git a/assets/resourcepack/skygear/textures/blocks/magic_sieve.png b/assets/resourcepack/skygear/textures/blocks/magic_sieve.png
 new file mode 100644
-index 0000000000000000000000000000000000000000..df850f74f3f85d3635dd13e463c47cab5c9a8fbf
+index 0000000000000000000000000000000000000000..c81d2bc8b81bc8fffda3ed6a2cc5dedc37e7482d
 GIT binary patch
-literal 687
-zcmV;g0#N;lP)<h;3K|Lk000e1NJLTq000mG000mO0ssI2kdbIM0007ZNkl<Zc${pK
-z%}*0S7{=f2mO@>(LzgAB4YY+ernPEK5sF;UirNEyB#kEM!5fJQ#*^{lA7Bgw4kjLm
-zcRvn>#Kdy2m{97)P?EN`U`v5QH<8k1XSH>qirEfnI5>yNJkLJwyT9Fcw9419bR-jw
-zVW_X*fB^uGN_W5o0O?4^9dISzIqCK_?|l5gZ}Q0!5=y$=qGf&6*tCB_DCztr-^@bg
-z`+{!%%i{I>-gG2WTscmA_%6S9JeqzJ-!6+vO#?Masgko)k^SEBZ|gG*i(6|l05DBG
-z)J3O1c>3V&q6YrA?)d(OlT<@aghuEZjmo(B<pcI+pKfkRDg2a&t=)qi_T6gD$8(`;
-z5bS9NMall4CPE`!9)re-*xA>;E7|Fl?DW(q>qM*-aSq-{T83lT9dMC95sjzvDXf_q
-zWgk5}cYD%)A!sKx0FWz*4UBXoLk=5KStt~>01!BHd2?2^B8g8Yo$7;24#(%hmimSy
-z6;8^HVsod3&g9$gU74MHweK-KDT%QcANTsrcJ7#7s>rLjI(EJ<)IV^RZ8J3^NvZO5
-z6V=gv3ILo)CCN%^vtHibZP3pNTQ-L4Ht4O0BRs3P`t-(C?T5z}cfgg7Wd7_73x%S&
-z)6(TJ<Wu-A0Fh*ex&#2~*{wdp+SAryMcjr|CM_MjF;^0aJZh?gBOiqKC>x`?>%Yo2
-zh9f(XBtT4R>G=>r+FbIPJ1x<8%E22OBt+&);^0u8#ArLix7Orv49gOVE-#}N{rlzI
-zrchiH#l+eMYSD|8-|7T*w@FM}zbZJKr0`zC#&B~&qK<J00KyjGG3*@1{sjO4|NmQh
-VHyp3jsLlWY002ovPDHLkV1iHYNbUdt
+literal 673
+zcmV;S0$%-zP)<h;3K|Lk000e1NJLTq000mG000mO0ssI2kdbIM0007LNkl<Zc${pK
+z&rj1}7{{Nk$XMu)kwO=@MMfyvp~PPSgm^FmlZC`^l7mXTk(g+V7yKW*z=6cW;?cz5
+z*-#ElV`MQIQQ`(0WO0t!>S}S_+YY)hm?<x5jPZMT^L(E^KR#{WmfG6GOgt+k5F9Hy
+z$^gLMHXIQFAQR7qBjU;%7kR3DM*3`tLT}mf<g{j~;@wi(4oNnrHASI!@dMgeZzSJs
+z-nxG=6VGlbZZg#ApAcg!n=dzZG-JPhcyy#!Egb8HH6g~5h1Z>)nzv!t8{I+ThA<qx
+z&|LiFg8ymi%8`^N96LKbOg2dNH*!CJKu->}zFn^sO=F~wyLOJ(5bE<&_r~1Ot8S>(
+zaw;)9J>2bMT>?ulzZ%@m#kO;?`59VZ=^mdqz*BgnltAH#h`&TKtrSWX*Zd6q_|c`?
+zbD@!F2=@ShteOr+CZ5GXzN9NEY5{=Az}WX?I~7l@oE7W`*9U^IdAuP_NNK}q_VWyx
+z&3E0sxjgsc;JojtR!%G|)h`P^roB}+EP2<wGainP_V%1+IL4z_tq#gf1iShHKwxc>
+zT*V$1=9vITefef`Gz2)R$LGa7@~-)0YKT~WHXe?MnRr&&?^jgh=b3IFTPRfk09$-I
+zmJGFbeta)4EY)QVk%VhCRs5lvifRzhlvQ&zRm91?y#u3KC!lHnIQ&AWPH;9C>>9w)
+zCnvU8IN35kLt~`1LeS4M$+QySDTf4GSv4mIbzEj6c^ih5KxNCbnksfsZA;0o#h;ZO
+z6>a2ybx>_awVp5Ox`uGs$z77t1V;J?z!B5h#ASa1009606TUtLs|#_t00000NkvXX
+Hu0mjf$ptlL
 
 literal 0
 HcmV?d00001
@@ -2404,32 +2405,33 @@ zcmZ3<R4_rs$K2D!F{ENnQqlr}1rie`P5Lxn#H@|+34@zJU|ih4`7&qc&Yjz%!L&F|
 mfxo9J(V(I+iGhQG;s5`_HtYQMa$ZjcAn<hcb6Mw<&;$S-wjMM9
 
 diff --git a/assets/resourcepack/skygear/textures/blocks/sieve_mesh_netherite.png b/assets/resourcepack/skygear/textures/blocks/sieve_mesh_netherite.png
-index 99f927473850bb54e64c1f464952a5ac6fdce767..39427359e5738c1d7fe26256cdaa8cfecc435805 100644
+index 99f927473850bb54e64c1f464952a5ac6fdce767..4d77c3bce907a94baf47ac069a605a17363d45a6 100644
 GIT binary patch
-delta 222
-zcmV<403rWf`vH(7f5J&bK~#90Vq%~Wpcqh=T=*Zxj_?e_%0^a$VZfQom*DJIZ{K2N
-zBdY-c7MQ7zo;_ulks-&>wn-1nc6YXC5EB;uFDE6<psA?>XIJ?#!_}<VzKRjWG$%7>
-zxbt*X4gV7o$MAxfurQpht)fa$9PR~>sUQiEvl$o|z)rPeSi8m`2lZNv!bdn8rsnFM
-z+YFa)pU3S5V%T`SKn$C<UZ8I*ASWa_DO9Jz5)zCJN=Ps@coP!Ev49H@qlP2^2mk>8
-Y|HU7S8R$3}lK=n!07*qoM6N<$g5QQ=1ONa4
+delta 229
+zcmV<B02=>Yf&!2vf5}NiK~#90Vq%~Wpcqh=T=*Zxj_?e_%0^a$VZfQom*DJIZ{K2N
+zBdY-c7MQ7zo;_u7ceZCR(ba>q#e{|b%SlNyXlkm!*<P|Q7)*2_>Q`)E#fV~>lbJKz
+zdAh2G{|Sj>ctK297|zyKQ6(r20*o+IK@uQm@7#Nk0pwIcU&gNt@Bec%fSjr?EdXc3
+z)LgxDo8j{9^SHf03>&W(h+)&#3v`PGjD#d7B@JgYFfhOq5{wN>NODp{BqWMs0T&=f
+f4M_kH009605SNW)$(;XH00000NkvXXu0mjfuW@65
 
 delta 63
-zcmey(7&}45QpMB7F{I*F@&c^_)9pX~d1n7&W3jCKqt4!6m3W2Q`3`r;*@Fz?T5B4A
-T|6e$f0SG)@{an^LB{Ts5Eod1S
+zcmZo-ik+Zhsp9G47*cU7d4X1e>Gq%gJhOkXu~=6AQD^V3O1#4De1|*a>_G-`tu>9m
+S|1X@#00f?{elF{r5}E)H-x#0(
 
 diff --git a/assets/resourcepack/skygear/textures/blocks/sieve_mesh_string.png b/assets/resourcepack/skygear/textures/blocks/sieve_mesh_string.png
-index 41a689755fba53a86c69696092856d21fac2a68a..1bac9b7a2f9b470a99b11039306491bf11b4249e 100644
+index 41a689755fba53a86c69696092856d21fac2a68a..55f9ca614bd0cbb016c9ae2ea640edbd0b5ae665 100644
 GIT binary patch
-delta 247
-zcmV<T00{qZlmd_>f7?k!K~#90Vq%~Wpcrs$UFUyN*cb)~OUuLATBdeb#gW-?aP#Df
-z{~sP7|NsBTlm8$aVC<FM8UI0YAT~%0B=`T{SGXFi2Eo|K3Xq+RtOmmi;!+6by?pi%
-zt9RZ$eTeA=n3Is5jO<ig-ofhyWCh6H!RrNN=OH^A**nPIaRdPtm~9{p{Gzf9E4%Oi
-zH?VU6vq9cCzF`Vj6UgbSCbxhM1F=88e#{^sYsrXW8ZM{eiV+Mi;BxA<(}%EnjRDy<
-xVnZIJ1{Px&1|bU)>jj))Kn$BI01yBG|Nq|y4^5HB>4pFR002ovPDHLkV1fusaMJ()
+delta 252
+zcmV<Y00aMUnF5d`f8a?(K~#90Vq%~WpcrsqZpMF7*cb*#D=Wj<I+ku&#gW-?aQi^_
+z|2Nmx{r~#x?0=9AF!s{si2oot5E~>0lKcPd8C(rkgJ5iA1<1}uR)gUMK{15$-oLtw
+z)jLn`-o^9+%t^>jMs_ML@8I<UvI1o9;PnEs^N^j5>>Xrpc7gy4%r=k)P62s_rOhAy
+zo7ozJ*&uHmT;2rM1akU@x!qvHK<w`y9x{k%1u>$ShRdnAVg$nrxSV?B_%5toV?efz
+z*pLUQfyEexLCAt+dBHt6467HA0ah<i0ssL30RR8%x%c-3cFyep0000<MNUMnLSTaZ
+Ca(SWv
 
 delta 82
-zcmbQjR4_rs$K2D!F{ENnQqlr}1ri01kM;gvvcZr?f!&~~<3A9ndmAe&D|a1OA%22+
-lahwEC+yV&(CI*K8|EKH<o6oy^&npHX@O1TaS?83{1ORx=Am0E0
+zcmbQqR4_rs$K2D!F{ENnQqlr}1ri01kM;gvvcZr?f!&~~<3A9ndmAe&D|a1OA%22+
+lahwEC+yV&(CI*K8|EKH<o6oy^&npHX@O1TaS?83{1OR$xAmji5
 
 diff --git a/assets/resourcepack/skygear/textures/items/mesh_diamond.png b/assets/resourcepack/skygear/textures/items/mesh_diamond.png
 index d3813940c30e57872ae3db1bd908c11de126641a..56464da614c1f91048fc07649201a4f2fcbcdb8d 100644
@@ -2501,38 +2503,39 @@ zcmbQpTrfe|m%-fA#WAE}PEyhWfdvv1CQbS@U&O49@d<;QKww<lzxgs}=gytmqrtQ|
 nPJzFtD$$^#F^PeLf#LuE!Zz#t_HtfN1|aZs^>bP0l+XkK7+W44
 
 diff --git a/assets/resourcepack/skygear/textures/items/mesh_netherite.png b/assets/resourcepack/skygear/textures/items/mesh_netherite.png
-index 99f927473850bb54e64c1f464952a5ac6fdce767..e75a23715e9e756d7957286a868a71019df8c4bb 100644
+index 99f927473850bb54e64c1f464952a5ac6fdce767..2cbb865ba80fb5fece3c21b4634393dd2ffe93cd 100644
 GIT binary patch
-delta 384
-zcmV-`0e}8on*)#|e*t1iL_t(|oMK{t0!cBs|7FRA{}~7XkQ$I$7@rBI`TFcIuz;?r
-zAy_iPGwi>Une%@T4Z_HBAhmEqK#UI?Oa9OAnF`hbGZ`OyOQt(m4@fTyNU&|wUxr7|
-z4l=B(He_hqr1$^Pv!@L1&h`vq!ovUMq@)=%HC5p3DnDkhfBGde9-;aR-6oiGaf!pk
-zz+nKg5d_49h2e&3tEj@+*u+hA^}sYE$R8s7!e9xIvv=-2$N+Mx9osdAL%+1ZhQ}y;
-zgtK94uHL!L@aE%NR3{P}h_G0KdjaM|WTz5hzk2(Yie4Zm7EruEPAtH@zyk6D$jKlR
-zXJp7R$VnB#dJ_@@0|PuE!PuaL1XBY~i68|aKL@p*XV`aYFC)~3|1dVl3o!PX%g+B}
-z!-C+h1`C2rvNyH>3xI6tn%mC^()9ZMI|flfA+R{e0FW5SJ0Ry@e{h@O`Kw2aaKDk8
-eodE#=0RR8}U+B?_x%yQA0000<MNUMnLSTaEIkb!b
+delta 411
+zcmV;M0c8GNwF8hNe*t_+L_t(|oMK{t0!cBs|7FRA{}~7XkQ$I$7@rBId3lyKSU^|R
+z5G)zt8TQ}F%=tfv24Q45kXo1_EHKUYd2ATYTwcd;`Sy86ki@IEZyENT+6!ib3<A+0
+zIZ;8O|ALIlU_&COG5lu%No;#8!SLwWL5A3{AO;g%z5kD%e?4VzceZB`6Bhn2Cne3G
+zsi^{Id&$0F*!Gy4VaCZ1sQyB>3E8>0#9?CKFaX&I0%F3#a6`3KRN-uF;wHL!V44vW
+z1|s~zU<r`3ckVsN0CK7z<5!0F|GB}2>q`s3*)TO%@7!j1^YJaJ6Oo-thz*MwCS)ff
+zJCzU{6id|ee*!tNfZ_#mVgcp_a7qL@8Dt{Jd2&+H@Px#`zyME3Fg7S5$w?K0)qwPZ
+zQzA$K$j^&ct%E1uS8w0`M^4Hx_8Bwh|FK~<a94u`K_=N7TYv>Xwsg(yX9Q__{r(+;
+zsGty79Ap4U4CEb<^RGX+&G7uyBSyI2$j#1x0003075~+;<zwg%;>Z91002ovPDHLk
+FV1l=WzY72W
 
 delta 64
-zcmbQu96LeTib2KG#WAGfR`LR^0@Lk3{ds2pVq>wa{G-m^UzK=;+xZT6$k~Go;#zAO
-UfB#=NkpT!iUHx3vIVCg!02nM7x&QzG
+zcmdnW96LeTib2KG#WAGfR`LR^0@Lk3{ds2pVq>wa{G-m^UzK=;+xZT6$k~Go;#zAO
+UfB#=NkpT!iUHx3vIVCg!03NIu)Bpeg
 
 diff --git a/assets/resourcepack/skygear/textures/items/mesh_string.png b/assets/resourcepack/skygear/textures/items/mesh_string.png
-index 41a689755fba53a86c69696092856d21fac2a68a..6f02940ae9f4a7169c4b44b3648c40ab069abbb7 100644
+index 41a689755fba53a86c69696092856d21fac2a68a..906b3811455ab68b2f7af606b93cd223da203b85 100644
 GIT binary patch
-delta 372
-zcmV-)0gL`{j{}e+e*soWL_t(|oMK{tf(RFj|2I#r_|HH9fYgB0q6mTn{{Q>>|Jb_D
-z|BV^`U`Y^rWp@Tx41_^qAUO~lq!w-nO!J4w$5C7W;v?IN%>Mu53EU8{7jB*243<>W
-zw*lJ>(#$U^%K&l#NCQY5BnFaGGxcRSzHKSP$ETN2{e^B5f3gc;UO-j@G8{yMUGVnl
-zL$IW{lsw$fm(L!;*;=M{a5hY>ft>@GW`YF<$i|&37Q+1qaw<0OSb9Z+)q)Iy2PDin
-z$X-BpHnsqT$%DNhtE`CPJalIxdk5yt$9M08X%=KJK%9F2KgfR|HYlo&Z<qqs1oGCZ
-z$t_^RK<tmNZXYv5?7Z+F#aX!G9$So{cmd{gY)%D%Yo`xkcn#(ScpiYIE?CHe_^^-%
-zv0(`bmTEzAVDEznWDUf40cIFVet=0JhX*M0fDDBh0As^#M+W3(XFvb|0RR6(F@;>Z
-S>=;=90000<MNUMnLSTY(kEKBX
+delta 398
+zcmV;90df9tr~{BAe*tevL_t(|oSaj?OT$nQzDgIJB8p%;C{!H8O(=D65$P&81^N$k
+zc6U(6;x0(WY7rDS(J7r2#Z6o^P={m?#VqRh<hyu}doiN;puDg5^ZV}dhUn|~D-ClW
+zb`1S;5QA992!nY~Oc=DyW_y*Lz};=1ZTP_kA24EV5lMc&e>-*<;J@yw@mq3Zi?D=;
+zt1de$v&-BW$-~|hfdLX=hYh}&dW)`4_vmGC>FUaN(hNj`jzMwU%pi^;c8*TeY|+=J
+z$m03Mro|FlUs~Y1EW<#@v!g>2$|K$+g+XMHEOL;P$!VI~i*vGr6gpahrd>2p@w0?#
+z#dGN8X=^zme=|<f?-DYqDN_Z;s`>|8oP^b#1RX90{E<GA-yax<)=#@H+K3}Ts25Si
+z!NBs;90}E0M)5C`ADeF2jUl(JyY26+Q){DFBHCpM8SZhy_}p5FsS|Mn89X0Ul22IA
+s1CIwRWCnt97rw~<Jm=2<00960yMszpbe|!U000002uVdwM6N<$f`tCP00000
 
 delta 83
-zcmeBYE|{R~%V6&5;uumfCn;%xzygVa$H#jAFWF$oqrh&^)bSq()V+<Bm6f{=tPnrJ
-myf{vRCvJfR0}}(o|Nm2Vh0W((zULJK5O})!xvX<aXaWFvh9KJj
+zcmZ3%Trfe|m%-fA#WAE}PEyhWfdvu;kB{~KU$ViFM}gg-spCHosCyeLD=T*$SRsCb
+md2yTsPuv0t1||lE|Np1#3Y*Wne9tQeAn<hcb6Mw<&;$U1p&;}C
 
 diff --git a/assets/resourcepack/skygear/textures/terrain_texture.json b/assets/resourcepack/skygear/textures/terrain_texture.json
 index 57281077..80b575a7 100644
@@ -2723,7 +2726,7 @@ index 20916c93..d92e3113 100644
    설치할 때는 `HandleBlockPlace` → `machine.Place` 가 새 상태로 바꿔 놓는다.
 diff --git a/tools/fabricotex/frame.go b/tools/fabricotex/frame.go
 new file mode 100644
-index 00000000..275516ba
+index 00000000..37aa1992
 --- /dev/null
 +++ b/tools/fabricotex/frame.go
 @@ -0,0 +1,88 @@
@@ -2749,9 +2752,9 @@ index 00000000..275516ba
 +		[6]string{"123321", "2e33d2", "34ed43", "24de42", "2d33e2", "011110"},
 +		[4]string{"667665566766", "455443455444", "343344333433", "112211121121"}},
 +	{"auto_sieve", [16]uint32{0x201d20, 0x362727, 0x50352a, 0x694733, 0x875c3b, 0x996945, 0xb98758, 0xcd9b66, 0x29282a, 0x444245, 0x696862, 0xaaa89c, 0x915023, 0xd48432, 0xffbb50, 0xffe9a6},
-+		[6]string{"89ee98", "9eddc9", "ed88dc", "dd88cc", "9dccd9", "88cc88"},
++		[6]string{"89ee98", "9eddc9", "edbadc", "dda8cc", "9dccd9", "88cc88"},
 +		[4]string{"babaaaaaabab", "954434454459", "a4332233344a", "898888888898"}},
-+	{"magic_sieve", [16]uint32{0x1c152a, 0x321e38, 0x51294a, 0x733753, 0x914665, 0xb45a76, 0xcd7790, 0xeea29e, 0x402437, 0x885036, 0xd08a44, 0xf9cc6c, 0x68399c, 0xaa66df, 0xe3aeff, 0xfff5ff},
++	{"magic_sieve", [16]uint32{0x1c152a, 0x321e38, 0x452b38, 0x603e44, 0x815554, 0x9c6b60, 0xb6816e, 0xd5987d, 0x402437, 0x885036, 0xd08a44, 0xf9cc6c, 0x68399c, 0xaa66df, 0xe3aeff, 0xfff5ff},
 +		[6]string{"08aa80", "8bdda8", "acfeda", "adeeca", "8aca98", "008800"},
 +		[4]string{"ba999aa999ab", "435434443534", "3d32233223d3", "891111111198"}},
 +}
@@ -3033,7 +3036,7 @@ index 10879b3a..4105ea62 100644
  		bones = append(bones, map[string]any{"name": fmt.Sprintf("content_%d", fill), "pivot": []float64{0, 0, 0}, "cubes": []cubeJSON{contentCube(fill)}})
 diff --git a/tools/fabricotex/mesh.go b/tools/fabricotex/mesh.go
 new file mode 100644
-index 00000000..177dbe43
+index 00000000..9c76c6fc
 --- /dev/null
 +++ b/tools/fabricotex/mesh.go
 @@ -0,0 +1,199 @@
@@ -3076,7 +3079,7 @@ index 00000000..177dbe43
 +
 +var meshes = []meshArt{
 +	// Linen: alternating twists and cinched knots.
-+	{"string", [8]uint32{0x584438, 0x81684f, 0xa98b68, 0xc6ae89, 0xd9c9a8, 0xf0e3c7, 0xfff8e4, 0xfffef5}, [16]string{
++	{"string", [8]uint32{0x584438, 0x81684f, 0xa58358, 0xc09d68, 0xdbc08b, 0xecd6ae, 0xf5e6cd, 0xfff6e6}, [16]string{
 +		"................",
 +		"...3..3..3..3...",
 +		"...4..5..4..4...",
@@ -3171,11 +3174,11 @@ index 00000000..177dbe43
 +		"................",
 +	}},
 +	// Netherite: dark forged strips, plum bevels and copper locking pins.
-+	{"netherite", [8]uint32{0x19161e, 0x2d2531, 0x423643, 0x584956, 0x766371, 0x9f8c95, 0xb46947, 0xf0b174}, [16]string{
++	{"netherite", [8]uint32{0x19161e, 0x2d2531, 0x423643, 0x584956, 0x766371, 0x9f8c95, 0x876466, 0xc08059}, [16]string{
 +		"................",
 +		"...4..3..3..4...",
 +		"...2..2..2..2...",
-+		".43743534534743.",
++		".43543534534743.",
 +		"...2..1..2..1...",
 +		"...3..3..3..3...",
 +		".13534643643531.",
@@ -3184,7 +3187,7 @@ index 00000000..177dbe43
 +		".13534643643531.",
 +		"...2..1..2..1...",
 +		"...3..3..3..3...",
-+		".43743534534743.",
++		".43543534534743.",
 +		"...2..2..2..2...",
 +		"...3..2..2..3...",
 +		"................",

@@ -6,7 +6,7 @@ A cyan fuller and a ruby set into the guard separate the two steel edges.
 
 ## In SkyGear
 
-Hold `skygear:relic_spin_blade` to display the [hand model](RP/models/entity/relic_spin_blade.geo.json). Its [attachable](RP/attachables/relic_spin_blade.json) selects a [fixed pose](RP/animations/relic_spin_blade.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_spin_blade` to display the [hand model](RP/models/entity/relic_spin_blade.geo.json). Its [attachable](RP/attachables/relic_spin_blade.json) selects a [fixed pose](RP/animations/relic_spin_blade.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_spin_blade.bbmodel) · [Model texture](RP/textures/entity/relic_spin_blade.png) · [Inventory sprite](RP/textures/items/relic_spin_blade.png)
 

@@ -6,7 +6,7 @@ A forked brass head holds a blue stone crossed by a bolt.
 
 ## In SkyGear
 
-Hold `skygear:relic_lightning_staff` to display the [hand model](RP/models/entity/relic_lightning_staff.geo.json). Its [attachable](RP/attachables/relic_lightning_staff.json) selects a [fixed pose](RP/animations/relic_lightning_staff.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_lightning_staff` to display the [hand model](RP/models/entity/relic_lightning_staff.geo.json). Its [attachable](RP/attachables/relic_lightning_staff.json) selects a [fixed pose](RP/animations/relic_lightning_staff.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_lightning_staff.bbmodel) · [Model texture](RP/textures/entity/relic_lightning_staff.png) · [Inventory sprite](RP/textures/items/relic_lightning_staff.png)
 

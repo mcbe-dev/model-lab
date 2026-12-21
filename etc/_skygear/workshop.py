@@ -15,13 +15,13 @@ KINDS = 'crusher ore_washer auto_crafter tree_feller generator lava_generator hy
 crusher,washer,crafter,feller,burner,lava,hydro,solar,cell,bench,altar,sim,collector,tank = KINDS
 FRONT = {crusher,washer,crafter,sim}
 STATIC = {bench,altar,collector,tank}
-TRIMS = ['502724 91432a c16e3f e09960 ffc28a','32353f 555968 888d96 c2c8c8 f2f4e4',
+TRIMS = ['543427 854d31 aa6942 cf925e efbb7e','32353f 555968 888d96 c2c8c8 f2f4e4',
          '76431e a65e17 e59b20 ffc747 fff8a7','0c3d4a 086876 149da4 47ded1 b0fff6']
 # The accents form five-step ramps. Uppercase A-E always denote tier material.
 PAL = {}
 for keys,values in [
- ('0123456789','101018 1d1b26 2b2a34 403e49 58555d 706e72 92918f b9bcb3 dfe2cc fff8df'),
- ('abcde','36201d 633825 945430 c78145 e9ac65'),('fghij','65211f b4341c ee641a ffb426 fff491'),
+ ('0123456789','171719 252529 343437 484849 5c5b59 747371 92918a b8b9b2 d4d6cc f9f4da'),
+ ('abcde','432c1d 654528 976437 b77f43 dba760'),('fghij','65211f b4341c ee641a ffb426 fff491'),
  ('klmno','0d263b 15496a 1c80aa 49c7dc b1fcf3'),('pqrst','102b28 185447 268564 61cd7a c7f984'),
  ('uvwxy','241937 47306b 7441a7 b068da f7b0ff'),('FGHIJ','141931 21345d 345399 588be0 b0d6ff'),
  ('KLMNO','452035 8e2546 c73652 fb6574 ffc6a8'),('PQRST','453321 8c5924 ce8b34 fac251 fff09b'),
@@ -253,6 +253,11 @@ def model(k):
                 rect=(16-x-w if face=='south' else x),16-y-h,w,h
                 if k in FRONT:mat='front' if face=='south' else 'rear'
             else:rect=(z if face=='east' else 16-z-d),16-y-h,d,h
+            if k==bench and face in ('east','west','north') and y==3 and h==9:
+                mat,rect='base',(3,3,10,9)
+            if k in (feller,hydro,sim,crusher,washer,crafter) and y>=2 and y+h<=14 and (w<=2 or d<=2):
+                if face=='up' or (d<=2 and w>d and face in ('east','west')) or (w<=2 and d>w and face in ('north','south')):
+                    mat,rect='base',(0,0,1,1)
             if metal and face=='up':mat,rect='base',(x,z,w,d)
             if swatch and face not in ('up','down'):
                 mat,rect='wall',(*swatch,1,1)
@@ -308,6 +313,7 @@ def model(k):
         plate(15,1,2)
         for i in range(3):
             for j in range(3):box(4+3*i,4+3*j,14,2,2,1)
+        box(6,6,15,4,4,1)
         box(2,2,14,12,1,2)
         for x in (0,14):
             box(x,4,4,2,8,8)
@@ -360,7 +366,7 @@ def model(k):
     elif k==bench:
         frame(12)
         four(3,9,3,13,1,1)
-        for y in (5,10):four(y,1,6,10)
+        for y in (5,10):box(6,y,15,4,1,1)
         plate(12,1)
         box(4,13,5,6,1,4,swatch=(0,5),metal=True)
         box(6,14,6,3,1,2,swatch=(1,5),metal=True)
@@ -382,7 +388,9 @@ def model(k):
     elif k==sim:
         frame()
         plate(14,2)
-        for a in (3,7,12):four(2,12,a,a+1,1,1,swatch=(0,4),cap=(0,0))
+        for a in (3,12):four(2,12,a,a+1,1,1,swatch=(0,4),cap=(0,0))
+        for x in (4,11):
+            box(x,3,0,1,10,1,swatch=(0,4),cap=(0,0))
         four(2,1,2,14,0,1)
         four(13,1,2,14,0,1)
     elif k==collector:

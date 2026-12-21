@@ -6,7 +6,7 @@ A narrow stream of sand connects two violet chambers in a brass frame.
 
 ## In SkyGear
 
-Hold `skygear:relic_hourglass_charm` to display the [hand model](RP/models/entity/relic_hourglass_charm.geo.json). Its [attachable](RP/attachables/relic_hourglass_charm.json) selects a [fixed pose](RP/animations/relic_hourglass_charm.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_hourglass_charm` to display the [hand model](RP/models/entity/relic_hourglass_charm.geo.json). Its [attachable](RP/attachables/relic_hourglass_charm.json) selects a [fixed pose](RP/animations/relic_hourglass_charm.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_hourglass_charm.bbmodel) · [Model texture](RP/textures/entity/relic_hourglass_charm.png) · [Inventory sprite](RP/textures/items/relic_hourglass_charm.png)
 

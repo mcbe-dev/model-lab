@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image
 import numpy as np
 os.chdir(Path(__file__).parent)
-src=Path(sys.argv[1] if len(sys.argv)>1 else '../../../SkyGear-sieve').resolve()
+src=Path(sys.argv[1] if len(sys.argv)>1 else '../../../SkyGear-upgrades').resolve()
 rp=src/'assets/resourcepack/skygear'
 out=Path('previews')
 out.mkdir(exist_ok=True)

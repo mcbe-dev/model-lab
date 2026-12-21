@@ -1,12 +1,12 @@
 # SkyGear Frost Boomerang
 
-Twin ice arms have bright stepped edges and a pale central grip.
+Stepped ice edges frame the angled grip.
 
 ![Frost Boomerang](previews/skygear_relic_frost_boomerang-3d.png)
 
 ## In SkyGear
 
-Hold `skygear:relic_frost_boomerang` to display the [hand model](RP/models/entity/relic_frost_boomerang.geo.json). Its [attachable](RP/attachables/relic_frost_boomerang.json) selects a [fixed pose](RP/animations/relic_frost_boomerang.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_frost_boomerang` to display the [hand model](RP/models/entity/relic_frost_boomerang.geo.json). Its [attachable](RP/attachables/relic_frost_boomerang.json) selects a [fixed pose](RP/animations/relic_frost_boomerang.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_frost_boomerang.bbmodel) · [Model texture](RP/textures/entity/relic_frost_boomerang.png) · [Inventory sprite](RP/textures/items/relic_frost_boomerang.png)
 

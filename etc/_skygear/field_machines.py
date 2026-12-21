@@ -61,7 +61,7 @@ def vacuum(frame):
             if r<1.3: c='E' if y==7 else 'C'
             elif r<2: c='A'
             elif r<4.5:
-                ramp='lggijk' if frame is not None else '7gg345'
+                ramp='lkggij' if frame is not None else '76gg34'
                 c=ramp[int(6*a)]
             elif r<5.45:c='1'
             elif r<6.25:c='6' if y<7 else '4'
@@ -82,7 +82,7 @@ def miner(frame):
     for y in range(6,13):
         for x in range(4,12):
             phase=(y+x//2-(frame or 0))%4
-            rows[y][x]=['66788765','44566543','11233211','23344322'][phase][x-4]
+            rows[y][x]=['56788765','45677654','11233211','23344322'][phase][x-4]
     if frame is not None:
         for x in (2,13):
             rows[2][x]='z'
@@ -96,15 +96,15 @@ def harvester(frame):
         'bcnoovovvovooncb','bdmoovvvvvvoomdb','bcmnoovvvvoonmcb','acqmnoovvoonmqca',
         'bCDCCBBCDBBCCDCb','bd999999999999db','acccccccccccccca','bdedfdefdefdefdb',
         'acbbbbbbbbbbbbca','bC135735735731Cb','bD125625625621Db','9aa9999999999aa9']]
-    for y,row in enumerate(['monvvmom','oqvwwvqo','qvouvovq','oqwvvwqo','noquuqon','nmmuummn'],2):
+    for y,row in enumerate(['monwvmom','oqvoovqo','qovwvooq','oqvouvqo','novvwvon','nmmuummn'],2):
         rows[y][4:12]=row
     for x in range(3,13):
         t=(x-(frame or 0))%4
         for y,pat in [(10,'bde9'),(11,'cdfe'),(12,'abb9')]:
             rows[y][x]=pat[t]
         if frame is not None:
-            rows[13][x]='3578'[t]
-            rows[14][x]='2356'[t]
+            rows[13][x]='4567'[t]
+            rows[14][x]='2345'[t]
     return rows
 
 
@@ -202,7 +202,7 @@ def geometry(kind):
         box(3,1,3,10,7,10,skip=('down',),plain=True)
         four(3,3,3,13,2,1)
         for a in (3,5,7,9,11):
-            four(1,2,a,a+1,2,0,cap=(5,13))
+            four(1,2,a,a+1,2,0,cap=(4,13))
     for a,b in combinations(cubes,2):
         axes=zip(a['origin'],a['size'],b['origin'],b['size'])
         assert any(x+w<=y or y+h<=x for x,w,y,h in axes), (kind,a,b)

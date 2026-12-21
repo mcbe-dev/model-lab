@@ -6,7 +6,7 @@ A stepped ruby heart carries a raised white cross.
 
 ## In SkyGear
 
-Hold `skygear:relic_life_charm` to display the [hand model](RP/models/entity/relic_life_charm.geo.json). Its [attachable](RP/attachables/relic_life_charm.json) selects a [fixed pose](RP/animations/relic_life_charm.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_life_charm` to display the [hand model](RP/models/entity/relic_life_charm.geo.json). Its [attachable](RP/attachables/relic_life_charm.json) selects a [fixed pose](RP/animations/relic_life_charm.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_life_charm.bbmodel) · [Model texture](RP/textures/entity/relic_life_charm.png) · [Inventory sprite](RP/textures/items/relic_life_charm.png)
 

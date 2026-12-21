@@ -6,7 +6,7 @@ A band of gold locks a green emerald into a faceted violet stone.
 
 ## In SkyGear
 
-Hold `skygear:dimension_stone` to display the [hand model](RP/models/entity/dimension_stone.geo.json). Its [attachable](RP/attachables/dimension_stone.json) selects a [fixed pose](RP/animations/dimension_stone.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:dimension_stone` to display the [hand model](RP/models/entity/dimension_stone.geo.json). Its [attachable](RP/attachables/dimension_stone.json) selects a [fixed pose](RP/animations/dimension_stone.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_dimension_stone.bbmodel) · [Model texture](RP/textures/entity/dimension_stone.png) · [Inventory sprite](RP/textures/items/dimension_stone.png)
 

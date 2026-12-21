@@ -2,7 +2,8 @@
 import sys
 sys.dont_write_bytecode=True
 from workshop import ETC, RP, PAL, save, draw, source, Path, Image, np, json, os
-from PIL import ImageFilter
+from sprites import icon as inventory_icon
+from inlays import unwrap
 
 NAMES=['spin_blade','crossbow','flame_ring','lightning_staff','frost_boomerang',
        'life_charm','wind_boots','magnet_ring','hourglass_charm','magnifier',
@@ -10,7 +11,8 @@ NAMES=['spin_blade','crossbow','flame_ring','lightning_staff','frost_boomerang',
 IDS=['relic_'+name if i<11 else name for i,name in enumerate(NAMES)]
 def parts(k):
     shapes={}
-    part='body'
+    # The player skeleton overrides a child named body on worn attachables.
+    part='prop_frame'
     def box(x,y,z,w,h,d,c):
         assert min(w,h,d)>0
         uv={face:{} for face in ('north','south','east','west','up','down')}
@@ -44,7 +46,8 @@ def parts(k):
         for i in (-1,1):
             box(i*1.75,6,0,1.5,7,1,'S')
             box(i*1.5,13,0,1,2,1,'S')
-        band(16,1,2,1,'S')
+        band(16,1.5,1,1,'S')
+        band(17,.75,1,.75,'S')
         box(0,9,.85,1,6,.2,'A')
     elif k=='crossbow':
         part='stock'
@@ -59,8 +62,8 @@ def parts(k):
         part='limbs'
         for i in (-1,1):
             for j,z in enumerate([5,4,3,1]):
-                box(i*(2.5+j*2),4,z,2,2,3,'s' if j%2 else 'g')
-            box(i*8.5,4,-1.25,2,2,1.5,'G')
+                box(i*(2.5+j*2),4,z,2,2,3,'s' if j==2 else 'W')
+            box(i*8.5,4,-1.25,2,2,1.5,'s')
             box(i*5.25,5.15,-2.25,6.5,.5,.5,'3')
         part='bolt'
         box(0,6.5,3,1,1,8,'W')
@@ -89,19 +92,21 @@ def parts(k):
             box(4*i,15,0,1.5,3,2,'g')
             box(3.5*i,18,0,1,1,1,'G')
         gem(0,13,0,'a',1.5)
-        for x,y in [(-1,15),(0,16),(-.5,17),(.5,18),(1.5,19)]:
+        for x,y in [(-1,15),(0,16),(-.5,17),(.5,18),(1.5,19),(2,20),(2.5,21)]:
             box(x,y+.1,2.68,2,1,.4,'G')
     elif k=='frost_boomerang':
         part='arms'
-        for i in (-1,1):
-            for j in range(5):
-                x=i*(1.5+j*1.5)
-                box(x,2+j*2,0,3,2,1.5,'a')
-                box(x+i,2+j*2,.95,1,2,.4,'3')
-            box(8*i,12,0,2,2,1,'A')
-            box(7.5*i,14,0,1,1,1,'3')
-        band(1,4,1,1,'s')
-        gem(0,1.2,1.2,'B',1.1)
+        # The two blades meet on a solid wrapped elbow.
+        band(4,4,4,2,'s')
+        for j,(x,w) in enumerate([(0,4),(.5,4),(1,3),(1.5,2)]):
+            box(x,8+2*j,0,w,2,1.5,'a')
+            box(x-w/2+.5,8+2*j,.95,1,2,.4,'S')
+        box(2,16,0,1,1,1,'A')
+        for j,(y,h) in enumerate([(4,4),(3,4),(2,3),(1,3),(1,2)]):
+            box(3+2*j,y,0,2,h,1.5,'a')
+            box(3+2*j,y,.95,2,1,.4,'S')
+        box(12.5,1,0,1,1,1,'A')
+        gem(0,4.5,1.25,'a',.8)
     elif k=='life_charm':
         part='heart'
         for j,w in enumerate((2,4,6,8,10,10,10)):
@@ -128,7 +133,7 @@ def parts(k):
             box(x,11,0,3.5,.25,3.5,'d')
             for y in (6,8):box(x,y,2.75,4,1,.5,'g')
             for j in range(3):
-                box(x+i*(3+j),6+j*2,-.5-j,1,3,3,'3' if j%2==0 else 'S')
+                box(x+i*(3+j),6+j*1.5,-1-1.5*j,1,2.5,4,'3' if j%2==0 else 'S')
     elif k=='magnet_ring':
         part='iron_band'
         hoop(1,5,'s',3)
@@ -137,7 +142,7 @@ def parts(k):
             box(3*i,10,0,3.2,2,3.5,c)
             box(2*i,12,0,2,2,3,'S')
         part='polarity'
-        gem(0,0,1.5,'G',.85)
+        gem(0,0,1.5,'S',.75)
     elif k=='hourglass_charm':
         for y in (1,13):
             band(y,10,1,6,'g')
@@ -149,7 +154,8 @@ def parts(k):
         part='glass'
         for j,w in enumerate((6,6,5,4,2,2,4,5,6,6)):
             band(3+j,w,1,min(w,4),'B' if j<2 or j in (6,7) else 'a')
-        box(0,5,2.25,.5,5,.5,'B')
+        box(0,6,2.25,.5,4,.5,'B')
+        box(0,5,2.25,3,1,.5,'B')
     elif k=='magnifier':
         part='grip'
         band(0,3,1,2,'g')
@@ -173,7 +179,7 @@ def parts(k):
             box(i*2,2,0,1,3,2,'G')
             box(i*3.5,4,0,2,1,1,'a')
             box(i*4.5,5,0,2,1,1,'A')
-        gem(0,1.15,2,'b',1.2)
+        gem(0,.85,2,'b',1.35)
         band(0,1,1,1,'A')
     elif k=='fairy_board':
         part='slate'
@@ -181,13 +187,13 @@ def parts(k):
         box(0,2,1,8,11,.5,'a')
         for i in (-1,1):
             box(i*5.5,2,0,1,11,2,'g')
-            for y in (1,12):box(i*4.1,y-.1,2,2,2.2,1.6,'G')
+            for y in (1,12):box(i*4.15,y+.25,1.15,1.5,1.5,1,'G')
             box(i*3,6,1.5,1,5,.5,'g')
             for j in range(3):
                 box(i*(1+j),10+j,1.6,1,1,.7,'A')
                 box(i*(1+j),5-j,1.6,1,1,.7,'A')
         part='seal'
-        gem(0,5.5,2,'b',1.15)
+        gem(0,5.1,2,'b',1.3)
         box(0,14,0,4,1,2,'g')
         box(0,15,0,2,1,1,'A')
     elif k=='dimension_stone':
@@ -211,7 +217,7 @@ def item_assets(index):
     out=ETC/label/'previews'
     out.mkdir(parents=True,exist_ok=True)
     os.chdir(out.parent)
-    from inlays import unwrap
+
     bones=parts(k)
     im=unwrap(k,index,bones)
     texture='textures/entity/'+key
@@ -224,7 +230,7 @@ def item_assets(index):
     low=np.min([c['origin'] for c in cs],axis=0)
     high=np.max([np.add(c['origin'],c['size']) for c in cs],axis=0)
     center=(low+high)/2
-    grip=[0,dict(crossbow=2,spin_blade=3,lightning_staff=5,magnifier=3,wind_boots=6).get(k,4),-2 if k=='crossbow' else 0]
+    grip=[0,dict(crossbow=2,spin_blade=3,lightning_staff=5,magnifier=3,wind_boots=6,frost_boomerang=6).get(k,4),-2 if k=='crossbow' else 0]
     source(key,bones,{'*':material},label,64)
     file=Path(label+'.bbmodel')
     project=json.loads(file.read_bytes())
@@ -243,11 +249,18 @@ def item_assets(index):
     geometry={'format_version':'1.16.0','minecraft:geometry':[dict(description=desc,bones=[binding]+bones)]}
     pose='animation.skygear.'+key+'.hold'
     size=round(min(1.0,12/max(high-low)),3)
-    # Scale each camera pose about the hand pivot.
-    fp=[35,-110,-58] if k!='crossbow' else [15,-165,-78]
-    tp=[0,0,0] if k!='crossbow' else [0,180,0]
+    # Bedrock binds the root to the arm. Offset the grip separately for each camera.
+    fp={
+        'crossbow':[90,0,0], 'frost_boomerang':[180,90,0],
+        'fairy_board':[130,0,0], 'flame_ring':[130,0,0],
+        'magnifier':[160,0,0], 'spin_blade':[180,0,20], 'wind_boots':[160,0,0],
+    }.get(k,[170,0,0])
+    tp=[0,180,0] if k in ('crossbow','fairy_board') else [0,0,0]
     def camera(a,b):return [f'c.is_first_person ? {x} : {y}' if x!=y else y for x,y in zip(a,b)]
-    trans=dict(position=camera([-4.5,-3,-3],[.5,-2.5,1]),rotation=camera(fp,tp),scale=f'c.is_first_person ? {round(size*.78,3)} : {size}')
+    # The paired boots span both sides of the pivot and need extra edge clearance.
+    factor=0.68 if k=='wind_boots' else 1.08
+    trans=dict(position=camera([0,14,3],[-2,17,-4]),rotation=camera(fp,tp),
+               scale=f'c.is_first_person ? {round(size*factor,3)} : {size}')
     hold={'format_version':'1.10.0','animations':{pose:dict(loop=True,bones=dict(grip_root=trans))}}
     attach=dict(identifier='skygear:'+key,geometry=dict(default=desc['identifier']),
                 materials=dict(default='entity_alphatest',enchanted='entity_alphatest_glint'),
@@ -258,12 +271,7 @@ def item_assets(index):
     span=max(high-low)*1.38
     for v,y,p in [('3d',yaw,pitch),('front',180,0),('back',0,0),('left',90,0),('right',270,0),('top',180,90),('bottom',180,-90)]:
         draw(bones,maps,y,p,368 if v=='3d' else 240,uv_scale=64,center=center,span=span).save(out/f'{label}-{v}.png')
-    # Render the inventory at its own pixel grid and surround the silhouette with ink.
-    sprite=draw(bones,maps,yaw if k in ['wind_boots','crossbow'] else 167,pitch if k=='crossbow' else 8,32,
-                uv_scale=64,center=center,span=max(high-low)*(1.34 if k in ['wind_boots','crossbow'] else 1.27),transparent=True)
-    ink=Image.new('RGBA',sprite.size,(24,18,31,255))
-    ink.putalpha(sprite.getchannel('A').filter(ImageFilter.MaxFilter(3)))
-    ink.alpha_composite(sprite)
+    ink=inventory_icon(k)
     ink.resize((192,192),Image.Resampling.NEAREST).save(out/f'{label}-icon.png')
     for dest in [Path('RP'),RP]:
         save(dest/f'models/entity/{key}.geo.json',geometry)

@@ -6,7 +6,7 @@ A brass rim holds a blue lens with bright reflections above a wrapped handle.
 
 ## In SkyGear
 
-Hold `skygear:relic_magnifier` to display the [hand model](RP/models/entity/relic_magnifier.geo.json). Its [attachable](RP/attachables/relic_magnifier.json) selects a [fixed pose](RP/animations/relic_magnifier.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_magnifier` to display the [hand model](RP/models/entity/relic_magnifier.geo.json). Its [attachable](RP/attachables/relic_magnifier.json) selects a [fixed pose](RP/animations/relic_magnifier.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_magnifier.bbmodel) · [Model texture](RP/textures/entity/relic_magnifier.png) · [Inventory sprite](RP/textures/items/relic_magnifier.png)
 

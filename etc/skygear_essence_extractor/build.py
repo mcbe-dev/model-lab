@@ -7,13 +7,13 @@ os.chdir(Path(__file__).parent)
 sys.dont_write_bytecode=True
 sys.path.insert(0,'../_skygear')
 from preview import draw,source,gif
-repo=Path(sys.argv[1] if len(sys.argv)>1 else '../../../SkyGear-research').resolve()
+repo=Path(sys.argv[1] if len(sys.argv)>1 else '../../../SkyGear-upgrades').resolve()
 rp=repo/'assets/resourcepack/skygear'
 tiles=rp/'textures/blocks'
 stem='skygear_essence_extractor'
 out=Path('previews')
 out.mkdir(exist_ok=True)
-trims=['42271d 77402a b45c33 d78349 f4b675','36343b 5d6069 838a90 b0b9ba e3e4d6','693919 9f5a1b da8d22 ffbf37 ffe889','113f50 126976 16a5a9 41d6cd b4fff0']
+trims=['42271d 77402a b45c33 d78349 f4b675','36343b 5d6069 838a90 b0b9ba e3e4d6','693919 9f5a1b da8d22 e1aa41 f8d578','113f50 126976 16a5a9 4abdb7 97e1da']
 inks=dict(zip('0123456789abcdefghijklmnopqr',('16161c 27252a 353338 464344 595456 77716b 9c9688 d0c5ac '
 '35211c 513123 6b422b 915936 b37a41 e5a659 '
 '10252c 173e48 236363 378184 68a499 b1cec0 eef9df '

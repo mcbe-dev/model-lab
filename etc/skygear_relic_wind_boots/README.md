@@ -6,7 +6,7 @@ A pair of winged boots shares a gold clasp for display in the hand.
 
 ## In SkyGear
 
-Hold `skygear:relic_wind_boots` to display the [hand model](RP/models/entity/relic_wind_boots.geo.json). Its [attachable](RP/attachables/relic_wind_boots.json) selects a [fixed pose](RP/animations/relic_wind_boots.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:relic_wind_boots` to display the [hand model](RP/models/entity/relic_wind_boots.geo.json). Its [attachable](RP/attachables/relic_wind_boots.json) selects a [fixed pose](RP/animations/relic_wind_boots.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_relic_wind_boots.bbmodel) · [Model texture](RP/textures/entity/relic_wind_boots.png) · [Inventory sprite](RP/textures/items/relic_wind_boots.png)
 

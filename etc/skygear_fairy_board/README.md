@@ -6,7 +6,7 @@ A green slate with brass corners surrounds the violet spell seal.
 
 ## In SkyGear
 
-Hold `skygear:fairy_board` to display the [hand model](RP/models/entity/fairy_board.geo.json). Its [attachable](RP/attachables/fairy_board.json) selects a [fixed pose](RP/animations/fairy_board.animation.json) for the camera. The inventory uses a separate 32-pixel sprite. The model does not change the item action or equipment rules.
+Hold `skygear:fairy_board` to display the [hand model](RP/models/entity/fairy_board.geo.json). Its [attachable](RP/attachables/fairy_board.json) selects a [fixed pose](RP/animations/fairy_board.animation.json) for the camera. The inventory uses a separate 16 × 16 sprite drawn in [sprites.py](../_skygear/sprites.py). The model does not change the item action or equipment rules.
 
 [Editable project](skygear_fairy_board.bbmodel) · [Model texture](RP/textures/entity/fairy_board.png) · [Inventory sprite](RP/textures/items/fairy_board.png)
 

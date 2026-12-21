@@ -6,17 +6,19 @@ const textures={plume:'textures/particle/brinebound_thrust',ember:'textures/part
 const masks={"plume":["0000000000000000","0000000000000000","0000001122000000","0000001122000000","0011223344331100","0011223344331100","1122335566772211","1122335566772211","1122446677883311","1122446677883311","0011224466662200","0011224466662200","0000112233441100","0000112233441100","0000001100000000","0000001100000000"],"ember":["00000000","00012000","00145300","01487620","02578620","00154300","00021000","00000000"]}
 const alphaSteps=[0,.11,.20,.31,.43,.55,.68,.82,.96]
 const profiles={
- boost_plume:{count:2,life:.23,speed:4.8,spread:.11,size:.11,alpha:.75,near:.11,colors:[[1,.90,.60],[1,.44,.15],[.8,.22,.16]]},
- nitro_plume:{count:2,life:.25,speed:5.4,spread:.12,size:.15,alpha:.76,near:.11,colors:[[.89,.94,1],[.35,.59,1],[.47,.29,.94]]},
+ boost_plume:{count:2,life:.23,speed:4.8,spread:.11,size:.11,colors:[[1,.90,.60],[1,.44,.15],[.8,.22,.16]]},
+ nitro_plume:{count:2,life:.25,speed:5.4,spread:.12,size:.15,colors:[[.89,.94,1],[.35,.59,1],[.47,.29,.94]]},
  boost_embers:{count:2,life:.27,speed:4.4,spread:.27,size:.062,alpha:.90,colors:[[1,.88,.52],[1,.54,.20],[.9,.27,.14]]},
  nitro_embers:{count:2,life:.30,speed:4.9,spread:.30,size:.063,alpha:.91,colors:[[.82,.95,1],[.54,.67,1],[.67,.39,1]]}
 }
 const clamp=x=>Math.min(1,Math.max(0,x))
-// Keep a short opaque core at the nozzle, then merge into the original translucent trail.
-const coreHold=.08,coreEnd=.13
-const coreBlend=seconds=>clamp((seconds-coreHold)/(coreEnd-coreHold))
-const plumeFade=(alpha,seconds)=>1+coreBlend(seconds)*(alpha-1)
-const fade=(age,alpha,near=0)=>{const r=1-clamp(age);return (alpha+near*r**3)*r**1.65}
+// The pixel core stays opaque through most of its lifetime; only the last third fades.
+const plumeFadeStart=.68,plumeFadeWidth=.32
+const plumeFade=age=>{
+ const t=clamp((age-plumeFadeStart)/plumeFadeWidth)
+ return 1-t*t*(3-2*t)
+}
+const emberFade=(age,alpha)=>alpha*(1-clamp(age))**1.65
 export const thrustAlpha=(u,v,spark=false)=>{
  const mask=masks[spark?'ember':'plume']
  if(u<0||u>=1||v<0||v>=1)return 0
@@ -52,8 +54,8 @@ export function thrustAssets(){
  }
  for(const [name,p] of Object.entries(profiles)){
   const spark=name.endsWith('_embers'),kind=spark?'ember':'plume',N=masks[kind].length,age='math.clamp(v.particle_age / v.particle_lifetime, 0, 1)'
-  const trailOpacity=(p.near?'('+p.alpha+' + '+p.near+' * math.pow(1 - '+age+', 3))':String(p.alpha))+' * math.pow(1 - '+age+', 1.65)'
-  const opacity=spark?trailOpacity:'math.lerp(1, '+trailOpacity+', math.clamp((v.particle_age - '+coreHold+') / '+(coreEnd-coreHold).toFixed(2)+', 0, 1))'
+  const t='math.clamp((v.particle_age / v.particle_lifetime - '+plumeFadeStart+') / '+plumeFadeWidth+', 0, 1)'
+  const opacity=spark?p.alpha+' * math.pow(1 - '+age+', 1.65)':'1 - math.pow('+t+', 2) * (3 - 2 * '+t+')'
   const tint=(i)=>'math.lerp(math.lerp('+p.colors[0][i]+', '+p.colors[1][i]+', math.clamp(2 * '+age+', 0, 1)), '+p.colors[2][i]+', math.clamp(2 * '+age+' - 1, 0, 1))'
   const size=p.size+' * (0.83 + 0.34 * v.particle_random_2) * math.lerp(1, '+(spark?.48:1.72)+', '+age+')'
   assets['RP/particles/brinebound_'+name+'.particle.json']={format_version:'1.10.0',particle_effect:{
@@ -94,7 +96,7 @@ export function previewThrust(events,time,origin){
     const rgb=p.colors[0].map((a,j)=>Math.round(255*((a*(1-v)+p.colors[1][j]*v)*(1-w)+p.colors[2][j]*w)))
     const dx=p.spread*(2*rnd(seed,1)-1),dy=p.spread*(2*rnd(seed,2)-1)
     const xyz=ray[0].map((coord,j)=>coord+distance*(ray[1][j]+dx*ray[2][j]+dy*ray[3][j])+(j===1?2*age*age:0))
-    out.push({xyz,forward:ray[1],stretch:spark?1:1.65,spark,radius:p.size*16*(.83+.34*rnd(seed,2))*(1+((spark?.48:1.72)-1)*u),rgb,alpha:spark?fade(u,p.alpha,p.near):plumeFade(fade(u,p.alpha,p.near),Math.max(0,age))})
+    out.push({xyz,forward:ray[1],stretch:spark?1:1.65,spark,radius:p.size*16*(.83+.34*rnd(seed,2))*(1+((spark?.48:1.72)-1)*u),rgb,alpha:spark?emberFade(u,p.alpha):plumeFade(u)})
    }
   }
  }

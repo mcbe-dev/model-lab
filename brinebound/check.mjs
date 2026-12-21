@@ -9,9 +9,29 @@ import {products} from './models.mjs'
 import {emissive} from './paint.mjs'
 import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
+import {previewThrust} from './kart-thrust.mjs'
 process.chdir(import.meta.dirname)
 const read=f=>JSON.parse(fs.readFileSync(f))
 const ids=new Set()
+// Check the same relative age on each independently randomized plume particle.
+for(const [effect,baseLife] of [['boost_plume',.23],['nitro_plume',.25]]){
+ const events={0:[{effect,locator:'tail'}]}
+ const origin=()=>[[0,0,0],[0,0,1],[1,0,0],[0,1,0]]
+ for(let i=0;i<2;i++){
+  const x=Math.sin(i*4.7*113.3+3*47.7)*43758.5453
+  const life=baseLife*(.84+.22*(x-Math.floor(x)))
+  const y=Math.sin(i*4.7*113.3+4*47.7)*43758.5453
+  const speed=(effect==='boost_plume'?4.8:5.4)*(.88+.24*(y-Math.floor(y)))*16
+  const alpha=fraction=>{
+   const seconds=life*fraction,z=speed*(1-Math.exp(-.8*seconds))/.8
+   return previewThrust(events,seconds,origin).find(p=>Math.abs(p.xyz[2]-z)<1e-12)?.alpha
+  }
+  assert.equal(alpha(0),1)
+  assert.equal(alpha(.67),1)
+  assert(Math.abs(alpha(.84)-.5)<1e-12)
+  assert(alpha(.98)>0&&alpha(.98)<.02)
+ }
+}
 function archive(file){
  const zip=unzipSync(fs.readFileSync(file))
  for(const f in zip)if(f.endsWith('.json'))JSON.parse(Buffer.from(zip[f]))
@@ -140,7 +160,8 @@ for(const {id} of products){
     assert.match(opacity,/particle_age/)
     if(effect.endsWith('_plume')){
      assert(shades.has(255),id+' plume is missing the fully opaque core')
-     assert.match(opacity,/^math\.lerp\(1,.*v\.particle_age - 0\.08\)/)
+     const t='math.clamp((v.particle_age / v.particle_lifetime - 0.68) / 0.32, 0, 1)'
+     assert.equal(opacity,'1 - math.pow('+t+', 2) * (3 - 2 * '+t+')')
     }else assert(!shades.has(255),id+' embers must stay translucent')
    }
    for(const bone of ['flame_0l','flame_0r','flame_1'])assert(allZero(get(name)[bone].scale),id+' solid exhaust still visible')

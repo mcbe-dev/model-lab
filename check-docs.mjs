@@ -1,5 +1,5 @@
 import {products,previewStem} from './products.mjs'
-import { gallery as clipGallery } from './_motion/catalog.mjs'
+import { gallery as clipGallery, collectionPreview } from './_motion/catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import assert from 'node:assert/strict'
@@ -54,9 +54,9 @@ for (const file of files.filter(f => f.endsWith('.md'))) {
         const row = rows.find(line => line.includes('](' + name + '/)'))
         assert(row, 'Missing collection member ' + name)
         const stem = previewStem(name)
-        const still = stem + '-3d.png', reel = stem + '-all.gif'
+        const still = stem + '-3d.png', motion = collectionPreview(stem, file => tracked.has(folder + '/' + file))
         const images = [...row.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)].map(match => match[1])
-        assert.deepEqual(images, [still, tracked.has(folder + '/' + reel) ? reel : still], name)
+        assert.deepEqual(images, [still, motion], name)
       }
     }
     const animations = new Set()

@@ -4,15 +4,18 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 const root=path.resolve(import.meta.dirname,'..')
+export function collectionPreview(stem,exists){
+ return ['-all.gif','-working.gif'].map(suffix=>stem+suffix).find(exists)??stem+'-3d.png'
+}
 export function collectionTable(members){
  const lines=['| Name | Static image | Full animation GIF |','| --- | :---: | :---: |']
  for(const {id,title} of members){
   const dir=productPath(id)
   const stem=previewStem(id)
   const still=stem+'-3d.png'
-  const animated=fs.existsSync(path.join(root,dir,'previews',id+'-all.gif'))
-  const motion=animated?stem+'-all.gif':still
-  lines.push('| ['+title+']('+id+'/) | !['+title+']('+still+') | !['+title+(animated?' full animation':'')+']('+motion+') |')
+  const motion=collectionPreview(stem,file=>fs.existsSync(path.join(root,path.dirname(dir),file)))
+  const label=motion.endsWith('-working.gif')?' working loop':motion===still?'':' full animation'
+  lines.push('| ['+title+']('+id+'/) | !['+title+']('+still+') | !['+title+label+']('+motion+') |')
  }
  return lines.join('\n')
 }

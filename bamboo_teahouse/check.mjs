@@ -7,7 +7,7 @@ import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
 import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
-import {vertices, bounds, poseAt, effect, blend} from './rig.mjs'
+import {vertices, bounds, poseAt, effect, blend, transforms} from './rig.mjs'
 import {motions} from './motion.mjs'
 import {clashes} from './clearance.mjs'
 import {items} from './items.mjs'
@@ -203,6 +203,35 @@ function checkMotion({id, bones}, clips, view) {
  }
 }
 
+function checkFrogTongue(bones, clip) {
+ const suffix = 'Lotus Frog catch tongue'
+ const tongue = bones.find(b => b.name === 'tongue'), jaw = bones.find(b => b.name === 'jaw')
+ assert.equal(tongue.parent, jaw.name, suffix + ' must follow jaw')
+ const segments = [...tongue.cubes].sort((a, b) => b.origin[2] - a.origin[2])
+ assert.equal(segments.length, 2, suffix + ' stepped silhouette')
+ const [base, tip] = segments
+ assert(Math.abs(base.origin[2] + base.size[2] - tongue.pivot[2]) < 1e-8)
+ assert(Math.abs(tip.origin[2] + tip.size[2] - base.origin[2]) < 1e-8, suffix + ' trailing and leading blocks must meet')
+ assert(base.size[0] > tip.size[0] && base.size[1] === tip.size[1])
+ const [x, y, z] = tongue.pivot
+ assert(jaw.cubes.some(c => [x, y - base.size[1] / 2, z].every((n, i) => n >= c.origin[i] && n <= c.origin[i] + c.size[i])), suffix + ' heel must be embedded in the jaw')
+ const distance = (a, b) => Math.hypot(...a.map((v, i) => v - b[i]))
+ const lengths = []
+ for (let i = 0; i <= 240; i++) {
+  const pose = poseAt(bones, clip, i / 100), space = transforms(bones, pose)
+  near(space.tongue(tongue.pivot), space.jaw(tongue.pivot), 1e-8, suffix + ' heel detached')
+  const baseJoint = space.tongue([x, y, base.origin[2]])
+  const tipJoint = space.tongue([x, y, tip.origin[2] + tip.size[2]])
+  near(baseJoint, tipJoint, 1e-8, suffix + ' tip detached')
+  lengths.push(distance(space.tongue([x, y, tip.origin[2]]), space.jaw(tongue.pivot)))
+ }
+ assert(Math.abs(lengths[0] - lengths.at(-1)) < 1e-8 && lengths[0] < 5)
+ const longest = Math.max(...lengths), apex = lengths.indexOf(longest)
+ assert(longest > 15 && apex > 88 && apex < 108, suffix + ' expected reach and timing')
+ assert(lengths.slice(1, apex).every((v, i) => v + 1e-8 >= lengths[i]))
+ assert(lengths.slice(apex + 1).every((v, i) => v - 1e-8 <= lengths[apex + i]))
+}
+
 const combined = openPack('bamboo_teahouse.mcaddon')
 for (const {id, mob} of products) {
  const zip = openPack(id + '/' + id + '.mcaddon')
@@ -235,6 +264,7 @@ for (const {id, mob} of products) {
   const client = json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description
   const server = json(zip['BP/entities/' + id + '.json'])['minecraft:entity']
   const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+  if (id === 'lotus_frog') checkFrogTongue(bones, clips['animation.modelling.lotus_frog.catch'])
   if (products.find(p => p.id === id).kart) {
    assert.deepEqual(client.particle_effects, thrustAliases)
    const ports = new Map(bones.flatMap(b => Object.entries(b.locators ?? {})))

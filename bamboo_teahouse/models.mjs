@@ -470,8 +470,10 @@ const creature = (id, options) => product(products, id, {mob: true, yaw: .5, pit
  sideGaze('head', 8, 19, -13, {eye: 'ember', lid: 'frog', h: 3, d: 4})
  bone('jaw', 0, 10, -7, 'head')
  box('frogbelly', 0, 9, -12.5, 16, 2, 11)
- bone('tongue', 0, 10.5, -12, 'jaw')
- box('tongue', 0, 10.5, -12, 3, 1, 8)
+ // The tongue extends from its heel on the jaw; both blocky segments share that scale pivot.
+ bone('tongue', 0, 10.4, -13.6, 'jaw')
+ box('tongue', 0, 10.4, -15.1, 3, 1, 3)
+ box('tongue', 0, 10.4, -17.1, 2, 1, 1)
  bone('hat', 0, 22, -12, 'head')
  drum('leaf', 0, 22.5, -12, 20, 1)
  box('scallion', 0, 24, -12, 2, 2, 2)

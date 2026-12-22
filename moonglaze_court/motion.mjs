@@ -950,13 +950,14 @@ export const triggers = id => motions[id].clips.filter(c => c.trigger).map(c => 
 
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id) {
- const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame'}) => {
-  const step = length <= 1 || id === 'glaze_darter' ? .05 : .1
+ const motion = motions[id], rig = products.find(product => product.id === id).bones
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', stride}) => {
+  const step = length <= 1 || motion.fine || id === 'glaze_darter' ? .05 : .1
   const count = Math.round(length / step)
   const bones = {}
   for (let i = 0; i <= count; i++) {
    const p = poser()
+   p.bones = rig
    motion[key](p, loop === true ? i % count / count : i / count)
    if (p.landing) settle(id, p)
    for (const [bone, channels] of Object.entries(p.pose)) for (const [channel, value] of Object.entries(channels)) {
@@ -970,7 +971,9 @@ export function animate(id) {
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }
-  const time = motion.clips.find(c => c.key === key).layer && layers[key]?.time
+  // A walk with a `stride` follows the distance covered, so planted feet stay put at any speed.
+  const time = stride ? 'math.mod(q.modified_distance_moved * ' + +(length / stride).toFixed(4) + ', ' + length + ')'
+   : motion.clips.find(c => c.key === key).layer && layers[key]?.time
   return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...(time ? {anim_time_update: time} : {}), bones}]
  }))
 }

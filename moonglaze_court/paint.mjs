@@ -390,6 +390,129 @@ Object.assign(styles, {
  }
 })
 
+// Creature materials to match the machines: gilt-framed enamel, poured glaze, scales,
+// feathers, curls and cut cloth. `flow` measures a texel from the front edge of the box,
+// so scales and feathers always overlap towards the tail.
+const flow = ({x, y, W, H, side}) => side === 0 ? [W - 1 - x, y] : side === 2 ? [x, y] : side === 4 ? [H - 1 - y, x] : [y, x]
+const hash = (a, b = 0, c = 0) => {
+ const n = Math.sin(a * 12.9 + b * 78.2 + c * 37.7) * 43758.5453
+ return n - Math.floor(n)
+}
+const shades = {marble: [ramps.marble, 4, 7], cobalt: [ramps.cobalt, 1, 5], petal: [ramps.petal, 2, 7]}
+function shade(name, step, dark = 0) {
+ const [ramp, base, top] = shades[name] ?? shades.marble
+ return ramp[Math.max(0, Math.min(top, base + step - dark))]
+}
+const spirals = [`
+.####.
+#....#
+#.##.#
+#.#..#
+#..##.
+.#....`, `
+.###.
+#...#
+#.#.#
+#.##.
+.#...`, `
+.##.
+#..#
+#.#.
+.#..`].map(art => art.trim().split('\n'))
+Object.assign(styles, {
+ // An enamel panel in a gilt frame, with a raised porcelain emblem on broad faces.
+ inlay(f) {
+  if (!broad(f)) return styles.cloison(f)
+  const {x, y, W, H} = f, edge = edgeOf(f)
+  if (edge === 0) return (x === 0 || x === W - 1) && (y === 0 || y === H - 1) ? ramps.gold[5] : gilt(f, 3)
+  if (edge === 1) return ramps.cobalt[0]
+  const height = motif(x, y, W, H, 2)
+  if (height) return porcelain(height)
+  if (motif(x - 1, y - 1, W, H, 2)) return ramps.cobalt[0]
+  const n = cluster(x, y, W, H, 6)
+  return ramps.cobalt[clamp((x + y < (W + H) / 2 - 1 ? 3 : 2) + (n > .72 ? 1 : n < .25 ? -1 : 0), 4)]
+ },
+ // An enamel band between two gilt rims, studded every four texels.
+ collar(f) {
+  const {x, y, W, H, side} = f
+  if (side > 3) return gilt(f, 3)
+  if (y === 0 || y === H - 1 && H > 2) return gilt(f, y ? 2 : 3)
+  if (H > 2 && y === Math.floor(H / 2) && (x + 2) % 4 === 0 && x < W - 1) return ramps.gold[4]
+  return glaze({...f, y: Math.max(1, Math.min(H - 2, y)), side: 1})
+ },
+ // Cobalt glaze poured over marble: it covers the top and runs down the sides in drips.
+ drip(f, amount = 45) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return glaze(f)
+  if (side === 5) return stone(f)
+  const run = Math.floor(x / 2), long = hash(run, side, W + H)
+  const end = Math.max(1, Math.round(H * amount / 100 + (long - .5) * Math.min(6, H * .55)))
+  if (y >= end) return stone(y === end ? {...f, x: 1, y: H - 1, H: 9} : f)
+  if (y === 0) return ramps.cobalt[hash(x, side) > .5 ? 5 : 4]
+  if (y === end - 1) return ramps.cobalt[x % 2 ? 1 : 4]
+  return glaze({...f, H: H + 9})
+ },
+ // Rounded scales, four texels wide and long: a lit root and a dark edge towards the tail.
+ scale(f, tone = 'marble', line = tone) {
+  const [along, across] = flow(f), row = Math.floor(along / 4), r = along % 4
+  const at = across + row % 2 * 2, c = at % 4, under = f.side === 5 ? 1 : 0
+  const rim = r === 3 ? c === 1 || c === 2 : r === 2 && (c === 0 || c === 3)
+  if (rim) return shade(line, line === tone ? -1 : 1, under)
+  const n = hash(row, Math.floor(at / 4), f.side)
+  return shade(tone, (r === 0 || r === 3 ? 1 : 2) + (n > .82 ? 1 : n < .14 ? -1 : 0), under)
+ },
+ // Body feathers in staggered rows, each with a rounded rim painted in the `tip` ramp.
+ covert(f, tone = 'marble', tip = tone) {
+  const [along, across] = flow(f), row = Math.floor(along / 4), r = along % 4
+  const at = across + row % 2 * 2 + 20, c = at % 5, n = hash(row, Math.floor(at / 5), f.side), under = f.side === 5 ? 1 : 0
+  if (r === 3 && (c === 0 || c === 4)) return shade(tone, -1, under)
+  if (r === 3 || r === 2 && (c === 0 || c === 4)) return tip === tone ? shade(tone, 3, under) : shade(tip, c === 2 ? 2 : 1, under)
+  return shade(tone, (r === 0 ? 0 : c === 2 ? 1 : 2) + (n > .8 ? 1 : 0), under)
+ },
+ // Long flight feathers laid side by side, three texels each, dipped in glaze at the tips.
+ quill(f, tone = 'marble', tip = 'cobalt', dip = 35) {
+  const [along, across] = flow(f), length = f.side === 0 || f.side === 2 ? f.W : f.H
+  const c = across % 3, feather = Math.floor(across / 3), n = hash(along >> 1, feather, f.side)
+  const edge = length * (1 - dip / 100) + feather % 2 * 2 - 1
+  return shade(along > edge ? tip : tone, [2, 1, -1][c] + (n > .8 && c < 2 ? 1 : 0), f.side === 5 ? 1 : 0)
+ },
+ // Plates across the underside of a throat, belly or snail foot.
+ plates(f, tone = 'marble') {
+  const [along] = flow(f)
+  const n = cluster(f.x, f.y, f.W, f.H, f.side)
+  return shade(tone, [2, 1, -1][along % 3] + (n > .8 ? 1 : 0))
+ },
+ // One carved curl per face, for manes and brows.
+ curl(f, tone = 'cobalt', line = 'marble') {
+  const {x, y, W, H, side} = f, art = spirals.find(a => a.length <= Math.min(W, H))
+  if (!art) return shade(tone, y === 0 ? 3 : 1)
+  const X = side % 2 ? x : W - 1 - x, left = Math.floor((W - art[0].length) / 2), top = Math.floor((H - art.length) / 2)
+  const cell = (a, b) => art[b - top]?.[a - left] === '#'
+  if (cell(X, y)) return shade(line, y - top < art.length / 2 ? 3 : 2)
+  return shade(tone, cell(X, y - 1) ? -1 : y === 0 ? 2 : 1)
+ }
+})
+// Cut cloth, fur and feather planes. Only zero-width boxes may leave texels clear.
+export const cutouts = new Set(['sash', 'tuft', 'pinion'])
+Object.assign(styles, {
+ // Fur that hangs from the top edge in uneven points.
+ tuft({side, x, y, W, H}, tone = 'marble') {
+  if (side !== 0 && side !== 2) return
+  const at = side === 2 ? x : W - 1 - x, lock = Math.floor(at / 3), c = at % 3
+  const end = H - Math.round(hash(lock, W, H) * H * .35) - (c === 1 ? 0 : 1 + (hash(lock, 7) > .5 ? 1 : 0))
+  if (y >= end) return
+  return shade(tone, [1, 2, 0][c] + (y < 1 ? 1 : y > end - 3 ? -1 : 0))
+ },
+ // A fan of flight feathers from the front edge back, each a little shorter than the last.
+ pinion({side, x, y, W, H}, tone = 'marble', tip = 'cobalt') {
+  if (side !== 0 && side !== 2) return
+  const along = side === 2 ? x : W - 1 - x, feather = Math.floor(y / 3), c = y % 3
+  const end = W - feather * Math.max(1, Math.round(W * .3 / Math.max(1, H / 3))) - (c === 1 ? 0 : 1)
+  if (along >= end) return
+  return shade(along > end - Math.max(3, W * .35) ? tip : tone, [2, 1, -1][c])
+ }
+})
+
 function traceSpiral() {
  const corners = [[0, 0], [16, 0], [16, 16], [0, 16], [0, 4], [12, 4], [12, 12], [4, 12], [4, 8], [8, 8]]
  const cells = new Set()
@@ -473,7 +596,7 @@ export function paint({bones}) {
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const hex = color(paint, {side, x, y, W, H})
-    if (!hex && !paint.startsWith('sash')) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (!hex && !cutouts.has(paint.split(':')[0])) throw Error('No color for ' + [paint, side, x, y, W, H])
     if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }
   })

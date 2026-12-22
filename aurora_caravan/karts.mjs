@@ -1,11 +1,12 @@
 import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
+import {stable} from './karts/index.mjs'
 
 // Race karts built in the caravan machine style: a dark stove body, orange
 // enamel with brass rivets, striped vanes and one aurora porthole lamp. Every
 // kart keeps an open seat for the rider. Its booster, finish flag and item
 // tray hide inside the body until a clip brings them out.
-export const kartSpecs = {}
+export const kartSpecs = Object.fromEntries(Object.entries(stable).map(([id, {spec}]) => [id, {id, ...spec}]))
 
 function wheel(bone, box, name, [x, y, z], {d, w, parent = 'lean', hub}) {
  bone(name, x, y, z, parent)
@@ -47,7 +48,6 @@ function booster(bone, box, {by, bz, small}) {
 
 function kart(creature, spec, body) {
  const {id, story, health, collision, yaw = .66, pitch = .24} = spec
- kartSpecs[id] = spec
  const {bone, box, beam} = creature(id, {story, role: 'Vehicle', kart: true, bike: !!spec.bike, seat: spec.seat, reelYaw: spec.reelYaw ?? 2.45, health, collision, yaw, pitch})
  bone('heart', 0, 0, 0, 'root')
  // The heart slides and spins the whole kart; the lean bone below it tips
@@ -113,161 +113,5 @@ function kart(creature, spec, body) {
 }
 
 export function addKarts(creature) {
- // A low sled-nosed racer with a striped spoiler and a wind cup on the wing.
- kart(creature, {
-  id: 'sled_racer', health: 30, collision: {width: 1.4, height: 1.1},
-  story: 'The caravan\'s fastest kart wears a ski tip for a nose and a striped wing on its tail. Its stove engine sits right behind the seat, and a booster waits behind the louvred hatch for the last straight.',
-  bodyPivot: [0, 3, 0], seat: [0, 6.5, 4], steering: [0, 11, -5.5], center: 7,
-  wheels: {front: {z: -9, x: 10, d: 8, w: 3}, rear: {z: 9, x: 10, d: 8, w: 3}},
-  boost: {by: 8, bz: 11}, hatch: {y: 11, z: 16.5, w: 7, h: 5},
-  exhaust: [0, 18.5, 10], exhaustTravel: [0, 9, 5],
-  flag: {at: [-2.5, 9, 7.5], pole: 6, rise: 11, side: 1, w: 6, h: 4},
-  tray: {hinge: [0, 7.5, -9.5], lid: [0, 7, -12.5], lidSize: [10, 1, 6], paint: 'snow', at: [0, 5, -12.5], size: 4, rise: 3, toss: [0, 7, -9]},
-  trim: {at: [0, 19.5, 14.5], axis: 'yaw', build(box) {
-   box('vane', 0, 19.5, 14.5, 7, 1, 2)
-   box('livery', 0, 19.5, 14.5, 2, 1, 7)
-  }}
- }, box => {
-  box('stove', 0, 3.5, 0, 12, 2, 26)
-  box('livery', 0, 5, -12.5, 12, 3, 7)
-  box('chevron', 0, 3.5, -17, 14, 2, 2)
-  box('porthole', 0, 6, -16, 7, 5, 2)
-  for (const s of sides) {
-   box('livery', s * 4.5, 8, -8, 2, 4, 3)
-   box('livery', s * 6, 6, 2, 3, 5, 12)
-   box('vane', s * 6, 8.75, 2, 3, 1, 10)
-   box('iron', s * 5, 15, 14, 1, 4, 1)
-  }
-  box('livery', 0, 10.5, -8, 11, 1, 3)
-  box('seat', 0, 5.5, 4, 8, 2, 5)
-  box('seat', 0, 9.5, 7.5, 8, 8, 2)
-  box('stove', 0, 8.5, 12, 12, 9, 7)
-  box('gloom', 0, 8.5, 15.25, 6, 4, 1)
-  box('snow', 0, 13.5, 12, 13, 1, 8)
-  box('iron', 0, 15.5, 10, 2, 3, 2)
-  box('brass', 0, 17.5, 10, 3, 1, 3)
-  box('vane', 0, 17.5, 14.5, 16, 1, 4)
-  box('iron', 0, 18.5, 14.5, 1, 1, 1)
- })
-
- // A hot rod with a stove engine up front, a chimney and huge rear wheels.
- kart(creature, {
-  id: 'kettle_rod', health: 34, collision: {width: 1.6, height: 1.3}, yaw: .7,
-  story: 'A hot rod built around the camp kettle. The stove engine up front breathes through a chimney with a turning wind cowl, the rear wheels are taller than the seat, and the tail hides a brass booster.',
-  bodyPivot: [0, 4, 0], seat: [0, 7, 5.5], steering: [0, 11.5, -3], center: 8,
-  wheels: {front: {z: -11, x: 9, d: 7, w: 3}, rear: {z: 9, x: 10.5, d: 11, w: 4}},
-  boost: {by: 8.5, bz: 12.5}, hatch: {y: 11.5, z: 18, w: 7, h: 5},
-  exhaust: [0, 22, -11], exhaustTravel: [0, 9, 6],
-  flag: {at: [-2.5, 10, 9], pole: 6, rise: 11, side: 1, w: 6, h: 4},
-  tray: {hinge: [0, 7, -17], lid: [0, 6.5, -19.5], lidSize: [10, 1, 5], paint: 'snow', at: [0, 4, -19.5], size: 4, rise: 3, toss: [0, 7, -8]},
-  trim: {at: [0, 20, -11], axis: 'yaw', build(box) {
-   box('brass', 0, 20, -11, 4, 1, 4)
-   box('vane', 0, 20.5, -9, 2, 2, 2)
-   box('vane', 0, 20.5, -13, 2, 2, 2)
-  }}
- }, box => {
-  for (const s of sides) box('iron', s * 4, 4, -1, 2, 2, 28)
-  box('stove', 0, 8, -11, 10, 7, 9)
-  box('porthole', 0, 8, -16, 8, 6, 2)
-  box('livery', 0, 12, -11, 11, 1, 9)
-  for (const s of sides) {
-   box('louvre', s * 5.5, 8, -11, 1, 5, 7)
-   box('livery', s * 5.5, 7.5, 3, 2, 5, 10)
-   box('brass', s * 6.75, 9.5, 3, 1, 1, 8)
-  }
-  box('iron', 0, 15, -11, 3, 6, 3)
-  box('brass', 0, 18.5, -11, 4, 1, 4)
-  box('plank', 0, 4.5, 3, 9, 1, 10)
-  box('seat', 0, 6, 5.5, 8, 2, 5)
-  box('seat', 0, 10, 9, 8, 8, 2)
-  box('stove', 0, 9, 13.5, 12, 9, 7)
-  box('gloom', 0, 9, 16.75, 6, 4, 1)
-  box('livery', 0, 14, 13.5, 13, 1, 8)
-  box('brass', 0, 15.5, 13.5, 6, 2, 5)
-  box('brass', 0, 17, 13.5, 2, 1, 2)
-  box('livery', 0, 4.5, -19.5, 10, 3, 5)
- })
-
- // A dune buggy with a tall roll cage, knobbly tires and a turning beacon.
- kart(creature, {
-  id: 'lantern_buggy', health: 36, collision: {width: 1.7, height: 2.1}, yaw: .64,
-  story: 'The scout buggy rolls ahead over the drifts on knobbly tires. A turning aurora beacon rides on top of its roll cage, and a booster sleeps in the cargo crate behind the seat.',
-  bodyPivot: [0, 4, 0], seat: [0, 8, 3], steering: [0, 12.5, -4], center: 9,
-  wheels: {front: {z: -9.5, x: 11, d: 9, w: 4}, rear: {z: 9.5, x: 11, d: 9, w: 4}},
-  boost: {by: 9.5, bz: 11}, hatch: {y: 13, z: 16.5, w: 7, h: 5},
-  exhaust: [4, 18.5, 13], exhaustTravel: [0, 9, 4],
-  flag: {at: [-2.5, 11, 6.5], pole: 6, rise: 13, side: 1, w: 6, h: 4},
-  tray: {hinge: [0, 10, -7.5], lid: [0, 9.5, -10], lidSize: [10, 1, 5], paint: 'snow', at: [0, 7, -10], size: 4, rise: 3, toss: [0, 7, -9]},
-  trim: {at: [0, 32, 2.5], axis: 'yaw', build(box) {
-   box('aurora', 0, 33.5, 2.5, 2, 3, 2)
-   box('iron', 0, 33.5, 4, 4, 3, 1)
-   box('brass', 0, 35.5, 2.5, 4, 1, 4)
-  }}
- }, (box) => {
-  box('stove', 0, 5, 0, 14, 2, 24)
-  box('steel', 0, 5, -13, 12, 2, 2)
-  box('livery', 0, 7.5, -10, 12, 3, 6)
-  box('chevron', 0, 7.5, -13.5, 12, 3, 1)
-  for (const s of sides) {
-   box('lamp', s * 4, 7.5, -14.5, 3, 2, 1)
-   box('iron', s * 6.5, 7, 1, 1, 2, 14)
-   box('iron', s * 6, 19, 8, 1, 22, 1)
-   box('iron', s * 6, 19, -4, 1, 22, 1)
-   box('iron', s * 6, 30.5, 2, 1, 1, 13)
-  }
-  box('iron', 0, 30.5, 8, 13, 1, 1)
-  box('iron', 0, 30.5, -4, 13, 1, 1)
-  box('brass', 0, 31.5, 2.5, 4, 1, 4)
-  box('iron', 0, 31, 2.5, 1, 1, 13)
-  box('seat', 0, 7, 3, 8, 2, 5)
-  box('seat', 0, 11, 6.5, 8, 8, 2)
-  box('crate', 0, 10, 12, 12, 9, 7)
-  box('gloom', 0, 10.5, 15.25, 6, 4, 1)
-  box('snow', 0, 15, 12, 13, 1, 8)
-  box('iron', 4, 16.5, 13, 2, 2, 2)
-  box('brass', 4, 17.5, 13, 3, 1, 3)
- })
-
- // A snow motorbike: a stove tank, a porthole headlight and a tail cowl.
- kart(creature, {
-  id: 'aurora_moto', bike: true, health: 26, collision: {width: .8, height: 1.3}, yaw: .9, pitch: .2,
-  story: 'A narrow snow motorbike for the courier run. Its stove tank carries an aurora porthole for a headlight, and the striped tail cowl folds open for a booster when the trail runs straight.',
-  bodyPivot: [0, 8, 0], seat: [0, 13.5, 4], center: 9,
-  wheels: {front: {z: -11, d: 10, w: 3}, rear: {z: 10, d: 10, w: 3}},
-  fork: {pivot: [0, 14, -10], build(box) {
-   for (const s of sides) {
-    box('iron', s * 2, 9.5, -11, 1, 9, 1)
-    box('seat', s * 6, 16, -9.5, 2, 1, 1)
-   }
-   box('brass', 0, 14.5, -10.5, 5, 1, 3)
-   box('iron', 0, 16, -9.5, 10, 1, 1)
-   box('porthole', 0, 13, -12.5, 5, 4, 2)
-   box('livery', 0, 10.5, -11, 3, 1, 7)
-   box('aurora', 0, 16, -11.5, 4, 2, 1)
-  }},
-  boost: {by: 12.5, bz: 11.5, small: true}, hatch: {y: 15, z: 17, w: 6, h: 5},
-  exhaust: [-3.75, 7.25, 13.25], exhaustTravel: [0, 7, 6],
-  flag: {at: [-2.5, 13, 11], pole: 6, rise: 11, side: 1, w: 4, h: 3},
-  tray: {hinge: [0, 16, -.5], lid: [0, 15.5, -4], lidSize: [6, 1, 7], paint: 'livery', at: [0, 12, -4], size: 3, rise: 2.5, toss: [0, 6, -8]},
-  trim: {at: [3, 21.5, 15], axis: 'roll', build(box) {
-   box('vane', 3, 21.5, 15, 5, 1, 1)
-   box('vane', 3, 21.5, 15, 1, 5, 1)
-  }}
- }, (box, beam) => {
-  beam('iron', [0, 13, -9], [0, 9, 8], 2, 2)
-  box('stove', 0, 12.5, -4, 6, 5, 8)
-  for (const s of sides) box('chevron', s * 3.5, 12.5, -4, 1, 3, 6)
-  box('stove', 0, 8, 1, 6, 5, 6)
-  for (const s of sides) {
-   box('louvre', s * 3.5, 8, 1, 1, 4, 5)
-   box('brass', s * 3.5, 7, -2.5, 2, 1, 2)
-   box('iron', s * 3, 6, 6.5, 1, 1, 8)
-  }
-  box('seat', 0, 12.5, 4.5, 6, 2, 9)
-  box('livery', 0, 13, 12.5, 8, 6, 7)
-  box('vane', 0, 16.5, 12.5, 6, 1, 6)
-  box('gloom', 0, 12.5, 15.75, 5, 4, 1)
-  box('iron', 3, 18, 15, 1, 2, 1)
-  box('brass', -3.5, 7, 8.5, 2, 2, 8)
- })
+ for (const [id, {body}] of Object.entries(stable)) kart(creature, kartSpecs[id], body)
 }

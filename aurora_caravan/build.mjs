@@ -345,8 +345,11 @@ function blockFiles({id, light, solid, pick, cutout}, files) {
  }}
 }
 
+// With ids on the command line only those members are written. The combined
+// archive needs every member, so a partial build leaves it alone.
+const picked = process.argv.slice(2), chosen = p => !picked.length || picked.includes(p.id)
 const combined = {}
-for (const p of products) {
+for (const p of products.filter(chosen)) {
  const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
@@ -387,7 +390,7 @@ for (const p of products) {
 // Held items: one rigid prop under grip_root, bound to the hand slot, with a
 // fixed pose per camera perspective.
 const branch = (first, third) => first.map((v, i) => v === third[i] ? v : 'c.is_first_person ? ' + v + ' : ' + third[i])
-for (const item of items) {
+for (const item of items.filter(chosen)) {
  const {id, bones, hold} = item, files = {}, art = icon(item)
  separateFaces(id, bones)
  const image = paint(item, 64), {width, height} = image, png = PNG.sync.write(image)
@@ -428,4 +431,4 @@ for (const item of items) {
  bundle(id, item.title, files, [{...item, item: true}])
  console.log(id, width + 'x' + height, tree.elements.length, 'cubes', 'item')
 }
-bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])
+if (!picked.length) bundle(collection, collectionTitle, combined, [...products, ...items.map(item => ({...item, item: true}))])

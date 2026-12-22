@@ -226,8 +226,9 @@ function checkThrust(id, bones, clips, client, project, zip) {
  }
 }
 
+const picked = process.argv.slice(2), chosen = p => !picked.length || picked.includes(p.id)
 const combined = openPack('aurora_caravan.mcaddon')
-for (const {id, mob} of products) {
+for (const {id, mob} of products.filter(chosen)) {
  const zip = openPack(id + '/' + id + '.mcaddon')
  for (const [key, bytes] of Object.entries(zip)) {
   assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
@@ -292,7 +293,7 @@ for (const {id, mob} of products) {
  console.log('PASS', id, bones.length, 'bones')
 }
 const views = ['3d', 'front', 'back', 'left', 'right', 'top', 'bottom', 'texture', 'icon', 'hold-first', 'hold-third']
-for (const {id} of items) {
+for (const {id} of items.filter(chosen)) {
  const zip = openPack(id + '/' + id + '.mcaddon')
  for (const [key, bytes] of Object.entries(zip)) {
   assert(fs.readFileSync(id + '/' + key).equals(bytes), key)

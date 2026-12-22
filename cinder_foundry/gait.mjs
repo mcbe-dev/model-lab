@@ -174,6 +174,7 @@ export const quadruped = ({front = ['leg', 'shin', 'foot'], rear = front, beat =
 export const splayed = (count, {parts = ['leg'], duty = .55} = {}) => sides.flatMap(s => Array.from({length: count}, (_, i) => (
  {s, i, splayed: true, duty, chain: parts.map(part => part + '_' + i + '_' + side(s)), at: (i + (s > 0 ? 0 : 1)) % 2 / 2})))
 
-// Plays a walk by the distance covered instead of by the clock, so its feet hold the floor at any speed.
+// Plays a walk by the distance covered instead of by the clock, so its feet hold the floor at any speed. The game
+// reports the ground speed in blocks per second. The cap keeps the legs from spinning when a blow throws the body.
 export const paced = (length, {reach, duty = .62}) =>
- ({anim_time_update: 'q.modified_distance_moved * ' + +(16 * length * duty / reach).toFixed(4)})
+ ({anim_time_update: 'q.anim_time + q.delta_time * math.min(q.ground_speed, 3.0) * ' + +(16 * length * duty / reach).toFixed(4)})

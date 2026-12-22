@@ -1,6 +1,7 @@
 import {PNG} from 'pngjs'
 import {flower, emblem} from './motifs.mjs'
 import {creatures} from './creatures/index.mjs'
+import {pelts, drawings} from './pelts.mjs'
 
 const ramp = hexes => hexes.split(' ')
 export const ramps = {
@@ -646,4 +647,6 @@ Object.assign(styles, {
 // A creature module can bring its own materials. Its `paints` export takes these tools and
 // returns painters by name; start each name with the creature's own word, such as `koi_`.
 const tools = {ramps, styles, cutouts, clamp, cluster, hash, flow, shade, edgeOf, broad, motif, porcelain, stone, glaze, gilt, moonlight}
+Object.assign(styles, pelts(tools))
+tools.drawing = drawings(tools)
 for (const {paints} of creatures) if (paints) Object.assign(styles, paints(tools))

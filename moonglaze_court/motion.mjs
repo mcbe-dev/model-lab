@@ -64,8 +64,9 @@ export function animate(id) {
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }
-  // A walk with a `stride` follows the distance covered, so planted feet stay put at any speed.
-  const time = stride ? 'math.mod(q.modified_distance_moved * ' + +(length / stride).toFixed(4) + ', ' + length + ')'
+  // A walk with a `stride` follows the ground speed, in blocks per second, so planted feet stay put.
+  // `q.modified_distance_moved` counts limb swing, about four units a block, and would run too fast.
+  const time = stride ? 'q.anim_time + q.delta_time * math.min(q.ground_speed, 3.0) * ' + +(length / stride).toFixed(4)
    : motion.clips.find(c => c.key === key).layer && layers[key]?.time
   return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...(time ? {anim_time_update: time} : {}), bones}]
  }))

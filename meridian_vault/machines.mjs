@@ -14,8 +14,8 @@ export const gaits=Object.fromEntries(fleet.map(m=>[m.id,m.clips]))
 export const deaths=Object.fromEntries(fleet.map(m=>[m.id,m.death]))
 
 export function machines({make,tag}){
- for(const {id,action,story,view,size,egg,spins,build} of fleet){
+ for(const {id,action,story,view,size,egg,spins,version,build} of fleet){
   build(make(id,action,story,view.span,view.center,size.width,size.height,view.yaw,view.pitch))
-  Object.assign(tag(id,egg),{spins})
+  Object.assign(tag(id,egg),{spins,version})
  }
 }

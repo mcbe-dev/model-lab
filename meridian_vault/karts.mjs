@@ -280,7 +280,7 @@ export function racers({make,tag,products}){
   if(kart.spins)K.moves={...moves,...kart.moves}
   const p=products.find(p=>p.id===id)
   p.bones[0].pivot=[0,0,0]
-  Object.assign(p,{kart:K,seat,spins:kart.spins})
+  Object.assign(p,{kart:K,seat,spins:kart.spins,version:kart.version})
   tag(id,egg)
  }
 }

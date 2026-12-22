@@ -2,6 +2,7 @@ import {spells} from './spells.mjs'
 import {bake} from './rotor.mjs'
 import {death} from './death.mjs'
 import {perform} from './menagerie.mjs'
+import {bakeSpins} from './spin.mjs'
 export function hover(t){
  const a=t*Math.PI*2/3
  return {position:[.8*Math.sin(a),1.6*Math.sin(a+.8),1.2*Math.cos(a)],
@@ -9,7 +10,7 @@ export function hover(t){
 }
 export function animate(p){
  if(p.menagerie){
-  const clips=perform(p)
+  const clips=bakeSpins(p,perform(p))
   const idle=clips['animation.modelling.'+p.id+'.idle'],fall=clips['animation.modelling.'+p.id+'.death']=death(p,idle)
   // Bones scaled at rest, such as a rolled sheet, keep that scale while the body falls.
   for(const [name,{scale}] of Object.entries(idle.bones))if(scale)(fall.bones[name]??={}).scale={'0.00':scale['0.00']}

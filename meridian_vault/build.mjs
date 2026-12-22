@@ -15,7 +15,10 @@ import {blocks,paintBlock} from './blocks.mjs'
 import {items,itemFiles,icon} from './items.mjs'
 import {wire,ride} from './karts.mjs'
 import {installThrust,stripMesh} from './kart-thrust.mjs'
+import {wireSpins} from './spin.mjs'
 process.chdir(import.meta.dirname)
+// Named ids build only those members and leave the combined add-on alone.
+const only=new Set(process.argv.slice(2)),skipped=id=>only.size>0&&!only.has(id)
 const root=id=>id==='meridian_vault'?'.':id
 const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.existsSync(f)||!fs.readFileSync(f).equals(b))fs.writeFileSync(f,b)}
 const uuid=seed=>createHash('sha256').update('modelling.meridian.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
@@ -47,6 +50,7 @@ function bundle(id,title,files,entries){
 }
 const all={}
 for(const p of products){
+ if(skipped(p.id))continue
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
  separateFaces(id,bones)
  const base=paint(p),im=id==='vigil_cantor'?fireAtlas(base):base,groups=new Map()
@@ -118,6 +122,7 @@ for(const p of products){
  expire({id,files,states,clips})
  if(p.kart)ride({p,files})
  drive(id,clips,states,client.scripts)
+ wireSpins(p,{client,states,clips})
  client.scripts.pre_animation??=[]
  client.scripts.pre_animation.push('v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;')
  if(id==='vigil_cantor')states.death.on_entry.push('v.dying_at = q.life_time;')
@@ -134,6 +139,7 @@ for(const p of products){
 }
 // Blocks: one bone, Box UV islands and a terrain atlas entry each.
 for(const p of blocks){
+ if(skipped(p.id))continue
  const {id,title,bones,light,solid,pick,category}=p,files={}
  separateFaces(id,bones,{block:true})
  const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
@@ -171,6 +177,7 @@ for(const p of blocks){
 }
 // Items: a held model bound to the hand, a hold pose, a 16 px icon and an item atlas entry.
 for(const p of items){
+ if(skipped(p.id))continue
  const {id,title,bones}=p,files={}
  separateFaces(id,bones.filter(b=>b.cubes))
  const im=paintBlock(p),png=PNG.sync.write(im),{width,height}=im
@@ -210,4 +217,4 @@ for(const p of items){
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
-bundle('meridian_vault','Meridian Vault',all,[...products,...blocks,...items])
+if(!only.size)bundle('meridian_vault','Meridian Vault',all,[...products,...blocks,...items])

@@ -16,6 +16,7 @@ import {items} from './items.mjs'
 import {clips as kartClips,wheelTurn,reference} from './karts.mjs'
 import {previewThrust,thrustAlpha} from './kart-thrust.mjs'
 import {previewTires} from './tire-preview.mjs'
+import {poseSpins,reelSpins} from './spin.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 const read=f=>JSON.parse(fs.readFileSync(f)),png=f=>PNG.sync.read(fs.readFileSync(f))
@@ -86,9 +87,14 @@ function racePose(p,clip,t,turn){
  result.heart.rotation=result.heart.rotation.map(v=>((v%360)+540)%360-180)
  return result
 }
+// A racer layer turns its parts at the speed of the drive clip below it.
+function spinClip(p,clip,t){
+ const under=p.kart&&['layer','drift'].includes(kartKind(clip))
+ return under?['walk',t%2,true]:[clip,t,p.clips[clip].loop===true]
+}
 function pose(p,clip,t,turn){
- if(p.kart&&clip)return racePose(p,clip,t,turn)
- return plain(p,clip,t)
+ const at=p.kart&&clip?racePose(p,clip,t,turn):plain(p,clip,t)
+ return p.spins&&clip?poseSpins(p,at,...spinClip(p,clip,t)):at
 }
 function plain(p,clip,t){
  const result=Object.fromEntries(p.bones.map(b=>{
@@ -336,6 +342,7 @@ if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--stil
   return c.im
  }
  let phase=0,inverted=false,wheels=0
+ const spinReel=p.spins&&reelSpins(p)
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
   (reelPose,key,t,index)=>{
    if(index!==undefined&&p.id==='aeon_spindle'){
@@ -347,6 +354,7 @@ if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--stil
     const kind=kartKind(key),k=kind==='layer'||kind==='drift'?'walk':key,clip=kartClips.find(c=>c.key===k)
     wheels+=clip?.loop?wheelTurn(k,.05):wheelTurn(k,Math.min(t+.05,clip?.length??2.2))-wheelTurn(k,t)
    }
+   if(spinReel&&index!==undefined)spinReel(reelPose,p.kart&&['layer','drift'].includes(kartKind(key))?'walk':key)
    const rotor=rotors[p.id]
    if(rotor&&index!==undefined){
     reelPose[rotor.bone].rotation=angle(rotor,phase)

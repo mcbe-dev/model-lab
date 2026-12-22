@@ -157,7 +157,26 @@ function racer(id,K,{client,controllers,clips,entity,model,geo}){
    id+' '+b.name+' shows at rest')
  }
 }
-for(const {id,bones} of products){
+// Endless parts read one running angle in every clip but death, and every state sets their speed.
+function turning(id,spins,layers,{client,states,clips,model}){
+ const {initialize,pre_animation}=client.scripts
+ for(const [name,s] of Object.entries(spins)){
+  assert(initialize.includes('v.spin_'+name+' = 0.0;'))
+  assert(pre_animation.some(l=>l.startsWith('v.spin_'+name+' = math.mod(')))
+  if(!s.radius)for(const [key,state] of Object.entries(states))if(key!=='death')assert(state.on_entry.some(l=>l.startsWith('v.goal_'+name+' = ')),key)
+  for(const bone of s.bones??[name])for(const [title,clip] of Object.entries(clips)){
+   const key=title.split('.').at(-1),track=clip.bones[bone]?.rotation
+   if(key==='death'){if(track)assert(Object.values(track).flat().every(Number.isFinite));continue}
+   if(layers?.has(key)){assert(!track,key+' turns '+bone);continue}
+   assert.deepEqual(Object.keys(track),['0.00'])
+   assert.deepEqual(track['0.00'].map(v=>typeof v==='string'?v.replace('-',''):v),[0,1,2].map(i=>i===s.axis?'v.spin_'+name:0))
+   if(clip.loop!==true)continue
+   const keys=Object.values(model.animations.find(a=>a.name===title).animators).find(a=>a.name===bone)?.keyframes.filter(k=>k.channel==='rotation')??[]
+   for(const k of keys)if(Math.abs(k.time-clip.animation_length)<1e-6)assert.equal(Math.abs(Number(k.data_points[0]['xyz'[s.axis]]))%360,0,key+' '+bone)
+  }
+ }
+}
+for(const {id,bones,spins} of products){
  const file=id+'/'+id,zip=pack(file)
  const read=key=>JSON.parse(Buffer.from(zip[key]))
  for(const [key,bytes] of Object.entries(zip)){
@@ -252,6 +271,7 @@ for(const {id,bones} of products){
   racer(id,karts[id],{client,controllers,clips,entity,model,geo})
   checkExhaust(id,geo.bones,model,clips,client,zip,['idle','walk','reverse'],/^(flame$|jet_|smoke_|spark_|flare_)/)
  }
+ if(spins)turning(id,spins,karts[id]?.layers,{client,states:stateList,clips,model})
  if(id==='vesper_arbiter'){
   for(const [t,v] of Object.entries(action.balance.rotation))
    for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)

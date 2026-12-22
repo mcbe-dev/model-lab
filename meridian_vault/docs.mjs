@@ -110,6 +110,13 @@ Run \`npm ci\` at the repository root. Run \`npm run build\` and \`npm test\` he
 
 Identical boxes share UVs by material and dimensions. The editable texture is opaque on painted pixels. The resource pack uses reduced alpha for emissive turquoise details. GIFs show sampled poses at 20 fps. The server tests simulate target acquisition, damage timing, cooldowns, dodges and cover. Live gameplay, material brightness and collision behavior remain unverified.
 `)
+function spinNotes({spins}){
+ if(!spins)return ''
+ const parts=Object.entries(spins).map(([name,s])=>'**'+name+'** ('+(s.radius?'rolls with the ground speed':[...new Set(Object.values(s.rate))].sort((a,b)=>Math.abs(a)-Math.abs(b)).map(v=>Math.abs(v)).filter((v,i,a)=>a.indexOf(v)===i).join(', ')+'°/s')+')')
+ return `Parts that turn without end keep one running angle in game: ${parts.join(', ')}. Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
+
+`
+}
 for(const {id,title,story,bones} of products){
  const img=k=>'!['+title+' '+k+'](previews/'+id+'-'+k+'.png)'
  const grid=(...keys)=>'| '+keys.map(img).join(' | ')+' |'
@@ -130,7 +137,7 @@ Enable both packs and run \`/summon modelling:${id} ~ ~ ~\`. This rig has ${bone
 
 ${rotors[id]?`The **${rotors[id].bone}** turns continuously around the ${rotors[id].axis===2?'Z':'Y'} axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
-`:''}${products.find(q=>q.id===id).kart?kartNotes(products.find(q=>q.id===id)):''}${spells[id]?`## Attacks
+`:''}${spinNotes(products.find(q=>q.id===id))}${products.find(q=>q.id===id).kart?kartNotes(products.find(q=>q.id===id)):''}${spells[id]?`## Attacks
 
 ${id==='zenith_keeper'?'The astrolabe floats independently of both arms. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.':'The rotating clock alternates three patterns. A cast locks on the initial target position.'}
 

@@ -5,6 +5,7 @@
 // drift is its own layer controller and every one-shot action is an entity property set by an event.
 import {TAU,clamp,smooth,hump,hold,sides,recoil,sample} from './kit.mjs'
 import {side} from './karts/parts.mjs'
+import {moves,feel,wreck,deaths as wrecks} from './karts/moves.mjs'
 import orrery_racer from './karts/orrery_racer.mjs'
 import ledger_roadster from './karts/ledger_roadster.mjs'
 import chronograph_kart from './karts/chronograph_kart.mjs'
@@ -270,13 +271,16 @@ function bikeDeath(p,u,K){
 // Every racer lives in its own module. The heart sits on the floor so the bike leans about its tire line.
 export const garage=[orrery_racer,ledger_roadster,chronograph_kart,sextant_cycle]
 export function racers({make,tag,products}){
- for(const {id,story,view,size,egg,seat,spec,build} of garage){
+ for(const kart of garage){
+  const {id,story,view,size,egg,seat,spec,build}=kart
   const {j,b}=make(id,'show_off',story,view.span,view.center,size.width,size.height,view.yaw,view.pitch)
-  const K=karts[id]={id,wheels:[],rear:4,...spec}
+  const K=karts[id]={id,wheels:[],rear:4,layers:new Set(overlays),spins:kart.spins,...wreck,...spec,feel:{...feel,...spec.feel}}
   build({j,b,K})
+  // Racers on the second kit use the shared moves unless they bring their own.
+  if(kart.spins)K.moves={...moves,...kart.moves}
   const p=products.find(p=>p.id===id)
   p.bones[0].pivot=[0,0,0]
-  Object.assign(p,{kart:K,seat})
+  Object.assign(p,{kart:K,seat,spins:kart.spins})
   tag(id,egg)
  }
 }
@@ -284,15 +288,17 @@ export function racers({make,tag,products}){
 export function race(p){
  const K=p.kart,out={}
  for(const {key,length,kind,loop} of clips)out['animation.modelling.'+p.id+'.'+key]=sample(length,(q,u,t)=>{
-  motions[key](q,u,K)
+  ;(K.moves??motions)[key](q,u,K,moves)
   if(kind!=='layer'&&kind!=='drift')for(const w of K.wheels)q.turn(w.bone,-wheelTurn(key,t)*reference/w.r)
  },loop||'hold_on_last_frame')
  return out
 }
 
 // Lengths and summaries are read when the death module loads, before the models are built.
-export const deaths=Object.fromEntries(garage.map(({id,spec:{bike}})=>{
- return [id,[2.2,bike?deathNotes.bike:deathNotes.car,(q,u)=>(bike?bikeDeath:carDeath)(q,u,karts[id])]]
+export const deaths=Object.fromEntries(garage.map(({id,spins,death,spec:{bike}})=>{
+ if(!spins)return [id,[2.2,bike?deathNotes.bike:deathNotes.car,(q,u)=>(bike?bikeDeath:carDeath)(q,u,karts[id])]]
+ const [length,summary,fall]=death??wrecks[bike?'bike':'car']
+ return [id,[length,summary,(q,u)=>fall(q,u,karts[id])]]
 }))
 
 // Client wiring. Drive, actions, hit and death share one state machine. Every state clip reads the

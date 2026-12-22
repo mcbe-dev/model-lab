@@ -55,7 +55,7 @@ const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id) {
  if (kartIds.includes(id)) return kartClips(id)
  const motion = motions[id]
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', step = motion.step ?? (length <= 1 ? .05 : .1)}) => {
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', step = motion.step ?? (length <= 1 ? .05 : .1), anim_time_update}) => {
   const count = Math.round(length / step)
   const frames = range(count + 1).map(i => {
    const p = poser(id)
@@ -76,6 +76,6 @@ export function animate(id) {
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }
-  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, bones}]
+  return ['animation.modelling.' + id + '.' + key, {animation_length: length, loop, ...(anim_time_update ? {anim_time_update} : {}), bones}]
  }))
 }

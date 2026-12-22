@@ -74,6 +74,7 @@ function editorClips(id, clips) {
  return Object.entries(clips).map(([name, clip]) => ({
   name, uuid: uuid(name), length: clip.animation_length, snapping: 20,
   loop: clip.loop === true ? 'loop' : clip.loop ? 'hold' : 'once',
+  ...(clip.anim_time_update ? {anim_time_update: clip.anim_time_update} : {}),
   animators: Object.fromEntries(Object.entries(clip.bones).map(([bone, channels]) => [uuid(id + bone), {
    name: bone, type: 'bone',
    keyframes: Object.entries(channels).flatMap(([channel, track]) => Object.entries(track).map(([time, [x, y, z]]) => ({

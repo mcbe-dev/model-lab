@@ -13,22 +13,22 @@ import {corners} from '../../_build/depth.mjs'
 import {clamp,ease,bone} from './curves.mjs'
 const {sin,cos,atan2,asin,hypot,min,max,abs,PI}=Math,rad=PI/180
 const plus=(a,b)=>a.map((v,i)=>v+b[i]),minus=(a,b)=>a.map((v,i)=>v-b[i])
-const apply=(m,v)=>m.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2])
-const flip=m=>[0,1,2].map(i=>m.map(r=>r[i]))
-const times=(a,b)=>flip(flip(b).map(c=>apply(a,c)))
+export const apply=(m,v)=>m.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2])
+export const flip=m=>[0,1,2].map(i=>m.map(r=>r[i]))
+export const times=(a,b)=>flip(flip(b).map(c=>apply(a,c)))
 // Rows of a rotation in degrees. Bones turn about X, then Y, then Z, with the signs motion keys use.
-function matrix([x,y,z]){
+export function matrix([x,y,z]){
  const [sa,ca,sb,cb,sc,cc]=[x,y,z].flatMap(v=>[sin(v*rad),cos(v*rad)])
  return [[cc*cb,cc*sb*sa-sc*ca,cc*sb*ca+sc*sa],[sc*cb,sc*sb*sa+cc*ca,sc*sb*ca-cc*sa],[-sb,cb*sa,cb*ca]]
 }
-const angles=m=>[atan2(m[2][1],m[2][2]),asin(clamp(-m[2][0],-1,1)),atan2(m[1][0],m[0][0])].map(v=>v/rad)
+export const angles=m=>[atan2(m[2][1],m[2][2]),asin(clamp(-m[2][0],-1,1)),atan2(m[1][0],m[0][0])].map(v=>v/rad)
 const join=({m,t},{pivot},turn,move=[0,0,0])=>{
  const r=matrix(turn)
  return {m:times(m,r),t:plus(t,apply(m,minus(plus(pivot,move),apply(r,pivot))))}
 }
 const world=({m,t},v)=>plus(t,apply(m,v))
 // Where a bone stands at key i, from the tracks written so far.
-function frame(k,p,name,i){
+export function frame(k,p,name,i){
  if(!name)return {m:matrix([0,0,0]),t:[0,0,0]}
  const b=bone(p,name),track=k.bones[name]??{},key=(i/20).toFixed(2),[x,y,z]=track.rotation?.[key]??[0,0,0]
  return join(frame(k,p,b.parent,i),b,[-x,y,-z],track.position?.[key])

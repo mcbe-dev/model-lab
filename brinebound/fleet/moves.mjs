@@ -1,7 +1,8 @@
 // Curves and motion helpers for the machines, on top of the shared ones in crew/curves.mjs. Machines move because
 // something drives them, so most of these answer a drive: a cam, a falling weight, a struck plate, a hanging hose.
 export * from '../crew/curves.mjs'
-import {ease} from '../crew/curves.mjs'
+import {ease,bone} from '../crew/curves.mjs'
+import {frame,matrix,angles,apply,flip,times} from '../crew/gait.mjs'
 // Eased poses at given moments: cue(t, [start, value], [time, value, shape], ...). The shape eases into that key.
 export const cue=(t,first,...keys)=>{
  let [a,x]=first
@@ -32,6 +33,43 @@ export function follow(seconds,drive,{rate=2,damp=.25,loop=false}={}){
  }
  if(loop){const gap=track.at(-1)-track[0];track.forEach((_,i)=>{track[i]-=gap*i/steps})}
  return t=>{const u=Math.max(0,Math.min(1,t))*steps,i=Math.min(steps-1,Math.floor(u));return track[i]+(track[i+1]-track[i])*(u-i)}
+}
+// Sets a bone down in the world, whatever its parents do. spot(t) gives at, the place of its pivot, and turn, its
+// angles to the floor. Without at, the bone stays on its joint and only the angles are set. Write the parents' tracks
+// first. Wheels keep the floor this way while the hull rocks above them, and a hook hangs plumb from a swinging jib.
+export function settle(k,p,name,spot){
+ const b=bone(p,name)
+ let last
+ const keys=Array.from({length:k.ticks+1},(_,i)=>{
+  const {m,t}=frame(k,p,b.parent,i),{at,turn=[0,0,0]}=spot(i/k.ticks),back=flip(m)
+  // Angles count on from the last key, so a wheel may turn as often as it likes.
+  const r=angles(times(back,matrix(turn)))
+  last=r.map((v,j)=>v+360*Math.round(((last??turn)[j]-v)/360))
+  return {r:last,q:at&&apply(back,at.map((v,j)=>v-t[j])).map((v,j)=>v-b.pivot[j])}
+ })
+ const key=t=>keys[Math.round(t*k.ticks)]
+ k(name,t=>key(t).r)
+ if(keys[0].q)k(name,t=>key(t).q,'position')
+}
+// The swing of a load that hangs from point on a parent bone, driven by the way that point moves: [forward, sideways]
+// in degrees, for the turn of a bone that settle() keeps plumb. The point leads and the load lags. Write the parents'
+// tracks first. length is the rope in pixels. pull adds a steady lean, such as drag in a walk.
+export function sway(k,p,parent,point,{length=14,damp=.12,gravity=300,loop=false,pull=[0,0]}={}){
+ const n=k.ticks,fine=10,dt=1/20/fine,w=Math.sqrt(gravity/length),at=[]
+ for(let i=0;i<=n;i++){const {m,t}=frame(k,p,parent,i);at.push(apply(m,point).map((v,j)=>v+t[j]))}
+ const spot=i=>at[loop?(i+n)%n:Math.max(0,Math.min(n,i))],speed=i=>[0,2].map(j=>(spot(i+1)[j]-2*spot(i)[j]+spot(i-1)[j])*400)
+ let a=[0,0],v=[0,0],track=[]
+ for(let turn=loop?-10:0;turn<=0;turn++)for(let i=0;i<=n;i++){
+  if(turn===0)track.push(a.map(x=>x*180/Math.PI))
+  if(i===n)break
+  const [x,z]=speed(i),push=[z/length,-x/length]
+  for(let j=0;j<fine;j++){
+   v=v.map((s,c)=>s+(-w*w*a[c]-2*damp*w*s+push[c])*dt)
+   a=a.map((s,c)=>s+v[c]*dt)
+  }
+ }
+ if(loop){const gap=track[n].map((x,c)=>x-track[0][c]);track=track.map((q,i)=>q.map((x,c)=>x-gap[c]*i/n))}
+ return t=>track[Math.round(t*n)].map((x,c)=>x+pull[c])
 }
 // Turn a bone about one axis: spin(k, 'wheel_drum', [1,0,0], t => -360*t).
 export const spin=(k,name,axis,f)=>k(name,t=>axis.map(a=>a*f(t)))

@@ -6,6 +6,8 @@ import {renderReel} from '../_motion/reel.mjs'
 import {products} from './models.mjs'
 import {vertices, poseAt} from './rig.mjs'
 import {sampler} from './preview.mjs'
+import {animate, motions} from './motion.mjs'
+import {unwire, runner} from './spin.mjs'
 import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, paint} from './paint.mjs'
@@ -25,15 +27,15 @@ const savePng = (file, image) => save(file, PNG.sync.write(image))
 
 export function load({id, mob, yaw, pitch, hold, motionYaw}) {
  const kind = mob || hold ? 'entity' : 'blocks', folder = id + '/'
- const project = read(folder + id + '.bbmodel')
+ const project = read(folder + id + '.bbmodel'), clips = mob ? read(folder + 'RP/animations/' + id + '.animation.json').animations : {}
+ if (mob && motions[id].spins) unwire(motions[id], clips, animate(id))
  return {
   id, mob, yaw, pitch, motionYaw,
   bones: read(folder + 'RP/models/' + kind + '/' + id + '.geo.json')['minecraft:geometry'][0].bones.map(bone => ({cubes: [], ...bone})),
   texture: PNG.sync.read(fs.readFileSync(folder + 'RP/textures/' + kind + '/' + id + '.png')),
   dims: mob ? Array.from({length: dimSteps}, (_, i) => PNG.sync.read(fs.readFileSync(folder + 'RP/textures/entity/' + id + '_dim' + (i + 1) + '.png'))) : [],
   atlas: PNG.sync.read(Buffer.from(project.textures[0].source.split(',')[1], 'base64')),
-  clips: mob ? Object.fromEntries(Object.entries(read(folder + 'RP/animations/' + id + '.animation.json').animations)
-   .map(([name, clip]) => [name.split('.').at(-1), clip])) : {},
+  clips: Object.fromEntries(Object.entries(clips).map(([name, clip]) => [name.split('.').at(-1), clip])),
   out: folder + 'previews/' + id + '-'
  }
 }
@@ -113,8 +115,10 @@ function gif(file, count, draw) {
 }
 function animations(p) {
  const sample = sampler(p)
- const frame = motionFrame(p, sample)
- const draw = (pose, key, time) => {
+ const frame = motionFrame(p, sample), run = motions[p.id].spins && runner(motions[p.id], p.clips)
+ // Only the reel passes a frame number: its endless parts keep turning from one clip to the next.
+ const draw = (pose, key, time, index) => {
+  if (run && index !== undefined) run(pose, key, time)
   const step = key === 'death' ? dimStep(time) : 0
   const sprites = exhaustSprites(p, key, time, sample)
   return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false, sprites})

@@ -9,11 +9,15 @@ import {GifReader} from 'omggif'
 import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt, effect, blend, transforms} from './rig.mjs'
-import {motions,travel} from './motion.mjs'
+import {motions,travel,animate} from './motion.mjs'
+import {unwire} from './spin.mjs'
 import {clashes} from './clearance.mjs'
 import {items} from './items.mjs'
 
 process.chdir(import.meta.dirname)
+// Name members to check only those, for instance to spread the pack over several processes.
+const picked = process.argv.slice(2)
+const wanted = p => !picked.length || picked.includes(p.id)
 const json = bytes => JSON.parse(Buffer.from(bytes))
 const near = (a, b, limit, label) => a.forEach((v, i) => assert(Math.abs(v - b[i]) < limit, label))
 const uuids = new Set()
@@ -189,7 +193,9 @@ function checkMotion({id, bones}, clips, view) {
     const keys = Object.keys(track).map(Number)
     assert(keys.every((t, i) => !i || t > keys[i - 1]))
     assert.equal(keys.at(-1), clip.animation_length)
-    if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1), .01, name + ' ' + bone + ' loop seam')
+    // A part that turns ends its loop on whole turns.
+    const seam = Object.values(track).at(-1).map(v => track === channels.rotation ? v - 360 * Math.round(v / 360) : v)
+    if (clip.loop === true) near(Object.values(track)[0], seam, .01, name + ' ' + bone + ' loop seam')
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 20) + 1}, (_, i) => poseAt(bones, clip, i / 20))
@@ -202,6 +208,20 @@ function checkMotion({id, bones}, clips, view) {
    assert(low[1] > -1, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
    assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
    for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')
+  }
+ }
+}
+
+// Endless parts read their running angle in every clip that carries it, and the client script advances that angle.
+function checkSpins(id, {spins, clips: list}, {scripts}, clips) {
+ for (const [name, {bones = [name], axis, radius}] of Object.entries(spins)) {
+  const turn = 'v.spin_' + name, at = ['pitch', 'yaw', 'roll'].indexOf(axis)
+  assert(scripts.initialize.includes(turn + ' = 0.0;'), id + ' ' + name)
+  assert(scripts.pre_animation.some(line => line.startsWith(turn + ' = math.mod(') && line.includes(radius ? 'q.ground_speed' : 'v.rate_' + name)), id + ' ' + name)
+  for (const {key, base} of list) for (const bone of bones) {
+   const track = clips['animation.modelling.' + id + '.' + key].bones[bone]?.rotation
+   if (key === 'death') assert.equal(Object.values(track)[0][at], turn, id + ' ' + bone + ' jumps when it dies')
+   else if (base || !list.some(c => c.base)) assert.deepEqual(track, {'0.00': [0, 1, 2].map(i => i === at ? turn : 0)}, id + ' ' + key + ' ' + bone)
   }
  }
 }
@@ -236,7 +256,7 @@ function checkFrogTongue(bones, clip) {
 }
 
 const combined = openPack('bamboo_teahouse.mcaddon')
-for (const {id, mob} of products) {
+for (const {id, mob} of products.filter(wanted)) {
  const zip = openPack(id + '/' + id + '.mcaddon')
  for (const [key, bytes] of Object.entries(zip)) {
   assert(fs.readFileSync(id + '/' + key).equals(bytes), key)
@@ -267,6 +287,10 @@ for (const {id, mob} of products) {
   const client = json(zip['RP/entity/' + id + '.entity.json'])['minecraft:client_entity'].description
   const server = json(zip['BP/entities/' + id + '.json'])['minecraft:entity']
   const clips = json(zip['RP/animations/' + id + '.animation.json']).animations
+  if (motions[id].spins) {
+   checkSpins(id, motions[id], client, clips)
+   unwire(motions[id], clips, animate(id))
+  }
   if (id === 'lotus_frog') checkFrogTongue(bones, clips['animation.modelling.lotus_frog.catch'])
   const productMeta=products.find(p=>p.id===id)
   if (hasStockSmoke(productMeta)) {
@@ -425,7 +449,7 @@ function checkHeld(id, zip, hold) {
   assert(fs.existsSync(id + '/previews/' + id + '-' + key + '.png'), id + ' ' + key + ' preview')
  }
 }
-for (const {id, title, components, hold} of items) {
+for (const {id, title, components, hold} of items.filter(wanted)) {
  const zip = openPack(id + '/' + id + '.mcaddon')
  for (const [key, bytes] of Object.entries(zip)) {
   assert(fs.readFileSync(id + '/' + key).equals(bytes), key)

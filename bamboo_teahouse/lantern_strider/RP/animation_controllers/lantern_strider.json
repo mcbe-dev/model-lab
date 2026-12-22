@@ -23,6 +23,9 @@
             {
               "whirl": "math.mod(q.life_time, 12) > 11.8"
             }
+          ],
+          "on_entry": [
+            "v.goal_pinwheel = -240.0;"
           ]
         },
         "walk": {
@@ -41,6 +44,9 @@
             {
               "idle": "q.ground_speed < 0.03"
             }
+          ],
+          "on_entry": [
+            "v.goal_pinwheel = -600.0;"
           ]
         },
         "whirl": {
@@ -59,6 +65,9 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_pinwheel = -900.0;"
           ]
         },
         "hit": {
@@ -74,6 +83,9 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_pinwheel = -300.0;"
           ]
         },
         "death": {

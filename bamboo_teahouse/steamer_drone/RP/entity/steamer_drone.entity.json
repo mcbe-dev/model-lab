@@ -26,11 +26,22 @@
       },
       "scripts": {
         "initialize": [
-          "v.fade = 0.0;"
+          "v.fade = 0.0;",
+          "v.spin_front = 0.0;",
+          "v.rate_front = 540.0;",
+          "v.goal_front = 540.0;",
+          "v.spin_rear = 0.0;",
+          "v.rate_rear = -540.0;",
+          "v.goal_rear = -540.0;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
-          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;"
+          "v.fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.fade + q.delta_time) : 0.0;",
+          "v.alive = (!q.is_alive || q.property('modelling:dying')) ? 0.0 : 1.0;",
+          "v.rate_front = math.lerp(v.rate_front, v.goal_front, math.min(1.0, q.delta_time * 5.0));",
+          "v.spin_front = math.mod(v.spin_front + q.delta_time * v.rate_front * v.alive, 360.0);",
+          "v.rate_rear = math.lerp(v.rate_rear, v.goal_rear, math.min(1.0, q.delta_time * 5.0));",
+          "v.spin_rear = math.mod(v.spin_rear + q.delta_time * v.rate_rear * v.alive, 360.0);"
         ],
         "animate": [
           "state"

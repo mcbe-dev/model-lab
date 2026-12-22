@@ -2,18 +2,22 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
-import {zipSync} from 'fflate'
+import {zipSync, unzipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint, emissive, dimSteps, dimInterval} from './paint.mjs'
 import {animate, travel, gesture, triggers, motions} from './motion.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
+import {wire} from './spin.mjs'
 import {items, itemFiles, itemIcon} from './items.mjs'
 
 import {addExhaustClips,addExhaustLocators,exhaustAnimator,thrustAssets,thrustAliases} from './kart-exhaust.mjs'
 import {stockAliases,hasStockSmoke,addStockSmoke} from './stock-smoke.mjs'
 
 process.chdir(import.meta.dirname)
+// Name members to rebuild only those. The combined pack then keeps the published files of all others.
+const picked = process.argv.slice(2)
+const wants = id => !picked.length || picked.includes(id)
 const collection = 'bamboo_teahouse', collectionTitle = 'Bamboo Teahouse', version = [1, 0, 0]
 const uuid = seed => createHash('sha256').update('modelling.teahouse.' + seed).digest('hex').slice(0, 32)
  .replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/, '$1-$2-4$3-8$4-$5')
@@ -50,6 +54,12 @@ function bundle(id, title, files, members) {
  const pack = Object.fromEntries(Object.entries(files).map(([key, data]) => [key, encode(data)]))
  if (id !== collection) for (const [key, bytes] of Object.entries(pack)) write(folder + '/' + key, bytes)
  write(folder + '/' + id + '.mcaddon', zipSync(pack, {mtime: new Date(2026, 0, 1)}))
+}
+
+// The files a member had in its own pack, without the manifests and lists that every pack writes for itself.
+function published(id) {
+ return Object.fromEntries(Object.entries(unzipSync(fs.readFileSync(id + '/' + id + '.mcaddon')))
+  .filter(([key]) => !/manifest\.json$|\/texts\/|\/(item|terrain)_texture\.json$/.test(key)).map(([key, bytes]) => [key, Buffer.from(bytes)]))
 }
 
 function editorTree({id, bones}) {
@@ -330,6 +340,14 @@ function kartFiles(p, clips, files) {
   }
  }}
 }
+// Endless parts read a running angle in game. The project keeps the sampled turns.
+function spinFiles({id, kart}, files) {
+ const file = files['RP/animations/' + id + '.animation.json'], client = files['RP/entity/' + id + '.entity.json']['minecraft:client_entity'].description
+ const controllers = files['RP/animation_controllers/' + id + '.json'].animation_controllers
+ if (!kart) client.scripts.pre_animation.push("v.alive = (!q.is_alive || q.property('modelling:dying')) ? 0.0 : 1.0;")
+ file.animations = wire(motions[id], client, controllers[client.animations[kart ? 'base' : 'state']].states, structuredClone(file.animations),
+  'v.alive', kart && '(v.forward < 0.0 ? -1.0 : 1.0)')
+}
 const turns = {
  facing: ['minecraft:placement_direction', 'minecraft:cardinal_direction', {north: [0, 0, 0], west: [0, 90, 0], south: [0, 180, 0], east: [0, -90, 0]}, {y_rotation_offset: 180}],
  axis: ['minecraft:placement_position', 'minecraft:block_face', {north: [90, 0, 0], south: [90, 0, 0], east: [0, 0, 90], west: [0, 0, 90]}, {}]
@@ -362,6 +380,10 @@ function blockFiles({id, light, solid, pick, facing, axis, cutout}, files) {
 
 const combined = {}
 for (const p of products) {
+ if (!wants(p.id)) {
+  Object.assign(combined, published(p.id))
+  continue
+ }
  const {id, title, mob, bones} = p, kind = mob ? 'entity' : 'blocks', files = {}
  separateFaces(id, bones, {block: !mob})
  const image = paint(p), {width, height} = image, png = PNG.sync.write(image)
@@ -387,6 +409,7 @@ for (const p of products) {
   for (let i = 1; i <= dimSteps; i++) files['RP/textures/entity/' + id + '_dim' + i + '.png'] = emissive(image, i / dimSteps)
   files['RP/animations/' + id + '.animation.json'] = {format_version: '1.8.0', animations: clips}
   ;(p.kart ? kartFiles : entityFiles)(p, clips, files)
+  if (motions[id].spins) spinFiles(p, files)
  } else blockFiles(p, files)
  write(id + '/' + id + '.bbmodel', encode({
   meta: {format_version: '4.10', model_format: mob ? 'bedrock' : 'bedrock_block', box_uv: true},
@@ -430,6 +453,10 @@ function heldFiles({id, hold}, bones, width, height, files) {
  }}}
 }
 for (const item of items) {
+ if (!wants(item.id)) {
+  Object.assign(combined, published(item.id))
+  continue
+ }
  const {id, title, bones} = item, files = {}
  separateFaces(id, bones, {block: false})
  const image = paint(item), {width, height} = image, png = PNG.sync.write(image)

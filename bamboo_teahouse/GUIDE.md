@@ -16,7 +16,7 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 
 ## Racing karts
 
-[karts.mjs](karts.mjs) builds the karts and [kartmotion.mjs](kartmotion.mjs) animates them. They are machines. No clip lifts a nose, breathes or looks around, and a show-off is mechanical: suspension pumps, an engine rev or a spinning steering wheel.
+Each kart has one file in the [karts](karts/index.mjs) folder. [karts/parts.mjs](karts/parts.mjs) holds the hardware they share and [karts/moves.mjs](karts/moves.mjs) animates them. They are machines. No clip lifts a nose, breathes or looks around, and a show-off is mechanical: suspension pumps, an engine rev or a spinning steering wheel.
 
 - Give every kart an open seat with room for the rider's legs, and set `seat` to where the rider sits.
 - Keep every effect part sealed inside a housing at rest: the booster, nitro core, fins and flames behind the rear hatch, the item launcher under the bonnet, tire smoke and sparks inside the axle case, and whistle steam inside the whistle. Only the tailpipe steam may show at rest, because the base clips always animate it. Name effect bones `flame_`, `smoke_`, `spark_` or `steam_`, so the checks and `p.land` skip them.
@@ -25,7 +25,7 @@ Use this guide for new members of the kitchen. The [gallery](README.md) shows th
 
 | Group | Clips | How they connect |
 | --- | --- | --- |
-| Base, one at a time | `idle`, `drive`, `reverse` | Chosen from speed and direction. Front and rear wheels end each loop on whole turns, and `anim_time_update` speeds `drive` and `reverse` with ground speed. |
+| Base, one at a time | `idle`, `drive`, `reverse` | Chosen from speed and direction. `anim_time_update` speeds `drive` and `reverse` with ground speed, and the wheels follow it through a running angle. |
 | Layers, added | `steer_left`, `steer_right`, `drift_left`, `drift_right`, `spark_1`, `spark_2` | Static offsets whose weights ease toward their targets every frame, so they fade in and out. Drift countersteers against the steer layer. |
 | Actions, one at a time | `rev`, `boost`, `nitro`, `ramp_jump`, `spin`, `slip`, `launch`, `bump`, `respawn`, `item`, `show_off`, `finish`, `hit`, `death` | Start and end at rest, so entering and leaving need no correction. Spins end on whole turns. Nitro runs the boost deploy first and then a second stage, and both fold back in reverse order. |
 
@@ -78,13 +78,15 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 
 Give a walking creature legs that bend: `leg_x` carries `shin_x`, and that carries `paw_x`. Draw the shin pivot a little in front of the line from hip to foot for a knee, or behind it for an elbow or a hock. Sink the top of every limb deep into its parent so that the overlap stays the same when the joint turns. Pose the body first and place the feet last with `gait`, `stand` or `p.foot` from [gait.mjs](gait.mjs) and [limbs.mjs](limbs.mjs), because planted feet hold their spot whatever the body does. Mark the walk `pace: true` to play it at the speed at which its feet stay with the ground.
 
+List parts that turn without end in `spins`: a rotor, a fan, a wheel or a roasting drum. [spin.mjs](spin.mjs) gives each one a running angle in game, so a new state only changes its speed. A keyed turn would fly back to zero at the end of every loop. Clips leave these bones alone, except for `death`, which winds them down to a fixed rest.
+
 List parts that hang or trail in `dangles`: a lantern, a bell, an ear or a chain of tail bones. [dangle.mjs](dangle.mjs) swings them from the movement of the body in every clip, so a clip only moves the first bone of a tail. Give each part a `limit` that keeps it out of its neighbors.
 
 Lids sit inside the head and slide forward to close, so the eyes need no extra textures. The wok rises slightly as it tilts to stay clear of the paw. Use the same idea wherever a held object turns on a hand.
 
 ## Build and review
 
-1. Give a creature one file in the `guests` folder with its model, coats and clips, and list it in [guests/index.mjs](guests/index.mjs). The first ten creatures sit in `founders` in the same form. A coat named there belongs to that creature alone. Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw an item as a 16 by 16 letter grid with a one-pixel dark outline and map each letter to a color from the ramps above. Set a creature's egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
-2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
+1. Give a creature one file in the `guests` folder with its model, coats and clips, and list it in [guests/index.mjs](guests/index.mjs). The first ten creatures sit in `founders` and the stoves that run themselves in `machines`, both in the same form. A coat named there belongs to that creature alone. Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw an item as a 16 by 16 letter grid with a one-pixel dark outline and map each letter to a color from the ramps above. Set a creature's egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
+2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass product names to `node build.mjs`, `node render.mjs` or `node check.mjs` to build, render or check only those; the combined pack keeps the published files of all others. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. The tests compare the depth of every overlap with the resting pose and fail when two bones sink 1.8 units deeper. Step through each new clip at its widest pose as well.

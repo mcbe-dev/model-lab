@@ -59,7 +59,9 @@
           "v.drift = 0.0;",
           "v.drift_side = 1.0;",
           "v.drift_time = 0.0;",
-          "v.yaw = q.body_y_rotation;"
+          "v.yaw = q.body_y_rotation;",
+          "v.spin_front = 0.0;",
+          "v.spin_rear = 0.0;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
@@ -71,7 +73,9 @@
           "v.sliding = q.property('modelling:drift') || (math.abs(v.steer) > 0.55 && q.ground_speed > 3.0);",
           "v.drift_side = (v.sliding && v.drift < 0.05) ? (v.steer < 0.0 ? -1.0 : 1.0) : v.drift_side;",
           "v.drift = v.drift + ((v.sliding ? 1.0 : 0.0) - v.drift) * math.min(1.0, q.delta_time * 5.0);",
-          "v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;"
+          "v.drift_time = v.sliding ? v.drift_time + q.delta_time : 0.0;",
+          "v.spin_front = math.mod(v.spin_front + q.delta_time * q.ground_speed * 229.183 * v.alive * (v.forward < 0.0 ? -1.0 : 1.0), 360.0);",
+          "v.spin_rear = math.mod(v.spin_rear + q.delta_time * q.ground_speed * 183.346 * v.alive * (v.forward < 0.0 ? -1.0 : 1.0), 360.0);"
         ],
         "animate": [
           "base",

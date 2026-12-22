@@ -15,6 +15,8 @@ export const drop = t => max(0, min(1, t)) ** 2
 export const hold = (u, rise, peak, fall, end) => smooth((u - rise) / (peak - rise)) * (1 - smooth((u - fall) / (end - fall)))
 export const bounce = (u, at, width) => max(0, 1 - abs(u - at) / width) ** 2
 export const recoil = u => sin(PI * min(1, u * 1.6) ** .7) * (u < .625 ? 1 : 0)
+// A part that was knocked and rings out. `t` and `at` are seconds, `hz` counts swings per second.
+export const ring = (t, at = 0, hz = 3, fade = 5) => t <= at ? 0 : sin(2 * PI * hz * (t - at)) * Math.exp(-fade * (t - at))
 
 export const hit = {key: 'hit', length: .4}
 export const death = length => ({key: 'death', length})

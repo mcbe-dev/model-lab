@@ -49,13 +49,15 @@ The build also writes six cooling textures for each creature. The render control
 | State | Direction |
 | --- | --- |
 | Idle | Breathe, look around and let smoke or sparks drift. Match the first and last keys. |
-| Travel | Pair diagonal feet on four-legged rigs. Drop the planted leg by the height of the step so the raised leg never enters the body. |
+| Travel | Keep each planted foot on its spot while the body passes over it. Land heavy walkers one foot at a time and pair the diagonal feet in a trot. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `slam`, `roar`, `quench` and `charge` run from entity events. Each has a windup, an action and a recovery. |
 | Hit | Recoil for 0.25 seconds and settle by 0.4 seconds. |
 | Death | Fall, settle on the ground and hold while the glow cools. |
 
 [motion.mjs](motion.mjs) writes keys at 20 fps from the curves in [curves.mjs](curves.mjs). Call `land` at the end of a pose to place its lowest cube on the ground. Pass a bone pattern to use the feet alone. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
+
+[gait.mjs](gait.mjs) solves legs from the floor up. Pose the body first. Then call `walk` for a gait, or `stand` to keep every foot in place while the body breathes, leans or shakes. `place` sets one leg of up to three bones and `perch` sets a leg that stands out sideways. Give the walk clip `extra: paced(length, gait)` so the game plays it by distance and the feet hold the ground at any speed.
 
 [clearance.mjs](clearance.mjs) measures how deep the cubes of different bones cut into each other in every frame and subtracts the overlap of the rest pose. The tests allow 1.3 units of growth. A joint buried at least 2.5 units inside its parent may grow by 2.4 units, since the surface hides it.
 

@@ -44,7 +44,7 @@ function thin(track, most) {
   while (j + 1 < keys.length && straight(i, j + 1)) j++
   kept.add(keys[i = j])
  }
- for (const key of keys) if (!kept.has(key)) delete track[key]
+ return Object.fromEntries(keys.filter(key => kept.has(key)).map(key => [key, track[key]]))
 }
 export function animate(id, rig) {
  const motion = motions[id]
@@ -73,7 +73,11 @@ export function animate(id, rig) {
    for (const [channel, track] of Object.entries(channels)) {
     const rest = channel === 'scale' ? 1 : 0
     if (Object.values(track).every(v => v.every(n => n === rest))) delete channels[channel]
-    else if (motion.limbs || motion.soft) thin(track, near[channel])
+    // A solved leg slides on some frames only. The others hold it in place.
+    else if (motion.limbs || motion.soft) channels[channel] = thin(Object.fromEntries(frames.map((_, i) => {
+     const time = (i * step).toFixed(2)
+     return [time, track[time] ?? [rest, rest, rest]]
+    })), near[channel])
    }
    if (!Object.keys(channels).length) delete bones[bone]
   }

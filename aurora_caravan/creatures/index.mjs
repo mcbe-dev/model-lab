@@ -1,3 +1,13 @@
+import * as summit_mammoth from './summit_mammoth.mjs'
+import * as trail_calf from './trail_calf.mjs'
+import * as courier_owl from './courier_owl.mjs'
+import * as balloon_scout from './balloon_scout.mjs'
+import * as antler_wisp from './antler_wisp.mjs'
+import * as pathfinder_penguin from './pathfinder_penguin.mjs'
+import * as pack_husky from './pack_husky.mjs'
+import * as scarf_seal from './scarf_seal.mjs'
+import * as marker_hare from './marker_hare.mjs'
+import * as drift_narwhal from './drift_narwhal.mjs'
 import * as sled_samoyed from './sled_samoyed.mjs'
 import * as frost_fox from './frost_fox.mjs'
 import * as musk_ox from './musk_ox.mjs'
@@ -18,6 +28,12 @@ import * as beacon_puffin from './beacon_puffin.mjs'
 import * as snow_goose from './snow_goose.mjs'
 import * as lantern_beluga from './lantern_beluga.mjs'
 import * as whistle_marmot from './whistle_marmot.mjs'
+
+// The caravan that set out first.
+export const founders = {
+ summit_mammoth, trail_calf, courier_owl, balloon_scout, antler_wisp,
+ pathfinder_penguin, pack_husky, scarf_seal, marker_hare, drift_narwhal
+}
 
 // The later two waves of creatures. Each module holds its geometry and its clips.
 export const crew = {

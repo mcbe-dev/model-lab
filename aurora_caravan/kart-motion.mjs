@@ -198,7 +198,7 @@ export function kartMotion(id) {
   nitro(p, u) {
    const t = u * 3
    deploy(p, {open: stay(t, 0, .22, 2.74, 2.98), out: stay(t, .1, .38, 2.54, 2.82)})
-   const stage = stay(t, .5, .8, 2.34, 2.62), fins = stay(t, .68, .94, 2.2, 2.44)
+   const stage = stay(t, .5, .8, 2.36, 2.64), fins = stay(t, .66, 1.04, 2.02, 2.4)
    p.move('nitro', 0, 0, 4 * stage)
    p.turn('fin_left', 0, 0, -152 * fins)
    p.turn('fin_right', 0, 0, 152 * fins)
@@ -297,7 +297,7 @@ export function kartMotion(id) {
   },
   finish(p, u) {
    const t = u * 3
-   flag(p, t, {up: stay(t, .05, .75, 2.3, 2.95), open: stay(t, .6, .95, 2.05, 2.4), flutter: stay(t, .8, 1.2, 1.7, 2.15)})
+   flag(p, t, {up: stay(t, .05, .85, 2.15, 2.95), open: stay(t, .7, 1.15, 1.82, 2.27), flutter: stay(t, .95, 1.3, 1.6, 2)})
    travel(p, u, 'finish')
    spinTrim(p, 2160 * u)
    exhaust(p, u, 9, 1.2)

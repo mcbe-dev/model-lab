@@ -44,7 +44,7 @@ export function bindThrustRig(k,bones,elements,groups,uuid){
  const outlets=[['body','starter_outlet_r',[sx,sy+.5,sz+1.2]]]
  if(!k.bike)outlets.push(['body','starter_outlet_l',[-sx,sy+.5,sz+1.2]])
  for(const [part,name,point] of [
-  ['booster','boost_tail',[bx,by,bz+.58]],
+  ['booster','boost_tail',[bx,by,bz+.9]],
   ['nitro_tip_r','nitro_r',[-nx,ny,nz+3.58]],
   ['nitro_tip_l','nitro_l',[nx,ny,nz+3.58]],
   ...outlets,...treads

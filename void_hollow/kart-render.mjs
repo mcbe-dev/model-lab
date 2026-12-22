@@ -1,6 +1,5 @@
 // Offline previews for the racing karts. Bones nest to any depth, so this renderer
 // composes full parent transforms instead of the single level used by render.mjs.
-import {radians} from '../_build/sides.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {renderReel} from '../_motion/reel.mjs'
 import fs from 'node:fs'
@@ -8,6 +7,7 @@ import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {karts,clips,previewPose,spinning,rate} from './karts.mjs'
 import {thrustAlpha,thrustEvents,previewThrust,driveEvents} from './kart-thrust.mjs'
+import {mul,apply,linear,boneMatrices,cubeMatrix} from './rig.mjs'
 process.chdir(import.meta.dirname)
 const {sin,cos,PI}=Math
 let vanilla
@@ -18,48 +18,42 @@ function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)
 }
 const save=(f,im)=>saveChanged(f+'.png',PNG.sync.write(im))
-// 3×4 affine matrices as [r00,r01,r02,t0, r10,...].
-const mul=(a,b)=>{
- const o=new Array(12)
- for(let i=0;i<3;i++){
-  for(let j=0;j<3;j++)o[4*i+j]=a[4*i]*b[j]+a[4*i+1]*b[4+j]+a[4*i+2]*b[8+j]
-  o[4*i+3]=a[4*i]*b[3]+a[4*i+1]*b[7]+a[4*i+2]*b[11]+a[4*i+3]
+// The frame of a preview in screen units: its width and its center.
+const axes=(yaw,pitch)=>[[cos(yaw),0,sin(yaw)],[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]]
+export function fit(k,yaw,pitch,poses,{margin=1.12,plume=0}={}){
+ const [right,up]=axes(yaw,pitch),xs=[],ys=[]
+ const note=p=>{xs.push(dot(p,right));ys.push(dot(p,up))}
+ for(const pose of poses){
+  const mats=boneMatrices(k.bones,pose)
+  for(const b of k.bones)for(const c of b.cubes){
+   const m=mul(mats[b.name],cubeMatrix(c))
+   if(Math.hypot(m[0],m[4],m[8])<.05)continue
+   for(let n=0;n<8;n++)note(apply(m,c.origin.map((v,i)=>v+(n>>i&1?c.size[i]:0))))
+  }
+  if(plume)for(const b of k.bones)for(const [name,p] of Object.entries(b.locators??{}))if(/^(boost|nitro)_/.test(name))note(apply(mats[b.name],[p[0],p[1],p[2]+plume]))
  }
- return o
+ const [a,b,c,d]=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]
+ return {span:Math.max(b-a,d-c)*margin,x:(a+b)/2,y:(c+d)/2}
 }
-const apply=(m,[x,y,z])=>[m[0]*x+m[1]*y+m[2]*z+m[3],m[4]*x+m[5]*y+m[6]*z+m[7],m[8]*x+m[9]*y+m[10]*z+m[11]]
-const linear=(m,[x,y,z])=>[m[0]*x+m[1]*y+m[2]*z,m[4]*x+m[5]*y+m[6]*z,m[8]*x+m[9]*y+m[10]*z]
-const translate=([x,y,z])=>[1,0,0,x,0,1,0,y,0,0,1,z]
-// Rz·Ry·Rx with the animation sign convention of the other renderers.
-function rotation(deg){
- const [a,b,c]=radians(deg)
- const rx=[1,0,0,0,0,cos(a),-sin(a),0,0,sin(a),cos(a),0]
- const ry=[cos(b),0,sin(b),0,0,1,0,0,-sin(b),0,cos(b),0]
- const rz=[cos(c),-sin(c),0,0,sin(c),cos(c),0,0,0,0,1,0]
- return mul(rz,mul(ry,rx))
-}
-const scaling=([x,y,z])=>[x,0,0,0,0,y,0,0,0,0,z,0]
-// World matrix of every bone for a pose.
-export function boneMatrices(bones,pose){
- const out={}
- for(const b of bones){
-  const p=pose[b.name]??{},pos=p.position??[0,0,0],rot=p.rotation??[0,0,0],scl=p.scale??[1,1,1]
-  const local=mul(translate(b.pivot.map((v,i)=>v+pos[i])),mul(rotation(rot),mul(scaling(scl),translate(b.pivot.map(v=>-v)))))
-  out[b.name]=b.parent?mul(out[b.parent],local):local
+// Where each clip is filmed from. Thrust, vapor and dust leave at the back, dips read from the side.
+const front=[.62,.3],rear=[PI-.66,.34],flank=[1.02,.22]
+export const shots={start:rear,boost:rear,nitro:rear,drift_fx:rear,pitch:flank,bump:flank,ramp_jump:flank,item:[.8,.3]}
+const filmed=new Map()
+export function shot(k,clip){
+ const key=k.id+clip
+ if(!filmed.has(key)){
+  const [yaw,pitch]=shots[clip]??front,{length}=clips[clip]
+  // A respawn drops in from above the frame.
+  const times=Array.from({length:Math.round(length*10)+1},(_,i)=>i/10).filter(t=>clip!=='respawn'||t>.35)
+  filmed.set(key,{yaw,pitch,...fit(k,yaw,pitch,times.map(t=>previewPose(k,clip,t,{turns:false})),{plume:clip==='boost'||clip==='nitro'?14:0})})
  }
- return out
+ return filmed.get(key)
 }
-// Matrix of a cube in model space, including its own rotation about its pivot.
-export function cubeMatrix(bone,cube){
- if(!cube.rotation)return [1,0,0,0,0,1,0,0,0,0,1,0]
- return mul(translate(cube.pivot),mul(rotation(cube.rotation),translate(cube.pivot.map(v=>-v))))
-}
-function camera(w,h,yaw,pitch,span,cy,mode='hero'){
+function camera(w,h,{yaw,pitch,span,x:cx,y:cy},mode='hero'){
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
- const right=[cos(yaw),0,sin(yaw)],up=[-sin(yaw)*sin(pitch),cos(pitch),cos(yaw)*sin(pitch)]
- const scale=w/span
- const project=p=>[w/2+dot(p,right)*scale,h/2-(dot(p,up)-cy*cos(pitch))*scale,dot(p,view)]
+ const [right,up]=axes(yaw,pitch),scale=w/span
+ const project=p=>[w/2+(dot(p,right)-cx)*scale,h/2-(dot(p,up)-cy)*scale,dot(p,view)]
  if(mode!=='icon')for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const q=Math.max(0,1-1.55*(((x-w*.48)/w)**2+((y-h*.39)/h)**2)),a=4*(y*w+x)
   if(mode==='night'){buf.set([8+q*22,7+q*19,20+q*35,255],a);continue}
@@ -74,7 +68,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  function place(k,pose,night){
   const {bones,tex}=k,mats=boneMatrices(bones,pose)
   for(const bone of bones)for(const cube of bone.cubes){
-   const m=mul(mats[bone.name],cubeMatrix(bone,cube))
+   const m=mul(mats[bone.name],cubeMatrix(cube))
    if(Math.abs(m[0]*m[5]*m[10])<1e-9&&Math.hypot(m[0],m[4],m[8])<1e-4)continue
    const [W,H,D]=cube.size,[u,v]=cube.uv,inf=cube.inflate||0
    const c=cube.origin.map((o,i)=>o+cube.size[i]/2)
@@ -106,13 +100,13 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
   }
  }
- function thrust(k,clip,t,offset){
+ function thrust(k,clip,t){
   const locators=Object.fromEntries(k.bones.flatMap(b=>Object.entries(b.locators??{}).map(([name,p])=>[name,[b.name,p]])))
   const frames=new Map()
   const sprites=previewThrust(thrustEvents(clip),t,(name,birth)=>{
    const locator=locators[name];if(!locator)return null
    if(!frames.has(birth))frames.set(birth,boneMatrices(k.bones,previewPose(k,clip,birth,{turns:false})))
-   const m=frames.get(birth)[locator[0]],pos=apply(m,locator[1]).map((v,i)=>v+offset[i])
+   const m=frames.get(birth)[locator[0]],pos=apply(m,locator[1])
    return [pos,linear(m,[0,0,1]),linear(m,[1,0,0]),linear(m,[0,1,0])]
   }).map(({xyz,forward,...data})=>{
    const at=project(xyz),tip=project(xyz.map((x,i)=>x+forward[i])),dx=tip[0]-at[0],dy=tip[1]-at[1]
@@ -129,29 +123,28 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    }
   }
  }
- function dust(k,clip,t,offset){
+ function dust(k,clip,t){
   if(!vanilla)return
   const locators=Object.fromEntries(k.bones.flatMap(b=>Object.entries(b.locators??{}).map(([name,p])=>[name,[b.name,p]])))
   const frames=new Map()
   vanilla(driveEvents(k,clip),t,clip==='drift_fx'?clips[clip].length:0,(name,birth)=>{
    const loc=locators[name];if(!loc)return null
    if(!frames.has(birth))frames.set(birth,boneMatrices(k.bones,previewPose(k,clip,birth,{turns:false})))
-   return apply(frames.get(birth)[loc[0]],loc[1]).map((p,i)=>p+offset[i])
-  },project,scale,im,zbuf,offset[1])
+   return apply(frames.get(birth)[loc[0]],loc[1])
+  },project,scale,im,zbuf,0)
  }
  return {im,place,shade,project,scale,thrust,dust}
 }
-export function render(k,n,yaw,pitch,pose,mode='hero',extra=1,offset=[0,0,0],clip='',t=0){
- const c=camera(n,n,yaw,pitch,k.span*extra,k.center,mode)
- if(pitch>0&&pitch<1&&mode!=='icon'){
-  const [x,y]=c.project(offset)
-  c.shade(x,y,n*.41,n*.09,.5,[31,18,58])
+// A view has yaw, pitch, span and the center x, y of its frame.
+export function render(k,n,view,pose,mode='hero',clip='',t=0){
+ const c=camera(n,n,view,mode)
+ if(view.pitch>0&&view.pitch<1&&mode!=='icon'){
+  const [x,y]=c.project([0,0,0])
+  c.shade(x,y,c.scale*k.span*.41,c.scale*k.span*.13,.5,[31,18,58])
  }
- const moved=Object.fromEntries(Object.entries(pose).map(([b,p])=>[b,b==='root'?{...p,position:p.position.map((v,i)=>v+offset[i])}:p]))
- if(!moved.root)moved.root={position:offset,rotation:[0,0,0],scale:[1,1,1]}
- c.place(k,moved,mode==='night')
- if((clip==='nitro'||clip==='boost')&&mode==='hero')c.thrust(k,clip,t,offset)
- if((clip==='start'||clip==='drift_fx')&&mode==='hero')c.dust(k,clip,t,offset)
+ c.place(k,pose,mode==='night')
+ if((clip==='nitro'||clip==='boost')&&mode==='hero')c.thrust(k,clip,t)
+ if((clip==='start'||clip==='drift_fx')&&mode==='hero')c.dust(k,clip,t)
  return c.im
 }
 function enlarge(src,n){
@@ -192,28 +185,32 @@ if(process.argv[1]===import.meta.filename)for(const base of karts){
  if(only&&!only.includes(base.id))continue
  const k=load(base),rest=previewPose(k,'idle',0,{turns:false})
  fs.mkdirSync(k.id+'/previews',{recursive:true})
- const yaw=.5,pitch=.3
  if(!flags.has('--reels-only')&&!flags.has('--gifs-only')){
-  for(const [label,a,e] of views)save(k.out+label,render(k,480,a,e,rest))
-  save(k.out+'3d',render(k,720,yaw,pitch,rest))
-  save(k.out+'night',render(k,720,yaw,pitch,rest,'night'))
+  // Six views share one scale, so they can be compared.
+  const flat=views.map(([label,yaw,pitch])=>[label,{yaw,pitch,...fit(k,yaw,pitch,[rest])}]),span=Math.max(...flat.map(([,v])=>v.span))
+  for(const [label,view] of flat)save(k.out+label,render(k,480,{...view,span},rest))
+  const [yaw,pitch]=front,hero={yaw,pitch,...fit(k,yaw,pitch,[rest],{margin:1.2})}
+  save(k.out+'3d',render(k,720,hero,rest))
+  save(k.out+'night',render(k,720,hero,rest,'night'))
   const art=editorArt(k.tex)
   save(k.out+'texture',enlarge(art,Math.max(1,768/k.tex.width|0)))
-  const icon=render(k,32,.5,.25,rest,'icon',1.02)
+  const icon=render(k,32,{yaw,pitch:.25,...fit(k,yaw,.25,[rest],{margin:1.02})},rest,'icon')
   save(k.dir??k.id+'/'+k.id,icon)
   save(k.out+'icon',enlarge(icon,12))
  }
  if(!flags.has('--stills-only')&&!flags.has('--reels-only'))for(const clip of Object.keys(clips)){
   if(want.length&&!want.includes(clip))continue
-  const extra=['hit','respawn','ramp_jump'].includes(clip)?1.75:['boost','nitro'].includes(clip)?1.58:['item','finish','drift_fx','spin','slip'].includes(clip)?1.3:1.15
-  const offset=['hit','respawn','ramp_jump'].includes(clip)?[0,-8,0]:[0,0,0]
-  gif(k.out+clip,Math.round(clips[clip].length*20),t=>render(k,384,yaw,pitch,previewPose(k,clip,t),'hero',extra,offset,clip,t))
+  gif(k.out+clip,Math.round(clips[clip].length*20),t=>render(k,384,shot(k,clip),previewPose(k,clip,t),'hero',clip,t))
  }
  if(!flags.has('--stills-only')&&!want.length){
   // Pack clips for the shared reel: each key keeps its length and loop flag.
   const reel=Object.fromEntries(Object.entries(clips).map(([c,v])=>[c,{animation_length:v.length,loop:v.loop?true:'hold_on_last_frame'}]))
   const spin=spinning(k),phases=Object.fromEntries(Object.keys(spin).map(p=>[p,0]))
   const full=pose=>Object.fromEntries(k.bones.map(b=>[b.name,pose[b.name]??{position:[0,0,0],rotation:[0,0,0],scale:[1,1,1]}]))
+  // One camera for the whole reel: the face and the flank, with room for a jump above the
+  // kart and for the exhaust behind it.
+  const yaw=.92,pitch=.28,poses=['idle','spin','hit','ramp_jump','nitro','item','finish'].flatMap(c=>Array.from({length:10},(_,i)=>previewPose(k,c,clips[c].length*i/10,{turns:false})))
+  const view={yaw,pitch,...fit(k,yaw,pitch,poses,{margin:1.06,plume:8})}
   renderReel(gifenc,k.out+'all.gif',reel,(clip,t)=>wrap(full(previewPose(k,clip,t,{turns:false}))),(pose,clip,t,index)=>{
    if(index!==undefined){
     for(const [part,{axis}] of Object.entries(spin)){
@@ -222,7 +219,7 @@ if(process.argv[1]===import.meta.filename)for(const base of karts){
      phases[part]=(phases[part]+rate(k,part,clip)/20)%360
     }
    }
-   return render(k,384,yaw,pitch,pose,'hero',1.75,[0,-8,0],clip,t)
+   return render(k,384,view,pose,'hero',clip,t)
   })
  }
 }

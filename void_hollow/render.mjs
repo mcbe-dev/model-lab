@@ -2,7 +2,7 @@ import {wanted} from '../_build/select.mjs'
 import {particleRenderer} from './particle-preview.mjs'
 import {radians} from '../_build/sides.mjs'
 import {speed,spin} from './rotor.mjs'
-import {spinPose,rates} from './machines.mjs'
+import {spinPose,turnAt} from './machines.mjs'
 import {mul,apply,linear,boneMatrices,cubeMatrix} from './rig.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
@@ -252,7 +252,8 @@ if(!process.argv.includes('--still')){
     if(index!==undefined&&p.machine){
      phases??=Object.fromEntries(Object.keys(p.machine.spin).map(k=>[k,0]))
      spinPose(p,reelPose,key,phases)
-     for(const part in phases)phases[part]+=(rates(p,part)[key]??0)/20
+     // A part keeps the angle it has reached and only adds the turn of this frame.
+     for(const part in phases)phases[part]+=key==='hit'?0:turnAt(p,part,key,t+.05)-turnAt(p,part,key,t)
     }
     return render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10])
    })

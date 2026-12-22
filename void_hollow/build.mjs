@@ -220,7 +220,7 @@ for(const item of chosen(items)){
 // Racing karts are rideable machines with their own clips, layers and controllers.
 for(const k of chosen(karts)){
  const {id,title}=k,{files,elements,outliner,animations,width,height,editorPng}=buildKart(k,uuid)
- write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[5,4,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+editorPng.toString('base64')}],animations}))
+ write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[6,6,2],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+editorPng.toString('base64')}],animations}))
  Object.assign(all,files)
  bundle(id,title,files,[k])
  console.log(id,'kart',width,height,elements.length)

@@ -13,7 +13,7 @@ import {items} from './blocks.mjs'
 import {conflicts} from '../_build/depth.mjs'
 import {clearance,lift} from './spacing.mjs'
 import {dyingSafe} from './sensor-check.mjs'
-import {rates} from './machines.mjs'
+import {turnAt} from './machines.mjs'
 import {machinePanelPalette} from './surface.mjs'
 import {groups} from './rig.mjs'
 process.chdir(import.meta.dirname)
@@ -237,7 +237,7 @@ for(const adult of products.filter(p=>p.adult)){
  const young=products.find(p=>p.family===adult.id)
  assert(young.young&&countBody(adult)>=3*countBody(young))
 }
-for(const {id,mob,friend,boss,young,adult} of products){
+for(const {id,mob,friend,boss,young,adult,machine} of products){
  const r=id+'/',a=zip(r+id+'.mcaddon'),project=json(r+id+'.bbmodel')
  pack(a)
  for(const [k,b] of Object.entries(a)){
@@ -248,7 +248,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
  const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
  if(friend){
   const {data}=editorArt(PNG.sync.read(tex))
-  const panel=['geode_auger','duskmoss_mower'].includes(id)
+  const panel=!!machine
   let accents=0
   for(let i=0;i<data.length;i+=4)if(data[i+3]){
    const color=data.readUInt32BE(i)
@@ -331,17 +331,16 @@ for(const {id,mob,friend,boss,young,adult} of products){
       assert.equal(+angles.at(-1).data_points[0].z%90===0,true)
       continue
      }
-     const machine=products.find(q=>q.id===id).machine
      if(machine?.spin[name]&&channel==='rotation'){
-      const {axis}=machine.spin[name],rate=rates({machine},name)[type]
+      const {axis}=machine.spin[name],angle=t=>turnAt({machine},name,type,t)
       assert.deepEqual(data,{'0.00':[0,1,2].map(i=>i===axis?'v.spin_'+name:0)})
       const angles=keys.filter(k=>k.channel==='rotation')
       assert(angles.length>=2)
       for(const k of angles){
        const v=exported('rotation',k.data_points[0])
-       assert(v.every((a,i)=>Math.abs(a-(i===axis?rate*k.time:0))<.001),id+' '+name+' spin')
+       assert(v.every((a,i)=>Math.abs(a-(i===axis?angle(k.time):0))<.001),id+' '+name+' spin')
       }
-      assert.equal(Math.round(rate*edit.length*1000)%90000,0,id+' '+name+' spin ends on a quarter turn')
+      assert.equal(Math.round(angle(edit.length)*1000)%90000,0,id+' '+name+' spin ends on a quarter turn')
       continue
      }
      if(Array.isArray(data)){

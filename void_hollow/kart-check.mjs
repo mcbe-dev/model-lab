@@ -12,7 +12,7 @@ import {karts,clips,actions,spinning,clipPose,driftSteer} from './karts.mjs'
 import {thrustAliases,thrustEvents,driveEvents,vanillaAliases} from './kart-thrust.mjs'
 import {products} from './models.mjs'
 import {review} from './kart-motion.mjs'
-import {boneMatrices} from './kart-render.mjs'
+import {boneMatrices} from './rig.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon')

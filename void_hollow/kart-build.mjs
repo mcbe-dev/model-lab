@@ -141,7 +141,7 @@ export function buildKart(k,uuid){
  }
  const rc='controller.render.modelling.'+id
  const files=thrustAssets()
- files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:width,texture_height:height,visible_bounds_width:5,visible_bounds_height:4,visible_bounds_offset:[0,1,0]},bones}]}
+ files['RP/models/entity/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description:{identifier:geo,texture_width:width,texture_height:height,visible_bounds_width:6,visible_bounds_height:6,visible_bounds_offset:[0,2,0]},bones}]}
  files['RP/textures/entity/'+id+'.png']=png
  files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:pack}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:controllers}

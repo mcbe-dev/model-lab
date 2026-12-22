@@ -8,7 +8,7 @@ export function model(creature) {
   ...vehicle,
   story: 'The first kart the foundry built for the yard races. A furnace sits behind the seat and a hot grille glows in the nose, and the whole thing weighs less than one of the titan\'s ingots.',
   health: 40, collision: {width: 1.4, height: 1},
-  kart: {kind: 'car', seat: [0, -.15, .1], nitro: [5, 2]}
+  kart: {kind: 'car', seat: [0, -.15, .1], nitro: [5, 1]}
  })
  bone('heart', 0, 5, 0, null)
  box('iron', 0, 2.5, 0, 14, 1, 26)

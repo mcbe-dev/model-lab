@@ -8,6 +8,17 @@ export function ring(box, paint, x, y, z, radius, w, h, d) {
   box(paint, x + radius * Math.sin(a), y + radius * Math.cos(a), z, w, h, d, {roll: -i * 45})
  }
 }
+// Octagonal band of outer width `size` around one axis. Each bar is as long as the octagon's
+// side, so neighbours meet at their outer corners and the band stays closed.
+export function band(box, paint, x, y, z, size, thick, depth, axis = 'z') {
+ const radius = (size - thick) / 2, length = Math.round(size * Math.tan(Math.PI / 8))
+ for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4, s = radius * Math.sin(a), c = radius * Math.cos(a)
+  if (axis === 'z') box(paint, x + s, y + c, z, length, thick, depth, {roll: -i * 45})
+  if (axis === 'y') box(paint, x - s, y, z - c, length, depth, thick, {yaw: i * 45})
+  if (axis === 'x') box(paint, x, y + c, z + s, depth, thick, length, {pitch: i * 45})
+ }
+}
 export function chimney(bone, box, x, y, z, parent = 'heart') {
  box('copper', x, y, z, 4, 4, 4)
  box('iron', x, y + 3, z, 3, 2, 3)

@@ -6,7 +6,7 @@ A racing cycle with a boiler for a tank and a piston that hammers under the seat
 
 [Standalone add-on](piston_cycle.mcaddon) · [Blockbench project](piston_cycle.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:piston_cycle ~ ~ ~`. This vehicle rig has 33 bones and 61 cubes. The entity has 30 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:piston_cycle ~ ~ ~`. This vehicle rig has 34 bones and 70 cubes. The entity has 30 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -34,7 +34,7 @@ Use the cycle to take its seat, then steer with the movement keys. It is a machi
 | Group | Clips | How they connect |
 | --- | --- | --- |
 | Base states | `idle`, `drive`, `reverse` | The main controller crossfades them over 0.25 s. Wheel spin lives in its own layer, so it never stops or winds back when the state changes. |
-| Layers | `wheels`, `steer_left`, `steer_right`, `drift_left`, `drift_right`, `drift_charge`, `accelerate`, `brake` | `wheels` follows the signed ground speed and wraps after every full turn. Steering and the drift charge fade in and out with smoothed weights. Drift blends over 0.3 s from its own controller. |
+| Layers | `wheels`, `engine`, `steer_left`, `steer_right`, `drift_left`, `drift_right`, `drift_charge`, `accelerate`, `brake` | `wheels` follows the signed ground speed and wraps after every full turn. Steering and the drift charge fade in and out with smoothed weights. Drift blends over 0.3 s from its own controller. |
 | Air | `airborne`, `land` | The springs extend in the air. `land` starts from that pose, compresses and settles back to `idle`. |
 | Actions | `start`, `boost`, `nitro`, `item`, `showoff`, `spin`, `slip`, `bump`, `launch`, `respawn`, `finish` | Every action starts and ends in the base pose. Nitro begins with the same deploy as boost and adds its second stage. Spin and finish end on whole turns. Steering and drift stay on during start, boost, nitro and item. |
 | Reactions | `hit`, `death` | Hit recoils and settles by 0.4 s. Death drops the engine on its springs and holds while the glow cools. |
@@ -49,13 +49,13 @@ The layer previews show each layer over `drive` as its weight rises and falls. T
 
 <!-- clips:start -->
 
-## Animation gallery · 26 clips
+## Animation gallery · 27 clips
 
-### All animations · 56.25 s
+### All animations · 58.4 s
 
 ![piston_cycle full animation reel](previews/piston_cycle-all.gif)
 
-idle → drive ×3 → reverse ×3 → wheels ×3 → steer left → steer right → drift left → drift right → drift charge → accelerate → brake → airborne → land → start → boost → nitro → item → showoff → spin → slip → bump → launch → respawn → finish → hit → death
+idle → drive ×3 → reverse ×3 → wheels ×3 → engine → steer left → steer right → drift left → drift right → drift charge → accelerate → brake → airborne → land → start → boost → nitro → item → showoff → spin → slip → bump → launch → respawn → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -71,49 +71,53 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![piston_cycle reverse](previews/piston_cycle-reverse.gif) | ![piston_cycle wheels](previews/piston_cycle-wheels.gif) |
 
-| [Steer left](previews/piston_cycle-steer_left.gif) · 2 s · loop | [Steer right](previews/piston_cycle-steer_right.gif) · 2 s · loop |
+| [Engine](previews/piston_cycle-engine.gif) · 2 s · loop | [Steer left](previews/piston_cycle-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
-| ![piston_cycle steer_left](previews/piston_cycle-steer_left.gif) | ![piston_cycle steer_right](previews/piston_cycle-steer_right.gif) |
+| ![piston_cycle engine](previews/piston_cycle-engine.gif) | ![piston_cycle steer_left](previews/piston_cycle-steer_left.gif) |
 
-| [Drift left](previews/piston_cycle-drift_left.gif) · 3 s · loop | [Drift right](previews/piston_cycle-drift_right.gif) · 3 s · loop |
+| [Steer right](previews/piston_cycle-steer_right.gif) · 2 s · loop | [Drift left](previews/piston_cycle-drift_left.gif) · 3 s · loop |
 |:---:|:---:|
-| ![piston_cycle drift_left](previews/piston_cycle-drift_left.gif) | ![piston_cycle drift_right](previews/piston_cycle-drift_right.gif) |
+| ![piston_cycle steer_right](previews/piston_cycle-steer_right.gif) | ![piston_cycle drift_left](previews/piston_cycle-drift_left.gif) |
 
-| [Drift charge](previews/piston_cycle-drift_charge.gif) · 3 s · hold | [Accelerate](previews/piston_cycle-accelerate.gif) · 2 s · loop |
+| [Drift right](previews/piston_cycle-drift_right.gif) · 3 s · loop | [Drift charge](previews/piston_cycle-drift_charge.gif) · 3 s · hold |
 |:---:|:---:|
-| ![piston_cycle drift_charge](previews/piston_cycle-drift_charge.gif) | ![piston_cycle accelerate](previews/piston_cycle-accelerate.gif) |
+| ![piston_cycle drift_right](previews/piston_cycle-drift_right.gif) | ![piston_cycle drift_charge](previews/piston_cycle-drift_charge.gif) |
 
-| [Brake](previews/piston_cycle-brake.gif) · 2 s · loop | [Airborne](previews/piston_cycle-airborne.gif) · 1 s · hold |
+| [Accelerate](previews/piston_cycle-accelerate.gif) · 2 s · loop | [Brake](previews/piston_cycle-brake.gif) · 2 s · loop |
 |:---:|:---:|
-| ![piston_cycle brake](previews/piston_cycle-brake.gif) | ![piston_cycle airborne](previews/piston_cycle-airborne.gif) |
+| ![piston_cycle accelerate](previews/piston_cycle-accelerate.gif) | ![piston_cycle brake](previews/piston_cycle-brake.gif) |
 
-| [Land](previews/piston_cycle-land.gif) · 0.6 s · hold | [Start](previews/piston_cycle-start.gif) · 3 s · hold |
+| [Airborne](previews/piston_cycle-airborne.gif) · 1 s · hold | [Land](previews/piston_cycle-land.gif) · 0.6 s · hold |
 |:---:|:---:|
-| ![piston_cycle land](previews/piston_cycle-land.gif) | ![piston_cycle start](previews/piston_cycle-start.gif) |
+| ![piston_cycle airborne](previews/piston_cycle-airborne.gif) | ![piston_cycle land](previews/piston_cycle-land.gif) |
 
-| [Boost](previews/piston_cycle-boost.gif) · 1.6 s · hold | [Nitro](previews/piston_cycle-nitro.gif) · 3 s · hold |
+| [Start](previews/piston_cycle-start.gif) · 3 s · hold | [Boost](previews/piston_cycle-boost.gif) · 1.6 s · hold |
 |:---:|:---:|
-| ![piston_cycle boost](previews/piston_cycle-boost.gif) | ![piston_cycle nitro](previews/piston_cycle-nitro.gif) |
+| ![piston_cycle start](previews/piston_cycle-start.gif) | ![piston_cycle boost](previews/piston_cycle-boost.gif) |
 
-| [Item](previews/piston_cycle-item.gif) · 0.8 s · hold | [Showoff](previews/piston_cycle-showoff.gif) · 2.4 s · hold |
+| [Nitro](previews/piston_cycle-nitro.gif) · 3 s · hold | [Item](previews/piston_cycle-item.gif) · 0.8 s · hold |
 |:---:|:---:|
-| ![piston_cycle item](previews/piston_cycle-item.gif) | ![piston_cycle showoff](previews/piston_cycle-showoff.gif) |
+| ![piston_cycle nitro](previews/piston_cycle-nitro.gif) | ![piston_cycle item](previews/piston_cycle-item.gif) |
 
-| [Spin](previews/piston_cycle-spin.gif) · 1.4 s · hold | [Slip](previews/piston_cycle-slip.gif) · 1.2 s · hold |
+| [Showoff](previews/piston_cycle-showoff.gif) · 2.4 s · hold | [Spin](previews/piston_cycle-spin.gif) · 1.4 s · hold |
 |:---:|:---:|
-| ![piston_cycle spin](previews/piston_cycle-spin.gif) | ![piston_cycle slip](previews/piston_cycle-slip.gif) |
+| ![piston_cycle showoff](previews/piston_cycle-showoff.gif) | ![piston_cycle spin](previews/piston_cycle-spin.gif) |
 
-| [Bump](previews/piston_cycle-bump.gif) · 0.8 s · hold | [Launch](previews/piston_cycle-launch.gif) · 1.8 s · hold |
+| [Slip](previews/piston_cycle-slip.gif) · 1.2 s · hold | [Bump](previews/piston_cycle-bump.gif) · 0.8 s · hold |
 |:---:|:---:|
-| ![piston_cycle bump](previews/piston_cycle-bump.gif) | ![piston_cycle launch](previews/piston_cycle-launch.gif) |
+| ![piston_cycle slip](previews/piston_cycle-slip.gif) | ![piston_cycle bump](previews/piston_cycle-bump.gif) |
 
-| [Respawn](previews/piston_cycle-respawn.gif) · 1.6 s · hold | [Finish](previews/piston_cycle-finish.gif) · 2.4 s · hold |
+| [Launch](previews/piston_cycle-launch.gif) · 1.8 s · hold | [Respawn](previews/piston_cycle-respawn.gif) · 1.6 s · hold |
 |:---:|:---:|
-| ![piston_cycle respawn](previews/piston_cycle-respawn.gif) | ![piston_cycle finish](previews/piston_cycle-finish.gif) |
+| ![piston_cycle launch](previews/piston_cycle-launch.gif) | ![piston_cycle respawn](previews/piston_cycle-respawn.gif) |
 
-| [Hit](previews/piston_cycle-hit.gif) · 0.4 s · hold | [Death](previews/piston_cycle-death.gif) · 2.2 s · hold |
+| [Finish](previews/piston_cycle-finish.gif) · 2.4 s · hold | [Hit](previews/piston_cycle-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
-| ![piston_cycle hit](previews/piston_cycle-hit.gif) | ![piston_cycle death](previews/piston_cycle-death.gif) |
+| ![piston_cycle finish](previews/piston_cycle-finish.gif) | ![piston_cycle hit](previews/piston_cycle-hit.gif) |
+
+[Death](previews/piston_cycle-death.gif) · 2.2 s · hold
+
+![piston_cycle death](previews/piston_cycle-death.gif)
 
 <!-- clips:end -->
 

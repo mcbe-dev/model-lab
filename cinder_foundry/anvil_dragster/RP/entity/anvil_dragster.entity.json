@@ -23,6 +23,7 @@
         "drive": "animation.modelling.anvil_dragster.drive",
         "reverse": "animation.modelling.anvil_dragster.reverse",
         "wheels": "animation.modelling.anvil_dragster.wheels",
+        "engine": "animation.modelling.anvil_dragster.engine",
         "steer_left": "animation.modelling.anvil_dragster.steer_left",
         "steer_right": "animation.modelling.anvil_dragster.steer_right",
         "drift_left": "animation.modelling.anvil_dragster.drift_left",
@@ -50,13 +51,14 @@
       },
       "scripts": {
         "initialize": [
-          "v.cinder_fade = 0.0; v.rate = 0.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0; v.drift_lock = 0.0;"
+          "v.cinder_fade = 0.0; v.rate = 0.0; v.rev = 1.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0; v.drift_lock = 0.0;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.cinder_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;",
           "v.dir = q.ground_speed > 0.05 ? q.movement_direction(0) * -math.sin(q.body_y_rotation) + q.movement_direction(2) * math.cos(q.body_y_rotation) : 0.0;",
           "v.rate = math.lerp(v.rate, (v.dir < -0.3 ? -1.0 : 1.0) * q.ground_speed / 2.749, math.min(1.0, q.delta_time * 6));",
+          "v.rev = math.lerp(v.rev, (!q.is_alive || q.property('modelling:dying')) ? 0.0 : (q.property('modelling:action') == 1 ? 2.5 : (q.property('modelling:action') == 2 ? 3.0 : (q.property('modelling:action') == 3 ? 4.0 : 1.0 + math.min(1.0, 4.0 * q.ground_speed)))), math.min(1.0, q.delta_time * 3));",
           "v.air = q.is_on_ground ? 0.0 : v.air + q.delta_time;",
           "v.steady = math.lerp(v.steady, (!(!q.is_alive || q.property('modelling:dying')) && v.air < 0.25 && (q.property('modelling:action') == 0 || q.property('modelling:action') == 1 || q.property('modelling:action') == 2 || q.property('modelling:action') == 3 || q.property('modelling:action') == 4)) ? 1.0 : 0.0, math.min(1.0, q.delta_time * 6));",
           "v.drift_lock = math.lerp(v.drift_lock, (q.property('modelling:drift') != 0 && v.steady > 0.5) ? 1.0 : 0.0, math.min(1.0, q.delta_time * 9));",
@@ -68,6 +70,7 @@
           "state",
           "drift_layer",
           "wheels",
+          "engine",
           {
             "steer_left": "v.left * v.steady * (1 - v.drift_lock)"
           },

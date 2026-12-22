@@ -79,12 +79,13 @@ const particles = (p, key, time, sample) => [
  ...exhaustSprites(p.bones, p.clips[key], time, sample, p.id),
  ...stockSprites(p.bones, p.clips[key], time, sample)
 ]
-function motionFrame(p) {
+function motionFrame(p, keys = Object.keys(p.clips)) {
  const sampleClip = sampler(p)
- const points = Object.entries(p.clips).flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
+ const clips = keys.map(key => [key, p.clips[key]])
+ const points = clips.flatMap(([key, clip]) => Array.from({length: 9}, (_, i) =>
   vertices(p.bones, sampleClip(key, clip.animation_length * i / 8)))).flat()
  const yaw = p.motionYaw ?? p.yaw
- for (const [key, clip] of Object.entries(p.clips)) if (clip.particle_effects) {
+ for (const [key, clip] of clips) if (clip.particle_effects) {
   for (let t = 0; t < clip.animation_length; t += .1) {
    for (const {xyz, radius, stretch} of particles(p, key, t, at => sampleClip(key, at))) {
     const edge = radius * stretch
@@ -93,6 +94,16 @@ function motionFrame(p) {
   }
  }
  return {yaw, pitch: p.pitch, ...fit(points, yaw, p.pitch, 1, 1.06)}
+}
+// A kart in flight or behind a long plume needs a wide shot. Its other clips stay close.
+const wide = [['launch', 'respawn'], ['boost', 'nitro']]
+function motionFrames(p) {
+ const groups = motions[p.id]?.kart ? wide : []
+ const close = Object.keys(p.clips).filter(key => !groups.flat().includes(key))
+ return Object.fromEntries([close, ...groups].flatMap(keys => {
+  const frame = motionFrame(p, keys)
+  return keys.map(key => [key, frame])
+ }))
 }
 function gif(file, count, draw) {
  if (!wanted(file)) return
@@ -107,11 +118,11 @@ function gif(file, count, draw) {
 }
 function animations(p) {
  const sampleClip = sampler(p)
- const frame = motionFrame(p)
+ const frames = motionFrames(p)
  const draw = (pose, key, time) => {
   const step = key === 'death' ? dimStep(time) : 0
   const sprites = particles(p, key, time, at => sampleClip(key, at))
-  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frame, pose, {glow: false, sprites})
+  return shot(step ? {...p, texture: p.dims[step - 1]} : p, 352, frames[key], pose, {glow: false, sprites})
  }
  renderReel(gifenc, p.out + 'all.gif', p.clips, sampleClip, draw)
  if (!flags.has('--reels-only')) for (const [key, clip] of Object.entries(p.clips)) {

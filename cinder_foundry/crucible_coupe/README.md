@@ -6,7 +6,7 @@ A heavy kart built around a cracked crucible. The pot still holds a puddle of me
 
 [Standalone add-on](crucible_coupe.mcaddon) · [Blockbench project](crucible_coupe.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:crucible_coupe ~ ~ ~`. This vehicle rig has 36 bones and 88 cubes. The entity has 46 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:crucible_coupe ~ ~ ~`. This vehicle rig has 39 bones and 95 cubes. The entity has 46 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -34,7 +34,7 @@ Use the kart to take its seat, then steer with the movement keys. It is a machin
 | Group | Clips | How they connect |
 | --- | --- | --- |
 | Base states | `idle`, `drive`, `reverse` | The main controller crossfades them over 0.25 s. Wheel spin lives in its own layer, so it never stops or winds back when the state changes. |
-| Layers | `wheels`, `steer_left`, `steer_right`, `drift_left`, `drift_right`, `drift_charge`, `accelerate`, `brake` | `wheels` follows the signed ground speed and wraps after every full turn. Steering and the drift charge fade in and out with smoothed weights. Drift blends over 0.3 s from its own controller. |
+| Layers | `wheels`, `engine`, `steer_left`, `steer_right`, `drift_left`, `drift_right`, `drift_charge`, `accelerate`, `brake` | `wheels` follows the signed ground speed and wraps after every full turn. Steering and the drift charge fade in and out with smoothed weights. Drift blends over 0.3 s from its own controller. |
 | Air | `airborne`, `land` | The springs extend in the air. `land` starts from that pose, compresses and settles back to `idle`. |
 | Actions | `start`, `boost`, `nitro`, `item`, `showoff`, `spin`, `slip`, `bump`, `launch`, `respawn`, `finish` | Every action starts and ends in the base pose. Nitro begins with the same deploy as boost and adds its second stage. Spin and finish end on whole turns. Steering and drift stay on during start, boost, nitro and item. |
 | Reactions | `hit`, `death` | Hit recoils and settles by 0.4 s. Death drops the engine on its springs and holds while the glow cools. |
@@ -49,13 +49,13 @@ The layer previews show each layer over `drive` as its weight rises and falls. T
 
 <!-- clips:start -->
 
-## Animation gallery · 26 clips
+## Animation gallery · 27 clips
 
-### All animations · 56.25 s
+### All animations · 58.4 s
 
 ![crucible_coupe full animation reel](previews/crucible_coupe-all.gif)
 
-idle → drive ×3 → reverse ×3 → wheels ×3 → steer left → steer right → drift left → drift right → drift charge → accelerate → brake → airborne → land → start → boost → nitro → item → showoff → spin → slip → bump → launch → respawn → finish → hit → death
+idle → drive ×3 → reverse ×3 → wheels ×3 → engine → steer left → steer right → drift left → drift right → drift charge → accelerate → brake → airborne → land → start → boost → nitro → item → showoff → spin → slip → bump → launch → respawn → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -71,49 +71,53 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![crucible_coupe reverse](previews/crucible_coupe-reverse.gif) | ![crucible_coupe wheels](previews/crucible_coupe-wheels.gif) |
 
-| [Steer left](previews/crucible_coupe-steer_left.gif) · 2 s · loop | [Steer right](previews/crucible_coupe-steer_right.gif) · 2 s · loop |
+| [Engine](previews/crucible_coupe-engine.gif) · 2 s · loop | [Steer left](previews/crucible_coupe-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
-| ![crucible_coupe steer_left](previews/crucible_coupe-steer_left.gif) | ![crucible_coupe steer_right](previews/crucible_coupe-steer_right.gif) |
+| ![crucible_coupe engine](previews/crucible_coupe-engine.gif) | ![crucible_coupe steer_left](previews/crucible_coupe-steer_left.gif) |
 
-| [Drift left](previews/crucible_coupe-drift_left.gif) · 3 s · loop | [Drift right](previews/crucible_coupe-drift_right.gif) · 3 s · loop |
+| [Steer right](previews/crucible_coupe-steer_right.gif) · 2 s · loop | [Drift left](previews/crucible_coupe-drift_left.gif) · 3 s · loop |
 |:---:|:---:|
-| ![crucible_coupe drift_left](previews/crucible_coupe-drift_left.gif) | ![crucible_coupe drift_right](previews/crucible_coupe-drift_right.gif) |
+| ![crucible_coupe steer_right](previews/crucible_coupe-steer_right.gif) | ![crucible_coupe drift_left](previews/crucible_coupe-drift_left.gif) |
 
-| [Drift charge](previews/crucible_coupe-drift_charge.gif) · 3 s · hold | [Accelerate](previews/crucible_coupe-accelerate.gif) · 2 s · loop |
+| [Drift right](previews/crucible_coupe-drift_right.gif) · 3 s · loop | [Drift charge](previews/crucible_coupe-drift_charge.gif) · 3 s · hold |
 |:---:|:---:|
-| ![crucible_coupe drift_charge](previews/crucible_coupe-drift_charge.gif) | ![crucible_coupe accelerate](previews/crucible_coupe-accelerate.gif) |
+| ![crucible_coupe drift_right](previews/crucible_coupe-drift_right.gif) | ![crucible_coupe drift_charge](previews/crucible_coupe-drift_charge.gif) |
 
-| [Brake](previews/crucible_coupe-brake.gif) · 2 s · loop | [Airborne](previews/crucible_coupe-airborne.gif) · 1 s · hold |
+| [Accelerate](previews/crucible_coupe-accelerate.gif) · 2 s · loop | [Brake](previews/crucible_coupe-brake.gif) · 2 s · loop |
 |:---:|:---:|
-| ![crucible_coupe brake](previews/crucible_coupe-brake.gif) | ![crucible_coupe airborne](previews/crucible_coupe-airborne.gif) |
+| ![crucible_coupe accelerate](previews/crucible_coupe-accelerate.gif) | ![crucible_coupe brake](previews/crucible_coupe-brake.gif) |
 
-| [Land](previews/crucible_coupe-land.gif) · 0.6 s · hold | [Start](previews/crucible_coupe-start.gif) · 3 s · hold |
+| [Airborne](previews/crucible_coupe-airborne.gif) · 1 s · hold | [Land](previews/crucible_coupe-land.gif) · 0.6 s · hold |
 |:---:|:---:|
-| ![crucible_coupe land](previews/crucible_coupe-land.gif) | ![crucible_coupe start](previews/crucible_coupe-start.gif) |
+| ![crucible_coupe airborne](previews/crucible_coupe-airborne.gif) | ![crucible_coupe land](previews/crucible_coupe-land.gif) |
 
-| [Boost](previews/crucible_coupe-boost.gif) · 1.6 s · hold | [Nitro](previews/crucible_coupe-nitro.gif) · 3 s · hold |
+| [Start](previews/crucible_coupe-start.gif) · 3 s · hold | [Boost](previews/crucible_coupe-boost.gif) · 1.6 s · hold |
 |:---:|:---:|
-| ![crucible_coupe boost](previews/crucible_coupe-boost.gif) | ![crucible_coupe nitro](previews/crucible_coupe-nitro.gif) |
+| ![crucible_coupe start](previews/crucible_coupe-start.gif) | ![crucible_coupe boost](previews/crucible_coupe-boost.gif) |
 
-| [Item](previews/crucible_coupe-item.gif) · 0.8 s · hold | [Showoff](previews/crucible_coupe-showoff.gif) · 2.4 s · hold |
+| [Nitro](previews/crucible_coupe-nitro.gif) · 3 s · hold | [Item](previews/crucible_coupe-item.gif) · 0.8 s · hold |
 |:---:|:---:|
-| ![crucible_coupe item](previews/crucible_coupe-item.gif) | ![crucible_coupe showoff](previews/crucible_coupe-showoff.gif) |
+| ![crucible_coupe nitro](previews/crucible_coupe-nitro.gif) | ![crucible_coupe item](previews/crucible_coupe-item.gif) |
 
-| [Spin](previews/crucible_coupe-spin.gif) · 1.4 s · hold | [Slip](previews/crucible_coupe-slip.gif) · 1.2 s · hold |
+| [Showoff](previews/crucible_coupe-showoff.gif) · 2.4 s · hold | [Spin](previews/crucible_coupe-spin.gif) · 1.4 s · hold |
 |:---:|:---:|
-| ![crucible_coupe spin](previews/crucible_coupe-spin.gif) | ![crucible_coupe slip](previews/crucible_coupe-slip.gif) |
+| ![crucible_coupe showoff](previews/crucible_coupe-showoff.gif) | ![crucible_coupe spin](previews/crucible_coupe-spin.gif) |
 
-| [Bump](previews/crucible_coupe-bump.gif) · 0.8 s · hold | [Launch](previews/crucible_coupe-launch.gif) · 1.8 s · hold |
+| [Slip](previews/crucible_coupe-slip.gif) · 1.2 s · hold | [Bump](previews/crucible_coupe-bump.gif) · 0.8 s · hold |
 |:---:|:---:|
-| ![crucible_coupe bump](previews/crucible_coupe-bump.gif) | ![crucible_coupe launch](previews/crucible_coupe-launch.gif) |
+| ![crucible_coupe slip](previews/crucible_coupe-slip.gif) | ![crucible_coupe bump](previews/crucible_coupe-bump.gif) |
 
-| [Respawn](previews/crucible_coupe-respawn.gif) · 1.6 s · hold | [Finish](previews/crucible_coupe-finish.gif) · 2.4 s · hold |
+| [Launch](previews/crucible_coupe-launch.gif) · 1.8 s · hold | [Respawn](previews/crucible_coupe-respawn.gif) · 1.6 s · hold |
 |:---:|:---:|
-| ![crucible_coupe respawn](previews/crucible_coupe-respawn.gif) | ![crucible_coupe finish](previews/crucible_coupe-finish.gif) |
+| ![crucible_coupe launch](previews/crucible_coupe-launch.gif) | ![crucible_coupe respawn](previews/crucible_coupe-respawn.gif) |
 
-| [Hit](previews/crucible_coupe-hit.gif) · 0.4 s · hold | [Death](previews/crucible_coupe-death.gif) · 2.2 s · hold |
+| [Finish](previews/crucible_coupe-finish.gif) · 2.4 s · hold | [Hit](previews/crucible_coupe-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
-| ![crucible_coupe hit](previews/crucible_coupe-hit.gif) | ![crucible_coupe death](previews/crucible_coupe-death.gif) |
+| ![crucible_coupe finish](previews/crucible_coupe-finish.gif) | ![crucible_coupe hit](previews/crucible_coupe-hit.gif) |
+
+[Death](previews/crucible_coupe-death.gif) · 2.2 s · hold
+
+![crucible_coupe death](previews/crucible_coupe-death.gif)
 
 <!-- clips:end -->
 

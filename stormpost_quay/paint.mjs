@@ -1,6 +1,8 @@
 import {PNG} from 'pngjs'
 import {bolt} from './motifs.mjs'
 import {ramps, cluster, clamp, edge, rivet, surface} from './tones.mjs'
+import {rotate} from './rig.mjs'
+import {radians} from '../_build/sides.mjs'
 
 const post = {red: ramps.red[4], blue: '2f62a8'}
 
@@ -188,12 +190,25 @@ function pack(islands, width) {
  return Math.max(...sky)
 }
 
+// The rest position of a texel in model units.
+function spot({origin: [a, b, c], size: [w, h, d], rotation, pivot}, side, x, y) {
+ const u = x + .5, v = y + .5
+ const point = [
+  [a, b + h - v, c + d - u], [a + u, b + h - v, c], [a + w, b + h - v, c + u],
+  [a + w - u, b + h - v, c + d], [a + u, b + h, c + d - v], [a + u, b, c + v]
+ ][side]
+ return rotation ? rotate(point.map((n, i) => n - pivot[i]), radians(rotation)).map((n, i) => n + pivot[i]) : point
+}
+
+// Boxes of one paint and size share their texels. A coat marked `world: true` paints every box on its own and reads
+// the rest position of each texel as `face.at`, so its markings run on from one box to the next.
 export function paint({bones, coats, marks}) {
  const styles = {...special, ...coats}, layers = {...overlays, ...marks}
  const islands = new Map()
  for (const cube of bones.flatMap(bone => bone.cubes)) {
-  const key = cube.paint + cube.size
-  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: []})
+  const alone = styles[cube.paint.split(/[+:]/)[0]]?.world
+  const key = cube.paint + cube.size + (alone ? [cube.origin, cube.rotation] : '')
+  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: [], cube: alone && cube})
   cube.uv = islands.get(key).uv
  }
  const sorted = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
@@ -204,11 +219,12 @@ export function paint({bones, coats, marks}) {
   height = widest > width ? Infinity : pack(sorted, width)
  }
  const image = new PNG({width, height: Math.ceil(height / 16) * 16})
- for (const {paint, size: [w, h, d], uv: [u, v]} of sorted) {
+ for (const {paint, cube, size, uv: [u, v]} of sorted) {
+  const [w, h, d] = size
   const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const hex = color(paint, {side, x, y, W, H}, styles, layers)
+    const hex = color(paint, {side, x, y, W, H, size, at: cube && spot(cube, side, x, y)}, styles, layers)
     // Only a flat box, one with no width, may leave texels clear.
     if (!hex && w) throw Error('No color for ' + [paint, side, x, y, W, H])
     if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))

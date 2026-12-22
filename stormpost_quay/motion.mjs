@@ -3,6 +3,8 @@ import {products} from './models.mjs'
 import {vertices, bounds, still} from './rig.mjs'
 import {separateFaces} from '../_build/depth.mjs'
 import {kartIds, kartClips, kartTriggers} from './karts.mjs'
+import {range} from './curves.mjs'
+import {trail} from './trail.mjs'
 
 // Bones as exported, with the face separation inflation that lowers boxes slightly.
 const exported = {}
@@ -55,14 +57,18 @@ export function animate(id) {
  const motion = motions[id]
  return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', step = motion.step ?? (length <= 1 ? .05 : .1)}) => {
   const count = Math.round(length / step)
-  const bones = {}
-  for (let i = 0; i <= count; i++) {
+  const frames = range(count + 1).map(i => {
    const p = poser(id)
    motion[key](p, i / count)
-   for (const [bone, channels] of Object.entries(p.pose)) for (const [channel, value] of Object.entries(channels)) {
+   return p.pose
+  })
+  if (motion.trail) trail(solid(id), frames, motion.trail, {key, step, loop: loop === true})
+  const bones = {}
+  frames.forEach((pose, i) => {
+   for (const [bone, channels] of Object.entries(pose)) for (const [channel, value] of Object.entries(channels)) {
     ((bones[bone] ??= {})[channel] ??= {})[(i * step).toFixed(2)] = tidy(value)
    }
-  }
+  })
   for (const [bone, channels] of Object.entries(bones)) {
    for (const [channel, track] of Object.entries(channels)) {
     const rest = channel === 'scale' ? 1 : 0

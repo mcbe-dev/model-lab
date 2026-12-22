@@ -35,6 +35,8 @@ Use this guide for new members of the porcelain garden. The [gallery](README.md)
 
 Paint feathers and wings with the `plume` style. It runs the petal ramp from a dark root to a pale rim around one glowing eye, and works on both upright and flat zero-thickness planes.
 
+Dress creatures in the machine materials without turning them into machines. `collar` and `inlay` are enamel in gilt frames, for collars, anklets and saddle panels. `drip` pours cobalt over marble and ends in uneven runs. Give animal surfaces a texture that follows the body: `scale`, `covert` for body feathers, `quill` for flight feathers, `plates` for bellies and `curl` for manes. They read a tone after a colon, such as `scale:cobalt` or `quill:marble:cobalt:35`, and overlap towards the tail. Cut `tuft` fur and `pinion` feathers from zero-width boxes. Keep gilt to jewellery: a creature shows it in small trims, never over a whole body.
+
 Draw the lotus emblem from [motifs.mjs](motifs.mjs). It holds separate drawings for small and large panels, and for odd and even widths, so the center petal always lands on whole pixels. Use `crest` for a framed emblem, `stamp` for cobalt on bare marble and `cuff` for a repeated band. Reserve the glow ramp for eyes, lamps and pearls. Use leaf green on the lily pads alone and warm flame color inside the lantern alone.
 
 ## Emission
@@ -48,7 +50,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | State | Direction |
 | --- | --- |
 | Idle | Breathe over 2 to 4 seconds. Delay tassels, ribbons and tail segments behind the body. Match the first and last keys. |
-| Travel | Pair diagonal feet on four-legged rigs. Keep the crane's feet level through the step. Bank the swimmers and fliers. |
+| Travel | Pair diagonal feet on four-legged rigs. Plant jointed legs with `pace`, so a foot on the ground never slides. Bank the swimmers and fliers. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `bite`, `sweep`, `banish` and `pounce` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
@@ -58,13 +60,15 @@ Karts move as machines, never as animals: no rearing, no nose lifts beyond a few
 
 Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Turn limbs away from the body and keep the amplitude low near the root of a tail.
 
+Jointed legs run on the solver in [limbs.mjs](limbs.mjs). Give a leg a hip, a shin and a foot bone, bend it a little at rest, and keep the boxes at the knee and ankle slim so they can fold. `plant` puts the foot where it is told whatever the body does, `pace` steps a whole set of legs, and `hang` keeps tassels upright. They read the pose written so far, so call them last. A walk with a `stride`, the blocks covered in one cycle, plays by distance instead of time, so planted feet stay put at any speed. Time a pose with `stops`, `accent` and `wobble` from [curves.mjs](curves.mjs): wind up, act, overshoot and settle, with loose parts a beat behind the body.
+
 Machines pop drips, steam and mist with `puffs`, which scales small bones in and out, and call `land` to keep a foot, a wheel or the whole body on the floor after the pose is written. A hidden puff collapses to its pivot, so place each pivot inside or just under the body.
 
 [motion.mjs](motion.mjs) writes sampled keys from the curves in [curves.mjs](curves.mjs). Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
 
 ## Build and review
 
-1. Add a creature as its own module in [creatures/](creatures/), holding its geometry and its clips, and list it in [index.mjs](creatures/index.mjs). The original ten and the machines stay in [models.mjs](models.mjs) and [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature as its own module in [creatures/](creatures/), holding its geometry and its clips, and list it in [index.mjs](creatures/index.mjs). The machines stay in [models.mjs](models.mjs) and [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the emblem at icon size. Step through each clip and look for parts that cross at the widest pose.

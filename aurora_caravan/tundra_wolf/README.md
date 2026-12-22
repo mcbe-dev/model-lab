@@ -6,13 +6,13 @@ A grey wolf walks a little apart from the caravan and keeps the night watch. It 
 
 Download the [standalone add-on](tundra_wolf.mcaddon), open the [Blockbench project](tundra_wolf.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:tundra_wolf ~ ~ ~`. This creature rig has 14 bones and 27 cubes. The entity has 30 health. It plays `howl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tundra_wolf ~ ~ ~`. This creature rig has 29 bones and 44 cubes. The entity has 30 health. It plays `howl` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.2 s
+### All animations · 14.15 s
 
 ![tundra_wolf full animation reel](previews/tundra_wolf-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tundra_wolf-idle.gif) · 3.6 s · loop | [Walk](previews/tundra_wolf-walk.gif) · 0.9 s · loop |
+| [Idle](previews/tundra_wolf-idle.gif) · 3.6 s · loop | [Walk](previews/tundra_wolf-walk.gif) · 0.95 s · loop |
 |:---:|:---:|
 | ![tundra_wolf idle](previews/tundra_wolf-idle.gif) | ![tundra_wolf walk](previews/tundra_wolf-walk.gif) |
 
-| [Howl](previews/tundra_wolf-howl.gif) · 3.4 s · hold | [Hit](previews/tundra_wolf-hit.gif) · 0.4 s · hold |
+| [Howl](previews/tundra_wolf-howl.gif) · 4.2 s · hold | [Hit](previews/tundra_wolf-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![tundra_wolf howl](previews/tundra_wolf-howl.gif) | ![tundra_wolf hit](previews/tundra_wolf-hit.gif) |
 

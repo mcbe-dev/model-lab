@@ -24,14 +24,15 @@ export function paint(model){
  if(unique.some(c=>c.uv[1]+c.size[1]+c.size[2]>height))throw Error('Atlas overflow')
  for(const c of cubes)c.uv=dup.get(key(c)).uv
  const im=new PNG({width,height})
- function face(u,v,w,h,style,side){
+ function face(u,v,w,h,style,side,size){
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-   im.data.writeUInt32BE(surface(style,side,i,j,w,h),4*((v+j)*width+u+i))
+   im.data.writeUInt32BE(surface(style,side,i,j,w,h,size),4*((v+j)*width+u+i))
   }
  }
- for(const {size:[w,h,d],uv:[u,v],paint} of unique){
-  face(u,v+d,d,h,paint,0);face(u+d,v+d,w,h,paint,1);face(u+d+w,v+d,d,h,paint,2)
-  face(u+2*d+w,v+d,w,h,paint,3);face(u+d,v,w,d,paint,4);face(u+d+w,v,w,d,paint,5)
+ for(const {size,uv:[u,v],paint} of unique){
+  const [w,h,d]=size
+  face(u,v+d,d,h,paint,0,size);face(u+d,v+d,w,h,paint,1,size);face(u+d+w,v+d,d,h,paint,2,size)
+  face(u+2*d+w,v+d,w,h,paint,3,size);face(u+d,v,w,d,paint,4,size);face(u+d+w,v,w,d,paint,5,size)
  }
  return im
 }

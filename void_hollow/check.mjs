@@ -230,7 +230,7 @@ function validateGif(f,duration){
   frames++
  }
 }
-const hollowColors=new Set(['10091b',...seam,...rock,...gem,...ivory,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
+const hollowColors=new Set(['10091b',...seam,...rock,...gem,...ivory,...membrane,'080411','05030b','794079','0a0611'].map(c=>parseInt(c+'ff',16)))
 const panelColors=new Set(Object.values(machinePanelPalette).flat().map(c=>parseInt(c+'ff',16)))
 const countBody=rig=>rig.bones.reduce((n,b)=>n+b.cubes.length,0)
 for(const adult of products.filter(p=>p.adult)){

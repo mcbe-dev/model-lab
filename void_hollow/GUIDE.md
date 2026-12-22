@@ -49,6 +49,17 @@ The material behavior follows [Bedrock Wiki's glowing texture guide](https://wik
 
 Use the shared frame tracks for the face. Never squash the artwork or the body to close the eye. Scale portal and charge effects only where the motion calls for it. Hide the attack bolt on death. On the Watcher, roll the core sideways and drop the satellites in pairs. Use the built-in purple-tinted falling dust events and the external vanilla sprite cache for its preview. Keep any new effects out of the emission mask unless the art direction changes.
 
+## Jointed rigs
+
+New and rebuilt creatures live in one file each under `rigs/`. The file lists the boxes and joints, the face rules and one pose function. [kit.mjs](rigs/kit.mjs) turns it into a product.
+
+- Hang every part from the joint that carries it: hip, knee and foot from the body, ears and jaw from the head, one tail segment from the next. Overlap neighbours by one or two units so a swing opens no gap.
+- Pose the body and name the footfalls. The kit bends each leg on every game tick so a planted foot keeps its mark while the body bobs and tips. Loose parts listed under `follow` trail behind their joint like a weight on a spring. Give each one its own frequency.
+- Write paint rules in box coordinates from [paints.mjs](rigs/paints.mjs) so a stripe continues around the corners. The matte violet ramp `34163f 51265d 794079 824596 a562bb` is the second material beside basalt. It never glows.
+- The exporter lowers the whole body through the floor in death and raises it in summon. Pose only the fold and the landing.
+- Run `node void_hollow/rig-look.mjs <id> [clips]` for stills and frame sheets in `/tmp/look/<id>`. Run `node void_hollow/rig-motion.mjs <id>` to measure parts that cut into each other within a clip or halfway through a blend, open joints, sliding feet, legs that are too short, loop seams and flat faces. List deliberate contacts under `touch`.
+- Build and render only the members you changed with `HOLLOW_RIG=<id>,<id>` in front of the build and render commands.
+
 ## Rotor and effects
 
 The adult Eclipse Engine has twelve vanes at 30 degree intervals. Mount the two ivory horns in armored sockets on the stationary brow above the iris. Keep the dial and vanes dark metal so the pair stays readable throughout the turn. Turn the outer rotor by 90 degrees per idle or flight loop and the dial by 180 degrees in the opposite direction. The editor bakes these angles. In Bedrock a shared clock advances through state changes so a cast or hit can interrupt a turn without resetting it. The vane bones move radially in rotor space when charging.

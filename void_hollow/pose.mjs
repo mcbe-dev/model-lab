@@ -10,9 +10,10 @@ const at=t=>t.toFixed(2)
 const fixed=v=>v.map(n=>+n.toFixed(3)||0)
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x)
 // Share of the way below the floor. A death folds first and sinks while the rift is open.
+// The rift of a longer clip opens and closes in proportion.
 export const sunk={
- death:t=>smooth((t-1.15)/.85),
- summon:t=>1-smooth((t-.25)/.65)
+ death:(t,length=2.4)=>smooth((t*2.4/length-1.15)/.85),
+ summon:(t,length=1.2)=>1-smooth((t*1.2/length-.25)/.65)
 }
 function resize(clip,length){
  const old=at(clip.animation_length)
@@ -47,7 +48,7 @@ export function poseMotion(p,clips,rig){
     const move=channel==='position'
     const values=poses.map((pose,i)=>{
      const [x,y,z]=pose[name]?.[channel]??zero
-     return fixed([x,travel&&move&&!parent?y-depth*travel(i/20):y,z])
+     return fixed([x,travel&&move&&!parent?y-depth*travel(i/20,end/20):y,z])
     })
     if(travel&&move&&action==='summon'){
      const [x,y,z]=last[name]?.position??zero

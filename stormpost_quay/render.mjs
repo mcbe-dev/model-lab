@@ -11,7 +11,7 @@ import {fit, stage} from './stage.mjs'
 import {renderScene} from './scene.mjs'
 import {dimSteps, dimStep, emissive} from './paint.mjs'
 import {items, holdPose} from './items.mjs'
-import {ramps} from './paint.mjs'
+import {ramps} from './tones.mjs'
 import {kartSampler} from './karts.mjs'
 
 process.chdir(import.meta.dirname)

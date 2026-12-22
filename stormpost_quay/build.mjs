@@ -99,26 +99,12 @@ function visibleBounds(bones, clips) {
  }
 }
 
-const eggs = {
- dirigible_whale: ['#b82e2e', '#ece0cb'], courier_stork: ['#ece0cb', '#29596f'], thunder_ram: ['#cecde0', '#fcc01c'],
- copilot_corgi: ['#e48a34', '#ece0cb'], postbox_strider: ['#b82e2e', '#1f475e'], parcel_mouse: ['#dad3d1', '#ee9ca3'],
- letter_wren: ['#5c3927', '#c93a35'], tempest_ray: ['#29596f', '#eeb02e'],
- balloon_octopus: ['#c93a35', '#ece0cb'], beacon_tortoise: ['#34697f', '#ffdc44'], dynamo_beetle: ['#b82e2e', '#352b3f'],
- mailbag_basset: ['#e48a34', '#b82e2e'], cloud_samoyed: ['#eae5e0', '#c93a35'], homing_pigeon: ['#6e7789', '#467d36'],
- stamp_frog: ['#67983a', '#ece0cb'], anchor_crab: ['#b82e2e', '#eeb02e'], zeppelin_jelly: ['#aa84bc', '#eeb02e'],
- harbor_otter: ['#6d4428', '#1f475e'], tally_raccoon: ['#6e7789', '#15111b'], rotor_dragonfly: ['#1f475e', '#acd0f6'],
- semaphore_fox: ['#e48a34', '#fcc01c'],
- parcel_pug: ['#c0a075', '#15111b'], buoy_newfie: ['#eae5e0', '#15111b'], weather_puffin: ['#15111b', '#e48a34'],
- pouch_kangaroo: ['#845733', '#1f475e'], telegraph_mole: ['#5c3927', '#ee9ca3'], buoy_seal: ['#8893a5', '#c93a35'],
- courier_goose: ['#f8f5f0', '#f2b22a'], glider_squirrel: ['#6e7789', '#ece0cb'], blimp_puffer: ['#f2b22a', '#1f475e'],
- inkquill_hedgehog: ['#55331f', '#ece0cb'],
- pillar_copter: ['#b82e2e', '#ffdc44'], franking_trike: ['#1f475e', '#ece0cb'], gauge_buoy: ['#c93a35', '#eeb02e'],
- telegraph_stilts: ['#29596f', '#f7c944'], airmail_glider: ['#ece0cb', '#b82e2e'], dynamo_monowheel: ['#18334a', '#fcc01c'],
+const kartEggs = {
  mail_kart: ['#b82e2e', '#eeb02e'], parcel_hauler: ['#1f475e', '#ece0cb'], telegraph_roadster: ['#ece0cb', '#c93a35'], dispatch_bike: ['#c93a35', '#1f475e']
 }
 function entityFiles(p, clips, files) {
- if (p.kart) return kartFiles(p, clips, files, eggs[p.id])
- const {id, health, collision} = p, type = 'modelling:' + id
+ if (p.kart) return kartFiles(p, clips, files, kartEggs[p.id])
+ const {id, health, collision, egg} = p, type = 'modelling:' + id
  const controller = 'controller.animation.modelling.' + id, render = 'controller.render.modelling.' + id
  const move = travel(id), idleAction = gesture(id), commands = triggers(id)
  const action = "q.property('modelling:action')"
@@ -160,7 +146,7 @@ function entityFiles(p, clips, files) {
    animate: ['state']
   },
   render_controllers: [render],
-  spawn_egg: {base_color: eggs[id][0], overlay_color: eggs[id][1]}
+  spawn_egg: {base_color: egg[0], overlay_color: egg[1]}
  }}}
  const timer = (key, time, event) => ({'minecraft:timer': {time, looping: false, time_down_event: {event, target: 'self'}}})
  const length = key => clips['animation.modelling.' + id + '.' + key].animation_length

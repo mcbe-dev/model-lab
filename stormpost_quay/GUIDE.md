@@ -17,7 +17,7 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 
 ## Pixel art
 
-[paint.mjs](paint.mjs) paints each face at native resolution. The table lists hexadecimal RGB from shadow to highlight.
+[paint.mjs](paint.mjs) paints each face at native resolution from the ramps and shading in [tones.mjs](tones.mjs). The table lists hexadecimal RGB from shadow to highlight.
 
 | Region | Ramp | Placement |
 | --- | --- | --- |
@@ -38,6 +38,8 @@ Use this guide for new members of the sky mail station. The [gallery](README.md)
 | Jelly | `5a3a7a 74508f 8f68a6 aa84bc c4a2d0 dcc2e4` | The jellyfish bell and tentacles |
 
 A paint name is a base material followed by optional layers, such as `red+bolt:02`. The digits choose the faces: 0 and 2 are the sides, 1 is the front, 3 is the back, 4 is the top and 5 is the bottom. A second colon passes numbers to the layer, as in `cream+airmail:45:2` for a border two pixels wide.
+
+A creature may bring paints of its own. Its module lists them under `coats`, functions that take a face, the settings after the name, as in `coat:ginger:2`, and the shared paints. Overlays of its own go under `marks`. A box with no width may leave texels clear.
 
 The machine paints combine these ramps. `window` is a brass frame with rivets around a glowing pane, `guard` is riveted post red, `plate` is riveted slate, `blade` is cream with navy bands across its length and `stripes` is diagonal cream and navy with a red top.
 
@@ -68,11 +70,11 @@ Race karts play one state clip at a time and add layers over it. The wheels turn
 
 [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose. The tests reject 2 units or more, which leaves room for joints alone. Put a pivot on the far side of a swinging mass when its edge would cut into a neighbor. The whale's jaw turns about the bottom of the throat and the beetle's shell turns about its top front edge for this reason.
 
-[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up. `land` moves the root so the lowest box, or the lowest box of the bones a pattern names, rests on the floor, measured on the exported geometry. `knots` eases through a list of `[u, value]` pairs. Use it for a root height measured on the exported model, so a body that tips over keeps its lowest point on the floor.
+[motion.mjs](motion.mjs) writes sampled keys from the curves and shared poses in [curves.mjs](curves.mjs). Add a clip to the `clips` list of the creature's `motion` and give it a function with the same key. The function poses one frame with `p.turn`, `p.move` and `p.grow`, which add up over repeated calls. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. Set `step` to .05 for fast motion. `slump` drops a four-legged body onto the floor with the paws planted and spread clear of it, and `rear` pitches the root while one contact point stays put, for creatures that sit or stand up. `land` moves the root so the lowest box, or the lowest box of the bones a pattern names, rests on the floor, measured on the exported geometry. `knots` eases through a list of `[u, value]` pairs. Use it for a root height measured on the exported model, so a body that tips over keeps its lowest point on the floor. `ring` is a damped swing for a part that was knocked. Name the bone of an effect such as steam or loose paper `fx_…` and rest it inside the body: the floor and clearance checks leave it out.
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Give a creature one module that holds its story, box model, motion, egg colors and private paints, and list it in the index beside it: [founders](founders/index.mjs), [crew](crew/index.mjs) or [machines](machines/index.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Step through each clip and look for parts that cross at the widest pose.

@@ -8,7 +8,7 @@ import {products} from './models.mjs'
 import {emission, dimSteps} from './paint.mjs'
 import {vertices, bounds, poseAt} from './rig.mjs'
 import {clashes} from './clearance.mjs'
-import {travel} from './motion.mjs'
+import {travel, effect} from './motion.mjs'
 import {items, icon, grip, holdClip} from './items.mjs'
 import {kartIds, kartSampler, kartStates, kartTriggers} from './karts.mjs'
 
@@ -136,19 +136,20 @@ function checkMotion({id, bones}, clips, view) {
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))
   if (name.endsWith('.' + travel(id))) checkGait(name, bones, Array.from({length: 41}, (_, i) => poseAt(bones, clip, clip.animation_length * i / 40)))
-  // Kart flames, smoke and sparks are drawn only while in use and pass through nothing solid.
-  const solidBones = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name))
+  // Kart flames, smoke and sparks and the effects of a creature are drawn only while in use and pass
+  // through nothing solid.
+  const solidBones = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name) && !effect(b.name))
   for (const [pair, {growth, frame}] of Object.entries(clashes(solidBones, poses))) {
    assert(growth < 2, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
   }
   for (let i = 0; i <= clip.animation_length * 20; i++) {
-   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20)))
+   const {low, high} = bounds(vertices(bones, poseAt(bones, clip, i / 20), b => !effect(b.name)))
    assert(low[1] > -1.5, name + ' enters the ground at ' + i / 20 + ': ' + low[1])
    assert(low[1] >= floor && high[1] <= roof, name + ' leaves the visible bounds')
    for (const axis of [0, 2]) assert(-low[axis] <= reach && high[axis] <= reach, name + ' leaves the visible bounds')
   }
   if (name.endsWith('.death')) {
-   const {low} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length)))
+   const {low} = bounds(vertices(bones, poseAt(bones, clip, clip.animation_length), b => !effect(b.name)))
    assert(Math.abs(low[1]) <= .5, name + ' ends ' + low[1].toFixed(2) + ' units off the floor')
   }
  }

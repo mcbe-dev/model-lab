@@ -1,5 +1,5 @@
 import {PNG} from 'pngjs'
-import {ramps} from './paint.mjs'
+import {ramps} from './tones.mjs'
 import {product, sides} from './kit.mjs'
 
 // Each icon is a 16 by 16 fill map. The painter adds the one-pixel outline

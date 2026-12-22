@@ -49,6 +49,8 @@ function bundle(id,title,files,entries){
  }
  write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
 }
+// The movement value whose walking speed matches the pace of the planted feet, in blocks per second.
+const stroll=p=>p.pace?Math.round(Math.sqrt(p.pace*.0227)*200)/200:.17
 const all={}
 for(const p of products){
  if(skipped(p.id))continue
@@ -90,7 +92,7 @@ for(const p of products){
      keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(channel==='scale'?v[0]:-v[0]),y:String(channel==='rotation'?-v[1]:v[1]),z:String(v[2])}]})
     }
    }
-   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
+   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,...clip.anim_time_update?{anim_time_update:clip.anim_time_update}:{},animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
@@ -110,7 +112,7 @@ for(const p of products){
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},
   components:{'minecraft:physics':{},'minecraft:health':{value:30,max:30},'minecraft:collision_box':p.collision,
-   'minecraft:movement':{value:.17},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:true},
+   'minecraft:movement':{value:stroll(p)},'minecraft:movement.basic':{},'minecraft:navigation.walk':{avoid_water:true},
    'minecraft:jump.static':{},'minecraft:behavior.random_stroll':{priority:3,speed_multiplier:1},
    'minecraft:behavior.random_look_around':{priority:5},'minecraft:pushable':{is_pushable:true}}
  }}

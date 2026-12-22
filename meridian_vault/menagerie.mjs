@@ -1,5 +1,5 @@
 // The vault menagerie: twenty small keepers built to the repository style guide.
-// Every creature lives in its own module with its geometry, clips and death. This file wires them
+// Every creature lives in its own module with its geometry, coat, clips and death. This file wires them
 // into the pack and samples the clips at 20 fps, together with the machines and the racers.
 import orrery_hound from './creatures/orrery_hound.mjs'
 import sundial_tortoise from './creatures/sundial_tortoise.mjs'
@@ -24,6 +24,7 @@ import windup_bear from './creatures/windup_bear.mjs'
 import {gaits as machineGaits,machines} from './machines.mjs'
 import {racers,race} from './karts.mjs'
 import {sides,sample} from './kit.mjs'
+import {act} from './rig.mjs'
 
 // The first ten join the custodians between watches. The other ten are the stack keepers.
 export const creatures=[orrery_hound,sundial_tortoise,inkwell_owl,comet_moth,metronome_fox,lantern_jelly,gnomon_beetle,chart_ferret,brass_ibis,cog_hedgehog,
@@ -31,9 +32,12 @@ export const creatures=[orrery_hound,sundial_tortoise,inkwell_owl,comet_moth,met
 export const deaths=Object.fromEntries(creatures.map(c=>[c.id,c.death]))
 export const gaits={...Object.fromEntries(creatures.map(c=>[c.id,c.clips])),...machineGaits}
 
+// Modules with limbs or springs run on the creature rig, which also samples their death.
+const rigged=p=>p.limbs||p.springs
 export function perform(p){
  if(p.kart)return race(p)
  const g=gaits[p.id],name=k=>'animation.modelling.'+p.id+'.'+k
+ if(rigged(p))return Object.fromEntries(Object.entries(act(p,creatures.find(c=>c.id===p.id))).map(([k,clip])=>[name(k),clip]))
  return {
   [name('idle')]:sample(g.idle[0],g.idle[1],true),
   [name('walk')]:sample(g.walk[0],g.walk[1],true),
@@ -57,10 +61,11 @@ export function menagerie(rig,products){
    b(paw,s*x,pawHeight/2,z-.5,width,pawHeight,depth+1)
   }
  }
- for(const {id,action,story,view,size,egg,build} of creatures){
+ for(const {id,action,story,view,size,egg,build,limbs,springs,marks,inks,ramps,surfaces} of creatures){
   const {j,b}=make(id,action,story,view.span,view.center,size.width,size.height,view.yaw,view.pitch)
   build({j,b,legs})
-  tag(id,egg)
+  const p=tag(id,egg)
+  if(limbs||springs)Object.assign(p,{limbs,springs,marks,inks,ramps,surfaces,version:[1,1,0]})
  }
  machines({make,tag})
  racers({make,tag,products})

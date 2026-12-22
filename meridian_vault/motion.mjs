@@ -11,6 +11,7 @@ export function hover(t){
 export function animate(p){
  if(p.menagerie){
   const clips=bakeSpins(p,perform(p))
+  if(clips['animation.modelling.'+p.id+'.death'])return clips
   const idle=clips['animation.modelling.'+p.id+'.idle'],fall=clips['animation.modelling.'+p.id+'.death']=death(p,idle)
   // Bones scaled at rest, such as a rolled sheet, keep that scale while the body falls.
   for(const [name,{scale}] of Object.entries(idle.bones))if(scale)(fall.bones[name]??={}).scale={'0.00':scale['0.00']}

@@ -147,7 +147,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Brass Carillon](brass_carillon/) | The pipes slip in their sockets, the knees give way and the carillon falls on its face. | 2.2 s |
 | [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
 | [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
-| [Orrery Hound](orrery_hound/) | The hound yelps, its forelegs fold and it rolls onto its flank. The tail planet swings once and comes to rest. | 2.2 s |
+| [Orrery Hound](orrery_hound/) | The hound yelps, its knees give way and it rolls onto its flank. The tail planet winds down beside it. | 2.4 s |
 | [Sundial Tortoise](sundial_tortoise/) | The head and legs pull into the shell, the shell drops onto the floor and the gnomon tips over. | 2.2 s |
 | [Inkwell Owl](inkwell_owl/) | The owl ruffles, its head droops and it topples sideways with one wing spread. | 2.2 s |
 | [Comet Moth](comet_moth/) | The moth stalls, spirals down with failing wingbeats and lands flat with its wings spread. | 2.4 s |

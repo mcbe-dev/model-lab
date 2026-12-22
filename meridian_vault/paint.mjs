@@ -1,4 +1,5 @@
 import {PNG} from 'pngjs'
+import {coat,rampOf,mark as draw} from './coat.mjs'
 const ramps={
  ink:'110f20 1e192e 2b243b 393147 51445f 716181',
  robe:'101728 192234 243249 34455b 455e70 648497',
@@ -29,9 +30,16 @@ export function paint(p){
  for(const {paint:full,size:[w,h,d],uv:[u,v]} of tiles.values()){
   // A mark after @ adds a detail to the front face of the base material.
   const [m,mark]=full.split('@')
-  function face(a,b,W,H,front=false){
-   const symbol=['vermillion','azure','ochre'].includes(m)
+  function face(a,b,W,H,side){
+   const front=side==='front',symbol=['vermillion','azure','ochre'].includes(m)
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const spot={side,x,y,W,H,w,h,d}
+    const put=hex=>im.data.writeUInt32BE(hex?parseInt(hex+'ff',16):0,4*((v+b+y)*width+u+a+x))
+    // Coats paint living surfaces. Pixel rows from the creature go over any material.
+    if(m.includes(':')){
+     put(draw(p,mark,spot,coat(m,p,ramps,spot),rampOf(p,m.split(':')[1],ramps)))
+     continue
+    }
     const X=Math.abs(x-(W-1)/2),Y=y-Math.floor(H/2),i=Math.min(x,W-1-x),j=Math.min(y,H-1-y)
     const patch=Math.floor(x/2)*71+Math.floor((y+x%2)/3)*43+W*11+H*7
     let t=3+(patch%7===1?1:patch%5===0?-1:0)
@@ -134,10 +142,10 @@ export function paint(p){
      else if(y===ey&&(x===pl-1||x===pr+1))hex=ramps.ivory[5]
      else if(Math.abs(y-ey)<=1&&Math.min(Math.abs(x-pl),Math.abs(x-pr))<=2)hex=ramps[pal][3]
     }
-    im.data.writeUInt32BE(parseInt(hex+'ff',16),4*((v+b+y)*width+u+a+x))
+    put(draw(p,mark,spot,hex,ramps[pal]))
    }
   }
-  face(d,0,w,d);face(d+w,0,w,d);face(0,d,d,h);face(d,d,w,h,true);face(d+w,d,d,h);face(2*d+w,d,w,h)
+  face(d,0,w,d,'top');face(d+w,0,w,d,'bottom');face(0,d,d,h,'left');face(d,d,w,h,'front');face(d+w,d,d,h,'right');face(2*d+w,d,w,h,'back')
  }
  return im
 }

@@ -6,17 +6,17 @@ The vault hound carries a tiny planet on its tail and howls whenever a star retu
 
 [Standalone add-on](orrery_hound.mcaddon) · [Blockbench project](orrery_hound.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:orrery_hound ~ ~ ~`. This rig has 10 bones and 23 cubes.
+Enable both packs and run `/summon modelling:orrery_hound ~ ~ ~`. This rig has 26 bones and 39 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 12.8 s
 
 ![orrery_hound full animation reel](previews/orrery_hound-all.gif)
 
-idle → walk ×3 → howl → hit → death
+idle → walk ×5 → howl → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/orrery_hound-idle.gif) · 3.2 s · loop | [Walk](previews/orrery_hound-walk.gif) · 0.8 s · loop |
+| [Idle](previews/orrery_hound-idle.gif) · 4 s · loop | [Walk](previews/orrery_hound-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![orrery_hound idle](previews/orrery_hound-idle.gif) | ![orrery_hound walk](previews/orrery_hound-walk.gif) |
 
-| [Howl](previews/orrery_hound-howl.gif) · 2.4 s · hold | [Hit](previews/orrery_hound-hit.gif) · 0.4 s · hold |
+| [Howl](previews/orrery_hound-howl.gif) · 2.6 s · hold | [Hit](previews/orrery_hound-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![orrery_hound howl](previews/orrery_hound-howl.gif) | ![orrery_hound hit](previews/orrery_hound-hit.gif) |
 
-[Death](previews/orrery_hound-death.gif) · 2.2 s · hold
+[Death](previews/orrery_hound-death.gif) · 2.4 s · hold
 
 ![orrery_hound death](previews/orrery_hound-death.gif)
 

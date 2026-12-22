@@ -32,8 +32,8 @@
         "controller.render.modelling.orrery_hound"
       ],
       "spawn_egg": {
-        "base_color": "#7f5236",
-        "overlay_color": "#f2d38a"
+        "base_color": "#b57c42",
+        "overlay_color": "#243249"
       }
     }
   }

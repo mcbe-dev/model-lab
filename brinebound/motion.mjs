@@ -13,13 +13,15 @@ export function animate(p){
   const bones={}
   const effects=stockEvents(p,name)
   clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones,...Object.keys(effects).length?{particle_effects:effects}:{}}
-  return (bone,f,channel='rotation')=>{
+  const key=(bone,f,channel='rotation')=>{
    const target=bones[bone]??={}
    target[channel]=times(n,t=>{
     const v=f(t)
     return channel==='rotation'?[-v[0],v[1],-v[2]]:v
    })
   }
+  // The leg solver in crew/gait.mjs reads the tracks written so far.
+  return Object.assign(key,{bones,ticks:n})
  }
  for(const moving of [false,true]){
   const key=add(moving?'walk':'idle',moving?ticks.walk:ticks.idle,true)
@@ -44,6 +46,9 @@ export function animate(p){
   crew[p.id]?.[moving?'walk':'idle']?.(key,p)
   engines[p.id]?.[moving?'walk':'idle']?.(key,p)
  }
+ // A walk with a pace, in pixels per second, plays by the distance covered instead of by the clock.
+ const {pace}=crew[p.id]??{}
+ if(pace)clips['animation.modelling.'+p.id+'.walk'].anim_time_update='q.anim_time + q.delta_time * math.min(q.ground_speed, 3) * '+ +(16/pace).toFixed(4)
  const act=add(p.action,ticks.action)
  const drive=t=>ease((t-.16)/.29)-ease((t-.68)/.32)
  const strike=t=>p.action==='bite'?ease(t/.34)-1.35*ease((t-.34)/.1)+.35*ease((t-.59)/.41):drive(t)

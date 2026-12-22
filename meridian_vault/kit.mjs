@@ -61,3 +61,22 @@ export function brace(q,pitch,legs,pivot){
 export const recoil=u=>sin(PI*u)*(1-.45*u)-.22*sin(TAU*u)*u
 export const diagonal=[['leg11',0],['leg33',0],['leg13',PI],['leg31',PI]]
 export const quad=['leg11','leg13','leg31','leg33']
+// Fall under gravity, a short knock on contact and a shake that dies away by the given time.
+export const drop=t=>clamp(t)**2
+export const bounce=(u,at,width)=>max(0,1-abs(u-at)/width)**2
+export const shudder=(u,until,cycles,phase=0)=>sin(TAU*cycles*u+phase)*(1-smooth(u/until))
+// Sitting on the haunches: the front rises, the rear legs fold and every paw stays on the floor.
+export function sit(q,w,{pitch,lift,front,back}){
+ q.turn('heart',pitch*w)
+ q.move('heart',0,lift*w,0)
+ brace(q,pitch*w,[...front.map(n=>[n,-4]),...back.map(n=>[n,5])],1)
+}
+// Fold four legs as the body rolls onto its right flank.
+export function flank(p,u,{start,kneel}){
+ const roll=smooth((u-start)/.32)
+ for(const s of sides)for(const a of sides){
+  const front=a<0
+  p.turn('leg'+(s+2)+(a+2),front?-34*kneel*(1-roll)+14*roll:12*kneel*(1-roll)-10*roll,0,s*8*roll)
+ }
+ return roll
+}

@@ -2,6 +2,7 @@ import {productPath} from '../products.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
+const groups=list=>list.flatMap(g=>typeof g==='string'?[]:[g,...groups(g.children)])
 const Molang=createRequire(import.meta.url)('molangjs')
 const parser=new Molang()
 process.chdir(import.meta.dirname)
@@ -32,7 +33,7 @@ for(const id of ["github_octocat","moss_mage","rift_skitter","hollow_sentinel","
   }
  }
  if(!cat&&!mage){
-  const lids=project.outliner.flatMap(g=>g.children.filter(c=>c.name?.startsWith('lid_')))
+  const lids=groups(project.outliner).filter(g=>g.name.startsWith('lid_'))
   assert.equal(lids.length,10)
   const [open,shut]=lids.map(g=>project.elements.find(e=>e.uuid===g.children[0]).from[2])
   const rest=i=>i ? (shut-open)/2 : (open-shut)/2

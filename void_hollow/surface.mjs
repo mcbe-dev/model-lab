@@ -1,10 +1,12 @@
 import {shell,rock,gem,eye,ivory,membrane} from './void_watcher/palette.mjs'
+import {styles} from './styles.mjs'
 const rgba=hex=>parseInt(hex+'ff',16)
 const web=membrane.map(rgba)
 const stone=rock.map(rgba),light=gem.map(rgba),horn=ivory.map(rgba)
 export const machinePanelPalette={iron:['221b2d','342a46','544365','746080','a491a9','c3afba'],violet:['35223f','57365d','754c80','9467a0']}
 const panelIron=machinePanelPalette.iron.map(rgba),panelViolet=machinePanelPalette.violet.map(rgba)
 export function surface(style,side,x,y,w,h){
+ if(styles[style])return rgba(styles[style](side,x,y,w,h))
  const X=Math.abs(x+.5-w/2),Y=Math.abs(y+.5-h/2)
  const edge=Math.min(x,y,w-1-x,h-1-y),top=side===4
  const lit=x+y<(w+h)/2

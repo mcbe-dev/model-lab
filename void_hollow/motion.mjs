@@ -2,6 +2,7 @@ import {sign} from '../_build/sides.mjs'
 import {cast,bossMotion} from './combat.mjs'
 import {cycle} from '../_motion/gaits.mjs'
 import {machineMotion} from './machines.mjs'
+import {poseMotion} from './pose.mjs'
 const zero=[0,0,0]
 const keys=(times,values)=>Object.fromEntries(times.map((t,i)=>[t.toFixed(2),values[i].map(v=>+v.toFixed(3))]))
 const line=(...values)=>keys([0,.35,.6,.8,.95,1.25,1.6],[zero,...values,zero])
@@ -191,5 +192,6 @@ export function animate(p){
   }
  }
  if(p.machine)machineMotion(p,clips,rig)
+ if(p.pose)poseMotion(p,clips,rig)
  return clips
 }

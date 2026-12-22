@@ -11,9 +11,11 @@ function product(id,description,center,span,attack,light=0){
  const bones=[]
  const p={id,title:id.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),description,center,span,attack,light,bones,mob:!!attack}
  products.push(p)
- return (name,x,y,z)=>{
+ // A bone may hang from an earlier one. Set `nested` on the product to animate it that way.
+ return (name,x,y,z,parent)=>{
   const cubes=[]
-  bones.push({name,pivot:[x,y,z],cubes})
+  if(parent&&!bones.some(b=>b.name===parent))throw Error(id+' '+name+' needs '+parent+' first')
+  bones.push({name,...parent&&{parent},pivot:[x,y,z],cubes})
   // Specify horizontal center, bottom and depth center in Bedrock coordinates.
   // Pass a finished cube object to keep its own rotation and pivot.
   return (x,y,z,w,h,d,paint='rock')=>cubes.push(typeof x==='object'?x:{origin:[x-w/2,y,z-d/2],size:[w,h,d],paint})

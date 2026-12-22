@@ -3,6 +3,7 @@ import {particleRenderer} from './particle-preview.mjs'
 import {radians} from '../_build/sides.mjs'
 import {speed,spin} from './rotor.mjs'
 import {spinPose,rates} from './machines.mjs'
+import {mul,apply,linear,boneMatrices,cubeMatrix} from './rig.mjs'
 import {shadePixel,editorArt} from './material.mjs'
 import {stage,levels,lighting} from './eyes.mjs'
 import {renderReel} from '../_motion/reel.mjs'
@@ -36,7 +37,7 @@ for(const p of products){
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
  if(mob)p.energy=levels.map((_,i)=>i?png(dir+"RP/textures/entity/"+id+(i>5?"_light":"_fade")+i+".png"):p.tex)
  p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
- if(mob)p.drawParticles=particleRenderer(dir,id,p.bones,p.clips,(a,t)=>pose(p,a,t),p.young)
+ if(mob)p.drawParticles=particleRenderer(dir,id,p.bones,p.clips,(a,t)=>pose(p,a,t),p.young,p.nested)
  p.out=dir+'previews/'+id+'-'
  fs.mkdirSync(dir+'previews',{recursive:true})
 }
@@ -77,12 +78,16 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0){
   const {bones}=p,tex=p.energy?p.energy[lighting(p.id,clip,t,p.clips)]:p.tex,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
+  // Nested rigs follow the whole parent chain. The other rigs keep a single level.
+  const mats=p.nested&&boneMatrices(bones,poses)
   for(const {name,pivot:own,parent,cubes} of bones)for(const cube of cubes){
+   const m=mats&&mul(mats[name],cubeMatrix(cube))
+   if(m&&Math.hypot(m[0],m[4],m[8])<.001)continue
    const vane=parent==='rotor'||!!(parent&&p.machine?.spin[name])
    const pivot=parent?bones.find(b=>b.name===parent).pivot:own
    const dz=parent&&!vane?poses[name].position[2]:0
    const {position:pos,scale:[s],rotation}=poses[parent??name],rot=radians(rotation)
-   if(s<.001)continue
+   if(!m&&s<.001)continue
    const [a,b,c]=rot,[W,H,D]=cube.size,[u,v]=cube.uv
    function turn([x,y,z]){
     ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
@@ -109,15 +114,15 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     if(!vane)return point
     return twist(point.map((v,i)=>v+pivot[i]-own[i])).map((v,i)=>v+own[i]-pivot[i]+child.position[i])
    }
-   const vertex=p=>local?project(world(turn(warp(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i])))).map((v,i)=>v+center[i]))):project(world(turn(warp(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k)))).map((k,i)=>center[i]+k)))
+   const vertex=p=>m?project(world(apply(m,p.map((k,i)=>cube.origin[i]+cube.size[i]*(1+k)/2+(cube.inflate||0)*k)))):local?project(world(turn(warp(orient(p.map((k,i)=>k*(cube.size[i]/2+(cube.inflate||0)))).map((v,i)=>s*(v+cube.pivot[i]-pivot[i])))).map((v,i)=>v+center[i]))):project(world(turn(warp(p.map((k,i)=>s*(cube.origin[i]-pivot[i]+(i===2?dz:0)+cube.size[i]*(1+k)/2+(cube.inflate||0)*k)))).map((k,i)=>center[i]+k)))
 
   const faces=[
    [[0,0,-1],[1,0,0],[0,-1,0],1,1],[[0,0,1],[-1,0,0],[0,-1,0],3,1],
    [[1,0,0],[0,0,1],[0,-1,0],2,1],[[-1,0,0],[0,0,-1],[0,-1,0],0,1],
    [[0,1,0],[1,0,0],[0,0,-1],1,0],[[0,-1,0],[1,0,0],[0,0,1],4,0]]
   for(const [normal,horiz,vert,col,row] of faces){
-   const facing=local?orient(normal):normal
-   const normalWorld=sub(world(turn(vane?twist(facing):facing)),offset).map(x=>x/factor)
+   const facing=m?linear(m,normal):local?orient(normal):normal
+   const normalWorld=sub(world(m?facing.map(x=>x/Math.hypot(...facing)):turn(vane?twist(facing):facing)),offset).map(x=>x/factor)
    if(dot(view,normalWorld)<1e-6)continue
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]

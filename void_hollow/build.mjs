@@ -58,12 +58,11 @@ function bundle(id,title,files,entries){
 }
 // Blockbench elements and groups mirror the exported X axis.
 function outline(id,bones){
- const elements=[],outliner=[]
+ const elements=[],outliner=[],groups={}
  for(const bone of bones){
   const [x,y,z]=bone.pivot,origin=[-x,y,z],children=[]
-  const group={name:bone.name,origin,uuid:uuid(id+bone.name),children}
-  if(bone.parent)outliner.find(b=>b.name===bone.parent).children.push(group)
-  else outliner.push(group)
+  const group=groups[bone.name]={name:bone.name,origin,uuid:uuid(id+bone.name),children}
+  ;(bone.parent?groups[bone.parent].children:outliner).push(group)
   for(const cube of bone.cubes??[]){
    const {origin:[a,b,c],size:[w,h,d],uv,paint}=cube
    const key=uuid(id+'cube'+elements.length)
@@ -76,10 +75,18 @@ function outline(id,bones){
    delete cube.paint
   }
  }
- return {elements,outliner}
+ return {elements,outliner,groups:Object.values(groups)}
+}
+// Blockbench mirrors X in its keyframes as well. Rigs with nested bones follow that rule.
+function editorPoint({nested},channel,[x,y,z]){
+ const flip=nested&&channel!=='scale'
+ return {x:String(flip?-x||0:x),y:String(flip&&channel==='rotation'?-y||0:y),z:String(z)}
 }
 const all={}
-for(const p of products){
+// HOLLOW_RIG=a,b builds only those members and leaves every other entry of the collection alone.
+const only=process.env.HOLLOW_RIG?.split(',')
+const chosen=list=>only?list.filter(p=>only.includes(p.id)):list
+for(const p of chosen(products)){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
  separateFaces(id,bones,{step:clearance(id),block:!mob})
  if(mob){
@@ -91,7 +98,7 @@ for(const p of products){
  if(mob)paintFx(im,fx)
  else repaint(im,p)
  const png=PNG.sync.write(im),{width,height}=im
- const animations=[],files={},{elements,outliner}=outline(id,bones)
+ const animations=[],files={},{elements,outliner,groups}=outline(id,bones)
  const description={identifier:geo,texture_width:width,texture_height:height}
  if(mob)Object.assign(description,{visible_bounds_width:p.boss?36:12,visible_bounds_height:p.boss?18:6,visible_bounds_offset:[0,1,0]})
  files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
@@ -109,14 +116,14 @@ for(const p of products){
     const keyframes=[]
     animators[uuid(id+bone)]={name:bone,type:'bone',keyframes}
     for(const [channel,track] of Object.entries(tracks))for(const [time,v] of Object.entries(track)){
-     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[{x:String(v[0]),y:String(v[1]),z:String(v[2])}]})
+     keyframes.push({channel,time:+time,uuid:uuid(name+bone+channel+time),interpolation:'linear',data_points:[editorPoint(p,channel,v)]})
     }
    }
    if(action==='hit')hideInEditor(animators,name=>uuid(id+name))
    animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
-  const particle_effects=installParticles({id,bones,elements,groups:outliner,clips:animations,animations:clips,uuid,save:(key,data)=>files[key]=data})
+  const particle_effects=installParticles({id,bones,elements,groups,clips:animations,animations:clips,uuid,save:(key,data)=>files[key]=data})
   const ctl='controller.animation.modelling.'+id,attacking="q.property('modelling:attacking')"
   const ranged="q.property('modelling:ranged')",dead="!q.is_alive || q.property('modelling:dying')"
   const priority=[{death:dead},{ranged},{attack:attacking}]
@@ -178,7 +185,7 @@ for(const p of products){
  console.log(id,width,height,elements.length)
 }
 // Items keep their 16x16 inventory icon and hold a modeled prop through an attachable.
-for(const item of items){
+for(const item of chosen(items)){
  const {id,title}=item,ns='modelling:'+id,icon=itemIcon(item),geo='geometry.modelling.'+id
  const {bones,hold}=models[id](),body=bones.filter(b=>b.cubes)
  separateFaces(id,body,{step:clearance(id)})
@@ -211,7 +218,7 @@ for(const item of items){
  console.log(id,'item',width,height,elements.length)
 }
 // Racing karts are rideable machines with their own clips, layers and controllers.
-for(const k of karts){
+for(const k of chosen(karts)){
  const {id,title}=k,{files,elements,outliner,animations,width,height,editorPng}=buildKart(k,uuid)
  write(id+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:'bedrock',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[5,4,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+editorPng.toString('base64')}],animations}))
  Object.assign(all,files)
@@ -219,9 +226,10 @@ for(const k of karts){
  console.log(id,'kart',width,height,elements.length)
 }
 // Rebuild the standalone rig first. Only the collection owns manifests and language tables.
-execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
-for(const [key,data] of Object.entries(unzipSync(fs.readFileSync('void_watcher/void_watcher.mcaddon')))){
- if(key.endsWith('/manifest.json')||key.includes('/texts/'))continue
+if(!only)execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
+const source=only?'void_hollow.mcaddon':'void_watcher/void_watcher.mcaddon'
+for(const [key,data] of Object.entries(unzipSync(fs.readFileSync(source)))){
+ if(key.endsWith('/manifest.json')||key.includes('/texts/')||only&&key in all)continue
  if(key in all&&Buffer.isBuffer(all[key])&&all[key].equals(Buffer.from(data)))continue
  if(key in all)throw Error('Duplicate collection path '+key)
  all[key]=Buffer.from(data)

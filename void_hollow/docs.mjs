@@ -7,6 +7,7 @@ import {models} from './held.mjs'
 import {corners} from '../_build/depth.mjs'
 import {karts} from './karts.mjs'
 import {kartDocs} from './kart-docs.mjs'
+import {groups} from './rig.mjs'
 process.chdir(import.meta.dirname)
 const code=s=>'\x60'+s+'\x60'
 const commands=lines=>'\x60\x60\x60mcfunction\n'+lines.join('\n')+'\n\x60\x60\x60'
@@ -63,7 +64,7 @@ for(const p of products){
  const img=k=>'!['+title+' '+k+'](previews/'+id+'-'+k+'.png)'
  const list=['# '+title,description,lore[id],img('3d'),
   '[Blockbench project]('+id+'.bbmodel) · [Individual add-on]('+id+'.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)',
-  src.elements.filter(e=>e.type==='cube').length+' cubes · '+(src.outliner.length+src.outliner.flatMap(g=>g.children.filter(c=>c.name)).length)+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
+  src.elements.filter(e=>e.type==='cube').length+' cubes · '+groups(src.outliner).length+' bone'+(mob?'s':'')+' · '+src.resolution.width+'×'+src.resolution.height+' atlas · [32×32 gallery icon]('+id+'.png)']
  if(mob)list.push('The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.','### Low light',img('night'),'Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.')
  if(p.adult||p.young){
   const other=products.find(q=>p.young?q.id===p.family:q.family===id)

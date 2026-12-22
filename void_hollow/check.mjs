@@ -15,6 +15,7 @@ import {clearance,lift} from './spacing.mjs'
 import {dyingSafe} from './sensor-check.mjs'
 import {rates} from './machines.mjs'
 import {machinePanelPalette} from './surface.mjs'
+import {groups} from './rig.mjs'
 process.chdir(import.meta.dirname)
 const zip=f=>unzipSync(fs.readFileSync(f)),json=f=>JSON.parse(fs.readFileSync(f))
 const bundle=zip('void_hollow.mcaddon'),ids=new Set()
@@ -300,6 +301,10 @@ for(const {id,mob,friend,boss,young,adult} of products){
   for(const key of client.scripts.animate)assert(controllers[client.animations[key]])
   assert.equal(project.animations.length,{rift_skitter:9,hollow_sentinel:8,gloom_moth:7,duskcap_bun:9,lantern_kit:9,shardback:8,starfin:7,moon_owlet:7,basalt_hound:9,geode_corgi:9,rift_newt:9,prism_beetle:9,star_jelly:7,hollow_bat:7,quill_hedgehog:9,gloom_toad:9,veil_ray:7,shard_crow:9,crater_pug:9,dusk_dachshund:9,crystal_snail:8,moss_ram:9,void_mole:9,eclipse_lynx:9,basalt_crab:9,rift_heron:9,crystal_dragonfly:7,shard_stag:9,rift_wyrm:7,eclipse_engine:7,rift_wyrmling:7,eclipse_seed:7,lens_copter:7,halo_beacon:7,geode_auger:9,duskmoss_mower:9,lamp_unicycle:9,gyre_top:9}[id])
   const seconds=k=>clips[client.animations[k]].animation_length
+  const tree=groups(project.outliner),{nested}=products.find(q=>q.id===id)
+  // Editor keys of a nested rig mirror X like its cubes do.
+  const exported=(channel,{x,y,z})=>nested&&channel!=='scale'?[-x||0,channel==='rotation'?-y||0:+y,+z]:[+x,+y,+z]
+  for(const b of g.bones)assert.equal(tree.find(t=>t.children.some(c=>c.uuid===tree.find(o=>o.name===b.name).uuid))?.name,b.parent,id+' '+b.name+' parent')
   assert.equal(seconds('death'),boss?3.2:2.4)
   assert.equal(seconds('ranged'),bp.component_groups['modelling:cast']['minecraft:timer'].time)
   assert.equal(seconds('death')+.25,bp.component_groups['modelling:fade']['minecraft:timer'].time)
@@ -316,7 +321,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
    assert.equal(clip.animation_length,edit.length)
    if(type==='attack')assert.equal(edit.length,bp.component_groups['modelling:action']['minecraft:timer'].time)
    for(const [name,track] of Object.entries(clip.bones)){
-    const group=project.outliner.flatMap(g=>[g,...g.children.filter(c=>c.name)]).find(b=>b.name===name)
+    const group=tree.find(b=>b.name===name)
     const keys=edit.animators[group.uuid].keyframes
     for(const [channel,data] of Object.entries(track)){
      if(id==='eclipse_engine'&&ratio[name]&&channel==='rotation'){
@@ -333,7 +338,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
       const angles=keys.filter(k=>k.channel==='rotation')
       assert(angles.length>=2)
       for(const k of angles){
-       const v=['x','y','z'].map(c=>+k.data_points[0][c])
+       const v=exported('rotation',k.data_points[0])
        assert(v.every((a,i)=>Math.abs(a-(i===axis?rate*k.time:0))<.001),id+' '+name+' spin')
       }
       assert.equal(Math.round(rate*edit.length*1000)%90000,0,id+' '+name+' spin ends on a quarter turn')
@@ -356,7 +361,7 @@ for(const {id,mob,friend,boss,young,adult} of products){
      if(!['death','jump','summon'].includes(type))assert.deepEqual(entries[0][1],entries.at(-1)[1])
      for(const [t,v] of entries){
       const dp=keys.find(k=>k.time===+t&&k.channel===channel).data_points[0]
-      assert.deepEqual([+dp.x,+dp.y,+dp.z],v)
+      assert.deepEqual(exported(channel,dp),v)
      }
     }
    }

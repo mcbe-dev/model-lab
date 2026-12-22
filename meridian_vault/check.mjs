@@ -11,6 +11,7 @@ import {spells,emitSpell,gem,shapes} from './spells.mjs'
 import './simulate.mjs'
 import {flames} from './fire.mjs'
 import {dying,sensor} from './death.mjs'
+import {frame,point,corners} from './joints.mjs'
 import {karts,clips as kartClips,actions,actionIndex,nitroDeployed} from './karts.mjs'
 process.chdir(import.meta.dirname)
 const uuids=new Set()
@@ -176,7 +177,46 @@ function turning(id,spins,layers,{client,states,clips,model}){
   }
  }
 }
-for(const {id,bones,spins} of products){
+// Reworked custodians: nothing sinks into the floor, a body ends at rest on it, short clips leave from and
+// return to the idle pose, and planted feet are carried back at the pace the walk is timed for.
+function grounded(custodian,geo,clips,client){
+ const rig={bones:geo.bones},of=key=>clips[client.animations[key]]
+ const value=(track,t,rest)=>{
+  const seq=Object.entries(track??{}).map(([k,v])=>[+k,v]).sort((a,b)=>a[0]-b[0])
+  if(!seq.length||seq.flat(2).some(v=>typeof v==='string'))return [rest,rest,rest]
+  const n=Math.max(1,seq.findIndex(([k])=>k>=t)),[a,b]=[seq[n-1],seq[n]??seq.at(-1)]
+  return a[1].map((v,i)=>v+(b[1][i]-v)*(b[0]>a[0]?Math.min(1,(t-a[0])/(b[0]-a[0])):0))
+ }
+ const idle=of('idle').bones
+ const pose=(clip,t)=>Object.fromEntries(geo.bones.map(({name})=>{
+  const c=clip.bones[name]
+  return [name,{rotation:value(c?.rotation,t,0),position:value(c?.position,t,0),scale:value(c?.scale??idle[name]?.scale,t,1)}]
+ }))
+ const drawn=geo.bones.filter(b=>b.cubes?.length&&!b.name.includes('_frame_'))
+ const points=q=>drawn.flatMap(b=>{const f=frame(rig,q,b.name);return b.cubes.flatMap(corners).map(v=>point(f,v))})
+ const home=points(pose(of('idle'),0))
+ for(const key of ['idle','walk',custodian.action,'hit','death',...Object.keys(custodian.clips).filter(k=>spells[custodian.id]?.some(s=>s.key===k))]){
+  const clip=of(key),length=clip.animation_length
+  for(let n=0;n<=Math.round(length*10);n++)assert(Math.min(...points(pose(clip,n/10)).map(v=>v[1]))>-.4,key+' sinks into the floor at '+n/10)
+  if(clip.loop===true||key==='death')continue
+  for(const t of [0,length])points(pose(clip,t)).forEach((v,i)=>assert(Math.hypot(...v.map((n,k)=>n-home[i][k]))<1.6,key+' leaves the idle pose at '+t))
+ }
+ const rest=Math.min(...points(pose(of('death'),of('death').animation_length)).map(v=>v[1]))
+ assert(Math.abs(rest)<.4,'the body does not rest on the floor: '+rest)
+ const {pace,review}=custodian,walk=of('walk')
+ if(!pace)return
+ assert(walk.anim_time_update.endsWith('* '+ +(16/pace).toFixed(4)))
+ for(const [bone,sole] of Object.entries(review.feet)){
+  const at=n=>point(frame(rig,pose(walk,n/20),bone),sole),speeds=[]
+  for(let n=0;n<Math.round(walk.animation_length*20);n++){
+   const [a,b]=[at(n),at(n+1)]
+   if(Math.max(a[1],b[1])<.05)speeds.push((b[2]-a[2])*20)
+  }
+  assert(speeds.length>3,bone+' never stands')
+  for(const v of speeds)assert(Math.abs(v-pace)<pace*.2,bone+' slides at '+v)
+ }
+}
+for(const {id,bones,spins,custodian} of products){
  const file=id+'/'+id,zip=pack(file)
  const read=key=>JSON.parse(Buffer.from(zip[key]))
  for(const [key,bytes] of Object.entries(zip)){
@@ -272,6 +312,7 @@ for(const {id,bones,spins} of products){
   checkExhaust(id,geo.bones,model,clips,client,zip,['idle','walk','reverse'],/^(flame$|jet_|smoke_|spark_|flare_)/)
  }
  if(spins)turning(id,spins,karts[id]?.layers,{client,states:stateList,clips,model})
+ if(custodian)grounded(custodian,geo,clips,client)
  if(id==='vesper_arbiter'){
   for(const [t,v] of Object.entries(action.balance.rotation))
    for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)
@@ -309,12 +350,6 @@ for(const {id,bones,spins} of products){
   assert(action.mallet1&&action.mallet3&&walk.foot1&&walk.foot3)
  }
  if(id==='archive_scribe')assert(action.page1&&action.page3&&action.quill&&action.codex)
- if(id==='solstice_hart'){
-  for(const b of geo.bones.filter(b=>b.name.startsWith('leg'))){
-   assert(b.cubes.every(c=>c.origin[1]+c.size[1]<=10))
-   assert(b.pivot[1]<10)
-  }
- }
  if(id==='vellum_hare'){
   assert(Object.values(walk.heart.position).every(v=>v[1]===0))
   assert(walk.foot1&&walk.foot3)

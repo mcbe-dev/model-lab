@@ -137,7 +137,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | Entity | Death | Length |
 | --- | --- | --- |
 | [Zenith Keeper](zenith_keeper/) | The halo winds down and the astrolabe loses its lift and clatters to the floor. The keeper sinks to the ground and bows. | 2.4 s |
-| [Solstice Hart](solstice_hart/) | The stag rears, its forelegs buckle and it rolls onto its flank. | 2.2 s |
+| [Solstice Hart](solstice_hart/) | The stag staggers, its forelegs fold, the haunches follow and it lies down on its brisket. The antlers sink until the muzzle rests on the floor. | 2.4 s |
 | [Escapement Crab](escapement_crab/) | The spring lets go with a shudder. The gear winds down, the legs splay flat and the pincers sag open. | 2 s |
 | [Equinox Ray](equinox_ray/) | The ray stalls, flutters down and drapes its fins on the floor. | 2.4 s |
 | [Vellum Hare](vellum_hare/) | The courier startles, drops the almanac and topples onto its side with its ears flopped. | 2 s |

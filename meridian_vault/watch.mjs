@@ -1,5 +1,5 @@
 // The second watch maintains the vault during the missing minute.
-export function secondWatch(rig){
+export function secondWatch(rig,installed){
  const sides=[-1,1]
  function make(id,action,story,span,center,width,height){
   const [j,b,d]=rig(id,story,span,center,width,height,undefined,undefined,action)
@@ -26,7 +26,7 @@ export function secondWatch(rig){
   }
   return {j,b,d,ring,hood}
  }
- {
+ if(!installed('vesper_arbiter')){
   const {j,b,d,hood}=make('vesper_arbiter','weigh','The arbiter weighs a stolen minute against a sunstone. Its suspended pans stay level as the beam tips.',74,30,1.4,3.25)
   b('robe',0,21,0,13,23,10)
   b('bronze',0,27,0,19,6,12)
@@ -66,7 +66,7 @@ export function secondWatch(rig){
    b('star',x,32,-3,2,2,1,45)
   }
  }
- {
+ if(!installed('aeon_spindle')){
   const {j,b,d,ring}=make('aeon_spindle','invert','The spindle inverts an ivory hourglass inside a revolving brass gimbal to reclaim the missing minute.',56,24,1.5,2.8)
   for(const s of sides){
    b('bronze',s*15,24,0,8,5,6)
@@ -102,7 +102,7 @@ export function secondWatch(rig){
    b('jade',s*9,24,3.6,2,2,1,45)
   }
  }
- {
+ if(!installed('brass_carillon')){
   const {j,b,d}=make('brass_carillon','toll','A walking pipe organ strikes its temple bell with alternating mallets. The ivory pipes rise in a travelling chord.',63,26,1.6,2.8)
   b('ink',0,16,1,22,13,12)
   b('bronze',0,22,1,26,4,14)
@@ -141,7 +141,7 @@ export function secondWatch(rig){
    b('teal',x,17+h,4,2,2,1)
   }
  }
- {
+ if(!installed('seraph_lens')){
   const {j,b,d,ring}=make('seraph_lens','unseal','Six enamel shutters unfold around a survey lens. Its rotating reticle measures the distance between stars.',69,30,1.3,3.1)
   b('ink',0,30,1,16,16,11,45)
   b('bronze',0,30,-4,14,14,5,45)
@@ -166,7 +166,7 @@ export function secondWatch(rig){
    plate('sigil',20,-2,3,10,1)
   }
  }
- {
+ if(!installed('archive_scribe')){
   const {j,b,d,hood}=make('archive_scribe','inscribe','A masked scribe unfolds a brass-bound codex and writes the recovered minute with a floating quill.',54,24,1.15,2.55)
   b('robe',0,18,0,13,20,10)
   b('gold',0,9,0,14,2,11)

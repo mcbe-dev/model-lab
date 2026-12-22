@@ -6,13 +6,13 @@ This stag carries the two branches of the solar calendar. Its antlers dip to tra
 
 [Standalone add-on](solstice_hart.mcaddon) · [Blockbench project](solstice_hart.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:solstice_hart ~ ~ ~`. This rig has 7 bones and 59 cubes.
+Enable both packs and run `/summon modelling:solstice_hart ~ ~ ~`. This rig has 20 bones and 49 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 13.75 s
 
 ![solstice_hart full animation reel](previews/solstice_hart-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/solstice_hart-idle.gif) · 2.4 s · loop | [Walk](previews/solstice_hart-walk.gif) · 1 s · loop |
+| [Idle](previews/solstice_hart-idle.gif) · 4.8 s · loop | [Walk](previews/solstice_hart-walk.gif) · 0.85 s · loop |
 |:---:|:---:|
 | ![solstice_hart idle](previews/solstice_hart-idle.gif) | ![solstice_hart walk](previews/solstice_hart-walk.gif) |
 
-| [Bow](previews/solstice_hart-bow.gif) · 1.6 s · hold | [Hit](previews/solstice_hart-hit.gif) · 0.4 s · hold |
+| [Bow](previews/solstice_hart-bow.gif) · 2.6 s · hold | [Hit](previews/solstice_hart-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![solstice_hart bow](previews/solstice_hart-bow.gif) | ![solstice_hart hit](previews/solstice_hart-hit.gif) |
 
-[Death](previews/solstice_hart-death.gif) · 2.2 s · hold
+[Death](previews/solstice_hart-death.gif) · 2.4 s · hold
 
 ![solstice_hart death](previews/solstice_hart-death.gif)
 

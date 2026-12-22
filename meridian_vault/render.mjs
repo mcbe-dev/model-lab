@@ -112,6 +112,8 @@ function plain(p,clip,t){
   const rotor=rotors[p.id]
   result[rotor.bone].rotation=angle(rotor,turned(clip,t))
  }
+ // Parts that run on MoLang clocks in the game show their sampled pose here.
+ if(clip)for(const [name,own] of Object.entries(p.custodian?.preview?.(clip,t)??{}))result[name]={...result[name],...own}
  return result
 }
 function enlarge(src,n){

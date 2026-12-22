@@ -3,12 +3,31 @@ import {bake} from './rotor.mjs'
 import {death} from './death.mjs'
 import {perform} from './menagerie.mjs'
 import {bakeSpins} from './spin.mjs'
+import {perform as keep} from './custodians.mjs'
 export function hover(t){
  const a=t*Math.PI*2/3
  return {position:[.8*Math.sin(a),1.6*Math.sin(a+.8),1.2*Math.cos(a)],
   rotation:[-2*Math.cos(a),6*Math.sin(a),-1.5*Math.sin(a+.5)]}
 }
+// The astrolabe staff floats on its own clock through every clip that leaves it alone.
+function float(clips){
+ for(const [name,clip] of Object.entries(clips)){
+  if(clip.bones.staff)continue
+  const period=name.endsWith('.idle')?3.2:3
+  clip.bones.staff={}
+  for(const channel of ['position','rotation']){
+   clip.bones.staff[channel]=Object.fromEntries(Array.from({length:Math.round(clip.animation_length*20)+1},(_,i)=>
+    [(i/20).toFixed(2),hover(i/20*3/period)[channel].map(x=>+x.toFixed(4))]))
+  }
+ }
+}
 export function animate(p){
+ if(p.custodian){
+  const clips=keep(p,p.id==='zenith_keeper'?{staff:hover(0)}:{})
+  bake(p.id,clips)
+  if(p.id==='zenith_keeper')float(clips)
+  return bakeSpins(p,clips)
+ }
  if(p.menagerie){
   const clips=bakeSpins(p,perform(p))
   if(clips['animation.modelling.'+p.id+'.death'])return clips
@@ -142,14 +161,6 @@ export function animate(p){
  const fall=clips['animation.modelling.'+p.id+'.death']=death(p,clips['animation.modelling.'+p.id+'.idle'])
  if(p.action==='inscribe')fall.bones.quill.scale={'0.00':[.7,.7,.7]}
  bake(p.id,clips)
- if(p.id==='zenith_keeper')for(const [name,clip] of Object.entries(clips)){
-  if(clip.bones.staff)continue
-  const period=name.endsWith('.idle')?3.2:3
-  clip.bones.staff={}
-  for(const channel of ['position','rotation']){
-   clip.bones.staff[channel]=Object.fromEntries(Array.from({length:Math.round(clip.animation_length*20)+1},(_,i)=>
-    [(i/20).toFixed(2),hover(i/20*3/period)[channel].map(x=>+x.toFixed(4))]))
-  }
- }
+ if(p.id==='zenith_keeper')float(clips)
  return clips
 }

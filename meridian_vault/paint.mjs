@@ -30,6 +30,8 @@ export function paint(p){
  for(const {paint:full,size:[w,h,d],uv:[u,v]} of tiles.values()){
   // A mark after @ adds a detail to the front face of the base material.
   const [m,mark]=full.split('@')
+  // A custodian brings its own surfaces: a base ramp and a function that repaints single pixels.
+  const own=p.paints?.[m]
   function face(a,b,W,H,side){
    const front=side==='front',symbol=['vermillion','azure','ochre'].includes(m)
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -56,7 +58,7 @@ export function paint(p){
      if(H>4&&y>=H-1-(x*7+Math.floor(x/2)*5)%3)t-=1
      if(m==='wax'&&y<2+(x*3)%5)t=4
     }
-    let pal=m==='window'?'gold':m==='enamel'?'robe':m==='blade'?'ivory':m==='script'?'wax':symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
+    let pal=own?own[0]:m==='window'?'gold':m==='enamel'?'robe':m==='blade'?'ivory':m==='script'?'wax':symbol?'ivory':m==='sigil'?'robe':m==='face'?'ink':m==='prism'?'jade':m
     if(m==='prism'){
      const top=b===0&&a===d
      t=(top?[5,4,4,3]:[3,2,1,0])[y*W+x]
@@ -141,6 +143,13 @@ export function paint(p){
      if(y===ey&&(x===pl||x===pr))hex=ramps.ink[0]
      else if(y===ey&&(x===pl-1||x===pr+1))hex=ramps.ivory[5]
      else if(Math.abs(y-ey)<=1&&Math.min(Math.abs(x-pl),Math.abs(x-pr))<=2)hex=ramps[pal][3]
+    }
+    if(own){
+     // Custodian art names the sides from the creature's own view. Eight zeros cut a hole.
+     const from=side==='left'?'right':side==='right'?'left':side
+     hex=own[1]({x,y,w:W,h:H,i,j,side:from,box:[w,h,d],mark,tone:t,hex,patch,ramps})??hex
+     put(hex==='00000000'?null:hex)
+     continue
     }
     put(draw(p,mark,spot,hex,ramps[pal]))
    }

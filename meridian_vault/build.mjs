@@ -126,6 +126,8 @@ for(const p of products){
  if(p.kart)ride({p,files})
  drive(id,clips,states,client.scripts)
  wireSpins(p,{client,states,clips})
+ // A custodian can add its own clocks once the shared states exist.
+ p.custodian?.wire?.({client,states,clips,files,ctl})
  client.scripts.pre_animation??=[]
  client.scripts.pre_animation.push('v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;')
  if(id==='vigil_cantor')states.death.on_entry.push('v.dying_at = q.life_time;')

@@ -1,5 +1,6 @@
 import {secondWatch} from './watch.mjs'
 import {menagerie} from './menagerie.mjs'
+import {install} from './custodians.mjs'
 export const products=[]
 function rig(id,story,span,center,width,height,yaw=.44,pitch=.24,action){
  const bones=[],p={id,action,title:id.split('_').map(x=>x[0].toUpperCase()+x.slice(1)).join(' '),story,span,center,collision:{width,height},bones,mob:true,yaw,pitch}
@@ -23,7 +24,7 @@ function rig(id,story,span,center,width,height,yaw=.44,pitch=.24,action){
  return [joint,box,dial]
 }
 const sides=[-1,1]
-{
+if(!install(rig,products,'zenith_keeper')){
  const [j,b,d]=rig('zenith_keeper','An independent astrolabe floats beside the keeper and channels its attacks.',78,27,1.5,3)
  b('ink',0,26,0,15,16,9)
  b('gold',0,20,0,17,3,10)
@@ -68,7 +69,7 @@ const sides=[-1,1]
  for(const s of sides)b('ivory',27+s*4,45,-4,3,12,3,-s*24)
  d(27,48,-4,5)
 }
-{
+if(!install(rig,products,'solstice_hart')){
  const [j,b,d]=rig('solstice_hart','This stag carries the two branches of the solar calendar. Its antlers dip to trace the shortest day.',61,22,1.2,1.85,.66,.15)
  b('ink',0,16,0,11,10,22)
  b('ivory',0,20,1,13,5,20)
@@ -110,7 +111,7 @@ const sides=[-1,1]
   b('jade',x,3,z-3,3,1,1)
  }
 }
-{
+if(!install(rig,products,'escapement_crab')){
  const [j,b,d]=rig('escapement_crab','A six-legged mechanic tests worn gear teeth with two hinged pincers.',60,10,1.45,1.1,.48,.42)
  b('ink',0,8,0,18,8,14)
  b('bronze',0,11,0,20,3,16)
@@ -138,7 +139,7 @@ const sides=[-1,1]
   b('gold',s*9,10,-21,3,5,8,0,0,-s*12)
  }
 }
-{
+if(!install(rig,products,'equinox_ray')){
  const [j,b,d]=rig('equinox_ray','A sky ray sweeps dust from the star charts with articulated porcelain fins. Its tail marks true north.',76,16,1.4,1.3,.57,.52)
  b('ink',0,16,0,14,8,25)
  b('ivory',0,19,-2,16,5,19)
@@ -175,7 +176,7 @@ const sides=[-1,1]
  b('gold',0,16,27,2,2,7)
  b('jade',0,16,30,5,2,5,0,0,45)
 }
-{
+if(!install(rig,products,'vellum_hare')){
  const [j,b,d]=rig('vellum_hare','A walking courier listens for a chime with two long ears and presents a sealed almanac.',41,16,1,1.6,.53,.21)
  b('robe',0,10,0,10,10,8)
  b('gold',0,7,0,11,2,9)
@@ -205,7 +206,7 @@ const sides=[-1,1]
  for(const y of [6,12])b('gold',0,y,-8,11,1,4)
  d(0,9,-10,4)
 }
-{
+if(!install(rig,products,'vigil_cantor')){
  const [j,b,d]=rig('vigil_cantor','A choir of blue flames keeps time in the unlit stacks. The cantor swings two censers beneath a double brass crown.',59,24,1,2.65)
  b('ink',0,15,0,10,20,9)
  b('robe',0,11,0,13,12,11)
@@ -245,12 +246,12 @@ const sides=[-1,1]
   b('gold',s*10,7,0,5,2,5)
  }
 }
-secondWatch(rig)
+secondWatch(rig,id=>install(rig,products,id))
 menagerie(rig,products)
 for(const p of products){
  p.grounded=/hart|crab|hare|carillon/.test(p.id)
  p.action??=({zenith_keeper:'calibrate',solstice_hart:'bow',escapement_crab:'pinch',equinox_ray:'bank',vellum_hare:'present',vigil_cantor:'chime'})[p.id]
- for(const bone of p.bones)for(const c of bone.cubes){
+ if(!p.custodian)for(const bone of p.bones)for(const c of bone.cubes){
   if(p.id==='solstice_hart'&&c.paint==='robe'&&c.size[0]===14)c.paint='vermillion'
   if(p.id==='vellum_hare'&&bone.name==='parcel'&&c.paint==='robe')c.paint='vermillion'
   if(p.id==='zenith_keeper'&&c.paint==='ivory'&&c.size[0]===9)c.paint='azure'

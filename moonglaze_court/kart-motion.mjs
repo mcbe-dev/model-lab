@@ -8,16 +8,9 @@
 //   sparks   time = seconds in the drift; stage one at 0.6 s, stage two at 1.6 s, flicker from 2 s
 import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
+import {wave, smooth, hold, strike} from './curves.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
-const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
-const smooth = t => {
- const v = max(0, min(1, t))
- return v * v * (3 - 2 * v)
-}
-const hold = (u, rise, peak, fall, end) => smooth((u - rise) / (peak - rise)) * (1 - smooth((u - fall) / (end - fall)))
-const strike = (u, at, width) => max(0, 1 - abs(u - at) / width) ** 2
-const pop = t => min(1, 5 * t) * (1 - t) * 1.2
 const bounce = (u, at, depth) => depth * (strike(u, at, .12) - .35 * strike(u, at + .16, .1))
 const span = (u, from, to) => min(1, max(0, (u - from) / (to - from)))
 

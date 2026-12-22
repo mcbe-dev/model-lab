@@ -62,7 +62,7 @@ for(const task of tasks){
  const {owner,source,common,prev}=task
  const members=products.filter(p=>p===owner||own(p,owner))
  const metadata=fs.existsSync(owner+'/models.mjs')?(await import('../'+owner+'/models.mjs')).products:[]
- const renderer=fingerprint([common,snapshot(source.filter(f=>!/(build|docs|check|models|blocks|bosses|friends|young|watch)\.mjs$/.test(f)&&(!/\/motion\.mjs$|\/creatures\//.test(f)||owner==='meridian_vault')))])
+ const renderer=fingerprint([common,snapshot(source.filter(f=>!/(build|docs|check|models|blocks|bosses|friends|young|watch)\.mjs$/.test(f)&&(!/\/motion\.mjs$|\/(creatures|machines|karts)\//.test(f)||owner==='meridian_vault')))])
  const plans={}
  const scene=scenes(owner)
  const sceneHash=owner.includes('/')?null:hash(scene)

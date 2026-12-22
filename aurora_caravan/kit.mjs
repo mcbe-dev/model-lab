@@ -32,7 +32,7 @@ export function product(list, id, options) {
   const total = Math.round((to - from) / width), step = (to - from) / total
   for (let i = 0; i < total; i++) {
    const length = lengths[i % lengths.length], along = from + step * (i + .5), y = top - length / 2
-   const style = paint + ':' + i % 3
+   const style = paint + (paint.includes(':') ? '' : ':') + i % 3
    if (axis === 'z') box(style, at, y, along, thick, length, width, {roll: Math.sign(at) * flare, pivot: [at, top, along]})
    else box(style, along, y, at, width, length, thick, {pitch: -Math.sign(at) * flare, pivot: [along, top, at]})
   }

@@ -70,6 +70,35 @@ function strands(name, middle, seed = 0) {
   return tone(name, level)
  }
 }
+// Locks of fur two texels wide that end in a single texel, scattered over a calm plane.
+function tufts(name, middle, seed = 0) {
+ return f => {
+  const {x, y, W, H, side} = f
+  if (side === 5) return tone(name, middle - 2 + (cluster(f, seed) > .7 ? 1 : 0))
+  const long = side === 4 ? 4 : 5, pair = Math.floor((x + side) / 2), shift = Math.floor(noise(pair, side, seed + 3) * long)
+  const row = Math.floor((y + shift) / long), tip = (y + shift) % long === long - 1 && (x + side) % 2
+  const n = tip ? .5 : noise(pair, row, seed + W + side * 7)
+  if (side === 4) return tone(name, middle + (n < .12 ? -1 : n < .3 ? 0 : 1))
+  let level = middle + (n > .78 ? 1 : n < .22 ? -1 : 0)
+  if (y === 0) level = middle + 1
+  if (H > 3 && y >= H - 1 - (H > 6 && noise(pair, side, seed + 8) > .5 ? 1 : 0)) level = middle - 1
+  return tone(name, level)
+ }
+}
+// Smooth skin: a lit back, a calm flank and one soft step into shadow.
+function skin(name, middle, seed = 0) {
+ return f => {
+  const {x, y, W, H, side} = f, n = cluster(f, seed + 5)
+  if (side === 5) return tone(name, middle - 2 + (n > .72 ? 1 : 0))
+  if (side === 4) return tone(name, middle + (n > .84 ? 2 : n < .2 ? 0 : 1))
+  const turn = H * .66 + noise(Math.floor(x / 3), side, seed + 2) * 1.8
+  return tone(name, middle + (y === 0 && H > 1 ? 1 : 0) - (H > 3 && y > turn ? 1 : 0) + (n > .86 && y < turn ? 1 : 0) - (H > 2 && y === H - 1 ? 1 : 0))
+ }
+}
+const shade = coat => {
+ const [, name, level, seed] = coat.match(/^([a-z]+)(\d)(\d*)$/)
+ return [name, Number(level), Number(seed)]
+}
 const flake = `
 ...#.#...
 ....#....
@@ -644,6 +673,36 @@ const styles = {
  spark1: f => tone('glow', 3 + runs(f)),
  spark2: f => tone('lamp', 2 + runs(f)),
  spark3: f => tone('blush', 2 + runs(f)),
+ // Coats and gear for the founding creatures. They follow the machines: broad
+ // planes, a light upper edge and few connected clusters. The argument names a
+ // ramp and its middle level, such as tuft:fur5 or sleek:hide2.
+ tuft: (f, coat) => tufts(...shade(coat))(f),
+ sleek: (f, coat) => skin(...shade(coat))(f),
+ // Waxed canvas: a contact shadow under the lid, one lit edge and brass corners.
+ satchel(f) {
+  const {x, y, W, H, side} = f, n = cluster(f, 5)
+  if (side > 3) return tone('cloth', side === 4 ? 4 + (n > .74 ? 1 : n < .26 ? -1 : 0) : 1 + (n > .6 ? 1 : 0))
+  if (Math.min(W, H) > 4 && y > H - 3 && (x < 2 || x > W - 3) && (y === H - 1 || x === 0 || x === W - 1)) return tone('brass', y === H - 1 ? 2 : 3)
+  if (y === 0 || y === H - 1) return tone('cloth', 1)
+  const fold = y > H * .62 + noise(Math.floor(x / 2), side, 3) * 1.6
+  return tone('cloth', 3 + (x === 0 ? 1 : 0) - (x === W - 1 || fold ? 1 : 0) + (n > .84 && !fold ? 1 : 0))
+ },
+ // Woven webbing with darker selvedges and brass eyelets along the middle.
+ girth(f) {
+  const {x, y, W, H, side} = f, [across, span, along] = W > H ? [y, H, x] : [x, W, y]
+  if (span < 3) return tone('cloth', 3 + (across === 0 ? 1 : 0) - (side === 5 ? 1 : 0) - (along % 5 === 4 ? 1 : 0))
+  if (across === 0 || across === span - 1) return tone('cloth', across && W > H || side === 5 ? 1 : 2)
+  if (span % 2 && across === (span - 1) / 2 && along % 5 === 2 && along < Math.max(W, H) - 1) return tone('brass', 3)
+  return tone('cloth', 3 + (cluster(f, 2) > .72 ? 1 : 0))
+ },
+ // Cast brass buckle around a mint stone.
+ clasp(f) {
+  const {x, y, W, H, side} = f, edge = border(f), small = Math.min(W, H)
+  if (small < 3) return tone('brass', 2 + (side === 4 || y === 0 ? 1 : 0) - (side === 5 ? 1 : 0) + (x + y === 1 ? 1 : 0))
+  if (edge === 0) return tone('brass', y === 0 || x === 0 && y < H - 1 ? 4 - (x + y > small ? 1 : 0) : 1 + (x === W - 1 ? 1 : 0))
+  if (edge === 1 && small > 4) return tone('strap', y === 1 ? 0 : 1)
+  return tone('mint', x + y < small ? 4 : 2)
+ },
  // Preview arm, not exported
  sleeve: f => styles.coat(f),
  mitten: f => tone('black', 2 + (cluster(f) > .6 ? 1 : 0) + (f.side === 4 ? 1 : 0)),
@@ -664,7 +723,7 @@ function glass({side, x, y, W, H}, name) {
 
 // A machine or kart can bring paints of its own from its module.
 export const addStyles = more => Object.assign(styles, more)
-export {tone, noise, cluster, border, runs}
+export {tone, noise, cluster, border, runs, solid, strands, tufts, skin, styles}
 export function color(paint, f, paints) {
  const [style, argument] = paint.split(':')
  return (paints?.[style] ?? styles[style])(f, argument)

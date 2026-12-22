@@ -35,12 +35,27 @@ export function paint(p){
   height=2**Math.ceil(Math.log2(y+line))
  }while(height>width)
  const im=new PNG({width,height})
- for(const {uv:[u,v],size:[w,h,d],paint} of boxes){
-  function face(a,b,W,H,top=0){
+ for(const {uv:[u,v],size:[w,h,d],origin:[ox,oy,oz],paint} of boxes){
+  // A creature may bring its own surfaces. Its finish turns a texel into [material, tone] and the shared edge
+  // light and shading still go on top, or into [material, tone, true] to set the texel exactly. at is the
+  // texel's place on the unrotated cube in model pixels, so a pattern can run on across neighbouring cubes.
+  const finish=p.finishes?.[paint]
+  const place={
+   front:(x,y)=>[ox+x+.5,oy+h-y-.5,oz],back:(x,y)=>[ox+w-x-.5,oy+h-y-.5,oz+d],
+   'x+':(x,y)=>[ox+w,oy+h-y-.5,oz+x+.5],'x-':(x,y)=>[ox,oy+h-y-.5,oz+d-x-.5],
+   top:(x,y)=>[ox+x+.5,oy+h,oz+d-y-.5],bottom:(x,y)=>[ox+x+.5,oy,oz+y+.5]
+  }
+  function face(a,b,W,H,top,side){
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
     const X=x+a+u,Y=y+b+v
     const wave=Math.sin(X*.89+Math.floor(Y/2)*1.2)+Math.cos(Y*1.7+Math.floor(X/3))
     let mat=paint,tone=2+top+(wave>.78?1:wave<-.98?-1:0)
+    if(finish){
+     const [m,n,exact]=finish({x,y,W,H,w,h,d,side,wave,at:place[side](x,y)})
+     if(exact){im.data.writeUInt32BE(colors[m][Math.max(0,Math.min(5,n))],4*(Y*width+X));continue}
+     mat=m
+     tone=n+top
+    }
     if(paint==='reef'&&wave< -1.36)mat='bronze'
     if(paint==='blade'){
      // Machine blades carry two dark bands on ivory, after the Ember Rotor in Cinder Foundry.
@@ -67,8 +82,8 @@ export function paint(p){
     im.data.writeUInt32BE(colors[mat][Math.max(0,Math.min(5,tone))],4*(Y*width+X))
    }
   }
-  face(d,0,w,d,1);face(d+w,0,w,d,-1)
-  face(0,d,d,h);face(d,d,w,h);face(d+w,d,d,h);face(w+2*d,d,w,h)
+  face(d,0,w,d,1,'top');face(d+w,0,w,d,-1,'bottom')
+  face(0,d,d,h,0,'x-');face(d,d,w,h,0,'front');face(d+w,d,d,h,0,'x+');face(w+2*d,d,w,h,0,'back')
  }
  return im
 }

@@ -3,6 +3,7 @@ import {products} from './models.mjs'
 import {kartMotion} from './kart-motion.mjs'
 import * as creatures from './creatures/index.mjs'
 import * as machines from './machines/index.mjs'
+import * as karts from './karts/index.mjs'
 
 function poser(bones) {
  const pose = {}
@@ -63,7 +64,7 @@ export const motions = {
  fan_skiff: machines.fan_skiff.motion,
  stilt_boiler: machines.stilt_boiler.motion
 }
-for (const p of products) if (p.kart) motions[p.id] = kartMotion(p)
+for (const p of products) if (p.kart) motions[p.id] = kartMotion(p, karts[p.id].motion)
 const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)

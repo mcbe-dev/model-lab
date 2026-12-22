@@ -1,6 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
-import {vehicle, tire, stack, driftKit, booster} from './parts.mjs'
+import {tire, wheelStyles} from '../wheels.mjs'
+import {vehicle, stack, driftKit, booster, flywheel, engine} from './parts.mjs'
 
 export function model(creature) {
  const {bone, box, drum} = creature('crucible_coupe', {
@@ -34,6 +35,7 @@ export function model(creature) {
  for (const s of sides) box('plate', s * 7, 9.5, 12.5, 1, 5, 5)
  for (const s of sides) stack(bone, box, side(s), s * 4, 16.5, 13.5, 'body')
  booster(bone, box, {y: 9, z: 13, canister: [4.5, 12.5, 12, 2, 2, 5]})
+ flywheel(bone, box, 8.25, 13, 12.5, 7, 1, {rim: 'iron', spoke: 'copper'})
  bone('hatch', 0, 15, 15.5, 'body')
  box('plate', 0, 15.5, 13.5, 3, 1, 4)
  bone('steering', 0, 12, -3.5, 'body')
@@ -46,11 +48,15 @@ export function model(creature) {
  box('steel', 0, 11, -6.5, 1, 1, 1)
 
  for (const s of sides) {
-  bone('knuckle_front_' + side(s), s * 11, 4.5, -11)
-  bone('wheel_front_' + side(s), s * 11, 4.5, -11, 'knuckle_front_' + side(s))
-  tire(box, s * 11, 4.5, -11, 4, 9, s)
-  bone('wheel_rear_' + side(s), s * 11, 5, 12)
-  tire(box, s * 11, 5, 12, 4, 10, s)
+  bone('knuckle_front_' + side(s), s * 11, 4.75, -11)
+  bone('wheel_front_' + side(s), s * 11, 4.75, -11, 'knuckle_front_' + side(s))
+  tire(box, s * 11, 4.75, -11, 4, 9, s)
+  bone('wheel_rear_' + side(s), s * 11, 5.25, 12)
+  tire(box, s * 11, 5.25, 12, 4, 10, s)
  }
- driftKit(bone, box, 11, 5, 12)
+ driftKit(bone, box, 11, 5.25, 12)
 }
+
+export const motion = {...engine}
+
+export const styles = {...wheelStyles}

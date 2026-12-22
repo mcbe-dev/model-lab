@@ -1,21 +1,13 @@
 import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
-import {poseAt} from './rig.mjs'
+import {poseAt, rotate} from './rig.mjs'
+import {wave, smooth, drop, hold, bounce, recoil} from './curves.mjs'
 
 // Kart motion. Base states (idle, drive, reverse) and one-shot actions run in the main
 // controller. Steering, drift, acceleration and wheel spin are layers that the game adds on
 // top with their own weights, so every layer clip holds a pure offset from the rest pose.
 
-const {sin, cos, PI, max, min, abs} = Math
-const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
-const smooth = t => {
- const v = max(0, min(1, t))
- return v * v * (3 - 2 * v)
-}
-const drop = t => max(0, min(1, t)) ** 2
-const hold = (u, rise, peak, fall, end) => smooth((u - rise) / (peak - rise)) * (1 - smooth((u - fall) / (end - fall)))
-const bounce = (u, at, width) => max(0, 1 - abs(u - at) / width) ** 2
-const recoil = u => sin(PI * min(1, u * 1.6) ** .7) * (u < .625 ? 1 : 0)
+const {sin, PI, max, abs} = Math
 const bell = phase => smooth((phase - .06) / .2) * (1 - smooth((phase - .55) / .39))
 
 // Turns of the wheels per second in the previews. The game drives the same layer from the
@@ -24,12 +16,16 @@ const pace = {
  idle: 0, drive: 2, reverse: -1, airborne: 1.5, land: 1.5, start: 0, boost: 3, nitro: 4, item: 2,
  spin: 1, slip: 2, bump: 1, launch: 1, respawn: 0, finish: 1.5, showoff: 0, hit: 0, death: 0
 }
+// Seconds of the engine layer per second of preview. Looping clips need whole engine cycles.
+const revs = {idle: 1, engine: 1, start: 2.5, boost: 3, nitro: 4, showoff: 1.5, respawn: 1, hit: 1}
+const engineTime = (key, time) => key === 'death' ? .4 * (1 - Math.exp(-time / .4)) : (revs[key] ?? 2) * time
 
 export const kartClips = [
  {key: 'idle', length: 2, loop: true},
  {key: 'drive', length: 1, loop: true, travel: true},
  {key: 'reverse', length: 1, loop: true},
  {key: 'wheels', length: 1, loop: true, layer: true, extra: {anim_time_update: 'math.mod(q.anim_time + q.delta_time * v.rate + 1.0, 1.0)'}},
+ {key: 'engine', length: 2, loop: true, layer: true, extra: {anim_time_update: 'math.mod(q.anim_time + q.delta_time * v.rev + 2.0, 2.0)'}},
  {key: 'steer_left', length: 2, loop: true, layer: true},
  {key: 'steer_right', length: 2, loop: true, layer: true},
  {key: 'drift_left', length: 3, loop: true, layer: true},
@@ -57,7 +53,9 @@ export const kartClips = [
 // the rider's hands, so the layers fade out while they play.
 export const steadyActions = ['start', 'boost', 'nitro', 'item']
 
-export function kartMotion(product) {
+// `own` holds the clips of one kart's own parts. Each function runs after the shared clip of
+// the same key and adds to it.
+export function kartMotion(product, own = {}) {
  const {bones, kart} = product
  const names = bones.map(b => b.name)
  const bike = kart.kind === 'bike'
@@ -91,7 +89,7 @@ export function kartMotion(product) {
  const steering = (p, k) => {
   if (bike) {
    p.turn('lean', 0, 0, -10 * k)
-   p.move('lean', 0, .35 * abs(k))
+   p.move('lean', 0, .5 * abs(k))
    p.turn('fork', 0, -10 * k)
    return
   }
@@ -103,7 +101,7 @@ export function kartMotion(product) {
   if (bike) {
    p.turn('heart', 0, -20 * k)
    p.turn('lean', 0, 0, -6 * k)
-   p.move('lean', 0, .2 * abs(k))
+   p.move('lean', 0, .35 * abs(k))
    p.turn('fork', 0, -15 * k)
   } else {
    p.turn('heart', 0, -24 * k)
@@ -127,6 +125,8 @@ export function kartMotion(product) {
   reverse(p, u) {
    exhaust(p, u, 2, .9, [0, 8, -3])
   },
+  // The engine turns at its own speed while the kart runs: belts, fans and flywheels only.
+  engine() {},
   wheels(p, u) {
    for (const name of wheels) p.turn(name, -360 * u * (name.startsWith('wheel_front') ? ratio : 1))
   },
@@ -281,6 +281,26 @@ export function kartMotion(product) {
    exhaust(p, u, 2, (1 - smooth(u / .6)) + .8 * cough)
   }
  }
+ // Coil springs stand on the axles and hold the body. They follow the height of the body above
+ // them in every clip, so weight transfer shows as one spring closing while another opens.
+ const springs = bones.filter(b => b.name.startsWith('spring_')).map(({name, pivot, cubes}) => ({
+  name, pivot, height: max(...cubes.map(c => c.origin[1] + c.size[1])) - pivot[1]
+ }))
+ const seat = bone('body').pivot
+ for (const {key} of kartClips) {
+  const shared = motion[key]
+  motion[key] = (p, u) => {
+   shared(p, u)
+   own[key]?.(p, u)
+   const {position: [, rise] = [0, 0, 0], rotation = [0, 0, 0]} = p.pose.body ?? {}
+   if (!rise && rotation.every(v => !v)) return
+   const [a, b, c] = rotation.map((v, i) => v * (i === 1 ? 1 : -1) * PI / 180)
+   for (const {name, pivot, height} of springs) {
+    const mount = [pivot[0] - seat[0], pivot[1] + height - seat[1], pivot[2] - seat[2]]
+    p.grow(name, 1, max(.35, 1 + (rotate(mount, [a, b, c])[1] - mount[1] + rise) / height), 1)
+   }
+  }
+ }
  return motion
 }
 
@@ -296,8 +316,9 @@ function mixPose(pose, layer, weight) {
  return pose
 }
 const frac = v => v - Math.floor(v)
-export function layered(bones, clips, base, time, layers = [], turns = 0) {
+export function layered(bones, clips, base, time, layers = [], turns = 0, engine = time) {
  const pose = poseAt(bones, clips[base], time)
+ mixPose(pose, poseAt(bones, clips.engine, 2 * frac(engine / 2)), 1)
  for (const [key, weight, at = time] of layers) mixPose(pose, poseAt(bones, clips[key], at), weight)
  return mixPose(pose, poseAt(bones, clips.wheels, frac(turns)), 1)
 }
@@ -305,15 +326,17 @@ export function layered(bones, clips, base, time, layers = [], turns = 0) {
 export function preview(bones, clips, key, time) {
  const {animation_length: length} = clips[key], u = time / length
  const fade = hold(u, .05, .2, .8, .95)
- const drive = (layers, rate = 2) => layered(bones, clips, 'drive', time % 1, layers, rate * time)
+ const engine = engineTime(key, time)
+ const drive = (layers, rate = 2) => layered(bones, clips, 'drive', time % 1, layers, rate * time, engine)
  switch (key) {
-  case 'wheels': return layered(bones, clips, 'idle', time, [], time)
+  case 'wheels': return layered(bones, clips, 'idle', time, [], time, engine)
+  case 'engine': return layered(bones, clips, 'idle', time, [], 0, engine)
   case 'steer_left': case 'steer_right': case 'accelerate': case 'brake': return drive([[key, fade]])
   case 'drift_left': case 'drift_right': {
    return drive([[key, fade], ['drift_charge', fade]])
   }
   case 'drift_charge': return drive([['drift_left', 1, time], [key, 1]])
-  default: return layered(bones, clips, key, time, [], (pace[key] ?? 0) * time)
+  default: return layered(bones, clips, key, time, [], (pace[key] ?? 0) * time, engine)
  }
 }
 // Layer stacks that can meet in game. The tests sample every base and steady action with

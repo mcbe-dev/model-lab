@@ -8,17 +8,6 @@ import {side} from '../../_build/sides.mjs'
 // Motion previews look from behind so the booster and the drift sparks stay in view.
 export const vehicle = {role: 'Vehicle', yaw: .72, pitch: .24, motionYaw: 2.3}
 
-// A tire is four bars crossed at 45 degrees, so it reads round while it spins. The diagonal
-// bars sit half a unit inside the sidewall so no two faces share a plane. The ivory spoke
-// shows the spin and stays inside the tread on every turn.
-export function tire(box, x, y, z, w, size, out, k = Math.round(size * .3)) {
- box('slate', x, y, z, w, size, k)
- box('slate', x, y, z, w, k, size)
- for (const pitch of [45, -45]) box('slate', x, y, z, w - 1, k, size, {pitch})
- box('ivory', x, y, z, w + 1, 1, size - 3)
- box('plate', x + out * (w / 2 + .5), y, z, 1, k, k)
-}
-
 // Exhaust stack: a copper collar, an iron cap and three puffs that rise from it.
 export function stack(bone, box, tag, x, y, z, parent) {
  bone('exhaust_' + tag, x, y, z, parent)
@@ -44,6 +33,29 @@ export function driftKit(bone, box, x, y, z, parent = 'heart') {
   })
  }
 }
+
+// Coil spring between an axle and the body: a rod with loose coils. The kart rig scales it
+// along its length to follow the body, so the coils close up under load.
+export function spring(bone, box, name, x, y, z, height, {parent = 'heart', paint = 'steel', width = 2} = {}) {
+ bone('spring_' + name, x, y, z, parent)
+ box('slate', x, y + height / 2, z, 1, height, 1)
+ for (let at = .5; at < height; at += 2) box(paint, x, y + at, z, width, 1, width)
+}
+
+// Spoked flywheel on the engine side: eight rim segments, two spokes and a cap. It turns in
+// the engine layer about its axle.
+export function flywheel(bone, box, x, y, z, size, out, {parent = 'body', rim = 'steel', spoke = 'red'} = {}) {
+ const radius = (size - 1) / 2, length = Math.round(size * Math.tan(Math.PI / 8))
+ bone('flywheel', x, y, z, parent)
+ for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4
+  box(rim, x, y + radius * Math.cos(a), z + radius * Math.sin(a), 1, 1, length, {pitch: i * 45})
+ }
+ box(spoke, x, y, z, 1, size - 2, 1)
+ box(spoke, x, y, z, 1, 1, size - 2)
+ box('copper', x + out * .5, y, z, 1, 2, 2)
+}
+export const engine = {engine(p, u) { p.turn('flywheel', -1080 * u) }}
 
 // The booster sleeps inside the engine. Boost slides it out of the back; nitro slides it
 // out, then extends the sleeve and swings two canisters out of the engine sides.

@@ -1,6 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
-import {vehicle, tire, driftKit, booster} from './parts.mjs'
+import {tire, wheelStyles} from '../wheels.mjs'
+import {vehicle, driftKit, booster, flywheel, engine} from './parts.mjs'
 
 export function model(creature) {
  const {bone, box} = creature('piston_cycle', {
@@ -27,6 +28,7 @@ export function model(creature) {
   bone('smoke_' + side(s) + '_' + i, s * 3.5, 6, 12, 'lean')
   box('smoke', s * 3.5, 6, 12, 2, 2, 2)
  }
+ flywheel(bone, box, 3.5, 8.5, -1.5, 6, 1)
  booster(bone, box, {y: 14, z: 12, small: true, canister: [1.5, 14, 11.5, 1, 2, 4]})
  bone('hatch', 0, 15.5, 15, 'body')
  box('plate', 0, 16, 13.5, 3, 1, 3)
@@ -39,9 +41,13 @@ export function model(creature) {
   box('slate', s * 6.5, 18.5, -9, 2, 1, 1)
   box('steel', s * 3, 9, -11, 1, 9, 1)
  }
- bone('wheel_front', 0, 6, -12, 'fork')
- tire(box, 0, 6, -12, 3, 12, 1, 3)
- bone('wheel_rear', 0, 6, 11, 'lean')
- tire(box, 0, 6, 11, 3, 12, 1, 3)
- driftKit(bone, box, 0, 6, 11, 'lean')
+ bone('wheel_front', 0, 6.25, -12, 'fork')
+ tire(box, 0, 6.25, -12, 3, 12, 1, {hub: 2})
+ bone('wheel_rear', 0, 6.25, 11, 'lean')
+ tire(box, 0, 6.25, 11, 3, 12, 1, {hub: 2})
+ driftKit(bone, box, 0, 6.25, 11, 'lean')
 }
+
+export const motion = {...engine}
+
+export const styles = {...wheelStyles}

@@ -54,12 +54,14 @@ export function kartFiles(p, clips, files, {dimSteps, dimInterval, egg}) {
   textures: ['Array.glow[math.min(' + dimSteps + '.0, math.floor(v.cinder_fade / ' + dimInterval + '))]']
  }}}
  const steady = '(' + action + ' == 0' + steadyActions.map(key => ' || ' + action + ' == ' + (commands.indexOf(key) + 1)).join('') + ')'
+ const revving = Object.entries({start: 2.5, boost: 3, nitro: 4}).reduceRight((rest, [key, rate]) =>
+  '(' + action + ' == ' + (commands.indexOf(key) + 1) + ' ? ' + rate.toFixed(1) + ' : ' + rest + ')', '1.0 + math.min(1.0, 4.0 * q.ground_speed)')
  files['RP/entity/' + id + '.entity.json'] = {format_version: '1.10.0', 'minecraft:client_entity': {description: {
   identifier: type, geometry: {default: 'geometry.modelling.' + id}, textures,
   materials: {default: 'entity_emissive_alpha'},
   animations: {...Object.fromEntries(Object.keys(clips).map(name => [name.split('.').at(-1), name])), state: controller, drift_layer: layer},
   scripts: {
-   initialize: ['v.cinder_fade = 0.0; v.rate = 0.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0; v.drift_lock = 0.0;'],
+   initialize: ['v.cinder_fade = 0.0; v.rate = 0.0; v.rev = 1.0; v.turn = 0.0; v.gain = 0.0; v.last = 0.0; v.air = 0.0; v.steady = 1.0; v.drift_lock = 0.0;'],
    pre_animation: [
     'v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
     'v.cinder_fade = (' + dying + ') ? math.min(2.0, v.cinder_fade + q.delta_time) : 0.0;',
@@ -67,6 +69,9 @@ export function kartFiles(p, clips, files, {dimSteps, dimInterval, egg}) {
     'v.dir = q.ground_speed > 0.05 ? q.movement_direction(0) * -math.sin(q.body_y_rotation) + q.movement_direction(2) * math.cos(q.body_y_rotation) : 0.0;',
     // Wheel turns per second: ground speed over the rear tire circumference.
     'v.rate = math.lerp(v.rate, (v.dir < -0.3 ? -1.0 : 1.0) * q.ground_speed / ' + circumference + ', ' + ease(6) + ');',
+    // Engine speed: it idles at one, climbs with the ground speed and the revving actions and
+    // winds down with the machine.
+    'v.rev = math.lerp(v.rev, (' + dying + ') ? 0.0 : ' + revving + ', ' + ease(3) + ');',
     'v.air = q.is_on_ground ? 0.0 : v.air + q.delta_time;',
     'v.steady = math.lerp(v.steady, (!(' + dying + ') && v.air < 0.25 && ' + steady + ') ? 1.0 : 0.0, ' + ease(6) + ');',
     'v.drift_lock = math.lerp(v.drift_lock, (' + drift + ' != 0 && v.steady > 0.5) ? 1.0 : 0.0, ' + ease(9) + ');',
@@ -75,7 +80,7 @@ export function kartFiles(p, clips, files, {dimSteps, dimInterval, egg}) {
     'v.push = math.clamp(v.gain / 6.0, 0.0, 1.0); v.drag = math.clamp(-v.gain / 6.0, 0.0, 1.0);'
    ],
    animate: [
-    'state', 'drift_layer', 'wheels',
+    'state', 'drift_layer', 'wheels', 'engine',
     {steer_left: 'v.left * v.steady * (1 - v.drift_lock)'}, {steer_right: 'v.right * v.steady * (1 - v.drift_lock)'},
     {accelerate: 'v.push * v.steady'}, {brake: 'v.drag * v.steady'}
    ]

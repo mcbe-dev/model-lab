@@ -1,6 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
-import {vehicle, tire, stack, driftKit, booster} from './parts.mjs'
+import {tire, wheelStyles} from '../wheels.mjs'
+import {vehicle, stack, driftKit, booster} from './parts.mjs'
 
 export function model(creature) {
  const {bone, box} = creature('anvil_dragster', {
@@ -34,6 +35,14 @@ export function model(creature) {
  for (const s of sides) box('steel', s * 4, 19.5, 15, 1, 5, 2)
  box('blade', 0, 22.5, 15, 16, 1, 4)
  booster(bone, box, {y: 10, z: 13, canister: [3, 13.5, 12, 2, 2, 5]})
+ // Blower drive on the back of the engine: two pulleys and a belt.
+ for (const s of sides) {
+  bone('pulley_' + side(s), s * 3, 14.25, 16.75, 'body')
+  box('steel', s * 3, 14.25, 16.75, 3, 3, 1)
+  box('red', s * 3, 14.25, 17, 3, 1, 1)
+ }
+ bone('belt', 0, 14.25, 16.75, 'body')
+ for (const s of sides) box('slate', 0, 14.25 + s * 1.75, 16.75, 7, 1, 1)
  bone('hatch', 0, 17, 16, 'body')
  box('plate', 0, 17.5, 14.5, 3, 1, 3)
  bone('steering', 0, 12, -3, 'body')
@@ -44,11 +53,19 @@ export function model(creature) {
  box('steel', 0, 12, -3, 5, 1, 1)
 
  for (const s of sides) {
-  bone('knuckle_front_' + side(s), s * 8, 3.5, -15)
-  bone('wheel_front_' + side(s), s * 8, 3.5, -15, 'knuckle_front_' + side(s))
-  tire(box, s * 8, 3.5, -15, 3, 7, s)
-  bone('wheel_rear_' + side(s), s * 11.5, 7, 11)
-  tire(box, s * 11.5, 7, 11, 5, 14, s)
+  bone('knuckle_front_' + side(s), s * 8, 3.75, -15)
+  bone('wheel_front_' + side(s), s * 8, 3.75, -15, 'knuckle_front_' + side(s))
+  tire(box, s * 8, 3.75, -15, 3, 7, s, {hub: 3})
+  bone('wheel_rear_' + side(s), s * 11.5, 7.4, 11)
+  tire(box, s * 11.5, 7.4, 11, 5, 14, s, {hub: 3})
  }
- driftKit(bone, box, 11.5, 7, 11)
+ driftKit(bone, box, 11.5, 7.4, 11)
 }
+
+export const motion = {
+ engine(p, u) {
+  for (const s of sides) p.turn('pulley_' + side(s), 0, 0, 1080 * u)
+ }
+}
+
+export const styles = {...wheelStyles}

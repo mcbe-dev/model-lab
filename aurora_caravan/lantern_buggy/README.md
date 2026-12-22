@@ -6,7 +6,7 @@ The scout buggy rolls ahead over the drifts on knobbly tires. A turning aurora b
 
 Download the [standalone add-on](lantern_buggy.mcaddon), open the [Blockbench project](lantern_buggy.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:lantern_buggy ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 47 bones and 98 cubes. The kart has 36 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:lantern_buggy ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 134 cubes. The kart has 36 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 
@@ -31,11 +31,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 26 clips
 
-### All animations · 55.35 s
+### All animations · 55.15 s
 
 ![lantern_buggy full animation reel](previews/lantern_buggy-all.gif)
 
-idle → drive ×3 → reverse ×3 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
+idle → drive ×3 → reverse → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -47,7 +47,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_buggy idle](previews/lantern_buggy-idle.gif) | ![lantern_buggy drive](previews/lantern_buggy-drive.gif) |
 
-| [Reverse](previews/lantern_buggy-reverse.gif) · 1 s · loop | [Steer left](previews/lantern_buggy-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/lantern_buggy-reverse.gif) · 2 s · loop | [Steer left](previews/lantern_buggy-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![lantern_buggy reverse](previews/lantern_buggy-reverse.gif) | ![lantern_buggy steer_left](previews/lantern_buggy-steer_left.gif) |
 
@@ -71,7 +71,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_buggy start](previews/lantern_buggy-start.gif) | ![lantern_buggy boost](previews/lantern_buggy-boost.gif) |
 
-| [Nitro](previews/lantern_buggy-nitro.gif) · 3 s · hold | [Item](previews/lantern_buggy-item.gif) · 1.2 s · hold |
+| [Nitro](previews/lantern_buggy-nitro.gif) · 3 s · hold | [Item](previews/lantern_buggy-item.gif) · 1.4 s · hold |
 |:---:|:---:|
 | ![lantern_buggy nitro](previews/lantern_buggy-nitro.gif) | ![lantern_buggy item](previews/lantern_buggy-item.gif) |
 
@@ -87,7 +87,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_buggy ramp_jump](previews/lantern_buggy-ramp_jump.gif) | ![lantern_buggy respawn](previews/lantern_buggy-respawn.gif) |
 
-| [Show off](previews/lantern_buggy-show_off.gif) · 2.6 s · hold | [Finish](previews/lantern_buggy-finish.gif) · 2.4 s · hold |
+| [Show off](previews/lantern_buggy-show_off.gif) · 2.6 s · hold | [Finish](previews/lantern_buggy-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![lantern_buggy show_off](previews/lantern_buggy-show_off.gif) | ![lantern_buggy finish](previews/lantern_buggy-finish.gif) |
 

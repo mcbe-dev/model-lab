@@ -6,7 +6,7 @@ A narrow snow motorbike for the courier run. Its stove tank carries an aurora po
 
 Download the [standalone add-on](aurora_moto.mcaddon), open the [Blockbench project](aurora_moto.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:aurora_moto ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 45 bones and 87 cubes. The kart has 26 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:aurora_moto ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 47 bones and 110 cubes. The kart has 26 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 
@@ -31,11 +31,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 26 clips
 
-### All animations · 55.35 s
+### All animations · 55.15 s
 
 ![aurora_moto full animation reel](previews/aurora_moto-all.gif)
 
-idle → drive ×3 → reverse ×3 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
+idle → drive ×3 → reverse → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -47,7 +47,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![aurora_moto idle](previews/aurora_moto-idle.gif) | ![aurora_moto drive](previews/aurora_moto-drive.gif) |
 
-| [Reverse](previews/aurora_moto-reverse.gif) · 1 s · loop | [Steer left](previews/aurora_moto-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/aurora_moto-reverse.gif) · 2 s · loop | [Steer left](previews/aurora_moto-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![aurora_moto reverse](previews/aurora_moto-reverse.gif) | ![aurora_moto steer_left](previews/aurora_moto-steer_left.gif) |
 
@@ -71,7 +71,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![aurora_moto start](previews/aurora_moto-start.gif) | ![aurora_moto boost](previews/aurora_moto-boost.gif) |
 
-| [Nitro](previews/aurora_moto-nitro.gif) · 3 s · hold | [Item](previews/aurora_moto-item.gif) · 1.2 s · hold |
+| [Nitro](previews/aurora_moto-nitro.gif) · 3 s · hold | [Item](previews/aurora_moto-item.gif) · 1.4 s · hold |
 |:---:|:---:|
 | ![aurora_moto nitro](previews/aurora_moto-nitro.gif) | ![aurora_moto item](previews/aurora_moto-item.gif) |
 
@@ -87,7 +87,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![aurora_moto ramp_jump](previews/aurora_moto-ramp_jump.gif) | ![aurora_moto respawn](previews/aurora_moto-respawn.gif) |
 
-| [Show off](previews/aurora_moto-show_off.gif) · 2.6 s · hold | [Finish](previews/aurora_moto-finish.gif) · 2.4 s · hold |
+| [Show off](previews/aurora_moto-show_off.gif) · 2.6 s · hold | [Finish](previews/aurora_moto-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![aurora_moto show_off](previews/aurora_moto-show_off.gif) | ![aurora_moto finish](previews/aurora_moto-finish.gif) |
 

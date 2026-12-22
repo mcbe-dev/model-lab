@@ -6,7 +6,7 @@ The caravan's fastest kart wears a ski tip for a nose and a striped wing on its 
 
 Download the [standalone add-on](sled_racer.mcaddon), open the [Blockbench project](sled_racer.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:sled_racer ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 47 bones and 94 cubes. The kart has 30 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:sled_racer ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 130 cubes. The kart has 30 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 
@@ -31,11 +31,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 26 clips
 
-### All animations · 55.35 s
+### All animations · 55.15 s
 
 ![sled_racer full animation reel](previews/sled_racer-all.gif)
 
-idle → drive ×3 → reverse ×3 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
+idle → drive ×3 → reverse → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -47,7 +47,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![sled_racer idle](previews/sled_racer-idle.gif) | ![sled_racer drive](previews/sled_racer-drive.gif) |
 
-| [Reverse](previews/sled_racer-reverse.gif) · 1 s · loop | [Steer left](previews/sled_racer-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/sled_racer-reverse.gif) · 2 s · loop | [Steer left](previews/sled_racer-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![sled_racer reverse](previews/sled_racer-reverse.gif) | ![sled_racer steer_left](previews/sled_racer-steer_left.gif) |
 
@@ -71,7 +71,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![sled_racer start](previews/sled_racer-start.gif) | ![sled_racer boost](previews/sled_racer-boost.gif) |
 
-| [Nitro](previews/sled_racer-nitro.gif) · 3 s · hold | [Item](previews/sled_racer-item.gif) · 1.2 s · hold |
+| [Nitro](previews/sled_racer-nitro.gif) · 3 s · hold | [Item](previews/sled_racer-item.gif) · 1.4 s · hold |
 |:---:|:---:|
 | ![sled_racer nitro](previews/sled_racer-nitro.gif) | ![sled_racer item](previews/sled_racer-item.gif) |
 
@@ -87,7 +87,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![sled_racer ramp_jump](previews/sled_racer-ramp_jump.gif) | ![sled_racer respawn](previews/sled_racer-respawn.gif) |
 
-| [Show off](previews/sled_racer-show_off.gif) · 2.6 s · hold | [Finish](previews/sled_racer-finish.gif) · 2.4 s · hold |
+| [Show off](previews/sled_racer-show_off.gif) · 2.6 s · hold | [Finish](previews/sled_racer-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![sled_racer show_off](previews/sled_racer-show_off.gif) | ![sled_racer finish](previews/sled_racer-finish.gif) |
 

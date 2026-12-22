@@ -6,7 +6,7 @@ A hot rod built around the camp kettle. The stove engine up front breathes throu
 
 Download the [standalone add-on](kettle_rod.mcaddon), open the [Blockbench project](kettle_rod.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:kettle_rod ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 47 bones and 95 cubes. The kart has 34 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:kettle_rod ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 131 cubes. The kart has 34 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 
@@ -31,11 +31,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 26 clips
 
-### All animations · 55.35 s
+### All animations · 55.15 s
 
 ![kettle_rod full animation reel](previews/kettle_rod-all.gif)
 
-idle → drive ×3 → reverse ×3 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
+idle → drive ×3 → reverse → steer left → steer right → drift left → drift right → spark 1 → spark 2 → spark 3 → surge → brake → start → boost → nitro → item → spin → launch → slip → bump → ramp jump → respawn → show off → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -47,7 +47,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![kettle_rod idle](previews/kettle_rod-idle.gif) | ![kettle_rod drive](previews/kettle_rod-drive.gif) |
 
-| [Reverse](previews/kettle_rod-reverse.gif) · 1 s · loop | [Steer left](previews/kettle_rod-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/kettle_rod-reverse.gif) · 2 s · loop | [Steer left](previews/kettle_rod-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![kettle_rod reverse](previews/kettle_rod-reverse.gif) | ![kettle_rod steer_left](previews/kettle_rod-steer_left.gif) |
 
@@ -71,7 +71,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![kettle_rod start](previews/kettle_rod-start.gif) | ![kettle_rod boost](previews/kettle_rod-boost.gif) |
 
-| [Nitro](previews/kettle_rod-nitro.gif) · 3 s · hold | [Item](previews/kettle_rod-item.gif) · 1.2 s · hold |
+| [Nitro](previews/kettle_rod-nitro.gif) · 3 s · hold | [Item](previews/kettle_rod-item.gif) · 1.4 s · hold |
 |:---:|:---:|
 | ![kettle_rod nitro](previews/kettle_rod-nitro.gif) | ![kettle_rod item](previews/kettle_rod-item.gif) |
 
@@ -87,7 +87,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![kettle_rod ramp_jump](previews/kettle_rod-ramp_jump.gif) | ![kettle_rod respawn](previews/kettle_rod-respawn.gif) |
 
-| [Show off](previews/kettle_rod-show_off.gif) · 2.6 s · hold | [Finish](previews/kettle_rod-finish.gif) · 2.4 s · hold |
+| [Show off](previews/kettle_rod-show_off.gif) · 2.6 s · hold | [Finish](previews/kettle_rod-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![kettle_rod show_off](previews/kettle_rod-show_off.gif) | ![kettle_rod finish](previews/kettle_rod-finish.gif) |
 

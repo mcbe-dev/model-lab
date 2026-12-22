@@ -1,7 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
 import {wave, smooth, hold, drop, hit, death, plume, quiet} from '../moves.mjs'
-import {puffs, recoil, bounce, windDown} from './parts.mjs'
+import {puffs, wheel, recoil, bounce, windDown} from './parts.mjs'
 
 export function model(creature) {
  const {bone, box} = creature('snow_blower', {
@@ -26,11 +26,7 @@ export function model(creature) {
  box('steel', 0, 6, -11.5, 13, 4, 4)
  for (let i = 0; i < 4; i++) box('vane', 0, 6, -11.5, 12, 1, 9, {pitch: i * 45})
  for (const s of sides) for (const [name, z] of [['front', -2], ['rear', 9]]) {
-  bone('wheel_' + name + '_' + side(s), s * 7.5, 4.5, z)
-  box('rim', s * 7.5, 4.5, z, 3, 9, 3)
-  box('rim', s * 7.5, 4.5, z, 3, 3, 9)
-  box('rim', s * 7.5, 4.5, z, 3, 6, 6, {pitch: 45})
-  box('brass', s * 9.5, 4.5, z, 2, 3, 3)
+  wheel(bone, box, 'wheel_' + name + '_' + side(s), [s * 7.5, 4.5, z], {d: 9, w: 3, hub: [s]})
  }
 }
 

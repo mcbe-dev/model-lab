@@ -214,7 +214,7 @@ Right-click a kart to take its seat and drive it with the movement keys. Steerin
 /event entity @e[type=modelling:sled_racer,c=1] modelling:nitro
 ```
 
-The booster sits inside the body until a boost. The hatch swings open, the pipe slides out and a short flame fires before it all folds away. Nitro runs the same first stage, then pushes a sleeve with twin pipes and folding fins through the open nozzle for a long blue flame. The finish flag, the item tray and the drift smoke stay hidden in the seat, the nose and the rear tires until their clips. Wheel spins end on whole turns, so a blend between clips never winds a wheel backwards.
+The booster sits inside the body until a boost. The hatch swings open, the pipe slides out and a short flame fires before it all folds away. Nitro runs the same first stage, then pushes a sleeve with twin pipes and folding fins through the open nozzle for a long blue flame. At the finish line a two-stage mast rises behind the seat and a checkered banner folds open in the wind. The banner, the item tray and the drift smoke stay hidden in the seat back, the bodywork and the rear tires until their clips. Wheel spins end on whole turns, so a blend between clips never winds a wheel backwards.
 
 ## Building with the blocks
 

@@ -13,6 +13,8 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 - Draw flags, scarf ends and pennants as zero-thickness boxes with a cutout texture.
 - Keep hands to a single block.
 - Build the workshop machines as a dark stove with one aurora `porthole` for a face, orange `livery` enamel with brass rivets, `vane` blades striped black and white, and a single part that spins. Hang steam, thrown snow and sparks from `steam_`, `spray_` and `spark_` bones and drive them with `plume` in [moves.mjs](moves.mjs). Mark a looping clip `spins` when a part ends it on a whole number of turns.
+- Take shared hardware from [machines/parts.mjs](machines/parts.mjs). `wheel` rings eight tread blocks around an enamel disc, `hollow` builds a compartment that opens to the back, and `ease`, `slide`, `stay` and `spring` move hatches, masts and suspension without a jerk at either end. A module can bring paints of its own with `addStyles` from [paint.mjs](paint.mjs).
+- Give a kart an open seat, an `axles` function for the parts that stay level with the wheels, and a hollow tail for the booster. The frame stays still while the kart idles or drives at a steady speed. A kart module can export `clips` to replace any shared clip in [kart-motion.mjs](kart-motion.mjs).
 - Keep block models within 30 units on each axis and on a single bone.
 
 ## Pixel art

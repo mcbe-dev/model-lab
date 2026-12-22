@@ -568,10 +568,14 @@ const styles = {
  porthole(f) {
   const {x, y, W, H, side} = f, edge = border(f)
   if (side !== 1) return Math.min(W, H) < 4 ? tone('strap', 2 + runs(f) + (side === 4 ? 1 : 0) - (side === 5 ? 1 : 0)) : styles.stove(f)
-  if (edge === 0) return tone('strap', y === 0 || x === 0 ? 4 : 2)
-  if (edge === 1) return tone('brass', (x + y) % 3 === 0 ? 4 : 2 + (y === 1 ? 1 : 0))
-  if (edge === 2) return tone('strap', runs(f))
-  if (x + y < 6 && x + y > 3 && (x + y) % 2 === 0) return tone('snow', 4)
+  // A wide window sits in a steel collar. A smaller one starts at the brass
+  // ring, and a tiny one drops the gasket too, so every machine keeps its glow.
+  const collar = W > 11 && H > 8 ? 0 : 1, ring = edge + collar, small = Math.min(W, H) < 7
+  if (ring === 0) return tone('strap', y === 0 || x === 0 ? 4 : 2)
+  if (ring === 1) return tone('brass', (x + y) % 3 === 0 ? 4 : 2 + (y === 1 - collar ? 1 : 0))
+  if (ring === 2 && !small) return tone('strap', runs(f))
+  const from = (small ? 2 : 3) - collar, gx = x - from, gy = y - from
+  if (gx + gy === 1) return tone('snow', 4)
   const d = Math.hypot(x + .5 - W / 2, y + .5 - H * .55)
   return tone('glow', 3.5 - d * .55 + (noise(x, y, 3) > .88 ? 1 : 0))
  },
@@ -603,16 +607,29 @@ const styles = {
   return tone('strap', along % 3 === 0 ? 0 : 2 + (side === 4 ? 1 : 0) - (side < 4 && (y === 0 || y === H - 1) ? 1 : 0) + (noise(x, y, 4) > .85 ? 1 : 0))
  },
  steam: f => tone('snow', (f.side === 4 ? 4 : f.side === 5 ? 1 : 3 - f.y / f.H) + (noise(f.x, f.y, f.W + f.side) > .6 ? 1 : 0) - (noise(f.x, f.y, 3) < .15 ? 1 : 0)),
- // Race karts: knobbly rubber, quilted leather, booster flames and drift sparks.
+ // Wheels: eight tread blocks of dusted rubber around an enamel disc. The disc
+ // carries one white bar, so the eye can follow the turn.
  tire(f) {
   const {x, y, W, H, side} = f
-  if (side === 0 || side === 2) {
-   const ring = border(f)
-   return tone('black', ring === 0 ? 1 : ring === 1 ? 3 : 2 - (noise(x, y, side) > .8 ? 1 : 0))
-  }
-  const along = side > 3 ? y : W > H ? x : y
-  return tone('black', along % 3 === 1 ? 0 : 2 + (x % 2 === 0 && along % 3 === 2 ? 1 : 0) - (side === 5 ? 1 : 0))
+  if (side === 0 || side === 2) return tone('black', y === 0 ? 3 : 1 + (noise(x, y, side) > .7 ? 1 : 0))
+  if (side === 5) return tone('black', runs(f))
+  const across = side === 4 ? y : x, groove = side === 4 && (x < W / 2 ? y === 0 : y === H - 1)
+  if (groove) return tone('black', 0)
+  if (side === 4 && noise(x, y, W + 4) > .84) return tone('snow', 1)
+  return tone('black', 2 + ((x + across) % 2 ? 1 : 0))
  },
+ disc(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 0 && side !== 2) return tone('strap', 1 + runs(f))
+  const dx = Math.abs(x + .5 - W / 2), dy = Math.abs(y + .5 - H / 2)
+  if (dx < (W % 2 ? .6 : 1.1)) return tone('fur', 6 - (y % 2))
+  if (Math.max(dx, dy) > W / 2 - .6 && W > 5) return tone('brass', 1 + (x + y) % 2)
+  return tone('cloth', 3 + (y < H / 2 ? 1 : 0) - (noise(x, y, side) > .75 ? 1 : 0))
+ },
+ // Hollow compartments: the argument is the face that looks inward.
+ bay: (f, inner) => f.side === Number(inner) ? styles.gloom(f) : styles.stove(f),
+ cowl: (f, inner) => f.side === Number(inner) ? styles.gloom(f) : styles.livery(f),
+ hold: (f, inner) => f.side === Number(inner) ? styles.gloom(f) : styles.crate(f),
  seat(f) {
   const {x, y, W, H, side} = f
   if (border(f) === 0) return tone('walrus', (side === 4 || y === 0 ? 2 : 0) + (Math.min(W, H) < 3 ? runs(f) : 0))
@@ -643,6 +660,9 @@ function glass({side, x, y, W, H}, name) {
  return tone(name, 4.6 - distance)
 }
 
+// A machine or kart can bring paints of its own from its module.
+export const addStyles = more => Object.assign(styles, more)
+export {tone, noise, cluster, border, runs}
 export function color(paint, f) {
  const [style, argument] = paint.split(':')
  return styles[style](f, argument)

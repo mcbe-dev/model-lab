@@ -1,4 +1,5 @@
 import {sides} from '../kit.mjs'
+import {hollow} from '../machines/parts.mjs'
 
 // A snow motorbike: a stove tank, a porthole headlight and a tail cowl.
 export const spec = {
@@ -17,9 +18,9 @@ export const spec = {
   box('livery', 0, 10.5, -11, 3, 1, 7)
   box('aurora', 0, 16, -11.5, 4, 2, 1)
  }},
- boost: {by: 12.5, bz: 11.5, small: true}, hatch: {y: 15, z: 17, w: 6, h: 5},
+ boost: {by: 13, bz: 13.25, small: true}, hatch: {y: 15.5, z: 17.5, w: 7, h: 5},
  exhaust: [-3.75, 7.25, 13.25], exhaustTravel: [0, 7, 6],
- flag: {at: [-2.5, 13, 11], pole: 6, rise: 11, side: 1, w: 4, h: 3},
+ mast: {at: [-2, 13, 8], pole: 5, w: 3, h: 3},
  tray: {hinge: [0, 16, -.5], lid: [0, 15.5, -4], lidSize: [6, 1, 7], paint: 'livery', at: [0, 12, -4], size: 3, rise: 2.5, toss: [0, 6, -8]},
  trim: {at: [3, 21.5, 15], axis: 'roll', build(box) {
   box('vane', 3, 21.5, 15, 5, 1, 1)
@@ -38,9 +39,9 @@ export function body(box, beam) {
   box('iron', s * 3, 6, 6.5, 1, 1, 8)
  }
  box('seat', 0, 12.5, 4.5, 6, 2, 9)
- box('livery', 0, 13, 12.5, 8, 6, 7)
- box('vane', 0, 16.5, 12.5, 6, 1, 6)
- box('gloom', 0, 12.5, 15.75, 5, 4, 1)
+ box('livery', 0, 13, 8, 6, 6, 2)
+ hollow(box, 'cowl', [0, 13, 13], [8, 6, 8])
+ box('vane', 0, 16.5, 13, 6, 1, 6)
  box('iron', 3, 18, 15, 1, 2, 1)
  box('brass', -3.5, 7, 8.5, 2, 2, 8)
 }

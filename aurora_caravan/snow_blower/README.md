@@ -6,7 +6,7 @@ A stove on four wheels with a striped auger across its nose. It chews through th
 
 Download the [standalone add-on](snow_blower.mcaddon), open the [Blockbench project](snow_blower.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:snow_blower ~ ~ ~`. This creature rig has 13 bones and 39 cubes. The entity has 34 health. It plays `blow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:snow_blower ~ ~ ~`. This creature rig has 13 bones and 63 cubes. The entity has 34 health. It plays `blow` every twelve seconds at rest.
 
 <!-- clips:start -->
 

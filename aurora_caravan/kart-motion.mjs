@@ -1,5 +1,7 @@
 import {kartSpecs} from './karts.mjs'
+import {stable} from './karts/index.mjs'
 import {rotate, poseAt} from './rig.mjs'
+import {ease, slide, stay, spring} from './machines/parts.mjs'
 
 // Race kart clips. Karts are machines: the frame never rears or breathes. All
 // motion comes from wheels, springs, the steering column and hidden parts.
@@ -9,22 +11,23 @@ import {rotate, poseAt} from './rig.mjs'
 // `over` actions (boost, nitro, item) play on top of drive. Layers and over
 // clips never touch a bone that a base clip animates with scale, because
 // Bedrock multiplies scales from blended clips.
-const {sin, cos, PI, max, min, abs} = Math
+//
+// A kart module may export `clips(tools)` and return its own version of any
+// clip below. Everything it leaves out keeps the shared motion.
+const {sin, cos, PI, max, min, abs, round} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
 const smooth = t => {
  const v = max(0, min(1, t))
  return v * v * (3 - 2 * v)
 }
-const ramp = (t, from, to) => smooth((t - from) / (to - from))
-const window = (t, a, b, c, d) => ramp(t, a, b) * (1 - ramp(t, c, d))
-const bump = (t, at, width) => max(0, 1 - ((t - at) / width) ** 2)
+const bump = (t, at, width) => max(0, 1 - ((t - at) / width) ** 2) ** 2
 const recoil = u => sin(PI * min(1, u * 1.6) ** .7) * (u < .625 ? 1 : 0)
 const sides = [['left', 1], ['right', -1]]
 
 export const kartClips = [
  {key: 'idle', length: 2, loop: true, spins: true},
  {key: 'drive', length: 1, loop: true, travel: true, spins: true, rate: true},
- {key: 'reverse', length: 1, loop: true, spins: true, rate: true},
+ {key: 'reverse', length: 2, loop: true, spins: true, rate: true},
  {key: 'steer_left', length: 2, loop: true, layer: 'steer'},
  {key: 'steer_right', length: 2, loop: true, layer: 'steer'},
  {key: 'drift_left', length: 2, loop: true, layer: 'drift'},
@@ -37,7 +40,7 @@ export const kartClips = [
  {key: 'start', length: 3, trigger: true, speed: 0},
  {key: 'boost', length: 1.6, trigger: true, over: true, speed: .5},
  {key: 'nitro', length: 3, trigger: true, over: true, speed: .7},
- {key: 'item', length: 1.2, trigger: true, over: true},
+ {key: 'item', length: 1.4, trigger: true, over: true},
  {key: 'spin', length: 1.4, trigger: true, speed: .04},
  {key: 'launch', length: 1.8, trigger: true, speed: 0},
  {key: 'slip', length: 1.2, trigger: true, speed: .12},
@@ -45,21 +48,33 @@ export const kartClips = [
  {key: 'ramp_jump', length: 1.4, trigger: true},
  {key: 'respawn', length: 2, trigger: true, speed: 0},
  {key: 'show_off', length: 2.6, trigger: true, gesture: true, speed: 0},
- {key: 'finish', length: 2.4, trigger: true},
+ {key: 'finish', length: 3, trigger: true},
  {key: 'hit', length: .5},
  {key: 'death', length: 2.4}
 ]
+const lengthOf = key => kartClips.find(c => c.key === key).length
 
 export function kartMotion(id) {
  const k = kartSpecs[id], bike = !!k.bike
- const wheels = bike ? ['wheel_front', 'wheel_rear'] : ['front', 'rear'].flatMap(n => ['wheel_' + n + '_left', 'wheel_' + n + '_right'])
- const rearWheels = bike ? ['wheel_rear'] : ['wheel_rear_left', 'wheel_rear_right']
+ const front = bike ? ['wheel_front'] : ['wheel_front_left', 'wheel_front_right']
+ const rear = bike ? ['wheel_rear'] : ['wheel_rear_left', 'wheel_rear_right']
  const r = k.wheels.rear.d / 2
+ // Whole turns per second at racing speed, so each wheel rolls with the road.
+ const turnsOf = w => w.turns ?? round(77 / (PI * w.d))
+ const turns = [turnsOf(k.wheels.front), turnsOf(k.wheels.rear)]
+ // Turn every wheel by the distance one turn of the rear wheel covers.
+ const roll = (p, angle, names = [...front, ...rear]) => { for (const name of names) p.turn(name, angle) }
+ const cruise = (p, count) => {
+  roll(p, -360 * round(turns[0] * count[0]) * count[1], front)
+  roll(p, -360 * round(turns[1] * count[0]) * count[1], rear)
+ }
+ // The wheels keep the drive speed through a clip of the given length.
+ const travel = (p, u, key) => cruise(p, [lengthOf(key), u])
  const spinTrim = (p, angle) => {
   if (k.trim.axis === 'yaw') p.turn('trim', 0, angle)
+  else if (k.trim.axis === 'pitch') p.turn('trim', angle)
   else p.turn('trim', 0, 0, angle)
  }
- const roll = (p, angle, names = wheels) => { for (const name of names) p.turn(name, angle) }
  // Three puffs rise one after another from the exhaust and shrink away.
  const exhaust = (p, u, cycles, strength) => {
   const [x, y, z] = k.exhaustTravel
@@ -108,9 +123,22 @@ export function kartMotion(id) {
    p.turn('steering', 0, 0, angle * 2.4)
   }
  }
+ // The hatch swings clear before the booster passes it, and the booster is
+ // home before the hatch comes down. `spec.doors` can replace the hinge.
+ const doors = (p, open) => k.doors ? k.doors(p, open) : p.turn('hatch', -100 * open)
+ const reach = k.boost.reach ?? (k.boost.small ? 5 : 6)
  const deploy = (p, {open, out}) => {
-  p.turn('hatch', -100 * open)
-  p.move('booster', 0, 0, (k.boost.small ? 5 : 6) * out)
+  doors(p, open)
+  p.move('booster', 0, 0, reach * out)
+ }
+ // The mast telescopes up in two stages, then the banner swings back into the
+ // wind and its outer leaf opens. `u` runs from 0 to 1 while it is out.
+ const flag = (p, t, {up, open, flutter = 0}) => {
+  const {pole} = k.mast, side = k.mast.lean ?? 1
+  p.move('mast_0', 0, (pole - 1) * ease(up / .55), 0)
+  p.move('mast_1', 0, (pole - 1) * ease((up - .45) / .55), 0)
+  p.turn('banner', 0, side * -90 * open + 13 * flutter * wave(t, 0, 2.2))
+  p.turn('banner_tip', 0, side * 180 * open + 22 * flutter * wave(t, .2, 2.2))
  }
  const clips = {
   idle(p, u) {
@@ -118,14 +146,15 @@ export function kartMotion(id) {
    exhaust(p, u, 2, .8)
   },
   drive(p, u) {
-   roll(p, -720 * u)
+   travel(p, u, 'drive')
    spinTrim(p, 720 * u)
    exhaust(p, u, 3, 1)
   },
+  // Half the drive speed, backwards.
   reverse(p, u) {
-   roll(p, 360 * u)
-   spinTrim(p, -360 * u)
-   exhaust(p, u, 2, .9)
+   cruise(p, [1, -u])
+   spinTrim(p, -720 * u)
+   exhaust(p, u, 4, .9)
   },
   steer(p, u, d) {
    steerWheels(p, -26 * d)
@@ -149,112 +178,129 @@ export function kartMotion(id) {
   brake(p) {
    squat(p, -2, -.3, -.5)
   },
+  // Three revs on the lights, then the clutch: the chassis loads its springs
+  // once, the rear wheels break loose and the tires smoke.
   start(p, u) {
-   const t = u * 3, rev = bump(t, .4, .3) + bump(t, 1.2, .3) + bump(t, 2, .3) + window(t, 2.3, 2.5, 2.85, 3)
-   const load = window(t, 2.28, 2.55, 2.78, 3)
-   squat(p, .95 * load, -.22 * load, .32 * load)
-   spinTrim(p, 1080 * ramp(t, 0, 3))
+   const t = u * 3, rev = bump(t, .4, .3) + bump(t, 1.2, .3) + bump(t, 2, .3) + stay(t, 2.25, 2.5, 2.85, 3)
+   const load = stay(t, 2.2, 2.55, 2.7, 3)
+   squat(p, 1.2 * load, -.25 * load, .4 * load)
+   spinTrim(p, 1080 * slide(t, 0, 3))
    exhaust(p, u, 9, .8 + .7 * rev)
-   roll(p, -720 * max(0, (t - 2.3) / .7) ** 2, rearWheels)
-   smoke(p, u, 6, window(t, 2.4, 2.6, 2.85, 3))
+   roll(p, -720 * max(0, (t - 2.3) / .7) ** 2, rear)
+   smoke(p, u, 6, stay(t, 2.4, 2.6, 2.85, 3))
   },
   boost(p, u) {
    const t = u * 1.6
-   deploy(p, {open: window(t, 0, .18, 1.38, 1.58), out: window(t, .12, .32, 1.18, 1.42)})
-   const fire = window(t, .3, .42, 1, 1.2)
+   deploy(p, {open: stay(t, 0, .22, 1.34, 1.58), out: stay(t, .1, .38, 1.12, 1.42)})
+   const fire = stay(t, .3, .5, 1, 1.3)
    squat(p, 1.4 * fire, -.2 * fire, .4 * fire)
   },
   nitro(p, u) {
    const t = u * 3
-   deploy(p, {open: window(t, 0, .18, 2.78, 2.98), out: window(t, .12, .32, 2.6, 2.82)})
-   const stage = window(t, .5, .75, 2.38, 2.62), fins = window(t, .7, .9, 2.22, 2.42)
-   p.move('nitro', 0, 0, (k.boost.small ? 4 : 5) * stage)
-   p.turn('fin_left', 0, 0, -90 * fins)
-   p.turn('fin_right', 0, 0, 90 * fins)
-   const lit = window(t, .32, .45, 2.3, 2.5), blast = window(t, .8, .95, 2.2, 2.4)
+   deploy(p, {open: stay(t, 0, .22, 2.74, 2.98), out: stay(t, .1, .38, 2.54, 2.82)})
+   const stage = stay(t, .5, .8, 2.34, 2.62), fins = stay(t, .68, .94, 2.2, 2.44)
+   p.move('nitro', 0, 0, 4 * stage)
+   p.turn('fin_left', 0, 0, -152 * fins)
+   p.turn('fin_right', 0, 0, 152 * fins)
+   const lit = stay(t, .3, .5, 2.3, 2.6), blast = stay(t, .8, 1, 2.1, 2.4)
    squat(p, 1.2 * lit + 1.4 * blast, -.2 * lit - .2 * blast, .4 * lit + .4 * blast)
   },
   item(p, u) {
-   const t = u * 1.2, {rise, toss} = k.tray
-   p.turn('lid', 75 * window(t, 0, .15, .9, 1.15))
-   p.move('tray', 0, rise * window(t, .1, .28, .78, 1))
-   const fly = ramp(t, .3, .7)
+   const t = u * 1.4, {rise, toss, open = 75} = k.tray
+   p.turn('lid', open * stay(t, 0, .24, 1.1, 1.38))
+   const up = stay(t, .14, .38, .94, 1.2)
+   p.move('tray', 0, rise * up)
    // The item flies out and shrinks away, then reappears in the closed tray.
-   const flying = t < .72
-   p.move('item', 0, flying ? toss[1] * sin(PI * min(1, fly * 1.2)) : 0, flying ? toss[2] * fly : 0)
-   p.turn('item', flying ? -360 * fly : 0)
-   p.grow('item', flying ? 1 - .9 * ramp(t, .5, .72) : t < 1.02 ? 0 : 1)
+   const fly = max(0, min(1, (t - .38) / .42)), gone = t > .8
+   p.move('item', 0, gone ? 0 : toss[1] * 4 * fly * (1 - fly) + 2 * fly, gone ? 0 : toss[2] * (.35 * fly + .65 * fly * fly))
+   p.turn('item', gone ? 0 : -360 * fly)
+   p.grow('item', !gone ? 1 - .9 * slide(t, .58, .8) : t < 1.2 ? 0 : slide(t, 1.2, 1.35))
   },
+  // Two flat spins. The body leans out while the tires slide and settles once.
   spin(p, u) {
-   const t = u * 1.4, turn = smooth(t / 1.3)
+   const t = u * 1.4, turn = smooth(t / 1.25), load = stay(t, 0, .3, .8, 1.35)
    p.turn('heart', 0, -720 * turn)
-   if (bike) p.turn('lean', 0, 0, -5 * sin(PI * turn))
-   if (!bike) p.turn('body', 0, 0, 4 * sin(PI * turn) * wave(t, 0, 2))
-   steerWheels(p, 20 * wave(t, 0, 2.5) * (1 - turn))
-   smoke(p, u, 5, sin(PI * turn) * 1.1)
+   if (bike) p.turn('lean', 0, 0, -7 * load)
+   else p.turn('body', 0, 0, 4.5 * load)
+   steerWheels(p, 22 * load)
+   roll(p, -360 * slide(t, 0, 1.3), front)
+   smoke(p, u, 5, 1.1 * stay(t, 0, .15, .9, 1.3))
    quiet(p)
   },
+  // Thrown over once in the air, down on the springs, one low rebound.
   launch(p, u) {
-   const t = u * 1.8, air = t < .7 ? sin(PI * t / .7) : 0
-   const center = [0, k.center, 0]
-   about(p, 'heart', center, -360 * smooth((t - .05) / .6))
-   p.move('heart', 0, 17 * air + 2.2 * bump(t, .9, .12) + .6 * bump(t, 1.18, .08))
-   p.move('body', 0, -1.2 * bump(t, .72, .1) - .6 * bump(t, 1.02, .08))
-   roll(p, -360 * smooth(t / 1.5))
-   steerWheels(p, 12 * wave(t, 0, 3) * (1 - ramp(t, .6, 1.2)))
-   exhaust(p, u, 6, 1.3 * window(t, 0, .1, 1.2, 1.7))
+   const t = u * 1.8, fly = t / .78, air = t < .78 ? 4 * fly * (1 - fly) : 0
+   const back = (t - .78) / .34, hop = back > 0 && back < 1 ? 4 * back * (1 - back) : 0
+   about(p, 'heart', [0, k.center, 0], -360 * smooth((t - .04) / .68))
+   p.move('heart', 0, 20 * air + 2 * hop)
+   p.move('body', 0, .5 * air + spring(t, .78, {depth: 1.1, rate: 2.4}) + spring(t, 1.12, {depth: .7, rate: 2.4}))
+   roll(p, -360 * slide(t, 0, 1.6))
+   steerWheels(p, 14 * stay(t, .05, .3, .5, .75))
+   exhaust(p, u, 6, 1.3 * stay(t, 0, .1, 1.2, 1.7))
+   smoke(p, u, 5, 1.1 * stay(t, .78, .84, 1, 1.35))
   },
+  // The tail steps out twice and each swing is smaller than the last.
   slip(p, u) {
-   const t = u * 1.2, fade = (1 - t / 1.2) ** 1.5, sway = 28 * sin(2 * PI * t * 1.6) * fade
+   const t = u * 1.2, fade = (1 - ease(t / 1.2)), sway = 26 * sin(2 * PI * t * 1.45) * fade * slide(t, 0, .12)
    p.turn('heart', 0, sway)
-   if (bike) p.turn('lean', 0, 0, sway * .2)
-   if (!bike) p.turn('body', 0, 0, -sway * .12)
-   steerWheels(p, -sway * .6)
-   roll(p, -360 * smooth(t / 1.2))
-   smoke(p, u, 4, .8 * fade)
+   if (bike) p.turn('lean', 0, 0, sway * .25)
+   else p.turn('body', 0, 0, -sway * .16)
+   steerWheels(p, -sway * .9)
+   roll(p, -360 * slide(t, 0, 1.2))
+   smoke(p, u, 4, fade)
    quiet(p)
   },
+  // A nose hit: the kart is shoved back and the chassis dives once on its springs.
   bump(p, u) {
-   const k1 = recoil(u), t = u * .8, shake = wave(t, 0, 10) * (1 - ramp(t, 0, .7))
-   p.move('heart', 0, 0, 2.5 * k1)
-   p.turn('body', -3 * k1, 0, .8 * shake)
-   p.move('body', 0, -.5 * k1)
-   roll(p, 40 * k1)
-   steerWheels(p, 10 * shake)
-   exhaust(p, u, 1, 1.2)
+   const t = u * .8, push = t < .18 ? sin(PI / 2 * t / .18) : 1 - slide(t, .2, .66)
+   p.move('heart', 0, 0, 2.6 * push)
+   const dive = stay(t, 0, .1, .14, .46) - .35 * stay(t, .3, .5, .52, .8)
+   p.turn('body', (bike ? -2 : -4) * dive)
+   p.move('body', 0, -.6 * dive, -.7 * dive)
+   roll(p, 60 * push)
+   steerWheels(p, 12 * stay(t, 0, .12, .2, .6))
+   exhaust(p, u, 2, 1.2 * (1 - slide(t, .3, .7)))
   },
+  // Nose up off the lip, level at the top and rear wheels first on the ground.
   ramp_jump(p, u) {
-   const t = u * 1.4, air = t > .15 && t < .95 ? sin(PI * (t - .15) / .8) : 0
-   p.move('heart', 0, 9 * air)
-   p.turn('heart', -3 * air)
-   p.move('body', 0, -1 * bump(t, .08, .08) - 1.5 * bump(t, 1, .1) + .6 * air)
-   roll(p, -720 * u)
+   const t = u * 1.4, fly = (t - .14) / .84, air = fly > 0 && fly < 1 ? 4 * fly * (1 - fly) : 0
+   const nose = 9 * stay(t, .06, .34, .42, .86) + 3 * stay(t, .7, .92, .98, 1.12)
+   const tail = k.wheels.rear.z * sin(nose * PI / 180)
+   p.turn('heart', nose)
+   p.move('heart', 0, 10 * air + max(0, tail))
+   p.move('body', 0, -.9 * stay(t, 0, .07, .1, .22) + .8 * air + spring(t, .98, {depth: 1.2, rate: 2.4}))
+   travel(p, u, 'ramp_jump')
+   smoke(p, u, 5, 1.1 * stay(t, .96, 1, 1.1, 1.35))
    exhaust(p, u, 4, 1)
   },
+  // Set down from above on all four wheels.
   respawn(p, u) {
-   const t = u * 2
-   const fall = t < .6 ? 16 * (1 - (t / .6) ** 2) : 0
-   p.move('heart', 0, fall + 3 * bump(t, .78, .16) + 1 * bump(t, 1.05, .08))
-   p.move('body', 0, -1.4 * bump(t, .62, .08) - .7 * bump(t, .95, .07) - .3 * bump(t, 1.15, .05))
-   roll(p, -360 * smooth(t / 1.6))
-   smoke(p, u, 2, 1.2 * window(t, .58, .64, .85, 1.15))
+   const t = u * 2, fall = t < .56 ? 18 * (1 - (t / .56) ** 2) : 0
+   const back = (t - .56) / .3, hop = back > 0 && back < 1 ? 4 * back * (1 - back) : 0
+   p.move('heart', 0, fall + 1.8 * hop)
+   p.move('body', 0, .6 * (1 - slide(t, .3, .56)) + spring(t, .56, {depth: 1.3, rate: 2.4}) + spring(t, .86, {depth: .6, rate: 2.4}))
+   roll(p, -360 * slide(t, .5, 1.7))
+   spinTrim(p, 720 * slide(t, 0, 1.9))
+   smoke(p, u, 4, 1.2 * stay(t, .54, .6, .75, 1.1))
    exhaust(p, u, 4, .9)
   },
+  // Parked: the hatch opens, the booster slides half out for a look and folds
+  // away again while the engine revs.
   show_off(p, u) {
-   const t = u * 2.6, pump = window(t, .1, .3, 2.2, 2.5)
-   p.move('body', 0, 1.6 * pump * (1 - cos(2 * PI * 3 * ramp(t, .2, 2.3))) / 2)
-   spinTrim(p, 1440 * ramp(t, .1, 2.5))
-   exhaust(p, u, 10, .8 + .8 * pump)
+   const t = u * 2.6
+   doors(p, stay(t, .1, .4, 2.15, 2.5))
+   p.move('booster', 0, 0, reach * .7 * stay(t, .42, .85, 1.7, 2.12))
+   const load = stay(t, .85, 1.15, 1.35, 1.7)
+   squat(p, .9 * load, -.2 * load, .3 * load)
+   spinTrim(p, 1440 * slide(t, .1, 2.5))
+   exhaust(p, u, 9, .8 + .8 * load)
   },
   finish(p, u) {
-   const t = u * 2.4, {rise} = k.flag, up = window(t, .1, .45, 2, 2.35)
-   p.move('flag_pole', 0, rise * up)
-   // The pennant is stowed sideways; it swings back to fly once the pole is up.
-   const out = window(t, .35, .55, 1.85, 2.05)
-   p.turn('flag', 0, -90 * out + 18 * out * wave(t, 0, 2.5))
-   p.move('body', 0, .8 * bump(t, .5, .15) + .5 * bump(t, .9, .12))
-   spinTrim(p, 720 * ramp(t, 0, 2.4))
-   exhaust(p, u, 6, 1)
+   const t = u * 3
+   flag(p, t, {up: stay(t, .05, .75, 2.3, 2.95), open: stay(t, .6, .95, 2.05, 2.4), flutter: stay(t, .8, 1.2, 1.7, 2.15)})
+   travel(p, u, 'finish')
+   spinTrim(p, 2160 * u)
+   exhaust(p, u, 9, 1.2)
   },
   hit(p, u) {
    const k1 = recoil(u)
@@ -264,7 +310,7 @@ export function kartMotion(id) {
    quiet(p)
   },
   death(p, u) {
-   const t = u * 2.4, sag = smooth(t / .7)
+   const t = u * 2.4, sag = slide(t, 0, .7)
    if (bike) {
     const tip = smooth((t - .3) / .8) ** 1.6
     p.turn('lean', 0, 0, 78 * tip)
@@ -274,10 +320,15 @@ export function kartMotion(id) {
     p.turn('body', -1.5 * sag, 0, 3 * sag)
     for (const [name, s] of sides) p.turn('wheel_front_' + name, 0, 0, s * 10 * sag)
    }
-   p.turn('hatch', -38 * ramp(t, .3, .45) + 6 * bump(t, .5, .12))
-   exhaust(p, u, 3, 1.4 * (1 - ramp(t, 1.4, 2.3)))
+   doors(p, .38 * slide(t, .3, .6))
+   exhaust(p, u, 3, 1.4 * (1 - slide(t, 1.4, 2.3)))
   }
  }
+ const tools = {
+  k, bike, r, front, rear, sides, turns, reach, wave, smooth, bump, recoil, ease, slide, stay, spring, roll, cruise, travel, spinTrim,
+  exhaust, quiet, smoke, sparks, about, squat, steerWheels, doors, deploy, flag, lengthOf, base: {...clips}
+ }
+ Object.assign(clips, stable[id].clips?.(tools))
  const sampler = {}
  for (const {key, layer} of kartClips) {
   const d = /left/.test(key) ? 1 : -1
@@ -296,7 +347,7 @@ export function previewStack(key, time, length) {
  if (!clip) return [[key, time, 1]]
  if (clip.over) return [['drive', time, 1], [key, time, 1]]
  if (!clip.layer) return [[key, time, 1]]
- const w = window(time / length, 0, .25, .75, 1)
+ const w = stay(time / length, 0, .25, .75, 1)
  if (clip.layer === 'spark') return [['drive', time, 1], ['drift_left', time, 1], [key, time, w]]
  return [['drive', time, 1], [key, time, w]]
 }

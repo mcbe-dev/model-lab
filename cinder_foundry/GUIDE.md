@@ -61,7 +61,7 @@ The build also writes six cooling textures for each creature. The render control
 
 ## Build and review
 
-1. Give a creature its own module in [creatures](creatures/index.mjs). It exports `model`, `motion` and, for paints that only it uses, `styles`. Register it with one line in [models.mjs](models.mjs) and one in [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw item icons as 16x16 letter grids on the palette ramps. The build traces the 1 px iron outline. Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Give a creature its own module in [creatures](creatures/index.mjs), a machine in [machines](machines/index.mjs) or a kart in [karts](karts/index.mjs). It exports `model`, `motion` and, for paints that only it uses, `styles`. Register it with one line in [models.mjs](models.mjs) and one in [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw item icons as 16x16 letter grids on the palette ramps. The build traces the 1 px iron outline. Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the face at icon size. Step through each clip at its widest pose and confirm that the last death frame is dark.

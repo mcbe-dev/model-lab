@@ -1,50 +1,16 @@
 import {product, sides} from './kit.mjs'
 import {addBlocks} from './blocks.mjs'
-import {addKarts} from './karts.mjs'
 import {side} from '../_build/sides.mjs'
 import * as creatures from './creatures/index.mjs'
+import * as machines from './machines/index.mjs'
+import * as karts from './karts/index.mjs'
 
 export const products = []
 const creature = (id, options) => product(products, id, {mob: true, yaw: .62, pitch: .22, ...options})
 
 creatures.furnace_titan.model(creature)
 creatures.bellows_bat.model(creature)
-
-{
- const {bone, box} = creature('ember_rotor', {
-  story: 'A flying stove inspects the chimneys. It hums when a flue is clear and drops sparks when one is blocked.',
-  role: 'Creature', health: 20, collision: {width: 1.2, height: 2.2}, yaw: .62, pitch: .26
- })
- bone('heart', 0, 20, 0, null)
- box('iron', 0, 20, 0, 15, 13, 14)
- box('window', 0, 20, -8, 16, 15, 3)
- box('guard', 0, 20, 7.8, 12, 10, 2)
- box('iron', 0, 12.5, 0, 10, 3, 10)
- box('plate', 0, 10.5, 0, 6, 2, 6)
- box('iron', 0, 27.5, 0, 10, 3, 10)
- box('lava', 0, 30, 0, 4, 3, 4)
- for (const s of sides) {
-  bone('engine_' + side(s), s * 7.5, 20, 1)
-  box('guard', s * 10, 20, 1, 6, 9, 10)
-  box('iron', s * 13.8, 20, 1, 2, 6, 7)
-  box('plate', s * 16, 20, 1, 3, 4, 5)
-  box('ivory', s * 10, 25, 1, 3, 2, 6)
- }
- bone('rotor', 0, 33, 0)
- box('slate', 0, 32.5, 0, 9, 2, 9)
- box('guard', 0, 35.5, 0, 6, 3, 6)
- for (const s of sides) {
-  box('red', s * 8.5, 33.9, 0, 11, 1, 5)
-  box('blade', s * 20, 33.9, 0, 12, 1, 5)
-  box('red', 0, 33.9, s * 8.5, 5, 1, 11)
-  box('blade', 0, 33.9, s * 20, 5, 1, 12)
- }
- for (let i = 0; i < 3; i++) {
-  bone('ember_' + i, 0, 8, 0)
-  box('lava', 0, 8, 0, 4 - i, 4 - i, 4 - i)
- }
-}
-
+machines.ember_rotor.model(creature)
 creatures.tongs_smith.model(creature)
 creatures.rivet_boar.model(creature)
 creatures.ingot_armadillo.model(creature)
@@ -728,196 +694,15 @@ creatures.hammer_heron.model(creature)
  }
 }
 
-// Fourth shift: self-running machines in the Ember Rotor mold. A stove or boiler
-// with one hot face, bolted enamel and steel, and one part that spins or pumps.
-function ring(box, paint, x, y, z, radius, w, h, d) {
- for (let i = 0; i < 8; i++) {
-  const a = i * Math.PI / 4
-  box(paint, x + radius * Math.sin(a), y + radius * Math.cos(a), z, w, h, d, {roll: -i * 45})
- }
-}
-function chimney(bone, box, x, y, z, parent = 'heart') {
- box('copper', x, y, z, 4, 4, 4)
- box('iron', x, y + 3, z, 3, 2, 3)
- for (let i = 0; i < 3; i++) {
-  bone('smoke_' + i, x, y + 6.5, z, parent)
-  box('smoke', x, y + 6.5, z, 4 - i, 4 - i, 4 - i)
- }
-}
-
-{
- const {bone, box, ingot} = creature('tandem_hauler', {
-  story: 'Two rotors and a boiler between them. It lifts crates of hot ingots from the casting floor to the racks and never sets one down crooked.',
-  role: 'Creature', health: 30, collision: {width: 1.4, height: 2.2}, yaw: .7, pitch: .24
- })
- bone('heart', 0, 23, 0, null)
- box('iron', 0, 23, 1, 13, 11, 24)
- box('window', 0, 23, -12, 14, 13, 3)
- box('red', 0, 29.5, 1, 11, 2, 20)
- box('stripes', 0, 17, 1, 14, 2, 20)
- box('guard', 0, 23, 13.5, 11, 9, 2)
- for (const s of sides) {
-  box('vent', s * 7, 23, 3, 1, 7, 12)
-  box('plate', s * 7.4, 23, -7.5, 2, 5, 4)
- }
- box('slate', 0, 31.25, -7, 3, 3, 3)
- box('slate', 0, 33.25, 9, 3, 6, 3)
- for (const [name, y, z, reach] of [['rotor_front', 34, -7, 0], ['rotor_rear', 37.5, 9, 1]]) {
-  bone(name, 0, y, z)
-  box('slate', 0, y, z, 7, 2, 7)
-  box('guard', 0, y + 2, z, 4, 2, 4)
-  for (const s of sides) {
-   box('red', s * (5.5 + reach), y + .5, z, 5 + 2 * reach, 1, 4)
-   box('blade', s * (11 + 3.5 * reach), y + .5, z, 6 + 3 * reach, 1, 4)
-  }
- }
- bone('winch', 0, 17.5, 1)
- for (const s of sides) box('slate', s * 3.5, 15, 1, 1, 5, 1)
- bone('cargo', 0, 12.5, 1)
- box('plate', 0, 9, 1, 11, 7, 9)
- box('hazard', 0, 9, -4, 9, 5, 1)
- box('steel', 0, 12.9, 1, 12, 1, 2)
- ingot(-2.5, 13.5, 2.5, 4, 3)
- ingot(2.5, 13.5, 2.5, 4, 3)
-}
-
-{
- const {bone, box, hoop} = creature('gyro_lantern', {
-  story: 'A lantern stove hung inside two spinning rings. It drifts above the night shift and the rings keep the flame level whatever it bumps into.',
-  role: 'Creature', health: 18, collision: {width: 1.4, height: 2.2}, yaw: .55, pitch: .24
- })
- bone('heart', 0, 24, 0, null)
- box('iron', 0, 24, 0, 9, 9, 9)
- box('window', 0, 24, -5, 9, 9, 2)
- box('guard', 0, 24, 4.8, 7, 7, 1)
- box('red', 0, 29.5, 0, 8, 2, 8)
- box('lava', 0, 31, 0, 3, 1, 3)
- box('plate', 0, 18.5, 0, 6, 2, 6)
- box('steel', 0, 16.5, 0, 2, 2, 2)
- bone('ring_outer', 0, 24, 0)
- ring(box, 'blade', 0, 24, 0, 13, 10, 2, 3)
- for (const s of sides) box('slate', s * 11, 24, 0, 3, 2, 2)
- bone('ring_inner', 0, 24, 0, 'ring_outer')
- hoop('guard', 0, 24, 0, 9.5, 8, 2, 2)
- for (let i = 0; i < 3; i++) {
-  bone('ember_' + i, 0, 7.5, 0)
-  box('lava', 0, 7.5, 0, 3 - i, 3 - i, 3 - i)
- }
-}
-
-{
- const {bone, box, drum} = creature('piston_hopper', {
-  story: 'A stove that lost its legs and grew one piston. It gets about by hopping and lets off a puff of smoke whenever it lands well.',
-  role: 'Creature', health: 24, collision: {width: 1, height: 1.9}, yaw: .62, pitch: .22
- })
- bone('heart', 0, 21, 0, null)
- box('iron', 0, 21, 0, 13, 11, 12)
- box('grate', 0, 22, -6.5, 11, 8, 2)
- box('stripes', 0, 16.5, -6.6, 12, 2, 1)
- box('guard', 0, 27.5, 0, 14, 2, 13)
- box('vent', 0, 21, 6.5, 10, 8, 1)
- for (const s of sides) {
-  box('plate', s * 7, 21, 0, 2, 8, 8)
-  box('ivory', s * 8.5, 24, 0, 1, 2, 6)
- }
- box('slate', 0, 15, 0, 9, 1, 9)
- drum('steel', 0, 12, 0, 6, 5, 1)
- box('red', 0, 10, 0, 7, 1, 7)
- chimney(bone, box, 3, 30.5, 2.5)
- bone('foot', 0, 9.5, 0)
- drum('slate', 0, 6, 0, 4, 9, 1)
- box('red', 0, 2.5, 0, 6, 1, 6)
- box('plate', 0, 1, 0, 10, 2, 10)
-}
-
-{
- const {bone, box, drum} = creature('auger_buggy', {
-  story: 'A boiler on four wheels with a drill on its nose. It bores ore out of the quarry wall and hauls the rubble home in its own exhaust.',
-  role: 'Creature', health: 34, collision: {width: 1.1, height: 1.4}, yaw: .74, pitch: .22
- })
- bone('heart', 0, 7, 2, null)
- box('iron', 0, 7, 2, 12, 4, 20)
- box('red', 0, 14, 4, 11, 10, 13)
- box('window', 0, 15, -3, 11, 9, 2)
- box('guard', 0, 19.5, 4, 12, 2, 14)
- box('grate', 0, 14, 11, 9, 7, 1)
- box('slate', 0, 8, -9, 6, 6, 3)
- for (const s of sides) box('plate', s * 6, 14, 4, 1, 7, 9)
- chimney(bone, box, -3, 22, 7)
- bone('drill', 0, 8, -10.5)
- box('steel', 0, 8, -11.5, 8, 8, 2)
- box('ivory', 0, 8, -13.5, 6, 6, 2)
- box('steel', 0, 8, -15.5, 4, 4, 2)
- box('ivory', 0, 8, -17, 2, 2, 1)
- for (let i = 0; i < 3; i++) {
-  bone('ember_' + i, 0, 8, -18)
-  box('lava', 0, 8, -18, 3 - i, 3 - i, 3 - i)
- }
- for (const s of sides) for (const [name, z] of [['front', -4], ['rear', 9]]) {
-  bone('wheel_' + name + '_' + side(s), s * 7.5, 4.5, z)
-  box('slate', s * 7.5, 4.5, z, 3, 9, 3)
-  box('slate', s * 7.5, 4.5, z, 3, 3, 9)
-  box('slate', s * 7.5, 4.5, z, 3, 6, 6, {pitch: 45})
-  box('steel', s * 9.2, 4.5, z, 1, 3, 3)
- }
-}
-
-{
- const {bone, box} = creature('fan_skiff', {
-  story: 'A furnace raft that rides a cushion of its own hot air. The big fan at the stern pushes it across the slag pools faster than anything with feet.',
-  role: 'Creature', health: 26, collision: {width: 1.2, height: 1.2}, yaw: .78, pitch: .26
- })
- bone('heart', 0, 8, 0, null)
- box('slate', 0, 5, 0, 13, 2, 19)
- box('red', 0, 8, 0, 15, 4, 21)
- box('hazard', 0, 8, -11, 13, 4, 1)
- box('iron', 0, 14.5, -3, 10, 9, 9)
- box('window', 0, 14.5, -8, 10, 9, 2)
- box('guard', 0, 19.5, -3, 11, 1, 10)
- for (const s of sides) box('stripes', s * 7.8, 8, 0, 1, 2, 19)
- box('steel', 0, 11, 7, 3, 2, 6)
- box('steel', 0, 13.5, 9.5, 3, 7, 2)
- ring(box, 'plate', 0, 18, 12, 7, 6, 2, 3)
- bone('fan', 0, 18, 12)
- box('slate', 0, 18, 12, 3, 3, 2)
- box('blade', 0, 18, 12, 11, 2, 1)
- box('blade', 0, 18, 12, 2, 11, 1)
- bone('rudder', 0, 18, 14.5)
- box('guard', 0, 18, 16, 1, 8, 3)
- box('steel', 0, 18, 14.5, 2, 2, 1)
- for (let i = 0; i < 3; i++) {
-  bone('ember_' + i, 0, 3, 2)
-  box('lava', 0, 3, 2, 4 - i, 1, 4 - i)
- }
-}
-
-{
- const {bone, box, drum} = creature('stilt_boiler', {
-  story: 'A boiler that walks the gantry on two long pistons. It blows its whistle at the start of every shift and nobody has found the valve to stop it.',
-  role: 'Creature', health: 30, collision: {width: 1, height: 2.8}, yaw: .6, pitch: .2
- })
- bone('heart', 0, 24, 0, null)
- box('slate', 0, 22, 0, 11, 3, 10)
- drum('red', 0, 29, 0, 14, 11, 3)
- box('window', 0, 29, -7.5, 10, 10, 2)
- box('steel', 0, 35.5, 0, 12, 2, 12)
- box('guard', 0, 37.5, 0, 7, 2, 7)
- box('vent', 0, 29, 7.2, 7, 8, 1)
- for (const s of sides) {
-  box('plate', s * 7.2, 29, 0, 1, 7, 7)
-  box('copper', s * 6, 31, 5.5, 2, 11, 2)
- }
- chimney(bone, box, 0, 40.5, 0)
- for (const s of sides) {
-  bone('leg_' + side(s), s * 4.5, 21, 0)
-  box('iron', s * 4.5, 17, 0, 4, 8, 4)
-  box('red', s * 4.5, 13.5, 0, 5, 2, 5)
-  bone('shin_' + side(s), s * 4.5, 13, 0, 'leg_' + side(s))
-  box('steel', s * 4.5, 7.5, 0, 3, 11, 3)
-  box('plate', s * 4.5, 1.5, -1, 5, 3, 7)
-  box('ivory', s * 4.5, 1, -5, 5, 2, 1)
- }
-}
-
-addKarts(creature)
+// Fourth shift: self-running machines in the Ember Rotor mold, then the racing karts.
+machines.tandem_hauler.model(creature)
+machines.gyro_lantern.model(creature)
+machines.piston_hopper.model(creature)
+machines.auger_buggy.model(creature)
+machines.fan_skiff.model(creature)
+machines.stilt_boiler.model(creature)
+karts.ingot_kart.model(creature)
+karts.crucible_coupe.model(creature)
+karts.anvil_dragster.model(creature)
+karts.piston_cycle.model(creature)
 addBlocks(products)

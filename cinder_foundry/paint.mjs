@@ -1,5 +1,7 @@
 import {PNG} from 'pngjs'
 import * as creatures from './creatures/index.mjs'
+import * as machines from './machines/index.mjs'
+import * as karts from './karts/index.mjs'
 import {ramps, noise, pick, rim, metal, rivet, slant, stripe, molten, bars} from './brushes.mjs'
 
 export {ramps}
@@ -278,8 +280,8 @@ const styles = {
  }
 }
 
-// A creature module may export the styles that only it uses.
-for (const [id, creature] of Object.entries(creatures)) for (const [name, style] of Object.entries(creature.styles ?? {})) {
+// A creature, machine or kart module may export the styles that only it uses.
+for (const [id, creature] of Object.entries({...creatures, ...machines, ...karts})) for (const [name, style] of Object.entries(creature.styles ?? {})) {
  if ((styles[name] ?? style) !== style) throw Error(id + ' redefines the paint style ' + name)
  styles[name] = style
 }

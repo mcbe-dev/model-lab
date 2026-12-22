@@ -1,0 +1,15 @@
+// Timing curves over normalized clip time, 0 at the start and 1 at the end.
+export const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x))
+export const mul=(v,k)=>v.map(a=>a*k)
+export const wave=x=>Math.sin(2*Math.PI*x)
+export const ease=x=>.5-.5*Math.cos(Math.PI*clamp(x))
+export const ramp=(t,a,b)=>ease((t-a)/(b-a))
+export const fade=(t,a,b)=>1-ramp(t,a,b)
+export const beat=(t,n)=>wave(n*t)
+export const shudder=(t,end=.22,rate=7)=>wave(rate*t)*fade(t,0,end)
+// A soft landing: the curve arrives at b, rebounds slightly and settles by c.
+export const land=(t,a,b,c=b+.18)=>ramp(t,a,b)-.1*Math.sin(Math.PI*clamp((t-b)/(c-b)))
+// Turn a joint so the far end rises (positive) or droops along its outward direction.
+export const lift=([x,,z],deg)=>{const r=Math.hypot(x,z)||1;return [-z/r*deg,0,x/r*deg]}
+export const legs=(p,f)=>Object.keys(p.joints).filter(n=>n.startsWith('stride')).forEach(n=>f(n,p.bones.find(b=>b.name===n).pivot))
+export const side=n=>n.endsWith('l')||/l\d$/.test(n)?-1:1

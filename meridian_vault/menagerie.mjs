@@ -22,7 +22,7 @@ import orbit_lemur from './creatures/orbit_lemur.mjs'
 import nib_squid from './creatures/nib_squid.mjs'
 import windup_bear from './creatures/windup_bear.mjs'
 import {gaits as machineGaits,machines} from './machines.mjs'
-import {racers,clips as kartClips,motions as kartMotions,wheelTurn} from './karts.mjs'
+import {racers,race} from './karts.mjs'
 import {sides,sample} from './kit.mjs'
 
 // The first ten join the custodians between watches. The other ten are the stack keepers.
@@ -31,15 +31,6 @@ export const creatures=[orrery_hound,sundial_tortoise,inkwell_owl,comet_moth,met
 export const deaths=Object.fromEntries(creatures.map(c=>[c.id,c.death]))
 export const gaits={...Object.fromEntries(creatures.map(c=>[c.id,c.clips])),...machineGaits}
 
-// Racers sample every clip from the shared kart motions. Drive and action clips roll the wheels too.
-function race(p){
- const K=p.kart,out={}
- for(const {key,length,kind,loop} of kartClips)out['animation.modelling.'+p.id+'.'+key]=sample(length,(q,u,t)=>{
-  kartMotions[key](q,u,K)
-  if(kind!=='layer'&&kind!=='drift')for(const w of K.wheels)q.turn(w.bone,-wheelTurn(key,t)*3/w.r)
- },loop||'hold_on_last_frame')
- return out
-}
 export function perform(p){
  if(p.kart)return race(p)
  const g=gaits[p.id],name=k=>'animation.modelling.'+p.id+'.'+k

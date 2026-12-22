@@ -3,9 +3,13 @@
 // part and a booster unit that hides inside the engine until a boost deploys it.
 // Base drive clips run in one state machine. Steering, acceleration and braking are weighted layers,
 // drift is its own layer controller and every one-shot action is an entity property set by an event.
-import {TAU,clamp,smooth,hump,hold,sides,recoil} from './kit.mjs'
+import {TAU,clamp,smooth,hump,hold,sides,recoil,sample} from './kit.mjs'
+import {side} from './karts/parts.mjs'
+import orrery_racer from './karts/orrery_racer.mjs'
+import ledger_roadster from './karts/ledger_roadster.mjs'
+import chronograph_kart from './karts/chronograph_kart.mjs'
+import sextant_cycle from './karts/sextant_cycle.mjs'
 const {sin,cos,PI,max,min,abs}=Math
-const side=s=>s>0?'l':'r'
 
 // Clip order is the playback order in the reel and the gallery.
 // kind: base = drive state, act = one-shot action state, layer = weighted overlay, drift = drift layer state.
@@ -263,272 +267,31 @@ function bikeDeath(p,u,K){
 }
 
 
-// A tire is two crossed ink boxes with a bronze hub and a gold cap on the outer side.
-function tire(j,b,name,x,y,z,r,w,s,parent){
- j(name,x,y,z,parent)
- b('ink',x,y,z,w,2*r,2*r-2)
- b('ink',x,y,z,w,2*r-2,2*r)
- if(s){
-  b('bronze',x+s*(w/2+.5),y,z,1,2*r-3,2*r-3)
-  b('gold',x+s*(w/2+1.5),y,z,1,1,1)
- }else b('bronze',x,y,z,w+1,2*r-3,2*r-3)
-}
-// Smoke, teal sparks and starlight flares wait inside the rear tires until a drift or slide.
-// Stage one sparks are teal, stage two flares are copper. Both fit inside the tire core at rest.
-function effects(j,b,x,y,z,wide=3){
- for(const s of sides){
-  const n=side(s),X=s*x
-  for(const i of ['','2']){j('smoke_'+n+i,X,y,z,'heart');b('ivory',X,y,z,2,2,2)}
-  j('spark_'+n,X,y,z,'heart');b('teal',X,y,z,wide,1,2)
-  j('flare_'+n,X,y,z,'heart');b('copper',X,y,z,wide,1,wide);b('star',X,y+.2,z,1,1,1)
- }
-}
-// The engine bay hides the booster nozzle with its flame, the nitro canisters with fins and jets
-// and the item orb. Everything sits inside the engine block at rest.
-function bay(j,b,K,{y,back,center,nozzle,tankX,tankY,fin=1.5}){
- const zb=back-.5-nozzle/2,start=zb-nozzle/2+1
- j('booster',0,y,zb,'body')
- b('bronze',0,y,zb,nozzle,nozzle,nozzle)
- b('gold',0,y,zb+nozzle/2-.5,nozzle+1,nozzle+1,1)
- b('ink',0,y,zb+nozzle/2-.2,nozzle-2,nozzle-2,1)
- j('flame',0,y,start,'booster')
- b('star',0,y,start+.5,2,2,1)
- b('jade',0,y,start+1.5,2,2,1)
- if(nozzle>3)b('teal',0,y,start+2.5,1,1,1)
- for(const s of sides){
-  const n=side(s),x=s*tankX,z=back-.5-2
-  j('tank_'+n,x,tankY,z,'body')
-  b('ivory',x,tankY,z,2,2,4)
-  b('gold',x,tankY,z+1.5,2,2,1)
-  j('fin_'+n,x+s*1,tankY+1,z,'tank_'+n)
-  b('enamel',x+s*fin,tankY,z-.5,1,2,3)
-  j('jet_'+n,x,tankY,z-1,'tank_'+n)
-  b('jade',x,tankY,z,1,1,2)
- }
- j('orb',0,y+1,center,'body')
- b('star',0,y+1,center,2,2,2)
-}
-// An engine cover with an open slot above each canister and a hinged hatch between the slots.
-// The hatch is hinged at its rear edge. Slots run from tankX - 1 to tankX + 2.
-function cover(j,b,{y,width,front,back,tankX}){
- const hatch=2*(tankX-1),outer=width/2-tankX-2,depth=back-front
- for(const s of sides){
-  b('bronze',s*(width/2-outer/2),y,(front+back)/2,outer,1,depth)
-  b('bronze',s*(tankX+.5),y,front+.5,3,1,1)
- }
- b('bronze',0,y,front+1,hatch,1,2)
- j('hatch',0,y+.5,back,'body')
- b('gold',0,y,(front+2+back)/2,hatch,1,depth-2)
- b('ivory',0,y+.6,back-1.5,1,1,1)
-}
-function frontWheels(j,b,K,x,z){
- for(const s of sides){
-  const n=side(s)
-  j('hub_f'+n,s*x,3,z,'heart')
-  tire(j,b,'wheel_f'+n,s*x,3,z,3,3,s,'hub_f'+n)
-  K.wheels.push({bone:'wheel_f'+n,r:3})
- }
-}
-function rearWheels(j,b,K,x,z){
- for(const s of sides){
-  const n=side(s)
-  tire(j,b,'wheel_r'+n,s*x,4,z,4,4,s,'heart')
-  K.wheels.push({bone:'wheel_r'+n,r:4})
- }
-}
-function seat(b,z,width=6){
- b('robe',0,5.5,z,width,1,6)
- b('ivory',0,8.5,z+3.5,width,6,1)
- b('gold',0,11.8,z+3.5,width-2,1,1)
-}
-// Make the vehicle: heart sits on the floor so the bike leans about its tire line.
-function start(make,id,story,span,center,width,height,yaw,pitch,K){
- const {j,b}=make(id,'show_off',story,span,center,width,height,yaw,pitch)
- karts[id]={id,wheels:[],rear:4,...K}
- return {j,b,K:karts[id]}
-}
-
+// Every racer lives in its own module. The heart sits on the floor so the bike leans about its tire line.
+export const garage=[orrery_racer,ledger_roadster,chronograph_kart,sextant_cycle]
 export function racers({make,tag,products}){
- const finish=(id,egg,seat)=>{
+ for(const {id,story,view,size,egg,seat,spec,build} of garage){
+  const {j,b}=make(id,'show_off',story,view.span,view.center,size.width,size.height,view.yaw,view.pitch)
+  const K=karts[id]={id,wheels:[],rear:4,...spec}
+  build({j,b,K})
   const p=products.find(p=>p.id===id)
   p.bones[0].pivot=[0,0,0]
-  Object.assign(p,{kart:karts[id],seat})
+  Object.assign(p,{kart:K,seat})
   tag(id,egg)
  }
- {
-  const id='orrery_racer'
-  const {j,b,K}=start(make,id,'An open-wheel vault racer with a starlight headlamp in its nose and an orrery ring turning over the engine. Its booster hides inside the engine until a boost slides it out.',
-   50,7,1.4,1,1.05,.3,{out:5,tank:[0,5],splay:22,hatch:105,orbRise:13,spinner:'ring',spin:'roll',spinSign:1})
-  j('body',0,5,0,'heart')
-  b('ink',0,4,-1,10,2,26)
-  b('bronze',0,5.5,-14.5,8,5,7)
-  b('window',0,5.8,-18.2,7,5,2)
-  b('enamel',0,8.5,-13.5,6,1,5)
-  b('bronze',0,3.5,-18,2,1,2)
-  b('enamel',0,2.5,-19,15,1,3)
-  for(const s of sides)b('gold',s*7.5,3,-19,1,3,3)
-  b('ink',0,6.5,-9,8,3,4)
-  b('bronze',0,8.5,-8,1,1,2)
-  for(const s of sides){
-   b('enamel',s*6,6,-1,3,4,8)
-   b('gold',s*6,8.5,-1,2,1,8)
-   b('ivory',s*7.6,7.5,-4.5,1,1,1)
-   b('ivory',s*7.6,7.5,2.5,1,1,1)
-  }
-  seat(b,1)
-  b('ink',0,8,9,10,6,6)
-  for(const s of sides)b('gold',s*5.2,9.5,9,1,1,5)
-  b('bronze',0,14,6.5,1,4,1)
-  cover(j,b,{y:11.5,width:11,front:5.5,back:12.5,tankX:2.5})
-  j('helm',0,9.5,-6,'body')
-  b('gold',0,9.5,-6,5,5,1,0,25)
-  b('ink',0,9.5,-6.4,2,2,1,0,25)
-  j('ring',0,16,5,'body')
-  b('jade',0,16,5,2,2,2)
-  for(let i=0;i<8;i++){
-   const a=i*PI/4
-   b(i%2?'gold':'bronze',3*sin(a),16+3*cos(a),5,2,1,1,-i*45)
-  }
-  bay(j,b,K,{y:8,back:12,center:9,nozzle:4,tankX:2.5,tankY:9.5})
-  frontWheels(j,b,K,8.5,-10)
-  rearWheels(j,b,K,9,8)
-  j('axles',0,3,0,'heart')
-  b('bronze',0,3,-10,12,1,1)
-  b('bronze',0,4,8,13,1,1)
-  effects(j,b,9,4,8)
-  finish(id,['#2b243b','#16c7aa'],[0,7,1])
- }
- {
-  const id='ledger_roadster'
-  const {j,b,K}=start(make,id,'A vault roadster with a hood of stacked ledgers, drawer-front doors and a compass needle on the hood. Its booster waits in the trunk.',
-   50,7,1.4,1,1.05,.3,{out:5,tank:[0,5],splay:22,hatch:105,orbRise:10,spinner:'compass',spin:'yaw',spinSign:1})
-  j('body',0,5,0,'heart')
-  b('ink',0,4,-1,10,2,26)
-  b('robe',0,5.5,-12,10,3,9)
-  b('ivory',0,7.5,-12,9,1,8)
-  b('copper',0,8.5,-12,10,1,9)
-  b('gold',0,9.2,-12,4,1,9)
-  b('window',0,6.5,-17.2,9,5,2)
-  b('gold',0,3.5,-17.5,11,1,2)
-  b('gold',0,10,-14,1,1,1)
-  b('ink',0,9,-6,10,2,3)
-  for(const s of sides)b('gold',s*4.5,11,-6.5,1,3,1)
-  b('gold',0,13,-6.5,10,1,1)
-  b('bronze',0,9,-5.5,1,1,2)
-  for(const s of sides){
-   b('bronze',s*5.5,6.5,-1,2,4,10)
-   b('gold',s*6.6,6.5,-1,1,1,2)
-   b('ink',s*5.5,8.7,-1,2,1,10)
-  }
-  seat(b,1,7)
-  b('ink',0,8,9.5,11,6,7)
-  for(const s of sides)b('gold',s*5.7,9.5,9.5,1,1,5)
-  cover(j,b,{y:11.5,width:12,front:6,back:13,tankX:3})
-  j('helm',0,10,-3.5,'body')
-  b('gold',0,10,-3.5,5,5,1,0,25)
-  b('ink',0,10,-3.9,2,2,1,0,25)
-  j('compass',0,11,-14,'body')
-  b('blade',0,11.5,-14,1,1,5)
-  b('jade',0,12.2,-14,1,1,1)
-  bay(j,b,K,{y:8,back:13,center:9.5,nozzle:4,tankX:3,tankY:9.5})
-  frontWheels(j,b,K,8,-10)
-  for(const s of sides){
-   j('fender_'+side(s),s*8,3,-10,'hub_f'+side(s))
-   b('enamel',s*8,7.3,-10,4,1,7)
-  }
-  rearWheels(j,b,K,8.5,8)
-  j('axles',0,3,0,'heart')
-  b('bronze',0,3,-10,11,1,1)
-  b('bronze',0,4,8,12,1,1)
-  for(const s of sides)b('enamel',s*8.5,9.6,8,4,1,9)
-  effects(j,b,8.5,4,8)
-  finish(id,['#243249','#b74932'],[0,7,1])
- }
- {
-  const id='chronograph_kart'
-  const {j,b,K}=start(make,id,'A compact kart with a pocket watch for a nose. The hands race when the engine revs, and the crown on top winds the booster out of the engine.',
-   48,7,1.3,1,1.05,.3,{out:4,tank:[0,4],splay:22,hatch:105,orbRise:9,spinner:'hands',spin:'roll',spinSign:-1})
-  j('body',0,5,0,'heart')
-  b('ink',0,4,-1,9,2,22)
-  b('bronze',0,7.5,-12.5,9,9,3)
-  b('gold',0,7.5,-14.3,8,8,1,45)
-  b('window',0,7.5,-14.8,7,7,1)
-  b('gold',0,12.6,-12.5,2,1,2)
-  b('ivory',0,13.6,-12.5,1,1,1)
-  b('gold',0,3,-14.5,10,1,2)
-  b('ink',0,8,-9,7,2,3)
-  b('bronze',0,8.5,-7,1,1,2)
-  for(const s of sides){
-   b('enamel',s*5,5.5,-1.5,2,3,7)
-   b('ivory',s*6.1,6.5,-4,1,1,1)
-  }
-  seat(b,1.5)
-  b('ink',0,7.5,7.5,9,5,5)
-  cover(j,b,{y:10.5,width:10,front:4.5,back:10.5,tankX:2})
-  j('helm',0,9.5,-5.5,'body')
-  b('gold',0,9.5,-5.5,5,5,1,0,25)
-  b('ink',0,9.5,-5.9,2,2,1,0,25)
-  j('hands',0,7.5,-15.6,'body')
-  b('gold',0,8.7,-15.6,1,3,1)
-  b('ivory',.8,7.5,-15.6,2,1,1)
-  bay(j,b,K,{y:7.5,back:10,center:7.5,nozzle:3,tankX:2,tankY:8})
-  frontWheels(j,b,K,7.5,-9)
-  rearWheels(j,b,K,8,7)
-  j('axles',0,3,0,'heart')
-  b('bronze',0,3,-9,11,1,1)
-  b('bronze',0,4,7,12,1,1)
-  effects(j,b,8,4,7)
-  finish(id,['#98643e','#9effdf'],[0,7,1.5])
- }
- {
-  const id='sextant_cycle'
-  const {j,b,K}=start(make,id,'A vault motorbike with a sextant arc around its starlight headlamp and a gyroscope spinning on the tank. Its booster slides out of the tail cowl.',
-   50,8,.8,1.2,1.05,.3,{bike:true,out:4,tank:[4,1],splay:-18,hatch:105,orbRise:9,spinner:'gyro',spin:'yaw',spinSign:1})
-  j('body',0,6,9,'heart')
-  b('ink',0,6,.5,4,5,7)
-  for(const s of sides){
-   b('enamel',s*2.5,6.5,.5,1,3,5)
-   b('ivory',s*3.1,7.5,-1.5,1,1,1)
-   b('bronze',s*2.5,4.5,6.5,1,2,8)
-   b('ink',s*3.5,4.5,1,2,1,1)
-  }
-  b('bronze',0,9.5,-2,2,3,10)
-  b('bronze',0,12,-9,2,3,2)
-  b('bronze',0,12,-3.5,5,4,7)
-  b('gold',0,14.2,-3.5,2,1,7)
-  for(const s of sides)b('enamel',s*2.9,12,-3.5,1,3,4)
-  b('robe',0,12,4,4,2,7)
-  b('ink',0,12,10.5,5,4,7)
-  b('ivory',0,15.5,7.5,4,3,1)
-  b('bronze',4,3.5,2.5,1,1,7)
-  j('hatch',0,15,13.5,'body')
-  b('gold',0,14.5,11.5,4,1,4)
-  j('gyro',0,15,-3.5,'body')
-  b('gold',0,15.5,-3.5,4,1,4,0,0,45)
-  b('jade',0,16,-3.5,2,2,2)
-  bay(j,b,K,{y:12,back:14,center:10.5,nozzle:3,tankX:.5,tankY:11.5,fin:1.2})
-  j('fork',0,10,-11,'heart')
-  for(const s of sides)b('gold',s*2.5,8,-11,1,8,1)
-  b('bronze',0,12.5,-11.5,6,1,2)
-  b('bronze',0,13.5,-10,8,1,1)
-  for(const s of sides)b('ink',s*4.5,13.5,-9.5,1,1,2)
-  b('window',0,11,-13,5,5,2)
-  for(const deg of [-60,0,60]){
-   const a=deg*PI/180
-   b('gold',3.5*sin(a),11+3.5*cos(a),-13.5,3,1,1,-deg)
-  }
-  b('enamel',0,9.6,-13,3,1,5)
-  tire(j,b,'wheel_f',0,4,-11,4,2,0,'fork')
-  tire(j,b,'wheel_r',0,4,10,4,2,0,'heart')
-  K.wheels.push({bone:'wheel_f',r:4},{bone:'wheel_r',r:4})
-  effects(j,b,.5,4,10,2)
-  finish(id,['#1e192e','#e2a95a'],[0,11,3.5])
- }
+}
+// Racers sample every clip from the shared motions. Drive and action clips roll the wheels too.
+export function race(p){
+ const K=p.kart,out={}
+ for(const {key,length,kind,loop} of clips)out['animation.modelling.'+p.id+'.'+key]=sample(length,(q,u,t)=>{
+  motions[key](q,u,K)
+  if(kind!=='layer'&&kind!=='drift')for(const w of K.wheels)q.turn(w.bone,-wheelTurn(key,t)*reference/w.r)
+ },loop||'hold_on_last_frame')
+ return out
 }
 
 // Lengths and summaries are read when the death module loads, before the models are built.
-export const deaths=Object.fromEntries(['orrery_racer','ledger_roadster','chronograph_kart','sextant_cycle'].map(id=>{
- const bike=id==='sextant_cycle'
+export const deaths=Object.fromEntries(garage.map(({id,spec:{bike}})=>{
  return [id,[2.2,bike?deathNotes.bike:deathNotes.car,(q,u)=>(bike?bikeDeath:carDeath)(q,u,karts[id])]]
 }))
 

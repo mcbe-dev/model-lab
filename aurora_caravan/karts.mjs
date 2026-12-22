@@ -75,18 +75,28 @@ function kart(creature, spec, {body, axles}) {
  }
  bone('body', ...spec.bodyPivot, 'lean')
  body(box, beam)
+ // Bones of its own: flaps, springs, bouncing cargo.
+ spec.extra?.(bone, box, beam)
  const {hatch, tray, trim, exhaust} = spec
  if (!spec.bike) {
   const [x, y, z] = spec.steering
   bone('steering', x, y, z, 'body')
-  box('brass', x, y, z, 2, 2, 1)
-  for (const s of sides) {
-   box('rim', x, y + s * 2.5, z, 6, 1, 1)
-   box('rim', x + s * 2.5, y, z, 1, 4, 1)
+  if (spec.helm) spec.helm(box)
+  else {
+   box('brass', x, y, z, 2, 2, 1)
+   for (const s of sides) {
+    box('rim', x, y + s * 2.5, z, 6, 1, 1)
+    box('rim', x + s * 2.5, y, z, 1, 4, 1)
+   }
   }
  }
- bone('hatch', 0, hatch.y, hatch.z, 'body')
- box(hatch.paint ?? 'chevron', 0, hatch.y - hatch.h / 2, hatch.z, hatch.w, hatch.h, 1)
+ // One plate hinged at the top, or the doors a kart builds for itself and
+ // moves with `spec.doors`.
+ if (hatch.build) hatch.build(bone, box)
+ else {
+  bone('hatch', 0, hatch.y, hatch.z, 'body')
+  box(hatch.paint ?? 'chevron', 0, hatch.y - hatch.h / 2, hatch.z, hatch.w, hatch.h, 1)
+ }
  booster(bone, box, spec.boost)
  for (let i = 0; i < 3; i++) {
   bone('puff_' + i, ...exhaust, 'body')
@@ -94,7 +104,8 @@ function kart(creature, spec, {body, axles}) {
  }
  mast(bone, box, spec.mast)
  bone('lid', ...tray.hinge, 'body')
- box(tray.paint, ...tray.lid, ...tray.lidSize)
+ if (tray.build) tray.build(box)
+ else box(tray.paint, ...tray.lid, ...tray.lidSize)
  bone('tray', ...tray.at, 'body')
  box('brass', ...tray.at, tray.size, 1, tray.size)
  bone('item', tray.at[0], tray.at[1] + 1, tray.at[2], 'tray')
@@ -106,9 +117,13 @@ function kart(creature, spec, {body, axles}) {
   bone('fork', ...spec.fork.pivot, 'lean')
   spec.fork.build(box, beam)
   wheel(bone, box, 'wheel_front', [0, front.d / 2, front.z], {...front, parent: 'fork'})
+  front.trim?.(box, [0, front.d / 2, front.z])
   wheel(bone, box, 'wheel_rear', [0, rear.d / 2, rear.z], {...rear, parent: 'lean'})
+  rear.trim?.(box, [0, rear.d / 2, rear.z])
  } else for (const [name, w] of [['front', front], ['rear', rear]]) for (const s of sides) {
-  wheel(bone, box, 'wheel_' + name + '_' + side(s), [s * w.x, w.d / 2, w.z], {...w, parent: 'lean', hub: [s]})
+  const at = [s * w.x, w.d / 2, w.z]
+  wheel(bone, box, 'wheel_' + name + '_' + side(s), at, {...w, parent: 'lean', hub: [s]})
+  w.trim?.(box, at, s)
  }
  // Drift smoke and the three spark tiers wait inside the rear tires.
  const tireX = spec.bike ? [.5, -.5] : [rear.x, -rear.x]

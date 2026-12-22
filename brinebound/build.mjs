@@ -6,6 +6,7 @@ import {zipSync,unzipSync} from 'fflate'
 import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
+import {paintCrew} from './crew/paint.mjs'
 import {animate} from './motion.mjs'
 import {kartClips,kartClient,kartBehavior} from './karts.mjs'
 import {thrustAssets,thrustAliases,bindParticleRig} from './kart-thrust.mjs'
@@ -48,7 +49,7 @@ const all={}
 for(const p of products.filter(p=>!revise||(p.kart||p.stockEmitter)&&(!subset.size||subset.has(p.id)))){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
  separateFaces(id,bones)
- const im=paint(p),groups=new Map()
+ const im=p.crew?paintCrew(p):paint(p),groups=new Map()
  const png=PNG.sync.write(im),{width,height}=im
  const elements=[],outliner=[],animations=[],files={}
  for(const bone of bones){

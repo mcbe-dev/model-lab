@@ -1,11 +1,13 @@
 import {stockEvents} from './vanilla-effects.mjs'
 import {corners} from '../_build/depth.mjs'
 import {crew} from './crew/index.mjs'
+import {perform} from './crew/motion.mjs'
 const times=(n,f)=>Object.fromEntries(Array.from({length:n+1},(_,i)=>[(i/20).toFixed(2),f(i/n).map(x=>+x.toFixed(3))]))
 const mul=(v,k)=>v.map(a=>a*k)
 const wave=x=>Math.sin(2*Math.PI*x)
 const ease=x=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,x)))
 export function animate(p){
+ if(crew[p.id]?.acts)return perform(p,crew[p.id])
  const clips={}
  // Clip lengths in ticks. A creature may set its own.
  const ticks={idle:52,walk:20,action:32,hit:9,...p.ticks}
@@ -116,8 +118,8 @@ export const deaths={}
 // Signature motions that the shared accent curve cannot express. Each overrides only the tracks it names.
 // The first three crews keep theirs, and their death clips, beside their models in crew/.
 export const rituals={}
-for(const [id,{ritual,death}] of Object.entries(crew)){
- deaths[id]=death
+for(const [id,{ritual,death,acts}] of Object.entries(crew)){
+ deaths[id]=acts?[acts.death[0],acts.death[2].summary]:death
  if(ritual)rituals[id]=ritual
 }
 

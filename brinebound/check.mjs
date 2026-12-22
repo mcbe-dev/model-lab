@@ -43,7 +43,9 @@ function archive(file){
  return zip
 }
 const all=archive('brinebound.mcaddon')
-for(const {id} of products){
+// Name members on the command line to decode only their clips while working on them.
+const named=process.argv.slice(2),chosen=products.map(p=>p.id).filter(id=>!named.length||named.includes(id))
+for(const id of chosen){
  const zip=archive(id+'/'+id+'.mcaddon')
  for(const f in zip){
   assert(fs.readFileSync(id+'/'+f).equals(zip[f]))
@@ -365,5 +367,5 @@ for(const {id,title,kind} of items){
  for(const view of ['3d','front','back','left','right','top','bottom','texture','icon','hold-first','hold-third'])assert(fs.existsSync(id+'/previews/'+id+'-'+view+'.png'))
  console.log('PASS',id,cubes.length,'cubes held item')
 }
-for(const args of [['clearance.mjs'],['render.mjs','--audit'],['../_motion/reels.mjs','--check',...products.map(p=>p.id)],['../check-docs.mjs']])
+for(const args of [['clearance.mjs'],['render.mjs','--audit'],['../_motion/reels.mjs','--check',...chosen],['../check-docs.mjs']])
  execFileSync(process.execPath,args,{stdio:'inherit'})

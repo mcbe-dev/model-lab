@@ -65,3 +65,23 @@ export function ringed(f, name, base, dark, darkTone) {
  if (along >= 0 && Math.abs(along + .5 - length / 2) < 1.5) return grain(dark, darkTone, f, .2)
  return shade(name, base, f, {grain: .22})
 }
+
+// One repeatable random number per texel, column or cell.
+export function hash(x, y = 0, seed = 0) {
+ const n = Math.sin(x * 127.1 + y * 311.7 + seed * 74.7) * 43758.5453
+ return n - Math.floor(n)
+}
+// Fur: a quiet field with a few short strokes that lie along the coat, a lit upper edge and a soft shadow at the hem.
+// Large coats read as hair instead of camouflage because no stroke is wider than one texel.
+export function pelt(name, base, f, {strokes = .13, long = 3, seed = 0, edges = true} = {}) {
+ const {x, y, W, H, side} = f, last = ramps[name].length - 1, key = side * 17 + W + seed
+ const cell = Math.floor((y + Math.floor(hash(x, 1, key) * long)) / long), n = hash(x, cell, key)
+ let tone = base + (n > 1 - strokes ? 1 : n < strokes ? -1 : 0)
+ if (edges && side < 4) {
+  if (y === 0 && H > 2) tone = base + 1
+  else if (y === H - 1 && H > 3) tone = base - (n < .7 ? 1 : 0)
+ }
+ return ramps[name][clamp(side === 5 ? tone - 1 : tone, last)]
+}
+// The uneven border where one coat color runs into the next: adds 0 to `deep` texels, column by column.
+export const jag = (at, deep = 1, seed = 0) => Math.floor(hash(at, 5, seed) * (deep + 1))

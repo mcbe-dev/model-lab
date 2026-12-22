@@ -33,7 +33,7 @@ The tests play every action over every base clip and every steer, drift and spar
 
 ## Pixel art
 
-[paint.mjs](paint.mjs) paints each face at native resolution. [pigments.mjs](pigments.mjs) holds the color ramps and the texel helpers `grain`, `shade` and `rim`. The table lists hexadecimal RGB from shadow to highlight.
+[paint.mjs](paint.mjs) paints each face at native resolution. [pigments.mjs](pigments.mjs) holds the color ramps and the texel helpers: `grain` and `shade` for hard materials, `pelt` for fur, `jag` for an uneven border between two coats and `rim` for frames. The table lists hexadecimal RGB from shadow to highlight.
 
 | Region | Ramp | Placement |
 | --- | --- | --- |
@@ -75,6 +75,10 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 | Death | Stagger, topple as one body, bounce once and hold. |
 
 [beats.mjs](beats.mjs) holds the timing curves and the beats that several creatures share, such as a trot or a fall. [motion.mjs](motion.mjs) writes keys from these curves at 20 fps and drops the keys that a straight line already covers. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. List a root bone in `settle` to rest its lowest corner on the ground in every frame. Machines call `p.land` instead, and `puffs` grows each steam bone from nothing, drifts it and shrinks it away with the `scale` channel.
+
+Give a walking creature legs that bend: `leg_x` carries `shin_x`, and that carries `paw_x`. Draw the shin pivot a little in front of the line from hip to foot for a knee, or behind it for an elbow or a hock. Sink the top of every limb deep into its parent so that the overlap stays the same when the joint turns. Pose the body first and place the feet last with `gait`, `stand` or `p.foot` from [gait.mjs](gait.mjs) and [limbs.mjs](limbs.mjs), because planted feet hold their spot whatever the body does. Mark the walk `pace: true` to play it at the speed at which its feet stay with the ground.
+
+List parts that hang or trail in `dangles`: a lantern, a bell, an ear or a chain of tail bones. [dangle.mjs](dangle.mjs) swings them from the movement of the body in every clip, so a clip only moves the first bone of a tail. Give each part a `limit` that keeps it out of its neighbors.
 
 Lids sit inside the head and slide forward to close, so the eyes need no extra textures. The wok rises slightly as it tilts to stay clear of the paw. Use the same idea wherever a held object turns on a hand.
 

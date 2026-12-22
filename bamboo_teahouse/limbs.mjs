@@ -75,16 +75,24 @@ export function limbs(bones, pose) {
   return set
  }
  const part = (leg, kinds) => kinds.map(kind => leg.replace(/^leg/, kind)).find(name => rig[name])
+ function drawn(leg, shin, tip) {
+  const usual = leg.includes('rear') ? -1 : 1
+  if (!shin) return usual
+  const [, y, z] = rig[leg].pivot, [, knee, at] = rig[shin].pivot, off = at - z - (tip[2] - z) * (y - knee) / (y - tip[1])
+  return abs(off) < .05 ? usual : off < 0 ? 1 : -1
+ }
  // Puts one foot on its rest spot plus an offset, whatever the body above it does. Call it after posing the body.
  // `leg_x` may carry `shin_x` and that `paw_x` or `foot_x`; the paw stays level unless it gets a pitch of its own.
- // The lowest point of the leg lands exactly `y` above the floor. Forward is negative z.
- function foot(leg, {x = 0, y = 0, z = 0, pitch = 0, yaw = 0, roll = 0, bend = leg.includes('rear') ? -1 : 1} = {}) {
+ // The lowest point of the leg lands exactly `y` above the floor. Forward is negative z. The knee bends the way the
+ // rest pose has it: forward when the shin pivot sits in front of the line from hip to foot, backward behind it.
+ function foot(leg, {x = 0, y = 0, z = 0, pitch = 0, yaw = 0, roll = 0, bend} = {}) {
   const shin = part(leg, ['shin']), paw = part(leg, ['paw', 'foot']), set = below(leg)
   const parts = bones.filter(b => set.has(b.name) && !effect(b.name)), own = b => set.has(b.name) && !effect(b.name)
   const sole = bounds(vertices(parts.map(b => ({...b, parent: undefined})), {}))
   const carrier = rig[shin ?? leg].cubes.length ? rig[shin ?? leg] : rig[leg]
   const {low, high} = bounds(vertices([{...carrier, parent: undefined}], {}))
   const tip = paw ? rig[paw].pivot : [(low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2]
+  bend ??= drawn(leg, shin, tip)
   // The tilt of the sole depends on the bend, so the height is searched: secant steps, never longer than one unit.
   let drop = -sole.low[1], last
   for (let pass = 0; pass < 16; pass++) {
@@ -105,4 +113,21 @@ export function limbs(bones, pose) {
   put(name, {rotation: [atan2(Y[2], Z[2]), asin(max(-1, min(1, -X[2]))), atan2(X[1], X[0])].map(degrees), position: pose[name]?.position ?? [0, 0, 0]})
  }
  return {reach, foot, level, world, local}
+}
+
+// How fast the floor runs under the planted feet of a walk, in units per second.
+export function floorSpeed(bones, frames, step) {
+ const speeds = []
+ for (const {name} of bones.filter(b => b.name.startsWith('leg_'))) {
+  const limb = ['leg', 'shin', 'paw', 'foot'].map(part => name.replace('leg', part))
+  const soles = frames.map(pose => {
+   const points = vertices(bones, pose, b => limb.includes(b.name)), low = min(...points.map(p => p[1]))
+   const sole = points.filter(p => p[1] < low + .1)
+   return {low, z: sole.reduce((sum, p) => sum + p[2], 0) / sole.length}
+  })
+  const floor = min(...soles.map(s => s.low)) + .1
+  for (let i = 1; i < soles.length; i++) if (soles[i].low < floor && soles[i - 1].low < floor) speeds.push((soles[i].z - soles[i - 1].z) / step)
+ }
+ // The median ignores the frames in which a foot lands or peels off.
+ return speeds.sort((a, b) => a - b)[speeds.length >> 1]
 }

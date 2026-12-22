@@ -3,7 +3,8 @@ import {products} from './models.mjs'
 import {vertices, bounds, poseAt, effect} from './rig.mjs'
 import {side, sign} from '../_build/sides.mjs'
 import {kartMotions} from './kartmotion.mjs'
-import {limbs} from './limbs.mjs'
+import {limbs, floorSpeed} from './limbs.mjs'
+import {dangle, loose} from './dangle.mjs'
 import {founders} from './founders/index.mjs'
 import {guests} from './guests/index.mjs'
 import {wave, lift, breath, unit, smooth, hold, arc, bounce, hit, death} from './beats.mjs'
@@ -26,13 +27,20 @@ function poser(bones) {
   move('heart', 0, -depth)
   for (const leg of legs) move(leg, 0, depth)
  }
+ // Lets a part go from wherever the pose has it toward the given turn, and its socket back into place.
+ // A bone the creature does not have is left out, so one beat serves legs with and without knees.
+ const ease = (name, amount, pitch = 0, yaw = 0, roll = 0) => {
+  if (!bones.some(b => b.name === name)) return
+  const now = channel(name, 'rotation'), at = channel(name, 'position')
+  ;[-pitch, yaw, -roll].forEach((v, i) => { now[i] += (v - now[i]) * amount; at[i] *= 1 - amount })
+ }
  const grow = (name, x, y = x, z = x) => { pose[name] ??= {}; pose[name].scale = [x, y, z] }
  // Drops the whole body until the lowest matching solid part touches the floor; steam never counts.
  function land(weight = 1, pattern = /./) {
   const {low} = bounds(vertices(bones, {...poseAt(bones), ...full(pose)}, ({name}) => !effect(name) && pattern.test(name)))
   move('heart', 0, -low[1] * weight)
  }
- return {pose, turn, move, shut, blink, squat, grow, land, ...limbs(bones, pose)}
+ return {pose, turn, move, ease, shut, blink, squat, grow, land, ...limbs(bones, pose)}
 }
 
 // Teahouse machines: steam puffs grow from nothing, drift and fade; bodies drop with p.land.
@@ -370,20 +378,24 @@ function family(bones, root) {
 function full(pose) {
  return Object.fromEntries(Object.entries(pose).map(([name, {position = [0, 0, 0], rotation = [0, 0, 0], scale = [1, 1, 1]}]) => [name, {position, rotation, scale}]))
 }
-function lowest(bones, pose, root) {
- return bounds(vertices(bones, {...poseAt(bones), ...full(pose)}, bone => family(bones, root)(bone) && !effect(bone.name))).low[1]
+function lowest(bones, pose, root, skip) {
+ return bounds(vertices(bones, {...poseAt(bones), ...full(pose)}, bone => family(bones, root)(bone) && !effect(bone.name) && !skip.has(bone.name))).low[1]
 }
+// Parts named in `dangles` swing on their own, so they neither hold the body up nor follow their curves to the letter.
+// A clip marked `pace` follows the ground speed at which its planted feet stay with the floor.
 export function animate(id) {
- const motion = motions[id], {bones} = products.find(p => p.id === id)
- return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', settle = [], land, rate}) => {
+ const motion = motions[id], {bones} = products.find(p => p.id === id), hanging = loose(bones, motion.dangles)
+ return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', settle = [], land, rate, pace}) => {
   const count = Math.round(length / step), frames = []
   for (let i = 0; i <= count; i++) {
    const p = poser(bones), u = loop === true ? i % count / count : i / count
    motion[key](p, u, u * length)
-   for (const root of settle) p.move(root, 0, -lowest(bones, p.pose, root))
-   if (land) p.move('heart', 0, -lowest(bones, p.pose, 'heart') * unit(u / .72) ** 2)
+   for (const root of settle) p.move(root, 0, -lowest(bones, p.pose, root, hanging))
+   if (land) p.move('heart', 0, -lowest(bones, p.pose, 'heart', hanging) * unit(u / .72) ** 2)
    frames.push(p.pose)
   }
+  if (motion.dangles) dangle(bones, frames, motion.dangles, {key, step, loop: loop === true})
+  if (pace) rate = 'q.anim_time + q.delta_time * math.clamp(q.ground_speed * ' + +(16 / floorSpeed(bones, frames, step)).toFixed(4) + ', 0.3, 3.0)'
   const tracks = {}
   for (const name of new Set(frames.flatMap(Object.keys))) for (const channel of ['position', 'rotation', 'scale']) {
    const rest = channel === 'scale' ? 1 : 0

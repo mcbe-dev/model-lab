@@ -1,4 +1,6 @@
 import {PNG} from 'pngjs'
+import {rotate} from './rig.mjs'
+import {radians} from '../_build/sides.mjs'
 
 const ramp = hexes => hexes.split(' ')
 export const ramps = {
@@ -663,9 +665,16 @@ function glass({side, x, y, W, H}, name) {
 // A machine or kart can bring paints of its own from its module.
 export const addStyles = more => Object.assign(styles, more)
 export {tone, noise, cluster, border, runs}
-export function color(paint, f) {
+export function color(paint, f, paints) {
  const [style, argument] = paint.split(':')
- return styles[style](f, argument)
+ return (paints?.[style] ?? styles[style])(f, argument)
+}
+// The resting position of a texel, for styles that paint in model space.
+function place({origin: [a, b, c], size: [w, h, d], rotation, pivot}, side, x, y) {
+ const u = x + .5, v = y + .5
+ const spot = [[a, b + h - v, c + d - u], [a + u, b + h - v, c], [a + w, b + h - v, c + u], [a + w - u, b + h - v, c + d], [a + u, b + h, c + d - v], [a + u, b, c + v]][side]
+ if (!rotation) return spot
+ return rotate(spot.map((n, i) => n - pivot[i]), radians(rotation)).map((n, i) => n + pivot[i])
 }
 
 function pack(tiles, width) {
@@ -683,11 +692,12 @@ function pack(tiles, width) {
  return Math.max(...sky)
 }
 
-export function paint({bones}, start = 128) {
+export function paint({bones, paints}, start = 128) {
  const islands = new Map()
  for (const cube of bones.flatMap(bone => bone.cubes)) {
-  const key = cube.paint + cube.size
-  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: []})
+  const world = (paints?.[cube.paint.split(':')[0]] ?? styles[cube.paint.split(':')[0]])?.world
+  const key = cube.paint + cube.size + (world ? [cube.origin, cube.rotation, cube.pivot] : '')
+  if (!islands.has(key)) islands.set(key, {paint: cube.paint, size: cube.size, uv: [], ...world ? {cube} : {}})
   cube.uv = islands.get(key).uv
  }
  const tiles = [...islands.values()].sort((a, b) => b.size[1] + b.size[2] - a.size[1] - a.size[2])
@@ -698,12 +708,12 @@ export function paint({bones}, start = 128) {
   height = widest > width ? Infinity : pack(tiles, width)
  }
  const image = new PNG({width, height: Math.ceil(height / 16) * 16})
- for (const {paint, size, uv: [u, v]} of tiles) {
+ for (const {paint, size, cube, uv: [u, v]} of tiles) {
   const [w, h, d] = size
   const faces = [[0, d, d, h], [d, d, w, h], [d + w, d, d, h], [2 * d + w, d, w, h], [d, 0, w, d], [d + w, 0, w, d]]
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const hex = color(paint, {side, x, y, W, H, size})
+    const hex = color(paint, {side, x, y, W, H, size, ...cube ? {at: place(cube, side, x, y)} : {}}, paints)
     if (!hex && Math.min(w, h, d)) throw Error('No color for ' + [paint, side, x, y, W, H])
     if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }

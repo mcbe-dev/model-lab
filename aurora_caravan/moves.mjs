@@ -18,6 +18,8 @@ export const drop = t => max(0, min(1, t)) ** 2
 export function poser() {
  const pose = {}
  const channel = (name, key) => ((pose[name] ??= {})[key] ??= [0, 0, 0])
+ const stance = {}
+ const foot = limb => stance[limb] ??= {at: [0, 0, 0], toe: 0, turn: 0, loose: 0}
  return {
   pose,
   turn(name, pitch = 0, yaw = 0, roll = 0) {
@@ -28,6 +30,23 @@ export function poser() {
   },
   grow(name, x, y = x, z = x) {
    (pose[name] ??= {}).scale = [x, y, z]
+  },
+  // Jointed legs, solved by limbs.mjs. A paw moves from its resting spot by x, y
+  // and z; toe tips it onto its heel or its toes and turn swings it outward.
+  stance,
+  step(limb, x = 0, y = 0, z = 0, toe = 0, turn = 0) {
+   const paw = foot(limb)
+   ;[x, y, z].forEach((v, i) => { paw.at[i] += v })
+   paw.toe += toe
+   paw.turn += turn
+  },
+  // Lets a leg hang from its own angles by a share from 0 to 1.
+  loose(limb, share, hip = 0, knee = 0, toe = 0, spread = 0) {
+   Object.assign(foot(limb), {loose: share, free: [hip, knee, toe, spread]})
+  },
+  // How far the muscles let go, from 0 to 1. Soft parts then sag to the floor.
+  limp(share) {
+   stance.limp = share
   }
  }
 }
@@ -96,3 +115,36 @@ export function plume(p, name, u, {cycles, strength, travel: [x, y, z], spread =
  }
 }
 export const quiet = (p, name) => plume(p, name, 0, {cycles: 1, strength: 0, travel: [0, 0, 0]})
+
+// Living details for jointed creatures.
+// A glance eases into its target quickly, holds and comes back slower.
+export const look = (u, from, on, off, to) => {
+ const go = max(0, min(1, (u - from) / (on - from)))
+ return (1 - (1 - go) ** 3) * (1 - ramp(u, off, to))
+}
+// Lids close in one key and open over the next two. `shut` holds them down by a
+// share, for a squint or a last sleep. The eyes sit alone on their own bone.
+export function blink(p, t, times, shut = 0, name = 'eyes') {
+ const lid = times.reduce((most, at) => max(most, t < at ? 1 - (at - t) / .06 : 1 - (t - at) / .16), 0)
+ const open = 1 - .9 * max(0, min(1, max(smooth(lid * 1.2), shut)))
+ p.grow(name, 1, open, 1)
+}
+// Haunches down, forepaws planted: a dog's sit by a share from 0 to 1.
+export function sit(p, share, {drop = 8.5, pitch = 24, feet = -5, back = 1.5} = {}) {
+ p.move('heart', 0, -drop * share, back * share)
+ p.turn('heart', pitch * share)
+ for (const s of sides) p.step('rear_' + side(s), s * .8 * share, 0, feet * share)
+}
+// A bird's head on the walk: it hangs back at the speed of the ground, then darts
+// ahead of the body. Returns -.5 for the furthest reach forward to .5 behind.
+export function dart(u, cycles = 2, delay = 0, share = .3) {
+ const t = ((u * cycles - delay) % 1 + 1) % 1
+ return t < 1 - share ? t / (1 - share) - .5 : .5 - smooth((t - 1 + share) / share)
+}
+// A thrown body between two moments: 0 at the ends, 1 at the top.
+export const arc = (u, from, to) => {
+ const t = max(0, min(1, (u - from) / (to - from)))
+ return 4 * t * (1 - t)
+}
+// A shiver that starts at a knock and dies away.
+export const settle = (u, at, {swings = 8, fade = .12} = {}) => u < at ? 0 : Math.exp(-(u - at) / fade) * sin(2 * PI * swings * (u - at))

@@ -8,7 +8,10 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 - Work in Bedrock units, 16 per block, with whole-number box sizes. [kit.mjs](kit.mjs) supplies `box`, `beam`, `curve`, `locks` and `lantern`.
 - Pass box centers in exported space with the front at negative Z. Positive pitch lifts the front, positive yaw turns the front toward negative X and positive roll tips the top toward negative X. Boxes and animation channels share this rule.
 - Put pivots at joints. A bone owns every box written after it, so finish the parent before starting a child. The builder gives neighboring boxes a small, distinct inflation to separate touching faces.
-- Start every creature with an empty `root` bone at the origin and hang the body from `heart`. Parent the legs of a quadruped to `root`, so the body can breathe and sink while the feet stay planted.
+- Start every creature with an empty `root` bone at the origin and hang the body from `heart`. Parent rigid legs to `root`, so the body can breathe and sink while the feet stay planted.
+- Joint the legs of a creature that walks. Name the bones `leg_<limb>`, `shin_<limb>` and `paw_<limb>` with pivots at the hip, the knee and the ankle. Add `hock_<limb>` between shin and paw for the hind leg of a dog or a deer. Hang them from the body bone above them and list the limbs in the motion's `limbs`. [limbs.mjs](limbs.mjs) then bends each leg to follow the body and keeps the paw where it stands.
+- Embed the top of each leg in the body by most of its width, so a fold adds little depth.
+- Split a long body at the waist into `heart` and `chest`, and give `eyes` a bone of their own under `head` so `blink` can close them.
 - Build shaggy fur with `locks`. It hangs a row of uneven strips from one edge and flares them away from the body. Leave the belly box above the leg tops and let the strips hide the gap.
 - Draw flags, scarf ends and pennants as zero-thickness boxes with a cutout texture.
 - Keep hands to a single block.
@@ -38,7 +41,9 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 | Lamp | `d8882a f4b44a fed97a fff0b2 fffde4` | Oil lanterns and the balloon burner |
 | Lens | `49b0a4 79d4c4 a9eedd dcfbf3` | Goggle glass |
 
-Orange covers the gear only, and each creature wears it in one or two places. Reserve the glow ramp for eyes and aurora light, and the lamp ramp for fire. Use the snowflake from `snowflake` in [paint.mjs](paint.mjs) as the caravan emblem on blankets and scarves.
+Orange covers the gear only, and each creature wears it in one or two places. Reserve the glow ramp for eyes and aurora light, and the lamp ramp for fire. A creature may bring its own coat ramps in its module, as long as no tone repeats one of the emissive ramps. Use the snowflake from `snowflake` in [paint.mjs](paint.mjs) as the caravan emblem on blankets and scarves.
+
+Paint fur with `coat` and feathers with `plumage` from [coat.mjs](coat.mjs). Both work in model space, so a dark saddle or a pale belly runs on from one box to the next and the tufts line up across seams. Draw faces, noses and ears by hand with `drawn`, and paws with `toes`. A creature passes these styles as `paints` in its options and names them in its boxes. The [Tundra Wolf](creatures/tundra_wolf.mjs) shows all of them.
 
 Model each item in [items.mjs](items.mjs) with the same kit and paint styles as the blocks. Keep it between 4 and 16 units on its longest side and put the grip at the origin, under an empty `grip_root` bone that the attachable binds to the hand slot. Give `hold` a third-person and a first-person pose. The preview arm leans 18 degrees forward in third person and 80 degrees in first person, so tilt upright props back by the same amount.
 
@@ -56,12 +61,14 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 
 | State | Direction |
 | --- | --- |
-| Idle | Breathe over 2 to 4 seconds. Delay the flag, scarf, lanterns and tail behind the body. Match the first and last keys. |
-| Travel | Pair diagonal feet on four-legged rigs. `legs` in [moves.mjs](moves.mjs) lowers each leg by the arc of its foot so the sole stays on the ice. |
+| Idle | Breathe over 2 to 4 seconds. Shift the weight, glance and blink instead of bobbing the whole body. Match the first and last keys. |
+| Travel | Move the paws with `gait` and the pattern that suits the animal: `walk`, `trot`, `bound` or `waddle`. Give the clip a `rate`, the ground speed in blocks per second that its stride covers, and the builder keeps the paws in step with the creature. For rigid legs, `legs` in [moves.mjs](moves.mjs) lowers each leg by the arc of its foot. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `stomp`, `gore`, `dive`, `ascend`, `volley` and `lunge` run from entity events. Each has a windup, an action and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
 | Death | Settle on the ground and hold while the lights go out. Return a weight from the clip to have the builder rest the lowest point on the floor. |
+
+List ears, tails, scarf ends, bells and lanterns under the motion's `soft`. [sway.mjs](sway.mjs) hangs a damped spring on each one, so they trail behind the body, overshoot and settle without keys of their own. Animate them only when the creature moves them on purpose, and call `p.limp` in a death to let them sag to the floor.
 
 Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how much deeper two bones' boxes sink into each other than in the rest pose, and the tests reject 2.4 units or more. Keep the lowest point within 1.5 units of the floor.
 

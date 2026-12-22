@@ -10,22 +10,15 @@
 // from -1 to 1, and set, add and the curves below.
 import {apply,rotation} from '../rig.mjs'
 import {sides,name} from './kit.mjs'
-const {sin,PI,min,max,abs,exp,tanh}=Math
-const tau=2*PI
-const clamp=(x,lo=0,hi=1)=>min(hi,max(lo,x))
-const smooth=x=>clamp(x)**2*(3-2*clamp(x))
+import * as curves from '../curves.mjs'
+const {sin,PI,tau,min,max,abs,exp,tanh,clamp,smooth,hold,arc}=curves
+// A spring settling from an impulse at t = 0. Multiply it with m.end() so that it closes.
+const settle=(t,amp,rate=5.5,freq=2.1)=>t<=0?0:amp*sin(tau*freq*t)*exp(-rate*t)
 export const ease={
- clamp,smooth,
- // Rise over a..b, stay, fall over c..d.
- hold:(t,a,b,c,d)=>smooth((t-a)/(b-a))*(1-smooth((t-c)/(d-c))),
- // One arc of height 1 that starts at `from` and lasts `length`.
- arc:(t,from,length)=>{const u=clamp((t-from)/length);return 4*u*(1-u)},
- // A spring settling from an impulse at t = 0. Multiply it with m.end() so that it closes.
- settle:(t,amp,rate=5.5,freq=2.1)=>t<=0?0:amp*sin(tau*freq*t)*exp(-rate*t),
+ ...curves,settle,
  // Dwell at both ends of a sweep and pass quickly through the middle.
  plateau:x=>tanh(2.5*x)/tanh(2.5)
 }
-const {hold,arc,settle}=ease
 // How a kart rides. `roll`, `dive`, `squat` and `hop` scale the shared clips, `lock` is the
 // steering lock in degrees, `rate` and `freq` set how a spring settles and `nose` is the
 // distance from the middle to the point the frame dips about. The tail lifts behind it.

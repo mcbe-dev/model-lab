@@ -2,7 +2,7 @@
 // Coordinates use the horizontal center and the bottom of each box. The front faces -Z.
 import {styles} from './styles.mjs'
 export const sides=[-1,1]
-// A paint that belongs to one member: finish('drum',(side,x,y,w,h)=>hex color).
+// A paint that belongs to one member: finish('drum',(side,x,y,w,h,size)=>hex color).
 export function finish(name,paint){
  if(styles[name])throw Error('The paint '+name+' exists already')
  styles[name]=paint

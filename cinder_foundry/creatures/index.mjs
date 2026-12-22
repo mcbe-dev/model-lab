@@ -1,0 +1,10 @@
+// One module per creature: its geometry, its clips and the paint styles that only it uses.
+export * as furnace_titan from './furnace_titan.mjs'
+export * as bellows_bat from './bellows_bat.mjs'
+export * as tongs_smith from './tongs_smith.mjs'
+export * as rivet_boar from './rivet_boar.mjs'
+export * as ingot_armadillo from './ingot_armadillo.mjs'
+export * as coal_chick from './coal_chick.mjs'
+export * as slag_snail from './slag_snail.mjs'
+export * as crucible_crab from './crucible_crab.mjs'
+export * as hammer_heron from './hammer_heron.mjs'

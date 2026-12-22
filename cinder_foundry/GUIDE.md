@@ -15,7 +15,7 @@ Use this guide for new members of the foundry. The [gallery](README.md) shows th
 
 ## Pixel art
 
-[paint.mjs](paint.mjs) paints each face at native resolution. The table lists hexadecimal RGB from shadow to highlight.
+[paint.mjs](paint.mjs) paints each face at native resolution with the ramps and texel helpers of [brushes.mjs](brushes.mjs). The table lists hexadecimal RGB from shadow to highlight.
 
 | Region | Ramp | Placement |
 | --- | --- | --- |
@@ -55,13 +55,13 @@ The build also writes six cooling textures for each creature. The render control
 | Hit | Recoil for 0.25 seconds and settle by 0.4 seconds. |
 | Death | Fall, settle on the ground and hold while the glow cools. |
 
-[motion.mjs](motion.mjs) writes keys at 20 fps from these curves. Call `land` at the end of a pose to place its lowest cube on the ground. Pass a bone pattern to use the feet alone. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
+[motion.mjs](motion.mjs) writes keys at 20 fps from the curves in [curves.mjs](curves.mjs). Call `land` at the end of a pose to place its lowest cube on the ground. Pass a bone pattern to use the feet alone. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
 
 [clearance.mjs](clearance.mjs) measures how deep the cubes of different bones cut into each other in every frame and subtracts the overlap of the rest pose. The tests allow 1.3 units of growth. A joint buried at least 2.5 units inside its parent may grow by 2.4 units, since the surface hides it.
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw item icons as 16x16 letter grids on the palette ramps. The build traces the 1 px iron outline. Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Give a creature its own module in [creatures](creatures/index.mjs). It exports `model`, `motion` and, for paints that only it uses, `styles`. Register it with one line in [models.mjs](models.mjs) and one in [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw item icons as 16x16 letter grids on the palette ramps. The build traces the 1 px iron outline. Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the face at icon size. Step through each clip at its widest pose and confirm that the last death frame is dark.

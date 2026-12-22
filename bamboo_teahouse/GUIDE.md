@@ -33,7 +33,7 @@ The tests play every action over every base clip and every steer, drift and spar
 
 ## Pixel art
 
-[paint.mjs](paint.mjs) paints each face at native resolution. The table lists hexadecimal RGB from shadow to highlight.
+[paint.mjs](paint.mjs) paints each face at native resolution. [pigments.mjs](pigments.mjs) holds the color ramps and the texel helpers `grain`, `shade` and `rim`. The table lists hexadecimal RGB from shadow to highlight.
 
 | Region | Ramp | Placement |
 | --- | --- | --- |
@@ -74,13 +74,13 @@ Creatures use the `entity_emissive_alpha` material. The Blockbench texture stays
 | Hit | Recoil for 0.4 seconds with closed eyes. |
 | Death | Stagger, topple as one body, bounce once and hold. |
 
-[motion.mjs](motion.mjs) writes keys from these curves at 20 fps and drops the keys that a straight line already covers. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. List a root bone in `settle` to rest its lowest corner on the ground in every frame. Machines call `p.land` instead, and `puffs` grows each steam bone from nothing, drifts it and shrinks it away with the `scale` channel.
+[beats.mjs](beats.mjs) holds the timing curves and the beats that several creatures share, such as a trot or a fall. [motion.mjs](motion.mjs) writes keys from these curves at 20 fps and drops the keys that a straight line already covers. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller. List a root bone in `settle` to rest its lowest corner on the ground in every frame. Machines call `p.land` instead, and `puffs` grows each steam bone from nothing, drifts it and shrinks it away with the `scale` channel.
 
 Lids sit inside the head and slide forward to close, so the eyes need no extra textures. The wok rises slightly as it tilts to stay clear of the paw. Use the same idea wherever a held object turns on a hand.
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw an item as a 16 by 16 letter grid with a one-pixel dark outline and map each letter to a color from the ramps above. Give a creature its motion and its egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
+1. Give a creature one file in the `guests` folder with its model, coats and clips, and list it in [guests/index.mjs](guests/index.mjs). A coat named there belongs to that creature alone. Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Draw an item as a 16 by 16 letter grid with a one-pixel dark outline and map each letter to a color from the ramps above. Set a creature's egg colors in [build.mjs](build.mjs). Mark a block `facing` to turn it toward the player or `axis` to align it with the clicked face. Place new members in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. The tests compare the depth of every overlap with the resting pose and fail when two bones sink 1.8 units deeper. Step through each new clip at its widest pose as well.

@@ -1,5 +1,5 @@
 import {PNG} from 'pngjs'
-import {ramps} from './paint.mjs'
+import {ramps} from './pigments.mjs'
 import {product, sides} from './kit.mjs'
 
 // Inventory icons are 16 by 16 drawings. Each letter picks a color from the collection ramps; dots stay clear.

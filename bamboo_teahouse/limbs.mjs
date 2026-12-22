@@ -1,9 +1,7 @@
 import {transforms, vertices, bounds, rotate, effect} from './rig.mjs'
+import {hold} from './beats.mjs'
 
 const {sin, cos, acos, asin, atan2, sqrt, exp, hypot, abs, max, min, PI} = Math
-const unit = t => max(0, min(1, t))
-const smooth = t => unit(t) ** 2 * (3 - 2 * unit(t))
-const hold = (u, rise, peak, fall, end) => smooth((u - rise) / (peak - rise)) * (1 - smooth((u - fall) / (end - fall)))
 const degrees = angle => { const n = angle * 180 / PI % 360; return n > 180 ? n - 360 : n < -180 ? n + 360 : n }
 const minus = (a, b) => a.map((v, i) => v - b[i])
 const plus = (a, b) => a.map((v, i) => v + b[i])

@@ -1,38 +1,12 @@
 import {PNG} from 'pngjs'
-import {blossom, spiral, stamp, bun} from './motifs.mjs'
-import {
- ramps, cluster, clamp, rim, grain, shade, solid,
- gold, scarlet, linen, cream, fur, jade, hide
-} from './pigments.mjs'
+import {blossom} from './motifs.mjs'
+import {ramps, cluster, clamp, rim, grain, shade, solid, gold, scarlet, linen, cream, fur, jade, hide, bamboo} from './pigments.mjs'
 
-// Shar pei coat: an even tone with sparse flecks so the creases read.
-function coat(f, base) {
- const {x, y, H, side} = f
- if (side === 5) return ramps.bamboo[base - ((x + y) % 3 ? 1 : 2)]
- const n = cluster(x, y, f.W, H, side * 5, 2)
- if (side < 4 && y === H - 1 && H > 2) return ramps.bamboo[base - 1]
- if (side === 4 && y === 0) return ramps.bamboo[base + 1]
- return ramps.bamboo[base + (n > .92 ? 1 : n < .06 ? -1 : 0)]
-}
-// Shar pei skin: wavy dark creases with a lit ridge below each one.
-function crease(f, period, base) {
- const {x, y, side} = f
- if (side === 5) return coat(f, base)
- const k = ((y + Math.round(Math.sin(x * .9 + side * 2))) % period + period) % period
- if (k === 0) return ramps.bamboo[base - 1 - (x % 5 === 2 ? 1 : 0)]
- if (k === 1) return ramps.bamboo[base + 1]
- return coat(f, base)
-}
 function slats(name, base, gap) {
  return f => {
   const along = f.side > 3 ? f.x : f.x
   return along % gap === gap - 1 ? ramps[name][clamp(base - 1 + cluster(f.x, f.y, f.W, f.H) - .5, 6)] : shade(name, base, f, {grain: .3})
  }
-}
-function socket(f, x0, x1, y0, y1, flare = 0) {
- const X = Math.abs(f.x + .5 - f.W / 2)
- const shift = Math.floor((f.y - y0) * flare)
- return X > x0 + shift && X < x1 + shift && f.y >= y0 && f.y <= y1
 }
 function planks(f) {
  const seam = f.side < 4 ? f.y % 5 === 4 : f.x % 5 === 4
@@ -58,115 +32,11 @@ const styles = {
  turtle: solid('turtle', 3, {grain: .28}), belly: solid('gold', 3, {grain: .3}), leather: solid('hide', 1), broth: solid('gold', 2),
  seam: solid('bamboo', 1), shank: solid('hide', 1), chopstick: solid('bamboo', 5), cane: solid('bamboo', 4, {grain: .3}),
  bead: f => f.x === f.W - 1 && f.y === 0 ? ramps.ink[4] : ramps.ink[(f.x + f.y) % 3 ? 0 : 1],
- jacket(f) {
-  const {x, y, side, H} = f
-  if (side === 1) {
-   if (x === 9 || x === 10) return gold(f)
-   if (x === 11) return ramps.ink[y % 3 ? 1 : 2]
-   if (x > 11 && x < 21) {
-    const button = (x === 16 || x === 17) && (y % 7 === 3 || y % 7 === 4)
-    return button ? ramps.wood[y % 7 === 3 ? 4 : 2] : linen(f)
-   }
-   if (x === 21) return ramps.scarlet[1]
-  }
-  if (side === 3 && blossom(x, y - 1, f.W, H, 9)) return gold(f)
-  return side === 4 && rim(f) < 2 ? gold(f) : scarlet(f)
- },
- sleeve(f) {
-  const {x, y, W, H, side} = f
-  if (side < 4) {
-   if (y >= H - 2) return gold(f)
-   const X = Math.floor(Math.abs(x + .5 - W / 2)), top = y - 3
-   return top >= 0 && top < 5 && (X + top) % 4 < 1 && X < 5 ? gold(f) : scarlet(f)
-  }
-  return rim(f) === 0 ? gold(f) : scarlet(f)
- },
- apron(f) {
-  const {x, y, W, side} = f
-  if (side !== 1 && side !== 3) return gold(f)
-  if (y < 2) return scarlet(f)
-  if (Math.min(x, W - 1 - x, f.H - 1 - y) < 2) return gold({...f, y: y + 1})
-  return side === 1 && stamp(bun, x, y, W, 4) ? shade('dough', 4, {...f, y: y + 2}) : scarlet(f)
- },
- smock(f) {
-  const {x, y, W, H, side} = f
-  return side === 1 && blossom(x, y - 1, W, H - 1) ? ramps.dough[4] : scarlet(f)
- },
  ribbon(f) {
   if (f.W < 5 && f.H < 5) return shade('jade', 3, f)
   return f.H > 6 && f.y === f.H - 1 && f.x % 2 ? undefined : shade('jade', 3, f, {grain: .34})
  },
  fringe: f => f.y > f.H - 3 && f.x % 2 ? undefined : ramps.scarlet[f.x % 2 ? 2 : 4],
- wok(f) {
-  const {x, y, W, H, side} = f
-  if (side === 1 && W > 6) {
-   if (y === 0) return ramps.iron[4]
-   if (y === H - 1) return x % 5 ? ramps.gold[1] : ramps.gold[2]
-   const turn = Math.floor(x / 7) % 2
-   if (y < 6 && x % 7 < 5 && spiral(x % 7, y - 1, 5, turn)) return ramps.scarlet[y < 3 ? 4 : 3]
-  }
-  return solid('iron', side === 3 ? 1 : 2)(f)
- },
- panda(f) {
-  const {side, x, y, W} = f
-  if (side === 1) {
-   const X = Math.abs(x + .5 - W / 2)
-   if (X > 3.4 + (y > 9 ? .8 : 0) && X < 10.6 + (y > 8 ? 1 : 0) && y > 3 && y < 14 && !(y === 4 && X > 8) && !(y === 13 && X < 5.5)) return fur({...f, y: y + 1})
-   if (X < 5 && y > 14 && y < 18) return ramps.pink[0]
-  }
-  return linen(f)
- },
- ear(f) {
-  return f.side === 1 && rim(f) > 1 ? ramps.ink[(f.x + f.y) % 4 ? 1 : 0] : shade('ink', 3, f)
- },
- hatband(f) {
-  const {x, y, W, side} = f
-  if (side > 3) return linen(f)
-  if (y < 2 || y === 6) return scarlet({...f, y: y + 1})
-  const X = Math.abs(x + .5 - W / 2)
-  return X % 6 > 2 && X % 6 < 5 && y > 2 && y < 5 ? ramps.scarlet[3] : gold({...f, y: 2})
- },
- pleat: f => f.side < 4 && f.x % 4 === 3 ? ramps.linen[2 + f.y % 2] : linen(f),
- boar(f) {
-  const {side, x, y} = f
-  if (side === 1 && socket(f, 5, 9.2, 5, 10)) return ramps.hide[y === 5 ? 1 : 0]
-  return hide(f)
- },
- headband(f) {
-  const {x, y, W, side} = f
-  if (side > 3) return scarlet(f)
-  if (y === 0 || y === 4) return ramps.scarlet[y ? 1 : 4]
-  if (side === 1) {
-   const X = x - Math.floor(W / 2)
-   if (X >= -3 && X < 3) return (y === 1 || y === 3 || X === -3 || X === 2) ? ramps.gold[3] : scarlet(f)
-   if (Math.abs(x + .5 - W / 2) > 5 && Math.abs(x + .5 - W / 2) < 8 && y < 4) return ramps.gold[2]
-  } else if (x % 6 > 2 && y === 2) return ramps.gold[2]
-  return scarlet(f)
- },
- snout(f) {
-  const {side, x, y, W} = f
-  const X = Math.abs(x + .5 - W / 2)
-  if (side === 1 && X > 1 && X < 3 && y > 2 && y < 7) return ramps.pink[0]
-  return shade('pink', 2, f)
- },
- boarear: f => f.side === 1 && rim(f) > 0 ? ramps.pink[f.y < 3 ? 1 : 0] : shade('hide', 2, f),
- boarleg(f) {
-  const edge = f.H - 4 - Math.floor(cluster(f.x, 0, f.W, 3, f.side) * 2)
-  return f.side < 4 && f.y >= edge ? shade('dough', 3, {...f, H: 99}) : hide({...f, H: f.H + 4})
- },
- satchel(f) {
-  if (f.side > 3) return shade('hide', 2, f)
-  return f.y === 5 || f.y === 6 && f.x % 5 === 2 ? ramps.wood[4] : f.x < 2 || f.x > f.W - 3 ? shade('wood', 3, f) : shade('hide', f.y < 5 ? 2 : 1, f)
- },
- buckle(f) {
-  if (f.side !== 0 && f.side !== 2) return gold(f)
-  return rim(f) > 1 ? jade(f) : gold(f)
- },
- bib(f) {
-  const {x, y, W, H} = f
-  if (y > 2 && y < 10 && x > 2 && x < 10 && spiral(x - 3, y - 3, 7)) return ramps.scarlet[y < 6 ? 4 : 3]
-  return rim(f) ? linen(f) : ramps.linen[2]
- },
  steamer(f) {
   const {x, y, W, H, side} = f
   if (side > 3) return styles.weave(f)
@@ -180,76 +50,12 @@ const styles = {
   const tile = (Math.floor(f.x / 2) + Math.floor(f.y / 2)) % 2
   return ramps.bamboo[clamp((tile ? 5 : 3) + (cluster(f.x, f.y, f.W, f.H) > .7 ? 1 : 0), 6)]
  },
- stole(f) {
-  const {x, y} = f
-  if (rim(f) === 0) return ramps.linen[y % 4 ? 5 : 4]
-  if (x > 1 && x < 7 && (spiral(x - 2, y - 2) || spiral(x - 2, y - 8, 5, true))) return ramps.scarlet[y < 8 ? 4 : 3]
-  return linen(f)
- },
- wide_sleeve(f) {
-  const {x, y, side} = f
-  if ((side === 1 || side === 3) && y > 1 && y < 5 && x > 3 && x < 8 && (y === 2 || x === 7)) return ramps.linen[4]
-  return scarlet(f)
- },
- bowl(f) {
-  const {x, y, W, side} = f
-  if ((side === 1 || side === 3) && W === 12 && x > 2 && x < 10 && y > 1 && y < 9 && spiral(x - 3, y - 2, 7)) return ramps.scarlet[y < 5 ? 4 : 3]
-  return linen(f)
- },
- visage(f) {
-  return f.side !== 1 || rim(f) === 0 ? ramps.iron[(f.x + f.y) % 3 ? 1 : 2] : ramps.iron[(f.x * 3 + f.y) % 5 ? 0 : 1]
- },
- hood: f => f.side === 5 ? shade('linen', 3, f) : shade('iron', 1, f),
- patchwork(f) {
-  const {x, y, W, H, side} = f
-  if (side < 4) return ramps.linen[(x + y) % 3 ? 3 : 4]
-  const a = Math.floor(x / 3), b = Math.floor(y / 3), n = cluster(a * 2, b * 2, W, H, 4)
-  if (a === 2 && b === 1) return ramps.scarlet[3 + (x + y) % 2]
-  if (a === 3 && b === 2) return ramps.jade[4 - (x + y) % 2]
-  if (a === 0 && b === 3 && W > 9) return ramps.gold[3 + (x + y) % 2]
-  return ramps.linen[clamp(3 + n * 2.2 - (rim(f) ? 0 : 1), 5)]
- },
- chick(f) {
-  const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)
-  if (side === 1 && X > 6 && X < 9 && (y === 7 || y === 8)) return ramps.pink[3]
-  // Steamed dough: soft two-texel dimples one step down, so the big round body is never one flat white.
-  return shade('dough', 5, f, {grain: .3})
- },
- folds(f) {
-  if (f.side === 4) {
-   const a = Math.atan2(f.y + .5 - f.H / 2, f.x + .5 - f.W / 2)
-   return ramps.dough[Math.floor((a + Math.PI) / (Math.PI / 8)) % 2 ? 5 : 3]
-  }
-  return f.x % 4 === 3 ? ramps.dough[2] : shade('dough', 5, f)
- },
  dozing: f => f.side < 4 && f.y === 1 ? ramps.hide[1 + f.x % 2] : shade('dough', 4, f),
- chili(f) {
-  if (f.side === 4 && f.W > 8 && f.y % 6 < 2 && Math.abs(f.x + .5 - f.W / 2) < 3) return ramps.orange[2 + f.x % 2]
-  if ((f.side === 0 || f.side === 2) && f.W > 14 && f.x % 6 < 2 && f.y < 3) return ramps.orange[2 + f.y % 2]
-  return shade('scarlet', 4, f, {grain: .3})
- },
- pepper: f => f.side < 5 && f.y > f.H - 4 ? shade('orange', 2, f) : shade('scarlet', 4, f, {grain: .3}),
- slit(f) {
-  const front = f.side === 2 ? f.x : f.W - 1 - f.x
-  if (f.side !== 0 && f.side !== 2 || rim(f) === 0 || front === 1 && f.y > 1) return ramps.ink[(f.x + f.y) % 3 ? 0 : 1]
-  return ramps.ember[f.y === 1 ? 3 : 1]
- },
  eye(f) {
   return ramps.glow[f.x === 0 && f.y < 2 ? 3 : f.y >= f.H - 1 ? 0 : f.y < 2 ? 2 : 1]
  },
  ember(f) {
   return ramps.ember[f.x === 0 && f.y < 2 ? 3 : f.y >= f.H - 1 ? 0 : f.y < 2 ? 2 : 1]
- },
- tortoise(f) {
-  const {side, y} = f
-  if (side < 4 && side !== 3 && y > 1 && y < 7) return ramps.iron[(f.x + y) % 4 ? 0 : 1]
-  return shade('turtle', 3, f, {grain: .28})
- },
- shell(f) {
-  const {x, y, W, H, side} = f
-  if (side > 3) return scarlet(f)
-  if (x === 0 || x === W - 1) return gold({...f, H: 99})
-  return blossom(x, y, W, H - 1, 6) ? ramps.gold[y < 5 ? 4 : 3] : scarlet(f)
  },
  stalk: f => f.side < 4 && f.x % 4 === 3 ? ramps.stalk[1 + f.y % 5 % 2] : shade('stalk', 2, {...f, H: 99}, {grain: .3}),
  lantern(f) {
@@ -269,87 +75,13 @@ const styles = {
   const fold = x % 5
   return grain('scarlet', fold === 4 ? 2 : fold === 0 ? 4 : 3, f, .2)
  },
- sharpei: f => crease(f, 5, 4),
- skinfold: f => crease(f, 3, 4),
- sharhead(f) {
-  const {side, y} = f
-  if (side === 1 && y < 4) return crease(f, 2, 4)
-  if (side === 4) return crease(f, 3, 4)
-  // The brow wrinkles wrap around to the sides of the head above the cheeks.
-  if ((side === 0 || side === 2) && y < 4) return crease(f, 3, 4)
-  return coat(f, 4)
- },
- muzzle(f) {
-  const {x, y, W, H, side} = f, X = Math.abs(x + .5 - W / 2)
-  if (side === 1 && y === H - 1) return ramps.bamboo[1]
-  if (side === 1 && y > 1 && y < H - 1 && X > 1.5 && x % 2 === 0 && y % 2 === 0) return ramps.bamboo[3]
-  if (side === 4 && y > 1) return crease({...f, y: y + 1}, 2, 5)
-  return coat(f, 5)
- },
- chin: f => coat(f, 4),
- sharear: f => f.side === 4 ? ramps.bamboo[f.y ? 3 : 4] : shade('bamboo', 2, f),
- sharleg: f => f.side < 4 && (f.y === 1 || f.y === 4) ? ramps.bamboo[3] : coat(f, 4),
- sharpaw(f) {
-  const {x, side} = f
-  if (side === 1 && (x === 1 || x === 3)) return ramps.bamboo[3]
-  return coat(f, 5)
- },
- bluetongue: solid('ink', 4, {grain: .3}),
  collar: f => f.side < 4 && f.y === 1 && f.x % 3 === 1 ? ramps.gold[4] : scarlet(f),
- saddle(f) {
-  const {side, y, H} = f
-  if (side < 4) return y === H - 1 ? gold(f) : jade(f)
-  return rim(f) === 0 ? gold(f) : jade(f)
- },
- tray(f) {
-  const {x, y, W, H, side} = f
-  if (side === 4) {
-   if (rim(f) === 0) return gold(f)
-   if (blossom(x - 1, y - 1, W - 2, H - 2, 6)) return ramps.gold[4]
-   return rim(f) === 1 ? ramps.scarlet[2] : scarlet(f)
-  }
-  if (side === 5) return ramps.scarlet[(x + y) % 3 ? 1 : 0]
-  return y === 0 ? ramps.gold[4] : ramps.scarlet[x % 4 === 3 ? 1 : 2]
- },
- cup(f) {
-  const {side, y} = f
-  if (side === 4) return rim(f) === 0 ? ramps.linen[5] : ramps.gold[1]
-  if (side === 5) return ramps.linen[(f.x + f.y) % 3 ? 2 : 1]
-  return y === 1 ? ramps.jade[3 + f.x % 2] : shade('linen', 4, f, {grain: .16})
- },
  pot(f) {
   const {x, y, W, side} = f
   if (side === 4) return rim(f) === 0 ? ramps.linen[4] : ramps.linen[5]
   if (side === 5) return ramps.linen[(x + y) % 3 ? 2 : 1]
   if (y === 1 || y === 2) return Math.abs(x + .5 - W / 2) < 1 ? ramps.jade[y === 1 ? 4 : 3] : y === 2 ? ramps.jade[2] : linen(f)
   return shade('linen', 4, f, {grain: .16})
- },
- frog(f) {
-  if (f.side === 5) return shade('dough', 3, f)
-  const n = cluster(f.x, f.y, f.W, f.H, f.side * 7 + 2, 2)
-  return n > .84 ? ramps.stalk[2] : shade('stalk', 4, f, {grain: .18})
- },
- froghead(f) {
-  const {x, y, W, H, side} = f, X = Math.abs(x + .5 - W / 2)
-  if (side === 1 && y === H - 1 && X < 7) return ramps.stalk[0]
-  if (side === 1 && y === H - 2 && X > 4.5 && X < 7) return ramps.pink[2]
-  return styles.frog(f)
- },
- frogbelly: solid('dough', 4, {grain: .16}),
- leaf(f) {
-  const {x, y, W, H, side} = f
-  if (side !== 4) return ramps.turtle[(side === 5 ? 1 : 2) + ((x + y) % 3 ? 0 : 1)]
-  const X = x + .5 - W / 2, Y = y + .5 - H / 2
-  if (Math.abs(X) < 1 && Math.abs(Y) < 1) return ramps.turtle[5]
-  const vein = Math.abs(X) < .6 || Math.abs(Y) < .6 || Math.abs(Math.abs(X) - Math.abs(Y)) < .6
-  return vein ? ramps.turtle[4] : shade('turtle', 3, f, {grain: .3})
- },
- lotus: f => ramps.pink[f.side === 4 ? 4 : f.y === 0 ? 4 : f.y < f.H - 1 ? 3 : 1],
- parcel(f) {
-  const {x, y, W, H, side} = f
-  const string = side === 4 ? x === W >> 1 || y === H >> 1 : side < 4 ? x === W >> 1 || y === H >> 1 : false
-  if (string) return ramps.gold[3 + (x + y) % 2]
-  return x % 4 === 0 ? ramps.turtle[1] : shade('turtle', 2, f, {grain: .3})
  },
  plank: boards,
  door(f) {
@@ -634,7 +366,7 @@ Object.assign(styles, {
  tassel: f => f.side > 3 ? ramps.scarlet[2] : f.y === f.H - 1 && f.x % 2 ? ramps.scarlet[1] : ramps.scarlet[(f.x + f.side) % 2 ? 3 : 4]
 })
 
-// Coats that several guests share. A coat only one of them wears sits in that creature's file under guests/.
+// Coats that several guests share. A coat only one of them wears sits in that creature's file under founders/ or guests/.
 Object.assign(styles, {
  catnose: solid('pink', 3, {grain: 0}),
  tealeafpile: solid('stalk', 4, {grain: .4}),
@@ -672,15 +404,6 @@ function frame(f, name) {
  if (X === 3 && Y < 6 || Y === 3 && X < 6) return ramps.gold[x < W / 2 && y < H / 2 ? 4 : 3]
  if (X === 4 && Y > 3 && Y < 6 || Y === 4 && X > 3 && X < 6) return ramps[name][1]
  return grain(name, x + y < W - 1 ? 4 : 3, f, .22, 3)
-}
-function dumpling(f, i) {
- const {side, x, y, W} = f, X = Math.abs(x + .5 - W / 2)
- if (side === 1) {
-  if (X > 5 && y > 5 && y < 8) return ramps.pink[3]
-  if (i !== 0 && X < 2 && y === 6 || X < 1 && y === 7 && i !== 0) return ramps.scarlet[y === 6 ? 3 : 4]
-  if (i === 0 && (y === 6 && X > 1 && X < 2 || y === 7 && X < 1)) return ramps.wood[1]
- }
- return cream(f)
 }
 // Teahouse machines: cast-iron stoves with one fire window, brass rivets, red lacquer and bamboo vanes.
 // A rivet sits two texels in from each corner of a large face.
@@ -840,7 +563,6 @@ export function color(paint, face, coats = {}) {
  const [style, option] = paint.split(':')
  if (coats[style]) return coats[style](face, option)
  if (style === 'frame') return frame(face, option)
- if (style === 'dumpling') return dumpling(face, Number(option))
  return styles[style](face, option)
 }
 
@@ -859,7 +581,7 @@ function pack(tiles, width) {
  return Math.max(...sky)
 }
 const cutouts = new Set(['ribbon', 'fringe'])
-export function paint({bones, coats}) {
+export function paint({bones, coats, cutouts: own = []}) {
  const islands = new Map()
  for (const cube of bones.flatMap(bone => bone.cubes)) {
   const key = cube.paint + cube.size
@@ -879,7 +601,7 @@ export function paint({bones, coats}) {
   faces.forEach(([left, top, W, H], side) => {
    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
     const hex = color(paint, {side, x, y, W, H}, coats)
-    if (!hex && !cutouts.has(paint)) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (!hex && !cutouts.has(paint) && !own.includes(paint)) throw Error('No color for ' + [paint, side, x, y, W, H])
     if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }
   })

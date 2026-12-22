@@ -12,7 +12,7 @@ Use this guide for new members of the caravan. The [gallery](README.md) shows th
 - Build shaggy fur with `locks`. It hangs a row of uneven strips from one edge and flares them away from the body. Leave the belly box above the leg tops and let the strips hide the gap.
 - Draw flags, scarf ends and pennants as zero-thickness boxes with a cutout texture.
 - Keep hands to a single block.
-- Build the workshop machines as a dark stove with one aurora `porthole` for a face, orange `livery` enamel with brass rivets, `vane` blades striped black and white, and a single part that spins. Hang steam, thrown snow and sparks from `steam_`, `spray_` and `spark_` bones and drive them with `plume` in [motion.mjs](motion.mjs). Mark a looping clip `spins` when a part ends it on a whole number of turns.
+- Build the workshop machines as a dark stove with one aurora `porthole` for a face, orange `livery` enamel with brass rivets, `vane` blades striped black and white, and a single part that spins. Hang steam, thrown snow and sparks from `steam_`, `spray_` and `spark_` bones and drive them with `plume` in [moves.mjs](moves.mjs). Mark a looping clip `spins` when a part ends it on a whole number of turns.
 - Keep block models within 30 units on each axis and on a single bone.
 
 ## Pixel art
@@ -55,7 +55,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | State | Direction |
 | --- | --- |
 | Idle | Breathe over 2 to 4 seconds. Delay the flag, scarf, lanterns and tail behind the body. Match the first and last keys. |
-| Travel | Pair diagonal feet on four-legged rigs. `legs` in [motion.mjs](motion.mjs) lowers each leg by the arc of its foot so the sole stays on the ice. |
+| Travel | Pair diagonal feet on four-legged rigs. `legs` in [moves.mjs](moves.mjs) lowers each leg by the arc of its foot so the sole stays on the ice. |
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `stomp`, `gore`, `dive`, `ascend`, `volley` and `lunge` run from entity events. Each has a windup, an action and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
@@ -67,7 +67,7 @@ Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Give a creature its own module in [creatures](creatures/index.mjs) with its geometry and its clips, and list it in the index. Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its egg colors in [build.mjs](build.mjs) and place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Step through each clip and look for parts that cross at the widest pose.

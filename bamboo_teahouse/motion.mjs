@@ -3,6 +3,7 @@ import {products} from './models.mjs'
 import {vertices, bounds, poseAt, effect} from './rig.mjs'
 import {side, sign} from '../_build/sides.mjs'
 import {kartMotions} from './kartmotion.mjs'
+import {limbs, stride, ring} from './limbs.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const wave = (u, delay = 0, cycles = 1) => sin(2 * PI * (cycles * u - delay))
@@ -36,7 +37,7 @@ function poser(bones) {
   const {low} = bounds(vertices(bones, {...poseAt(bones), ...full(pose)}, ({name}) => !effect(name) && pattern.test(name)))
   move('heart', 0, -low[1] * weight)
  }
- return {pose, turn, move, shut, blink, squat, grow, land}
+ return {pose, turn, move, shut, blink, squat, grow, land, ...limbs(bones, pose)}
 }
 const hit = (length = .4) => ({key: 'hit', length})
 const death = length => ({key: 'death', length, settle: ['heart']})

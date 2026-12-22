@@ -166,9 +166,11 @@ function checkKartBlends({id, bones}, clips) {
   })
  }
 }
+// A leg may carry its own shin and paw: the whole limb takes the step.
 function checkGait(name, bones, poses) {
  for (const {name: leg} of bones.filter(b => b.name.startsWith('leg_'))) {
-  const steps = poses.map(pose => bounds(vertices(bones, pose, b => b.name === leg)))
+  const limb = ['leg', 'shin', 'paw', 'foot'].map(part => leg.replace('leg', part))
+  const steps = poses.map(pose => bounds(vertices(bones, pose, b => limb.includes(b.name))))
    .map(({low, high}) => ({height: low[1], z: (low[2] + high[2]) / 2}))
   const heights = steps.map(s => s.height), middle = (Math.min(...heights) + Math.max(...heights)) / 2
   const push = steps.slice(1).reduce((sum, {height, z}, i) => (height + steps[i].height) / 2 < middle ? sum + z - steps[i].z : sum, 0)

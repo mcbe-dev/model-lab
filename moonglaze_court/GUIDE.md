@@ -52,7 +52,7 @@ On death the render controller steps through four `dim` textures, one every 0.2 
 | Gesture | One signature action plays every 12 seconds at rest. It starts and ends in the neutral pose. |
 | Command | `bite`, `sweep`, `banish` and `pounce` run from entity events. Each has a windup, a strike and a recovery. |
 | Hit | Recoil for 0.4 seconds. |
-| Death | Four-legged animals use `lie` in [motion.mjs](motion.mjs): the legs fold before the body drops, so the paws never sweep through the floor. Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
+| Death | Four-legged animals use `lie` in [gaits.mjs](creatures/gaits.mjs): the legs fold before the body drops, so the paws never sweep through the floor. Settle on the ground and hold while the lights go out. Keep the lowest point within 1.5 units of the floor, and end the clip with it resting within 0.5 units of the floor, fliers and swimmers included. A fatal hit is cancelled and replaced by this clip, so it always plays to the end. |
 
 Karts move as machines, never as animals: no rearing, no nose lifts beyond a few degrees of suspension pitch. [kart-motion.mjs](kart-motion.mjs) splits their motion into base states, layers and actions. The base states are `idle`, `drive`, `reverse`, `airborne` and `land`. The layers always play over them: `wheels` and `steer`, `lean` and `sparks` run on MoLang time (distance rolled, steering amount, change in speed, seconds in the drift) and `drift_left` and `drift_right` run on smoothed weights, so each fades in and out. Keep a layer's neutral time an exact zero pose. The wheels cycle must end on whole turns for every tyre, so the wrap from one cycle to the next never shows. Actions start and end in the base pose: `boost` deploys and retracts the exhaust unit, and `nitro` deploys it the same way, opens the pods, then folds the pods before the unit retracts. The tests sample every reachable layer combination for clearance, ground contact and bounds.
 
@@ -60,11 +60,11 @@ Moving parts may overlap at a joint. [clearance.mjs](clearance.mjs) measures how
 
 Machines pop drips, steam and mist with `puffs`, which scales small bones in and out, and call `land` to keep a foot, a wheel or the whole body on the floor after the pose is written. A hidden puff collapses to its pivot, so place each pivot inside or just under the body.
 
-[motion.mjs](motion.mjs) writes sampled keys from these curves. Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
+[motion.mjs](motion.mjs) writes sampled keys from the curves in [curves.mjs](curves.mjs). Add a clip to the creature's `clips` list and give it a function with the same key. Mark it `travel`, `gesture` or `trigger` to connect it to the controller.
 
 ## Build and review
 
-1. Add a creature to [models.mjs](models.mjs), a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its motion and its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
+1. Add a creature as its own module in [creatures/](creatures/), holding its geometry and its clips, and list it in [index.mjs](creatures/index.mjs). The original ten and the machines stay in [models.mjs](models.mjs) and [motion.mjs](motion.mjs). Add a block to [blocks.mjs](blocks.mjs) or an item to [items.mjs](items.mjs). Give a creature its egg colors in [build.mjs](build.mjs). Place it in [scene.mjs](scene.mjs).
 2. Run `npm ci` at the repository root. Run `npm run build` and `npm test` in this folder. Pass a product name to `node render.mjs` to render it alone. Use `--stills`, `--reels-only` or `--scene` for a single kind of output.
 3. Run `node check-textures.mjs`, `node _motion/reels.mjs --check` and `node check-docs.mjs` from the repository root.
 4. Read the emblem at icon size. Step through each clip and look for parts that cross at the widest pose.

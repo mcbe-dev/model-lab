@@ -5,7 +5,8 @@
 // Smoke, sparks and flames are skipped. The machine rules stand above their loop.
 import {products} from './models.mjs'
 import {kartClips} from './karts.mjs'
-import {animate,engines} from './motion.mjs'
+import {animate} from './motion.mjs'
+import {machines} from './fleet/index.mjs'
 const {sin,cos,PI,min,max,abs,hypot,round}=Math
 const tolerance=+(process.env.CLEARANCE??.35)
 const only=process.argv.slice(2).filter(a=>!a.startsWith('--'))
@@ -146,7 +147,7 @@ for(const p of products.filter(p=>p.kart&&(!only.length||only.includes(p.id)))){
 // samples per key. Bones that are apart at rest stay apart, and parts that touch at rest do not sink deeper,
 // except the pairs in p.travel, where one part is built to slide inside the other. Nothing goes through the
 // floor, a machine that stands on the floor keeps standing on it, and a wreck lies on it.
-for(const p of products.filter(p=>engines[p.id]&&(!only.length||only.includes(p.id)))){
+for(const p of products.filter(p=>machines[p.id]&&(!only.length||only.includes(p.id)))){
  const body=rig(p),{cubes}=body,rest=place(body,{}),free=new Set((p.travel??[]).flatMap(([a,b])=>[a+' '+b,b+' '+a])),found=new Map(),pairs=[]
  for(let i=0;i<cubes.length;i++)for(let j=i+1;j<cubes.length;j++){
   const [a,b]=[cubes[i].bone,cubes[j].bone]

@@ -186,11 +186,49 @@ const coil=f=>{
  const {x,y,H,tone}=f
  return ['foam',max(0,min(5,tone+(y===0?1:y===H-1&&H>1?-1:0)+((x+y)%4===0?1:(x+y)%4===2?-1:0)))]
 }
+// Deck planks three texels wide, with dark caulked seams and staggered butt joints.
+const deck=f=>{
+ const {W,H,side,tone}=f,[a,n,b,m]=along(f)
+ if(side!=='top'||m<4)return ['oak',tone+(a===0?1:a===n-1?-1:0)]
+ const row=floor(b/3),k=b%3
+ if(k===2&&b<m-1)return ['oak',1]
+ if((a+row*4)%9===5)return ['oak',2]
+ return ['oak',3+(k===0?1:0)+(hash(row,floor((a+row*4+4)/9),W+H)>.6?1:0)]
+}
+// Clinker planking for a lifeboat: long boards with a lap line, a little grain and one butt joint with its nail
+// every fifteen texels.
+const clinker=mat=>({x,y,W,H,tone,side})=>{
+ if(side==='top'||side==='bottom'||H<3)return [mat,tone+(x===0?1:0)-(x===W-1&&W>2?1:0)]
+ const row=floor(y/3),k=y%3,joint=(row*7+4)%15
+ if(k===2||W>9&&x%15===joint)return [mat,tone]
+ if(W>9&&k===1&&x%15===joint+1)return ['bronze',3]
+ return [mat,tone+(k===0?2:1)-(k===1&&hash(floor(x/4),row,W)>.7?1:0)]
+}
+// Paddle float: an ivory board with two bolts, worn dark along the edge that meets the ground.
+const float=({x,y,W,H,side})=>{
+ if(side==='top')return ['dark',3+(x%2)]
+ if(side==='bottom')return ['pearl',1]
+ if(H<2||W<2)return ['pearl',2]
+ return y===0?['dark',W>2&&x%2===0?4:3]:y===1&&W>2&&x===floor((W-1)/2)?['bronze',2]:['pearl',y===H-1?2:x===0?5:4]
+}
+// Rubber hose: a lit crest and a dark groove, over and over along its length. The suction hose shows pale wire ribs.
+const hose=f=>{const [a,n,b]=along(f);return ['dark',max(0,(n>2&&a%2?1:3)+(b===0?1:0)+(f.tone>2?1:f.tone<2?-1:0))]}
+const ribbed=({x,y,W,side,tone})=>side==='top'||side==='bottom'?['dark',1]:y%2?['dark',1]:['foam',tone-1+(x===0?1:0)-(x===W-1?1:0)]
+// Gauge dial without a needle, for a needle that is its own bone.
+const dial=f=>{
+ const {x,y,W,H,side}=f
+ if(side!=='front'&&side!=='back')return ['bronze',f.tone+1]
+ const r=ring(f),b=y-(H-1)/2,a=x-(W-1)/2
+ if(r>.95)return ['bronze',b<0?4:2]
+ return b>0&&abs(a)<1.1&&r<.75?['dark',2]:r>.6&&(a===0||b===0)?['dark',3]:['pearl',b<0?5:4]
+}
 const styles={
  plate:plate('reef'),steel:plate('foam','dark',null),copper:plate('bronze','gold',null),
  enamel:enamel('rose'),ivory:enamel('pearl','bronze'),verdigris:enamel('reef','bronze'),
  brass:brass(),collar,gilt:brass('gold'),iron,grille,rubber,hub:hub(),lens:lens(),lamp,spot:lens(false),
- hazard,screw,strake:strake('pearl',1),wale:strake('reef'),rope,line,gauge,quilt:quilt('rose'),leather:quilt('dark'),timber,coil
+ hazard,screw,strake:strake('pearl',1),wale:strake('reef'),rope,line,gauge,quilt:quilt('rose'),leather:quilt('dark'),timber,coil,deck,clinker:clinker('pearl'),float,hose,ribbed,dial,
+ // Many-sided drums repeat one facet all round, so their enamel leaves out the chipped corner.
+ lacquer:enamel('rose',null),cream:enamel('pearl',null)
 }
 // paint.mjs calls a style as a finish that sets its texels exactly, without the wave shading.
 export const plates=Object.fromEntries(Object.entries(styles).map(([name,style])=>[name,f=>{

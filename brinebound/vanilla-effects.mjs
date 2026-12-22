@@ -24,13 +24,13 @@ export function stockEvents(p,clip){
    burst([1.12,1.58,1.96,2.24,2.58,2.84],'spark',tires)
   }
  }else if(p.stockEmitter){
-  const times=clip==='idle'?[.40,1.45,2.23]:clip==='walk'?[.20,.69]:clip===p.action?[.28,.59,.94,1.18]:clip==='death'&&p.id==='paddle_tug'?[.18,.45]:[]
+  const times=p.stockEmitter.times?.[clip]??(clip==='idle'?[.40,1.45,2.23]:clip==='walk'?[.20,.69]:clip===p.action?[.28,.59,.94,1.18]:clip==='death'&&p.id==='paddle_tug'?[.18,.45]:[])
   burst(times,p.stockEmitter.effect,['outlet'])
  }
  return events
 }
 export function stockLocators(p){
- if(!p.kart)return p.stockEmitter?{body:{outlet:p.stockEmitter.point}}:{}
+ if(!p.kart)return p.stockEmitter?{[p.stockEmitter.bone??'body']:{outlet:p.stockEmitter.point}}:{}
  const {exhaust,rear,booster}=p.kart
  return {chassis:{...Object.fromEntries(exhaust.map((v,i)=>[octants[i],v])),engine_well:[booster.x,booster.top+1,booster.z],
  ...Object.fromEntries(rear.map((w,i)=>['tire_dust_'+i,[w.x,.65,w.z+w.r*.28]]))}}

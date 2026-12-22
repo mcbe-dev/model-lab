@@ -1,4 +1,5 @@
 import {PNG} from 'pngjs'
+import {plates} from './plates.mjs'
 export const colors={
  bronze:'542932 884134 b85a30 e78039 ffb652 ffe195',
  reef:'17343e 205052 31746b 509b7d 83c697 b5e1a5',
@@ -39,7 +40,8 @@ export function paint(p){
   // A creature may bring its own surfaces. Its finish turns a texel into [material, tone] and the shared edge
   // light and shading still go on top, or into [material, tone, true] to set the texel exactly. at is the
   // texel's place on the unrotated cube in model pixels, so a pattern can run on across neighbouring cubes.
-  const finish=p.finishes?.[paint]
+  // The machines and karts share the built surfaces in plates.mjs.
+  const finish=p.finishes?.[paint]??plates[paint]
   const place={
    front:(x,y)=>[ox+x+.5,oy+h-y-.5,oz],back:(x,y)=>[ox+w-x-.5,oy+h-y-.5,oz+d],
    'x+':(x,y)=>[ox+w,oy+h-y-.5,oz+x+.5],'x-':(x,y)=>[ox,oy+h-y-.5,oz+d-x-.5],

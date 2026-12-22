@@ -241,7 +241,7 @@ if(audit){
  for(const p of members){
   p.edge=Infinity
   for(const [,a,e] of views)camera(100,100,a,e,p.span,p.center).place(p,'',0)
-  const c=camera(100,100,p.yaw,p.pitch,p.span*margin(p),p.center)
+  const {yaw,pitch}=p.film??p,c=camera(100,100,yaw,pitch,p.span*margin(p),p.center)
   let worst=''
   for(const [clip,track] of Object.entries(p.clips)){
    const before=p.edge
@@ -310,11 +310,13 @@ function animateGif(file,count,get){
  gif.finish();saveChanged(file+'.gif',gif.bytes())
 }
 if(!process.argv.includes('--still'))for(const p of selected.filter(p=>p.mob)){
- const draw=(key,t,rig)=>render(rig,352,p.yaw,p.pitch,key,t,'hero',margin(p))
+ // Karts pose for stills from the front and are filmed from behind, where the booster and the exhaust are.
+ const {yaw,pitch}=p.film??p
+ const draw=(key,t,rig)=>render(rig,352,yaw,pitch,key,t,'hero',margin(p))
  renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
    (reelPose,key,t)=>draw(key,t,{...p,reelPose}))
  if(!reelsOnly)for(const [key,clip] of Object.entries(p.clips))
-  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>p.kart&&['boost','nitro'].includes(key)?render(p,352,2.12,p.pitch,key,t,'hero',1.36):draw(key,t,p))
+  animateGif(p.out+key,Math.round(clip.animation_length*20),t=>p.kart&&['boost','nitro'].includes(key)?render(p,352,2.12,pitch,key,t,'hero',1.36):draw(key,t,p))
 }
 function saveChanged(file,data){
  if(!fs.existsSync(file)||!fs.readFileSync(file).equals(data))fs.writeFileSync(file,data)

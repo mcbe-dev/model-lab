@@ -235,14 +235,19 @@ export function kartClips(p){
   key('hatch_r',s=>[0,0,-40*bump(s,.6,1)-40*bump(s,1.2,1.6)])
  }
  {
-  // Finish: a two-stage mast telescopes out of its housing and waves the checkered pennant, then stows.
+  // Finish: a two-stage mast telescopes out of its housing, the pennant slides open panel by panel, streams
+  // behind the driver in a running wave, and everything stows in reverse.
   const {mast:M}=k,len=actions.finish,key=add('finish',len)
-  const m1=s=>window_(s,.1,.4,2.05,2.32),m2=s=>window_(s,.32,.55,1.9,2.12),wave=s=>window_(s,.55,.7,1.8,1.95)
+  const m1=s=>window_(s,.1,.4,2.05,2.32),m2=s=>window_(s,.32,.55,1.9,2.12)
+  const open=(s,i)=>window_(s,.5+.1*i,.74+.1*i,1.72-.08*i,1.92-.08*i),stream=s=>window_(s,.55,.9,1.62,1.9)
+  const flutter=(s,lag)=>Math.sin(TAU*2.2*(s-.55)-lag)*stream(s)
   key('mast',s=>[0,M.reach[0]*m1(s),0],'position')
   key('mast2',s=>[0,M.reach[1]*m2(s),0],'position')
-  key('flag',s=>[0,0,0],'position')
-  // The pennant streams backward and flutters, never swinging toward the rider.
-  key('flag',s=>[0,-(30+22*Math.sin(TAU*3*(s-.55)/1.25))*wave(s),0])
+  key('flag',s=>[0,-64*stream(s)+9*flutter(s,0),0])
+  key('flag1',s=>[2.75*open(s,0),0,0],'position')
+  key('flag1',s=>[0,15*flutter(s,1.1),0])
+  key('flag2',s=>[2.75*open(s,1),0,0],'position')
+  key('flag2',s=>[0,19*flutter(s,2.2),0])
   key('chassis',s=>[0,.5*bump(s,.1,.5)+.4*bump(s,.5,.9),0],'position')
   hatchesShut(key)
  }

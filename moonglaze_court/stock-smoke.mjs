@@ -1,7 +1,9 @@
 // World-space stock smoke is triggered at real exhaust and contact points; no mesh is animated as debris.
 export const stockAliases={stack:'minecraft:balloon_gas_particle',tire:'minecraft:balloon_gas_particle',skid_spark:'minecraft:balloon_gas_particle'}
-export const hasStockSmoke=p=>p.kart||p.id==='teapot_buggy'
-export function addStockSmoke({kart,bones},clips){
+// Karts vent from their exhaust mounts and tyres. A machine lists its own ports and puff times:
+//   vents: {ports: {bone: [[x, y, z], ...]}, clips: {idle: [start, end, gap], ...}}
+export const hasStockSmoke=p=>p.kart||p.vents
+export function addStockSmoke({kart,vents,bones},clips){
  const bone=name=>bones.find(b=>b.name===name),stack=[],wheels=[]
  if(kart){
   const exhaust=bones.filter(b=>b.name.startsWith('exhaust_mount_'))
@@ -14,11 +16,12 @@ export function addStockSmoke({kart,bones},clips){
    // Match the trailing shoulder of the tyre, clear of its turning mesh.
    heart.locators[name]=[x+(x?Math.sign(x)*1.9:.65),.8,z+.79*r];wheels.push(name)
   }
- }else{
-  bone('spout').locators={stack_0:[.25,16.32,-11.25]}
-  stack.push('stack_0')
+ }else for(const [name,points] of Object.entries(vents.ports))for(const xyz of points){
+  const port='stack_'+stack.length,host=bone(name)
+  host.locators={...host.locators,[port]:xyz};stack.push(port)
  }
- const windows={idle:[[.13,Infinity,.60,'stack',stack]],death:[[.13,.78,.31,'stack',stack]]}
+ const windows=kart?{idle:[[.13,Infinity,.60,'stack',stack]],death:[[.13,.78,.31,'stack',stack]]}
+  :Object.fromEntries(Object.entries(vents.clips).map(([key,span])=>[key,[[...span,'stack',stack]]]))
  if(kart){
   windows.drive=[[.08,Infinity,.43,'stack',stack]]
   windows.reverse=[[.11,Infinity,.55,'stack',stack]]
@@ -30,10 +33,6 @@ export function addStockSmoke({kart,bones},clips){
   windows.slip=[[.09,1.15,.18,'tire',wheels]]
   windows.respawn=[[.78,1.29,.17,'tire',wheels]]
   for(const key of ['rev','bump','finish','showoff'])windows[key]=[[.18,Infinity,.40,'stack',stack]]
- }else{
-  windows.roll=[[.13,Infinity,.53,'stack',stack]]
-  windows.pour=[[.26,2.62,.31,'stack',stack]]
-  windows.hit=[[.11,.40,.22,'stack',stack]]
  }
  for(const [name,clip] of Object.entries(clips)){
   const lanes=windows[name.split('.').at(-1)];if(!lanes)continue

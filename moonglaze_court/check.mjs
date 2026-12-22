@@ -121,7 +121,9 @@ function checkMotion({id, bones}, clips, view) {
     const keys = Object.keys(track).map(Number)
     assert(keys.every((t, i) => !i || t > keys[i - 1]))
     assert.equal(keys.at(-1), clip.animation_length)
-    if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1), .01, name + ' ' + bone + ' loop seam')
+    // A spinning part may close its loop on whole turns.
+    const whole = (v, i) => track === channels.rotation ? v - 360 * Math.round((v - Object.values(track)[0][i]) / 360) : v
+    if (clip.loop === true) near(Object.values(track)[0], Object.values(track).at(-1).map(whole), .01, name + ' ' + bone + ' loop seam')
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))
@@ -241,7 +243,7 @@ for (const {id, mob} of products) {
    assert(!bones.some(b=>/^(smoke_|spark_|puff_|steam_)/.test(b.name)),id+' retains geometric smoke')
    const ports=new Set(bones.flatMap(b=>Object.keys(b.locators??{})))
    for(const alias of Object.keys(stockAliases))assert.equal(client.particle_effects[alias],'minecraft:balloon_gas_particle')
-   for(const key of ['idle',productMeta.kart?'drive':'roll']) {
+   for(const key of productMeta.kart?['idle','drive']:Object.keys(productMeta.vents.clips)) {
     const clip=clips[client.animations[key]],events=Object.values(clip.particle_effects).flat()
     assert(events.length>0&&events.every(e=>ports.has(e.locator)&&e.effect==='stack'),id+' '+key+' particle anchors')
    }

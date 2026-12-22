@@ -20,18 +20,18 @@ function poser() {
    (pose[name] ??= {}).scale = [x, y, z]
   },
   // After the pose is written, lift or lower the root so the lowest point of the
-  // matching bones moves `amount` of the way to the floor.
-  land(amount = 1, only) {
-   p.landing = {amount, only}
+  // matching bones moves `amount` of the way to the floor, then rises `above` it.
+  land(amount = 1, only, above = 0) {
+   p.landing = {amount, only, above}
   }
  }
  return p
 }
 function settle(id, p) {
- const {amount, only} = p.landing
+ const {amount, only, above} = p.landing
  const {bones} = products.find(product => product.id === id)
  const low = bounds(vertices(bones, p.pose, bone => !only || only.test(bone.name))).low[1]
- p.move('heart', 0, -low * amount)
+ p.move('heart', 0, above - low * amount)
 }
 
 export const motions = Object.fromEntries([...creatures, ...machines].map(({id, motion}) => [id, motion]))
@@ -42,19 +42,31 @@ export const gesture = id => alias(id, c => c.gesture)
 export const triggers = id => motions[id].clips.filter(c => c.trigger).map(c => c.key)
 
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
+// A part that turns whole circles in a loop has to arrive at its last angle, not at the first
+// one again, or it would unwind every turn within the final keyframe interval.
+function wound(value, end) {
+ return value.map((v, i) => {
+  const turns = (end[i] - v) / 360
+  return Math.abs(turns) > .5 && Math.abs(turns - Math.round(turns)) < 1e-6 ? end[i] : v
+ })
+}
 export function animate(id) {
  const motion = motions[id], rig = products.find(product => product.id === id).bones
  return Object.fromEntries(motion.clips.map(({key, length, loop = 'hold_on_last_frame', stride}) => {
   const step = length <= 1 || motion.fine || id === 'glaze_darter' ? .05 : .1
   const count = Math.round(length / step)
   const bones = {}
-  for (let i = 0; i <= count; i++) {
+  const pose = u => {
    const p = poser()
    p.bones = rig
-   motion[key](p, loop === true ? i % count / count : i / count)
+   motion[key](p, u)
    if (p.landing) settle(id, p)
-   for (const [bone, channels] of Object.entries(p.pose)) for (const [channel, value] of Object.entries(channels)) {
-    ((bones[bone] ??= {})[channel] ??= {})[(i * step).toFixed(2)] = tidy(value)
+   return p.pose
+  }
+  for (let i = 0; i <= count; i++) {
+   const seam = loop === true && i === count, now = pose(seam ? 0 : i / count), end = seam && pose(1)
+   for (const [bone, channels] of Object.entries(now)) for (const [channel, value] of Object.entries(channels)) {
+    ((bones[bone] ??= {})[channel] ??= {})[(i * step).toFixed(2)] = tidy(end && channel === 'rotation' ? wound(value, end[bone][channel]) : value)
    }
   }
   for (const [bone, channels] of Object.entries(bones)) {

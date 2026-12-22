@@ -9,6 +9,7 @@
 import {sides} from './kit.mjs'
 import {side} from '../_build/sides.mjs'
 import {wave, smooth, hold, strike} from './curves.mjs'
+import {karts} from './karts/index.mjs'
 
 const {sin, cos, PI, max, min, abs} = Math
 const bounce = (u, at, depth) => depth * (strike(u, at, .12) - .35 * strike(u, at + .16, .1))
@@ -237,6 +238,14 @@ export function kartMotion(product) {
     p.turn('heart', 0, 0, 2 * strike(u, .72, .06))
    }
    spinTrim(p, 360 * smooth(u / .6))
+  }
+ }
+ // A kart module can add motion to the parts only that kart has.
+ for (const [key, add] of Object.entries(karts.find(({id}) => id === product.id).moves ?? {})) {
+  const shared = motion[key]
+  motion[key] = (p, u) => {
+   shared(p, u)
+   add(p, u)
   }
  }
  return motion

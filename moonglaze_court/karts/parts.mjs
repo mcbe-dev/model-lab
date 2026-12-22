@@ -12,21 +12,19 @@ const tan = Math.tan(Math.PI / 8)
 export function kartParts({bone, box, use}) {
  // A part that adds a child bone hands the following boxes back to the body.
  const back = () => use('body')
- function hoop(paint, x, y, z, radius, w, h, d) {
-  for (let i = 0; i < 8; i++) {
-   const a = i * Math.PI / 4
-   box(paint, x, y + radius * Math.cos(a), z + radius * Math.sin(a), w, h, d, {pitch: i * 45})
-  }
+ // A solid wheel: four crossed slabs for an octagonal tyre, four crossed spokes for an eight-petal
+ // lotus rosette and a gilt hub. White petals stand proud of the cobalt ones, so every face keeps
+ // its own plane and the turning rosette shows the wheel speed.
+ function roller(x, y, z, r, width) {
+  const span = Math.round(2 * r - 2.5), petal = Math.round(span * tan)
+  for (let i = 0; i < 4; i++) box('tyre', x, y, z, width, 2 * r, Math.round(2 * r * tan), {pitch: i * 45})
+  for (let i = 0; i < 4; i++) box(i % 2 ? 'glaze' : 'rim', x, y, z, width + 2 - i % 2, span, petal, {pitch: i * 45})
+  box('brass', x, y, z, width + 3, petal, petal)
  }
  function tyre(name, x, r, z, width) {
-  const s = Math.sign(x) || 1
   bone('wheel_' + name, x, r, z)
   bone('tire_' + name, x, r, z, 'wheel_' + name)
-  hoop('tyre', x, r, z, r - 1, width, 2, Math.ceil(2 * (r - 1) * tan) + 1)
-  box('cloison', x, r, z, width - 2 || 1, Math.round(2 * r - 3), Math.round(2 * r - 3))
-  box('ivory', x, r, z, width - 1, Math.round(2 * r - 2), 1)
-  box('ivory', x, r, z, width - 1, 1, Math.round(2 * r - 2))
-  if (x) box('brass', x + s * (width / 2 + .5), r, z, 1, 3, 3)
+  roller(x, r, z, r, width)
  }
  // The booster housing (w × 4 × 6) sits inside the deck; its nitro pods sit inside it and expose the particle outlets.
  function booster(y, z, w = 8) {
@@ -83,5 +81,5 @@ export function kartParts({bone, box, use}) {
   box('blade', 0, y + 1, z, 1, 1, 6)
   back()
  }
- return {back, hoop, tyre, booster, exhaust, seatBack, launcher, wheelRing, trim}
+ return {back, roller, tyre, booster, exhaust, seatBack, launcher, wheelRing, trim}
 }

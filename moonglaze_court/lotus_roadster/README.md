@@ -6,7 +6,7 @@ An open-wheel racer with the court lotus glazed on its nose. It waits at the ter
 
 [Standalone add-on](lotus_roadster.mcaddon) · [Blockbench project](lotus_roadster.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_roadster ~ ~ ~`. This kart rig has 21 bones and 90 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_roadster ~ ~ ~`. This kart rig has 21 bones and 78 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 

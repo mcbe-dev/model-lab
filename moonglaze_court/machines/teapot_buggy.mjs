@@ -15,7 +15,10 @@ function wheel(box, x, y, z) {
 export function model(creature) {
  const {bone, box} = creature(id, {
   story: 'A cobalt teapot on four wheels. It brings tea to anyone sitting alone on the terrace and whistles steam from its spout when the pot is ready.',
-  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.5}, yaw: .74, pitch: .22
+  role: 'Creature', health: 30, collision: {width: 1.1, height: 1.5}, yaw: .74, pitch: .22,
+  vents: {ports: {spout: [[.25, 16.32, -11.25]]}, clips: {
+   idle: [.13, Infinity, .6], roll: [.13, Infinity, .53], pour: [.26, 2.62, .31], hit: [.11, .4, .22], death: [.13, .78, .31]
+  }}
  })
  bone('heart', 0, 8, 0, null)
  box('glaze', 0, 6.5, 1, 9, 2, 18)

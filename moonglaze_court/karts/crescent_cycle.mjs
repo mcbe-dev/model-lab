@@ -9,7 +9,7 @@ export function model(creature) {
   role: 'Kart', health: 35, collision: {width: 1, height: 1.2}, yaw: .9, pitch: .26,
   kart: {radius: 5, pivot: 'cycle', bike: true, seat: [0, 13, 3]}
  })
- const {bone, box, bones} = kit, {hoop, tyre, booster, exhaust, seatBack, launcher, trim} = kartParts(kit)
+ const {bone, box, bones} = kit, {roller, tyre, booster, exhaust, seatBack, launcher, trim} = kartParts(kit)
  bone('heart', 0, 0, 0, null)
  for (const s of sides) box('cloison', s * 2.5, 5, 7, 2, 3, 8)
  box('brass', 0, 5, 11, 7, 1, 1)
@@ -37,10 +37,7 @@ export function model(creature) {
  box('brass', 0, 15.5, -9.3, 10, 1, 1)
  for (const s of sides) box('glaze', s * 5, 15.5, -9.3, 2, 1, 1)
  bone('tire_front', 0, 5, -16, 'wheel_front')
- hoop('tyre', 0, 5, -16, 4, 3, 2, 5)
- box('cloison', 0, 5, -16, 1, 7, 7)
- box('ivory', 0, 5, -16, 2, 8, 1)
- box('ivory', 0, 5, -16, 2, 1, 8)
+ roller(0, 5, -16, 5, 3)
  tyre('rear', 0, 5, 11, 3)
  // The frame leans inside the heart, so a lean stays on the tyres' contact line while the heart yaws.
  bones.splice(1, 0, {name: 'frame', pivot: [0, 0, 0], cubes: bones[0].cubes.splice(0), parent: 'heart'})

@@ -1,6 +1,9 @@
 import {PNG} from 'pngjs'
 import {flower, emblem} from './motifs.mjs'
 import {creatures} from './creatures/index.mjs'
+import {machines} from './machines/index.mjs'
+import {karts} from './karts/index.mjs'
+import {ware} from './ware.mjs'
 import {pelts, drawings} from './pelts.mjs'
 
 const ramp = hexes => hexes.split(' ')
@@ -635,6 +638,13 @@ Object.assign(styles, {
   if (along % 3 === 1) return ramps.cobalt[y === 0 || x === 0 ? 2 : 1]
   return ramps.maw[cluster(x, y, W, H, side) > .7 ? 2 : 0]
  },
+ // One petal pair of a wheel rosette: porcelain with a cobalt vein towards the hub.
+ rim(f) {
+  const {x, y, W, H, side} = f
+  if (side !== 0 && side !== 2) return stone(f, 1)
+  const reach = Math.abs(y + .5 - H / 2) / H
+  return W > 2 && x === (W - 1) / 2 && reach < .3 ? ramps.cobalt[3] : ramps.marble[reach > .36 ? 7 : x ? 6 : 5]
+ },
  jet(f) {
   const {x, y, W, H, side} = f
   const core = Math.abs(x + .5 - W / 2) / Math.max(1, W / 2)
@@ -644,9 +654,9 @@ Object.assign(styles, {
  }
 })
 
-// A creature module can bring its own materials. Its `paints` export takes these tools and
-// returns painters by name; start each name with the creature's own word, such as `koi_`.
+// A creature, machine or kart module can bring its own materials. Its `paints` export takes these
+// tools and returns painters by name; start each name with the member's own word, such as `koi_`.
 const tools = {ramps, styles, cutouts, clamp, cluster, hash, flow, shade, edgeOf, broad, motif, porcelain, stone, glaze, gilt, moonlight}
-Object.assign(styles, pelts(tools))
+Object.assign(styles, pelts(tools), ware(tools))
 tools.drawing = drawings(tools)
-for (const {paints} of creatures) if (paints) Object.assign(styles, paints(tools))
+for (const {paints} of [...creatures, ...machines, ...karts]) if (paints) Object.assign(styles, paints(tools))

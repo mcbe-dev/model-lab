@@ -80,8 +80,8 @@ function fly(q,s,{raise=0,sweep=0,pitch=0,fold=0,flick=0}){
 }
 // Neck and head share a bend. The head keeps its own level unless it is told otherwise.
 function neck(q,bend,yaw=0,nod=0,tilt=0){
- q.turn('neck_0',bend*.4,yaw*.25,0);q.turn('neck_1',bend*.35,yaw*.25,0);q.turn('neck_2',bend*.25,yaw*.2,0)
- q.turn('head',nod-bend,yaw*.3,tilt)
+ q.turn('neck_0',bend*.4,yaw*.34,0);q.turn('neck_1',bend*.35,yaw*.3,0);q.turn('neck_2',bend*.25,yaw*.18,0)
+ q.turn('head',nod-bend,yaw*.18,tilt)
 }
 // One beat: lift, quick press down, back to the glide.
 const press=p=>p<=0||p>=1?0:p<.45?smooth(p/.45):p<.75?mix(1,-.8,smooth((p-.45)/.3)):mix(-.8,0,smooth((p-.75)/.25))
@@ -94,19 +94,19 @@ const clips={
   q.turn('body',1.5*later+1.5*wave(u,.2),0,1.6*wave(u,.05))
   // A curious look to one side with a tilted head.
   const look=q.key([[0,0],[1.1,0],[1.7,1],[2.7,1],[3.3,-.25],[3.8,0]])
-  neck(q,2*look+1.5*wave(u,.4),-21*look,-1.6*later+look,12*look)
+  neck(q,1.2*wave(u,.4)-look,-19*look,-1.4*later,8*look)
   q.turn('jaw',4*look+3*beat(t,2.3,.5),0,0)
   for(const s of sides)fly(q,s,{raise:23*a+2*wave(u,.1),pitch:5*Math.max(0,-late)+2,sweep:5*Math.max(0,a),fold:26*Math.max(0,late),flick:12*Math.max(0,-late)})
   q.chain(tail,1,{amp:3,grow:1.17,lag:.09})
   q.chain(tail,0,{amp:1.3,grow:1.15,lag:.08,phase:.3})
  },
  fly(q,t,u){
-  const beatAt=v=>{const p=2*v;return (1-.12*(1-Math.cos(tau*v)))*Math.sin(tau*p+.5*Math.sin(tau*p))}
+  const beatAt=v=>{const p=2*v;return (1-.1*(1-Math.cos(tau*v)))*Math.sin(tau*p+.36*Math.sin(tau*p))}
   const a=beatAt(u),late=beatAt(u-.05),later=beatAt(u-.09)
   q.move('body',0,2.5-4.2*later,1.5*wave(u,.1))
   q.turn('body',13+2.6*later,0,2*wave(u))
   neck(q,-13-2.5*later,3*wave(u,.2),-9-1.2*later,-2*wave(u))
-  for(const s of sides)fly(q,s,{raise:10+28*a,pitch:25-9*late,sweep:13+8*Math.max(0,late),fold:34*Math.max(0,late),flick:14*Math.max(0,-late)})
+  for(const s of sides)fly(q,s,{raise:9+22*a,pitch:24-8*late,sweep:12+6*(late+1)/2,fold:24*smooth((late+.3)/1.3),flick:9*smooth(-late)})
   q.turn('tail_0',-3,0,0);q.turn('tail_2',-4,0,0);q.turn('tail_4',9,0,0);q.turn('tail_5',9,0,0)
   q.chain(tail,0,{amp:2.4,grow:1.18,lag:.09,cycles:2,phase:.3})
   q.chain(tail,1,{amp:2,grow:1.18,lag:.09})
@@ -115,15 +115,15 @@ const clips={
  attack(q,t){
   const bow=q.key([[0,0],[.25,-.12],[1.45,1],[1.7,1],[1.98,-.5,'in'],[2.25,-.38],[3.25,-.32],[3.8,.06],[4,0]])
   const burn=q.key([[0,0],[1.8,0],[2.05,1],[3.2,1],[3.6,0]]),shake=burn*Math.sin(t*38)
-  const spread=q.key([[0,0],[1.45,1],[1.7,1],[2.05,-.55,'in'],[2.4,-.4],[3.2,-.35],[4,0]])
+  const spread=q.key([[0,0],[1.45,1],[1.62,1],[2.08,-.5],[2.4,-.4],[3.2,-.35],[4,0]])
   q.move('body',0,3*bow+1.6*burn+.25*shake,3*bow+2.4*burn)
   q.turn('body',-7*bow-3*burn,0,0)
   neck(q,-15*bow+2*burn,0,2.5*bow+2*burn+.3*shake,0)
   q.turn('jaw',q.key([[0,0],[1.2,3],[1.7,9],[1.96,32,'in'],[2.1,28],[3.2,28],[3.42,-1],[3.6,1.5],[4,0]])+.8*shake,0,0)
   for(const s of sides)fly(q,s,{raise:27*spread+8*burn,sweep:13*spread-7*burn,pitch:-3*spread+8*burn,fold:20*Math.max(0,spread),flick:11*burn+.6*shake})
   for(const s of sides)q.turn('ear_'+side(s),0,-s*(7*Math.max(0,bow)-12*burn),0)
-  q.turn('tail_0',9*bow-4*burn,0,0)
-  tail.slice(1).forEach((n,i)=>q.turn(n,3.5*bow-1.5*burn,5*burn*Math.sin(t*2.6-i*.7),0))
+  q.turn('tail_0',9*Math.max(0,bow)+1.5*burn,0,0)
+  tail.slice(1).forEach((n,i)=>q.turn(n,3.5*Math.max(0,bow)-burn,5*burn*Math.sin(t*2.6-i*.7),0))
   for(const n in q.legs)q.foot(n,{x:(n.startsWith('left')?3:-3)*Math.max(0,bow),y:1.5*Math.max(0,bow)+2*burn,z:n.endsWith('0')?-3*burn+2*bow:4*burn-2*bow})
  },
  // It gulps, hacks the orb out with the whole neck and is thrown back.
@@ -132,14 +132,16 @@ const clips={
   const kick=q.key([[0,0],[1.98,0],[2.2,1],[2.8,-.18],[3.5,0]])
   q.move('body',0,2.4*gulp+3.6*kick,2*Math.max(0,gulp)+7*kick)
   q.turn('body',-5*gulp-3.5*kick,0,0)
-  neck(q,-13*gulp+3*kick,0,4*gulp-6*kick,3*Math.max(0,gulp)*Math.sin(t*9)*(t<1.8?1:0))
+  neck(q,-10*gulp+3*kick,0,2*gulp-5*kick,3*Math.max(0,gulp)*Math.sin(t*9)*(t<1.8?1:0))
   q.turn('jaw',q.key([[0,0],[.8,5],[1.75,3],[2,25,'in'],[2.25,20],[2.7,0],[4,0]]),0,0)
+  // The wings start down before the cough and trail behind it.
+  const scoop=q.key([[0,0],[1.45,1],[1.7,1],[2.25,-.9],[2.85,.2],[3.4,-.05],[4,0]])
   for(const s of sides){
-   fly(q,s,{raise:20*gulp-15*kick,sweep:9*Math.max(0,gulp)-9*kick,pitch:7*kick,fold:16*Math.max(0,gulp),flick:12*kick})
+   fly(q,s,{raise:20*scoop,sweep:8*scoop,pitch:5*kick,fold:14*Math.max(0,scoop),flick:9*Math.max(0,-scoop)})
    q.turn('ear_'+side(s),0,-s*(6*Math.max(0,gulp)-13*kick),0)
   }
   tail.forEach((n,i)=>q.turn(n,2.6*gulp+q.key([[0,0],[2+.05*i,0],[2.25+.05*i,-3],[2.75+.05*i,2.4],[3.4,0]]),0,0))
-  for(const n in q.legs)q.foot(n,{y:2.5*Math.max(0,gulp)+2*kick,z:-3.5*kick})
+  for(const n in q.legs)q.foot(n,{y:2.2*Math.abs(gulp)+1.5*kick+.8*beat(t,3.1,.8),z:-3*kick})
  },
  hit(q,t){
   const k=q.key([[0,0],[.1,1,'out'],[.32,-.2],[.5,0]]),late=q.key([[0,0],[.05,0],[.18,1],[.38,-.15],[.5,0]])
@@ -149,6 +151,7 @@ const clips={
   q.turn('jaw',11*k,0,0)
   for(const s of sides)fly(q,s,{raise:(s>0?13:9)*k,sweep:-6*k,fold:15*late})
   tail.slice(0,4).forEach(n=>q.turn(n,-3*late,0,0))
+  for(const n in q.legs)q.foot(n,{y:1.6*Math.max(0,late)+Math.max(0,-2*k)})
  },
  // The wings fail, it drops on its belly, and neck and tail go limp one after another.
  death(q,t){
@@ -159,7 +162,7 @@ const clips={
  },
  // It rises curled up, opens its wings near the top and catches itself with one beat.
  summon(q,t){
-  const curl=1-smooth((t-.75)/.85),wings=1-smooth((t-1.1)/.6),catching=beat(t,1.75,.32),settle=beat(t,2.12,.2)
+  const curl=1-smooth((t-.75)/.85),wings=1-smooth((t-.95)/.95),catching=beat(t,1.75,.32),settle=beat(t,2.12,.2)
   fallen(q,curl,curl,curl,0,wings)
   q.move('body',0,4*catching-1.2*settle,0)
   for(const s of sides)fly(q,s,{raise:15*beat(t,1.62,.26)-17*beat(t,1.94,.26)})
@@ -170,14 +173,20 @@ const clips={
 function fallen(q,drop,limp,lay,flail=0,wings=limp){
  q.move('body',0,-21*drop,0)
  q.turn('body',0,0,4*lay)
- neck(q,30*lay,-10*lay,14*lay,-7*lay)
+ neck(q,26*lay,-10*lay,10*lay,-7*lay)
+ q.turn('neck_2',9*lay,0,0)
  q.turn('jaw',7*lay,0,0)
  for(const s of sides){
-  fly(q,s,{raise:-31*wings+3*flail,sweep:27*wings,pitch:20*wings,fold:58*wings})
+  fly(q,s,{raise:-28.5*wings+3*flail,sweep:27*wings,pitch:20*wings,fold:58*wings})
   q.turn('ear_'+side(s),0,0,s*9*lay)
-  for(const i of [0,1])q.foot(side(s)+'_'+i,{hang:1-drop,x:s*(i?19:14)*drop,y:(i?-1.5:-6)*drop,z:(i?-9:-15)*drop,yaw:-s*30*drop,pitch:-18*drop})
+  for(const i of [0,1]){
+   // The hips slide out over the folding legs. The soles tip onto their outer edge.
+   const n=side(s)+'_'+i,g=i?{out:3.3,up:1.7,x:19.4,y:-2.2,z:-9,yaw:45,pitch:-10,roll:-30}:{out:1,up:0,x:14,y:-6,z:-15,yaw:30,pitch:-18,roll:0}
+   q.move('thigh_'+n,s*g.out*drop,g.up*drop,0)
+   q.foot(n,{hang:1-drop,x:s*g.x*drop,y:g.y*drop+6.4*drop*(1-drop),z:g.z*drop,yaw:-s*g.yaw*drop,pitch:g.pitch*drop,roll:s*g.roll*drop})
+  }
  }
- const lift=[13,9,4,-4,-9,-9,-5]
+ const lift=[10.5,10,5.5,-4,-9,-9,-5]
  tail.forEach((n,i)=>q.turn(n,lift[i]*lay,4*lay,0))
 }
 export default {
@@ -298,9 +307,10 @@ export default {
    parent='tail_'+i
   })
  },
+ lengths:{fly:2},
  legs:Object.fromEntries(sides.flatMap(s=>[0,1].map(i=>{const n=side(s)+'_'+i;return [n,{hip:'thigh_'+n,knee:'shin_'+n,foot:'paw_'+n}]}))),
- // The fingers of a closing wing slide over each other like a fan.
- touch:[['wing_','wing_']],
+ // The fingers of a closing wing slide over each other like a fan. A bent throat pushes its rings together.
+ touch:[['wing_','wing_'],['neck_1','neck_2']],
  follow:[
   {bone:'ear_left',hz:2.6,damp:.3,limit:10},
   {bone:'ear_right',hz:2.1,damp:.3,limit:10},
@@ -313,7 +323,7 @@ export default {
   if(action!=='death'&&action!=='summon')for(const n in q.legs){
    const v=t/length,lag=n.endsWith('1')?.12:0
    const s=n.startsWith('left')?1:-1,hind=n.endsWith('1')
-   q.foot(n,{hang:1,...action==='fly'?{x:s*(hind?2:5),y:hind?1.5:0,z:hind?7:9,pitch:hind?6:16}:action==='idle'?{y:hind?2.3:0}:{}})
+   q.foot(n,{hang:1,...action==='fly'?{x:s*(hind?2:8),y:hind?1.5:0,z:hind?7:9,pitch:hind?6:16}:action==='idle'?{y:hind?2.3:0}:{}})
    if(action==='idle'||action==='fly')q.foot(n,{z:1.6*wave(v,(n.startsWith('left')?0:.13)+lag,action==='fly'?2:1),y:.8+.8*wave(v,.3+lag,action==='fly'?2:3)})
   }
  }

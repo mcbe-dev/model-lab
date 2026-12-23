@@ -24,11 +24,11 @@ This juvenile retains the original Rift Wyrm geometry and texture. Bedrock displ
 
 ## Animation gallery · 7 clips
 
-### All animations · 22.5 s
+### All animations · 21.3 s
 
 ![rift_wyrmling full animation reel](previews/rift_wyrmling-all.gif)
 
-summon → idle → fly ×2 → attack → ranged → hit → death
+summon → idle → fly → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -40,7 +40,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rift_wyrmling summon](previews/rift_wyrmling-summon.gif) | ![rift_wyrmling idle](previews/rift_wyrmling-idle.gif) |
 
-| [Fly](previews/rift_wyrmling-fly.gif) · 1.6 s · loop | [Attack](previews/rift_wyrmling-attack.gif) · 4 s · hold |
+| [Fly](previews/rift_wyrmling-fly.gif) · 2 s · loop | [Attack](previews/rift_wyrmling-attack.gif) · 4 s · hold |
 |:---:|:---:|
 | ![rift_wyrmling fly](previews/rift_wyrmling-fly.gif) | ![rift_wyrmling attack](previews/rift_wyrmling-attack.gif) |
 

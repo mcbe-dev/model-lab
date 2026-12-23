@@ -6,7 +6,7 @@ A swan that nests in the largest lotus of the pool and carries a bloom between i
 
 [Standalone add-on](lotus_swan.mcaddon) · [Blockbench project](lotus_swan.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_swan ~ ~ ~`. This creature rig has 10 bones and 44 cubes. The entity has 18 health. It plays `spread` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_swan ~ ~ ~`. This creature rig has 33 bones and 58 cubes. The entity has 18 health. It plays `spread` every twelve seconds at rest.
 
 <!-- clips:start -->
 

@@ -6,7 +6,7 @@ The head chef of the teahouse keeps one paw on the hip and one under the wok. No
 
 [Standalone add-on](wok_panda.mcaddon) · [Blockbench project](wok_panda.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:wok_panda ~ ~ ~`. This boss rig has 27 bones and 82 cubes. The entity has 320 health. It plays `toss` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:wok_panda ~ ~ ~`. This boss rig has 37 bones and 177 cubes. The entity has 320 health. It plays `toss` every twelve seconds at rest.
 
 ## Commanded clips
 

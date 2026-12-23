@@ -6,7 +6,7 @@ Two baskets fresh from the stove. Stack more on a counter before the morning rus
 
 [Standalone add-on](steamer_stack.mcaddon) · [Blockbench project](steamer_stack.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/give @s modelling:steamer_stack`. The model has 17 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:steamer_stack`. The model has 44 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

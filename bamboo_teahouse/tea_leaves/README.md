@@ -4,7 +4,7 @@ A twist of rolled oolong leaves tied with red thread. The tortoise picks them on
 
 ![Three-quarter view of Tea Leaves](previews/tea_leaves-3d.png)
 
-**6.9 wide × 13 high × 4.6 deep** · 7 cubes · [Blockbench project](tea_leaves.bbmodel) · [Standalone add-on](tea_leaves.mcaddon) · [Bamboo Teahouse](../)
+**14.7 wide × 14.6 high × 5.8 deep** · 15 cubes · [Blockbench project](tea_leaves.bbmodel) · [Standalone add-on](tea_leaves.mcaddon) · [Bamboo Teahouse](../)
 
 ## Hand poses
 

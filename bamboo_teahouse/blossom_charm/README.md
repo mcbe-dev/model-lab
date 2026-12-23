@@ -4,7 +4,7 @@ A jade disc with the gold house blossom on a red knotted cord. Regulars hang one
 
 ![Three-quarter view of Blossom Charm](previews/blossom_charm-3d.png)
 
-**7 wide × 16.5 high × 3 deep** · 10 cubes · [Blockbench project](blossom_charm.bbmodel) · [Standalone add-on](blossom_charm.mcaddon) · [Bamboo Teahouse](../)
+**10 wide × 17.5 high × 3 deep** · 16 cubes · [Blockbench project](blossom_charm.bbmodel) · [Standalone add-on](blossom_charm.mcaddon) · [Bamboo Teahouse](../)
 
 ## Hand poses
 

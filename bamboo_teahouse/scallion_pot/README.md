@@ -6,7 +6,7 @@ The chef cuts what the kitchen needs and the pot grows it back by noon.
 
 [Standalone add-on](scallion_pot.mcaddon) · [Blockbench project](scallion_pot.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/give @s modelling:scallion_pot`. The model has 17 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:scallion_pot`. The model has 30 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

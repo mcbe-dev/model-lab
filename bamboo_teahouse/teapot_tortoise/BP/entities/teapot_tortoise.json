@@ -60,7 +60,7 @@
         "height": 2.2
       },
       "minecraft:movement": {
-        "value": 0.17
+        "value": 0.085
       },
       "minecraft:movement.basic": {},
       "minecraft:navigation.walk": {

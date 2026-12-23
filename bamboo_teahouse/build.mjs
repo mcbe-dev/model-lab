@@ -203,7 +203,7 @@ function entityFiles(p, clips, files) {
   },
   components: {
    'minecraft:physics': {}, 'minecraft:health': {value: health, max: health}, 'minecraft:collision_box': collision,
-   'minecraft:movement': {value: p.role === 'Boss' ? .14 : .17}, 'minecraft:movement.basic': {},
+   'minecraft:movement': {value: p.speed ?? (p.role === 'Boss' ? .14 : .17)}, 'minecraft:movement.basic': {},
    'minecraft:navigation.walk': {avoid_water: true}, 'minecraft:jump.static': {},
    'minecraft:damage_sensor': {triggers: lastStand},
    'minecraft:pushable': {is_pushable: p.role !== 'Boss', is_pushable_by_piston: p.role !== 'Boss'},

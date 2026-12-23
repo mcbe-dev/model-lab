@@ -53,7 +53,7 @@ const mix = (from, to, k) => from.map((v, i) => v + (to[i] - v) * k)
 export default {
  id: 'teapot_tortoise',
  story: 'The oldest guest of the house. The tea under the shell never cools and the lid rattles when company arrives.',
- role: 'Creature', health: 40, collision: {width: 1.9, height: 2.2}, yaw: .62, pitch: .28,
+ role: 'Creature', health: 40, collision: {width: 1.9, height: 2.2}, speed: .085, yaw: .62, pitch: .28,
  build({bone, box, gaze}) {
   // An eight-sided slab. The diagonal pair sits a hair lower, so no two of its faces share a plane.
   const slab = (paint, y, across, h, z = axis) => {

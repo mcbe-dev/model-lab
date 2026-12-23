@@ -6,7 +6,7 @@ A cured pole for gates, railings and table edges.
 
 [Standalone add-on](bamboo_pole.mcaddon) · [Blockbench project](bamboo_pole.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/give @s modelling:bamboo_pole`. The model has 8 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:bamboo_pole`. The model has 10 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

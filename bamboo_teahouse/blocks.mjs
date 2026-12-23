@@ -3,6 +3,28 @@ import {product, sides} from './kit.mjs'
 const full = {origin: [-8, 0, -8], size: [16, 16, 16]}
 const post = r => ({origin: [-r, 0, -r], size: [2 * r, 16, 2 * r]})
 
+// A pixel-round disc or post in upright slabs that touch but never overlap, so both ends are one flat surface and
+// stacked blocks meet without a seam. The paint option is the position of a slab across the disc.
+function round(box, paint, y, across, h) {
+ const r = across / 2, odd = across % 2 / 2, depth = x => 2 * (Math.round(Math.sqrt(r * r - x * x) - odd) + odd)
+ const slab = (from, to, d) => {
+  for (const s of from < 0 ? [1] : sides) box(paint + ':' + s * (from + to) / 2, s * (from + to) / 2, y, 0, to - from, h, d)
+ }
+ let from = -r, d = depth(odd ? 0 : .5)
+ for (let x = odd ? 1 : 1.5; x < r + 1; x++) {
+  const next = x < r ? depth(x) : 0
+  if (next === d) continue
+  if (from < 0) from = .5 - x
+  slab(from, x - .5, d)
+  from = x - .5
+  d = next
+ }
+}
+// A drum whose diagonal slabs sit a quarter unit higher, so that no two tops share a plane where they cross.
+function hoop(box, paint, y, across, h) {
+ for (let i = 0; i < 4; i++) box(paint, 0, y + i % 2 / 4, 0, Math.round(across * .414), h, across, {yaw: i * 45})
+}
+
 export function addBlocks(products) {
  const block = (id, options) => {
   const kit = product(products, id, {role: 'Block', yaw: .62, pitch: .36, light: 0, solid: full, ...options})
@@ -10,32 +32,62 @@ export function addBlocks(products) {
   return kit
  }
  {
-  const {box, drum} = block('steamer_stack', {story: 'Two baskets fresh from the stove. Stack more on a counter before the morning rush.', solid: post(8)})
-  drum('basket', 0, 3.5, 0, 16, 7)
-  drum('seam', 0, 7.5, 0, 14, 1)
-  drum('basket', 0, 11.5, 0, 16, 7)
-  drum('twill', 0, 15.4, 0, 13, 1)
-  box('gold', 0, 16.8, 0, 5, 2, 4)
+  const {box} = block('steamer_stack', {story: 'Two baskets fresh from the stove. Stack more on a counter before the morning rush.', solid: post(8)})
+  round(box, 'steamerbase', .5, 12, 1)
+  for (const [y, s] of [[.5, 1], [6.25, -1]]) {
+   hoop(box, 'steamerwall', y + 2.5, 14, 5)
+   hoop(box, 'steamerhoop', y + 5, 16, 2)
+   box('steamerlap', s * 4.8, y + 2.25, -4.8, 2, 4, 1, {yaw: s * -45})
+  }
+  hoop(box, 'steamerbase', 12.7, 13, 2)
+  hoop(box, 'steamerhoop', 14.2, 15, 2)
+  round(box, 'lidweave', 15.5, 12, 1)
+  box('gold', 0, 15.8, 0, 7, 1, 3)
+  for (const s of sides) box('rope', s * 2.5, 16.5, 0, 1, 1, 1)
+  box('rope', 0, 17.3, 0, 6, 1, 1)
  }
  {
-  const {box, drum, wall} = block('scallion_pot', {story: 'The chef cuts what the kitchen needs and the pot grows it back by noon.', solid: {origin: [-6, 0, -6], size: [12, 8, 12]}})
-  drum('twill', 0, 3, 0, 11, 6)
-  wall('basket', 0, 0, 0, 6, 8, 2)
-  for (const [x, y, z, h, roll] of [[-3, 9, 1, 9, 9], [0, 11, -1, 12, -3], [3, 10, 1, 10, -10], [1, 8, 3, 7, 4], [-1, 8, -3, 6, 14]]) box('chive', x, y, z, 3, h, 3, {roll})
- }
- {
-  const {box, drum} = block('bamboo_stalk', {story: 'Living bamboo holds up the roof. It grows a little each spring, and so does the teahouse.', solid: post(5)})
-  drum('culm', 0, 7, 0, 10, 14)
-  drum('culmnode', 0, 15, 0, 12, 2)
-  for (const [s, y] of [[1, 9], [-1, 3]]) {
-   box('frond', s * 6.8, y, 0, 5, 3, 3, {roll: s * 45})
-   box('frond', s * 10.4, y + 2.2, 0, 6, 3, 3)
+  const {box} = block('scallion_pot', {story: 'The chef cuts what the kitchen needs and the pot grows it back by noon.', solid: {origin: [-6, 0, -6], size: [12, 8, 12]}})
+  for (let i = 0; i < 8; i++) {
+   const a = i * Math.PI / 4
+   box('stave', -6.5 * Math.sin(a), 4 + i % 2 / 4, -6.5 * Math.cos(a), 6, 8, 1, {yaw: i * 45})
+  }
+  hoop(box, 'potband', 1.7, 15, 1)
+  hoop(box, 'potband:soil', 5.5, 15, 1)
+  box('soil', 0, 3.6, 0, 9, 6, 9)
+  // White foot, green shaft and split leaves. The last one is freshly cut.
+  for (const [x, z, h, lean, tips] of [[-2.6, .8, 5, 9, [6, 5]], [.4, -2.4, 6, -2, [5, 4]], [2.8, 1.4, 5, -11, [5, 6]], [-.6, 3.2, 4, 4, [5, 4]], [-2.8, -2.8, 3, 3, []]]) {
+   const roll = lean * Math.PI / 180, top = [x - h * Math.sin(roll), 6 + h * Math.cos(roll), z]
+   box('scallionstem', x, 6 + h / 2, z, 2, h, 2, {roll: lean, pivot: [x, 6, z]})
+   tips.forEach((long, i) => {
+    const s = sides[i]
+    box('scallionleaf', top[0] + s * .5, top[1] + long / 2 - .4, z + s * .3, 1, long, 1, {roll: lean - s * 14, pitch: s * 10, pivot: top})
+   })
   }
  }
  {
-  const {drum} = block('bamboo_pole', {story: 'A cured pole for gates, railings and table edges.', solid: post(4), axis: true})
-  drum('rod', 0, 7, 0, 7, 14)
-  drum('rod', 0, 15, 0, 8, 2)
+  const {box} = block('bamboo_stalk', {story: 'Living bamboo holds up the roof. It grows a little each spring, and so does the teahouse.', solid: post(5)})
+  round(box, 'stalkculm', 8, 8, 16)
+  round(box, 'stalknode', 5, 9, 2)
+  // A leaf is a flat blade and its narrower tip. Both turn about the point where they grow from the branch.
+  const leaf = (s, [x, y], z, roll, yaw, pitch, long) => {
+   const turn = {pitch, yaw: s * yaw, roll: s * roll, pivot: [s * x, y, z]}
+   box('bambooleaf', s * (x + long / 2), y, z, long, 0, 3, turn)
+   box('bambooleaf:tip', s * (x + long + 1), y, z, 2, 0, 1, turn)
+  }
+  for (const [s, z, rise] of [[1, -1, 56], [-1, 1, 46]]) {
+   const at = l => [4 + l * Math.cos(rise * Math.PI / 180), 5.5 + l * Math.sin(rise * Math.PI / 180)]
+   box('twig', s * at(3)[0], at(3)[1], z, 6, 1, 1, {roll: s * rise})
+   leaf(s, at(5.8), z, 40, 10, -34, 5)
+   leaf(s, at(5.6), z, 4, 36, -26, 5)
+   leaf(s, at(5.4), z, -30, -20, -42, 4)
+   leaf(s, at(3), z, -14, s * 44, -30, 4)
+  }
+ }
+ {
+  const {box} = block('bamboo_pole', {story: 'A cured pole for gates, railings and table edges.', solid: post(4), axis: true})
+  round(box, 'pole', 8, 7, 16)
+  round(box, 'polenode', 8.5, 8, 1)
  }
  {
   const {box, drum} = block('flower_lantern', {
@@ -73,7 +125,7 @@ export function addBlocks(products) {
   ['jade_tile', 'tile', 'Glazed floor tile, cool under paw and easy to mop.']
  ]) block(id, {story}).box(paint, 0, 8, 0, 16, 16, 16)
  for (const [id, paint, story] of [
-  ['bamboo_slats', 'slats', 'Cured canes bound upright into walls. The kitchen side smells of smoke and the dining side of tea.'],
+  ['bamboo_slats', 'canewall', 'Cured canes bound upright into walls. The kitchen side smells of smoke and the dining side of tea.'],
   ['roof_tile', 'rooftile', 'Charcoal glazed scales from the mountain kiln. Rain runs off them in thin silver lines.']
  ]) block(id, {story}).box(paint, 0, 8, 0, 16, 16, 16)
  {

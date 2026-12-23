@@ -1,6 +1,7 @@
 import {PNG} from 'pngjs'
 import {ramps} from './pigments.mjs'
 import {product, sides} from './kit.mjs'
+import {rotate} from './rig.mjs'
 
 // Inventory icons are 16 by 16 drawings. Each letter picks a color from the collection ramps; dots stay clear.
 const grid = art => {
@@ -39,12 +40,17 @@ export const items = [
   // Held by the tie like a sprig, leaves leaning forward.
   hold: {third: {position: [0, 0, 0], rotation: [45, 0, 0]}, first: {position: [0, 0, 0], rotation: [83, -120, -63]}},
   model({box}) {
-   box('stem', 0, 1, 0, 1, 2, 1)
-   box('thread', 0, 3, 0, 3, 2, 3)
-   box('tealeaf', 0, 8.5, 0, 3, 9, 1)
-   for (const s of sides) {
-    box('tealeaf', s * 1.6, 7.5, .4, 3, 8, 1, {roll: s * 28, yaw: s * 12, pivot: [0, 4, 0]})
-    box('tealeaf', s * .8, 6.5, s * 1.2, 3, 6, 1, {roll: -s * 12, pitch: -s * 30, yaw: 90, pivot: [0, 4, 0]})
+   for (const [x, z, h, roll] of [[-.6, .5, 3, -9], [.7, .3, 2, 12], [0, -.7, 3, 2]]) box('stem', x, 3 - h / 2, z, 1, h, 1, {roll, pivot: [x, 3, z]})
+   box('tie', 0, 3.2, 0, 3, 2, 3)
+   box('cord', 1.9, 2.6, -1.4, 1, 3, 1, {roll: 24, pitch: -10})
+   // A leaf is a blade over a longer rib that forms its stalk and its point. They fan out from the tie, each turned a
+   // little about its own length.
+   for (const [tone, x, z, long, roll, yaw, pitch] of [
+    [2, 0, .2, 7, 2, 12, 2], [1, -.5, .7, 6, 27, -14, 4], [1, .6, .8, 5, -25, 18, 5], [0, -.9, -.4, 4, 58, 16, -6], [2, .8, -.8, 3, -52, -22, -16]
+   ]) {
+    const along = (up, out) => rotate([0, up, out], [pitch, yaw, roll].map(v => v * Math.PI / 180)).map((v, i) => v + [x, 3.6, z][i])
+    box('tealeaf:' + tone, ...along(2.4 + long / 2, 0), 3, long, 1, {pitch, yaw, roll})
+    box('leafrib', ...along(1.9 + long / 2, -.3), 1, long + 4, 1, {pitch, yaw, roll})
    }
   },
   colors: {o: ramps.turtle[0], G: ramps.turtle[3], L: ramps.turtle[5], D: ramps.turtle[1], M: ramps.turtle[2], R: ramps.scarlet[3], r: ramps.scarlet[5], d: ramps.scarlet[1], S: ramps.turtle[2], s: ramps.turtle[1]},
@@ -169,19 +175,25 @@ export const items = [
   story: 'A jade disc with the gold house blossom on a red knotted cord. Regulars hang one by the door to find their way back.',
   components: {'minecraft:max_stack_size': 1},
   grip: [0, 16, 0],
-  // Dangles from the top cord, which the hand pinches.
+  // Dangles from the cord loop, which the hand pinches.
   hold: upright,
   model({box}) {
-   box('tassel', 0, 1.5, 0, 2, 3, 2)
-   box('gold', 0, 3.5, 0, 3, 1, 3)
-   // A pixel-round disc from three upright slabs, so no two faces share a plane.
-   box('jadedisc', 0, 7.5, 0, 3, 7, 1)
-   for (const s of sides) box('jadedisc', s * 2.5, 7.5, 0, 2, 5, 1)
-   box('boss', 0, 7.5, 0, 3, 3, 2)
-   box('gold', 0, 11.5, 0, 2, 1, 2)
-   box('cord', 0, 12.5, 0, 1, 1, 1)
-   box('knot', 0, 14, 0, 2, 2, 1, {roll: 45})
-   box('cord', 0, 16, 0, 1, 1, 1)
+   box('silktassel', 0, 1.5, 0, 3, 3, 3)
+   box('gold', 0, 3.4, 0, 2, 1, 2)
+   // A pixel-round disc from five upright slabs, so no two faces share a plane. The option is the place of a slab across it.
+   box('charmdisc:0', 0, 9, 0, 4, 10, 1)
+   for (const s of sides) {
+    box('charmdisc:' + s * 3, s * 3, 9, 0, 2, 8, 1)
+    box('charmdisc:' + s * 4.5, s * 4.5, 9, 0, 1, 4, 1)
+    // The house blossom: four petals around a red heart, raised on both faces.
+    box('petal', s * 2, 9, 0, 2, 2, 2)
+    box('petal', 0, 9 + s * 2, 0, 2, 2, 2)
+    // The cord loop above the bead.
+    box('cord', s, 15.7, 0, 1, 2, 1)
+   }
+   box('blossomheart', 0, 9, 0, 2, 2, 3)
+   box('gold', 0, 14.4, 0, 3, 1, 2)
+   box('cord', 0, 17, 0, 3, 1, 1)
   },
   colors: {o: ramps.jade[0], R: ramps.scarlet[3], r: ramps.scarlet[5], d: ramps.scarlet[1], J: ramps.jade[3], j: ramps.jade[5], D: ramps.jade[1], Y: ramps.gold[4], y: ramps.gold[2]},
   art: grid(`

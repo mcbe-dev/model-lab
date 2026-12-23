@@ -6,7 +6,7 @@ A boar hauls breakfast up the mountain before dawn. The top basket rattles when 
 
 [Standalone add-on](steamer_boar.mcaddon) · [Blockbench project](steamer_boar.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:steamer_boar ~ ~ ~`. This creature rig has 14 bones and 96 cubes. The entity has 90 health. It plays `steam` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:steamer_boar ~ ~ ~`. This creature rig has 36 bones and 149 cubes. The entity has 90 health. It plays `steam` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 15.05 s
+### All animations · 16.05 s
 
 ![steamer_boar full animation reel](previews/steamer_boar-all.gif)
 
@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![steamer_boar idle](previews/steamer_boar-idle.gif) | ![steamer_boar walk](previews/steamer_boar-walk.gif) |
 
-| [Charge](previews/steamer_boar-charge.gif) · 2 s · hold | [Steam](previews/steamer_boar-steam.gif) · 3.2 s · hold |
+| [Charge](previews/steamer_boar-charge.gif) · 2.4 s · hold | [Steam](previews/steamer_boar-steam.gif) · 3.2 s · hold |
 |:---:|:---:|
 | ![steamer_boar charge](previews/steamer_boar-charge.gif) | ![steamer_boar steam](previews/steamer_boar-steam.gif) |
 
-| [Hit](previews/steamer_boar-hit.gif) · 0.4 s · hold | [Death](previews/steamer_boar-death.gif) · 2.4 s · hold |
+| [Hit](previews/steamer_boar-hit.gif) · 0.4 s · hold | [Death](previews/steamer_boar-death.gif) · 3 s · hold |
 |:---:|:---:|
 | ![steamer_boar hit](previews/steamer_boar-hit.gif) | ![steamer_boar death](previews/steamer_boar-death.gif) |
 

@@ -1,6 +1,6 @@
 import {PNG} from 'pngjs'
 import {blossom} from './motifs.mjs'
-import {ramps, cluster, clamp, rim, grain, shade, solid, gold, scarlet, linen, cream, fur, jade, hide, bamboo} from './pigments.mjs'
+import {ramps, cluster, clamp, rim, grain, shade, solid, gold, scarlet, linen, cream, fur, jade, hide, bamboo, hash} from './pigments.mjs'
 
 function slats(name, base, gap) {
  return f => {
@@ -127,6 +127,16 @@ Object.assign(styles, {
   if (u === 0) return ramps.bamboo[5]
   return tone('bamboo', u === 2 ? 3 : 4, wrapNoise(x, Math.floor(y / 4) + column, side), .16)
  },
+ // The slats wall as a full block: its ends show the cut canes, each a pale ring around a hollow, packed in brown shadow.
+ canewall(f) {
+  const {x, y, side} = f
+  if (side < 4) return styles.slats(f)
+  const u = x % 4, v = y % 4, n = wrapNoise(x >> 2, y >> 2, 9), dim = side === 5 ? 1 : 0
+  if (u === 3 || v === 3) return ramps.wood[u === v ? 1 : 2]
+  if (u === 1 && v === 1) return ramps.wood[n > .7 ? 5 : 2]
+  if (u !== 1 && v !== 1) return ramps.bamboo[4 - dim]
+  return ramps.bamboo[(u && v || n < .35 ? 5 : 6) - dim]
+ },
  // Rows of barrel tiles: each course ends in a lit lip over a dark shadow line.
  rooftile(f) {
   const {x, y, side} = f
@@ -184,6 +194,12 @@ Object.assign(styles, {
 })
 
 // Block-only materials. Creatures keep their own steamer, cane and scallion paints.
+// The cut end of a cane: skin, flesh and a hollow core, each given as [ramp, tone]. `off` is the slab's distance from the axis.
+function cutend({x, y, W, H, side}, off, ...rings) {
+ const X = Math.abs(x + .5 - W / 2) || Number(off), r = Math.hypot(X, y + .5 - H / 2)
+ const [name, tone] = rings[r < 1.6 ? 2 : r < 2.9 ? 1 : 0]
+ return ramps[name][Math.max(0, tone - (side === 5 ? 1 : 0) - (x + y) % 2)]
+}
 // End caps and undersides: a calm base with a few two-texel clusters one step away.
 const cap = (name, base, step) => f => ramps[name][base + (cluster(f.x, f.y, f.W, f.H, f.side, 2) > .72 ? step : 0)]
 Object.assign(styles, {
@@ -206,15 +222,36 @@ Object.assign(styles, {
   if (rim(f) === 0) return ramps.bamboo[4]
   return grain('bamboo', Math.floor((x + y) / 2) % 2 ? 5 : 4, f, .2)
  },
- // Scallion: white bulb at the soil, pale neck, then green with a lit stripe; the cut top shows the hollow.
- chive(f) {
-  const {x, y, H, side} = f
-  if (side === 4) return rim(f) === 0 ? ramps.stalk[4] : ramps.stalk[1]
-  if (side === 5) return ramps.linen[3]
-  if (y >= H - 2) return ramps.linen[y === H - 1 ? 3 : 4]
-  if (y === H - 3) return ramps.turtle[5]
-  return grain('stalk', x === 0 ? 5 : x === 2 ? 3 : 4, {...f, H: 99}, .24)
+ // Pot stave: boards three texels wide with a dark joint, each board in its own tone, and a pale sawn rim.
+ stave(f) {
+  const {x, y, W, H, side} = f, long = side % 2, board = Math.floor(x / 3)
+  if (side > 3) return ramps.bamboo[side === 4 ? x % 3 === 2 ? 4 : 6 : 1]
+  if (y === 0) return ramps.bamboo[long && x % 3 === 2 ? 4 : 6]
+  if (long && x % 3 === 2 && x < W - 1) return ramps.wood[3]
+  if (y === H - 1) return ramps.bamboo[1 + x % 2]
+  return ramps.bamboo[(board ? 4 : 5) - (y === 3 || hash(x, y >> 1, 2) < .22 ? 1 : 0)]
  },
+ // Twisted cane hoop. The upper one carries the soil inside the pot on its top face.
+ potband(f, inside) {
+  const {x, y, H, side} = f
+  if (side === 4 && inside && Math.min(y, H - 1 - y) > 0) return styles.soil(f)
+  if (side === 5) return ramps.wood[(x + y) % 3 ? 0 : 1]
+  return ramps.wood[side === 4 ? 3 + x % 2 : x % 3 ? 2 : 4]
+ },
+ soil(f) {
+  const n = hash(f.x >> 1, f.y, f.side)
+  return f.side === 4 && n > .93 ? ramps.dough[1] : ramps.hide[n > .66 ? 2 : n < .3 ? 0 : 1]
+ },
+ // Scallion: white foot, pale neck and a green shaft; the cut top shows the hollow.
+ scallionstem(f) {
+  const {x, y, H, side} = f, up = H - 1 - y
+  if (side === 4) return ramps.turtle[(x + y) % 2 ? 5 : 1]
+  if (side === 5 || up === 0) return ramps.linen[3 + x % 2]
+  if (up === 1) return ramps.linen[5 - x % 2]
+  if (up === 2) return ramps.turtle[5]
+  return ramps.stalk[(x ? 4 : 5) - (y ? 0 : 1)]
+ },
+ scallionleaf: f => f.side === 4 ? ramps.turtle[5] : ramps.stalk[clamp((f.side % 2 ? 4 : 3) - (f.y > f.H - 3 ? 1 : 0) + (f.y === 0 ? 1 : 0), 5)],
  // Living culm: a lit column, two mid columns and a shadow column on every facet.
  culm(f) {
   const {x, side} = f
@@ -222,19 +259,55 @@ Object.assign(styles, {
   const u = x % 4
   return grain('stalk', u === 0 ? 4 : u === 3 ? 1 : 3 - (x >> 2) % 2, {...f, H: 99}, .26)
  },
- culmnode(f) {
-  const {y, H, side} = f
-  if (side === 4) return cap('stalk', 3, 1)(f)
-  if (side === 5) return cap('stalk', 1, 1)(f)
-  return grain('stalk', y === 0 ? 5 : y === H - 1 ? 2 : 4, f, .24)
+ // Bamboo stalk block in upright slabs: long streaks, a pale waxy band under the node and a cut end with a hollow core.
+ stalkculm(f, off = 0) {
+  const {x, y, side} = f
+  if (side > 3) return cutend(f, off, ['stalk', 4], ['turtle', 5], ['stalk', 0])
+  if (y === 11 || y === 12) return ramps.turtle[y === 11 ? 5 : 4]
+  const streak = hash(x + off * 5, Math.floor((y + x * 3) / 5), side)
+  return ramps.stalk[clamp((side % 2 ? 3 : 2) + (streak > .7 ? 1 : streak < .26 ? -1 : 0) + (y === 8 ? 1 : 0), 5)]
  },
- // Bamboo leaf: lit upper edge, pale midrib, darker underside.
- frond(f) {
-  const {y, side} = f
-  if (side === 4) return ramps.stalk[f.y === 1 ? 4 : 5]
-  if (side === 5) return ramps.stalk[f.y === 1 ? 3 : 2]
-  return ramps.stalk[y === 0 ? 4 : y === 1 ? 5 : 3]
+ stalknode(f) {
+  const {x, y, side} = f
+  if (side > 3) return ramps.stalk[side === 4 ? 4 + x % 2 : 1 + (x + y) % 2]
+  return y ? ramps.stalk[x % 3 ? 1 : 0] : ramps.stalk[x % 3 ? 5 : 4]
  },
+ twig: f => ramps.stalk[f.side === 4 ? 4 - f.x % 2 : f.side === 5 ? 1 : 2 + f.x % 2],
+ // Leaf blade with a pale midrib, seen from above and from below.
+ bambooleaf(f, tip) {
+  const {x, y, H, side} = f, under = side === 5 ? 1 : 0
+  if (tip) return ramps.stalk[5 - under - x % 2]
+  if (y === H >> 1) return ramps.turtle[5 - under]
+  return ramps.stalk[(y ? 3 : 4) - under + (x % 3 === 1 ? 1 : 0)]
+ },
+ // Bamboo steamer: bent walls of thin upright slats in the shadow of a bright hoop, over a dark band of binding.
+ steamerwall(f) {
+  const {x, y, H, side} = f
+  if (side > 3) return grain('bamboo', side === 4 ? 3 : 1, f, .2)
+  if (y === 0) return ramps.wood[2]
+  if (y === H - 1) return ramps.bamboo[x % 2 ? 1 : 0]
+  return x % 2 ? ramps.bamboo[y === 1 ? 3 : 4 + (hash(x, side) > .5 ? 1 : 0)] : ramps.bamboo[2]
+ },
+ steamerhoop(f) {
+  const {x, y, H, side} = f, edge = Math.min(y, H - 1 - y)
+  if (side === 5) return grain('bamboo', 1, f, .2)
+  if (side === 4) return ramps.bamboo[edge ? edge === 1 ? 4 : 5 : 6]
+  return y ? grain('bamboo', 4, f, .24) : ramps.bamboo[6]
+ },
+ steamerbase: f => ramps.wood[(f.side === 5 ? 1 : 2) + (cluster(f.x, f.y, f.W, f.H, f.side) > .7 ? 1 : 0)],
+ // The lap where a bent wall meets itself, sewn with dark cane along one edge.
+ steamerlap: f => f.side === 1 ? f.x && f.y % 2 ? ramps.wood[2] : ramps.bamboo[f.x ? 3 : 5] : ramps.bamboo[2],
+ // Woven lid: rings one texel wide that swap light and dark where the four ribs cross them. `at` is the position of the
+ // slab across the lid.
+ lidweave(f, at = 0) {
+  const {x, y, W, H, side} = f
+  if (side < 4) return ramps.bamboo[x % 2 ? 2 : 4]
+  if (side === 5) return grain('bamboo', 1, f, .2)
+  const X = Math.abs(Number(at) + x + .5 - W / 2), Y = Math.abs(y + .5 - H / 2)
+  const ring = Math.floor(Math.max(X, Y, (X + Y) / 1.4)), rib = Math.min(X, Y) < 1 || Math.abs(X - Y) < .5
+  return ramps.bamboo[ring > 4 ? 6 : ring % 2 ? rib ? 5 : 3 : rib ? 3 : 5]
+ },
+ rope: f => ramps.scarlet[(f.x + f.y + f.side) % 2 ? 2 : 4],
  // Cured cane: a light edge, a shadow edge and a node ring every seven texels.
  rod(f) {
   const {x, y, W, H, side} = f
@@ -243,7 +316,17 @@ Object.assign(styles, {
   if (along % 7 === 6) return ramps.bamboo[3]
   if (along % 7 === 0 && along) return ramps.bamboo[6]
   return grain('bamboo', across === 0 ? 5 : across === span - 1 && span > 2 ? 3 : 4, {...f, H: 99}, .28)
- }
+ },
+ // Bamboo pole block: pale streaks along the cane, a dark line under the node ring and the same cut end as the stalk.
+ pole(f, off = 0) {
+  const {x, y, side} = f
+  if (side > 3) return cutend(f, off, ['bamboo', 4], ['bamboo', 6], ['wood', 1])
+  if (y === 8) return ramps.bamboo[1]
+  if (y === 6) return ramps.bamboo[6]
+  const streak = hash(x + off * 5, Math.floor((y + x * 3) / 5), side)
+  return ramps.bamboo[(side % 2 ? 5 : 4) + (streak > .8 ? 1 : streak < .3 ? -1 : 0)]
+ },
+ polenode: f => ramps.bamboo[f.side === 5 ? 1 + f.x % 2 : f.side === 4 ? 5 + f.x % 2 : f.x % 3 ? 2 : 3]
 })
 
 // Held items: tea, food, porcelain and the cleaver share the block and creature materials.
@@ -256,16 +339,26 @@ Object.assign(styles, {
   if ((x + y + side) % 3 === 0) return ramps.scarlet[1]
   return y === 1 && x % 2 ? ramps.gold[3] : ramps.scarlet[(x + side) % 2 ? 4 : 3]
  },
- // A leaf blade with a pale midrib, a lit left half, slanted veins and darker margins near the stem.
- tealeaf(f) {
-  const {x, y, W, H, side} = f
-  if (side !== 1 && side !== 3) return ramps.turtle[y < 2 ? 3 : (x + y) % 3 ? 2 : 1]
-  const mid = W >> 1, left = side === 1 ? x < mid : x > mid, back = side === 3 ? 1 : 0
-  if (y === 0 && x !== mid) return ramps.turtle[2 - back]
-  if (x === mid) return ramps.turtle[(y < 2 ? 5 : 4) - back]
-  if (y >= H - 2 && (x === 0 || x === W - 1)) return ramps.turtle[1]
-  const vein = (y + Math.abs(x - mid)) % 3 === 0
-  return ramps.turtle[(left ? 3 : 2) + (vein ? 1 : 0) - back]
+ // Red thread wound in level turns above and below one gold strand.
+ tie(f) {
+  const {x, y, side} = f
+  if (side > 3) return ramps.turtle[(x + y) % 2 ? 1 : 2]
+  return y ? ramps.scarlet[(x + side) % 3 ? 3 : 2] : ramps[(x + side) % 3 ? 'scarlet' : 'gold'][4]
+ },
+ // Leaf blade: one half lit, the other in shade, with slanted veins and a dark base. `tone` lifts the whole leaf.
+ tealeaf(f, tone = 1) {
+  const {x, y, W, H, side} = f, base = 1 + (tone > 1 ? 1 : 0)
+  if (side > 3) return ramps.turtle[side === 4 ? base + 1 : 0]
+  if (W === 1) return ramps.turtle[base - (y + side) % 2]
+  if (x === 1) return ramps.turtle[side === 1 ? 1 : 4]
+  const lit = side === 1 ? x < 1 : x > 1
+  return ramps.turtle[clamp(base + (lit ? 1 : 0) - (y === H - 1 ? 1 : 0) + ((y + (lit ? 0 : 1)) % 3 === 1 ? 1 : 0), 5)]
+ },
+ // The pale rib of a leaf, from the dark stalk to the lit point.
+ leafrib({y, H, side}) {
+  if (side > 3) return ramps.turtle[side === 4 ? 5 : 1]
+  const tone = y < 2 ? 5 : y > H - 3 ? 1 : y > H - 5 ? 3 : 4
+  return ramps.turtle[tone - (side % 2 || tone < 2 ? 0 : 1)]
  },
  // Square of steamer paper with the bamboo weave pressed into it.
  liner(f) {
@@ -356,10 +449,23 @@ Object.assign(styles, {
   const n = cluster(x, y, f.W, f.H, side, 2)
   return ramps.jade[n > .8 ? 5 : n < .2 ? 2 : side === 1 ? 4 : 3]
  },
- boss(f) {
+ // The blossom charm: a lit rim, a carved groove inside it and clouded stone around the blossom. `at` is the position of
+ // the slab across the disc.
+ charmdisc(f, at = 0) {
+  const {x, y, W, H, side} = f
+  if (side !== 1 && side !== 3) return ramps.jade[side === 4 ? 5 : side === 5 ? 1 : 2 + y % 2]
+  const X = x + .5 - W / 2 + (side === 1 ? 1 : -1) * at, Y = y + .5 - H / 2, r = Math.hypot(X, Y), dim = side === 3 ? 1 : 0
+  if (r > 4.2) return ramps.jade[(X + Y > 2 ? 2 : X + Y > -3 ? 4 : 5) - dim]
+  if (r > 3.4) return ramps.jade[1]
+  return ramps.jade[(cluster(x + at, y, 4, 10, 1, 1) > .7 ? 4 : 3) - dim]
+ },
+ petal: f => ramps.gold[f.side === 4 ? 5 : f.side === 5 ? 1 : f.side % 2 ? f.x + f.y ? f.x * f.y ? 3 : 4 : 5 : 2],
+ blossomheart: f => ramps.scarlet[f.side % 2 && f.side < 4 ? 4 - f.y - f.x : 2],
+ // Silk tassel: a bound head and hanging strands with a ragged, darker hem.
+ silktassel(f) {
   const {x, y, side} = f
-  if (side === 1 || side === 3) return x === 1 || y === 1 ? ramps.gold[x === 1 && y === 1 ? 5 : 4] : ramps.gold[2]
-  return ramps.gold[(x + y) % 2 ? 2 : 3]
+  if (side > 3) return ramps.scarlet[side === 4 ? 4 - (x + y) % 2 : 1]
+  return ramps.scarlet[x % 2 ? y === 2 ? 0 : 2 : 4 - (y > 1 ? 1 : 0)]
  },
  cord: f => ramps.scarlet[(f.x + f.y + f.side) % 2 ? 3 : 4],
  knot: f => f.side === 1 || f.side === 3 ? ramps.scarlet[f.x === f.y ? 5 : (f.x + f.y) % 2 ? 2 : 3] : ramps.scarlet[2],

@@ -6,7 +6,7 @@ Living bamboo holds up the roof. It grows a little each spring, and so does the 
 
 [Standalone add-on](bamboo_stalk.mcaddon) · [Blockbench project](bamboo_stalk.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/give @s modelling:bamboo_stalk`. The model has 12 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:bamboo_stalk`. The model has 28 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

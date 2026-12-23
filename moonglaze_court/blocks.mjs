@@ -8,17 +8,23 @@ export function addBlocks(products) {
  }
  // A glass vine climbs the face in one S-curve that leaves the top at the same point it
  // enters the bottom, so stacked drums carry one unbroken stem. Each link overlaps the
- // last by a unit, and a few flat leaves lean off the outer bends.
+ // last by a unit.
  function vine(box, z, facing) {
   const at = y => 3 * Math.sin(Math.PI * y / 8) * facing
   for (let y = 0; y < 16; y += 2) {
    const dx = at(y + 2) - at(y), length = Math.round(Math.hypot(dx, 2)) + 1
    box('vine', (at(y) + at(y + 2)) / 2, y + 1, z, 1, length, 1, {roll: -Math.atan2(dx, 2) * 180 / Math.PI})
   }
-  for (const [y, side] of [[4, 1], [12, -1], [8, 1]]) {
-   const x = at(y) + side * facing * 2
-   box('vine', x, y + (y === 8 ? .5 : 0), z - Math.sign(z) * .2, 3, 2, 0, {roll: -side * facing * 30})
+  // Broad leaves fold away from the outside of each bend, and a bud opens where the stem crosses over.
+  const out = Math.sign(z)
+  for (const [y, side] of [[2, -1], [5.5, 1], [10.5, -1], [14, 1]]) {
+   const turn = side * facing, x = at(y) + turn * 2.2
+   box('vine', x, y, z + out * .5, 3, 2, 1, {roll: turn * 28})
+   box('vine', x + turn * 1.9, y + 1, z + out * .25, 2, 1, 1, {roll: turn * 28})
   }
+  box('gold', 0, 7.2, z + out * .8, 2, 1, 1)
+  box('petal:3:0:60', 0, 9, z + out * 1.1, 2, 3, 1)
+  for (const s of sides) box('petal:1:0:60', s * 1.7, 8.7, z + out * .65, 2, 3, 1, {roll: s * -32})
  }
 
  {

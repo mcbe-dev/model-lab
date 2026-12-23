@@ -71,11 +71,20 @@ export function paints({ramps, styles, cutouts, clamp, hash, flow, gilt, drawing
    nknkn`, sides: `
    767676
    nknknk`}}),
+  // A round bell in two boxes: the wide one wears a rib, the tall one ends in the slit.
   lion_bell: drawing({base: 'brass', faces: {front: `
-   ....
-   kkkk`, sides: `
-   ....
-   kkkk`}}),
+   .E.
+   ...
+   FEE
+   .k.
+   kkk`}}),
+  lion_rib: drawing({base: 'brass', faces: {front: `
+   .....
+   FEEEC
+   D...B`, sides: `
+   ...
+   EEE
+   ...`}}),
   lion_haunch: drawing({base: 'coat', faces: {sides: `
    ...ddd...
    ..d...d..
@@ -103,39 +112,44 @@ export function model(creature) {
  bone('heart', 0, 15, 6, null)
  box('coat', 0, 16.6, 4, 10, 9, 13)
  box('plates', 0, 11.8, 3.5, 8, 2, 12)
- box('coat', 0, 16.6, 12, 13, 8, 9)
+ box('coat', 0, 16.2, 11.8, 12, 8, 8)
  box('coat', 0, 17, 12, 10, 11, 8)
- box('coat', 0, 17, 16.6, 9, 8, 2)
+ box('coat', 0, 17, 16.6, 6, 8, 2)
  box('inlay', 0, 21.3, 4, 9, 1, 9)
  for (const s of sides) {
+  box('coat', s * 5.2, 18.2, 12, 4, 4, 8, {roll: -s * 30})
+  box('coat', s * 4.4, 16.4, 15.8, 4, 7, 3, {yaw: s * 34})
   box('inlay', s * 5.7, 17.4, 4, 1, 8, 9, {roll: s * 7})
   box('brass', s * 6.3, 13, 4, 1, 1, 9, {roll: s * 7})
  }
 
- // A deep barrel of a chest that carries the forelegs, the neck and the collar.
+ // A deep round chest: a bevel over each shoulder, a prow of a breast with turned flanks,
+ // and one carved curl on each side of the bell.
  bone('chest', 0, 17, 0)
- box('coat', 0, 16.4, -5.5, 15, 8, 9)
- box('coat', 0, 17, -5.5, 12, 12, 8)
- box('coat', 0, 16.8, -9.6, 12, 9, 3)
- box('coat', 0, 16, -11.4, 9, 7, 2)
+ box('coat', 0, 17.2, -5.3, 12, 12, 8)
+ box('coat', 0, 16.4, -5, 14, 7, 8)
+ box('coat', 0, 16.8, -9.8, 9, 9, 3)
+ box('coat', 0, 16.4, -11.4, 6, 7, 2)
  box('plates', 0, 11, -6, 8, 2, 8)
  box('collar', 0, 20.4, -11.4, 11, 3, 2)
- for (const s of sides) box('collar', s * 6.4, 20.8, -7.6, 2, 3, 9, {pitch: -8, yaw: s * 8})
+ for (const s of sides) {
+  box('coat', s * 6.2, 18.4, -5.2, 3, 4, 7, {roll: -s * 34})
+  box('coat', s * 4.4, 16.6, -9.6, 4, 8, 3, {yaw: -s * 34})
+  box('lion_curl:cobalt' + (s > 0 ? ':l' : ''), s * 3.6, 15.4, -12.3, 4, 4, 2, {yaw: -s * 16, roll: s * 14})
+  box('collar', s * 6.4, 20.8, -7.6, 2, 3, 9, {pitch: -8, yaw: s * 8})
+ }
 
- bone('bell', 0, 19, -12.4)
- box('brass', 0, 17.6, -12.8, 2, 3, 1)
- box('brass', 0, 14.8, -13.8, 4, 3, 4)
- box('gold', 0, 13.4, -13.8, 5, 1, 5)
- box('lion_bell', 0, 12, -13.8, 4, 2, 4)
- bone('tassel', 0, 11.2, -13.8, 'bell')
- box('gold', 0, 10.6, -13.8, 2, 1, 2)
- box('locks:cobalt:marble:25', 0, 7.8, -13.8, 3, 5, 3)
+ // The bell lies flat on the breast, above the chest line.
+ bone('bell', 0, 18.4, -12.2, 'chest')
+ box('brass', 0, 17.2, -12.7, 2, 3, 1)
+ box('lion_rib', 0, 13.7, -13.4, 5, 3, 3)
+ box('lion_bell', 0, 13.7, -13.8, 3, 5, 3)
 
  // Tiers of curls: small and dark around the face, large and pale behind it, dark again down the nape.
  bone('neck', 0, 21, -5, 'chest')
  box('glaze', 0, 25.5, -6.5, 12, 12, 7)
  box('lion_curl:cobalt', 0, 27.4, 1.4, 5, 5, 4)
- box('lion_curl:marble', 0, 23.6, 3.4, 4, 4, 4)
+ box('lion_curl:cobalt', 0, 23.4, 1.8, 4, 4, 3)
  curls(5, -1.3, 7.4, 6.9, 26.5, [-105, -63, -21, 21, 63, 105], 'cobalt')
 
  bone('head', 0, 25, -9, 'neck')
@@ -180,9 +194,9 @@ export function model(creature) {
  box('blush', 0, 20.8, -18.6, 5, 1, 5)
  for (const s of sides) {
   box('ivory', s * 2.1, 21.2, -22.4, 1, 2, 1)
-  box('lion_curl:cobalt' + (s > 0 ? ':l' : ''), s * 3.2, 17.4, -18.4, 3, 3, 4, {roll: s * 14})
+  box('lion_curl:cobalt' + (s > 0 ? ':l' : ''), s * 3.2, 17.7, -18.4, 3, 3, 4, {roll: s * 14})
  }
- box('lion_curl:marble', 0, 17, -19.8, 4, 4, 4)
+ box('lion_curl:marble', 0, 17.6, -19.4, 3, 3, 4)
 
  bone('mane', 0, 27, -9, 'head')
  curls(4, -10.8, 8, 7.9, 27.4, [-116, -87, -58, -29, 0, 29, 58, 87, 116], 'cobalt')
@@ -192,8 +206,8 @@ export function model(creature) {
  for (const s of sides) {
   const n = side(s), hand = s > 0 ? ':l' : ''
   bone('leg_front_' + n, s * 6, 16, -6, 'chest')
-  box('coat', s * 6.3, 13.6, -6.2, 5, 10, 6)
-  box('lion_shoulder', s * 6.6, 14, -6.2, 6, 7, 8)
+  box('coat', s * 6.3, 13.2, -6.2, 5, 9, 6)
+  box('lion_shoulder', s * 6.7, 14.4, -6.2, 6, 7, 8, {roll: -s * 6})
   box('coat', s * 6.3, 9.3, -6.6, 5, 4, 5)
   box('lion_curl:cobalt' + hand, s * 6.6, 11.2, -2.6, 3, 4, 3)
   bone('shin_front_' + n, s * 6.2, 8.5, -7, 'leg_front_' + n)
@@ -204,7 +218,7 @@ export function model(creature) {
 
   bone('leg_rear_' + n, s * 5.6, 15, 12)
   box('coat', s * 6, 14, 12.6, 5, 10, 6)
-  box('lion_haunch', s * 6.4, 14.4, 12, 6, 8, 10)
+  box('lion_haunch', s * 6.5, 14.2, 12, 6, 8, 10, {roll: -s * 5})
   box('coat', s * 6, 9.2, 13.8, 4, 3, 4)
   bone('shin_rear_' + n, s * 6, 8, 14, 'leg_rear_' + n)
   box('coat', s * 6, 5.5, 13.6, 4, 6, 4)
@@ -277,7 +291,6 @@ export const motion = {
   p.turn('ear_right', 0, 0, 14 * accent(u, .78, .025, .07))
   for (const n of ['left', 'right']) p.move('brow_' + n, 0, .4 * hold(u, .3, .36, .5, .58))
   p.turn('bell', 1.5 * chest, 0, 2 * wave(u, .1))
-  p.turn('tassel', 0, 0, 3 * wave(u, .2))
   plume(p, d => 5 * (wave(u, d) - wave(0, d)) - 4 * hold(u - d, .5, .62, .7, .9), d => 7 * (wave(u, d) - wave(0, d)))
   blink(p, eyes, u, [.2, .62])
   stand(p)
@@ -293,19 +306,19 @@ export const motion = {
   p.turn('mane', 2 * wave(u, .36, 2), 0, 1.6 * wave(u, .3))
   p.turn('lotus', 2 * wave(u, .4, 2), 0, 2 * wave(u, .36))
   p.turn('bell', 5 + 6 * wave(u, .34, 2), 0, 7 * wave(u, .26))
-  p.turn('tassel', 6 * wave(u, .46, 2), 0, 8 * wave(u, .38))
   plume(p, d => -6 + 5 * wave(u, .3 + d, 2), d => 9 * wave(u, .2 + d))
+  for (const {bones: [hip], delay} of paws) p.move(hip, 0, .5 * wave(u + delay, .07))
   pace(p, u, paws, {duty: .64, reach: 5.6, raise: 1.7, roll: 15})
  },
  // It gathers, rises on its hind legs, roars at the top and comes down with its whole weight.
  rear(p, u) {
   const gather = hold(u, 0, .11, .14, .24), up = u < .6 ? stops(u, [[.13, 0], [.31, 1.05], [.38, 1]]) : 1 - drop(u, .6, .69)
   const roar = hold(u, .3, .36, .54, .62), slam = accent(u, .72, .035, .2), beat = roar * wave(u, .36, 9)
-  const tilt = 36 * up - 5 * gather - 4 * slam, a = tilt * Math.PI / 180
+  const tilt = 43 * up - 5 * gather - 4 * slam, a = tilt * Math.PI / 180
   p.turn('heart', tilt)
   p.move('heart', 0, crouch - 1.4 * gather + (6 * Math.sin(a) - .9) * up - 1.5 * slam, 1.4 * gather + 3.2 * up - .6 * slam)
   p.turn('neck', -8 * up - 6 * gather + 6 * roar - 8 * slam)
-  p.turn('head', -15 * up + 9 * gather + 8 * roar + 5 * slam, 5 * beat, 4 * beat)
+  p.turn('head', -20 * up + 9 * gather + 8 * roar + 5 * slam, 5 * beat, 4 * beat)
   p.turn('jaw', -22 * roar - 6 * accent(u, .7, .02, .1))
   p.turn('mane', 5 * roar - 9 * accent(u, .73, .04, .16) + 7 * wobble(u, .69, 5, 9), 0, 4 * roar * wave(u, .4, 9))
   p.grow('mane', 1 + .05 * roar, 1 + .05 * roar, 1)
@@ -314,9 +327,8 @@ export const motion = {
    p.move('brow_' + side(s), 0, .7 * roar - .4 * gather)
    p.turn('ear_' + side(s), 0, 0, s * (14 * roar + 10 * slam))
   }
-  p.turn('bell', 1.5 * gather - 5 * up + 30 * accent(u, .73, .04, .12) + 16 * wobble(u, .74, 6, 8))
-  p.turn('tassel', 8 * up + 20 * accent(u, .76, .05, .1) + 14 * wobble(u, .77, 6, 8))
-  plume(p, d => 7 * hold(u - d, .02, .12, .16, .26) - 12 * hold(u - d, .16, .34, .56, .7) + 9 * accent(u - d, .74, .05, .2), d => 11 * roar * wave(u, .1 + d, 4))
+  p.turn('bell', 1.5 * gather - 5 * up + 22 * accent(u, .73, .04, .12) + 12 * wobble(u, .74, 6, 8))
+  plume(p, d => 7 * hold(u - d, .02, .12, .16, .26) - 12 * hold(u - d, .16, .34, .56, .7) + 9 * accent(u - d, .74, .05, .11), d => 11 * roar * wave(u, .1 + d, 4))
   const paw = s => ({y: Math.max(0, (13 + (s > 0 ? 2.6 : 0) + 1.2 * roar * wave(u, s > 0 ? .1 : .16, 5)) * up), z: (s > 0 ? -2.6 : -.6) * up, toe: -34 * up, x: -s * .5 * up})
   stand(p, {front_left: paw(1), front_right: paw(-1)})
  },
@@ -324,9 +336,9 @@ export const motion = {
  pounce(p, u) {
   const sink = hold(u, 0, .16, .3, .37), wag = hold(u, .14, .18, .28, .32) * wave(u, .15, 7)
   const land = accent(u, .57, .04, .16), air = hold(u, .32, .43, .47, .56)
-  const far = stops(u, [[.02, 0], [.16, 1.6], [.29, 2.2], [.31, 2.2]]) + (u > .31 ? -14.2 * ramp(u, .31, .56) : 0) + 12 * ramp(u, .66, .97)
-  p.move('heart', .9 * wag, crouch - 2.6 * sink + 7.6 * air - 2.2 * land - .3 * hold(u, .62, .7, .9, 1), far)
-  p.turn('heart', stops(u, [[0, 0], [.16, -7], [.3, -8], [.4, 17], [.47, 3], [.56, -12], [.68, 1], [.78, 0]]), 3 * wag, -3 * wag)
+  const far = stops(u, [[.02, 0], [.16, 1.2], [.29, 1.5], [.31, 1.5]]) + (u > .31 ? -13.5 * ramp(u, .31, .56) : 0) + 12 * ramp(u, .66, .97)
+  p.move('heart', 1.1 * wag, crouch - 2.3 * sink + 8.4 * air - 2.05 * land - .3 * hold(u, .62, .7, .9, 1), far)
+  p.turn('heart', stops(u, [[0, 0], [.16, -7], [.3, -8], [.39, 20], [.47, 2], [.56, -14], [.68, 2], [.78, 0]]), 4 * wag, -3 * wag)
   p.turn('neck', stops(u, [[0, 0], [.16, -8], [.3, -9], [.4, 4], [.5, 2], [.58, -8], [.7, 2], [.84, 0]]))
   p.turn('head', stops(u, [[0, 0], [.16, 13], [.3, 14], [.4, -9], [.5, 2], [.58, 11], [.7, -2], [.84, 0]]), -3 * wag)
   p.turn('jaw', -24 * hold(u, .33, .4, .54, .62))
@@ -337,7 +349,6 @@ export const motion = {
    p.turn('ear_' + side(s), 0, 0, s * (12 * sink + 16 * air))
   }
   p.turn('bell', 8 * sink - 4 * air + 26 * accent(u, .59, .03, .12) + 10 * wobble(u, .62, 6, 8))
-  p.turn('tassel', 8 * sink - 8 * air + 18 * accent(u, .61, .04, .12) + 10 * wobble(u, .64, 6, 8))
   plume(p, d => 8 * hold(u - d, .02, .16, .28, .36) - 5 * hold(u - d, .3, .42, .48, .58) + 13 * hold(u - d, .5, .6, .64, .8), d => 9 * hold(u - d, .12, .18, .28, .34) * wave(u, .15 + d, 7))
   // Each paw leaves, flies and lands on its own time, then steps back in diagonal pairs.
   const step = (from, to) => Math.sin(Math.PI * Math.max(0, Math.min(1, (u - from) / (to - from)))) ** 2
@@ -345,7 +356,7 @@ export const motion = {
    const [off, on] = fore ? [.32, .55 + s * .008] : [.41, .65 + s * .008]
    const back = first ? 6.5 * ramp(u, .68, .77) + 5.5 * ramp(u, .87, .96) : 12 * ramp(u, .775, .87)
    const hop = first ? step(.68, .77) + step(.87, .96) : step(.775, .87)
-   return {z: -12 * ramp(u, off, on) + back + (fore ? -4.5 * step(off, on) : 6 * step(off, .57)), y: (fore ? 8.5 : 4.6) * step(off, on) + 1.6 * hop, toe: (fore ? 12 : -38) * step(off, on - .02) - 10 * hop}
+   return {z: -12 * ramp(u, off, on) + back + (fore ? -8 * step(off, on - .03) : 9 * step(off, .58)), y: (fore ? 11.5 * step(off, on) : 8 * step(off, .58) + 2.6 * step(.5, on)) + 1.6 * hop, toe: (fore ? 8 : -56) * step(off, on - .02) - 10 * hop}
   }
   stand(p, {front_left: foot(1, 1, 1), rear_right: foot(0, 1, -1), front_right: foot(1, 0, -1), rear_left: foot(0, 0, 1)})
  },
@@ -364,7 +375,6 @@ export const motion = {
    p.grow('eye_' + side(s), 1, 1 - .45 * k, 1)
   }
   p.turn('bell', 12 * late, 0, -8 * late)
-  p.turn('tassel', 10 * late, 0, -8 * late)
   plume(p, d => 9 * accent(u - d, .35, .25, .55), d => -8 * accent(u - d, .35, .25, .55))
   stand(p, {front_right: {y: 1.4 * k, z: 1.2 * k, toe: -12 * k}})
  },
@@ -387,8 +397,9 @@ export const motion = {
    p.grow('eye_' + side(s), 1, 1 - .3 * jolt - .85 * ramp(u, .72, .84), 1)
   }
   p.turn('bell', 10 * jolt + 16 * front)
-  p.turn('tassel', 12 * jolt + 74 * ramp(u, .18, .36))
-  plume(p, d => 8 * accent(u - d, .06, .05, .16) + 22 * ramp(u - d, .48, .74) + 5 * accent(u - d, .72, .04, .1), d => 5 * ramp(u - d, .5, .8))
+  plume(p, d => 8 * accent(u - d, .06, .05, .16) , d => 5 * ramp(u - d, .5, .8))
+  // The plume wilts from the root and drapes behind the haunches.
+  for (const [i, bend] of [50, 50, 24, -4].entries()) p.turn('tail_' + i, bend * (ramp(u, .5 + i * .03, .76 + i * .03) + .07 * wobble(u, .76 + i * .03, 6, 14)))
   for (const s of sides) {
    p.move('leg_front_' + side(s), s * 1.2 * front)
    p.move('leg_rear_' + side(s), s * 1.4 * rear)

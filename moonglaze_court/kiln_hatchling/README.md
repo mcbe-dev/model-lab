@@ -6,13 +6,13 @@ A young maw, still warm from the kiln. It practices its roar on the snails and h
 
 [Standalone add-on](kiln_hatchling.mcaddon) · [Blockbench project](kiln_hatchling.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:kiln_hatchling ~ ~ ~`. This juvenile rig has 33 bones and 123 cubes. The entity has 20 health. It plays `roar` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kiln_hatchling ~ ~ ~`. This juvenile rig has 34 bones and 124 cubes. The entity has 20 health. It plays `roar` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11 s
+### All animations · 11.1 s
 
 ![kiln_hatchling full animation reel](previews/kiln_hatchling-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kiln_hatchling-idle.gif) · 2.8 s · loop | [Walk](previews/kiln_hatchling-walk.gif) · 0.65 s · loop |
+| [Idle](previews/kiln_hatchling-idle.gif) · 2.8 s · loop | [Walk](previews/kiln_hatchling-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![kiln_hatchling idle](previews/kiln_hatchling-idle.gif) | ![kiln_hatchling walk](previews/kiln_hatchling-walk.gif) |
 
-| [Roar](previews/kiln_hatchling-roar.gif) · 2.1 s · hold | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · hold |
+| [Roar](previews/kiln_hatchling-roar.gif) · 2.4 s · hold | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![kiln_hatchling roar](previews/kiln_hatchling-roar.gif) | ![kiln_hatchling hit](previews/kiln_hatchling-hit.gif) |
 

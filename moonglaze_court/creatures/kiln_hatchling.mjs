@@ -14,16 +14,16 @@ export function model(creature) {
   story: 'A young maw, still warm from the kiln. It practices its roar on the snails and has never frightened one.',
   role: 'Juvenile', health: 20, collision: {width: 1, height: .9}, yaw: .82, pitch: .28
  })
- // A round belly between a narrow chest and a narrow rump. The cobalt of the back washes out
- // into painted scales on the flanks.
+ // A round belly between a narrow chest and a narrow rump. One scaled hide covers it all:
+ // cobalt over the spine, pale from the flanks down.
  bone('heart', 0, 8.5, 3.5, null)
- box('hatchling_skin', 0, 9.2, 3.5, 12, 7, 14)
- box('hatchling_skin:3:1', 0, 8.2, 3.5, 14, 5, 8)
+ box('hatchling_hide', 0, 9.2, 3.5, 12, 7, 14)
+ box('hatchling_hide:1.5:2:3', 0, 8.2, 3.5, 14, 5, 8)
  box('scale:cobalt', 0, 12.9, 3.5, 9, 2, 13)
  box('plates', 0, 5.2, 3.5, 9, 2, 12)
- box('hatchling_skin', 0, 9.4, 11, 9, 5, 3)
+ box('hatchling_hide:2.7:1:2', 0, 9.4, 11, 9, 5, 3)
  box('plates', 0, 8.6, -4.4, 9, 7, 3)
- box('hatchling_skin', 0, 11.2, -6.6, 8, 5, 6)
+ box('hatchling_hide:4:3', 0, 11.2, -6.6, 8, 5, 6)
  box('hatchling_ring', 0, 10, -6.4, 11, 6, 3, {pitch: 8})
  box('hatchling_ring', 0, 10, -6.4, 8, 9, 3, {pitch: 8})
 
@@ -53,6 +53,8 @@ export function model(creature) {
  }
  bone('spark', 0, 23, 3.5, 'bud')
  box('pearl', 0, 25, 3.5, 2, 4, 2, {yaw: 45})
+ bone('flame', 0, 24, 3.5, 'spark') // The tip that shoots out when the kiln flares.
+ box('pearl', 0, 25, 3.5, 1, 3, 1, {yaw: 20})
 
  // Head: one round skull under a glazed crown, one short wide snout, and big eyes that sit in
  // the front of their domes.
@@ -94,12 +96,12 @@ export function model(creature) {
  for (const s of sides) for (const [name, z, knee, fat] of [['front', -2.4, 1.5, 5], ['rear', 9.4, -1.7, 6]]) {
   const at = '_' + name + '_' + side(s)
   bone('leg' + at, s * 6, 9, z)
-  box('curl:marble:cobalt', s * 6.8, 7.8, z + knee * .4, 4, fat, fat, {pitch: -knee * 6})
+  box(`hatchling_hide:${fat / 2 - 1.5}:2:round`, s * 6.8, 5.35 + fat / 2, z + knee * .4, 4, fat, fat, {pitch: -knee * 6})
   bone('shin' + at, s * 7.4, 5.2, z + knee, 'leg' + at)
   box('coat', s * 7.5, 4.3, z + knee * .6, 4, 3, 3)
-  box('brass', s * 7.5, 3.3, z + knee * .5, 5, 1, 3)
   bone('foot' + at, s * 7.8, 2.2, z, 'shin' + at)
   box('coat', s * 7.8, 1, z - .4, 5, 2, 5)
+  box('brass', s * 7.6, 2.5, z + .2, 5, 1, 4)
   for (let i = -1; i < 2; i++) box('hatchling_toe', s * 7.8 + i * 1.9, .9, z - 3.4, 2, 2, 2, {yaw: -i * 14})
  }
 
@@ -109,7 +111,7 @@ export function model(creature) {
   const a = pitch * PI / 180, at = (k, up) => [y - sin(a) * k + cos(a) * up, z + cos(a) * k + sin(a) * up]
   bone(tail[i], 0, y, z, i ? tail[i - 1] : 'heart')
   const [cy, cz] = at(d / 2, 0)
-  box(i < 3 ? 'hatchling_skin' : 'scale:cobalt', 0, cy, cz, w, h, d + 1, {pitch})
+  box(i < 3 ? `hatchling_hide:${3 - i * .5}:${i}:${i * 2}` : 'hatchling_hide:9', 0, cy, cz, w, h, d + 1, {pitch})
   if (i < 3) for (const s of sides) {
    const [sy, sz] = at(d / 2 + .6, h / 2 + .5)
    box('ivory', s * (w / 2 - 1.5), sy, sz, 1, 2, 3 - (i > 1), {pitch: pitch - 16, roll: -s * 14})
@@ -122,8 +124,8 @@ export function model(creature) {
 const eyes = sides.map(s => 'eye_' + side(s))
 const leg = (name, s) => ['leg_', 'shin_', 'foot_'].map(part => part + name + '_' + side(s))
 const legs = sides.flatMap(s => [
- {bones: leg('front', s), delay: s > 0 ? 0 : .5, knee: -1, front: true, s},
- {bones: leg('rear', s), delay: s > 0 ? .5 : 0, knee: 1, front: false, s}
+ {bones: leg('front', s), delay: s > 0 ? 0 : .5, knee: -1, z: -.6, front: true, s},
+ {bones: leg('rear', s), delay: s > 0 ? .5 : 0, knee: 1, z: .7, front: false, s}
 ])
 // Plant every foot. `each` may shift single feet.
 const stand = (p, each = () => ({})) => legs.forEach(l => plant(p, l.bones, {knee: l.knee, ...each(l)}))
@@ -137,8 +139,8 @@ const curl = (p, amount) => {
 export const motion = {
  fine: true,
  clips: [
-  {key: 'idle', length: 2.8, loop: true}, {key: 'walk', length: .65, loop: true, stride: strideLength(3.4, .55)},
-  {key: 'roar', length: 2.1, gesture: true}, hit(), death(2.2)
+  {key: 'idle', length: 2.8, loop: true}, {key: 'walk', length: .6, loop: true, stride: strideLength(3.1, .55)},
+  {key: 'roar', length: 2.4, gesture: true}, hit(), death(2.2)
  ],
  // It looks up at you, sniffs twice, blinks, then flicks its tail and settles.
  idle(p, u) {
@@ -161,42 +163,47 @@ export const motion = {
  // An eager waddle: the diagonal pairs step together while the hips swing against the tail.
  walk(p, u) {
   const beat = cos(4 * PI * (u - .04)), way = cos(2 * PI * u), late = (d, i = 0) => cos(2 * PI * (u - d - i * .1))
-  p.move('heart', .5 * late(.12), -.75 - .35 * beat)
-  p.turn('heart', 1.2 * cos(4 * PI * (u - .16)), 6 * way, 3 * late(.12))
-  p.turn('head', 2 + 1.6 * cos(4 * PI * (u - .24)), -5 * late(.04), -2 * late(.14))
+  p.move('heart', .8 * late(.12), -.75 - .35 * beat)
+  p.turn('heart', 1.2 * cos(4 * PI * (u - .16)), 6 * way, 4.4 * late(.12))
+  p.turn('head', 2 + 1.6 * cos(4 * PI * (u - .24)), -5 * late(.04), -2.6 * late(.14))
   p.turn('jaw', -4 - 2 * cos(4 * PI * (u - .3)))
   p.turn('kiln', 0, 0, -1.6 * late(.24))
   p.turn('bud', 2 * cos(4 * PI * (u - .3)), 0, -4 * late(.32))
   swish(p, i => 2 * cos(4 * PI * (u - .1 - i * .08)), i => -(7 + 2 * i) * late(.06, i))
   hang(p, 'bell', 9 * cos(4 * PI * (u - .3)), 12 * late(.3))
-  pace(p, u, legs, {duty: .55, reach: 3.4, raise: 1.5, roll: 15})
+  pace(p, u, legs, {duty: .55, reach: 3.1, raise: 1.4, roll: 12})
  },
- // It copies its parent: a deep breath, up on its toes, jaws wide. The effort tips it over
- // to one side, a foot shoots out to catch it, and it looks very proud of itself.
+ // It copies its parent: a deep breath, up on its toes, jaws wide. The kiln answers with a
+ // flare of its own. The hatchling jumps back from the light, peeks at it over its shoulder
+ // and decides that it did rather well.
  roar(p, u) {
-  const air = hold(u, .03, .19, .25, .31), cry = hold(u, .26, .32, .56, .64), tip = hold(u, .58, .67, .72, .82)
-  const proud = hold(u, .76, .85, .92, 1), jolt = wobble(u, .68, 5, 14), swell = hold(u, .3, .4, .52, .6)
-  p.move('heart', 1.5 * tip, -.35 - .9 * air + 1.35 * cry - .4 * tip, 1.6 * air - .9 * cry)
-  p.turn('heart', -4 * air + 9 * cry + 1.5 * proud, 0, -8 * tip - 3 * jolt)
-  p.turn('head', -9 * air + 13 * cry + 2 * swell - 4 * tip + 9 * proud, 6 * tip, 5 * tip + 3 * jolt)
-  p.move('head', 0, 0, .8 * air)
-  p.turn('jaw', 1 * air - 33 * cry - 3 * swell - 8 * tip)
+  const air = hold(u, .02, .16, .2, .26), cry = hold(u, .21, .27, .45, .52), swell = hold(u, .25, .33, .42, .48)
+  const flare = accent(u, .475, .05, .26), scare = hold(u, .49, .545, .64, .78), peek = hold(u, .64, .72, .82, .92)
+  const jolt = wobble(u, .54, 4, 12), hop = accent(u, .525, .035, .035)
+  p.move('heart', 0, -.35 - .9 * air + 1.35 * cry - .7 * scare + .8 * hop, 1.6 * air - .9 * cry + 2.4 * scare)
+  p.turn('heart', -4 * air + 9 * cry + 3 * scare, 5 * scare * (1 - peek) - 3 * peek, -2 * jolt - 2 * peek)
+  p.turn('head', -9 * air + 13 * cry + 2 * swell - 8 * scare * (1 - peek) + 9 * peek, 20 * peek, 2 * jolt + 7 * peek)
+  p.move('head', 0, 0, .8 * air + .8 * scare)
+  p.turn('jaw', air - 33 * cry - 3 * swell - 10 * scare)
   for (const s of sides) {
-   p.turn('brow_' + side(s), 0, 0, s * (9 * cry - 7 * tip))
-   p.move('brow_' + side(s), 0, .5 * air - .5 * cry)
+   p.turn('brow_' + side(s), 0, 0, s * (9 * cry - 8 * scare))
+   p.move('brow_' + side(s), 0, .5 * air - .5 * cry + .9 * scare)
   }
-  for (const name of eyes) p.grow(name, 1, 1 - .45 * cry - .85 * hold(u, .82, .86, .93, .97), 1)
-  p.turn('kiln', -1.5 * air + 3 * accent(u, .36, .05, .2), 0, 4 * tip + 3 * wobble(u, .7, 4, 10))
-  p.turn('bud', 0, 0, 7 * tip + 6 * wobble(u, .7, 4, 8))
-  curl(p, 8 * air - 26 * cry)
-  p.move('spark', 0, -.8 * air + 2.2 * accent(u, .34, .04, .34))
-  p.grow('kiln', 1 + .03 * air + .05 * accent(u, .34, .04, .2), 1 - .03 * air + .06 * accent(u, .34, .04, .2))
-  swish(p, i => -3 * air + (i < 2 ? 6 : 9) * cry - 2 * proud, i => 5 * wave(u, i * .1) * (1 - cry) * hold(u, 0, .1, .9, 1) + 9 * tip * (i ? 1 : .5))
-  hang(p, 'bell', 14 * accent(u, .33, .05, .2) - 8 * accent(u, .46, .08, .14), 16 * wobble(u, .64, 4, 7))
-  const step = hold(u, .62, .69, .84, .92), high = accent(u, .65, .045, .05) + accent(u, .885, .055, .05)
-  stand(p, ({front, s}) => ({
-   toe: -20 * cry * (front ? 1 : .6), ...(front && s > 0 ? {x: 3 * step, z: -.6 * step, y: 1.1 * high} : {})
-  }))
+  const lids = .45 * cry * (1 - scare) + .85 * hold(u, .84, .87, .9, .94)
+  for (const name of eyes) p.grow(name, 1 + .1 * scare, (1 + .1 * scare) * (1 - lids), 1)
+  p.turn('kiln', -1.5 * air + 3 * accent(u, .28, .05, .2) - 3 * jolt, 0, 0)
+  p.turn('bud', -4 * jolt, 0, 5 * wobble(u, .5, 3, 8))
+  curl(p, 8 * air - 12 * cry - 34 * flare)
+  p.move('spark', 0, -.8 * air + 2.2 * flare)
+  p.grow('spark', 1 + .5 * flare, 1 + .5 * flare, 1 + .5 * flare)
+  p.move('flame', 0, 2 * accent(u, .5, .06, .16))
+  p.grow('kiln', 1 + .03 * air + .07 * flare, 1 - .03 * air + .07 * flare, 1 + .03 * air + .07 * flare)
+  swish(p, i => -3 * air + (i < 2 ? 6 : 9) * cry - 9 * scare * (1 - .5 * peek), i => (5 + 3 * i) * peek)
+  hang(p, 'bell', 14 * accent(u, .28, .05, .2) - 16 * accent(u, .57, .05, .16), 12 * wobble(u, .56, 4, 7))
+  stand(p, ({front, s}) => {
+   const lead = s > 0 ? .02 : -.02, away = front ? hold(u, .49, .55, .79 + lead, .87 + lead) : 0
+   return {toe: -20 * cry * (front ? 1 : .6), z: 1.8 * away, y: front ? 1.2 * hop + 1.1 * accent(u, .83 + lead, .04, .04) : 0}
+  })
  },
  // Knocked back and to one side, with a squint, then it shakes itself straight.
  hit(p, u) {
@@ -216,12 +223,12 @@ export const motion = {
  death(p, u) {
   const sway = stops(u, [[0, 0], [.1, 1], [.22, -1], [.32, 0]]), sit = drop(u, .24, .4), down = drop(u, .5, .68)
   const rest = ramp(u, .62, .8), sigh = hold(u, .76, .84, .86, .96)
-  p.move('heart', -1.2 * sway, -.35 - .4 * abs(sway) - 3.05 * down - 1.6 * sit * (1 - down), 1.2 * sit * (1 - down))
-  p.turn('heart', 11 * sit * (1 - down) - 1.2 * accent(u, .69, .02, .1), 3 * sway, 7 * sway - 1.5 * down)
-  p.turn('head', stops(u, [[0, 0], [.12, 5], [.3, -4], [.44, -8], [.52, 4], [.7, -13], [.76, -11], [.82, -13]]), stops(u, [[0, 0], [.2, -9], [.4, 7], [.7, 4]]), -5 * sway + 3 * down)
+  p.move('heart', -1.2 * sway, -.35 - .4 * abs(sway) - 3.05 * down - 1.2 * sit * (1 - down) + .3 * sigh, 1.6 * sit * (1 - down))
+  p.turn('heart', 15 * sit * (1 - down) - 1.2 * accent(u, .69, .02, .1), 3 * sway, 7 * sway - 1.5 * down)
+  p.turn('head', stops(u, [[0, 0], [.12, 5], [.3, -4], [.44, -8], [.52, 4], [.7, -13], [.76, -11], [.83, -12.4], [.92, -13]]), stops(u, [[0, 0], [.2, -9], [.4, 7], [.7, 4]]), -5 * sway + 3 * down)
   p.turn('jaw', -9 * hold(u, .02, .1, .5, .7))
-  p.turn('kiln', 0, 0, -4 * stops(u, [[.04, 0], [.15, 1], [.28, -1], [.4, 0]]) + 3 * wobble(u, .68, 5, 12))
-  p.turn('bud', 7 * ramp(u, .7, .95), 0, -8 * stops(u, [[.06, 0], [.17, 1], [.31, -1], [.45, 0]]) + 6 * wobble(u, .68, 4, 9))
+  p.turn('kiln', 5 * wobble(u, .4, 6, 14) * (1 - down), 0, -4 * stops(u, [[.04, 0], [.15, 1], [.28, -1], [.4, 0]]) + 3 * wobble(u, .68, 5, 12))
+  p.turn('bud', 7 * ramp(u, .7, .95) + 7 * wobble(u, .41, 5, 11) * (1 - down), 0, -8 * stops(u, [[.06, 0], [.17, 1], [.31, -1], [.45, 0]]) + 6 * wobble(u, .68, 4, 9))
   curl(p, 26 * ramp(u, .6, .95))
   const lids = stops(u, [[.08, 0], [.14, .7], [.2, .2], [.5, .45], [.6, .4], [.82, .9]])
   for (const name of eyes) p.grow(name, 1, 1 - lids, 1)
@@ -233,7 +240,7 @@ export const motion = {
 }
 
 // The key of `drawing`: 0-7 marble, a-f cobalt, p-x petal, G-L glow, A-F gold, k m n maw.
-export const paints = ({ramps, styles, hash, flow, gilt, glaze, drawing}) => {
+export const paints = ({ramps, styles, hash, flow, shade, gilt, glaze, drawing}) => {
  const arch = {
   low: drawing({base: 'brass', faces: {front: `
 CbIKIbC
@@ -245,21 +252,22 @@ CEEDC
 EbJbC`}})
  }
  return {
-  // Cobalt scales on the back that fade row by row into bare porcelain, and a plated belly.
-  // `down` and `shift` line the pattern up with a neighbour that starts higher or further ahead.
-  hatchling_skin(f, down = 0, shift = 0) {
-   const {y, side} = f, [along] = flow(f)
-   if (side === 4) return Number(down) ? styles.coat(f) : styles.scale(f, 'cobalt')
+  // The hide of its parent at a smaller size: scales that point to the tail, dipped in cobalt
+  // down to `dip` texels below the top edge, bare porcelain under that. `down` and `ahead`
+  // line the scales up with a neighbour that starts lower or further back. `ahead` as `round` lets the
+  // cobalt hang deeper at the corners, so a haunch still blends into the back when it swings.
+  hatchling_hide(f, dip = 3.6, down = 0, ahead = 0) {
+   const {x, W, H, side} = f, [along, across] = flow(f), cut = ahead === 'round'
    if (side === 5) return styles.plates(f)
-   const v = y + Number(down)
-   let row = Math.floor(v / 3)
-   const r = v % 3, c = (along + Number(shift) + row % 2 * 2) % 4, n = hash(Math.floor((along + Number(shift) + row % 2 * 2) / 4), row, side)
+   const run = along + (cut ? 0 : Number(ahead)), over = side % 2 ? across : across + Number(down)
+   const row = Math.floor(run / 3), r = run % 3, at = over + row % 2 * 2, c = at % 4, cell = Math.floor(at / 4)
+   const drape = !cut ? 0 : side % 2 ? 2 : max(0, abs(x - (W - 1) / 2) - .5)
+   const level = side === 4 ? -9 : (side % 2 ? along : across) - drape
+   const blue = level + (r === 2 && c % 3 ? .8 : 0) < Number(dip), n = hash(row, cell, side + 3)
    const rim = r === 2 ? c === 1 || c === 2 : r === 1 && (c === 0 || c === 3)
-   if (r === 2 && !rim) row++
-   if (row > 2) return styles.coat({...f, side: side % 2 ? 1 : side})
-   if (rim) return [ramps.cobalt[1], ramps.cobalt[4], ramps.marble[3]][row]
-   if (row === 0) return ramps.cobalt[v === 0 ? 4 : n > .7 ? 4 : 3]
-   return ramps.marble[(r === 0 ? 5 : 6) + (n > .7 ? 1 : 0)]
+   if (blue) return shade('cobalt', rim ? 0 : (r ? 2 : 1) + (n > .85 ? 1 : n < .15 ? -1 : 0))
+   const low = side !== 4 && H > 4 && level > H - 2 ? 1 : 0
+   return shade('marble', (rim ? 0 : n > .75 ? 3 : 2) - low - (side === 3 ? 1 : 0))
   },
   // Glaze that ran over the edge of the cap while it was fired.
   hatchling_pour(f) {

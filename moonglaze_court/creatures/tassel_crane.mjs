@@ -1,7 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
 import {wave, breath, ramp, stops, accent, wobble, drop, hold, stride, strideLength, hit, death} from '../curves.mjs'
-import {plant, pace, hang, blink} from '../limbs.mjs'
+import {plant, hang, blink} from '../limbs.mjs'
 
 export const id = 'tassel_crane'
 
@@ -19,6 +19,13 @@ export function model(creature) {
   const [Y, Z] = at(y, z)
   box(paint, x, Y, Z, w, h, d, {pitch: lean + pitch, ...rest})
  }
+ // A slab rolled about the body's own long axis: the round facets of breast and wing.
+ const facet = (paint, x, y, z, w, h, d, {pitch = 0, roll}) => {
+  const [Y, Z] = at(y, z), a = rad(lean + pitch), b = rad(roll), deg = v => v * 180 / PI
+  box(paint, x, Y, Z, w, h, d, {
+   pitch: deg(Math.atan2(sin(a) * cos(b), cos(a))), yaw: -deg(Math.asin(sin(a) * sin(b))), roll: deg(Math.atan2(cos(a) * sin(b), cos(b)))
+  })
+ }
  // A long feather in jointed pieces, each [length, width, height, pitch, paint], from a root backwards.
  const feather = ([x, y, z], yaw, pieces) => {
   for (const [length, w, h, pitch, paint] of pieces) {
@@ -32,13 +39,21 @@ export function model(creature) {
 
  // Body: a teardrop from the deep chest to the narrow rump.
  bone('heart', 0, 28, 3, null)
- slab('covert:marble', 0, 0, 0, 10, 12, 11)
- slab('covert:marble', 0, .6, -7, 9, 10, 7, {pitch: 6})
- slab('covert:marble', 0, 2, -10.6, 7, 8, 4, {pitch: 14})
- slab('coat', 0, 6.2, -1, 7, 2, 13)
- slab('coat', 0, -6.2, -1.5, 7, 2, 11)
+ slab('covert:marble', 0, 0, 0, 10, 8, 11)
+ slab('coat', 0, 5.6, -1, 7, 3, 13)
+ slab('coat', 0, -5.2, -.6, 5, 3, 10)
  slab('covert:marble', 0, 1, 7.5, 9, 9, 7, {pitch: 6})
  slab('coat', 0, 1.8, 12.4, 7, 6, 5, {pitch: 10})
+ // The breast is a barrel: a prow, two cheeks turned aside, and facets that roll under to the keel.
+ slab('covert:marble', 0, 1.2, -8, 6, 8, 7, {pitch: 5})
+ slab('covert:marble', 0, 3.6, -9.6, 6, 5, 6, {pitch: 14})
+ slab('covert:marble', 0, -2.4, -5.4, 6, 5, 8, {pitch: 32})
+ for (const s of sides) {
+  slab('covert:marble', s * 2.9, 1.4, -6.5, 4, 7, 6, {pitch: 5, yaw: s * -38})
+  slab('covert:marble', s * 2.7, -1.6, -4.6, 4, 5, 7, {pitch: 26, yaw: s * -26})
+  facet('covert:marble', s * 2.5, -2.6, .2, 3, 5, 11, {roll: s * 43})
+  facet('coat', s * 4.6, 3.8, -.6, 3, 3, 9, {pitch: 3, roll: s * 38})
+ }
  // The short white tail under the plumes.
  slab('quill:marble:marble:0', 0, 1.4, 17.5, 6, 2, 8, {pitch: 14})
  for (const s of sides) slab('quill:marble:cobalt:20', s * 2.6, .4, 17, 3, 1, 9, {pitch: 20, yaw: s * 10})
@@ -62,17 +77,17 @@ export function model(creature) {
  for (const s of sides) {
   const name = side(s), [wy, wz] = at(5, -4), [hy, hz] = at(-4.8, -3)
   bone('wing_' + name, s * 6, wy, wz)
-  slab('covert:marble', s * 6.6, 2.6, -6, 2, 6, 7, {pitch: 4})
-  slab('covert:marble:cobalt', s * 6.5, .4, .8, 2, 9, 9, {pitch: 4})
-  slab('quill:marble:cobalt:35', s * 6.4, 1.6, 8.6, 2, 7, 9, {pitch: 6})
-  slab('quill:marble:cobalt:55', s * 6.1, 2.4, 14.4, 1, 5, 7, {pitch: 10})
-  slab('crane_clasp', s * 7.8, 3.4, -5.6, 1, 4, 4, {pitch: 4})
-  bone('hand_' + name, s * 8.1, hy, hz, 'wing_' + name)
-  slab('covert:marble:cobalt', s * 8, -1.1, -3.4, 1, 8, 6, {pitch: 4})
+  slab('covert:marble:petal', s * 6.3, .4, -4.4, 2, 8, 5, {pitch: 4, yaw: s * 27})
+  slab('covert:marble:cobalt', s * 6.4, .4, .9, 2, 9, 9, {pitch: 4})
+  slab('quill:marble:cobalt:35', s * 6.3, 1.6, 8.6, 2, 7, 9, {pitch: 6})
+  slab('quill:marble:cobalt:55', s * 6, 2.4, 14.4, 1, 5, 7, {pitch: 10})
+  bone('hand_' + name, s * 7.9, hy, hz, 'wing_' + name)
+  slab('covert:marble:cobalt', s * 7.8, -1, -.4, 1, 8, 5, {pitch: 4})
   for (const i of primaries) {
-   const y = -3.7 + i * 2.2, [fy, fz] = at(y, -3)
-   bone('primary_' + name + '_' + i, s * 8.2, fy, fz, 'hand_' + name)
-   slab('quill:marble:cobalt:' + (i < 2 ? 45 : 60), s * (8.2 + (i % 2) * .3), y, 6.4 + i * .7, 1, 3, i < 2 ? 18 : 19, {pitch: 3 + i})
+   // The flight feathers lie in a curve over the flank, so the closed wing reads round.
+   const y = -3.7 + i * 2.2, [fy, fz] = at(y, -2)
+   bone('primary_' + name + '_' + i, s * 8, fy, fz, 'hand_' + name)
+   facet('quill:marble:cobalt:' + (i < 2 ? 45 : 60), s * [7.8, 8.3, 8.4, 8][i], y, 6.8 + i * .7, 1, 3, i < 2 ? 18 : 19, {pitch: 3 + i, roll: s * [-9, -2, 5, 13][i]})
   }
  }
 
@@ -99,12 +114,13 @@ export function model(creature) {
  box('crane_head', 0, hy + 1.6, hz - 1.4, 5, 5, 6)
  box('coat', 0, hy + 1.8, hz + 2, 4, 4, 2)
  box('crane_lore', 0, hy + 1.2, hz - 5, 4, 4, 2)
- box('crane_bill', 0, hy + 1.5, hz - 8.4, 2, 2, 6, {pitch: -4})
- box('crane_bill:1', 0, hy + .9, hz - 13.6, 2, 1, 6, {pitch: -6})
- box('crane_bill:2', 0, hy + .3, hz - 18, 1, 1, 5, {pitch: -8})
- bone('jaw', 0, hy + .3, hz - 5, 'head')
- box('crane_bill:3', 0, hy + .1, hz - 8.4, 2, 1, 7, {pitch: -4})
- box('crane_bill:3', 0, hy - .4, hz - 14, 1, 1, 6, {pitch: -6})
+ // The bill is one straight dagger: ridge and jaw step in towards a point on the same line.
+ box('crane_bill', 0, hy + 1.8, hz - 9, 2, 2, 7, {pitch: -3})
+ box('crane_bill:1', 0, hy + 1.65, hz - 14.2, 2, 1, 6, {pitch: -4})
+ box('crane_bill:2', 0, hy + 1.2, hz - 18.4, 1, 1, 5, {pitch: -1})
+ bone('jaw', 0, hy + .8, hz - 5.6, 'head')
+ box('crane_bill:3', 0, hy + .4, hz - 8.8, 2, 1, 7, {pitch: 3})
+ box('crane_bill:3', 0, hy + .8, hz - 14, 1, 1, 6, {pitch: 2})
  for (const s of sides) {
   bone('eye_' + side(s), s * 2.4, hy + 2.6, hz - 2.4, 'head')
   box('crane_eye', s * 2.4, hy + 2.6, hz - 2.4, 1, 2, 3)
@@ -220,7 +236,7 @@ export const paints = ({ramps, styles, drawing, hash, clamp, flow, stone, glaze,
   crane_bill(f, part = 0) {
    const {x, y, W, H, side} = f, [along, across] = flow(f), length = side === 0 || side === 2 ? W : H
    const far = side === 1 ? 0 : side === 3 ? 1 : along / length, n = hash(along >> 1, across, side)
-   if (Number(part) === 2 && far < .6) return ramps.cobalt[side === 4 ? 4 : n > .5 ? 3 : 2]
+   if (Number(part) === 2 && far < .5) return ramps.petal[clamp(4.6 + far * 4 + (side === 4 ? .8 : 0), 7)]
    if (Number(part) === 0 && far > .7) return ramps.gold[clamp(3.4 + (side === 4 ? 1 : 0) + (n > .6 ? 1 : 0), 5)]
    if (Number(part) === 3) return ramps.marble[clamp((side === 5 ? 3 : 4) + (n > .6 ? 1 : 0), 7)]
    if (side < 4 && y === H - 1 && H > 1) return ramps.marble[n > .5 ? 3 : 4]
@@ -257,15 +273,7 @@ export const paints = ({ramps, styles, drawing, hash, clamp, flow, stone, glaze,
    const {x, y, H, side} = f
    if (side > 3) return glaze(f)
    return y === 0 ? stone(f, 1) : y === 1 && x % 2 === 0 ? ramps.marble[5] : ramps.cobalt[clamp(3 - y + (hash(x, y, side) > .5 ? 1 : 0) + 1, 4)]
-  },
-  // A round clasp on the shoulder with a crescent moon in enamel.
-  crane_clasp: drawing({base: 'brass', faces: {
-   sides: `
-    DEFD
-    E7cE
-    D77D
-    CDDB`
-  }})
+  }
  }
 }
 
@@ -282,7 +290,7 @@ function hinge(turn) {
 }
 // Open one wing: 0 folded, 1 flat and fully fanned. The arm lifts first, then the hand unrolls.
 function spread(p, name, s, open, raise = 0, sweep = 0) {
- const arm = ramp(open, 0, .85), hand = ramp(open, .1, 1), fan = ramp(open, .3, 1)
+ const arm = ramp(open, 0, .85), hand = Math.max(0, open - .06) / .94, fan = ramp(open, .3, 1)
  p.turn('wing_' + name, 0, s * sweep, s * (84 * arm + raise * arm))
  p.turn('hand_' + name, ...hinge(-s * 178 * hand))
  for (const i of primaries) p.turn(`primary_${name}_${i}`, -(8 + i * 18) * fan)
@@ -311,12 +319,24 @@ function glide(p, z, y = 0, nod = 0) {
  p.turn('head', nod - t1 - t2)
 }
 
-const reach = 8, duty = .6
+// A wading step: the foot peels off, folds up high under the belly with the toes hanging shut,
+// then reaches out level and settles.
+function wade(p, u) {
+ for (const {bones, side: name, s, delay} of legs) {
+  const {fore, up, swing} = stride(u, delay, duty), t = (u + delay) % 1, shut = stops(swing, [[0, 0], [.3, 1], [.66, 1], [.96, 0]])
+  const toe = up || swing ? stops(swing, [[0, -26], [.32, -52], [.46, -48], [.97, 4], [1, 4]]) : stops(t / duty, [[0, 4], [.12, 0], [.62, 0], [1, -26]])
+  plant(p, bones, {knee: -1, z: -reach * fore, y: 8.4 * stops(swing, [[0, 0], [.42, 1], [1, 0]]), toe})
+  p.turn('toe_out_' + name, 0, s * 24 * shut)
+  p.turn('toe_in_' + name, 0, -s * 20 * shut)
+ }
+}
+
+const reach = 8.3, duty = .6
 export const motion = {
  fine: true,
  clips: [
-  {key: 'idle', length: 4.2, loop: true}, {key: 'walk', length: 1.3, loop: true, stride: strideLength(reach, duty)},
-  {key: 'bow', length: 3.2, gesture: true}, hit(), death(2.6)
+  {key: 'idle', length: 4.2, loop: true}, {key: 'walk', length: 1.4, loop: true, stride: strideLength(reach, duty)},
+  {key: 'bow', length: 3.4, gesture: true}, hit(), death(2.6)
  ],
  idle(p, u) {
   // Breathe, glance aside, then fold one leg up for a while and set it down again.
@@ -335,15 +355,15 @@ export const motion = {
    hang(p, 'tassel_' + name, 3 * wave(u, .1, 2) + 9 * wobble(late, .1, 6, 9), s * 1.5 + 12 * wobble(late, .04, 7, 8) - 9 * wobble(late, .3, 7, 8))
   })
   blink(p, ['eye_right', 'eye_left'], u, [.09, .5, .8], .022)
-  stand(p, {right: {y: 7.5 * tuck, z: 2.5 * tuck, x: 1.2 * tuck, toe: -38 * tuck}})
+  stand(p, {right: {y: 11 * tuck, z: 1.5 * tuck, x: 1.2 * tuck, toe: -52 * tuck}})
   p.turn('toe_out_right', 0, -20 * tuck)
   p.turn('toe_in_right', 0, 17 * tuck)
  },
  walk(p, u) {
   // High slow steps under a level body. The head waits over the ground, then thrusts ahead.
-  p.move('heart', 1.3 * wave(u, .05), -1.3 + .45 * Math.cos(4 * PI * (u - .3)), 0)
+  p.move('heart', 1.3 * wave(u, .05), -1.6 + .4 * Math.cos(4 * PI * (u - .3)), 0)
   p.turn('heart', -1 + .8 * wave(u, .1, 2), 0, 1.6 * wave(u, .05))
-  glide(p, -.6 - 3 * stride(2 * u, .25, .5).fore, -1.4 - .45 * Math.cos(4 * PI * (u - .3)), 1)
+  glide(p, -.6 - 3.6 * stride(2 * u, .25, .56).fore, -1.2 - .4 * Math.cos(4 * PI * (u - .3)), 1)
   p.turn('neck', 0, 0, -1.6 * wave(u, .05))
   p.turn('bustle', 2 * wave(u, .18, 2), 0, -1.6 * wave(u, .15))
   p.turn('fall', 4 * wave(u, .3, 2), 0, -2.5 * wave(u, .25))
@@ -351,22 +371,17 @@ export const motion = {
    p.turn('wing_' + name, 0, 0, s * (2 + 1.4 * wave(u, .2, 2)))
    hang(p, 'tassel_' + name, 13 * wave(u, .32 + (s > 0 ? .03 : 0), 2), 5 * wave(u, .2))
   })
-  pace(p, u, legs, {duty, reach, raise: 6, roll: 24})
-  for (const {side: name, s, delay} of legs) {
-   const shut = stride(u, delay, duty).up
-   p.turn('toe_out_' + name, 0, s * 24 * shut)
-   p.turn('toe_in_' + name, 0, -s * 20 * shut)
-  }
+  wade(p, u)
  },
  bow(p, u) {
   // The crane dance: crouch, open, sweep the bill to the floor, rise and call to the moon, fold.
-  const open = stops(u, [[.05, 0], [.24, .92], [.42, .8], [.56, 1], [.72, .95], [.9, 0]])
+  const open = stops(u, [[.05, 0], [.24, .92], [.42, .8], [.56, 1], [.7, .95], [.94, 0]])
   const crouch = stops(u, [[0, 0], [.08, 1.6], [.16, .8], [.32, 5], [.42, 5], [.55, -.2], [.72, -.2], [.84, 1.2], [1, 0]])
   const pitch = stops(u, [[.02, 0], [.09, 4], [.32, -22], [.42, -22], [.55, 13], [.72, 13], [.9, 0]])
   p.move('heart', 0, -.5 - crouch, stops(u, [[.08, 0], [.32, 2.5], [.42, 2.5], [.55, 0]]))
   p.turn('heart', pitch)
   const still = [0, 0, 0, 0, 0]
-  curve(p, mix(u, [[0, still], [.09, [12, 8, -4, -6, -8]], [.32, [-8, -64, -58, 26, 70]], [.42, [-8, -66, -60, 26, 72]], [.55, [36, -12, -38, 16, 48]], [.72, [36, -12, -38, 16, 48]], [.94, still]]))
+  curve(p, mix(u, [[0, still], [.09, [12, 8, -4, -6, -8]], [.32, [-8, -62, -57, 26, 70]], [.42, [-8, -64, -58, 26, 72]], [.55, [36, -12, -38, 16, 48]], [.72, [36, -12, -38, 16, 48]], [.94, still]]))
   p.turn('jaw', -15 * hold(u, .54, .59, .68, .72))
   p.turn('bustle', stops(u, [[.05, 0], [.32, -10], [.42, -10], [.6, 9], [.74, 5], [.95, 0]]))
   p.turn('fall', stops(u, [[.1, 0], [.36, -8], [.46, -8], [.63, 12], [.78, 4], [1, 0]]))
@@ -400,7 +415,7 @@ export const motion = {
   p.move('heart', stops(u, [[.05, 0], [.2, -2.4], [.46, -1]]), -.5 - 3 * slip - 18.6 * sink + .8 * bump, 1.5 * sink)
   p.turn('heart', stops(u, [[.02, 0], [.1, 5], [.24, 2], [.46, -13]]), 0, stops(u, [[.05, 0], [.2, 9], [.46, 5], [.7, 3]]))
   const still = [0, 0, 0, 0, 0]
-  curve(p, mix(u, [[0, still], [.1, [10, 6, 8, -6, -14]], [.24, [-4, -4, 4, 4, 4]], [.46, [14, 8, -6, -6, -4]], [.84, [-16, -56, -32, 20, 80]], [1, [-16, -56, -32, 20, 80]]]))
+  curve(p, mix(u, [[0, still], [.1, [10, 6, 8, -6, -14]], [.24, [-4, -4, 4, 4, 4]], [.46, [14, 8, -6, -6, -4]], [.84, [-34, -62, -8, 26, 82]], [1, [-34, -62, -8, 26, 82]]]))
   p.turn('neck', 0, 14 * rest)
   p.turn('throat', 0, 16 * rest)
   p.turn('nape', 0, -14 * rest)

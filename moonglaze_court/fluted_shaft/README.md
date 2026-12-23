@@ -6,7 +6,7 @@ A grooved column drum with a blue glass vine. Stack as many as the hall needs.
 
 [Standalone add-on](fluted_shaft.mcaddon) · [Blockbench project](fluted_shaft.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/give @s modelling:fluted_shaft`. The model has 25 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:fluted_shaft`. The model has 43 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

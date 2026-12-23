@@ -12,7 +12,7 @@ export const paints = ({ramps, clamp, hash, flow, glaze, gilt, stone, drawing}) 
  const skin = (f, dip = 0) => {
   const {x, y, W, H, side} = f, [along, across] = flow(f)
   const row = across >> 1, at = along + row % 2 * 2, n = hash(at >> 2, row, side + W)
-  if (side === 5) return along % 3 === 2 ? petal[2] : hash(along, across >> 1, W) > .3 ? petal[3] : petal[4]
+  if (side === 5) return along % 3 === 2 ? petal[1] : hash(along, across >> 1, W) > .3 ? petal[2] : cobalt[3]
   const wart = at % 4 === 1 && across % 2 === 0, shadow = at % 4 === 2 && across % 2 === 1
   let step = side === 4 ? 6 : y === 0 ? 6.6 : 6 - 1.7 * y / H
   step += n > .74 ? .7 : n < .2 ? -.8 : 0
@@ -45,9 +45,14 @@ export const paints = ({ramps, clamp, hash, flow, glaze, gilt, stone, drawing}) 
   },
   // One plate of the coil. Lines follow the spiral: a lit crest, brushed growth marks and the
   // cobalt groove against the next whorl.
-  snail_whorl(f, kind = 0) {
+  snail_whorl(f, kind = 0, wash = 0) {
    const {x, y, W, H, side} = f
-   if (side === 4) return stone({...f, x: f.x + 9, W: W + 20}, 1)
+   if (side === 4) {
+    // The plates behind the head lie in a blue wash, so the white face stands out in front of them.
+    const n = hash(x >> 1, y >> 1, W + H)
+    if (!Number(wash) || wash < 2 && y / H < .5 + (n - .5) * .5) return stone({...f, x: f.x + 9, W: W + 20}, 1)
+    return y === 0 ? cobalt[2] : n > .72 ? petal[4] : n > .3 ? petal[3] : cobalt[5]
+   }
    if (side === 1 || side === 3 || side === 5) return glaze(f)
    const X = side === 0 ? W - 1 - x : x, n = hash(X >> 1, y, W + Number(kind))
    if (y >= H - 2) return cobalt[y === H - 1 ? 0 : n > .6 ? 2 : 1]
@@ -58,9 +63,11 @@ export const paints = ({ramps, clamp, hash, flow, glaze, gilt, stone, drawing}) 
    return marble[clamp(6.4 + (n > .75 ? .7 : n < .22 ? -.8 : 0), 7)]
   },
   // The side of the mouth: growth ridges that run down to the lip, with one brushed wave.
-  snail_tube(f) {
+  snail_tube(f, hand) {
    const {x, y, W, H, side} = f
-   if (side !== 0 && side !== 2) return stone(f, 1)
+   // Glazed dark inside, where the neck comes out.
+   if (side === 1 || side === 5 || side === {r: 2, l: 0}[hand]) return cobalt[hash(x >> 1, y >> 1, side) > .6 ? 1 : 0]
+   if (hand === 'roof' || side > 2) return stone(f, 1)
    const X = side === 0 ? W - 1 - x : x, n = hash(X, y >> 1, 9)
    if (X === 1 || X === 3 && y % 3 < 2) return cobalt[n > .5 ? 3 : 2]
    if (y === 0) return marble[7]
@@ -68,14 +75,21 @@ export const paints = ({ramps, clamp, hash, flow, glaze, gilt, stone, drawing}) 
    return marble[clamp((X % 2 ? 5 : 6.4) + (n > .7 ? .7 : 0), 7)]
   },
   // The keel along the outer edge: enamel between gilt rims with a stud on every plate.
-  snail_keel(f) {
+  snail_keel(f, calm = 0) {
    const {x, y, W, H, side} = f
    if (side !== 4) return gilt(f, 3)
    if (x === 0 || x === W - 1) return gold[hash(y >> 1, x, H) > .6 ? 4 : 3]
    const u = Math.abs(x + .5 - W / 2), v = Math.abs(y + .5 - H / 2)
-   if (u < 1 && v < 1.1) return gold[y < H / 2 ? 5 : 4]
+   if (u < 1 && v < 1.1) return Number(calm) ? cobalt[y < H / 2 ? 5 : 4] : gold[y < H / 2 ? 5 : 4]
    if (y === 0) return cobalt[0]
    return cobalt[hash(x, y, H) > .7 ? 3 : 2]
+  },
+  // The lip of the mouth: dark glaze with one thin gilt line, quieter than the face it frames.
+  snail_lip(f) {
+   const {x, y, W, H, side} = f, n = hash(x >> 1, y >> 1, side + W)
+   if (side === 4 || side < 4 && y === 0) return gold[hash(x >> 1, y, W) > .55 ? 3 : 2]
+   if (side === 5) return cobalt[n > .5 ? 1 : 0]
+   return cobalt[y === H - 1 ? 0 : n > .7 ? 3 : n > .25 ? 2 : 1]
   },
   // Rolled paper seen along its length, with the spiral of its layers on both ends.
   snail_roll(f) {
@@ -136,7 +150,7 @@ export function model(creature) {
   }
  }
  segment('foot_a', -4, [
-  ['snail_sole', 0, 1, -8.5, 11, 2, 10], ['snail_skin:60', 0, 3.8, -8, 9, 4, 9], ['snail_sole', 0, 1.2, -14, 8, 2, 2]
+  ['snail_sole', 0, 1, -8.5, 11, 2, 10], ['snail_skin:90', 0, 3.8, -8, 9, 4, 9], ['snail_sole', 0, 1.2, -14, 8, 2, 2]
  ], [[5.8, 1.7, -11, 5, -16, 14], [6.3, 1.3, -6.4, 5, 10, 22]])
  segment('foot_b', 1, [['snail_sole', 0, 1.1, .5, 12, 2, 10], ['snail_skin:60', 0, 3.5, .5, 10, 3, 10]],
   [[6.6, 1.8, -2, 5, -10, 12], [6.8, 1.3, 2.6, 5, 10, 24]])
@@ -179,24 +193,25 @@ export function model(creature) {
  const [cy, cz] = [17, 6]
  const plate = (paint, angle, r, w, h, d) => box(paint, 0, cy + r * Math.sin(angle * rad), cz - r * Math.cos(angle * rad), w, h, d, {pitch: angle - 94})
  const radius = angle => 12 - 4.4 * (300 - angle) / 360
+ const wash = angle => { const a = ((angle % 360) + 360) % 360; return a < 66 || a > 330 ? 2 : a < 84 ? 1 : 0 }
  for (let i = 0; i < 10; i++) {
   const angle = 285 - 30 * i, R = radius(angle)
-  plate('snail_whorl:' + i % 3, angle, R - 3, 10, 6, Math.ceil(.536 * R))
-  plate('snail_keel', angle, R, 6, 2, Math.ceil(.536 * R + .5))
+  plate('snail_whorl:' + i % 3 + ':' + wash(angle), angle, R - 3, 10, 6, Math.ceil(.536 * R))
+  plate(angle > 0 && angle < 60 ? 'snail_keel:1' : 'snail_keel', angle, R, 6, 2, Math.ceil(.536 * R + .5))
  }
  for (let i = 0; i < 11; i++) {
   const angle = -15 - 36 * i, R = radius(angle) - .7
-  plate('snail_whorl:' + i % 3, angle, R - (i > 7 ? 2 : 2.5), i ? 13 + Math.floor(i / 4) : 12, i > 7 ? 4 : 5, Math.ceil(.65 * R + .3))
+  plate('snail_whorl:' + i % 3 + ':' + wash(angle), angle, R - (i > 7 ? 2 : 2.5), i ? 13 + Math.floor(i / 4) : 12, i > 7 ? 4 : 5, Math.ceil(.65 * R + .3))
  }
  box('gold', 0, cy, cz, 17, 2, 2, {pitch: 30})
  // The mouth: a hollow tube with a flared gilt lip.
- box('ivory', 0, 13.4, -3.2, 12, 2, 8, {pitch: 10})
- for (const s of sides) box('snail_tube', s * 5, 9, -3.4, 2, 8, 8)
- box('collar', 0, 15.4, -7.6, 9, 3, 2, {pitch: 14})
+ box('snail_tube:roof', 0, 13.4, -3.2, 12, 2, 8, {pitch: 10})
+ for (const s of sides) box('snail_tube:' + (s < 0 ? 'r' : 'l'), s * 5, 9, -3.4, 2, 8, 8)
+ box('snail_lip', 0, 15.6, -7.6, 9, 3, 2, {pitch: 14})
  for (const s of sides) {
-  box('collar', s * 5.4, 13.6, -7.7, 5, 3, 2, {roll: s * 45, pitch: 8})
-  box('collar', s * 6.8, 9, -7.8, 3, 7, 2, {yaw: s * 8})
-  box('gold', s * 6.7, 5, -7.8, 2, 2, 3)
+  box('snail_lip', s * 5.9, 14, -7.7, 5, 3, 2, {roll: -s * 45, pitch: 8})
+  box('snail_lip', s * 6.9, 9, -7.8, 3, 7, 2, {yaw: s * 8})
+  box('snail_lip', s * 6.7, 5, -7.8, 2, 2, 3)
  }
  // The lotus in its gilt cup.
  bone('bloom', 0, 27, 6, 'shell')
@@ -229,25 +244,27 @@ export const motion = {
  fine: true,
  clips: [
   {key: 'idle', length: 3.2, loop: true}, {key: 'crawl', length: 2, loop: true, travel: true},
-  {key: 'tuck', length: 3.4, gesture: true}, hit(.45), death(2.6)
+  {key: 'tuck', length: 3.8, gesture: true}, hit(.45), death(2.8)
  ],
  // One eye: `pull` draws the stalk in, `size` shrinks the ball, and the ball keeps its shape.
- eye(p, name, {pitch = 0, yaw = 0, roll = 0, bend = 0, pull = 0, size = 1} = {}) {
-  const s = name === 'left' ? 1 : -1, short = 1 - .75 * pull
+ // `ahead` slides the ball in front of the short stalk so the two never meet.
+ eye(p, name, {pitch = 0, yaw = 0, roll = 0, bend = 0, pull = 0, size = 1, ahead = ramp(pull, .2, .95)} = {}) {
+  const s = name === 'left' ? 1 : -1, short = 1 - .8 * pull
   p.turn('stalk_' + name, pitch, 0, -s * roll)
   p.turn('stem_' + name, bend + pitch * .5, 0, -s * roll * .6)
   p.turn('eye_' + name, -pitch * 1.45 - bend * .6, yaw, s * roll)
   p.grow('stalk_' + name, 1 - .3 * pull, short, 1 - .3 * pull)
-  p.move('eye_' + name, 0, 0, -4.2 * ramp(pull, 0, .75))
+  p.move('eye_' + name, 0, 0, -4.2 * ahead)
   p.grow('eye_' + name, size / (1 - .3 * pull), size / short, size / (1 - .3 * pull))
  },
  // A swell that runs through the foot from the tail to the head.
  ripple(p, u, amount) {
   segments.forEach((name, i) => {
    const t = u - .12 - i * .15
-   p.move(name, 0, amount * breath(t), 0)
+   // Each segment lifts, gathers forward and sets down again; the skirt flares as it lands.
+   p.move(name, 0, amount * breath(t), .6 * amount * wave(t))
    p.turn(name, -5 * amount * wave(t))
-   for (const s of sides) p.turn('skirt_' + skirts[i] + '_' + side(s), 0, 0, -s * (9 * amount * wave(t, .1) - 3 * amount))
+   for (const s of sides) p.turn('skirt_' + skirts[i] + '_' + side(s), 0, 0, -s * (12 * amount * wave(t, .1) - 4 * amount))
   })
  },
  idle(p, u) {
@@ -263,10 +280,10 @@ export const motion = {
    pitch: stops(u, [[.05, 0], [.2, -13], [.44, -11], [.6, 5], [.82, 4], [1, 0]]), roll: stops(u, [[.05, 0], [.22, 7], [.46, 5], [.64, -2], [1, 0]]),
    yaw: stops(u, [[.14, 0], [.24, 16], [.4, 10], [.56, -14], [.8, -12], [.96, 0]]), bend: -4 * wave(u, .1)
   })
-  const pull = stops(u, [[.44, 0], [.53, .85], [.64, .85], [.76, -.06], [.84, 0]])
+  const pull = stops(u, [[.44, 0], [.53, .7], [.64, .7], [.76, -.06], [.84, 0]])
   motion.eye(p, 'left', {
    pitch: stops(u, [[0, 0], [.16, 8], [.36, 5], [.5, 0], [.76, -7], [.9, 0]]), roll: stops(u, [[0, 0], [.18, 8], [.4, 3], [.52, 0], [.8, 6], [1, 0]]),
-   yaw: stops(u, [[.05, 0], [.16, -18], [.32, -15], [.44, 0], [.78, 14], [.88, 12], [1, 0]]), pull, size: 1 - .22 * pull
+   yaw: stops(u, [[.05, 0], [.16, -18], [.32, -15], [.44, 0], [.78, 14], [.88, 12], [1, 0]]), pull, size: 1 - .22 * pull, ahead: .45 * pull
   })
   for (const s of sides) {
    const tap = stops(u, s < 0 ? [[.2, 0], [.26, 1], [.32, 0], [.38, 1], [.46, 0]] : [[.23, 0], [.3, 1], [.36, 0], [.42, 1], [.5, 0]])
@@ -277,14 +294,14 @@ export const motion = {
   blink(p, ['iris_right', 'iris_left'], u, [.12, .87], .03)
  },
  crawl(p, u) {
-  motion.ripple(p, u, .8)
-  const reach = breath(u - .22), follow = breath(u - .42)
-  p.move('neck_a', 0, -.3 * reach, -1.7 * reach)
+  motion.ripple(p, u, 1.25)
+  const reach = breath(u - .2), follow = breath(u - .46)
+  p.move('neck_a', 0, -.3 * reach, -2 * reach)
   p.turn('neck_a', -9 * reach)
   p.turn('neck_b', -7 * reach + 2)
   p.turn('head', 15 * reach - 2, 3 * wave(u, .3))
-  p.move('shell', 0, .5 * breath(u - .5), -1.3 * follow)
-  p.turn('shell', -3.2 * wave(u, .3), 0, 1.6 * wave(u, .1))
+  p.move('shell', 0, .6 * breath(u - .5) + .3, -1.8 * follow)
+  p.turn('shell', -3.6 * wave(u, .34), 0, 2.4 * wave(u, .1))
   p.turn('bloom', 4.5 * wave(u, .42), 0, -2.4 * wave(u, .25))
   motion.eye(p, 'right', {pitch: -4 + 9 * wave(u, .48), bend: 8 * wave(u, .6), roll: 4 * wave(u, .2), yaw: 10 * wave(u, .15)})
   motion.eye(p, 'left', {pitch: -4 + 8 * wave(u, .7), bend: 8 * wave(u, .82), roll: 5 * wave(u, .55), yaw: 9 * wave(u, .6)})
@@ -294,7 +311,7 @@ export const motion = {
   }
  },
  // How far the snail has drawn itself in: eyes, feelers, neck, foot, and the shell on the floor.
- withdraw(p, {left = 0, right = 0, feel = 0, neck = 0, foot = 0, shell = 0, page = 0}, look = {}) {
+ withdraw(p, {left = 0, right = 0, feel = 0, neck = 0, foot = 0, shell = 0, page = 0}, look = {}, glance = {}) {
   // The folds of the neck gather upright in the tube and the head backs in until only the face
   // shows. Each joint runs straight from its rest place [y, z, pitch, scale] to its tucked one.
   let at = [0, 0], angle = 0, size = 1, from = [0, 0]
@@ -309,7 +326,7 @@ export const motion = {
    at = [y, z]; angle = pitch; size = scale; from = rest
   }
   motion.eye(p, 'left', {pull: left, size: 1 - .55 * left, ...look})
-  motion.eye(p, 'right', {pull: right, size: 1 - .55 * right})
+  motion.eye(p, 'right', {pull: right, size: 1 - .55 * right, ...glance})
   for (const s of sides) p.grow('feeler_' + side(s), 1 - .65 * feel)
   const slide = {tail_b: -6.2, tail_a: -2.5, foot_c: 0, foot_b: 0, foot_a: .5}
   for (const [name, z] of Object.entries(slide)) {
@@ -319,41 +336,56 @@ export const motion = {
   p.move('shell', 0, -3.5 * shell)
   for (const s of sides) p.grow('page_' + side(s), 1, 1 - .85 * page, 1)
  },
+ // In: eyes, feelers, neck, foot, then the shell lands. Out, one after the other: the left eye looks
+ // about, the right eye joins it, the shell lifts off the foot, the neck slides out, the feelers unfold.
  tuck(p, u) {
-  const start = accent(u, .05, .05, .08), out = ramp(u, .8, .93)
-  const land = drop(u, .2, .285) * (1 - ramp(u, .78, .9)), peek = stops(u, [[.54, 0], [.62, 1], [.76, 1], [.82, .9], [.9, 1]])
+  const start = accent(u, .045, .045, .07)
+  const land = drop(u, .19, .265) * (1 - ramp(u, .73, .84))
+  const left = stops(u, [[.05, 0], [.11, 1], [.45, 1], [.52, .06], [.7, .06], [.8, 0]])
+  const right = stops(u, [[.07, 0], [.13, .98], [.62, .98], [.68, .35], [.78, .35], [.88, -.05], [.93, 0]])
   motion.withdraw(p, {
-   left: ramp(u, .06, .13) - peek, right: ramp(u, .07, .14) - ramp(u, .86, .95), feel: ramp(u, .1, .17) - ramp(u, .84, .92),
-   neck: ramp(u, .12, .25) - out, foot: ramp(u, .14, .27) - ramp(u, .78, .92), shell: land, page: ramp(u, .15, .27) - ramp(u, .84, .97)
+   left, right, feel: ramp(u, .1, .16) - ramp(u, .9, .97), neck: ramp(u, .12, .24) - ramp(u, .77, .91),
+   foot: ramp(u, .14, .26) - ramp(u, .73, .87), shell: land, page: ramp(u, .14, .25) - ramp(u, .82, .94)
   }, {
-   pitch: stops(u, [[.54, 0], [.62, -48], [.78, -44], [.9, 0]]) + 12 * start,
-   yaw: stops(u, [[.62, 0], [.66, 26], [.695, 26], [.735, -24], [.77, -24], [.84, 0]])
-  })
+   ahead: ramp(left, 0, .75), pitch: stops(u, [[.46, 0], [.53, -48], [.7, -42], [.86, 0]]) + 12 * start,
+   yaw: stops(u, [[.525, 0], [.555, 26], [.59, 26], [.625, -24], [.66, -24], [.74, 0]])
+  }, {ahead: ramp(right, 0, .75), pitch: stops(u, [[.645, 0], [.7, -38], [.78, -36], [.88, 0]])})
   p.turn('head', 7 * start)
   p.move('neck_a', 0, 0, 1.2 * start)
-  p.turn('shell', 7 * wobble(u, .285, 8, 13) - 2 * start - 3 * hold(u, .76, .82, .86, .97), 0, 5 * wobble(u, .285, 6, 10))
-  p.turn('bloom', -9 * wobble(u, .295, 7, 9) + 4 * hold(u, .78, .84, .86, .98))
-  blink(p, ['iris_left'], u, [.715], .014)
+  p.turn('shell', 7 * wobble(u, .265, 8, 13) - 2 * start - 3 * hold(u, .72, .78, .82, .94), 0, 5 * wobble(u, .265, 6, 10))
+  p.turn('bloom', -9 * wobble(u, .275, 7, 9) + 4 * hold(u, .74, .8, .83, .96))
+  blink(p, ['iris_left'], u, [.607], .014)
+  blink(p, ['iris_right'], u, [.72], .014)
  },
  hit(p, u) {
   const k = accent(u, .2, .2, .75), late = accent(u, .38, .3, .6)
-  motion.withdraw(p, {left: .55 * k, right: .8 * k, feel: .5 * k, neck: .22 * k, page: 0})
+  motion.withdraw(p, {left: .3 * k, right: .45 * k, feel: .5 * k, neck: .24 * k, page: 0}, {pitch: 12 * k}, {pitch: 18 * k})
   p.turn('neck_b', 0, -9 * k, 5 * k)
   p.turn('shell', 4 * k, 0, 6 * k - 3 * late)
   p.move('shell', 0, 0, 1 * k)
   p.turn('bloom', 9 * late, 0, -8 * late)
   for (const s of sides) p.turn('page_' + side(s), 0, 0, s * 12 * late)
-  blink(p, ['iris_right', 'iris_left'], u, [.25], .3)
+  blink(p, ['iris_right', 'iris_left'], u, [.27], .26)
  },
  death(p, u) {
-  // It draws in, but the shell tips over before the snail is home, and it slips out again.
-  const flinch = accent(u, .06, .06, .1), home = stops(u, [[.05, 0], [.3, .75], [.46, .7], [.78, .22]])
-  const eyes = stops(u, [[.04, 0], [.14, .9], [.5, .8], [.8, .35]])
+  // It draws in, but the shell tips over before the snail is home. It slips out again and goes limp:
+  // the neck sinks to the floor, one eye stalk drops after the other and the lids fall half shut.
+  const flinch = accent(u, .06, .06, .1), home = stops(u, [[.05, 0], [.3, .75], [.46, .7], [.72, .22]])
+  const eyes = stops(u, [[.04, 0], [.14, .9], [.5, .8], [.72, .3]])
   motion.withdraw(p, {left: eyes, right: eyes * .8, feel: home, neck: home, foot: home * .8, shell: .5 * home, page: 0})
-  const tip = drop(u, .34, .56)
-  p.turn('heart', 0, 0, 5 * wave(ramp(u, .12, .36)) * (1 - tip) + 84 * tip - 9 * Math.abs(wobble(u, .56, 3.4, 9)))
-  p.turn('bloom', 0, 0, -10 * wobble(u, .57, 5, 9))
+  const tip = drop(u, .33, .54), limp = at => ramp(u, at, at + .13) + .25 * wobble(u, at + .13, 4, 14)
+  p.turn('heart', 0, 0, 5 * wave(ramp(u, .12, .35)) * (1 - tip) + 84 * tip - 9 * Math.abs(wobble(u, .54, 3.4, 9)))
+  p.turn('bloom', 0, 0, -10 * wobble(u, .55, 5, 9) + 6 * limp(.56))
   p.turn('shell', -6 * flinch)
+  p.turn('neck_b', 0, 0, 7 * limp(.58))
+  p.turn('head', 0, 0, 9 * limp(.62))
+  ;[['right', .64, 11], ['left', .7, 17]].forEach(([name, at, sag]) => {
+   p.turn('stalk_' + name, 0, 0, sag * limp(at))
+   p.turn('stem_' + name, 0, 0, .8 * sag * limp(at + .02))
+   p.turn('feeler_' + name, 0, 0, sag * limp(at))
+   p.grow('iris_' + name, 1, 1 - .55 * ramp(u, at, at + .12), 1)
+  })
+  skirts.forEach((name, i) => p.turn('skirt_' + name + '_left', 0, 0, 24 * limp(.56 + .02 * i)))
   p.land(1)
  }
 }

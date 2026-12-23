@@ -6,7 +6,7 @@ The hare from the moon came down with its mortar. It grinds fallen moonlight int
 
 [Standalone add-on](mortar_hare.mcaddon) · [Blockbench project](mortar_hare.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:mortar_hare ~ ~ ~`. This creature rig has 30 bones and 127 cubes. The entity has 14 health. It plays `pound` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:mortar_hare ~ ~ ~`. This creature rig has 30 bones and 126 cubes. The entity has 14 health. It plays `pound` every twelve seconds at rest.
 
 <!-- clips:start -->
 

@@ -44,55 +44,26 @@ export const paints = ({ramps, styles, clamp, hash, flow, gilt, glaze, drawing})
   if (hash((along + across) >> 1, (along - across) >> 1, W) > .86) return ramps.cobalt[4]
   return styles.coat(f, 'cobalt')
  },
- // A big soft eye that wraps the corner of the head: lid, dark iris, sparkle and a lit lower rim.
+ // One round dark eye on the outer face, set in a pale lid. Its only sparkle sits high on the lit side.
  mortar_hare_eye(f) {
-  const {x, y, H, side, W} = f, from = side === 0 ? W - 1 - x : x
-  if (side === 4) return ramps.cobalt[1]
-  if (side === 5) return ramps.marble[4]
-  if (side === 3) return ramps.maw[(x + y) % 2]
-  const art = side === 1 ? ['6w6', 'kLk', 'nkb', 'bHb'] : ['65cc', 'kLn5', 'kkb4', 'Hbac']
-  const c = art[clamp(y * 4 / H, 3)][Math.min(from, side === 1 ? 2 : 3)]
-  return {w: ramps.marble[7], 6: ramps.marble[6], 5: ramps.marble[5], 4: ramps.marble[4], c: ramps.cobalt[2], k: ramps.maw[0], n: ramps.maw[1], a: ramps.cobalt[1], b: ramps.cobalt[3], L: ramps.glow[5], H: ramps.glow[1]}[c]
+  const {x, y, side} = f
+  if (side !== 1) return ramps.marble[side === 4 ? 7 : side === 5 ? 3 : 5 + (y + x) % 2]
+  const c = ['6kk5', 'kLkk', 'kknn', '5ba4'][y][x]
+  return {k: ramps.maw[0], n: ramps.maw[1], a: ramps.cobalt[1], b: ramps.cobalt[3], L: ramps.marble[7]}[c] ?? ramps.marble[c]
  },
- mortar_hare_mask: drawing({base: 'coat', faces: {
-  sides: `
-   .edcccdc
-   eedccccb
-   eedcccdb
-   eeccdccb
-   .eecccc.
-   ...dcd..
-   ........`,
-  front: `
-   dc....cd
-   dcd..dcd
-   ccd..dcc
-   dcc..ccd
-   .d....d.
-   ........
-   ........`,
-  top: `
-   bccccccb
-   cdccccdc
-   ccc55ccc
-   cdc66cdc
-   ccd66dcc
-   cd.66.dc
-   dc.77.cd
-   d..77..d`
- }}),
- mortar_hare_crown: drawing({base: 'coat:cobalt', faces: {
-  top: `
-   bccccb
-   ccddcc
-   cd66dc
-   dc66cd
-   cd67dc
-   d.77.d`,
-  front: `
-   d.77.d
-   c.67.c`
- }}),
+ // A pale head under a cobalt hood. The hem falls in one clean line from the brow to the nape.
+ mortar_hare_hood(f) {
+  const {x, y, W, side} = f, back = side === 0 ? W - 1 - x : x
+  const hem = side === 1 ? 1 : side === 3 ? 6 : side > 3 ? 9 * (5 - side) : 1.6 + back * .75
+  return y >= hem ? styles.coat(f) : side < 3 && y + 1 >= hem ? ramps.cobalt[4] : styles.coat(f, 'cobalt')
+ },
+ mortar_hare_nose: ({x, side}) => side === 4 ? ramps.cobalt[x === 1 ? 4 : 2] : side === 1 ? ramps.maw[x === 1 ? 1 : 0] : ramps.cobalt[1],
+ // Whisker pads with a split lip.
+ mortar_hare_lip(f) {
+  const {x, y, W, side} = f, far = abs(x - (W - 1) / 2)
+  if (side !== 1) return styles.ivory(f)
+  return y === 1 && !far ? ramps.cobalt[2] : ramps.marble[y === 2 ? far < 2 ? 4 : 5 : far === 2 ? 6 : 7]
+ },
  // A gilt crescent and one blossom on the haunch.
  mortar_hare_moon: drawing({base: 'coat:cobalt', faces: {
   sides: `
@@ -173,44 +144,40 @@ export function model(creature) {
  lean(bones.at(-1).cubes, [0, 11, 4], 28)
 
  bone('head', 0, 17.5, -2, 'chest')
- box('mortar_hare_mask', 0, 21.5, -4, 8, 7, 8)
- box('mortar_hare_crown', 0, 25.2, -3.6, 6, 2, 6)
- box('coat:cobalt', 0, 21.8, .4, 6, 5, 2)
- for (const s of sides) box('ivory', s * 3.7, 18.9, -5.6, 3, 3, 5, {yaw: -s * 14})
- box('coat', 0, 21.6, -8.6, 3, 3, 3, {pitch: -20})
- box('ivory', 0, 19.2, -8.9, 5, 3, 3)
- box('coat', 0, 17.6, -8.6, 3, 1, 3)
- bone('nose', 0, 19.8, -9.5, 'head')
- for (const s of sides) box('ivory', s * 1.1, 19.1, -10.1, 2, 2, 2)
- box('nose', 0, 20.5, -10.6, 2, 1, 1)
+ box('mortar_hare_hood', 0, 21.5, -1.6, 8, 7, 6)
+ box('coat:cobalt', 0, 25, -2.2, 6, 2, 5, {pitch: -6})
+ box('coat:cobalt', 0, 21.8, 1.8, 6, 5, 2, {pitch: -6})
+ box('coat', 0, 21.8, -5.7, 4, 5, 5, {pitch: -22})
+ for (const s of sides) box('ivory', s * 2.9, 19.2, -5, 3, 4, 4, {yaw: s * 16})
+ bone('nose', 0, 19.5, -8, 'head')
+ box('mortar_hare_lip', 0, 19.4, -8.4, 5, 3, 3)
+ box('mortar_hare_nose', 0, 20.7, -9.7, 3, 1, 1)
  for (const s of sides) {
-  bone('eye_' + side(s), s * 3, 22, -6.4, 'head')
-  box('mortar_hare_eye', s * 2.9, 22.2, -6.3, 3, 4, 4)
+  bone('eye_' + side(s), s * 2.6, 22.7, -5.4, 'head')
+  box('mortar_hare_eye', s * 2.7, 22.7, -5.6, 4, 4, 2, {yaw: -s * 50})
  }
  for (const s of sides) {
-  const root = [s * 2.2, 25.5, -2.5], turn = {roll: -s * 10, pivot: root}
+  const root = [s * 2, 25.3, -1.5]
   const up = d => rotate([0, d, 0], [0, 0, rad(-s * 10)]).map((v, i) => v + root[i])
-  const lay = (paint, d, z, w, h, t) => box(paint, root[0], root[1] + d, z, w, h, t, turn)
+  const lay = (paint, d, z, w, h, t) => box(paint, ...up(d).with(2, z), w, h, t, {roll: -s * 10})
   bone('ear_' + side(s), ...root, 'head')
-  lay('coat:cobalt', 1.5, -2.5, 3, 5, 2)
-  lay('mortar_hare_lining', 2.8, -3.4, 1, 3, 1)
-  if (s > 0) lay('gold', .5, -2.5, 4, 1, 3)
-  bone('mid_' + side(s), ...up(3.6), 'ear_' + side(s))
-  lay('coat:cobalt', 6.3, -1.9, 4, 6, 2)
-  lay('mortar_hare_lining', 6.5, -2.7, 2, 5, 1)
+  lay('coat:cobalt', 1.5, -1.3, 3, 5, 2)
+  if (s > 0) lay('gold', 1.4, -1.3, 4, 1, 3)
+  bone('mid_' + side(s), ...up(3), 'ear_' + side(s))
+  lay('coat:cobalt', 5, -1.6, 4, 6, 2)
+  lay('coat:cobalt', 5.8, -1.9, 5, 5, 2)
+  lay('mortar_hare_lining', 5, -2.8, 3, 5, 1)
   const mid = bones.at(-1)
-  bone('tip_' + side(s), ...up(8.8), 'mid_' + side(s))
-  lay('locks:cobalt:marble:35', 10.4, -2.75, 3, 4, 2)
-  lay('ivory', 12.4, -2.75, 2, 2, 1)
-  lay('mortar_hare_lining', 10.2, -3.55, 1, 3, 1)
-  // The left ear folds forward and out.
-  if (s > 0) {
-   const tip = bones.at(-1), fold = up(8.6)
-   lean(tip.cubes, fold, -52, 0, -18)
-   tip.pivot = fold
-   lean([...mid.cubes, ...tip.cubes], mid.pivot, -6, 0, -8)
-   tip.pivot = rotate(fold.map((v, i) => v - mid.pivot[i]), [-6, 0, -8].map(rad)).map((v, i) => v + mid.pivot[i])
-  }
+  bone('tip_' + side(s), ...up(7.9), 'mid_' + side(s))
+  lay('coat:cobalt', 10, -1.3, 4, 4, 2)
+  lay('coat:cobalt', 12.8, -1, 3, 3, 2)
+  lay('ivory', 14.6, -1, 2, 2, 1)
+  lay('mortar_hare_lining', 10.8, -2.1, 2, 5, 1)
+  // The right ear sweeps back a little. The left one folds forward and out.
+  const tip = bones.at(-1), fold = up(7.7), sweep = s > 0 ? [-6, 0, -8] : [7, 0, 0]
+  lean(tip.cubes, fold, ...(s > 0 ? [-52, 0, -18] : [7, 0, 2]))
+  lean([...mid.cubes, ...tip.cubes], mid.pivot, ...sweep)
+  tip.pivot = rotate(fold.map((v, i) => v - mid.pivot[i]), sweep.map(rad)).map((v, i) => v + mid.pivot[i])
  }
 
  for (const s of sides) {
@@ -250,7 +217,8 @@ export function model(creature) {
  for (const yaw of [0, 45]) box('mortar_hare_dough', x, 8.7, z, 7, 2, 7, {yaw})
  box('mortar_hare_dough', x, 9.8, z, 5, 1, 5, {yaw: 20})
  bone('pestle', x, 8.4, z)
- box('ivory', x, 10.4, z, 3, 4, 3)
+ // The foot of the pestle reaches deep into the bowl, so a high lift never draws it out of the dough.
+ box('ivory', x, 8.4, z, 3, 8, 3)
  box('ivory', x, 14, z, 2, 5, 2)
  for (const y of [12.2, 16]) box('brass', x, y, z, 3, 1, 3)
  box('glaze', x, 17.4, z, 4, 2, 4)
@@ -328,10 +296,10 @@ export const motion = {
  idle(p, u) {
   const turn = 4 * PI * ramp(u, .02, .56), stir = hold(u, 0, .1, .48, .58), look = hold(u, .62, .7, .84, .94)
   p.move('body', 0, -.3 * breath(2 * u))
-  p.move('body', .35 * stir * sin(turn), 0, .25 * stir * cos(turn))
-  p.turn('chest', 1.4 * wave(u, .1, 2) + 2 * look, 0, -1.5 * stir * sin(turn))
-  p.turn('head', -3 * stir + 11 * look, -2.5 * stir * sin(turn) + 15 * look, 3 * look)
-  p.turn('pestle', 7 * stir * cos(turn) - 3 * stir, 0, -7 * stir * sin(turn))
+  p.move('body', .6 * stir * sin(turn), 0, .5 * stir * cos(turn))
+  p.turn('chest', 1.4 * wave(u, .1, 2) + 2 * look, -2 * stir * sin(turn - .5), -2.5 * stir * sin(turn))
+  p.turn('head', -4 * stir + 1.5 * stir * cos(turn - .8) + 11 * look, -4 * stir * sin(turn - .8) + 15 * look, 2 * stir * sin(turn) + 3 * look)
+  p.turn('pestle', 10 * stir * cos(turn) - 4 * stir, 0, -11 * stir * sin(turn))
   p.turn('dough', 0, 5 * stir * sin(turn - 1))
   const right = v => 14 * accent(v, .34, .02, .1) - 6 * look, left = v => 5 * wave(v, .2) + 16 * accent(v, .72, .02, .1)
   flop(p, 0, right, u, .015, 6 * look)
@@ -348,11 +316,14 @@ export const motion = {
   const y = u <= HOP.off ? -.8 + 3.3 * (u / HOP.off) ** 2 : air ? 2.5 - k + 22 * k * (1 - k) : 1.5 - 2.3 * (1 - (1 - (u - HOP.on) / (1 - HOP.on)) ** 2)
   p.move('heart', 0, y)
   p.turn('heart', stops(u, [[0, -3], [.2, 9], [.46, 1], [.76, -8], [.9, -5], [1, -3]]))
-  p.turn('chest', stops(u, [[0, -2], [.2, 5], [.5, 3], [.76, 4], [.9, -3], [1, -2]]))
-  p.turn('head', stops(u, [[0, 7], [.2, -7], [.5, -2], [.76, 6], [.9, 10], [1, 7]]))
-  const late = wrapped(u - .05), jolt = 1.1 * accent(late, .84, .08, .14)
-  for (const name of ['mortar', 'pestle']) p.move(name, 0, 4 - jolt, 2.4)
-  p.turn('pestle', -4, 0, 24 + 5 * wave(u, .3))
+  p.turn('chest', stops(u, [[0, -3], [.2, 7], [.5, 5], [.76, 5], [.9, -6], [1, -3]]))
+  p.turn('head', stops(u, [[0, 7], [.2, -9], [.5, -2], [.76, 6], [.9, 12], [1, 7]]))
+  // The mortar is heavy: it hangs back at the push, floats at the top and sinks into the arms on landing.
+  const load = stops(u, [[0, -.5], [.08, -.2], [.24, -1], [.5, .7], [.72, .2], [.88, -1.3], [1, -.5]]), tilt = stops(u, [[0, -1], [.24, -6], [.54, 4], [.74, 3], [.9, -6], [1, -1]])
+  p.move('mortar', 0, 3.9 + load, 2.4)
+  p.turn('mortar', tilt)
+  p.move('pestle', 0, 3.9 + load, 2.4 + 8.4 * sin(rad(tilt)))
+  p.turn('pestle', tilt - 4, 0, 22 + stops(u, [[0, -4], [.2, 3], [.55, -5], [.78, -2], [.92, 6], [1, -4]]))
   const stream = v => stops(wrapped(v), [[0, -14], [.1, 8], [.28, 46], [.5, 26], [.72, -6], [.88, -34], [1, -14]])
   for (const i of [0, 1]) flop(p, i, stream, u, .05, 6 * wave(u, .1))
   p.turn('tail', 16 * wave(u, .2))
@@ -361,7 +332,7 @@ export const motion = {
    const z = u < HOP.off ? .9 + 4.1 * u / HOP.off : u >= HOP.on ? -4 + 4.9 * (u - HOP.on) / (1 - HOP.on)
     : stops(u, [[.2, 5], [.32, 8.5], [.62, -5], [.76, -4]])
    plant(p, legBones(s), {
-    x: s * .8, z, y: stops(u, [[.2, 0], [.3, 1.2], [.52, 5.2], [.6, 4.8], [.76, 0]]),
+    x: s * .8, z, y: stops(u, [[.2, 0], [.3, 1.2], [.52, 4.6], [.6, 4.1], [.76, 0]]),
     toe: stops(u, [[.07, 0], [.2, -34], [.34, -52], [.62, 10], [.72, 8], [.8, 0]])
    })
   }
@@ -369,7 +340,7 @@ export const motion = {
  // Two taps, a long reach for the moon and one heavy strike, then a paw across the brow.
  pound(p, u) {
   const t = 3 * u, squash = accent(t, .58, .05, .2) * .5 + accent(t, .94, .05, .2) * .5 + accent(t, 1.76, .06, .34)
-  const lift = stops(t, [[.2, 0], [.44, 3.4], [.5, 3.4], [.58, -.3], [.66, -.2], [.8, 3.6], [.86, 3.6], [.94, -.3], [1.08, 0], [1.4, 8.6], [1.64, 9], [1.74, -.9], [1.96, -.9], [2.16, 0]])
+  const lift = stops(t, [[.2, 0], [.44, 2.8], [.5, 2.8], [.58, -.4], [.7, .3], [.8, 3], [.86, 3], [.94, -.4], [1.08, 0], [1.4, 5.3], [1.64, 5.6], [1.74, -1.1], [1.84, -1.1], [1.94, .5], [2.06, -.2], [2.16, 0]])
   const rise = stops(t, [[0, 0], [.2, -.8], [.44, 1], [.58, -.3], [.8, 1.1], [.94, -.3], [1.12, -1.6], [1.42, 4.4], [1.64, 4.7], [1.75, -1.6], [1.98, -1.4], [2.3, .3], [2.8, 0]])
   const high = hold(t, 1.12, 1.42, 1.64, 1.74), low = hold(t, 1.66, 1.75, 1.95, 2.2), moon = hold(t, 2.05, 2.25, 2.62, 2.94)
   p.move('body', 0, rise, .8 * high - .6 * low)
@@ -386,10 +357,11 @@ export const motion = {
   for (const i of [0, 1]) flop(p, i, swing, t, .05 + .02 * i, 10 * accent(t, 1.84, .1, .4))
   p.turn('tail', 14 * accent(t, 1.8, .08, .3))
   p.move('nose', 0, .35 * twitch(t, [2.36], 1))
-  blink(p, eyes, t, [1.78, 2.3], .12)
+  blink(p, eyes, t, [1.78], .12)
+  for (const name of eyes) if (t > 2) p.grow(name, 1, 1 - .9 * hold(t, 2.12, 2.22, 2.52, 2.62), 1)
   const wipe = hold(t, 1.98, 2.2, 2.56, 2.86), across = ramp(t, 2.2, 2.5)
   touch(p, 1, grip(1))
-  touch(p, -1, grip(-1), ['head', [-5.4 + 3 * across, 24.5 - 3 * (across - .5) ** 2, -11.4]], wipe)
+  touch(p, -1, grip(-1), ['head', [-5.6 + 3 * across, 23.9 - 3 * (across - .5) ** 2, -9.2 - .5 * across]], wipe)
   feet(p)
  },
  hit(p, u) {
@@ -401,7 +373,7 @@ export const motion = {
   p.turn('pestle', 5 * k, 0, -7 * k)
   flop(p, 0, v => -34 * accent(v, .24, .22, .3) + 20 * accent(v, .6, .2, .4), u, .06, 10 * k)
   flop(p, 1, v => -30 * accent(v, .3, .22, .3) + 16 * accent(v, .66, .2, .34), u, .06, 14 * k)
-  blink(p, eyes, u, [.22], .4)
+  blink(p, eyes, u, [.24], .22)
   for (const s of sides) touch(p, s, grip(s))
   feet(p)
  },
@@ -413,9 +385,9 @@ export const motion = {
   p.turn('body', stops(t, [[0, 0], [.14, 5], [.6, -4], [.95, -2]]) * (1 - fall), 0, sway * (1 - fall) + 84 * fall - 4 * bump)
   p.turn('chest', -16 * curl, 0, 5 * ramp(t, .9, 1.2) + 5 * fall)
   p.turn('head', stops(t, [[0, 0], [.14, -12], [.55, 6], [1, -8]]) * (1 - curl) - 24 * curl, 0, stops(t, [[0, 0], [.55, -8], [.95, 10], [1.5, 2]]))
-  // The pestle tips over the rim, slides off and rolls to a stop.
-  p.turn('pestle', 0, 0, -stops(t, [[.1, 0], [.45, 52]]) - 38 * drop(t, .45, .78))
-  p.move('pestle', 3 * ramp(t, .2, .5) + 7 * ramp(t, .45, .95), 1.5 * hold(t, .1, .3, .4, .5) - 6.4 * drop(t, .45, .78) + accent(t, .88, .1, .12))
+  // The jolt throws the pestle up out of the bowl. It turns over the rim, drops and rolls to a stop.
+  p.turn('pestle', 0, 0, -stops(t, [[.18, 0], [.46, 40]]) - 50 * drop(t, .46, .8))
+  p.move('pestle', 4 * ramp(t, .16, .46) + 7.4 * ramp(t, .4, .9), 6 * ramp(t, .06, .32) - 12.4 * drop(t, .44, .8) + accent(t, .9, .1, .12))
   for (const [i, s] of sides.entries()) {
    touch(p, s, grip(s), ['chest', [s * 5.5, 16, -12.2]], ramp(t, .12, .3))
    relax(p, {['arm_' + side(s)]: [30, 0, 0], ['fore_' + side(s)]: [-20, 0, 0], ['hand_' + side(s)]: [-30, 0, 0]}, ramp(t, .9, 1.5))

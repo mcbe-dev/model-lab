@@ -6,7 +6,7 @@ A toad wears a lily pad for a hat and calls it an umbrella. It croaks once befor
 
 [Standalone add-on](lilypad_toad.mcaddon) · [Blockbench project](lilypad_toad.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lilypad_toad ~ ~ ~`. This creature rig has 21 bones and 133 cubes. The entity has 16 health. It plays `croak` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lilypad_toad ~ ~ ~`. This creature rig has 21 bones and 140 cubes. The entity has 16 health. It plays `croak` every twelve seconds at rest.
 
 <!-- clips:start -->
 

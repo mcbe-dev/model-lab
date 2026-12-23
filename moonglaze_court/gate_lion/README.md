@@ -6,7 +6,7 @@ Two lions once flanked the court gate. One still stands, and it guards every doo
 
 [Standalone add-on](gate_lion.mcaddon) · [Blockbench project](gate_lion.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:gate_lion ~ ~ ~`. This creature rig has 31 bones and 164 cubes. The entity has 40 health. It plays `rear` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:gate_lion ~ ~ ~`. This creature rig has 30 bones and 171 cubes. The entity has 40 health. It plays `rear` every twelve seconds at rest.
 
 ## Commanded clips
 

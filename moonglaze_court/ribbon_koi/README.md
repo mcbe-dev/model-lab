@@ -6,13 +6,13 @@ A koi swims through moonlight as if it were water. Its two ribbons write the nam
 
 [Standalone add-on](ribbon_koi.mcaddon) · [Blockbench project](ribbon_koi.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:ribbon_koi ~ ~ ~`. This creature rig has 35 bones and 71 cubes. The entity has 18 health. It plays `leap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ribbon_koi ~ ~ ~`. This creature rig has 44 bones and 85 cubes. The entity has 18 health. It plays `leap` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 13.1 s
 
 ![ribbon_koi full animation reel](previews/ribbon_koi-all.gif)
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ribbon_koi idle](previews/ribbon_koi-idle.gif) | ![ribbon_koi swim](previews/ribbon_koi-swim.gif) |
 
-| [Leap](previews/ribbon_koi-leap.gif) · 2.4 s · hold | [Hit](previews/ribbon_koi-hit.gif) · 0.4 s · hold |
+| [Leap](previews/ribbon_koi-leap.gif) · 2.8 s · hold | [Hit](previews/ribbon_koi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ribbon_koi leap](previews/ribbon_koi-leap.gif) | ![ribbon_koi hit](previews/ribbon_koi-hit.gif) |
 

@@ -12,7 +12,7 @@ Enable both packs and run `/summon modelling:scroll_snail ~ ~ ~`. This creature 
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.55 s
+### All animations · 13.15 s
 
 ![scroll_snail full animation reel](previews/scroll_snail-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![scroll_snail idle](previews/scroll_snail-idle.gif) | ![scroll_snail crawl](previews/scroll_snail-crawl.gif) |
 
-| [Tuck](previews/scroll_snail-tuck.gif) · 3.4 s · hold | [Hit](previews/scroll_snail-hit.gif) · 0.45 s · hold |
+| [Tuck](previews/scroll_snail-tuck.gif) · 3.8 s · hold | [Hit](previews/scroll_snail-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![scroll_snail tuck](previews/scroll_snail-tuck.gif) | ![scroll_snail hit](previews/scroll_snail-hit.gif) |
 
-[Death](previews/scroll_snail-death.gif) · 2.6 s · hold
+[Death](previews/scroll_snail-death.gif) · 2.8 s · hold
 
 ![scroll_snail death](previews/scroll_snail-death.gif)
 

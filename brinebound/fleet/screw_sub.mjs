@@ -3,7 +3,7 @@ import {wave,cue,fall,out,chime,follow,ground,spin} from './moves.mjs'
 // and a grab under the bow.
 export function model({start,joint,use,box,strut,barrel,hoop,porthole,sidelight,stockOutlet,tag,sides,rad}){
  const p=start('screw_sub','dive','A one-seat salvage submarine that learned to steer itself. It cruises a hand above the seabed with its screw turning, and when the periscope spots something shiny it noses down and grabs it.',54,20,1,1.5,'#509b7d',.72,.24)
- use('body').pivot=[0,16,-1]
+ use('body').pivot=[0,16,0]
  barrel('plate',0,16,-2,7,12)
  for(const z of [-6.5,2.5])barrel('brass',0,16,z,7.5,2)
  barrel('plate',0,16,-9.5,6,3)

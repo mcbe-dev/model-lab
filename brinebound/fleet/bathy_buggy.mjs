@@ -15,7 +15,7 @@ export function model({kartStart,box,axle,seat,helm,boosterRig,launcherRig,mastR
   box('dark',s*7.2,9,-3.5,1,2,2)
   box('light',s*7.4,9,-3.5,1,1,1)
  }
- box('reef',0,8.5,-12,12,7,8)
+ box('reef',0,8.5,-12.5,12,7,7)
  box('reef',0,7.5,-12,12,5,6)
  box('bronze',0,12.5,-12,10,1,6)
  box('bronze',0,5.5,-16.5,16,2,1)

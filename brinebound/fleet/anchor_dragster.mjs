@@ -7,8 +7,7 @@ export function model({kartStart,use,box,strut,slab,porthole,axle,seat,helm,boos
  axle(false,9.5,5,9,5)
  // Unsprung axles stay with the wheels.
  use('body')
- box('iron',0,2.5,-13.5,8,1,2)
- for(const s of sides)box('iron',s*5.75,5,9,3,2,2)
+ for(const s of sides){box('iron',s*3.25,2.5,-13.5,2,1,2);box('iron',s*5.75,5,9,3,2,2)}
  use('chassis')
  // Shank, eye and lamp.
  box('steel',0,4.25,-13,5,4,10)
@@ -32,7 +31,7 @@ export function model({kartStart,use,box,strut,slab,porthole,axle,seat,helm,boos
  }
  seat(2,5,'leather')
  helm(11.5,-7)
- box('iron',0,6.5,-8.6,4,1,3)
+ box('iron',0,5.75,-8.6,4,1,3)
  // Engine over the crown.
  box('steel',0,3.5,11,4,2,12)
  box('enamel',0,7,10.75,10,6,8)
@@ -43,7 +42,7 @@ export function model({kartStart,use,box,strut,slab,porthole,axle,seat,helm,boos
  box('steel',0,3.75,17.5,7,3,4)
  box('steel',0,3.75,18.5,4,2,4,0,0,45)
  for(const s of sides){
-  const at=[[2,3.75,17.5],[7,4,17.75],[10.5,7,17],[12.5,11,15]].map(([x,y,z])=>[s*x,y,z])
+  const at=[[2,3.75,17.5],[7,4,17.75],[10.5,7,17.75],[12.5,11,15.75]].map(([x,y,z])=>[s*x,y,z])
   for(let i=1;i<at.length;i++)strut('steel',at[i-1],at[i],3)
   const d=[s*.15,.7,-.7],e=[s,-.1,.1],tip=k=>at[3].map((c,i)=>c+d[i]*k)
   slab('steel',tip(1.5),[6,3,1],e,d);slab('steel',tip(3.8),[4,2,1],e,d);slab('steel',tip(5.6),[2,2,1],e,d)

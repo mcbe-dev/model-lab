@@ -13,10 +13,10 @@ export function model({kartStart,use,box,hoop,porthole,axle,seat,helm,boosterRig
  axle(false,10,4.5,11,3)
  // The axles stay with the wheels. The front beam drops below the bow, with a coil spring at each end.
  use('body')
- box('iron',0,2,-12,13,1,2)
+ box('iron',0,1.25,-12,13,1,2)
  for(const s of sides){
   box('iron',s*7,3,-12,1,3,2)
-  box('coil',s*4,5,-12,2,5,2)
+  box('coil',s*4,4.25,-11.75,2,6,2)
   box('iron',s*7,4.5,11,3,2,2)
  }
  use('chassis')
@@ -27,8 +27,8 @@ export function model({kartStart,use,box,hoop,porthole,axle,seat,helm,boosterRig
   box('clinker',s*6,7.5,6,2,6,22)
   box('brass',s*6.25,10.5,6,2,1,22)
  }
- planking('enamel',[6,4.5,-5],[5,6,-11.5],3)
- planking('enamel',[5,6,-11.5],[2,7.5,-18.5],3)
+ planking('enamel',[6,4.5,-5],[5,6.5,-11.5],3)
+ planking('enamel',[5,6.5,-11.5],[2,8,-18.5],3)
  planking('clinker',[7,7.5,-5],[6.2,8.6,-11.5],6)
  planking('clinker',[6.2,8.6,-11.5],[3.4,10.2,-18.5],6)
  planking('brass',[7.25,10.5,-5],[6.45,11.6,-11.5],1)
@@ -47,7 +47,7 @@ export function model({kartStart,use,box,hoop,porthole,axle,seat,helm,boosterRig
  box('clinker',0,7.5,17,14,7,2)
  for(const s of sides){box('brass',s*5.5,9,18.5,2,2,2);box('iron',s*5.5,9,19.25,1,1,1)}
  boosterRig({y:6,z:12,top:10,hw:4,len:8})
- launcherRig({y:7,z:-11.5,top:10})
+ launcherRig({y:7,z:-11.5,top:10,lid:5})
  mastRig({x:-1.5,y:7,z:17,top:11})
  fan(0,6.5,19.4,4,3,3)
  hoop('enamel',0,16.5,6.75,4,2,2,'z',a=>a%90)

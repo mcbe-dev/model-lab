@@ -6,7 +6,7 @@ A tetsubin kettle bolted to a racing frame. The bamboo handle arches over the se
 
 [Standalone add-on](kettle_kart.mcaddon) · [Blockbench project](kettle_kart.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:kettle_kart ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 80 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:kettle_kart ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 123 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 
@@ -31,7 +31,7 @@ These actions run from entity events and play over the current base clip and lay
 
 ## Animation gallery · 23 clips
 
-### All animations · 51.7 s
+### All animations · 50.9 s
 
 ![kettle_kart full animation reel](previews/kettle_kart-all.gif)
 
@@ -43,11 +43,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kettle_kart-idle.gif) · 2 s · loop | [Drive](previews/kettle_kart-drive.gif) · 1.95 s · loop |
+| [Idle](previews/kettle_kart-idle.gif) · 2 s · loop | [Drive](previews/kettle_kart-drive.gif) · 1.75 s · loop |
 |:---:|:---:|
 | ![kettle_kart idle](previews/kettle_kart-idle.gif) | ![kettle_kart drive](previews/kettle_kart-drive.gif) |
 
-| [Reverse](previews/kettle_kart-reverse.gif) · 3.9 s · loop | [Steer left](previews/kettle_kart-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/kettle_kart-reverse.gif) · 3.5 s · loop | [Steer left](previews/kettle_kart-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![kettle_kart reverse](previews/kettle_kart-reverse.gif) | ![kettle_kart steer_left](previews/kettle_kart-steer_left.gif) |
 

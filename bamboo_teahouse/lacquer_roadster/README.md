@@ -6,7 +6,7 @@ A long red-lacquer roadster with jade racing stripes and a bamboo spoiler. It wa
 
 [Standalone add-on](lacquer_roadster.mcaddon) · [Blockbench project](lacquer_roadster.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:lacquer_roadster ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 83 cubes. The entity has 34 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:lacquer_roadster ~ ~ ~`, then right-click it to ride. This kart rig has 23 bones and 125 cubes. The entity has 34 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 
@@ -31,11 +31,11 @@ These actions run from entity events and play over the current base clip and lay
 
 ## Animation gallery · 23 clips
 
-### All animations · 49.4 s
+### All animations · 48.7 s
 
 ![lacquer_roadster full animation reel](previews/lacquer_roadster-all.gif)
 
-idle → drive ×5 → reverse ×3 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → rev → boost → nitro → ramp jump → spin → slip → launch → bump → respawn → item → show off → finish → hit → death
+idle → drive ×4 → reverse ×2 → steer left → steer right → drift left → drift right → spark 1 → spark 2 → rev → boost → nitro → ramp jump → spin → slip → launch → bump → respawn → item → show off → finish → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -43,11 +43,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lacquer_roadster-idle.gif) · 2 s · loop | [Drive](previews/lacquer_roadster-drive.gif) · 0.5 s · loop |
+| [Idle](previews/lacquer_roadster-idle.gif) · 2 s · loop | [Drive](previews/lacquer_roadster-drive.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![lacquer_roadster idle](previews/lacquer_roadster-idle.gif) | ![lacquer_roadster drive](previews/lacquer_roadster-drive.gif) |
 
-| [Reverse](previews/lacquer_roadster-reverse.gif) · 1 s · loop | [Steer left](previews/lacquer_roadster-steer_left.gif) · 2 s · loop |
+| [Reverse](previews/lacquer_roadster-reverse.gif) · 1.2 s · loop | [Steer left](previews/lacquer_roadster-steer_left.gif) · 2 s · loop |
 |:---:|:---:|
 | ![lacquer_roadster reverse](previews/lacquer_roadster-reverse.gif) | ![lacquer_roadster steer_left](previews/lacquer_roadster-steer_left.gif) |
 

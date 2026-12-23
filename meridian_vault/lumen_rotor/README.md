@@ -6,7 +6,7 @@ A starlight lantern that hangs from a four-blade rotor and patrols the high stac
 
 [Standalone add-on](lumen_rotor.mcaddon) · [Blockbench project](lumen_rotor.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:lumen_rotor ~ ~ ~`. This rig has 23 bones and 79 cubes.
+Enable both packs and run `/summon modelling:lumen_rotor ~ ~ ~`. This rig has 25 bones and 87 cubes.
 
 Parts that turn without end keep one running angle in game: **rotor** (540, 720, 760°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 

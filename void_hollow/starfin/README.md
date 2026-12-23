@@ -8,7 +8,7 @@ Once the shrine wakes, Starfin swims up through the dark with the last spark bal
 
 [Blockbench project](starfin.bbmodel) · [Individual add-on](starfin.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-51 cubes · 45 bones · 256×256 atlas · [32×32 gallery icon](starfin.png)
+110 cubes · 52 bones · 320×248 atlas · [32×32 gallery icon](starfin.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 17.4 s
 
 ![starfin full animation reel](previews/starfin-all.gif)
 
-summon → idle → fly ×2 → attack → ranged → hit → death
+summon → idle → fly → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/starfin-summon.gif) · 1.2 s · hold | [Idle](previews/starfin-idle.gif) · 3.2 s · loop |
+| [Summon](previews/starfin-summon.gif) · 1.2 s · hold | [Idle](previews/starfin-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![starfin summon](previews/starfin-summon.gif) | ![starfin idle](previews/starfin-idle.gif) |
 
-| [Fly](previews/starfin-fly.gif) · 1.2 s · loop | [Attack](previews/starfin-attack.gif) · 2.5 s · hold |
+| [Fly](previews/starfin-fly.gif) · 2.8 s · loop | [Attack](previews/starfin-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![starfin fly](previews/starfin-fly.gif) | ![starfin attack](previews/starfin-attack.gif) |
 

@@ -1,4 +1,6 @@
 import {side} from '../_build/sides.mjs'
+import {addRig} from './rigs/kit.mjs'
+import starfin from './rigs/starfin.mjs'
 // Coordinates use the horizontal center and the bottom of each box.
 export function addFriends(product,products){
  const sides=[-1,1]
@@ -66,26 +68,7 @@ export function addFriends(product,products){
   bone('tail',0,5,9)(0,3,11,4,3,5,'rock')
   paws(bone,7,5,5,5,5)
  }
- {
-  const bone=create('starfin','A whale calf that swims through the dark. A crystal crowns its back and a violet seam traces each half of its fluke.',13,46,
-   'The calf rises nose first, then sweeps both flippers back in a plunging ram.',
-   'The flippers bank in opposite directions while the broad fluke beats up and down.',1.16,1.45,true)
-  const head=bone('head',0,14,0)
-  head(0,8,-3,18,13,19,'iris')
-  head(0,6,-2,14,3,15,'armor')
-  head(0,21,-3,4,2,5,'plume')
-  head(0,23,-3,2,2,2,'crystal')
-  const tail=bone('tail',0,14,5)
-  tail(0,10,9,11,9,8,'rock')
-  tail(0,13,14,6,6,5,'rock')
-  for(const s of sides){
-   tail(s*4,17,17,8,3,6,'plume')
-   tail(s*7,18,20,4,2,3,'plume')
-   const wing=bone('wing_'+side(s),s*8,12,-2)
-   wing(s*11,10,0,7,3,7,'rock')
-   wing(s*15,9,2,3,3,5,'plume')
-  }
- }
+ addRig(product,products,starfin)
  {
   const bone=create('moon_owlet','A small owl with an obsidian mask, ivory ear tufts and a single violet eye.',14,38,
    'The owlet lifts its wings, extends its talons and dives feet first.',

@@ -6,13 +6,13 @@ This chick hatched inside a warm steamer and still thinks it is a bun. The apron
 
 [Standalone add-on](bao_chick.mcaddon) · [Blockbench project](bao_chick.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:bao_chick ~ ~ ~`. This juvenile rig has 8 bones and 21 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bao_chick ~ ~ ~`. This juvenile rig has 21 bones and 44 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 11.9 s
 
 ![bao_chick full animation reel](previews/bao_chick-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bao_chick-idle.gif) · 2.4 s · loop | [Walk](previews/bao_chick-walk.gif) · 0.7 s · loop |
+| [Idle](previews/bao_chick-idle.gif) · 3.6 s · loop | [Walk](previews/bao_chick-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![bao_chick idle](previews/bao_chick-idle.gif) | ![bao_chick walk](previews/bao_chick-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![bao_chick flutter](previews/bao_chick-flutter.gif) | ![bao_chick hit](previews/bao_chick-hit.gif) |
 
-[Death](previews/bao_chick-death.gif) · 1.8 s · hold
+[Death](previews/bao_chick-death.gif) · 2.4 s · hold
 
 ![bao_chick death](previews/bao_chick-death.gif)
 

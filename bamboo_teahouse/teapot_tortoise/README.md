@@ -6,17 +6,17 @@ The oldest guest of the house. The tea under the shell never cools and the lid r
 
 [Standalone add-on](teapot_tortoise.mcaddon) · [Blockbench project](teapot_tortoise.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:teapot_tortoise ~ ~ ~`. This creature rig has 11 bones and 64 cubes. The entity has 40 health. It plays `brew` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teapot_tortoise ~ ~ ~`. This creature rig has 23 bones and 133 cubes. The entity has 40 health. It plays `brew` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 14.3 s
 
 ![teapot_tortoise full animation reel](previews/teapot_tortoise-all.gif)
 
-idle → walk → brew → hit → death
+idle → walk ×2 → brew → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/teapot_tortoise-idle.gif) · 4 s · loop | [Walk](previews/teapot_tortoise-walk.gif) · 2 s · loop |
+| [Idle](previews/teapot_tortoise-idle.gif) · 4 s · loop | [Walk](previews/teapot_tortoise-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![teapot_tortoise idle](previews/teapot_tortoise-idle.gif) | ![teapot_tortoise walk](previews/teapot_tortoise-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![teapot_tortoise brew](previews/teapot_tortoise-brew.gif) | ![teapot_tortoise hit](previews/teapot_tortoise-hit.gif) |
 
-[Death](previews/teapot_tortoise-death.gif) · 2.4 s · hold
+[Death](previews/teapot_tortoise-death.gif) · 2.8 s · hold
 
 ![teapot_tortoise death](previews/teapot_tortoise-death.gif)
 

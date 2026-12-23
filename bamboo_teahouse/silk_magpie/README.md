@@ -6,17 +6,17 @@ A magpie folded from kitchen silk. It carries orders from the valley and returns
 
 [Standalone add-on](silk_magpie.mcaddon) · [Blockbench project](silk_magpie.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:silk_magpie ~ ~ ~`. This creature rig has 15 bones and 37 cubes. The entity has 14 health. It plays `swoop` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:silk_magpie ~ ~ ~`. This creature rig has 30 bones and 85 cubes. The entity has 14 health. It plays `swoop` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.1 s
+### All animations · 12.3 s
 
 ![silk_magpie full animation reel](previews/silk_magpie-all.gif)
 
-idle → fly ×3 → swoop → hit → death
+idle → fly ×2 → swoop → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/silk_magpie-idle.gif) · 2 s · loop | [Fly](previews/silk_magpie-fly.gif) · 0.8 s · loop |
+| [Idle](previews/silk_magpie-idle.gif) · 3.2 s · loop | [Fly](previews/silk_magpie-fly.gif) · 1.4 s · loop |
 |:---:|:---:|
 | ![silk_magpie idle](previews/silk_magpie-idle.gif) | ![silk_magpie fly](previews/silk_magpie-fly.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![silk_magpie swoop](previews/silk_magpie-swoop.gif) | ![silk_magpie hit](previews/silk_magpie-hit.gif) |
 
-[Death](previews/silk_magpie-death.gif) · 2 s · hold
+[Death](previews/silk_magpie-death.gif) · 2.6 s · hold
 
 ![silk_magpie death](previews/silk_magpie-death.gif)
 

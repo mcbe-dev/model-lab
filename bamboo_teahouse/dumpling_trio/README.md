@@ -6,13 +6,13 @@ Three dumplings escaped the same basket and never agreed on a leader. They settl
 
 [Standalone add-on](dumpling_trio.mcaddon) · [Blockbench project](dumpling_trio.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:dumpling_trio ~ ~ ~`. This creature rig has 22 bones and 54 cubes. The entity has 18 health. It plays `tower` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:dumpling_trio ~ ~ ~`. This creature rig has 32 bones and 93 cubes. The entity has 18 health. It plays `tower` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.6 s
+### All animations · 15.7 s
 
 ![dumpling_trio full animation reel](previews/dumpling_trio-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/dumpling_trio-idle.gif) · 2.4 s · loop | [Hop](previews/dumpling_trio-hop.gif) · 0.9 s · loop |
+| [Idle](previews/dumpling_trio-idle.gif) · 4 s · loop | [Hop](previews/dumpling_trio-hop.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![dumpling_trio idle](previews/dumpling_trio-idle.gif) | ![dumpling_trio hop](previews/dumpling_trio-hop.gif) |
 
-| [Tower](previews/dumpling_trio-tower.gif) · 4.4 s · hold | [Hit](previews/dumpling_trio-hit.gif) · 0.4 s · hold |
+| [Tower](previews/dumpling_trio-tower.gif) · 5 s · hold | [Hit](previews/dumpling_trio-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![dumpling_trio tower](previews/dumpling_trio-tower.gif) | ![dumpling_trio hit](previews/dumpling_trio-hit.gif) |
 
-[Death](previews/dumpling_trio-death.gif) · 1.8 s · hold
+[Death](previews/dumpling_trio-death.gif) · 2.7 s · hold
 
 ![dumpling_trio death](previews/dumpling_trio-death.gif)
 

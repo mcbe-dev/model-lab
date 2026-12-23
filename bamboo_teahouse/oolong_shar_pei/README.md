@@ -6,17 +6,17 @@ A wrinkled shar pei who waits on every table and has never spilled a drop. It ca
 
 [Standalone add-on](oolong_shar_pei.mcaddon) · [Blockbench project](oolong_shar_pei.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:oolong_shar_pei ~ ~ ~`. This creature rig has 17 bones and 40 cubes. The entity has 20 health. It plays `serve` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:oolong_shar_pei ~ ~ ~`. This creature rig has 36 bones and 80 cubes. The entity has 20 health. It plays `serve` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.1 s
+### All animations · 13.3 s
 
 ![oolong_shar_pei full animation reel](previews/oolong_shar_pei-all.gif)
 
-idle → walk ×3 → serve → hit → death
+idle → walk ×4 → serve → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/oolong_shar_pei-idle.gif) · 3.6 s · loop | [Walk](previews/oolong_shar_pei-walk.gif) · 0.8 s · loop |
+| [Idle](previews/oolong_shar_pei-idle.gif) · 3.6 s · loop | [Walk](previews/oolong_shar_pei-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![oolong_shar_pei idle](previews/oolong_shar_pei-idle.gif) | ![oolong_shar_pei walk](previews/oolong_shar_pei-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![oolong_shar_pei serve](previews/oolong_shar_pei-serve.gif) | ![oolong_shar_pei hit](previews/oolong_shar_pei-hit.gif) |
 
-[Death](previews/oolong_shar_pei-death.gif) · 2.4 s · hold
+[Death](previews/oolong_shar_pei-death.gif) · 2.6 s · hold
 
 ![oolong_shar_pei death](previews/oolong_shar_pei-death.gif)
 

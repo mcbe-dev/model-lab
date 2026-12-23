@@ -6,7 +6,7 @@ A hermit who answers every question with lunch. The broth in the bowl is older t
 
 [Standalone add-on](noodle_sage.mcaddon) · [Blockbench project](noodle_sage.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:noodle_sage ~ ~ ~`. This creature rig has 16 bones and 84 cubes. The entity has 60 health. It plays `tap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:noodle_sage ~ ~ ~`. This creature rig has 38 bones and 151 cubes. The entity has 60 health. It plays `tap` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 14.85 s
+### All animations · 15.05 s
 
 ![noodle_sage full animation reel](previews/noodle_sage-all.gif)
 
@@ -32,7 +32,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/noodle_sage-idle.gif) · 4 s · loop | [Walk](previews/noodle_sage-walk.gif) · 1.2 s · loop |
+| [Idle](previews/noodle_sage-idle.gif) · 4 s · loop | [Walk](previews/noodle_sage-walk.gif) · 1.3 s · loop |
 |:---:|:---:|
 | ![noodle_sage idle](previews/noodle_sage-idle.gif) | ![noodle_sage walk](previews/noodle_sage-walk.gif) |
 

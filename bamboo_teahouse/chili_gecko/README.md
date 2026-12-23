@@ -6,13 +6,13 @@ A gecko that naps in the spice drawer. Its tail curls tighter as the day gets ho
 
 [Standalone add-on](chili_gecko.mcaddon) · [Blockbench project](chili_gecko.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:chili_gecko ~ ~ ~`. This creature rig has 17 bones and 33 cubes. The entity has 12 health. It plays `spice` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:chili_gecko ~ ~ ~`. This creature rig has 29 bones and 79 cubes. The entity has 12 health. It plays `spice` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 12.9 s
 
 ![chili_gecko full animation reel](previews/chili_gecko-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/chili_gecko-idle.gif) · 3.2 s · loop | [Walk](previews/chili_gecko-walk.gif) · 0.8 s · loop |
+| [Idle](previews/chili_gecko-idle.gif) · 4 s · loop | [Walk](previews/chili_gecko-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![chili_gecko idle](previews/chili_gecko-idle.gif) | ![chili_gecko walk](previews/chili_gecko-walk.gif) |
 
-| [Spice](previews/chili_gecko-spice.gif) · 2.4 s · hold | [Hit](previews/chili_gecko-hit.gif) · 0.4 s · hold |
+| [Spice](previews/chili_gecko-spice.gif) · 2.8 s · hold | [Hit](previews/chili_gecko-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![chili_gecko spice](previews/chili_gecko-spice.gif) | ![chili_gecko hit](previews/chili_gecko-hit.gif) |
 
-[Death](previews/chili_gecko-death.gif) · 2 s · hold
+[Death](previews/chili_gecko-death.gif) · 2.4 s · hold
 
 ![chili_gecko death](previews/chili_gecko-death.gif)
 

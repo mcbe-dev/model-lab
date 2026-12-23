@@ -6,7 +6,7 @@ A pond frog who wraps sticky rice in lotus leaves for the morning crowd. It wear
 
 [Standalone add-on](lotus_frog.mcaddon) · [Blockbench project](lotus_frog.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:lotus_frog ~ ~ ~`. This creature rig has 12 bones and 32 cubes. The entity has 14 health. It plays `catch` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_frog ~ ~ ~`. This creature rig has 22 bones and 67 cubes. The entity has 14 health. It plays `catch` every twelve seconds at rest.
 
 <!-- clips:start -->
 

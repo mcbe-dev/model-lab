@@ -6,13 +6,13 @@ A reindeer wears the caravan bells and walks the last mile in front. Its antlers
 
 Download the [standalone add-on](bell_reindeer.mcaddon), open the [Blockbench project](bell_reindeer.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:bell_reindeer ~ ~ ~`. This creature rig has 9 bones and 44 cubes. The entity has 30 health. It plays `jingle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bell_reindeer ~ ~ ~`. This creature rig has 32 bones and 81 cubes. The entity has 30 health. It plays `jingle` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 14.6 s
 
 ![bell_reindeer full animation reel](previews/bell_reindeer-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bell_reindeer-idle.gif) · 3.6 s · loop | [Walk](previews/bell_reindeer-walk.gif) · 1.1 s · loop |
+| [Idle](previews/bell_reindeer-idle.gif) · 4.4 s · loop | [Walk](previews/bell_reindeer-walk.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![bell_reindeer idle](previews/bell_reindeer-idle.gif) | ![bell_reindeer walk](previews/bell_reindeer-walk.gif) |
 
-| [Jingle](previews/bell_reindeer-jingle.gif) · 2.6 s · hold | [Hit](previews/bell_reindeer-hit.gif) · 0.4 s · hold |
+| [Jingle](previews/bell_reindeer-jingle.gif) · 4 s · hold | [Hit](previews/bell_reindeer-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bell_reindeer jingle](previews/bell_reindeer-jingle.gif) | ![bell_reindeer hit](previews/bell_reindeer-hit.gif) |
 
-[Death](previews/bell_reindeer-death.gif) · 2.4 s · hold
+[Death](previews/bell_reindeer-death.gif) · 2.5 s · hold
 
 ![bell_reindeer death](previews/bell_reindeer-death.gif)
 

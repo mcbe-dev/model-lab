@@ -6,13 +6,13 @@ A samoyed in orange booties leads the sled team. It smiles at every storm, and t
 
 Download the [standalone add-on](sled_samoyed.mcaddon), open the [Blockbench project](sled_samoyed.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:sled_samoyed ~ ~ ~`. This creature rig has 15 bones and 47 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:sled_samoyed ~ ~ ~`. This creature rig has 33 bones and 62 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.35 s
+### All animations · 16.4 s
 
 ![sled_samoyed full animation reel](previews/sled_samoyed-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sled_samoyed-idle.gif) · 2.8 s · loop | [Walk](previews/sled_samoyed-walk.gif) · 0.8 s · loop |
+| [Idle](previews/sled_samoyed-idle.gif) · 4 s · loop | [Walk](previews/sled_samoyed-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![sled_samoyed idle](previews/sled_samoyed-idle.gif) | ![sled_samoyed walk](previews/sled_samoyed-walk.gif) |
 
-| [Run](previews/sled_samoyed-run.gif) · 0.5 s · loop | [Shake](previews/sled_samoyed-shake.gif) · 2.4 s · hold |
+| [Run](previews/sled_samoyed-run.gif) · 0.55 s · loop | [Shake](previews/sled_samoyed-shake.gif) · 3.4 s · hold |
 |:---:|:---:|
 | ![sled_samoyed run](previews/sled_samoyed-run.gif) | ![sled_samoyed shake](previews/sled_samoyed-shake.gif) |
 
-| [Hit](previews/sled_samoyed-hit.gif) · 0.4 s · hold | [Death](previews/sled_samoyed-death.gif) · 1.8 s · hold |
+| [Hit](previews/sled_samoyed-hit.gif) · 0.4 s · hold | [Death](previews/sled_samoyed-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![sled_samoyed hit](previews/sled_samoyed-hit.gif) | ![sled_samoyed death](previews/sled_samoyed-death.gif) |
 

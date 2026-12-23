@@ -42,6 +42,9 @@
       "spawn_egg": {
         "base_color": "#f0e6d8",
         "overlay_color": "#8cc6b8"
+      },
+      "particle_effects": {
+        "stock_snow": "minecraft:falling_dust_top_snow_particle"
       }
     }
   }

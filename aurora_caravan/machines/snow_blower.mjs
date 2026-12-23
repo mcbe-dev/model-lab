@@ -33,6 +33,12 @@ addStyles({
   if (H > 3 && y === 2 && x > 1 && x < W - 2) return tone('black', x % 2)
   return tone('strap', (y === 0 ? 4 : y === H - 1 ? 1 : 3) - (noise(x, y, 8) > .78 ? 1 : 0))
  },
+ // The elbow of the chute wears a white hoop, which shows how far it bends.
+ blower_hoop(f) {
+  const {x, y, side} = f
+  if (side > 3 || y < 2 || y > 3) return coat('orange', f)
+  return tone('fur', (y === 2 ? 6 : 4) - (noise(x, y, side) > .8 ? 1 : 0))
+ },
  // The end of the chute: a dark throat in a brass lip.
  blower_mouth(f) {
   if (f.side !== 4) return coat('orange', f)
@@ -111,7 +117,7 @@ export function model(creature) {
  for (let i = -2; i < 3; i++) box('steel', i * 4.4, 1.5, -20, 2, 1, 2, {yaw: 45})
  for (const s of sides) {
   box('cowl:' + (s > 0 ? 0 : 2), s * 12, 6, -14, 2, 9, 12)
-  box('cowl:' + (s > 0 ? 0 : 2), s * 12, 12, -14, 2, 3, 9)
+  box('livery', s * 12, 12, -14, 2, 3, 9)
   box('iron', s * 12, 1, -14, 3, 1, 11)
   box('iron', s * 5, 7, -5.5, 2, 3, 3)
  }
@@ -145,7 +151,7 @@ export function model(creature) {
  box('brass', -9.5, 23.3, -13.5, 6, 1, 6)
  bone('spout', -9.5, 24, -13.5, 'chute')
  box('livery', -10.3, 25.9, -13.5, 5, 7, 5, {roll: 18})
- box('livery', -12.9, 29.9, -13.5, 6, 6, 6, {roll: 48})
+ box('blower_hoop', -12.9, 29.9, -13.5, 6, 6, 6, {roll: 48})
  box('blower_mouth', -16.7, 32, -13.5, 6, 5, 7, {roll: 78})
  bone('flap', -18.4, 35.3, -13.5, 'spout')
  box('brass', -20.7, 34.3, -13.5, 1, 5, 8, {roll: 113})

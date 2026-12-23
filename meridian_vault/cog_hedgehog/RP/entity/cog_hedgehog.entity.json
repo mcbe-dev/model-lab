@@ -32,8 +32,8 @@
         "controller.render.modelling.cog_hedgehog"
       ],
       "spawn_egg": {
-        "base_color": "#bf904e",
-        "overlay_color": "#2b243b"
+        "base_color": "#e2a95a",
+        "overlay_color": "#62383a"
       }
     }
   }

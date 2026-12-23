@@ -6,17 +6,17 @@ A hedgehog with brass cog teeth for spines. When startled it curls into a gear a
 
 [Standalone add-on](cog_hedgehog.mcaddon) · [Blockbench project](cog_hedgehog.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:cog_hedgehog ~ ~ ~`. This rig has 7 bones and 32 cubes.
+Enable both packs and run `/summon modelling:cog_hedgehog ~ ~ ~`. This rig has 27 bones and 69 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.6 s
+### All animations · 13.6 s
 
 ![cog_hedgehog full animation reel](previews/cog_hedgehog-all.gif)
 
-idle → walk ×5 → curl → hit → death
+idle → walk → curl → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/cog_hedgehog-idle.gif) · 3.2 s · loop | [Walk](previews/cog_hedgehog-walk.gif) · 0.5 s · loop |
+| [Idle](previews/cog_hedgehog-idle.gif) · 4.4 s · loop | [Walk](previews/cog_hedgehog-walk.gif) · 2.4 s · loop |
 |:---:|:---:|
 | ![cog_hedgehog idle](previews/cog_hedgehog-idle.gif) | ![cog_hedgehog walk](previews/cog_hedgehog-walk.gif) |
 
-| [Curl](previews/cog_hedgehog-curl.gif) · 2.6 s · hold | [Hit](previews/cog_hedgehog-hit.gif) · 0.4 s · hold |
+| [Curl](previews/cog_hedgehog-curl.gif) · 3.2 s · hold | [Hit](previews/cog_hedgehog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![cog_hedgehog curl](previews/cog_hedgehog-curl.gif) | ![cog_hedgehog hit](previews/cog_hedgehog-hit.gif) |
 
-[Death](previews/cog_hedgehog-death.gif) · 2 s · hold
+[Death](previews/cog_hedgehog-death.gif) · 2.3 s · hold
 
 ![cog_hedgehog death](previews/cog_hedgehog-death.gif)
 

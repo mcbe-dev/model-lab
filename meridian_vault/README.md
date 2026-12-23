@@ -156,7 +156,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Gnomon Beetle](gnomon_beetle/) | The beetle flips onto its back, kicks twice, curls its legs and rocks to rest. | 2.4 s |
 | [Chart Ferret](chart_ferret/) | The ferret startles under an arched back, its knees give way and it drops onto its side in a long curve. The tail falls last and the rolled chart stays strapped to its back. | 2.3 s |
 | [Brass Ibis](brass_ibis/) | The brass legs fold beneath the ibis. It sits down and lays its neck along the floor. | 2.4 s |
-| [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. | 2 s |
+| [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. A tired nose and four paws slip out, the gears wind down and the hubs go dark. | 2.3 s |
 | [Sextant Corgi](sextant_corgi/) | The corgi yelps, its short legs fold and it rolls onto its side. The spyglass comes to rest on its eyepiece, still pointing at the stars, and the sextant arm swings shut. | 2.4 s |
 | [Chime Dachshund](chime_dachshund/) | The bells jangle once more. The long dog lies down on its side and the bells fall still. | 2.4 s |
 | [Bookend Bulldog](bookend_bulldog/) | It huffs, its legs splay out and it flops onto its belly with its jaw on the floor. The books topple against each other but stay on the harness. | 2.4 s |

@@ -6,7 +6,7 @@ Scrap plates are its winter coat. The tusks never cool, so the smiths light thei
 
 [Standalone add-on](rivet_boar.mcaddon) · [Blockbench project](rivet_boar.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:rivet_boar ~ ~ ~`. This creature rig has 8 bones and 71 cubes. The entity has 80 health. It plays `snort` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:rivet_boar ~ ~ ~`. This creature rig has 41 bones and 89 cubes. The entity has 80 health. It plays `snort` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.85 s
+### All animations · 14.45 s
 
 ![rivet_boar full animation reel](previews/rivet_boar-all.gif)
 
@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![rivet_boar idle](previews/rivet_boar-idle.gif) | ![rivet_boar walk](previews/rivet_boar-walk.gif) |
 
-| [Charge](previews/rivet_boar-charge.gif) · 1.8 s · hold | [Snort](previews/rivet_boar-snort.gif) · 2.4 s · hold |
+| [Charge](previews/rivet_boar-charge.gif) · 2.2 s · hold | [Snort](previews/rivet_boar-snort.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![rivet_boar charge](previews/rivet_boar-charge.gif) | ![rivet_boar snort](previews/rivet_boar-snort.gif) |
 
-| [Hit](previews/rivet_boar-hit.gif) · 0.4 s · hold | [Death](previews/rivet_boar-death.gif) · 2 s · hold |
+| [Hit](previews/rivet_boar-hit.gif) · 0.4 s · hold | [Death](previews/rivet_boar-death.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![rivet_boar hit](previews/rivet_boar-hit.gif) | ![rivet_boar death](previews/rivet_boar-death.gif) |
 

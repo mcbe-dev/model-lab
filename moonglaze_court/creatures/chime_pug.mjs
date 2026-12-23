@@ -18,38 +18,59 @@ export const paints = ({drawing, styles, ramps, hash}) => ({
  },
  // Soft folds around the neck.
  pug_rolls: f => f.side < 4 && f.y % 3 === 2 && f.y < f.H - 1 ? ramps.marble[(f.x + f.y) % 5 ? 3 : 4] : styles.coat(f),
- // Worried folds over a pale face, darkening into the muzzle.
+ // One worried fold over both eyes. A pale rim keeps the dark mask off them.
  pug_brow: drawing({base: 'coat', faces: {front: `
-   ..cbb..bbc..
-   ....b..b....
-   .....bb.....
-   ....b..b....
-   ....cbbc....
-   a..bccccb..a
-   ba.cccccc.ab
-   abbccccccbba`}}),
- pug_crown: drawing({base: 'coat', faces: {top: `
-   ....bb....
-   ....cc....
-   ...bddb...
-   ...cddc...
-   ....cc....
-   ....bb....`}}),
+   ...bcccb...
+   .cb.....bc.
+   ....7b7....
+   ....bbb....
+   ....bbb....
+   7777bbb7777
+   .4bbbbbbb4.`}}),
+ pug_crown: drawing({base: 'coat', faces: {
+  front: `
+   ....b....
+   .........`,
+  top: `
+   ...cdc...
+   ....c....
+   ..bcdcb..
+   .b..c..b.
+   ...bcb...
+   ....b....`}}),
+ // Folded ears with a lit front edge.
+ pug_ear: drawing({base: 'coat:cobalt', faces: {sides: `
+   eddc
+   eccb
+   dccb`}}),
  // Glossy bulging eyes: the pale corners round them off.
  pug_eye: drawing({base: 'maw', faces: {front: `
-   5kk5
+   7kk7
    kLkk
-   kkkc
-   5cd5`}}),
+   kkkd
+   7cs7`}}),
  pug_mask: drawing({base: 'coat:cobalt', faces: {front: `
-   ccd..dcc
-   bccbbccb
-   bcckkccb
-   bccakccb`,
-  bottom: 'bbabbabb'}}),
+   cdddddc
+   bcckccb
+   bbbkbbb
+   bbbkbbb`}}),
+ // One soft flew: lit along the top, whisker dots, a rounded outer corner.
+ pug_flew: drawing({base: 'coat:cobalt', faces: {front: `
+   deed
+   cdcd
+   bccb`}}),
  // Upper legs melt into the barrel, so they skip the bright edge of a coat.
  pug_limb: f => styles.coat({...f, y: f.y + 2, H: f.H + 2}),
- // A breeze curls over each haunch.
+ // The breeze that rings the chime is brushed along the ribs and curls over each haunch.
+ pug_ribs: drawing({base: 'pug_fawn', faces: {sides: `
+   .........
+   ...bccb..
+   ..c....c.
+   ..c.cd.c.
+   ...cc..d.
+   cb....dc.
+   ..bccdb..
+   .........`}}),
  pug_breeze: drawing({base: 'pug_limb', faces: {sides: `
    ......
    ..de..
@@ -79,33 +100,36 @@ export function model(creature) {
   role: 'Companion', health: 14, collision: {width: .7, height: .9}, yaw: .7, pitch: .22
  })
  bone('heart', 0, 9, 3, null)
- box('pug_fawn', 0, 10.4, -.6, 11, 8, 9, {pitch: 3})
+ box('pug_ribs', 0, 10.4, -.6, 11, 8, 9, {pitch: 3})
  box('pug_fawn', 0, 10, 6.5, 10, 7, 7, {pitch: -4})
- box('plates', 0, 6.4, 2.6, 8, 2, 12)
+ box('plates', 0, 6.4, 2.6, 5, 2, 12)
 
  bone('head', 0, 13, -4)
  box('pug_rolls', 0, 13.6, -4.4, 10, 7, 4, {pitch: -8})
- box('pug_brow', 0, 16.8, -8.6, 12, 8, 8)
- box('pug_crown', 0, 20.6, -8.3, 10, 2, 6)
- // The muzzle hangs in two soft flews with the chin between them.
- box('pug_mask', 0, 14.5, -13.3, 8, 4, 2)
- box('coat:cobalt', 0, 12.3, -12, 4, 2, 3)
- for (const s of sides) box('coat:cobalt', s * 2.2, 12.8, -14.4, 3, 3, 2, {roll: -s * 6})
- box('coat:cobalt', 0, 17.7, -12.8, 3, 1, 1)
- box('nose', 0, 16, -14, 4, 2, 2)
+ // Cheeks and crown step back from the face, so the skull is round from every side.
+ box('pug_brow', 0, 16.7, -8.2, 11, 7, 8)
+ box('coat', 0, 16, -8.1, 13, 5, 6)
+ box('pug_crown', 0, 20.9, -8.3, 9, 2, 6)
+ box('coat', 0, 13, -8.8, 9, 2, 5)
+ // One short, broad muzzle: a flat mask, two full flews that meet in the middle and a chin.
+ box('pug_mask', 0, 14.4, -12.6, 7, 4, 3)
+ for (const s of sides) box('pug_flew', s * 2.35, 13.5, -14, 4, 3, 2)
+ box('coat:cobalt', 0, 12.3, -12.2, 5, 2, 3)
+ box('nose', 0, 16.8, -13.3, 3, 2, 3)
+ box('coat', 0, 18.6, -12.5, 3, 1, 1)
  for (const s of sides) {
   // Button ears: a stub on the crown whose tip folds down over the temple.
-  const fold = {roll: -s * 14, pivot: [s * 5, 21, -8]}
-  bone('ear_' + side(s), s * 4.8, 21, -8, 'head')
-  box('coat:cobalt', s * 5.4, 21.1, -8, 4, 2, 4, fold)
-  box('coat:cobalt', s * 7, 18.8, -8.9, 1, 4, 5, fold)
-  box('coat:cobalt', s * 7.2, 16.3, -9.6, 1, 2, 3, fold)
+  const fold = {roll: -s * 9, pivot: [s * 5.5, 20.2, -8.4]}
+  bone('ear_' + side(s), s * 5, 20.2, -8.4, 'head')
+  box('coat:cobalt', s * 5.4, 20.2, -8.4, 3, 2, 4, fold)
+  box('pug_ear', s * 7.3, 18.4, -8.8, 1, 3, 4, fold)
+  box('pug_ear', s * 7.6, 16.1, -9.9, 1, 2, 2, fold)
   use('head')
  }
- bone('eyes', 0, 17.2, -12.6, 'head')
- for (const s of sides) box('pug_eye', s * 3.7, 17.2, -12.55, 4, 4, 1)
- bone('tongue', 0, 12.4, -14.2, 'head')
- box('blush', 0, 11.6, -14.4, 2, 2, 1)
+ bone('eyes', 0, 17, -12.1, 'head')
+ for (const s of sides) box('pug_eye', s * 3.8, 17, -12.1, 4, 4, 1)
+ bone('tongue', 0, 12.7, -14, 'head')
+ box('blush', 0, 11.9, -14, 2, 2, 1)
 
  // The chime hangs from the collar in front of the chest, clear of both legs.
  bone('collar', 0, 10, -4)
@@ -136,7 +160,7 @@ export function model(creature) {
  for (const s of sides) {
   const n = side(s), x = s * 3.7
   bone('leg_front_' + n, x, 9, -2.2)
-  box('pug_limb', x + s * .2, 7.6, -2.2, 4, 5, 5)
+  box('pug_limb', x, 7.6, -2.2, 3, 5, 4)
   bone('shin_front_' + n, x, 5.2, -3, 'leg_front_' + n)
   box('coat:cobalt', x, 3.6, -2.7, 3, 4, 3)
   bone('paw_front_' + n, x, 1.9, -2.2, 'shin_front_' + n)
@@ -155,6 +179,12 @@ const legs = sides.flatMap(s => [['front', 1], ['rear', -1]].map(([name, knee]) 
 })))
 const stand = (p, step = () => ({})) => legs.forEach(leg => plant(p, leg.bones, {knee: leg.knee, ...step(leg)}))
 const reach = 3, duty = .54
+// How each leg comes to rest once the pug lies on its right side: turns for the leg, shin and paw.
+// The two lower legs stretch out, the upper ones fold and sag across them.
+const limbo = {
+ front_right: [[36], [-30], [20]], front_left: [[16, 0, -24], [-52], [30]],
+ rear_right: [[-26], [20], [-26]], rear_left: [[24, 0, -20], [-44], [6]]
+}
 
 export const motion = {
  fine: true,
@@ -189,7 +219,7 @@ export const motion = {
   p.move('tongue', 0, -.3 - .3 * wave(u, .3, 2))
   p.turn('tail_0', 4 * wave(u, .2, 2), 0, 14 * wave(u, .12))
   p.turn('tail_2', 5 * wave(u, .3, 2))
-  pace(p, u, legs, {duty, reach, raise: 2.2, roll: 14})
+  pace(p, u, legs, {duty, reach, raise: 2, roll: 13})
   hang(p, 'chime', 11 * wave(u, .32, 2), 9 * wave(u, .22))
   p.turn('clapper', -12 * wave(u, .4, 2), 0, 8 * wave(u, .3))
  },
@@ -228,28 +258,27 @@ export const motion = {
  },
  death(p, u) {
   // It sits down with a sigh, tips onto its side and goes soft; the chime comes to rest last.
-  const sit = ramp(u, .04, .24), tip = drop(u, .28, .5), land = accent(u, .5, .01, .12), limp = ramp(u, .46, .7)
-  const settle = wobble(u, .5, 5, 13), fold = sit * (1 - .55 * tip)
-  p.turn('heart', 21 * sit * (1 - tip), 8 * tip, 86 * tip - 7 * land)
-  p.move('heart', 5 * tip, 0, 0)
-  p.turn('head', -14 * sit + 12 * tip, 0, -14 * tip + 20 * limp + 7 * settle)
-  p.move('head', 0, 0, -.6 * tip)
-  for (const s of sides) {
-   const n = side(s)
-   p.turn('leg_rear_' + n, 62 * fold, 0, s * 6 * fold - (s > 0 ? 10 : 0) * limp)
-   p.turn('shin_rear_' + n, -50 * fold + 14 * limp)
-   p.turn('paw_rear_' + n, -26 * fold - 14 * limp)
-   p.turn('leg_front_' + n, -22 * sit * (1 - tip) + 10 * tip - 6 * settle, 0, -(s > 0 ? 10 : 0) * limp)
-   p.turn('shin_front_' + n, -20 * limp)
-   p.turn('paw_front_' + n, 12 * limp)
-   p.turn('ear_' + n, 0, 0, -s * 12 * sit + s * 14 * settle)
-  }
+  const sit = ramp(u, .03, .24), tip = drop(u, .28, .5), land = accent(u, .5, .01, .12), limp = ramp(u, .4, .66)
+  const settle = wobble(u, .5, 5, 13), held = 1 - ramp(u, .3, .42)
+  p.turn('heart', 20 * sit * (1 - tip), 8 * tip, 86 * tip - 6 * land)
+  p.move('heart', 5 * tip, -2.6 * sit * (1 - tip), 0)
+  // The big head is wider than the body, so it slides up a little to lie level with it.
+  p.turn('head', -14 * sit + 12 * tip, 0, -16 * tip + 14 * limp + 7 * settle)
+  p.move('head', 1.6 * tip, 0, -.6 * tip)
+  for (const s of sides) p.turn('ear_' + side(s), 0, 0, -s * 8 * sit + s * 12 * settle)
   p.grow('eyes', 1, 1 - .9 * ramp(u, .2, .5), 1)
   p.turn('tongue', 0, 0, -20 * limp)
   p.move('tongue', 0, -.7 * limp)
   p.turn('tail_0', 0, 0, 12 * tip - 8 * settle)
   p.turn('tail_1', 10 * limp)
   p.turn('tail_2', 14 * limp)
+  // The paws hold the floor while it sits and let go as it tips.
+  stand(p, ({name}) => ({z: name === 'rear' ? -1.6 * sit : 0}))
+  for (const {bones, name, s} of legs) bones.forEach((bone, i) => {
+   const [pitch, yaw = 0, roll = 0] = limbo[name + '_' + side(s)][i], late = ramp(u, .3 + .05 * i, .6 + .05 * i)
+   p.pose[bone].rotation = p.pose[bone].rotation.map(v => v * held)
+   p.turn(bone, pitch * late + (i ? 0 : 7 * settle), yaw * late, roll * late)
+  })
   hang(p, 'chime', 6 * sit * (1 - tip), -26 * limp - 14 * wobble(u, .5, 4, 8))
   p.turn('clapper', 0, 0, -18 * limp)
   p.land(1, /^(?!chime|clapper)/)

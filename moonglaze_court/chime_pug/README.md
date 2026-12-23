@@ -6,7 +6,7 @@ A pug that wears a porcelain wind chime on its collar. It snores in the pavilion
 
 [Standalone add-on](chime_pug.mcaddon) · [Blockbench project](chime_pug.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:chime_pug ~ ~ ~`. This companion rig has 24 bones and 45 cubes. The entity has 14 health. It plays `tilt` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:chime_pug ~ ~ ~`. This companion rig has 24 bones and 47 cubes. The entity has 14 health. It plays `tilt` every twelve seconds at rest.
 
 <!-- clips:start -->
 

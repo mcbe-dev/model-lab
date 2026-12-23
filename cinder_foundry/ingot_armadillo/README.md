@@ -6,17 +6,17 @@ It collects fresh ingots and keeps them warm on its back. Counting them is the o
 
 [Standalone add-on](ingot_armadillo.mcaddon) · [Blockbench project](ingot_armadillo.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:ingot_armadillo ~ ~ ~`. This creature rig has 14 bones and 61 cubes. The entity has 30 health. It plays `rattle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ingot_armadillo ~ ~ ~`. This creature rig has 27 bones and 90 cubes. The entity has 30 health. It plays `rattle` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.3 s
+### All animations · 15.4 s
 
 ![ingot_armadillo full animation reel](previews/ingot_armadillo-all.gif)
 
-idle → walk ×3 → rattle → hit → death
+idle → walk ×5 → rattle → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ingot_armadillo-idle.gif) · 2.8 s · loop | [Walk](previews/ingot_armadillo-walk.gif) · 0.8 s · loop |
+| [Idle](previews/ingot_armadillo-idle.gif) · 6 s · loop | [Walk](previews/ingot_armadillo-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![ingot_armadillo idle](previews/ingot_armadillo-idle.gif) | ![ingot_armadillo walk](previews/ingot_armadillo-walk.gif) |
 
-| [Rattle](previews/ingot_armadillo-rattle.gif) · 2 s · hold | [Hit](previews/ingot_armadillo-hit.gif) · 0.4 s · hold |
+| [Rattle](previews/ingot_armadillo-rattle.gif) · 3 s · hold | [Hit](previews/ingot_armadillo-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ingot_armadillo rattle](previews/ingot_armadillo-rattle.gif) | ![ingot_armadillo hit](previews/ingot_armadillo-hit.gif) |
 
-[Death](previews/ingot_armadillo-death.gif) · 1.8 s · hold
+[Death](previews/ingot_armadillo-death.gif) · 2.6 s · hold
 
 ![ingot_armadillo death](previews/ingot_armadillo-death.gif)
 

@@ -6,7 +6,7 @@ A magpie dipped tail first in cobalt glaze. It collects every shard that falls f
 
 [Standalone add-on](cobalt_magpie.mcaddon) · [Blockbench project](cobalt_magpie.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:cobalt_magpie ~ ~ ~`. This creature rig has 11 bones and 25 cubes. The entity has 8 health. It plays `peck` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cobalt_magpie ~ ~ ~`. This creature rig has 21 bones and 34 cubes. The entity has 8 health. It plays `peck` every twelve seconds at rest.
 
 <!-- clips:start -->
 

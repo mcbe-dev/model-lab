@@ -6,7 +6,7 @@ Two lions once flanked the court gate. One still stands, and it guards every doo
 
 [Standalone add-on](gate_lion.mcaddon) · [Blockbench project](gate_lion.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:gate_lion ~ ~ ~`. This creature rig has 11 bones and 84 cubes. The entity has 40 health. It plays `rear` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:gate_lion ~ ~ ~`. This creature rig has 31 bones and 164 cubes. The entity has 40 health. It plays `rear` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.85 s
+### All animations · 14.15 s
 
 ![gate_lion full animation reel](previews/gate_lion-all.gif)
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/gate_lion-idle.gif) · 3.2 s · loop | [Walk](previews/gate_lion-walk.gif) · 1.2 s · loop |
+| [Idle](previews/gate_lion-idle.gif) · 3.2 s · loop | [Walk](previews/gate_lion-walk.gif) · 1.05 s · loop |
 |:---:|:---:|
 | ![gate_lion idle](previews/gate_lion-idle.gif) | ![gate_lion walk](previews/gate_lion-walk.gif) |
 
-| [Rear](previews/gate_lion-rear.gif) · 2.8 s · hold | [Pounce](previews/gate_lion-pounce.gif) · 1.6 s · hold |
+| [Rear](previews/gate_lion-rear.gif) · 2.8 s · hold | [Pounce](previews/gate_lion-pounce.gif) · 2 s · hold |
 |:---:|:---:|
 | ![gate_lion rear](previews/gate_lion-rear.gif) | ![gate_lion pounce](previews/gate_lion-pounce.gif) |
 
-| [Hit](previews/gate_lion-hit.gif) · 0.4 s · hold | [Death](previews/gate_lion-death.gif) · 2.4 s · hold |
+| [Hit](previews/gate_lion-hit.gif) · 0.4 s · hold | [Death](previews/gate_lion-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![gate_lion hit](previews/gate_lion-hit.gif) | ![gate_lion death](previews/gate_lion-death.gif) |
 

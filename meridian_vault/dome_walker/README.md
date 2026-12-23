@@ -1,12 +1,12 @@
 # Dome Walker
 
-A small observatory on two brass piston legs. It walks to the open skylights and turns its dome to look for the evening star.
+A small observatory on four jointed brass legs. It walks to the open skylights, plants its feet and opens the dome to look for the evening star.
 
 ![Dome Walker 3d](previews/dome_walker-3d.png)
 
 [Standalone add-on](dome_walker.mcaddon) · [Blockbench project](dome_walker.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:dome_walker ~ ~ ~`. This rig has 5 bones and 21 cubes.
+Enable both packs and run `/summon modelling:dome_walker ~ ~ ~`. This rig has 22 bones and 147 cubes.
 
 <!-- clips:start -->
 

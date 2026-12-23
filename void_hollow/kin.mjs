@@ -13,7 +13,6 @@ import quillHedgehog from './rigs/quill_hedgehog.mjs'
 // and exaggerates one feature: ears, a geode back, a tail, a horn, a bell, wings,
 // quills, a throat sac, a cape or a crest.
 export function addKin(product,products){
- const sides=[-1,1]
  addRig(product,products,basaltHound)
  addRig(product,products,geodeCorgi)
  addRig(product,products,riftNewt)

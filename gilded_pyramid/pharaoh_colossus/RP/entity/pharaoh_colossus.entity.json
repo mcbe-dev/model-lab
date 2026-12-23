@@ -36,7 +36,7 @@
         "controller.render.modelling.pharaoh_colossus"
       ],
       "spawn_egg": {
-        "base_color": "#c4925a",
+        "base_color": "#d4b072",
         "overlay_color": "#f3c234"
       }
     }

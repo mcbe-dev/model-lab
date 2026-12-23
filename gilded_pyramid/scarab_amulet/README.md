@@ -4,7 +4,7 @@ A lapis scarab with gilded wings pushing a little gold sun. Thieves wore them fo
 
 ![Three-quarter view of Scarab Amulet](previews/scarab_amulet-3d.png)
 
-**13 wide × 5 high × 12 deep** · 9 cubes · [Blockbench source](scarab_amulet.bbmodel) · [Standalone add-on](scarab_amulet.mcaddon) · [Gilded Pyramid](../README.md)
+**16 wide × 6 high × 14 deep** · 14 cubes · [Blockbench source](scarab_amulet.bbmodel) · [Standalone add-on](scarab_amulet.mcaddon) · [Gilded Pyramid](../README.md)
 
 ## Hand poses
 

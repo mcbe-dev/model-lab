@@ -79,6 +79,8 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  }
  function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0,locators=null){
   const {bones,tex}=p,poses=p.reelPose??pose(p,clip,t)
+  // A guardian that sinks away as it dies is hidden by the floor, as it is in game.
+  const buried=p.rig?.sinks&&clip==='death'
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   const transforms={}
   for(const {name,pivot,parent,cubes=[],locators:anchors} of bones){
@@ -114,7 +116,8 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     if(audit){
      const {center,radii}=p.culling
      if(point.some((coord,i)=>Math.abs(coord-center[i])>=radii[i]))throw Error(p.id+' '+clip+' @ '+t+' outside exported geometry bounds')
-     p.edge=Math.min(p.edge,screen[0],screen[1],w-screen[0],h-screen[1])
+     const [x,y]=buried&&point[1]<0?project([point[0],0,point[2]]):screen
+     p.edge=Math.min(p.edge,x,y,w-x,h-y)
     }
     return screen
    }
@@ -140,6 +143,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     if(i<0||i>=1||j<0||j>=1)continue
     const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
     if(z<zbuf[idx])continue
+    if(buried&&(cy*cos(pitch)+(h/2-y-.5)/scale)*cos(pitch)+z*sin(pitch)<-.3)continue
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W,D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
@@ -182,12 +186,14 @@ function render(p,n,yaw,pitch,clip='',t=0,mode='hero',extra=1,offset){
  }
  return c.im
 }
+// A jointed guardian stands as it does in the first frame of idle. Its bind pose only sets the joints apart.
+const standing=p=>p.rig?'idle':''
 const views=[['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]
 const margin=p=>p.boss?1.06:1.12
 if(audit){
  for(const p of members){
   p.edge=Infinity
-  for(const [,a,e] of views)camera(100,100,a,e,p.span,p.center).place(p,'',0)
+  for(const [,a,e] of views)camera(100,100,a,e,p.span,p.center).place(p,standing(p),0)
   const c=camera(100,100,p.yaw,p.pitch,p.span*margin(p),p.center)
   for(const [clip,track] of Object.entries(p.clips)){
    for(let i=0;i<=track.animation_length*20;i++)c.place(p,clip,i/20)
@@ -209,11 +215,11 @@ for(const p of selected){
   continue
  }
  if(reelsOnly||!wanted('stills',p.id))continue
- for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e))
+ for(const [label,a,e] of views)save(p.out+label,render(p,480,a,e,standing(p)))
  save(p.out+'3d',render(p,720,yaw,pitch,p.action==='reveal'?'reveal':'idle',p.action==='reveal'?.8:0))
  const tex=pngFromModel(p)
  save(p.out+'texture',enlarge(tex,Math.max(2,Math.floor(768/tex.width))))
- const icon=render(p,32,yaw*.6,pitch,'',0,'icon')
+ const icon=render(p,32,yaw*.6,pitch,standing(p),0,'icon')
  save(p.dir+p.id,icon)
  save(p.out+'icon',enlarge(icon,10))
 }

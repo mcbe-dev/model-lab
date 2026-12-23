@@ -8,7 +8,7 @@ A gilded bowl on a sandstone pedestal that burns with the same red-orange fire a
 
 ## In the world
 
-Enable both packs and run `/give @s modelling:sun_brazier`. The model has 10 cubes in one bone. The block emits light level 15. Its collision box is 12 × 14 × 12 pixels. It keeps one fixed orientation.
+Enable both packs and run `/give @s modelling:sun_brazier`. The model has 14 cubes in one bone. The block emits light level 15. Its collision box is 12 × 14 × 12 pixels. It keeps one fixed orientation.
 
 ## Orthographic views
 
@@ -20,7 +20,7 @@ Enable both packs and run `/give @s modelling:sun_brazier`. The model has 10 cub
 
 ## Surface and silhouette
 
-| Box UV · 64 × 64 | Preview icon · 32 × 32 |
+| Box UV · 128 × 32 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Sun Brazier texture](previews/sun_brazier-texture.png) | ![Sun Brazier icon](previews/sun_brazier-icon.png) |
 

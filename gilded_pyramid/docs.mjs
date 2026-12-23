@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {products} from './models.mjs'
 import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
-import {deaths,actions} from './motion.mjs'
+import {sentences} from './motion.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
 process.chdir(import.meta.dirname)
 const write=(file,text)=>fs.writeFileSync(file,text.trim()+'\n')
@@ -37,13 +37,13 @@ ${products.map(p=>summon(p.id)).join('\n')}
 /event entity @e[type=modelling:pharaoh_colossus,c=1] modelling:death
 \`\`\`
 
-All seven are hostile. They hunt players within 20 blocks, 32 for the colossus, and never attack each other. Each one uses a delayed melee attack, so the hit lands on the strike frame of its attack clip. The colossus has ${boss.combat.health} health, a boss bar, full knockback resistance and fire immunity, and it ignores damage from its own minions. Every 16 seconds while it has a target within 24 blocks it can play its 3.2 second summoning and raise one group of minions in a circle around itself. Summoned minions vanish after 60 seconds.
+All seven are hostile. They hunt players within 20 blocks, 32 for the colossus, and never attack each other. Each one uses a delayed melee attack, so the hit lands on the strike frame of its attack clip. The colossus has ${boss.combat.health} health, a boss bar, full knockback resistance and fire immunity, and it ignores damage from its own minions. Every 16 seconds while it has a target within 24 blocks it can play its ${boss.lengths?.summon??3.2} second summoning and raise one group of minions in a circle around itself. Summoned minions vanish after 60 seconds.
 
 | Creature | Health | Attack damage | Summoning |
 | --- | ---: | ---: | --- |
 ${products.map(p=>'| ['+p.title+']('+p.id+'/) | '+p.combat.health+' | '+p.combat.damage+' | '+(p.boss?'Boss':summoned(p))+' |').join('\n')}
 
-Idle animation lives in the head, tail or crest while the guardian stays planted. Ammit takes low steps, and Apep undulates along the trailing tail without swinging its whole body. Babi’s tail arches upward near the rump and then hangs toward its tip. Pharaoh’s solid fists release vanilla sand dust during the slam; the offline preview approximates the effect. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly, drops its loot and then despawns. The \`modelling:death\` event starts the same sequence on demand. The colossus drops a [Golden Ankh](golden_ankh/), [Scarab Amulets](scarab_amulet/), gold ingots and lapis lazuli. The others sometimes drop an amulet, a [Canopic Jar](canopic_jar/), [Date Flatbread](date_flatbread/) or a [Bronze Khopesh](bronze_khopesh/).
+Idle animation lives in the head, tail or crest while the guardian stays planted. Ammit takes low steps, and Apep undulates along the trailing tail without swinging its whole body. Babi’s tail arches upward near the rump and then hangs toward its tip. Pharaoh’s solid fists release vanilla sand dust during the slam; the offline preview approximates the effect. The walk of the jointed guardians plays by the distance they cover, so their feet hold the ground at any speed. Damage triggers a brief recoil. A fatal blow is intercepted before it lands, so the creature never takes the vanilla sideways flop. It stops moving, plays the full death clip, holds the final pose briefly, drops its loot and then despawns. The \`modelling:death\` event starts the same sequence on demand. The colossus drops a [Golden Ankh](golden_ankh/), [Scarab Amulets](scarab_amulet/), gold ingots and lapis lazuli. The others sometimes drop an amulet, a [Canopic Jar](canopic_jar/), [Date Flatbread](date_flatbread/) or a [Bronze Khopesh](bronze_khopesh/).
 
 ## Building the tomb
 
@@ -65,11 +65,12 @@ npm run build
 npm test
 \`\`\`
 
-[Models](models.mjs) defines the silhouettes, joints, combat stats, summons and loot. [Blocks](blocks.mjs) defines the block geometry and their tiling surface patterns. [Items](items.mjs) defines the held models, their hold poses and icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Brinebound tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, behaviors, framing and GIF playback.
+[Models](models.mjs) lists the guardians with their combat stats, summons and loot. A jointed guardian has its own file in [rigs](rigs/), and the [guide](GUIDE.md) explains how to shape, paint, move and review one. [Blocks](blocks.mjs) defines the block geometry and their tiling surface patterns. [Items](items.mjs) defines the held models, their hold poses and icons. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube. [Motion](motion.mjs) sets the timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Brinebound tools. The [checks](check.mjs) cover the saved projects, the motion review, package links, texture bytes, UVs, animation tracks, behaviors, framing and GIF playback.
 
 ${status}`)
 for(const p of products){
  const {id,title,action,story,collision}=p,stem='previews/'+id+'-'
+ const {death,...clips}=sentences(p),deeds=Object.values(clips)
  const im=k=>'!['+title+' '+k+']('+stem+k+'.png)'
  const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
  write(id+'/README.md',`# ${title}
@@ -89,7 +90,7 @@ ${summon(id)}
 /event entity @e[type=modelling:${id},c=1] modelling:death
 \`\`\`
 
-${p.boss?'This is the boss of the collection. It shows a boss bar within 48 blocks, resists knockback and ignores fire and damage from its own minions.':'The colossus summons this creature. It also spawns from its own egg.'} It is hostile to players and has ${p.combat.health} health. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. ${Object.values(actions[id]).map(a=>a[1]).join(' ')} The delayed attack deals ${p.combat.damage} damage ${Math.round(p.strike*100)} percent of the way through the clip.${p.boss?' The colossus can summon '+p.summons.map(([id,n])=>n+' × '+name(id)).join(', ')+'. Each group has its own weight and the shared cooldown is 16 seconds.':''} ${deaths[id][1]} A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The \`modelling:death\` event starts the same sequence on demand.
+${p.boss?'This is the boss of the collection. It shows a boss bar within 48 blocks, resists knockback and ignores fire and damage from its own minions.':'The colossus summons this creature. It also spawns from its own egg.'} It is hostile to players and has ${p.combat.health} health. The collision box measures ${collision.width} blocks across and ${collision.height} blocks high. ${deeds.join(' ')} The delayed attack deals ${p.combat.damage} damage ${Math.round(p.strike*100)} percent of the way through the clip.${p.boss?' The colossus can summon '+p.summons.map(([id,n])=>n+' × '+name(id)).join(', ')+'. Each group has its own weight and the shared cooldown is 16 seconds.':''} ${death} A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The \`modelling:death\` event starts the same sequence on demand.
 
 ${gallery(id)}
 

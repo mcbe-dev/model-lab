@@ -4,7 +4,7 @@ An alabaster jar with a jackal head lid, sealed with resin. Ammit keeps them, an
 
 ![Three-quarter view of Canopic Jar](previews/canopic_jar-3d.png)
 
-**6 wide × 14 high × 7 deep** · 12 cubes · [Blockbench source](canopic_jar.bbmodel) · [Standalone add-on](canopic_jar.mcaddon) · [Gilded Pyramid](../README.md)
+**7 wide × 16 high × 9 deep** · 11 cubes · [Blockbench source](canopic_jar.bbmodel) · [Standalone add-on](canopic_jar.mcaddon) · [Gilded Pyramid](../README.md)
 
 ## Hand poses
 

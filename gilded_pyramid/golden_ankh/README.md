@@ -4,7 +4,7 @@ The key of life in beaten gold with a lapis inlay. The colossus carries one insi
 
 ![Three-quarter view of Golden Ankh](previews/golden_ankh-3d.png)
 
-**8 wide × 14 high × 3 deep** · 10 cubes · [Blockbench source](golden_ankh.bbmodel) · [Standalone add-on](golden_ankh.mcaddon) · [Gilded Pyramid](../README.md)
+**11 wide × 16 high × 3 deep** · 16 cubes · [Blockbench source](golden_ankh.bbmodel) · [Standalone add-on](golden_ankh.mcaddon) · [Gilded Pyramid](../README.md)
 
 ## Hand poses
 

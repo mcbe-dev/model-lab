@@ -95,14 +95,50 @@ export const styles = {
   if (y < H - 1 && petal !== 3) return pick(petal === 1 ? turq : lapis, 4 - y * .5)
   return gold[2 + (y === H - 1 ? 0 : 1)]
  },
- gilt: f => metal(gold, 2.6, f),
- flame(f) {
+ // The slim brazier column: one groove down the middle of every side.
+ flute(f) {
   const {x, y, W, H, side} = f
-  if (side === 4) return pick(blaze, 4 + (hash(x, y, 4) > .5 ? 1 : 0))
-  const core = 1 - Math.abs(x + .5 - W / 2) / (W / 2)
-  return pick(blaze, 1.4 + core * 2.6 + (1 - y / Math.max(1, H - 1)) * 1.2)
+  if (side >= 4) return sand[2]
+  if (y === 0) return gold[3]
+  return pick(sand, (x === W >> 1 ? 1 : x ? 3 : 4) - (y === H - 1 && x !== W >> 1 ? 1 : 0))
  },
- obsidian: f => metal(dark, 2.4, f)
+ // Pointed petals that open upward: turquoise with lapis between them, tied with gold underneath.
+ petals(f) {
+  const {x, y, W, side} = f
+  if (side === 4) return turq[rim(f) ? 2 : 4]
+  if (side === 5) return gold[rim(f) ? 1 : 2]
+  return Math.min(x, W - 1 - x) % 2 ? lapis[3] : turq[4]
+ },
+ // Calm beaten gold for the bowl: light on the upper edge, darker underneath.
+ bowl(f) {
+  const {x, y, W, side} = f
+  if (side === 4) return gold[rim(f) ? 2 : 4]
+  if (side === 5) return gold[rim(f) ? 1 : 2]
+  return gold[Math.min(x, W - 1 - x) % 3 ? 3 : 2]
+ },
+ // The rim: a bright lip over a row of lapis inlays that runs around all four sides.
+ lip(f) {
+  const {x, y, W, H, side} = f
+  if (side === 4) return gold[Math.max(x, y) % 4 === 3 ? 4 : 5]
+  if (side === 5) return gold[1]
+  if (y === 0) return gold[4]
+  const at = (x + (W === 10 ? 1 : 0)) % 4
+  return W < 2 ? gold[2] : at === 1 || at === 2 ? lapis[3] : gold[2]
+ },
+ // Charred lumps with glowing cracks between them. The cracks burn hotter toward the sun.
+ coals(f) {
+  const {x, y, W, side} = f
+  if (side !== 4) return dark[x % 3 ? 2 : 1]
+  const near = Math.max(Math.abs(x + .5 - W / 2), Math.abs(y + .5 - W / 2)) < 4
+  if (x % 3 === 0 || y % 3 === 0) return blaze[near ? 3 : 1]
+  return dark[hash(Math.floor(x / 3), Math.floor(y / 3), 7) > .5 ? 3 : 2]
+ },
+ // A round sun: pale in the middle of every side, deep orange where it curves away.
+ sun(f) {
+  const {x, y, W, H, side} = f
+  const away = Math.hypot(x + .5 - W / 2, y + .5 - H / 2)
+  return pick(blaze, 5.4 - away * 1.05 - (side === 5 ? 1 : 0))
+ }
 }
 
 function painter(p, extra = {}) {
@@ -157,13 +193,20 @@ block('faience_tile', 'Glazed faience tiles from the burial chamber floor, lapis
  const box = block('sun_brazier', 'A gilded bowl on a sandstone pedestal that burns with the same red-orange fire as the colossus heart.', {
   light: 15, solid: {origin: [-6, 0, -6], size: [12, 14, 12]}
  })
- box('ashlar', 0, 2, 0, 10, 4, 10)
- box('obsidian', 0, 5, 0, 6, 2, 6)
- box('gilt', 0, 7, 0, 4, 2, 4)
- box('gilt', 0, 9, 0, 10, 2, 10)
- box('gilt', 0, 11, 0, 12, 2, 12)
- box('flame', 0, 12.5, 0, 8, 1, 8)
- box('flame', 0, 14, 0, 5, 2, 5)
- box('flame', 0, 15.5, 0, 2, 1, 2)
- for (const x of [-1, 1]) box('gilt', x * 5.5, 12.5, 0, 1, 1, 4)
+ // Stepped foot, slim column, lotus collar, then a bowl that opens in steps to a wide rim.
+ box('ashlar', 0, 1, 0, 8, 2, 8)
+ box('bowl', 0, 2.5, 0, 5, 1, 5)
+ box('flute', 0, 4.5, 0, 3, 3, 3)
+ box('petals', 0, 6.5, 0, 5, 1, 5)
+ box('bowl', 0, 7.5, 0, 8, 1, 8)
+ box('bowl', 0, 8.5, 0, 10, 1, 10)
+ for (const s of [-1, 1]) {
+  box('lip', 0, 10, s * 5.5, 12, 2, 1)
+  box('lip', s * 5.5, 10, 0, 1, 2, 10)
+ }
+ // The sun rests on the coals. Three crossed boxes round it off from every side.
+ box('coals', 0, 9.5, 0, 10, 1, 10)
+ box('sun', 0, 13, 0, 6, 4, 4)
+ box('sun', 0, 13, 0, 4, 6, 4)
+ box('sun', 0, 13, 0, 4, 4, 6)
 }

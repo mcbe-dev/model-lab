@@ -1,6 +1,6 @@
 # Pharaoh Colossus
 
-A sandstone guardian raised to keep the pyramid of a forgotten king. A cursed sun burns in its chest, and when the tomb is opened it calls the old gods of chaos to its side.
+A guardian of packed desert sand raised to keep the pyramid of a forgotten king. A cursed sun burns in its chest, and when the tomb is opened it calls the old gods of chaos to its side.
 
 ![Pharaoh Colossus 3d](previews/pharaoh_colossus-3d.png)
 
@@ -15,13 +15,13 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:pharaoh_colossus,c=1] modelling:death
 ```
 
-This is the boss of the collection. It shows a boss bar within 48 blocks, resists knockback and ignores fire and damage from its own minions. It is hostile to players and has 320 health. The collision box measures 2.4 blocks across and 4.4 blocks high. The attack raises both fists over the nemes, holds them for a beat and brings them down together in front of the feet. The summoning spreads both arms, lifts the head and the winged sun and turns the chest disk a full circle while minions rise around the colossus. The planted body stays steady and the halo follows the lifting arms. The delayed attack deals 14 damage 50 percent of the way through the clip. The colossus can summon 3 × Sha Stalker, 2 × Serket Scorpion, 2 × Babi Baboon, 1 × Apep Serpent, 1 × Ammit Devourer, 1 × Sekhmet Lioness. Each group has its own weight and the shared cooldown is 16 seconds. The death clip staggers the colossus, lets the arms reach out and topples it face down onto the sand while the cursed sun stops turning. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+This is the boss of the collection. It shows a boss bar within 48 blocks, resists knockback and ignores fire and damage from its own minions. It is hostile to players and has 320 health. The collision box measures 2.4 blocks across and 4.4 blocks high. Both fists go up behind the mask and come down together, and the floor in front bursts into chunks of sand. It gathers the sun at its chest, then throws its arms wide while the feathers open into a full sunburst and the minions rise at 1.6 seconds. The delayed attack deals 14 damage 50 percent of the way through the clip. The colossus can summon 3 × Sha Stalker, 2 × Serket Scorpion, 2 × Babi Baboon, 1 × Apep Serpent, 1 × Ammit Devourer, 1 × Sekhmet Lioness. Each group has its own weight and the shared cooldown is 16 seconds. The legs crumble, the arms break off and the golem sinks into its own dune, with the gold mask on top and one hand still reaching out. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 15.5 s
+### All animations · 17.95 s
 
 ![pharaoh_colossus full animation reel](previews/pharaoh_colossus-all.gif)
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/pharaoh_colossus-summon.gif) · 3.2 s · hold | [Idle](previews/pharaoh_colossus-idle.gif) · 2.6 s · loop |
+| [Summon](previews/pharaoh_colossus-summon.gif) · 3.2 s · hold | [Idle](previews/pharaoh_colossus-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![pharaoh_colossus summon](previews/pharaoh_colossus-summon.gif) | ![pharaoh_colossus idle](previews/pharaoh_colossus-idle.gif) |
 
-| [Walk](previews/pharaoh_colossus-walk.gif) · 1.5 s · loop | [Attack](previews/pharaoh_colossus-attack.gif) · 2 s · hold |
+| [Walk](previews/pharaoh_colossus-walk.gif) · 1.6 s · loop | [Attack](previews/pharaoh_colossus-attack.gif) · 2 s · hold |
 |:---:|:---:|
 | ![pharaoh_colossus walk](previews/pharaoh_colossus-walk.gif) | ![pharaoh_colossus attack](previews/pharaoh_colossus-attack.gif) |
 
-| [Hit](previews/pharaoh_colossus-hit.gif) · 0.45 s · hold | [Death](previews/pharaoh_colossus-death.gif) · 3.2 s · hold |
+| [Hit](previews/pharaoh_colossus-hit.gif) · 0.5 s · hold | [Death](previews/pharaoh_colossus-death.gif) · 4 s · hold |
 |:---:|:---:|
 | ![pharaoh_colossus hit](previews/pharaoh_colossus-hit.gif) | ![pharaoh_colossus death](previews/pharaoh_colossus-death.gif) |
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 256 × 256 | Preview icon · 32 × 32 |
+| Box UV · 384 × 168 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Pharaoh Colossus texture](previews/pharaoh_colossus-texture.png) | ![Pharaoh Colossus icon](previews/pharaoh_colossus-icon.png) |
 
-The editable project contains 122 cubes. Inspect the [geometry](RP/models/entity/pharaoh_colossus.geo.json), [texture](RP/textures/entity/pharaoh_colossus.png), [clips](RP/animations/pharaoh_colossus.animation.json), [controller](RP/animation_controllers/pharaoh_colossus.json) and [behavior](BP/entities/pharaoh_colossus.json) and [loot](BP/loot_tables/entities/pharaoh_colossus.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 176 cubes. Inspect the [geometry](RP/models/entity/pharaoh_colossus.geo.json), [texture](RP/textures/entity/pharaoh_colossus.png), [clips](RP/animations/pharaoh_colossus.animation.json), [controller](RP/animation_controllers/pharaoh_colossus.json) and [behavior](BP/entities/pharaoh_colossus.json) and [loot](BP/loot_tables/entities/pharaoh_colossus.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

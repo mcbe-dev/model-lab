@@ -32,7 +32,7 @@
         "controller.render.modelling.sha_stalker"
       ],
       "spawn_egg": {
-        "base_color": "#75171f",
+        "base_color": "#bd4a29",
         "overlay_color": "#f3c234"
       }
     }

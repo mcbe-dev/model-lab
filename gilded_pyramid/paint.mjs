@@ -1,4 +1,5 @@
 import {PNG} from 'pngjs'
+import {describe} from './rigs/face.mjs'
 // Six tones per material, darkest first. The tomb palette: sandstone, gold leaf, lapis, faience,
 // obsidian, linen wraps, Set red, lion hide, crocodile green, hippo grey and two glow ramps.
 export const colors={
@@ -34,6 +35,7 @@ export function paint(p){
   height=2**Math.ceil(Math.log2(y+line))
  }while(height>width)
  const im=new PNG({width,height})
+ if(p.paints)return surface(im,boxes,p.paints)
  for(const {uv:[u,v],size:[w,h,d],paint} of boxes){
   function face(a,b,W,H,top=0){
    for(let y=0;y<H;y++)for(let x=0;x<W;x++){
@@ -73,6 +75,19 @@ export function paint(p){
   }
   face(d,0,w,d,1);face(d+w,0,w,d,-1)
   face(0,d,d,h);face(d,d,w,h);face(d+w,d,d,h);face(w+2*d,d,w,h)
+ }
+ return im
+}
+// Jointed guardians bring one rule per material. The rule sees each texel in the box's own directions.
+function surface(im,boxes,paints){
+ for(const cube of boxes){
+  const [u,v]=cube.uv,[w,h,d]=cube.size,rule=paints[cube.paint]
+  for(const [side,a,b,W,H] of [[0,0,d,d,h],[1,d,d,w,h],[2,d+w,d,d,h],[3,w+2*d,d,w,h],[4,d,0,w,d],[5,d+w,0,w,d]])
+   for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const color=rule(describe(side,x,y,W,H,cube))
+    if(!(color&255))throw Error(cube.paint+' leaves a hole at '+[side,x,y])
+    im.data.writeUInt32BE(color,4*((v+b+y)*im.width+u+a+x))
+   }
  }
  return im
 }

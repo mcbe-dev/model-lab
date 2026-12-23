@@ -1,6 +1,6 @@
 # Ammit Devourer
 
-Ammit waits beside the scales of judgement. Hearts heavier than the feather are hers to eat. The colossus lets her loose on thieves who come for the gold.
+She waits beside the scales of the dead. A heart that weighs more than the feather is hers, and in the opened tomb she no longer waits for the verdict.
 
 ![Ammit Devourer 3d](previews/ammit_devourer-3d.png)
 
@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:ammit_devourer,c=1] modelling:death
 ```
 
-The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 46 health. The collision box measures 1.4 blocks across and 1.5 blocks high. The attack rears the crocodile head, opens the jaw to its widest and snaps it shut on the spot ahead. The delayed attack deals 7 damage 47 percent of the way through the clip. The death clip gapes the jaw, sags the hindquarters and rolls the devourer onto its side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+The colossus summons this creature. It also spawns from its own egg. It is hostile to players and has 46 health. The collision box measures 1.4 blocks across and 1.5 blocks high. Crouches with a bristling mane and a gaping jaw, lunges, clamps shut and twists her head in a death roll. The delayed attack deals 7 damage 47 percent of the way through the clip. Roars once more, drops on her chin and slumps to one side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly, drops its loot and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.75 s
+### All animations · 11.35 s
 
 ![ammit_devourer full animation reel](previews/ammit_devourer-all.gif)
 
-idle → walk ×3 → attack → hit → death
+idle → walk ×2 → attack → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,7 +33,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ammit_devourer-idle.gif) · 2.6 s · loop | [Walk](previews/ammit_devourer-walk.gif) · 1 s · loop |
+| [Idle](previews/ammit_devourer-idle.gif) · 3.4 s · loop | [Walk](previews/ammit_devourer-walk.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![ammit_devourer idle](previews/ammit_devourer-idle.gif) | ![ammit_devourer walk](previews/ammit_devourer-walk.gif) |
 
@@ -41,7 +41,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![ammit_devourer attack](previews/ammit_devourer-attack.gif) | ![ammit_devourer hit](previews/ammit_devourer-hit.gif) |
 
-[Death](previews/ammit_devourer-death.gif) · 2.2 s · hold
+[Death](previews/ammit_devourer-death.gif) · 2.6 s · hold
 
 ![ammit_devourer death](previews/ammit_devourer-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 |
+| Box UV · 256 × 84 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Ammit Devourer texture](previews/ammit_devourer-texture.png) | ![Ammit Devourer icon](previews/ammit_devourer-icon.png) |
 
-The editable project contains 49 cubes. Inspect the [geometry](RP/models/entity/ammit_devourer.geo.json), [texture](RP/textures/entity/ammit_devourer.png), [clips](RP/animations/ammit_devourer.animation.json), [controller](RP/animation_controllers/ammit_devourer.json) and [behavior](BP/entities/ammit_devourer.json) and [loot](BP/loot_tables/entities/ammit_devourer.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 176 cubes. Inspect the [geometry](RP/models/entity/ammit_devourer.geo.json), [texture](RP/textures/entity/ammit_devourer.png), [clips](RP/animations/ammit_devourer.animation.json), [controller](RP/animation_controllers/ammit_devourer.json) and [behavior](BP/entities/ammit_devourer.json) and [loot](BP/loot_tables/entities/ammit_devourer.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The turquoise eyes and red-orange suns use emissive alpha. They do not illuminate nearby blocks. Minecraft import, targeting, attack timing, summoning, loot and material response still need a live world test.

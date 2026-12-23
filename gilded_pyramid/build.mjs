@@ -7,6 +7,8 @@ import {separateFaces} from '../_build/depth.mjs'
 import {products} from './models.mjs'
 import {paint,emissive} from './paint.mjs'
 import {animate,dustParticle} from './motion.mjs'
+import {bake,boneMatrices,cubeMatrix,corners} from './rigs/kit.mjs'
+import {mul} from './rigs/matrix.mjs'
 import {blocks,paintBlock} from './blocks.mjs'
 import {items,styles,itemIcon} from './items.mjs'
 process.chdir(import.meta.dirname)
@@ -39,6 +41,17 @@ function bundle(id,title,files,entries){
  }
  write(root(id)+'/'+id+'.mcaddon',zipSync(pack,{mtime:new Date(2025,0,1)}))
 }
+// The culling box in blocks. A jointed guardian gets half a block of room around every pose of every clip.
+function culling(p){
+ let side=0,low=0,high=0
+ for(const action of p.actions)for(const pose of bake(p,action)){
+  const mats=boneMatrices(p.bones,pose)
+  for(const {name,cubes} of p.bones)for(const cube of cubes)for(const [x,y,z] of corners(cube,mul(mats[name],cubeMatrix(cube)))){
+   side=Math.max(side,Math.abs(x),Math.abs(z));low=Math.min(low,y);high=Math.max(high,y)
+  }
+ }
+ return {width:2*Math.ceil(side/16+.5),height:Math.ceil((high-low)/16+1),middle:Math.round((high+low)/16)/2}
+}
 const all={}
 for(const p of products){
  const {id,title,mob,bones}=p,ns='modelling:'+id,geo='geometry.modelling.'+id,kind=mob?'entity':'blocks'
@@ -70,7 +83,8 @@ for(const p of products){
   }
  }
  const description={identifier:geo,texture_width:width,texture_height:height}
- if(mob)Object.assign(description,p.boss?{visible_bounds_width:16,visible_bounds_height:12,visible_bounds_offset:[0,2,0]}:{visible_bounds_width:8,visible_bounds_height:7,visible_bounds_offset:[0,1,0]})
+ const view=culling(p)
+ Object.assign(description,{visible_bounds_width:view.width,visible_bounds_height:view.height,visible_bounds_offset:[0,view.middle,0]})
  files['RP/models/'+kind+'/'+id+'.geo.json']={format_version:'1.16.0','minecraft:geometry':[{description,bones}]}
  files['RP/textures/entity/'+id+'.png']=emissive(im)
   const clips=animate(p),aliases={}
@@ -85,7 +99,7 @@ for(const p of products){
     }
    }
    if(clip.particle_effects)animators.effects={name:'Effects',type:'effect',keyframes:Object.entries(clip.particle_effects).flatMap(([time,events])=>events.map(({effect,locator},i)=>({channel:'particle',time:+time,uuid:uuid(name+'particle'+time+i),interpolation:'linear',data_points:[{effect,locator,file:'',script:''}]})))}
-   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,animators})
+   animations.push({name,uuid:uuid(name),length:clip.animation_length,loop:clip.loop===true?'loop':clip.loop?'hold':'once',snapping:20,...clip.anim_time_update?{anim_time_update:clip.anim_time_update}:{},animators})
   }
   files['RP/animations/'+id+'.animation.json']={format_version:'1.8.0',animations:clips}
  const ctl='controller.animation.modelling.'+id,rc='controller.render.modelling.'+id
@@ -109,7 +123,7 @@ for(const p of products){
   animations:{...aliases,state:ctl},...p.boss?{particle_effects:{fist_dust:dustParticle}}:{},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;'],animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:'#f3c234'}
  }}}
- const strike=clips['animation.modelling.'+id+'.attack'].animation_length
+ const strike=clips['animation.modelling.'+id+'.attack'].animation_length,cast=clips['animation.modelling.'+id+'.summon']?.animation_length
  const {health,damage,speed,reach}=p.combat
  // Minions hunt players only and never turn on the colossus or each other.
  const kin={test:'is_family',subject:'other',value:'gilded_pyramid'}
@@ -129,8 +143,8 @@ for(const p of products){
     'minecraft:behavior.delayed_attack':{priority:3,attack_once:false,track_target:true,require_complete_path:false,random_stop_interval:0,
      reach_multiplier:reach,speed_multiplier:1.15,attack_duration:strike,hit_delay_pct:p.strike},
     ...p.boss?{'minecraft:behavior.summon_entity':{priority:2,summon_choices:p.summons.map(([type,count,weight])=>({
-     min_activation_range:0,max_activation_range:24,cooldown_time:16,weight,cast_duration:3.2,particle_color:'#FF5EE8D4',
-     start_sound_event:'cast.spell',sequence:[{shape:'circle',target:'self',base_delay:1.6,delay_per_summon:.25,num_entities_spawned:count,
+     min_activation_range:0,max_activation_range:24,cooldown_time:16,weight,cast_duration:cast,particle_color:'#FF5EE8D4',
+     start_sound_event:'cast.spell',sequence:[{shape:'circle',target:'self',base_delay:cast/2,delay_per_summon:.25,num_entities_spawned:count,
       entity_type:'modelling:'+type,size:4,entity_lifespan:60,sound_event:'prepare.summon'}]}))}}:{}},
    'modelling:fading':{'minecraft:timer':{time:clips['animation.modelling.'+id+'.death'].animation_length+.5,looping:false,time_down_event:{event:'modelling:remove',target:'self'}},
     'minecraft:movement':{value:0},'minecraft:body_rotation_blocked':{}},
@@ -158,7 +172,7 @@ for(const p of products){
  // The death event skips the vanilla kill, so the loot is dropped by the fading rig through its own table.
  files['BP/loot_tables/entities/'+id+'.json']={pools:p.loot}
 
- write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:p.boss?[16,12,1]:[8,7,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
+ write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:[view.width,view.height,mob?view.middle:1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
  Object.assign(all,files)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)

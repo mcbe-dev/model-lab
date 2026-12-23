@@ -32,7 +32,7 @@
         "controller.render.modelling.apep_serpent"
       ],
       "spawn_egg": {
-        "base_color": "#211a27",
+        "base_color": "#1a142e",
         "overlay_color": "#f3c234"
       }
     }

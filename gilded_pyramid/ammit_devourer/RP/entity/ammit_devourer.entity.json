@@ -32,7 +32,7 @@
         "controller.render.modelling.ammit_devourer"
       ],
       "spawn_egg": {
-        "base_color": "#3f6d33",
+        "base_color": "#c98839",
         "overlay_color": "#f3c234"
       }
     }

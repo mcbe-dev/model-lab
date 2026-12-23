@@ -4,7 +4,7 @@ A bronze sickle sword with a linen-wrapped grip. Sekhmet's shadows carry them an
 
 ![Three-quarter view of Bronze Khopesh](previews/bronze_khopesh-3d.png)
 
-**2 wide × 15 high × 11 deep** · 7 cubes · [Blockbench source](bronze_khopesh.bbmodel) · [Standalone add-on](bronze_khopesh.mcaddon) · [Gilded Pyramid](../README.md)
+**3 wide × 16 high × 7 deep** · 10 cubes · [Blockbench source](bronze_khopesh.bbmodel) · [Standalone add-on](bronze_khopesh.mcaddon) · [Gilded Pyramid](../README.md)
 
 ## Hand poses
 
@@ -24,7 +24,7 @@ The attachable binds the `grip_root` bone to the hand slot and plays one fixed `
 
 ## Texture and icon
 
-| Model texture · 64 × 8 | Inventory icon · 16 × 16 |
+| Model texture · 64 × 16 | Inventory icon · 16 × 16 |
 |:---:|:---:|
 | ![Enlarged box UV texture](previews/bronze_khopesh-texture.png) | ![Enlarged icon](previews/bronze_khopesh-icon.png) |
 

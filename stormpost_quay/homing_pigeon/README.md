@@ -6,13 +6,13 @@ A pigeon flies the same route between two islands every day. It brings the reply
 
 [Standalone add-on](homing_pigeon.mcaddon) · [Blockbench project](homing_pigeon.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:homing_pigeon ~ ~ ~`. This creature rig has 7 bones and 31 cubes. The entity has 8 health. It plays `coo` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:homing_pigeon ~ ~ ~`. This creature rig has 24 bones and 52 cubes. The entity has 8 health. It plays `coo` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.1 s
+### All animations · 13.1 s
 
 ![homing_pigeon full animation reel](previews/homing_pigeon-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/homing_pigeon-idle.gif) · 2.4 s · loop | [Walk](previews/homing_pigeon-walk.gif) · 0.6 s · loop |
+| [Idle](previews/homing_pigeon-idle.gif) · 4 s · loop | [Walk](previews/homing_pigeon-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![homing_pigeon idle](previews/homing_pigeon-idle.gif) | ![homing_pigeon walk](previews/homing_pigeon-walk.gif) |
 
-| [Coo](previews/homing_pigeon-coo.gif) · 2.4 s · hold | [Hit](previews/homing_pigeon-hit.gif) · 0.4 s · hold |
+| [Coo](previews/homing_pigeon-coo.gif) · 3.6 s · hold | [Hit](previews/homing_pigeon-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![homing_pigeon coo](previews/homing_pigeon-coo.gif) | ![homing_pigeon hit](previews/homing_pigeon-hit.gif) |
 
-[Death](previews/homing_pigeon-death.gif) · 1.6 s · hold
+[Death](previews/homing_pigeon-death.gif) · 1.8 s · hold
 
 ![homing_pigeon death](previews/homing_pigeon-death.gif)
 

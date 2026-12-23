@@ -23,6 +23,10 @@
             {
               "ritual": "math.mod(q.life_time, 8) > 6.6"
             }
+          ],
+          "on_entry": [
+            "v.goal_rotor_right = 540;",
+            "v.goal_rotor_left = -540;"
           ]
         },
         "walk": {
@@ -41,6 +45,10 @@
             {
               "idle": "q.ground_speed < 0.03"
             }
+          ],
+          "on_entry": [
+            "v.goal_rotor_right = 720;",
+            "v.goal_rotor_left = -720;"
           ]
         },
         "ritual": {
@@ -62,6 +70,10 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_rotor_right = 720;",
+            "v.goal_rotor_left = -720;"
           ]
         },
         "hit": {
@@ -80,6 +92,10 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_rotor_right = 360;",
+            "v.goal_rotor_left = -360;"
           ]
         },
         "death": {

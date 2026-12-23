@@ -24,7 +24,19 @@
         "animate": [
           "state"
         ],
+        "initialize": [
+          "v.spin_rotor_right = 0.0;",
+          "v.rate_rotor_right = 540;",
+          "v.goal_rotor_right = 540;",
+          "v.spin_rotor_left = 0.0;",
+          "v.rate_rotor_left = -540;",
+          "v.goal_rotor_left = -540;"
+        ],
         "pre_animation": [
+          "v.rate_rotor_right = math.lerp(v.rate_rotor_right, v.goal_rotor_right, math.min(1.0, q.delta_time * 5));",
+          "v.spin_rotor_right = math.mod(v.spin_rotor_right + q.delta_time * v.rate_rotor_right, 360.0);",
+          "v.rate_rotor_left = math.lerp(v.rate_rotor_left, v.goal_rotor_left, math.min(1.0, q.delta_time * 5));",
+          "v.spin_rotor_left = math.mod(v.spin_rotor_left + q.delta_time * v.rate_rotor_left, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },

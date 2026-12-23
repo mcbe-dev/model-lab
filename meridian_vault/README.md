@@ -168,7 +168,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
 | [Windup Bear](windup_bear/) | The key ticks slower and slower and stops in the middle of a step. The toy bear hangs there on one leg, then tips over stiffly onto its side and shuts its eyes. | 2.4 s |
 | [Lumen Rotor](lumen_rotor/) | The rotor coughs and slows. The lantern drops faster and faster, tips onto a shutter, and the blade that meets the floor bends under it. | 2 s |
-| [Ledger Lifter](ledger_lifter/) | Both rotors stall. The lifter reels its crate in and settles nose down on the floor. | 2.2 s |
+| [Ledger Lifter](ledger_lifter/) | The left rotor stalls and the winch brake slips. The crate drops first and spills a ledger, then the frame comes down on it and leans on a bent skid. | 2.4 s |
 | [Catalog Cart](catalog_cart/) | An axle nut snaps and the front wheel rolls away, then topples flat. The cabinet drops onto that corner, the drawers slide out downhill and the lamp goes dark and droops onto the roof. | 2 s |
 | [Clock Hopper](clock_hopper/) | The hands race and stop. The piston buckles and the clock falls flat on its back with the bell still. | 2.2 s |
 | [Chart Skiff](chart_skiff/) | The fan winds down. The skiff loses its lift, drops onto its keel and lists to one side. | 2 s |

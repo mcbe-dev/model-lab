@@ -191,9 +191,9 @@ export function model(creature) {
  for (const s of sides) {
   const name = side(s), x = s * 3.1
   bone('leg_' + name, x, 8.4, 1, 'heart')
-  box('thigh', x + s * .2, 6.6, 1.6, 3, 4, 4, {pitch: -18})
+  box('thigh', x + s * .2, 6.2, 1.8, 3, 5, 4, {pitch: -20})
   bone('shin_' + name, x, 4.6, 2.8, 'leg_' + name)
-  box('shin', x, 4.1, 2.6, 2, 2, 2, {pitch: 20})
+  box('shin', x, 3.5, 2.3, 2, 2, 2, {pitch: 22})
   box('shin', x, 2.6, 1.9, 1, 4, 2, {pitch: 24})
   bone('paw_' + name, x, 1.2, 1.2, 'shin_' + name)
   box('toe:2', x, .5, -1.1, 1, 1, 6)
@@ -257,9 +257,9 @@ export const motion = {
   blink(p, t, [.7, 1.4, 3.2])
  },
  walk(p, u) {
-  gait(p, u, {order: gaits.waddle, stride: 5.8, rise: 1.8, duty: .62, tuck: 10})
+  gait(p, u, {order: gaits.waddle, stride: 5.8, rise: 1.5, duty: .62, tuck: 10})
   // The weight falls onto the planted foot, and the neck keeps the head upright.
-  p.move('heart', .8 * wave(u, .05), -.2 + .2 * wave(u, .15, 2))
+  p.move('heart', .8 * wave(u, .05), .2 + .2 * wave(u, .15, 2))
   p.turn('heart', 1, 5 * wave(u, .3), -5.5 * wave(u, .05))
   p.turn('chest', 0, -3 * wave(u, .3), 2 * wave(u, .05))
   const nod = dart(u)

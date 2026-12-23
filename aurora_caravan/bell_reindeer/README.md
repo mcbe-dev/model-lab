@@ -6,7 +6,7 @@ A reindeer wears the caravan bells and walks the last mile in front. Its antlers
 
 Download the [standalone add-on](bell_reindeer.mcaddon), open the [Blockbench project](bell_reindeer.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:bell_reindeer ~ ~ ~`. This creature rig has 32 bones and 81 cubes. The entity has 30 health. It plays `jingle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bell_reindeer ~ ~ ~`. This creature rig has 32 bones and 97 cubes. The entity has 30 health. It plays `jingle` every twelve seconds at rest.
 
 <!-- clips:start -->
 

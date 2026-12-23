@@ -6,13 +6,13 @@ A lemming keeps the caravan’s oldest map rolled up on its back. It reads it up
 
 Download the [standalone add-on](map_lemming.mcaddon), open the [Blockbench project](map_lemming.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:map_lemming ~ ~ ~`. This juvenile rig has 28 bones and 47 cubes. The entity has 6 health. It plays `read` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:map_lemming ~ ~ ~`. This juvenile rig has 29 bones and 54 cubes. The entity has 6 health. It plays `read` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 15.1 s
+### All animations · 15.5 s
 
 ![map_lemming full animation reel](previews/map_lemming-all.gif)
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![map_lemming idle](previews/map_lemming-idle.gif) | ![map_lemming scurry](previews/map_lemming-scurry.gif) |
 
-| [Read](previews/map_lemming-read.gif) · 5.4 s · hold | [Hit](previews/map_lemming-hit.gif) · 0.4 s · hold |
+| [Read](previews/map_lemming-read.gif) · 5.8 s · hold | [Hit](previews/map_lemming-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![map_lemming read](previews/map_lemming-read.gif) | ![map_lemming hit](previews/map_lemming-hit.gif) |
 

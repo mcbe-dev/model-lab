@@ -8,7 +8,7 @@ export default {
  build({bone, box, drum}) {
   car(bone, box, {
    front: {z: 9, r: 4, w: 4}, rear: {z: 9.5, r: 6, w: 5}, track: 11, deck: 8.5,
-   pan: 'steamer', shell: 'enamel', rail: 'weave', roof: 'weave', bonnet: 'weave', reverseBonnet: true,
+   rim: 'bamboo', pan: 'steamer', shell: 'enamel', rail: 'weave', roof: 'weave', bonnet: 'weave', reverseBonnet: true,
    pipe: [-4, 20.3, 9.5], whistle: [4, 17.5, 9]
   })
   bone('trim', 0, 7, 0, 'body')

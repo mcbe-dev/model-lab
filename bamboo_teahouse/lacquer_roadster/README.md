@@ -6,7 +6,7 @@ A long red-lacquer roadster with jade racing stripes and a bamboo spoiler. It wa
 
 [Standalone add-on](lacquer_roadster.mcaddon) · [Blockbench project](lacquer_roadster.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:lacquer_roadster ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 67 cubes. The entity has 34 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:lacquer_roadster ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 83 cubes. The entity has 34 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 

@@ -35,7 +35,7 @@ export default {
   box('rod', 4, 8, 10.5, 2, 2, 7)
   exhaust(bone, box, 'body', [4, 8, 14.5], [-4, 9, 8.5])
   axleCase(bone, box, 'chassis', [-3, 5, 10], [3, 4, 5])
-  wheel(bone, box, 'wheel_rear', 'chassis', 0, 5, 10, 10, 3, 1)
+  wheel(bone, box, 'wheel_rear', 'chassis', 0, 5, 10, 10, 3, 0, 'scarlet')
   bone('fork', 0, 14, -12, 'chassis')
   for (const s of sides) box('rod', s * 2.5, 10, -13, 1, 10, 1)
   box('rod', 0, 15.5, -12, 4, 1, 2)
@@ -45,6 +45,6 @@ export default {
   box('headlamp', 0, 15, -15, 5, 5, 3)
   box('enamel', 0, 18, -15, 6, 1, 4)
   box('enamel', 0, 11.5, -13, 4, 1, 9)
-  wheel(bone, box, 'wheel_front', 'fork', 0, 5, -13, 10, 3, 1)
+  wheel(bone, box, 'wheel_front', 'fork', 0, 5, -13, 10, 3, 0, 'scarlet')
  }
 }

@@ -1,13 +1,14 @@
 // World-space stock smoke is triggered at real exhaust and contact points; no mesh is animated as debris.
 export const stockAliases={stack:'minecraft:balloon_gas_particle',tire:'minecraft:balloon_gas_particle',skid_spark:'minecraft:balloon_gas_particle'}
 export const hasStockSmoke=p=>p.kart||p.id==='roaster_cart'
-export function addStockSmoke({id,kart,bones},clips){
+// A member can name its own outlets: `vent` is the chimney mouth of the roaster or the basket lid of the steamer racer.
+export function addStockSmoke({id,kart,bones,vent},clips){
  const bone=name=>bones.find(b=>b.name===name),stack=[],wheels=[]
  if(kart){
   const exhaust=bone('exhaust_mount'), whistle=bone('whistle')
   exhaust.locators={stack_0:exhaust.pivot};stack.push('stack_0')
   if(id==='steamer_racer'){
-   bone('trim').locators={basket_vent:[0,21.63,13.5]}
+   bone('trim').locators={basket_vent:vent??[0,21.63,13.5]}
    stack.push('basket_vent')
   }
   whistle.locators={whistle_smoke:[whistle.pivot[0],whistle.pivot[1]+2.6,whistle.pivot[2]]}
@@ -21,7 +22,8 @@ export function addStockSmoke({id,kart,bones},clips){
   }
  }else{
   // A small ascending train of stock puffs along the chimney centerline.
-  bone('heart').locators={stack_0:[3,25.1,-2],stack_1:[3,27,-2],stack_2:[3,29,-2]}
+  const [x,y,z]=vent??[3,25.1,-2]
+  bone('heart').locators={stack_0:[x,y,z],stack_1:[x,y+1.9,z],stack_2:[x,y+3.9,z]}
   stack.push('stack_0')
  }
  const windows={idle:[[.13,Infinity,.67,'stack',stack]],death:[[.13,.78,.31,'stack',stack]]}

@@ -7,13 +7,18 @@ import {side} from '../../_build/sides.mjs'
 // behind the rear hatch and the item launcher under the bonnet. Smoke and sparks are stock particles at locators.
 const facet = Math.SQRT2 - 1
 
-// An octagonal wheel from four turned slabs, with a brass hub cap that shows the spin.
-export function wheel(bone, box, name, parent, x, y, z, across, width, s) {
+// A round wheel: eight tread blocks around a recessed spoked rim, with a brass hub cap on the outer side `s` (on both
+// sides without one). `rim` is a color ramp: it paints the hoop on the sidewalls and the spokes, which show the turning.
+// The blocks stand on the floor within a quarter unit at every angle.
+export function wheel(bone, box, name, parent, x, y, z, across, width, s, rim = 'gold') {
  bone(name, x, y, z, parent)
- // One unit short of the full diameter: the slab corners and their face inflation stay above the floor at every angle.
- for (let i = 0; i < 4; i++) box('tire', x, y, z, width, across - 1, Math.round((across - 1) * facet), {pitch: i * 45})
- box('brassplate', x + s * (width / 2 + .5), y, z, 1, 3, 3)
- box('iron', x + s * (width / 2 + .5), y, z, 1, 1, Math.round(across * .7))
+ const middle = across / 2 - 1.2, block = Math.floor(across * facet + .4), inner = across > 10 ? across - 4 : across - 3
+ for (let i = 0; i < 8; i++) {
+  const a = i * Math.PI / 4
+  box('tread:' + rim, x, y + middle * Math.cos(a), z + middle * Math.sin(a), width - i % 2, 2, block, {pitch: i * 45})
+ }
+ box('spokes:' + rim, x, y, z, width - 2, inner, inner)
+ for (const out of s ? [s] : sides) box('brassplate', x + out * (width / 2 - .5), y, z, 2, 2, 2)
 }
 
 // The rear housing is hollow with a hinged hatch. Inside it rest the booster, the nitro core it carries,
@@ -86,7 +91,7 @@ export function car(bone, box, look) {
  axleCase(bone, box, 'heart', [0, Math.min(rear.r - 1, 4.5), rear.z], [6, 4, 5])
  for (const s of sides) {
   bone('knuckle_front_' + side(s), s * track, front.r, -front.z)
-  wheel(bone, box, 'wheel_front_' + side(s), 'knuckle_front_' + side(s), s * track, front.r, -front.z, 2 * front.r, front.w, s)
-  wheel(bone, box, 'wheel_rear_' + side(s), 'heart', s * track, rear.r, rear.z, 2 * rear.r, rear.w, s)
+  wheel(bone, box, 'wheel_front_' + side(s), 'knuckle_front_' + side(s), s * track, front.r, -front.z, 2 * front.r, front.w, s, look.rim)
+  wheel(bone, box, 'wheel_rear_' + side(s), 'heart', s * track, rear.r, rear.z, 2 * rear.r, rear.w, s, look.rim)
  }
 }

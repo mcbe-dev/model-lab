@@ -12,7 +12,8 @@ import {recoil} from '../machines/moves.mjs'
 const {sin, cos, PI, max, round} = Math
 const ease = t => 1 - (1 - unit(t)) ** 2.4
 
-export function kartMotion(kart) {
+// A kart may bring its own version of any clip: `moves(tools)` returns the clips it replaces.
+export function kartMotion(kart, moves = () => ({})) {
  const {id, bike, bones, front, rear, wheelTurns: [frontTurns, rearTurns]} = kart
  const fronts = bones.filter(b => b.name.startsWith('wheel_front')).map(b => b.name)
  const rears = bones.filter(b => b.name.startsWith('wheel_rear')).map(b => b.name)
@@ -64,7 +65,7 @@ export function kartMotion(kart) {
  }
  const pump = (u, at, width = .16) => arc((u - at) / width)
 
- return {
+ const shared = {
   clips: [
    {key: 'idle', length: 2, loop: true, base: true},
    {key: 'drive', length: driveLength, loop: true, base: true, travel: true, rate: rate(driveLength)},
@@ -231,4 +232,5 @@ export function kartMotion(kart) {
    p.land()
   }
  }
+ return {...shared, ...moves({shared, steer, drift, deploy, engine, lean, rollAbout, pump, ease, fronts, rears, knuckles})}
 }

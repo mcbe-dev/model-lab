@@ -11,5 +11,5 @@ const kart = (id, options) => product(products, id, {mob: true, kart: true, yaw:
 
 // The living guests, the machines and the karts: one file per member with its model, coats and motion.
 for (const {id, build, motion, ...options} of [...founders, ...guests, ...machines]) build(creature(id, options))
-for (const {id, build, ...options} of karts) build(kart(id, options))
+for (const {id, build, moves, ...options} of karts) build(kart(id, options))
 addBlocks(products)

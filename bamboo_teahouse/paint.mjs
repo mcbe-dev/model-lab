@@ -491,6 +491,23 @@ Object.assign(styles, {
   if (along % 3 === 1) return ramps.iron[0]
   return grain('iron', 2, f, .24, 1)
  },
+ // One block of a round tire, drawn with its tread on the top face: groove rows outside, and on the sidewalls a worn
+ // shoulder over a hoop in the ramp named after the colon.
+ tread(f, name = 'gold') {
+  const {x, y, W, H, side} = f, colors = ramps[name], top = colors.length - 1
+  if (side === 0 || side === 2) return y < H - 1 ? ramps.iron[(x + side) % 2 ? 3 : 4] : colors[x < W / 2 ? top - 1 : top - 2]
+  if (side === 4) return x % 2 ? ramps.iron[(x + y) % 3 ? 2 : 3] : ramps.iron[y % 2 ? 0 : 1]
+  return ramps.iron[(x + y) % 2 ? 1 : 0]
+ },
+ // Wheel rim in the ramp named after the colon: a lit hoop and four spokes over a dark well.
+ spokes(f, name = 'gold') {
+  const {x, y, W, H, side} = f
+  if (side > 3 || side % 2) return grain('iron', 1, f, .3, 1)
+  const X = Math.abs(x + .5 - W / 2), Y = Math.abs(y + .5 - H / 2), colors = ramps[name], top = colors.length - 1
+  if (rim(f) === 0) return colors[x + y < W - 1 ? top - 1 : 2]
+  if (Math.abs(X - Y) < .8) return colors[x + y < W - 1 ? top : 3]
+  return ramps.ink[(x + y) % 3 ? 0 : 1]
+ },
  // Quilted seat cushion: jade with gold stitch dots on a diamond grid.
  cushion(f) {
   const {x, y, side} = f

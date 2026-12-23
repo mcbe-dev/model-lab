@@ -6,7 +6,7 @@ A tetsubin kettle bolted to a racing frame. The bamboo handle arches over the se
 
 [Standalone add-on](kettle_kart.mcaddon) · [Blockbench project](kettle_kart.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:kettle_kart ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 64 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
+Enable both packs and run `/summon modelling:kettle_kart ~ ~ ~`, then right-click it to ride. This kart rig has 20 bones and 80 cubes. The entity has 30 health. See [Racing karts](../README.md#racing-karts) for how its base clips, steering and drift layers and actions play together. Each preview of a layer or an action plays it over the base clip, and a layer eases in and out the way its in-game weight does.
 
 ## Commanded clips
 

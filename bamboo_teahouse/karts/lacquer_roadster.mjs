@@ -9,7 +9,7 @@ export default {
  build({bone, box}) {
   car(bone, box, {
    front: {z: 12, r: 5, w: 4}, rear: {z: 10, r: 5, w: 5}, nose: 19, track: 11,
-   pan: 'iron', shell: 'enamel', rail: 'stripe', roof: 'enamel', bonnet: 'stripe',
+   rim: 'scarlet', pan: 'iron', shell: 'enamel', rail: 'stripe', roof: 'enamel', bonnet: 'stripe',
    pipe: [4, 20, 9], whistle: [-4, 17.5, 9]
   })
   bone('trim', 0, 7, 0, 'body')

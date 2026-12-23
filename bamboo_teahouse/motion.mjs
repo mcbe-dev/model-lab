@@ -7,6 +7,7 @@ import {bake} from './spin.mjs'
 import {founders} from './founders/index.mjs'
 import {guests} from './guests/index.mjs'
 import {machines} from './machines/index.mjs'
+import {karts} from './karts/index.mjs'
 import {kartMotion} from './karts/moves.mjs'
 import {unit} from './beats.mjs'
 
@@ -45,7 +46,7 @@ function poser(bones) {
 }
 
 export const motions = Object.fromEntries([...founders, ...guests, ...machines].map(({id, motion}) => [id, motion]))
-for (const kart of products.filter(p => p.kart)) motions[kart.id] = kartMotion(kart)
+for (const {id, moves} of karts) motions[id] = kartMotion(products.find(p => p.id === id), moves)
 export const alias = (id, find) => motions[id].clips.find(find)?.key
 export const travel = id => alias(id, c => c.travel || c.key === 'walk')
 export const gesture = id => alias(id, c => c.gesture)

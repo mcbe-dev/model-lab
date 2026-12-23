@@ -6,17 +6,17 @@ A malamute hauls the marker stones and builds a cairn at every turn of the trail
 
 Download the [standalone add-on](cairn_malamute.mcaddon), open the [Blockbench project](cairn_malamute.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:cairn_malamute ~ ~ ~`. This creature rig has 15 bones and 57 cubes. The entity has 34 health. It plays `dig` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cairn_malamute ~ ~ ~`. This creature rig has 39 bones and 64 cubes. The entity has 34 health. It plays `dig` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12 s
+### All animations · 16.1 s
 
 ![cairn_malamute full animation reel](previews/cairn_malamute-all.gif)
 
-idle → walk ×3 → dig → hit → death
+idle → walk ×2 → dig → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/cairn_malamute-idle.gif) · 3.2 s · loop | [Walk](previews/cairn_malamute-walk.gif) · 0.9 s · loop |
+| [Idle](previews/cairn_malamute-idle.gif) · 4.4 s · loop | [Walk](previews/cairn_malamute-walk.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![cairn_malamute idle](previews/cairn_malamute-idle.gif) | ![cairn_malamute walk](previews/cairn_malamute-walk.gif) |
 
-| [Dig](previews/cairn_malamute-dig.gif) · 2.8 s · hold | [Hit](previews/cairn_malamute-hit.gif) · 0.4 s · hold |
+| [Dig](previews/cairn_malamute-dig.gif) · 5.6 s · hold | [Hit](previews/cairn_malamute-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![cairn_malamute dig](previews/cairn_malamute-dig.gif) | ![cairn_malamute hit](previews/cairn_malamute-hit.gif) |
 
-[Death](previews/cairn_malamute-death.gif) · 2 s · hold
+[Death](previews/cairn_malamute-death.gif) · 2.4 s · hold
 
 ![cairn_malamute death](previews/cairn_malamute-death.gif)
 

@@ -6,13 +6,13 @@ A polar bear cub follows the caravan for the cocoa. Somebody gave it orange earm
 
 Download the [standalone add-on](polar_cub.mcaddon), open the [Blockbench project](polar_cub.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:polar_cub ~ ~ ~`. This juvenile rig has 7 bones and 30 cubes. The entity has 20 health. It plays `stand` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:polar_cub ~ ~ ~`. This juvenile rig has 24 bones and 62 cubes. The entity has 20 health. It plays `stand` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.4 s
+### All animations · 15.9 s
 
 ![polar_cub full animation reel](previews/polar_cub-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/polar_cub-idle.gif) · 3.2 s · loop | [Walk](previews/polar_cub-walk.gif) · 0.9 s · loop |
+| [Idle](previews/polar_cub-idle.gif) · 4.4 s · loop | [Walk](previews/polar_cub-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![polar_cub idle](previews/polar_cub-idle.gif) | ![polar_cub walk](previews/polar_cub-walk.gif) |
 
-| [Stand](previews/polar_cub-stand.gif) · 3.2 s · hold | [Hit](previews/polar_cub-hit.gif) · 0.4 s · hold |
+| [Stand](previews/polar_cub-stand.gif) · 4.8 s · hold | [Hit](previews/polar_cub-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![polar_cub stand](previews/polar_cub-stand.gif) | ![polar_cub hit](previews/polar_cub-hit.gif) |
 
-[Death](previews/polar_cub-death.gif) · 2 s · hold
+[Death](previews/polar_cub-death.gif) · 2.4 s · hold
 
 ![polar_cub death](previews/polar_cub-death.gif)
 

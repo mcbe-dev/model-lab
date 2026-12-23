@@ -6,17 +6,17 @@ A lemming keeps the caravan’s oldest map rolled up on its back. It reads it up
 
 Download the [standalone add-on](map_lemming.mcaddon), open the [Blockbench project](map_lemming.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:map_lemming ~ ~ ~`. This juvenile rig has 8 bones and 15 cubes. The entity has 6 health. It plays `read` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:map_lemming ~ ~ ~`. This juvenile rig has 28 bones and 47 cubes. The entity has 6 health. It plays `read` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.1 s
+### All animations · 15.1 s
 
 ![map_lemming full animation reel](previews/map_lemming-all.gif)
 
-idle → scurry ×5 → read → hit → death
+idle → scurry ×2 → read → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/map_lemming-idle.gif) · 2 s · loop | [Scurry](previews/map_lemming-scurry.gif) · 0.4 s · loop |
+| [Idle](previews/map_lemming-idle.gif) · 4 s · loop | [Scurry](previews/map_lemming-scurry.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![map_lemming idle](previews/map_lemming-idle.gif) | ![map_lemming scurry](previews/map_lemming-scurry.gif) |
 
-| [Read](previews/map_lemming-read.gif) · 3.2 s · hold | [Hit](previews/map_lemming-hit.gif) · 0.4 s · hold |
+| [Read](previews/map_lemming-read.gif) · 5.4 s · hold | [Hit](previews/map_lemming-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![map_lemming read](previews/map_lemming-read.gif) | ![map_lemming hit](previews/map_lemming-hit.gif) |
 
-[Death](previews/map_lemming-death.gif) · 1.6 s · hold
+[Death](previews/map_lemming-death.gif) · 2 s · hold
 
 ![map_lemming death](previews/map_lemming-death.gif)
 

@@ -6,13 +6,13 @@ A snow goose takes the roll call at every camp and honks at whoever is late. It 
 
 Download the [standalone add-on](snow_goose.mcaddon), open the [Blockbench project](snow_goose.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:snow_goose ~ ~ ~`. This creature rig has 9 bones and 18 cubes. The entity has 14 health. It plays `honk` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:snow_goose ~ ~ ~`. This creature rig has 32 bones and 55 cubes. The entity has 14 health. It plays `honk` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 15.75 s
 
 ![snow_goose full animation reel](previews/snow_goose-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/snow_goose-idle.gif) · 3.2 s · loop | [Walk](previews/snow_goose-walk.gif) · 0.8 s · loop |
+| [Idle](previews/snow_goose-idle.gif) · 4.6 s · loop | [Walk](previews/snow_goose-walk.gif) · 0.95 s · loop |
 |:---:|:---:|
 | ![snow_goose idle](previews/snow_goose-idle.gif) | ![snow_goose walk](previews/snow_goose-walk.gif) |
 
-| [Honk](previews/snow_goose-honk.gif) · 2.4 s · hold | [Hit](previews/snow_goose-hit.gif) · 0.4 s · hold |
+| [Honk](previews/snow_goose-honk.gif) · 4.6 s · hold | [Hit](previews/snow_goose-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![snow_goose honk](previews/snow_goose-honk.gif) | ![snow_goose hit](previews/snow_goose-hit.gif) |
 
-[Death](previews/snow_goose-death.gif) · 2 s · hold
+[Death](previews/snow_goose-death.gif) · 2.4 s · hold
 
 ![snow_goose death](previews/snow_goose-death.gif)
 

@@ -6,17 +6,17 @@ A hoary marmot stands guard on the rocks by the trail. One whistle means snow is
 
 Download the [standalone add-on](whistle_marmot.mcaddon), open the [Blockbench project](whistle_marmot.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:whistle_marmot ~ ~ ~`. This creature rig has 8 bones and 21 cubes. The entity has 14 health. It plays `whistle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:whistle_marmot ~ ~ ~`. This creature rig has 35 bones and 61 cubes. The entity has 14 health. It plays `whistle` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 15.4 s
 
 ![whistle_marmot full animation reel](previews/whistle_marmot-all.gif)
 
-idle → walk ×4 → whistle → hit → death
+idle → walk ×3 → whistle → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/whistle_marmot-idle.gif) · 3 s · loop | [Walk](previews/whistle_marmot-walk.gif) · 0.7 s · loop |
+| [Idle](previews/whistle_marmot-idle.gif) · 4.2 s · loop | [Walk](previews/whistle_marmot-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![whistle_marmot idle](previews/whistle_marmot-idle.gif) | ![whistle_marmot walk](previews/whistle_marmot-walk.gif) |
 
-| [Whistle](previews/whistle_marmot-whistle.gif) · 3.4 s · hold | [Hit](previews/whistle_marmot-hit.gif) · 0.4 s · hold |
+| [Whistle](previews/whistle_marmot-whistle.gif) · 5.2 s · hold | [Hit](previews/whistle_marmot-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![whistle_marmot whistle](previews/whistle_marmot-whistle.gif) | ![whistle_marmot hit](previews/whistle_marmot-hit.gif) |
 
-[Death](previews/whistle_marmot-death.gif) · 1.8 s · hold
+[Death](previews/whistle_marmot-death.gif) · 2.3 s · hold
 
 ![whistle_marmot death](previews/whistle_marmot-death.gif)
 

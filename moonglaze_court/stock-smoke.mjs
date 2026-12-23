@@ -28,10 +28,10 @@ export function addStockSmoke({kart,vents,bones},clips){
   for(const key of ['drift_left','drift_right'])windows[key]=[[.07,.92,.19,'tire',wheels]]
   windows.sparks=[[.65,1.78,.18,'skid_spark',wheels],[1.85,2.95,.12,'skid_spark',wheels]]
   windows.land=[[.12,.34,.12,'tire',wheels]]
-  windows.spin=[[.10,1.24,.20,'tire',wheels]]
-  windows.launch=[[1.24,1.58,.14,'tire',wheels]]
+  windows.spin=[[.18,1.38,.20,'tire',wheels]]
+  windows.launch=[[1.16,1.5,.14,'tire',wheels]]
   windows.slip=[[.09,1.15,.18,'tire',wheels]]
-  windows.respawn=[[.78,1.29,.17,'tire',wheels]]
+  windows.respawn=[[.86,1.37,.17,'tire',wheels]]
   for(const key of ['rev','bump','finish','showoff'])windows[key]=[[.18,Infinity,.40,'stack',stack]]
  }
  for(const [name,clip] of Object.entries(clips)){

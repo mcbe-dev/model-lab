@@ -1,12 +1,12 @@
 # Lantern Hotrod
 
-A long-hooded hot rod with two lanterns for headlamps and a pagoda roof for a wing. Its exposed kiln engine breathes through cobalt louvres, and the big rear wheels throw sparks on every corner.
+A long-hooded hot rod with two lanterns for headlamps and a pagoda roof for a wing. Its exposed kiln engine breathes through a fan on each side, and the big rear wheels throw sparks on every corner.
 
 ![Lantern Hotrod 3d](previews/lantern_hotrod-3d.png)
 
 [Standalone add-on](lantern_hotrod.mcaddon) · [Blockbench project](lantern_hotrod.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lantern_hotrod ~ ~ ~`. This kart rig has 21 bones and 84 cubes. The entity has 45 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lantern_hotrod ~ ~ ~`. This kart rig has 25 bones and 142 cubes. The entity has 45 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 
@@ -33,7 +33,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 24 clips
 
-### All animations · 52.65 s
+### All animations · 54.25 s
 
 ![lantern_hotrod full animation reel](previews/lantern_hotrod-all.gif)
 
@@ -69,7 +69,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_hotrod sparks](previews/lantern_hotrod-sparks.gif) | ![lantern_hotrod boost](previews/lantern_hotrod-boost.gif) |
 
-| [Nitro](previews/lantern_hotrod-nitro.gif) · 3.2 s · hold | [Spin](previews/lantern_hotrod-spin.gif) · 1.6 s · hold |
+| [Nitro](previews/lantern_hotrod-nitro.gif) · 3.2 s · hold | [Spin](previews/lantern_hotrod-spin.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![lantern_hotrod nitro](previews/lantern_hotrod-nitro.gif) | ![lantern_hotrod spin](previews/lantern_hotrod-spin.gif) |
 
@@ -81,15 +81,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lantern_hotrod bump](previews/lantern_hotrod-bump.gif) | ![lantern_hotrod respawn](previews/lantern_hotrod-respawn.gif) |
 
-| [Rev](previews/lantern_hotrod-rev.gif) · 2 s · hold | [Finish](previews/lantern_hotrod-finish.gif) · 2.4 s · hold |
+| [Rev](previews/lantern_hotrod-rev.gif) · 2 s · hold | [Finish](previews/lantern_hotrod-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![lantern_hotrod rev](previews/lantern_hotrod-rev.gif) | ![lantern_hotrod finish](previews/lantern_hotrod-finish.gif) |
 
-| [Item](previews/lantern_hotrod-item.gif) · 1.2 s · hold | [Showoff](previews/lantern_hotrod-showoff.gif) · 2.6 s · hold |
+| [Item](previews/lantern_hotrod-item.gif) · 1.4 s · hold | [Showoff](previews/lantern_hotrod-showoff.gif) · 3 s · hold |
 |:---:|:---:|
 | ![lantern_hotrod item](previews/lantern_hotrod-item.gif) | ![lantern_hotrod showoff](previews/lantern_hotrod-showoff.gif) |
 
-| [Hit](previews/lantern_hotrod-hit.gif) · 0.4 s · hold | [Death](previews/lantern_hotrod-death.gif) · 2.4 s · hold |
+| [Hit](previews/lantern_hotrod-hit.gif) · 0.4 s · hold | [Death](previews/lantern_hotrod-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![lantern_hotrod hit](previews/lantern_hotrod-hit.gif) | ![lantern_hotrod death](previews/lantern_hotrod-death.gif) |
 

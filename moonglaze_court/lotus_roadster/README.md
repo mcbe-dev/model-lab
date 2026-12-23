@@ -1,12 +1,12 @@
 # Lotus Roadster
 
-An open-wheel racer with the court lotus glazed on its nose. It waits at the terrace gate with its seat warm and its spinner turning, ready for anyone who wants a lap of the moon pool.
+An open-wheel racer built as one long lotus. Its nose is a blossom around a moonlit pearl, and the petals are shutters: they fold when it brakes and open when it runs. The lily pad on its tail holds it to the road.
 
 ![Lotus Roadster 3d](previews/lotus_roadster-3d.png)
 
 [Standalone add-on](lotus_roadster.mcaddon) · [Blockbench project](lotus_roadster.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_roadster ~ ~ ~`. This kart rig has 21 bones and 78 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_roadster ~ ~ ~`. This kart rig has 40 bones and 149 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 
@@ -33,7 +33,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 24 clips
 
-### All animations · 52.65 s
+### All animations · 54.25 s
 
 ![lotus_roadster full animation reel](previews/lotus_roadster-all.gif)
 
@@ -69,7 +69,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lotus_roadster sparks](previews/lotus_roadster-sparks.gif) | ![lotus_roadster boost](previews/lotus_roadster-boost.gif) |
 
-| [Nitro](previews/lotus_roadster-nitro.gif) · 3.2 s · hold | [Spin](previews/lotus_roadster-spin.gif) · 1.6 s · hold |
+| [Nitro](previews/lotus_roadster-nitro.gif) · 3.2 s · hold | [Spin](previews/lotus_roadster-spin.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![lotus_roadster nitro](previews/lotus_roadster-nitro.gif) | ![lotus_roadster spin](previews/lotus_roadster-spin.gif) |
 
@@ -81,15 +81,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lotus_roadster bump](previews/lotus_roadster-bump.gif) | ![lotus_roadster respawn](previews/lotus_roadster-respawn.gif) |
 
-| [Rev](previews/lotus_roadster-rev.gif) · 2 s · hold | [Finish](previews/lotus_roadster-finish.gif) · 2.4 s · hold |
+| [Rev](previews/lotus_roadster-rev.gif) · 2 s · hold | [Finish](previews/lotus_roadster-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![lotus_roadster rev](previews/lotus_roadster-rev.gif) | ![lotus_roadster finish](previews/lotus_roadster-finish.gif) |
 
-| [Item](previews/lotus_roadster-item.gif) · 1.2 s · hold | [Showoff](previews/lotus_roadster-showoff.gif) · 2.6 s · hold |
+| [Item](previews/lotus_roadster-item.gif) · 1.4 s · hold | [Showoff](previews/lotus_roadster-showoff.gif) · 3 s · hold |
 |:---:|:---:|
 | ![lotus_roadster item](previews/lotus_roadster-item.gif) | ![lotus_roadster showoff](previews/lotus_roadster-showoff.gif) |
 
-| [Hit](previews/lotus_roadster-hit.gif) · 0.4 s · hold | [Death](previews/lotus_roadster-death.gif) · 2.4 s · hold |
+| [Hit](previews/lotus_roadster-hit.gif) · 0.4 s · hold | [Death](previews/lotus_roadster-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![lotus_roadster hit](previews/lotus_roadster-hit.gif) | ![lotus_roadster death](previews/lotus_roadster-death.gif) |
 

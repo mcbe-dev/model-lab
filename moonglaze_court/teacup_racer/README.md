@@ -6,7 +6,7 @@ A racing teacup on a gilt saucer. The driver sits inside the cup, the saucer rim
 
 [Standalone add-on](teacup_racer.mcaddon) · [Blockbench project](teacup_racer.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:teacup_racer ~ ~ ~`. This kart rig has 21 bones and 89 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teacup_racer ~ ~ ~`. This kart rig has 25 bones and 144 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 
@@ -33,7 +33,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 24 clips
 
-### All animations · 52.65 s
+### All animations · 54.25 s
 
 ![teacup_racer full animation reel](previews/teacup_racer-all.gif)
 
@@ -69,7 +69,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![teacup_racer sparks](previews/teacup_racer-sparks.gif) | ![teacup_racer boost](previews/teacup_racer-boost.gif) |
 
-| [Nitro](previews/teacup_racer-nitro.gif) · 3.2 s · hold | [Spin](previews/teacup_racer-spin.gif) · 1.6 s · hold |
+| [Nitro](previews/teacup_racer-nitro.gif) · 3.2 s · hold | [Spin](previews/teacup_racer-spin.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![teacup_racer nitro](previews/teacup_racer-nitro.gif) | ![teacup_racer spin](previews/teacup_racer-spin.gif) |
 
@@ -81,15 +81,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![teacup_racer bump](previews/teacup_racer-bump.gif) | ![teacup_racer respawn](previews/teacup_racer-respawn.gif) |
 
-| [Rev](previews/teacup_racer-rev.gif) · 2 s · hold | [Finish](previews/teacup_racer-finish.gif) · 2.4 s · hold |
+| [Rev](previews/teacup_racer-rev.gif) · 2 s · hold | [Finish](previews/teacup_racer-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![teacup_racer rev](previews/teacup_racer-rev.gif) | ![teacup_racer finish](previews/teacup_racer-finish.gif) |
 
-| [Item](previews/teacup_racer-item.gif) · 1.2 s · hold | [Showoff](previews/teacup_racer-showoff.gif) · 2.6 s · hold |
+| [Item](previews/teacup_racer-item.gif) · 1.4 s · hold | [Showoff](previews/teacup_racer-showoff.gif) · 3 s · hold |
 |:---:|:---:|
 | ![teacup_racer item](previews/teacup_racer-item.gif) | ![teacup_racer showoff](previews/teacup_racer-showoff.gif) |
 
-| [Hit](previews/teacup_racer-hit.gif) · 0.4 s · hold | [Death](previews/teacup_racer-death.gif) · 2.4 s · hold |
+| [Hit](previews/teacup_racer-hit.gif) · 0.4 s · hold | [Death](previews/teacup_racer-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![teacup_racer hit](previews/teacup_racer-hit.gif) | ![teacup_racer death](previews/teacup_racer-death.gif) |
 

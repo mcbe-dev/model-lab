@@ -1,12 +1,12 @@
 # Crescent Cycle
 
-A racing motorcycle with a crescent-moon windscreen. It leans on a gilt kickstand while it waits and folds the stand away the moment its rider pulls off.
+A racing motorcycle whose fairing is a crescent moon with the headlamp cradled between its horns. It leans on a gilt kickstand while it waits and folds the stand away the moment its rider pulls off.
 
 ![Crescent Cycle 3d](previews/crescent_cycle-3d.png)
 
 [Standalone add-on](crescent_cycle.mcaddon) · [Blockbench project](crescent_cycle.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:crescent_cycle ~ ~ ~`. This kart rig has 17 bones and 53 cubes. The entity has 35 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:crescent_cycle ~ ~ ~`. This kart rig has 21 bones and 114 cubes. The entity has 35 health. It plays `showoff` every twelve seconds at rest.
 
 ## Driving
 
@@ -33,7 +33,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 24 clips
 
-### All animations · 52.65 s
+### All animations · 54.25 s
 
 ![crescent_cycle full animation reel](previews/crescent_cycle-all.gif)
 
@@ -69,7 +69,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![crescent_cycle sparks](previews/crescent_cycle-sparks.gif) | ![crescent_cycle boost](previews/crescent_cycle-boost.gif) |
 
-| [Nitro](previews/crescent_cycle-nitro.gif) · 3.2 s · hold | [Spin](previews/crescent_cycle-spin.gif) · 1.6 s · hold |
+| [Nitro](previews/crescent_cycle-nitro.gif) · 3.2 s · hold | [Spin](previews/crescent_cycle-spin.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![crescent_cycle nitro](previews/crescent_cycle-nitro.gif) | ![crescent_cycle spin](previews/crescent_cycle-spin.gif) |
 
@@ -81,15 +81,15 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![crescent_cycle bump](previews/crescent_cycle-bump.gif) | ![crescent_cycle respawn](previews/crescent_cycle-respawn.gif) |
 
-| [Rev](previews/crescent_cycle-rev.gif) · 2 s · hold | [Finish](previews/crescent_cycle-finish.gif) · 2.4 s · hold |
+| [Rev](previews/crescent_cycle-rev.gif) · 2 s · hold | [Finish](previews/crescent_cycle-finish.gif) · 3 s · hold |
 |:---:|:---:|
 | ![crescent_cycle rev](previews/crescent_cycle-rev.gif) | ![crescent_cycle finish](previews/crescent_cycle-finish.gif) |
 
-| [Item](previews/crescent_cycle-item.gif) · 1.2 s · hold | [Showoff](previews/crescent_cycle-showoff.gif) · 2.6 s · hold |
+| [Item](previews/crescent_cycle-item.gif) · 1.4 s · hold | [Showoff](previews/crescent_cycle-showoff.gif) · 3 s · hold |
 |:---:|:---:|
 | ![crescent_cycle item](previews/crescent_cycle-item.gif) | ![crescent_cycle showoff](previews/crescent_cycle-showoff.gif) |
 
-| [Hit](previews/crescent_cycle-hit.gif) · 0.4 s · hold | [Death](previews/crescent_cycle-death.gif) · 2.4 s · hold |
+| [Hit](previews/crescent_cycle-hit.gif) · 0.4 s · hold | [Death](previews/crescent_cycle-death.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![crescent_cycle hit](previews/crescent_cycle-hit.gif) | ![crescent_cycle death](previews/crescent_cycle-death.gif) |
 

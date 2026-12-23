@@ -6,7 +6,7 @@ A young qilin born from the glaze kiln on the night the moon fell. Its single ho
 
 [Standalone add-on](qilin_foal.mcaddon) · [Blockbench project](qilin_foal.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:qilin_foal ~ ~ ~`. This creature rig has 10 bones and 35 cubes. The entity has 26 health. It plays `prance` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:qilin_foal ~ ~ ~`. This creature rig has 32 bones and 84 cubes. The entity has 26 health. It plays `prance` every twelve seconds at rest.
 
 <!-- clips:start -->
 

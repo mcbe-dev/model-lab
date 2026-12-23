@@ -1,22 +1,22 @@
 # Sextant Corgi
 
-A low corgi that carries a brass sextant on its saddle. It sits back and sights the lamps to tell the hour.
+The corgi carries a brass sextant on its saddle. It sits back and sights the lamps to tell the hour.
 
 ![Sextant Corgi 3d](previews/sextant_corgi-3d.png)
 
 [Standalone add-on](sextant_corgi.mcaddon) · [Blockbench project](sextant_corgi.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:sextant_corgi ~ ~ ~`. This rig has 11 bones and 27 cubes.
+Enable both packs and run `/summon modelling:sextant_corgi ~ ~ ~`. This rig has 30 bones and 51 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 12.5 s
 
 ![sextant_corgi full animation reel](previews/sextant_corgi-all.gif)
 
-idle → walk ×4 → sight → hit → death
+idle → walk ×5 → sight → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sextant_corgi-idle.gif) · 3.2 s · loop | [Walk](previews/sextant_corgi-walk.gif) · 0.7 s · loop |
+| [Idle](previews/sextant_corgi-idle.gif) · 4 s · loop | [Walk](previews/sextant_corgi-walk.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![sextant_corgi idle](previews/sextant_corgi-idle.gif) | ![sextant_corgi walk](previews/sextant_corgi-walk.gif) |
 
-| [Sight](previews/sextant_corgi-sight.gif) · 2.6 s · hold | [Hit](previews/sextant_corgi-hit.gif) · 0.4 s · hold |
+| [Sight](previews/sextant_corgi-sight.gif) · 2.8 s · hold | [Hit](previews/sextant_corgi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![sextant_corgi sight](previews/sextant_corgi-sight.gif) | ![sextant_corgi hit](previews/sextant_corgi-hit.gif) |
 
-[Death](previews/sextant_corgi-death.gif) · 2.2 s · hold
+[Death](previews/sextant_corgi-death.gif) · 2.4 s · hold
 
 ![sextant_corgi death](previews/sextant_corgi-death.gif)
 

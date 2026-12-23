@@ -6,17 +6,17 @@ A brass beetle with a gnomon horn. It opens its wing cases to show the hour dial
 
 [Standalone add-on](gnomon_beetle.mcaddon) · [Blockbench project](gnomon_beetle.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:gnomon_beetle ~ ~ ~`. This rig has 10 bones and 24 cubes.
+Enable both packs and run `/summon modelling:gnomon_beetle ~ ~ ~`. This rig has 36 bones and 59 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 12.95 s
 
 ![gnomon_beetle full animation reel](previews/gnomon_beetle-all.gif)
 
-idle → walk ×3 → unfold → hit → death
+idle → walk ×5 → unfold → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/gnomon_beetle-idle.gif) · 3.2 s · loop | [Walk](previews/gnomon_beetle-walk.gif) · 0.8 s · loop |
+| [Idle](previews/gnomon_beetle-idle.gif) · 4 s · loop | [Walk](previews/gnomon_beetle-walk.gif) · 0.45 s · loop |
 |:---:|:---:|
 | ![gnomon_beetle idle](previews/gnomon_beetle-idle.gif) | ![gnomon_beetle walk](previews/gnomon_beetle-walk.gif) |
 
-| [Unfold](previews/gnomon_beetle-unfold.gif) · 2.4 s · hold | [Hit](previews/gnomon_beetle-hit.gif) · 0.4 s · hold |
+| [Unfold](previews/gnomon_beetle-unfold.gif) · 3 s · hold | [Hit](previews/gnomon_beetle-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![gnomon_beetle unfold](previews/gnomon_beetle-unfold.gif) | ![gnomon_beetle hit](previews/gnomon_beetle-hit.gif) |
 
-[Death](previews/gnomon_beetle-death.gif) · 2 s · hold
+[Death](previews/gnomon_beetle-death.gif) · 2.4 s · hold
 
 ![gnomon_beetle death](previews/gnomon_beetle-death.gif)
 

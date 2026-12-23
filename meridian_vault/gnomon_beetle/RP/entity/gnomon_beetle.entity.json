@@ -32,8 +32,8 @@
         "controller.render.modelling.gnomon_beetle"
       ],
       "spawn_egg": {
-        "base_color": "#1e192e",
-        "overlay_color": "#f8d78c"
+        "base_color": "#c07a30",
+        "overlay_color": "#243249"
       }
     }
   }

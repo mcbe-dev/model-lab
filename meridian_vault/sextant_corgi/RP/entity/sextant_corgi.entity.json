@@ -32,7 +32,7 @@
         "controller.render.modelling.sextant_corgi"
       ],
       "spawn_egg": {
-        "base_color": "#c8692f",
+        "base_color": "#f0a032",
         "overlay_color": "#fff4d5"
       }
     }

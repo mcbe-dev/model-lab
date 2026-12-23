@@ -8,7 +8,7 @@ Before the star fell, the wyrmlings kept the ledges warm with short bursts of vi
 
 [Blockbench project](rift_wyrmling.bbmodel) · [Individual add-on](rift_wyrmling.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-168 cubes · 67 bones · 448×344 atlas · [32×32 gallery icon](rift_wyrmling.png)
+160 cubes · 88 bones · 320×676 atlas · [32×32 gallery icon](rift_wyrmling.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -24,7 +24,7 @@ This juvenile retains the original Rift Wyrm geometry and texture. Bedrock displ
 
 ## Animation gallery · 7 clips
 
-### All animations · 21.7 s
+### All animations · 22.5 s
 
 ![rift_wyrmling full animation reel](previews/rift_wyrmling-all.gif)
 
@@ -36,7 +36,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_wyrmling-summon.gif) · 2.4 s · hold | [Idle](previews/rift_wyrmling-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_wyrmling-summon.gif) · 2.4 s · hold | [Idle](previews/rift_wyrmling-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![rift_wyrmling summon](previews/rift_wyrmling-summon.gif) | ![rift_wyrmling idle](previews/rift_wyrmling-idle.gif) |
 

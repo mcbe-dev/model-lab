@@ -18,7 +18,7 @@ The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the char
 
 Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
 
-At rest the adult stands about 7.1 blocks tall. Its 506 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 131 body cubes.
+At rest the adult stands about 7.1 blocks tall. Its 506 body cubes exclude projectiles, portal parts and eye overlays. The [Rift Wyrmling](../rift_wyrmling/) has 123 body cubes.
 
 <!-- clips:start -->
 

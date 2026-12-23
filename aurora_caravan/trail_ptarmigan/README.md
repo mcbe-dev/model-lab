@@ -6,13 +6,13 @@ A ptarmigan in its white winter coat carries the stamps for the caravan mail. It
 
 Download the [standalone add-on](trail_ptarmigan.mcaddon), open the [Blockbench project](trail_ptarmigan.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:trail_ptarmigan ~ ~ ~`. This creature rig has 8 bones and 25 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:trail_ptarmigan ~ ~ ~`. This creature rig has 22 bones and 60 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 15.1 s
 
 ![trail_ptarmigan full animation reel](previews/trail_ptarmigan-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/trail_ptarmigan-idle.gif) · 3.2 s · loop | [Walk](previews/trail_ptarmigan-walk.gif) · 0.8 s · loop |
+| [Idle](previews/trail_ptarmigan-idle.gif) · 4.4 s · loop | [Walk](previews/trail_ptarmigan-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![trail_ptarmigan idle](previews/trail_ptarmigan-idle.gif) | ![trail_ptarmigan walk](previews/trail_ptarmigan-walk.gif) |
 
-| [Flutter](previews/trail_ptarmigan-flutter.gif) · 2.4 s · hold | [Hit](previews/trail_ptarmigan-hit.gif) · 0.4 s · hold |
+| [Flutter](previews/trail_ptarmigan-flutter.gif) · 4.8 s · hold | [Hit](previews/trail_ptarmigan-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![trail_ptarmigan flutter](previews/trail_ptarmigan-flutter.gif) | ![trail_ptarmigan hit](previews/trail_ptarmigan-hit.gif) |
 
-[Death](previews/trail_ptarmigan-death.gif) · 1.8 s · hold
+[Death](previews/trail_ptarmigan-death.gif) · 2.2 s · hold
 
 ![trail_ptarmigan death](previews/trail_ptarmigan-death.gif)
 

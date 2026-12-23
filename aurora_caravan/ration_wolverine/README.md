@@ -6,17 +6,17 @@ A wolverine stole the biscuit tin on the first night and has carried it ever sin
 
 Download the [standalone add-on](ration_wolverine.mcaddon), open the [Blockbench project](ration_wolverine.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:ration_wolverine ~ ~ ~`. This creature rig has 11 bones and 24 cubes. The entity has 24 health. It plays `snack` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ration_wolverine ~ ~ ~`. This creature rig has 32 bones and 63 cubes. The entity has 24 health. It plays `snack` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 15.6 s
 
 ![ration_wolverine full animation reel](previews/ration_wolverine-all.gif)
 
-idle → lope ×4 → snack → hit → death
+idle → lope ×3 → snack → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ration_wolverine-idle.gif) · 3 s · loop | [Lope](previews/ration_wolverine-lope.gif) · 0.7 s · loop |
+| [Idle](previews/ration_wolverine-idle.gif) · 4.4 s · loop | [Lope](previews/ration_wolverine-lope.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![ration_wolverine idle](previews/ration_wolverine-idle.gif) | ![ration_wolverine lope](previews/ration_wolverine-lope.gif) |
 
-| [Snack](previews/ration_wolverine-snack.gif) · 3.4 s · hold | [Hit](previews/ration_wolverine-hit.gif) · 0.4 s · hold |
+| [Snack](previews/ration_wolverine-snack.gif) · 5.2 s · hold | [Hit](previews/ration_wolverine-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ration_wolverine snack](previews/ration_wolverine-snack.gif) | ![ration_wolverine hit](previews/ration_wolverine-hit.gif) |
 
-[Death](previews/ration_wolverine-death.gif) · 1.8 s · hold
+[Death](previews/ration_wolverine-death.gif) · 2.3 s · hold
 
 ![ration_wolverine death](previews/ration_wolverine-death.gif)
 

@@ -32,8 +32,8 @@
         "controller.render.modelling.windup_bear"
       ],
       "spawn_egg": {
-        "base_color": "#98643e",
-        "overlay_color": "#fff1bb"
+        "base_color": "#c9803f",
+        "overlay_color": "#f8d78c"
       }
     }
   }

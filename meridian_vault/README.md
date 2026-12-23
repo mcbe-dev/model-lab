@@ -166,7 +166,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Telescope Meerkat](telescope_meerkat/) | The meerkat stands up in alarm, sways and topples onto its side with the telescope still drawn out. | 2.2 s |
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
-| [Windup Bear](windup_bear/) | The key slows and stops. The toy bear takes one last stiff step and tips over onto its side. | 2.2 s |
+| [Windup Bear](windup_bear/) | The key ticks slower and slower and stops in the middle of a step. The toy bear hangs there on one leg, then tips over stiffly onto its side and shuts its eyes. | 2.4 s |
 | [Lumen Rotor](lumen_rotor/) | The rotor coughs and slows. The lantern drops faster and faster, tips onto a shutter, and the blade that meets the floor bends under it. | 2 s |
 | [Ledger Lifter](ledger_lifter/) | Both rotors stall. The lifter reels its crate in and settles nose down on the floor. | 2.2 s |
 | [Catalog Cart](catalog_cart/) | An axle nut snaps and the front wheel rolls away, then topples flat. The cabinet drops onto that corner, the drawers slide out downhill and the lamp goes dark and droops onto the roof. | 2 s |

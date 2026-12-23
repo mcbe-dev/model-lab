@@ -6,17 +6,17 @@ A wind-up bear cub with a brass key in its back. It marches in place to wind its
 
 [Standalone add-on](windup_bear.mcaddon) · [Blockbench project](windup_bear.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:windup_bear ~ ~ ~`. This rig has 9 bones and 23 cubes.
+Enable both packs and run `/summon modelling:windup_bear ~ ~ ~`. This rig has 14 bones and 52 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 14.6 s
 
 ![windup_bear full animation reel](previews/windup_bear-all.gif)
 
-idle → walk ×3 → wind → hit → death
+idle → walk ×2 → wind → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/windup_bear-idle.gif) · 3.2 s · loop | [Walk](previews/windup_bear-walk.gif) · 0.8 s · loop |
+| [Idle](previews/windup_bear-idle.gif) · 4.5 s · loop | [Walk](previews/windup_bear-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![windup_bear idle](previews/windup_bear-idle.gif) | ![windup_bear walk](previews/windup_bear-walk.gif) |
 
-| [Wind](previews/windup_bear-wind.gif) · 2.6 s · hold | [Hit](previews/windup_bear-hit.gif) · 0.4 s · hold |
+| [Wind](previews/windup_bear-wind.gif) · 3.2 s · hold | [Hit](previews/windup_bear-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![windup_bear wind](previews/windup_bear-wind.gif) | ![windup_bear hit](previews/windup_bear-hit.gif) |
 
-[Death](previews/windup_bear-death.gif) · 2.2 s · hold
+[Death](previews/windup_bear-death.gif) · 2.4 s · hold
 
 ![windup_bear death](previews/windup_bear-death.gif)
 

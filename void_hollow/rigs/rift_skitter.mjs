@@ -103,7 +103,7 @@ const plate=(put,at,tip,crown,wing,fall,deep)=>{
 const limbs=[
  {hip:[5.5,5.5,-4],out:[.77,-.64],knee:[8.5,14],claw:12.4},
  {hip:[5.5,5.5,.5],out:[.995,-.1],knee:[7.6,13.2],claw:11.6},
- {hip:[6.25,5.5,4.75],out:[.78,.625],knee:[8.3,13.6],claw:12.4}
+ {hip:[6.75,5.5,4.5],out:[.78,.625],knee:[8.3,13.6],claw:12.4}
 ]
 const at=(l,r,y)=>[l.hip[0]+l.out[0]*r,y,l.hip[2]+l.out[1]*r]
 const feet=sides.flatMap(s=>[0,1,2].map(i=>side(s)+'_'+i))
@@ -213,15 +213,15 @@ export default {
      const s=n[0]==='l'?1:-1,k=n.at(-1)-1
      q.foot(n,{hang:1,x:s*(out>0?2.5:k>0?1:4)*out,z:k*(k>0&&out<0?-1:2.5)*out,y:q.key([[0,0],[.1,k>0?1.6:0,'out'],[.35,3.2],[.5,3]])})
     }
-    jaws(q.key([[0,0],[.1,16,'out'],[.35,-6]]));curl(...[4,5,7].map(v=>v*q.key([[0,0],[.1,1,'out'],[.35,-1.2]])))
+    jaws(q.key([[0,0],[.1,16,'out'],[.35,-6]]));const tail=q.key([[0,0],[.1,1,'out'],[.35,-1]]);curl(4*Math.max(tail,-.2),5*tail,7*tail)
    },
    attack(){
-    const z=q.key([[0,0],[.75,3.6],[1.25,4.6],[1.5,-8,'in'],[1.7,-8.6,'out'],[2.3,.4],[2.5,0]])
+    const z=q.key([[0,0],[.75,3.6],[1.22,4.4],[1.5,-8,'in'],[1.7,-8.6,'out'],[2.3,.4],[2.5,0]])
     const y=q.key([[0,0],[.75,-1.8],[1.25,-2.3],[1.4,.8],[1.5,-.2,'in'],[1.7,-.5],[2.1,.2],[2.5,0]])
     q.move('body',.12*Math.sin(t*50)*hold(t,.9,1.2,1.25,1.3),y,z)
     q.turn('body',q.key([[0,0],[.75,-4],[1.25,-5],[1.5,5,'in'],[1.7,4.5],[2.2,-1.5],[2.5,0]]),0,0)
     q.turn('head',q.key([[0,0],[1.25,-3],[1.5,-2,'in'],[2,-1],[2.4,0]]),0,q.key([[1.5,0],[1.57,7],[1.64,-5],[1.75,0]]))
-    jaws(q.key([[.1,0],[.8,28],[1.34,36],[1.5,-13,'in'],[1.75,-11],[2.1,5],[2.4,0]]))
+    jaws(q.key([[.1,0],[.8,28],[1.32,35],[1.5,-12,'in'],[1.75,-11],[2.1,5],[2.4,0]]))
     curl(...[1,1.2,1.4].map(k=>k*q.key([[0,0],[1.25,7],[1.5,-3,'in'],[1.7,-4],[2.2,2],[2.5,0]])))
     feelers(q.key([[0,0],[1,28],[1.3,30],[1.5,-6,'in'],[2.4,0]]))
     // The front pair steps back and apart to make room for the open jaws, then stabs forward.
@@ -256,7 +256,7 @@ export default {
     q.turn('head',q.key([[0,0],[.12,-10,'out'],[.5,4],[.85,-9],[1.05,-8]]),q.key([[.2,0],[.9,3]]),0)
     for(const s of sides)q.turn('jaw_'+side(s),0,-s*q.key([[0,0],[.12,26,'out'],[.5,14],[.9,s>0?20:6]]),0)
     feelers(q.key([[0,0],[.3,-14],[1,10]]))
-    curl(q.key([[0,0],[.12,8,'out'],[.85,2],[1.05,3]]),0,0)
+    curl(q.key([[0,0],[.12,8,'out'],[.5,6],[.85,8.5],[1.05,9]]),q.key([[.12,0],[.9,-5]]),q.key([[.12,0],[1,-7]]))
     const fold=[['right_0',.12,-3,-1],['left_2',.24,-1,2],['right_1',.36,-5,0],['left_1',.46,-3,1],['right_2',.54,-1.5,1],['left_0',.62,2,-1]]
     for(const [n,from,x,z] of fold){
      const s=n[0]==='l'?1:-1,k=q.key([[from,0],[from+.34,1]])
@@ -267,7 +267,7 @@ export default {
     const tuck=q.key([[.35,1],[.8,-.25],[1.05,0]]),air=1-hold(t,.9,1.05,9,9)
     q.move('body',0,q.key([[.4,0],[.85,2],[1.05,-1.3,'in'],[1.2,0]]),0)
     q.turn('body',q.key([[.3,10],[.8,-5],[1.05,2],[1.2,0]]),0,0)
-    q.turn('head',12*tuck,0,0);jaws(-10*tuck);feelers(30*tuck);curl(-6*tuck,-11*tuck,-14*tuck)
+    q.turn('head',12*tuck,0,0);jaws(-10*tuck);feelers(30*tuck);curl(1.5*tuck,-13*tuck,-16*tuck)
     for(const n of feet){
      const s=n[0]==='l'?1:-1,k=n.at(-1)-1
      q.foot(n,{hang:air,x:-s*(k>0?1.5:5)*tuck,z:-k*(k>0?-1:3)*tuck,y:3*Math.max(0,tuck)-1*Math.max(0,-tuck)})

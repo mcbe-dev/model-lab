@@ -1,11 +1,11 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
 import {rotate, transforms} from '../rig.mjs'
-import {wave, breath, ramp, stops, drop, wobble, accent, hit, death} from '../curves.mjs'
+import {wave, ramp, smooth, stops, drop, wobble, accent, hit, death} from '../curves.mjs'
 import {hang, blink, bloom} from '../limbs.mjs'
 
 export const id = 'lotus_oracle'
-const {atan2, asin, acos, sin, cos, hypot, PI, max, min} = Math
+const {atan2, asin, sin, cos, hypot, PI, max, min} = Math
 const axes = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 const through = turns => v => turns.reduce((q, turn) => rotate(q, turn.map(n => n * PI / 180)), v)
 const angles = turn => {
@@ -73,6 +73,7 @@ export function model(creature) {
   box('oracle_cowl', s * 6.4, 47, .3, 1, 8, 8)
  }
  box('oracle_cowl', 0, 49.5, 3, 8, 11, 3)
+ box('oracle_cowl', 0, 51.4, 5.1, 8, 10, 1, {pitch: -7})
  box('oracle_cowl', 0, 44, -4.4, 10, 3, 3)
  box('oracle_hood', 0, 56, -1.4, 12, 2, 11)
  box('brass', 0, 57.5, -1.4, 13, 1, 12)
@@ -94,8 +95,15 @@ export function model(creature) {
  for (const s of sides) {
   bone('eye_' + side(s), s * 2, 50, -3, 'head')
   box('oracle_eye:' + (s < 0 ? 'r' : 'l'), s * 2, 50, -3.1, 2, 3, 1)
-  bone('veil_' + side(s), s * 7, 56.5, 0, 'head')
-  box('oracle_veil', s * 7.4, 49.5, .5, 0, 14, 8, {roll: s * 4})
+  // Pleats hang from under the diadem and fan out, each one tucked behind the next.
+  bone('veil_' + side(s), s * 6, 56.5, 0, 'head')
+  for (const [i, z, h, pitch] of [[0, -3.6, 8, 9], [1, -.2, 9, 0], [2, 3.2, 10, -9]]) {
+   const turn = [[0, -s * 11, 0], [pitch, 0, s * 8]]
+   box('oracle_pleat:' + i, ...add([s * 6.1, 56.5, z], through([turn[1]])([0, -h / 2, 0])), 1, h, 4, turned(...turn))
+  }
+  box('brass', s * 6.9, 54.2, -5.6, 1, 3, 3, {pitch: 45})
+  box('pearl', s * 7.4, 54.2, -5.6, 1, 2, 2, {pitch: 45})
+  box('pearl', s * 7.2, 47.5, -6, 1, 2, 1)
  }
 
  for (const [name, root, fan, lean, curl] of halo) {
@@ -173,7 +181,7 @@ export function model(creature) {
 }
 
 export const paints = ({ramps, styles, cutouts, clamp, cluster, hash, flow, edgeOf, glaze, gilt, stone, drawing}) => {
- cutouts.add('oracle_veil').add('oracle_wing')
+ cutouts.add('oracle_wing')
  const {marble, cobalt, petal, glow, gold, maw} = ramps
  const span = text => text.split('-').map(Number)
  // Soft vertical folds that wander a little on their way down.
@@ -364,17 +372,16 @@ export const paints = ({ramps, styles, cutouts, clamp, cluster, hash, flow, edge
   oracle_cap(f) {
    return f.side > 3 ? gilt(f, 3) : f.y === 0 ? gilt(f, 3) : glaze({...f, y: 1, H: 9})
   },
-  // A sheer veil with a gilt hem and a bead fringe, cut in a curve at the front.
-  oracle_veil(f) {
-   const {x, y, W, H, side} = f
-   if (side !== 0 && side !== 2) return
-   const along = side === 2 ? x : W - 1 - x, start = Math.round(2.4 - y * .2)
-   if (along < start) return
-   if (y >= H - 1) return (along + 1) % 3 === 0 ? glow[2] : undefined
-   if (y === H - 2) return (along + 1) % 3 === 0 ? gold[4] : gold[2]
-   if (y === H - 3) return gold[4]
-   if (along === start) return marble[7]
-   return marble[[6, 7, 5, 4][(along + (y >> 3)) % 4]]
+  // One pleat of the hood: bright along the fold, dark where it tucks under, and a painted hem.
+  oracle_pleat(f, i) {
+   const {x, y, W, H, side} = f, up = H - 1 - y
+   if (side === 5) return gilt(f, 3)
+   if (side !== 0 && side !== 2) return up === 0 ? gold[4] : up < 4 ? cobalt[2] : marble[side === 1 ? 7 : 5]
+   const along = side === 2 ? x : W - 1 - x, n = cluster(x, y, W, H, side + 53 + Number(i))
+   if (up === 0) return gold[[5, 4, 3, 2][along]]
+   if (up === 1 || (up < 4 && along % 3 === 0)) return cobalt[[4, 3, 2, 1][along]]
+   if (up < 4) return marble[along === 1 ? 7 : 6]
+   return marble[clamp([7, 6, 5, 3][along] + (n > .8 ? 1 : n < .14 ? -1 : 0), 7)]
   }
  }
 }
@@ -394,11 +401,13 @@ function swing(from, to) {
 const mix = (a, b, k) => typeof a === 'number' ? a + (b - a) * k
  : Array.isArray(a) ? a.map((v, i) => mix(v, b[i], k))
  : Object.fromEntries(Object.keys(a).map(key => [key, mix(a[key], b[key] ?? a[key], k)]))
-// Ease through [time, pose] stops. Each part may run a little behind the others.
+// Ease through [time, pose, easing] stops. Each part may run a little behind the others.
 const play = (u, list, late = {}) => Object.fromEntries(Object.keys(list[0][1]).map(part => {
  const t = u - (late[part] ?? 0), next = list.findIndex(([at]) => at > t), at = i => list[i][1][part]
  if (next < 0) return [part, at(list.length - 1)]
- return [part, next ? mix(at(next - 1), at(next), ramp(t, list[next - 1][0], list[next][0])) : at(0)]
+ if (!next) return [part, at(0)]
+ const from = list[next - 1][0], [to, , ease = smooth] = list[next]
+ return [part, mix(at(next - 1), at(next), ease((t - from) / (to - from)))]
 }))
 
 // Petals in the order they wake: low right, high right, high left, low left.
@@ -456,6 +465,10 @@ function put(p, s, {ripple = () => 0} = {}) {
  sides.forEach((k, i) => hang(p, 'tassel_' + side(k), ...s.lamps[i]))
 }
 const eyes = ['eye_right', 'eye_left']
+// Off at full speed, then a soft stop.
+const snap = t => 1 - (1 - t) ** 1.3
+// Falling cloth: it speeds up, then the air it catches slows it down.
+const sink = t => t <= 0 ? 0 : t >= 1 ? 1 : t < .6 ? t * t / .6 : 1 - (1 - t) ** 2 / .4
 
 // Poses that the clips move between.
 const all = (fold, fan, curl) => ({fold, fan, curl})
@@ -474,14 +487,14 @@ const offer = {
 const bud = {
  ...rest, y: 2.8, z: 1, lean: [5, 9, 0], chest: [-6, 8, 0], head: [-12, -10, 0],
  p0: all(-12, -30, -16), p1: all(-10, -14, -14), p2: all(-10, -14, -14), p3: all(-12, -30, -16), crown: -14,
- right: aimed([5, -5.6, -3.6], [-3, 1.6, -6]), left: aimed([5.4, -5.8, -2], [-2.6, -1, -6]),
- lamps: [[6, 0], [6, 0]], flap: -3, hem: -5, wind: [3, 0], stole: [1, 2], tail: [8, 0], veil: [4, 0]
+ right: aimed([5, -5.6, -3.6], [-3, 0, -6.4]), left: aimed([5.4, -5.8, -2], [-2.6, -1.6, -6]),
+ lamps: [[10, 0], [8, 0]], flap: -3, hem: -5, wind: [3, 0], stole: [1, 2], tail: [8, 0], veil: [4, 0]
 }
 const thrust = {
  ...rest, y: 5, z: -3.4, lean: [-9, -16, 0], chest: [-4, -14, 0], head: [6, 24, 0],
  p0: all(10, 24, 20), p1: all(9, 17, 22), p2: all(9, 17, 22), p3: all(10, 24, 20), crown: 20,
- right: aimed([6.4, -3.6, 3.6], [5.6, -2, -2.6]), left: aimed([2.2, -.6, -7.4], [.2, .8, -7], 72),
- lamps: [[-26, 0], [64, 0]], flap: 5, hem: 10, wind: [-12, 0], stole: [-2, -4], tail: [-16, 0], veil: [-10, 8]
+ right: aimed([6.4, -3.6, 3.6], [5.6, -2, -2.6]), left: aimed([2.6, -1, -7.2], [.2, -.4, -7], 66),
+ lamps: [[-14, 0], [46, 0]], flap: 5, hem: 10, wind: [-12, 0], stole: [-2, -4], tail: [-16, 0], veil: [-10, 8]
 }
 
 export const motion = {
@@ -526,22 +539,22 @@ export const motion = {
  },
  // The petals shut and the hands draw in. One palm drives out and everything snaps open.
  banish(p, u) {
-  const held = {...bud, y: 2.4, z: 1.8, lean: [7, 11, 0]}, past = {...thrust, y: 5.4, z: -2.4, lean: [-5, -13, 0], hem: -4, tail: [4, 0], wind: [-4, 0], lamps: [[6, 0], [34, 0]], veil: [2, 5],
+  const held = {...bud, y: 2.4, z: 1.8, lean: [7, 11, 0]}, past = {...thrust, y: 5.4, z: -2.4, lean: [-5, -13, 0], hem: -4, tail: [4, 0], wind: [-4, 0], lamps: [[4, 0], [12, 0]], veil: [2, 5],
    p0: all(6, 16, 9), p1: all(6, 11, 10), p2: all(6, 11, 10), p3: all(6, 16, 9)}
-  const s = play(u, [[0, rest], [.24, bud], [.38, held], [.43, thrust], [.6, past], [.94, rest]],
-   {p1: .012, p2: .012, hem: .03, tail: .04, stole: .025, veil: .02, crown: .02})
-  const shake = wobble(u, .44, 6, 9)
-  s.lamps = s.lamps.map(([a, b], i) => [a + (i ? 14 : 8) * wobble(u, .6, 5, 8), b])
+  const s = play(u, [[0, rest], [.23, bud], [.36, held], [.47, thrust, snap], [.63, past], [.95, rest]],
+   {p1: .012, p2: .012, hem: .03, tail: .04, stole: .025, veil: .02, crown: .02, lamps: .03})
+  const shake = wobble(u, .48, 6, 9)
+  s.lamps = s.lamps.map(([a, b], i) => [a + (i ? 9 : 7) * wobble(u, .66, 5, 8), b])
   for (const i of [0, 1, 2, 3]) s['p' + i] = {...s['p' + i], curl: s['p' + i].curl + 8 * shake}
   put(p, s)
-  for (const name of eyes) p.grow(name, 1, 1 - .55 * ramp(u, .1, .24) * (1 - ramp(u, .38, .42)), 1)
+  for (const name of eyes) p.grow(name, 1, 1 - .55 * ramp(u, .1, .24) * (1 - ramp(u, .37, .42)), 1)
  },
  hit(p, u) {
   const k = accent(u, .2, .2, .75), slow = accent(u, .36, .3, .62)
   const flinch = {
    ...rest, y: 4.8, z: 2.6, lean: [9, -5, 5], chest: [6, -6, 0], head: [-13, 12, -7],
    p0: all(-9, -16, -12), p1: all(-10, -8, -10), p2: all(-10, -8, -12), p3: all(-9, -20, -14), crown: -12,
-   right: aimed([4.8, -5.8, -3], [1, 1, -7]), left: aimed([6.6, -4, 1.6], [5.6, .4, -4]),
+   right: aimed([4.8, -5.8, -3], [1, -.8, -7]), left: aimed([6.6, -4, 1.6], [5.6, -.8, -4]),
   }
   const loose = {...rest, lamps: [[22, 0], [26, 0]], flap: 3, hem: 8, wind: [8, 0], stole: [2, 5], tail: [14, 5], veil: [8, 4]}
   const s = mix(rest, flinch, k), t = mix(rest, loose, slow)
@@ -560,33 +573,39 @@ export const motion = {
    right: aimed([7, -.8, -2], [5.4, -1.2, -4], -10, 24), left: aimed([7, -.8, -2], [5.4, -1.2, -4], -10, 24), lamps: [[78, 0], [78, 0]], stole: [82, 6], wind: [0, 0]}
   const fallen = {...pooled, chest: [-38, 0, 4], head: [-51, 0, 2], crown: -16,
    right: aimed([7, 1.5, -4.5], [7.4, 2.8, -4], -10, 66), left: aimed([7, .3, -4.6], [7.4, 2, -4], -10, 66), lamps: [[88, 0], [88, 0]], veil: [26, 0]}
-  const s = play(u, [[0, rest], [.07, jolt], [.2, limp], [.44, limp], [.64, pooled], [.86, fallen]], {head: .02, lamps: .03, veil: .05})
-  s.y = u < .3 ? s.y : 4 - 30.4 * drop(u, .3, .62)
+  const s = play(u, [[0, rest], [.07, jolt], [.2, limp], [.36, limp], [.58, pooled], [.84, fallen]], {head: .02, lamps: .03, veil: .05})
+  s.y = u < .3 ? s.y : 4 - 30.4 * sink((u - .3) / .37)
   put(p, s)
-  // Cloth hangs until its hem meets the floor, then folds outward from the bottom up.
-  for (const [name, hinge, heading, , flare] of [...skirt, ...under]) {
-   const high = max(0, hinge[1] + s.y - 1), [top, low] = name.startsWith('under') ? [9, 9] : [8, 9], ease = ramp(u, .3, .45)
-   const lean = (room, length) => acos(max(0, min(1, room / length))) * 180 / PI
-   const first = max(flare, lean(high, top)), second = max(flare * 1.6, high > top ? lean(high - top, low) : 90)
-   delete p.pose['flap_' + name]; delete p.pose['hem_' + name]
-   const about = a => merge([0, heading, 0], [a * ease, 0, 0], [0, -heading, 0])
-   p.turn('flap_' + name, ...about(first - flare))
-   p.turn('hem_' + name, ...about(second - first - flare * .6))
+  // The skirt opens as it nears the floor, then the flaps and the hems fold out flat.
+  const lean = (room, length) => 90 * smooth(1 - max(0, room) / (1.6 * length)), ease = ramp(u, .3, .42)
+  const spread = (name, end, high, top, low, flare, about) => {
+   const first = max(flare, lean(high, top)), second = max(flare * 1.6, lean(high - top * cos(first * PI / 180), low))
+   delete p.pose[name]; delete p.pose[end]
+   p.turn(name, ...about((first - flare) * ease))
+   p.turn(end, ...about((second - first - flare * .6) * ease))
   }
+  for (const [name, hinge, heading, , flare] of [...skirt, ...under]) {
+   const [top, low] = name.startsWith('under') ? [9, 9] : [8, 9]
+   spread('flap_' + name, 'hem_' + name, hinge[1] + s.y - 1, top, low, flare, a => merge([0, heading, 0], [a, 0, 0], [0, -heading, 0]))
+  }
+  spread('stole', 'stole_end', 28.5 + s.y - .6, 10, 9, 3, a => [a, 0, 0])
   // The body of the robe tips back as it meets the floor and flattens under its own weight.
-  const sat = min(1, acos(max(0, min(1, (27.2 + s.y) / 8))) / 1.47)
+  const sat = lean(27.2 + s.y, 8) / 90
   p.turn('core', -90 * sat)
   p.move('core', 0, -2.4 * sat, 3.6 * sat)
   p.grow('core', 1, 1 - .28 * ramp(u, .4, .5), 1 - .65 * sat)
-  // The wisp slips out from under the hem, trails off along the floor and thins to nothing.
-  const slip = drop(u, .12, .27), trail = ramp(u, .23, .42), level = 19 + s.y
-  p.move('wisp_0', 0, (3.4 - level) * slip, 26 * trail)
-  p.turn('wisp_0', -90 * ramp(u, .15, .27))
-  for (const i of [1, 2, 3, 4]) p.turn('wisp_' + i, 7 * accent(u, .2 + .015 * i, .08, .12))
-  const thin = 1 - .9995 * ramp(u, .26, .42)
-  p.grow('wisp_0', thin, 1.28 - .28 * thin, thin)
+  // The wisp gutters like a flame and goes out from the tip up. Once gone, it moves out of the way.
+  wisp.forEach((_, i) => {
+   const from = .08 + .03 * (4 - i), left = 1 - .999 * ramp(u, from, from + .1)
+   p.grow('wisp_' + i, left, 1, left)
+   p.turn('wisp_' + i, 6 * wobble(u, .06 + .02 * i, 9, 6), 0, 6 * wobble(u, .08 + .02 * i, 8, 6))
+  })
+  p.move('wisp_2', 0, -.3 * ramp(u, .2, .26))
+  const slip = ramp(u, .27, .4), level = 19 + s.y
+  p.move('wisp_0', 0, (3.4 - level) * slip, 26 * ramp(u, .3, .46))
+  p.turn('wisp_0', -90 * slip)
   petals.forEach(([name, root, fan, base], i) => {
-   const from = .1 + .08 * i, k = drop(u, from, from + .3), glide = ramp(u, from, from + .3), away = Math.sign(fan)
+   const from = .1 + .08 * i, k = drop(u, from, from + .33), glide = ramp(u, from, from + .33), away = Math.sign(fan)
    const landed = i % 3 ? [away * 11, 3, 13] : [away * 17, 3, 3], heading = i % 3 ? away * 34 : away * 78
    const space = transforms(p.bones, p.pose), carried = space.chest
    const start = carried(root), own = s['p' + i], sway = sin(glide * 2 * PI) * (1 - glide)
@@ -599,9 +618,11 @@ export const motion = {
    const local = back(place.map((v, n) => v - base0[n])).map((v, n) => v + pivot[n] - root[n])
    delete p.pose['petal_' + name]
    p.move('petal_' + name, ...local)
-   p.turn('petal_' + name, ...angles(v => back(turn(v))))
+   const [pitch, yaw, roll] = angles(v => back(turn(v)))
+   // It rolls past half a turn on the way down, so count the angle on instead of wrapping it.
+   p.turn('petal_' + name, pitch, yaw, roll * away > 90 ? roll - 360 * away : roll)
    delete p.pose['tip_' + name]
-   p.turn('tip_' + name, ...fold(fan, own.curl * (1 - glide) - 46 * glide, 0))
+   p.turn('tip_' + name, ...fold(fan, own.curl * (1 - glide) - 36 * glide, 0))
   })
   for (const name of eyes) p.grow(name, 1, max(.05, 1 - .5 * accent(u, .07, .05, .1) - .95 * ramp(u, .3, .4)), 1)
  }

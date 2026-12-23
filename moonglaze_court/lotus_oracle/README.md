@@ -6,7 +6,7 @@ A spirit wakes inside the oldest lotus. It folds four painted petals around anyo
 
 [Standalone add-on](lotus_oracle.mcaddon) · [Blockbench project](lotus_oracle.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_oracle ~ ~ ~`. This creature rig has 57 bones and 156 cubes. The entity has 60 health. It plays `bless` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_oracle ~ ~ ~`. This creature rig has 57 bones and 167 cubes. The entity has 60 health. It plays `bless` every twelve seconds at rest.
 
 ## Commanded clips
 

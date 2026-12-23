@@ -317,7 +317,7 @@ export const death=[2.7,'The death clip lets the lamp slip from the hand, buckle
  const fall=t=>74*tip(t),arm=11.5,q=t=>fall(t)/deg
  k('body',t=>[-6*sag(t)*fade(t,.3,.5)+3*shudder(t,.2,4)+5*bump(t,.36,.54)-fall(t),0,3*bump(t,.1,.4)])
  k('body',t=>[0,-1*sag(t)-6.2*kneel(t)+3.5*bump(t,.16,.36)+2.2*lie(t)+arm*(cos(q(t))-1),3*kneel(t)-arm*sin(q(t))],'position')
- for(const leg of legs)plant(k,p,leg,t=>({x:(leg.at?2:-2)*ramp(t,.14,.3),z:28*ramp(t,.14,.36)-1.5*lie(t),pitch:-155*ramp(t,.14,.36)-18*lie(t)}))
+ for(const leg of legs)plant(k,p,leg,t=>({x:(leg.at?2:-2)*ramp(t,.14,.3),z:28*ramp(t,.14,.36)-1.5*lie(t),y:-3.4*lie(t),pitch:-155*ramp(t,.14,.36)-3*lie(t)}))
  k('torso',t=>[-8*sag(t)*fade(t,.36,.5)+4*bump(t,.4,.54)-4*bump(t,.7,.9),0,0])
  k('visor',t=>[-12*sag(t)*fade(t,.4,.54)+10*bump(t,.4,.58)+4*lie(t),-46*ramp(t,.6,.84),0])
  k('hose',t=>[0,0,0])

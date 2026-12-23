@@ -184,7 +184,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
  }
   }
 
-  if(!audit&&mode==='hero'&&p.clips[clip]&&(p.kart||p.clips[clip].particle_effects)){
+  if(!audit&&mode==='hero'&&p.clips?.[clip]&&(p.kart||p.clips[clip].particle_effects)){
    const locators=Object.fromEntries(bones.flatMap(bone=>Object.entries(bone.locators??{}).map(([name,point])=>[name,[bone.name,point]])))
    const births=new Map()
    const origin=(name,birth)=>{

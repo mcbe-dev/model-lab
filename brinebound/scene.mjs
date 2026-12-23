@@ -92,14 +92,14 @@ export function renderScene(camera,products){
  }
  put('abyssal_keymaster',1,28,10,-.12,1.16,'unlock',.83)
  put('lantern_maw',-62,48,14,-.88,.94,'bite',.47)
- put('rose_medusa',55,46,15,.45,1.14,'idle',.53)
+ put('rose_medusa',57,42,15,.45,1,'idle',.53)
  put('rose_medusa',74,32,6,-.38,.69,'pulse',.88)
  put('wreck_lamplighter',-51,0,-25,.29,1.08,'signal',.77)
  put('coffer_crab',-16,0,-31,-.29,.91,'reveal',.8)
  put('penny_squid',16,0,-35,-.34,.96,'idle',.72)
  put('tide_mine',49,1,-24,.46,1,'arm',.57)
  put('bellwing_ray',-58,33,0,.22,.6,'toll',.5)
- put('keel_turtle',-30,0,-50,.5,.66,'idle',.3)
+ put('keel_turtle',58,0,-32,.4,.74,'idle',.3)
  put('cannon_eel',31,0,-50,-.55,.7,'lunge',.4)
  // The second crew gathers on the seabed in front of the gate.
  put('harbor_walrus',-62,0,-62,.55,.62,'bellow',.5)
@@ -110,7 +110,7 @@ export function renderScene(camera,products){
  put('bilge_rat',42,0,-70,-.45,.8,'sniff',.5)
  put('keg_hermit',62,0,-66,-.7,.72,'idle',.3)
  put('sextant_otter',76,0,-46,-.6,.8,'sight',.6)
- put('anchor_seahorse',-74,14,-30,.4,.66,'idle',.4)
+ put('anchor_seahorse',-90,27,-20,.4,.66,'idle',.4)
  put('porthole_puffer',-26,18,-34,-.3,.7,'idle',.6)
  // The third crew lines the front of the quay.
  put('buoy_sea_lion',-80,0,-80,.6,.62,'balance',.5)

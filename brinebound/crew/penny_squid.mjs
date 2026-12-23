@@ -276,7 +276,8 @@ export const death=[2.5,'The death clip sputters through half a jet, tips the sq
  })
  k('body',t=>[3*ramp(t,.3,.6),3.5*bump(t,.08,.4)-7.6*ramp(t,.32,.6),1.9*roll(t)],'position')
  k('thimble',t=>[0,-16*roll(t,.03),0])
- k('thimble',t=>[0,-1*fire(t)+1.4*ramp(t,.52,.66),0],'position')
+ // The loose thimble slips a little off the head and sinks towards the floor.
+ k('thimble',t=>[ramp(t,.52,.68),-1*fire(t)+1.4*ramp(t,.52,.66),0],'position')
  shut(k,t=>.35*bump(t,0,.2)+ramp(t,.5,.72))
  fins(k,(s,t)=>[0,0,-s*20*ramp(t,.4,.7)],()=>0,(t,s)=>(s>0?2.6:0)*ramp(t,.45,.65))
 },.6]

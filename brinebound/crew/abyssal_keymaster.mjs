@@ -327,11 +327,11 @@ export const death=[2.6,'The death clip shudders through the mantle, lets the ga
   return {x:1.2*ramp(t,a,a+.2),curl:[[6*g,0],[10*g,-24*g+5*q,50*s*g],[16*g,-68*ramp(t,a+.04,a+.3)+14*q,90*s*g]]}
  })
  // The anchor pulls its arm down first from the hand, then the whole arm follows.
- flex(k,p,hoist,t=>[[-16,-30],[-26,-75],[-8,-107],[-44,-48],[-74,4]].map(([a,b],i)=>[a*ramp(t,.26,.52),b*ramp(t,.38-.03*i,.66-.01*i)+[2,3,4,6,8][i]*quake(t-.03*i)]))
+ flex(k,p,hoist,t=>[[-16,-27.2],[-26,-75],[-8,-107],[-44,-48],[-74,4]].map(([a,b],i)=>[a*ramp(t,.26,.52),b*ramp(t,.38-.03*i,.66-.01*i)+[2,3,4,6,8][i]*quake(t-.03*i)]))
  aim(k,p,'chain',t=>matrix([-77*ramp(t,.48,.64),0,8*quake(t-.1)]))
  const tilt=topple(k,p)
  aim(k,p,'anchor',(t,i)=>matrix([tilt(i),-24*ramp(t,.46,.66),12*quake(t-.14)]))
- flex(k,p,turn,t=>[[-4,-25],[-2,-55],[34,-103]].map(([a,b],i)=>[a*ramp(t,.3,.6),b*ramp(t,.28+.04*i,.6+.03*i)+[2,4,6][i]*quake(t-.04*i)]))
+ flex(k,p,turn,t=>[[-4,-22.4],[-2,-55],[34,-103]].map(([a,b],i)=>[a*ramp(t,.3,.6),b*ramp(t,.28+.04*i,.6+.03*i)+[2,4,6][i]*quake(t-.04*i)]))
  aim(k,p,'grip',t=>matrix([0,0,0]),{base:'turn_3'})
  // The key slides out of the slack grip, drops, bounces once and lies flat.
  const fall=t=>clamp((t-.24)/.18)**2,slip=t=>ramp(t,.2,.44)

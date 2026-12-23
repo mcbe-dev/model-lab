@@ -57,24 +57,14 @@ export const styles = {
   const {side} = f
   return side === 4 ? bronze[5] : side === 5 ? bronze[1] : bronze[3]
  },
- // Ship's biscuit with docking holes on the broad faces and a browned rim.
- biscuit(f) {
-  const {x, y, W, H, side} = f
-  const n = hash(x, y, side + W)
-  if (side >= 4) {
-   if (x % 3 === 1 && y % 3 === 1 && x < W - 1 && y < H - 1) return pearl[side === 4 ? 1 : 0]
-   if (x % 3 === 2 && y % 3 === 2 && side === 4) return pearl[4]
-   const edge = Math.min(x, y, W - 1 - x, H - 1 - y)
-   return pick(pearl, (side === 4 ? 3 : 2) - (edge === 0 ? 1 : 0) + (n > .82 ? -1 : n < .12 ? 1 : 0))
-  }
-  return pick(pearl, 3 - y * .6 + (n > .75 ? -1 : 0) + (x === 0 ? .6 : 0))
- },
  // Hemp twine. A darker step every other pixel reads as a twist.
  twine(f) {
   const {x, y, W, H, side} = f
   const along = W > H ? x : y, across = W > H ? y : x
   return pick(oak, ((along + across + side) % 2 ? 4 : 5) - (side === 5 ? 1 : 0))
  },
+ // The same twist in a tarred cord, dark enough to stand out on pale biscuit.
+ cord: ({x, y, side}) => pick(oak, ((x + y + side) % 2 ? 3 : 4) - (side === 5 ? 1 : 0)),
  // Long oak shaft grain with darker knots.
  shaft(f) {
   const {x, y, side} = f
@@ -101,6 +91,27 @@ function ridges({x, y, W, side}) {
 function nacre({x, y, W, H}) {
  const shine = (x + y) / (W + H)
  return pick(pearl, 4.6 - shine * 1.4 + (hash(x, y, 1) > .8 ? .6 : 0))
+}
+
+// Ship's biscuit cut from a round-cornered plan. Docking holes keep one 3 px grid over all its slabs, the rim is
+// browned and a bite shows the pale crumb.
+const whole = ['.#######.', ...Array(7).fill('#########'), '.#######.']
+const bitten = ['.#######.', ...Array(4).fill('#########'), '#######..', '######...', '#####....', '.####....']
+const slabs = plan => plan.flatMap((row, z) => {
+ if (row === plan[z - 1]) return []
+ let depth = 1
+ while (plan[z + depth] === row) depth++
+ return [{x: row.indexOf('#'), z, w: row.lastIndexOf('#') + 1 - row.indexOf('#'), d: depth}]
+})
+function crust(plan, slab, {x, y, H, side}) {
+ const n = hash(x + slab.x, y + slab.z, side)
+ if (side < 4) return pick(pearl, 2.7 - y * 1.1 / (H - 1) + (n > .8 ? .7 : n < .15 ? -.7 : 0))
+ // The far edge is row 0 of the top face, and the plan starts there as well.
+ const u = x + slab.x, v = y + slab.z, solid = (a, b) => plan[b]?.[a] === '#'
+ if (u % 3 === 1 && v % 3 === 1) return oak[side === 4 ? 3 : 2]
+ const open = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => !solid(u + a, v + b))
+ if (open.some(([a, b]) => whole[v + b]?.[u + a] === '#')) return pearl[side === 4 ? 5 : 3]
+ return pick(pearl, (side === 4 ? 3 : 2) - (open.length ? 1 : 0) + (n > .9 ? 1 : n < .14 ? -1 : 0))
 }
 
 export const items = []
@@ -179,14 +190,18 @@ const tilted = (box, hinge, rotation) => (paint, x, y, z, w, h, d) => {
   'minecraft:use_animation': 'eat',
   'minecraft:use_modifiers': {use_duration: 1.6, movement_modifier: .35}
  }, [0, 2, 6.5], {first: {position: [0, 0, 0], rotation: [-10, 15, 0]}, third: {position: [0, 0, 0], rotation: [10, 0, 0]}})
- box('biscuit', 0, 1.5, 0, 9, 3, 9)
- // Someone has already bitten a corner off the top biscuit.
- box('biscuit', -.5, 4.5, -.5, 7, 3, 9)
- box('biscuit', 4, 4.5, .5, 2, 3, 7)
- box('biscuit', 3.5, 4, -3.5, 1, 2, 1)
- box('twine', 0, 3, -.25, 2, 7, 10)
- box('twine', 0, 6.5, -.25, 4, 1, 2)
- box('twine', 1.5, 6.5, -2, 1, 1, 2)
+ const bake = (name, plan, put) => slabs(plan).forEach((slab, i) => {
+  styles[name + i] = f => crust(plan, slab, f)
+  put(name + i, slab.x + slab.w / 2 - 4.5, 0, 4.5 - slab.z - slab.d / 2, slab.w, 2, slab.d)
+ })
+ bake('biscuit', whole, tilted(box, [0, 1, 0], [0, 0, 0]))
+ // The top one sits askew and is missing the corner that somebody tried.
+ bake('bitten', bitten, tilted(box, [0, 3, 0], [0, 14, 0]))
+ // One turn of twine, tied off on top with two short ends.
+ box('cord', -1, 2, 0, 1, 5, 10)
+ box('cord', -1, 4.75, .5, 2, 1, 2)
+ box('cord', .75, 4.5, 1.75, 3, 1, 1, [0, 32, 0])
+ box('cord', .75, 4.5, -.25, 3, 1, 1, [0, -24, 0])
 }
 {
  // A long oak shaft with a rope grip ends in a brass ferrule and a gaff hook. The hook is the one
@@ -299,18 +314,18 @@ icons.verdigris_scrap = grid([
 icons.hardtack = grid([
  '',
  '',
- '',
- '....rsssSsr',
- '...rsqssTsr',
- '...ssssSTssss',
- '...rsqsSTsqsr',
- '...qrrrSTrrrq',
- '..rsssssTssssr',
- '..rsqsssTssqsr',
- '..ssssssTsssss',
- '..rsqsssTssqsr',
- '..qrrrrrSrrrrq',
- '...qqqqqRqqqq'
+ '.......ssssss',
+ '......ssRsRsRr',
+ '......sssssssr',
+ '......ssssssRr',
+ '...ttStttqsssr',
+ '..tRsTsRsrqsRr',
+ '..tssSsssrqssr',
+ '..tRsTsRsrqrr',
+ '..tssSssr',
+ '..tRsTsr',
+ '...rrRr',
+ '...qqQq'
 ])
 icons.salvage_hook = grid([
  '',

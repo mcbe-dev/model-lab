@@ -4,7 +4,7 @@ Two square ship's biscuits tied with twine, baked hard enough to survive a wreck
 
 ![Three-quarter view of Hardtack](previews/hardtack-3d.png)
 
-**10 wide × 8 high × 10 deep** · 7 cubes · [Blockbench source](hardtack.bbmodel) · [Standalone add-on](hardtack.mcaddon) · [Brinebound](../README.md)
+**11 wide × 6 high × 10 deep** · 13 cubes · [Blockbench source](hardtack.bbmodel) · [Standalone add-on](hardtack.mcaddon) · [Brinebound](../README.md)
 
 ## Hand poses
 

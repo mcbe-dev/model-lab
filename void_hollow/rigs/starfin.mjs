@@ -217,7 +217,7 @@ const clips={
  }
 }
 export default {
- id:'starfin',center:15,span:49,paints,
+ id:'starfin',center:15,span:49,icon:[16.2,.3,.34,44],paints,
  description:'A whale calf that swims through the dark. A crystal crowns its back and a violet seam traces each half of its fluke.',
  attack:'The calf rises nose first, then sweeps both flippers back in a plunging ram.',
  props:{friend:true,airborne:true,collision:{width:1.16,height:1.45},movement:'The flippers bank in opposite directions while the broad fluke beats up and down.'},

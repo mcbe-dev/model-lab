@@ -1,12 +1,14 @@
 # Ledger Roadster
 
-A vault roadster with a hood of stacked ledgers, drawer-front doors and a compass needle on the hood. Its booster waits in the trunk.
+A long-nosed vault roadster bound like a book. Two ledgers form its hood, the top one opens on its spine, a compass needle rides on the radiator and the booster waits behind the gates of a strapped ledger case.
 
 ![Ledger Roadster 3d](previews/ledger_roadster-3d.png)
 
 [Standalone add-on](ledger_roadster.mcaddon) · [Blockbench project](ledger_roadster.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:ledger_roadster ~ ~ ~`. This rig has 31 bones and 83 cubes.
+Enable both packs and run `/summon modelling:ledger_roadster ~ ~ ~`. This rig has 37 bones and 166 cubes.
+
+Parts that turn without end keep one running angle in game: **crank** (180, 360, 540, 720, 900, 1080, 1440°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 ## Driving
 

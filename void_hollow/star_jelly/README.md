@@ -1,6 +1,6 @@
 # Star Jelly
 
-A drifting jelly with a basalt bell and four crystal-tipped streamers. It pulses slowly over the garden at night.
+A drifting jellyfish that carries a small night sky in its bell. Eight scalloped lappets open and close around four frilled arms and six glowing streamers.
 
 Star Jellies rose out of the hollow the night the star fell. They drift where the old island once floated and pulse in time with the Eye Reliquary.
 
@@ -8,7 +8,7 @@ Star Jellies rose out of the hollow the night the star fell. They drift where th
 
 [Blockbench project](star_jelly.bbmodel) · [Individual add-on](star_jelly.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-58 cubes · 47 bones · 208×300 atlas · [32×32 gallery icon](star_jelly.png)
+108 cubes · 85 bones · 256×256 atlas · [32×32 gallery icon](star_jelly.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 17.8 s
 
 ![star_jelly full animation reel](previews/star_jelly-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/star_jelly-summon.gif) · 1.2 s · hold | [Idle](previews/star_jelly-idle.gif) · 3.2 s · loop |
+| [Summon](previews/star_jelly-summon.gif) · 1.2 s · hold | [Idle](previews/star_jelly-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![star_jelly summon](previews/star_jelly-summon.gif) | ![star_jelly idle](previews/star_jelly-idle.gif) |
 
-| [Fly](previews/star_jelly-fly.gif) · 1.2 s · loop | [Attack](previews/star_jelly-attack.gif) · 2.5 s · hold |
+| [Fly](previews/star_jelly-fly.gif) · 1.6 s · loop | [Attack](previews/star_jelly-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![star_jelly fly](previews/star_jelly-fly.gif) | ![star_jelly attack](previews/star_jelly-attack.gif) |
 
@@ -54,7 +54,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The bell squeezes shut and darts forward, trailing its streamers like a whip.
+The bell squeezes shut and rises, then darts forward and cracks its streamers like a whip.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The bell contracts and relaxes in a slow beat. The streamers lag behind each pulse.
+A quick squeeze lifts the bell and a slow drift lets it sink. The streamers follow each pulse from root to tip.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

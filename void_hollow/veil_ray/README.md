@@ -1,6 +1,6 @@
 # Veil Ray
 
-A flat ray with broad cape wings and a whip tail. It glides through the dark like a falling cloth.
+A basalt manta with huge violet cape wings, two curled head fins and a whip tail with a crystal sting. It glides through the dark like a falling cloth.
 
 The ray glides across the island edge where the dark is deepest. Its cape catches the drifting crystal dust and carries it back over the garden.
 
@@ -8,7 +8,7 @@ The ray glides across the island edge where the dark is deepest. Its cape catche
 
 [Blockbench project](veil_ray.bbmodel) · [Individual add-on](veil_ray.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-49 cubes · 46 bones · 208×300 atlas · [32×32 gallery icon](veil_ray.png)
+103 cubes · 69 bones · 512×148 atlas · [32×32 gallery icon](veil_ray.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 18.2 s
 
 ![veil_ray full animation reel](previews/veil_ray-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/veil_ray-summon.gif) · 1.2 s · hold | [Idle](previews/veil_ray-idle.gif) · 3.2 s · loop |
+| [Summon](previews/veil_ray-summon.gif) · 1.2 s · hold | [Idle](previews/veil_ray-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![veil_ray summon](previews/veil_ray-summon.gif) | ![veil_ray idle](previews/veil_ray-idle.gif) |
 
-| [Fly](previews/veil_ray-fly.gif) · 1.2 s · loop | [Attack](previews/veil_ray-attack.gif) · 2.5 s · hold |
+| [Fly](previews/veil_ray-fly.gif) · 1.8 s · loop | [Attack](previews/veil_ray-attack.gif) · 2.5 s · hold |
 |:---:|:---:|
 | ![veil_ray fly](previews/veil_ray-fly.gif) | ![veil_ray attack](previews/veil_ray-attack.gif) |
 
@@ -54,7 +54,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The ray lifts its wingtips, then folds them down in a heavy slap.
+The ray raises both wings until the tips nearly meet above its back, holds still, then slaps them down so hard that the blow throws it up and forward.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The cape wings ripple from root to tip in a slow wave. The tail trails straight behind.
+A wave rolls through the four links of each wing from the shoulder to the tip. The body heaves against the stroke and the tail follows last.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

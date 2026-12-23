@@ -1,4 +1,7 @@
 import {side} from '../_build/sides.mjs'
+import {addRig} from './rigs/kit.mjs'
+import starJelly from './rigs/star_jelly.mjs'
+import veilRay from './rigs/veil_ray.mjs'
 // Ten newer garden residents. Each keeps the single eye on the front of its head
 // and exaggerates one feature: ears, a geode back, a tail, a horn, a bell, wings,
 // quills, a throat sac, a cape or a crest.
@@ -103,25 +106,7 @@ export function addKin(product,products){
    bone('foot_'+side(s)+'_'+i,s*6,3,z)(s*7,0,z,2,3,2,'bone')
   }
  }
- {
-  const bone=create('star_jelly','A drifting jelly with a basalt bell and four crystal-tipped streamers. It pulses slowly over the garden at night.',14,38,
-   'The bell squeezes shut and darts forward, trailing its streamers like a whip.',
-   'The bell contracts and relaxes in a slow beat. The streamers lag behind each pulse.',1,1.6,{airborne:true,slow:true})
-  const head=bone('head',0,19,0)
-  head(0,14,0,14,10,14,'rock')
-  head(0,15,-7.25,8,8,1,'iris')
-  head(0,24,0,10,3,10,'brim')
-  head(0,27,0,4,1,4,'crystal')
-  head(0,12,0,16,2,16,'trim')
-  // Thin strands of staggered length read as a drifting fringe rather than legs.
-  for(const s of sides)for(const i of [0,1]){
-   const z=i?4.5:-4.5,tail=bone('tail_'+side(s)+'_'+i,s*4,12,z)
-   for(const [x,length] of [[s*5.5,i?7:5],[s*2.5,i?4:8]]){
-    tail(x,12-length,z,1,length,1,'rock')
-    tail(x,11-length,z,1,1,1,'crystal')
-   }
-  }
- }
+ addRig(product,products,starJelly)
  {
   const bone=create('hollow_bat','A round bat with ivory ear tips and webbed wings that carry a violet mark.',14,40,
    'The bat folds its wings, drops toward the target and flares open at the last moment.',
@@ -179,26 +164,7 @@ export function addKin(product,products){
    bone('foot_'+side(s)+'_1',s*7,3,6)(s*7.5,0,6,4,3,6,'armor')
   }
  }
- {
-  const bone=create('veil_ray','A flat ray with broad cape wings and a whip tail. It glides through the dark like a falling cloth.',11,44,
-   'The ray lifts its wingtips, then folds them down in a heavy slap.',
-   'The cape wings ripple from root to tip in a slow wave. The tail trails straight behind.',1.6,.8,{airborne:true,slow:true})
-  const head=bone('head',0,10,-4)
-  head(0,6,-7,12,9,6,'armor')
-  head(0,6.5,-10.25,8,8,1,'iris')
-  for(const s of sides)head(s*7,5,-9,2,4,2,'bone')
-  const body=bone('body',0,8,2)
-  body(0,6,3,12,4,12,'armor')
-  body(0,10,3,4,1,8,'crest')
-  for(const s of sides){
-   const wing=bone('wing_'+side(s),s*6,8,3)
-   wing(s*11,7,3,10,2,12,'wing')
-   wing(s*18,7,5,4,2,6,'wingmark')
-  }
-  const tail=bone('tail',0,8,9)
-  tail(0,7,13,2,2,8,'rock')
-  tail(0,7,18.5,1,1,3,'crystal')
- }
+ addRig(product,products,veilRay)
  {
   const bone=create('shard_crow','A sharp-eyed crow with a crystal crest. It struts along the garden walls and pecks loose shards from the mortar.',12,36,
    'The crow hops twice, spreads its wings and stabs down with its beak.',

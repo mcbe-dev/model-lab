@@ -1,4 +1,6 @@
 import {side} from '../_build/sides.mjs'
+import {addRig} from './rigs/kit.mjs'
+import crystalDragonfly from './rigs/crystal_dragonfly.mjs'
 // The second ten garden residents. Each sets its single eye into a basalt face
 // or raises it on a stalk, and exaggerates one feature: a pushed-in face, a long
 // back, a spiral shell, curled horns, digging claws, ear tufts, pincers, stilt
@@ -218,27 +220,7 @@ export function addKith(product,products){
    foot(s*2,0,0,3,1,4,'ivory')
   }
  }
- {
-  const bone=create('crystal_dragonfly','A darting dragonfly with four glassy wings, a segmented tail and a large faceted eye.',14,40,
-   'The dragonfly hovers, tilts its tail forward and stabs down in a straight dive.',
-   'The four wings blur in alternating pairs. The tail tips up and down to steer.',.8,.7,{airborne:true,flutter:true})
-  const head=bone('head',0,14,-5)
-  head(0,10.5,-7,9,8,5,'iris')
-  head(0,10,-9.5,4,2,1,'bone')
-  const body=bone('body',0,13,0)
-  body(0,11,-1,6,5,6,'armor')
-  body(0,16,-1,4,1,4,'crest')
-  for(const s of sides)body(s*2,9,-2,1,2,1,'bone')
-  const tail=bone('tail',0,13,3)
-  tail(0,12,5,3,3,5,'rock')
-  tail(0,12.5,9.5,2,2,4,'rock')
-  tail(0,12.5,13,2,2,3,'trim')
-  tail(0,12.5,15.5,2,2,2,'crystal')
-  for(const s of sides)for(const i of [0,1]){
-   const z=i?1:-2.5,wing=bone('wing_'+side(s)+'_'+i,s*3,16,z)
-   wing(s*(i?8:9),16,z,i?9:11,1,3,'wingmark')
-  }
- }
+ addRig(product,products,crystalDragonfly)
  {
   const bone=create('shard_stag','A slender stag on long legs. Branching violet crystal antlers rise from its brow and an ivory blaze marks its chest.',18,40,
    'The stag lowers its antlers, paws the ground and charges in a short sweeping rake.',

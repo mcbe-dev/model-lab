@@ -6,13 +6,13 @@ A snail carries the court records in its shell. Each turn of the spiral holds on
 
 [Standalone add-on](scroll_snail.mcaddon) · [Blockbench project](scroll_snail.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:scroll_snail ~ ~ ~`. This creature rig has 5 bones and 41 cubes. The entity has 22 health. It plays `tuck` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:scroll_snail ~ ~ ~`. This creature rig has 35 bones and 136 cubes. The entity has 22 health. It plays `tuck` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 12.55 s
 
 ![scroll_snail full animation reel](previews/scroll_snail-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![scroll_snail idle](previews/scroll_snail-idle.gif) | ![scroll_snail crawl](previews/scroll_snail-crawl.gif) |
 
-| [Tuck](previews/scroll_snail-tuck.gif) · 3 s · hold | [Hit](previews/scroll_snail-hit.gif) · 0.4 s · hold |
+| [Tuck](previews/scroll_snail-tuck.gif) · 3.4 s · hold | [Hit](previews/scroll_snail-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![scroll_snail tuck](previews/scroll_snail-tuck.gif) | ![scroll_snail hit](previews/scroll_snail-hit.gif) |
 
-[Death](previews/scroll_snail-death.gif) · 2 s · hold
+[Death](previews/scroll_snail-death.gif) · 2.6 s · hold
 
 ![scroll_snail death](previews/scroll_snail-death.gif)
 

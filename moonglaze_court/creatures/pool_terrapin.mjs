@@ -1,85 +1,250 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
-import {wave, breath, smooth, hold, hit, death} from '../curves.mjs'
-import {trot} from './gaits.mjs'
+import {wave, breath, ramp, hold, stops, wobble, drop, accent, strideLength, hit, death} from '../curves.mjs'
+import {plant, pace, blink} from '../limbs.mjs'
 
 export const id = 'pool_terrapin'
 
+// White scutes carry a flower and blue ones a petal. The gold lines are old breaks: the bowl was
+// mended with kintsugi. Everything inside the shell is dark.
+export const paints = ({drawing, ramps, flow, shade, hash}) => {
+ const lined = (faces, base = 'glaze') => {
+  const outside = drawing({base, faces})
+  return f => f.side === 3 ? ramps.maw[(f.x + f.y) % 3 ? 0 : 1] : outside(f)
+ }
+ return {
+  terrapin_flower: lined({front: `
+   677776D
+   66bdb6C
+   6bdtdbC
+   66bdb6D
+   5cbbbcC`}, 'marble'),
+  terrapin_petal: lined({front: `
+   cdeeedc
+   cd777dc
+   bc676cD
+   bbc6cCb
+   abbbCba`}),
+  terrapin_leaf: lined({front: `
+   cdedc
+   bcdcb
+   bcccb
+   abbba`}),
+  terrapin_bud: lined({front: `
+   67776
+   66d66
+   6cec5
+   55b55`}, 'marble'),
+  // The lip of the bowl: a gilt line over a broken cobalt band.
+  terrapin_rim(f) {
+   const {x, y, W, H, side} = f
+   if (side === 3 || side === 5) return ramps.maw[(x + y) % 3 ? 1 : 2]
+   if (side === 4) return y === H - 1 ? ramps.gold[x % 4 ? 4 : 5] : ramps.marble[y ? 6 : 4]
+   if (y === 0) return ramps.gold[hash(x, W) > .7 ? 4 : 3]
+   return x % 4 === 3 ? ramps.marble[6] : ramps.cobalt[x % 4 === 1 ? 3 : 2]
+  },
+  // Loose skin folds across the neck under a cobalt back line.
+  terrapin_neck(f) {
+   const [along, across] = flow(f)
+   if (f.side === 4 && Math.abs(across + .5 - f.W / 2) < 1.1) return ramps.cobalt[along % 2 ? 2 : 3]
+   if (f.side % 2 === 0 && f.side < 4 && across === 1) return ramps.cobalt[along % 2 ? 2 : 4]
+   return shade('marble', (along % 2 ? 0 : 2) - (f.side === 5 ? 1 : 0))
+  },
+  // A cobalt cap with a petal down the brow and two stripes that run back from the eye.
+  terrapin_skull: drawing({base: 'coat', faces: {
+   front: `
+    77cddc77
+    777cc777
+    77777777
+    77777777
+    76777767
+    56777765`,
+   sides: `
+    7ddccc
+    77cddd
+    7b7777
+    b77ccd
+    7bcd77
+    666655`}}),
+  terrapin_cheek: drawing({base: 'coat', faces: {sides: `
+    76666
+    dtsdc
+    65555`}}),
+  // Deep glossy eyes: the glow stays with the flower.
+  terrapin_eye: drawing({base: 'maw', faces: {front: `
+    kk
+    Lb
+    cr`}}),
+  terrapin_snout: drawing({base: 'coat', faces: {
+   front: `
+    67aa76
+    777777
+    b7777b
+    6bbbb6`,
+   sides: `
+    77
+    77
+    b6
+    65`}})
+ }
+}
+
 export function model(creature) {
- const {bone, box, lotus} = creature(id, {
+ const {bone, box, ring} = creature(id, {
   story: 'A terrapin wearing an upturned rice bowl for a shell. It suns itself on the pool rim and keeps a lotus growing from the foot of the bowl.',
   role: 'Creature', health: 20, collision: {width: 1, height: .9}, yaw: .74, pitch: .3
  })
  bone('heart', 0, 6, 1, null)
- box('ivory', 0, 4, 1, 12, 3, 16)
- box('marble', 0, 6, 1, 18, 2, 20)
- box('stamp', 0, 9, 1, 16, 5, 18)
- box('glaze', 0, 12.5, 1, 12, 2, 14)
- box('marble', 0, 14, 1, 8, 1, 8)
- box('cuff', 0, 15, 1, 6, 2, 6)
- lotus(0, 16, 1)
+ box('plates', 0, 4.9, 1.3, 11, 2, 14)
 
- bone('head', 0, 6, -8)
- box('marble', 0, 6, -10.5, 4, 4, 5)
- box('marble', 0, 7.5, -14, 6, 5, 6)
- box('glaze', 0, 10.3, -14, 5, 1, 5)
- box('maw', 0, 6, -17.1, 4, 1, 1)
- for (const s of sides) box('eye', s * 2.6, 8.5, -16.2, 3, 3, 2)
+ // The bowl is hollow and hinged at the back rim, so it can close over the whole animal.
+ bone('shell', 0, 6.5, 10.5)
+ const plate = (paint, i, [rx, rz], y, w, h, d, tilt = 0) => {
+  const angle = i * 45, a = angle * Math.PI / 180, at = [-rx * Math.sin(a), y, 1 - rz * Math.cos(a)]
+  box(paint, at[0], y + h / 2, at[2], w, h, d, {pitch: tilt, yaw: angle, pivot: at})
+ }
+ for (let i = 0; i < 8; i++) {
+  const odd = i % 2, out = odd ? 0 : .4
+  plate('terrapin_rim', i, [8.4 + out, 9 + out], 6.5 - odd * .3, 8, 2, 3)
+  plate(odd ? 'terrapin_petal' : 'terrapin_flower', i, [7.8 + out, 8.4 + out], 8, 7, 5, 2, 30)
+  plate(odd ? 'terrapin_bud' : 'terrapin_leaf', i, [5.4 + out, 6 + out], 11.9, 5, 4, 2, 60)
+ }
+ box('glaze', 0, 13.2, 1, 7, 2, 7)
+ box('cuff', 0, 14.7, 1, 6, 2, 6)
+ bone('bloom', 0, 15.5, 1, 'shell')
+ ring(0, 15.4, 1, 1.8, 6, 0, 56, 4, 5, 0)
+ ring(0, 15.4, 1, 1.4, 5, 30, 24, 3, 6, 2)
+ box('pearl', 0, 18, 1, 2, 5, 2, {yaw: 45})
 
- bone('tail', 0, 5, 10)
- box('marble', 0, 4.5, 12, 3, 2, 4, {pitch: -10})
+ bone('neck_0', 0, 5.6, -5)
+ box('terrapin_neck', 0, 5.4, -7, 6, 4, 5)
+ bone('neck_1', 0, 5.8, -9, 'neck_0')
+ box('terrapin_neck', 0, 6, -10, 5, 4, 4, {pitch: 8})
+ bone('head', 0, 7, -11.5, 'neck_1')
+ box('terrapin_skull', 0, 8, -14, 8, 6, 6)
+ box('scale:cobalt', 0, 11.2, -14, 6, 1, 5)
+ box('terrapin_snout', 0, 6.4, -17.6, 6, 4, 2)
+ for (const s of sides) box('terrapin_cheek', s * 4, 6.8, -14.2, 1, 3, 5)
+ for (const s of sides) {
+  bone('eye_' + side(s), s * 2.75, 9.1, -16.9, 'head')
+  box('terrapin_eye', s * 2.75, 9.1, -16.85, 2, 3, 1)
+ }
 
- for (const s of sides) for (const [name, z] of [['front', -6], ['rear', 7]]) {
-  bone('leg_' + name + '_' + side(s), s * 6, 5, z)
-  box('marble', s * 7, 2.5, z, 4, 5, 4)
-  box('glaze', s * 7.2, 4, z, 5, 1, 5)
-  box('ivory', s * 7.5, 1, z - 1, 4, 2, 5)
+ bone('tail', 0, 5.6, 7.5)
+ box('coat:cobalt', 0, 5.2, 10, 3, 2, 5, {pitch: 10})
+ box('coat', 0, 4.4, 12.8, 2, 1, 3, {pitch: 16})
+
+ for (const s of sides) for (const [name, z, e] of [['front', -3.6, 1], ['rear', 6.2, -1]]) {
+  const n = name + '_' + side(s)
+  bone('leg_' + n, s * 5, 8, z)
+  box('scale:cobalt', s * 5.4, 5.1, z - e * .5, 4, 3, 3)
+  bone('shin_' + n, s * 6, 4.4, z - e * 1.5, 'leg_' + n)
+  box('scale:cobalt', s * 6.5, 3.2, z - e * .9, 3, 3, 3)
+  bone('paw_' + n, s * 6.9, 1.4, z, 'shin_' + n)
+  box('paw', s * 7.1, 1, z - 1, 5, 2, 5)
  }
 }
 
+const legs = sides.flatMap(s => [['rear', s < 0 ? 0 : .5, -1], ['front', s < 0 ? .75 : .25, 1]].map(([name, delay, e]) =>
+ ({bones: ['leg_', 'shin_', 'paw_'].map(part => part + name + '_' + side(s)), delay, knee: e, s, e})))
+const eyes = sides.map(s => 'eye_' + side(s))
 export const motion = {
+ fine: true,
  clips: [
-  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: 1.6, loop: true},
+  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: 1.6, loop: true, stride: strideLength(2.9, .66)},
   {key: 'tuck', length: 3, gesture: true}, hit(), death(2.2)
  ],
+ // Turn the whole neck like one soft hose.
+ neck(p, pitch, yaw, roll = 0) {
+  for (const [name, share] of [['neck_0', .3], ['neck_1', .3], ['head', .4]]) p.turn(name, pitch * share, yaw * share, roll * share)
+ },
+ // How far a foot slides out from under a body that sank by `down`, so its leg lies flat.
+ slide: down => Math.sqrt(Math.max(0, 38 - (6.6 - down) ** 2)),
  idle(p, u) {
-  p.move('heart', 0, .15 * wave(u))
-  p.turn('head', 3 * wave(u, .1), 10 * wave(u, .2) * hold(u, .2, .35, .7, .85))
-  p.move('head', 0, 0, -.5 * breath(u))
-  p.turn('tail', 0, 8 * wave(u, 0, 2))
+  // Stretch out for a long look to one side, then the other, then rest.
+  const look = stops(u, [[.1, 0], [.22, 1], [.42, 1], [.54, -.8], [.7, -.8], [.84, 0]])
+  const out = hold(u, .08, .22, .72, .9)
+  p.move('heart', 0, .3 * wave(u, .1))
+  p.turn('heart', .6 * wave(u, .3), 0, -.8 * look)
+  motion.neck(p, 5 * out + 2 * wave(u, .2), 34 * look, -5 * look)
+  p.move('neck_0', 0, 0, -.8 * out)
+  p.move('neck_1', 0, .2 * out, -.8 * out)
+  p.turn('bloom', 1.6 * wave(u, .32), 0, 1.8 * wave(u, .45))
+  p.turn('tail', 0, 12 * (hold(u, .56, .6, .62, .67) - hold(u, .62, .67, .69, .74)))
+  blink(p, eyes, u, [.48, .93], .03)
+  for (const {bones, knee} of legs) plant(p, bones, {knee})
  },
  walk(p, u) {
-  p.move('heart', 0, .3 * breath(2 * u))
-  p.turn('heart', 0, 3 * wave(u), 2 * wave(u, .25))
-  p.turn('head', 0, -6 * wave(u))
-  p.move('head', 0, 0, -.6 * breath(2 * u))
-  trot(p, u, 22, 1)
-  p.turn('tail', 0, 10 * wave(u, .2))
+  // Weight goes over one side at a time and the neck pulls the bowl along.
+  p.move('heart', .5 * wave(u, .12), -.5 + .3 * breath(2 * u))
+  p.turn('heart', 1.2 * wave(u, .1, 2), 2.5 * wave(u, .05), -2.6 * wave(u, .12))
+  p.turn('bloom', 2.4 * wave(u, .3, 2), 0, 3 * wave(u, .25))
+  motion.neck(p, 4 + 4 * wave(u, .2, 2), -7 * wave(u, .1), 3 * wave(u, .12))
+  p.move('neck_0', 0, 0, -.6 * breath(2 * u + .3))
+  p.move('neck_1', 0, 0, -.7 * breath(2 * u + .25))
+  p.turn('tail', 0, 12 * wave(u, .3))
+  pace(p, u, legs, {duty: .66, reach: 2.9, raise: 1.5, roll: 12})
  },
  tuck(p, u) {
-  const k = hold(u, .05, .2, .7, .9), peek = hold(u, .4, .5, .55, .65)
-  p.move('heart', 0, -1.2 * k)
-  p.move('head', 0, -.5 * k, 4 * k - 1.5 * peek)
-  for (const s of sides) for (const [name, e] of [['front', 1], ['rear', -1]]) {
-   p.move('leg_' + name + '_' + side(s), -s * 1.4 * k, 1.2 * k, e * 1.4 * k)
+  // Startle, tip the bowl up, pull everything in and clap it shut. Peek out, then stand up.
+  const fright = accent(u, .035, .035, .05), inside = stops(u, [[.05, 0], [.15, 1], [.44, 1], [.5, .78], [.71, .78], [.82, 0]])
+  const low = u < .5 ? ramp(u, .08, .19) : 1 - ramp(u, .76, .9)
+  const lid = u < .4 ? ramp(u, .03, .09) - drop(u, .15, .2) : stops(u, [[.43, 0], [.5, .62], [.7, .62], [.76, 1], [.84, 1], [.92, 0]])
+  const rock = u < .5 ? wobble(u, .2, 9, 11) : wobble(u, .92, 14, 30), look = stops(u, [[.5, 0], [.54, 1], [.6, 1], [.64, -1], [.7, -1], [.75, 0]])
+  const shut = u < .5 ? ramp(u, .15, .2) : 1 - ramp(u, .76, .88)
+  p.move('heart', 0, .5 * fright - 3.7 * low)
+  p.turn('heart', 4 * fright + 2.5 * rock, 0, 4 * rock)
+  p.move('heart', 0, Math.abs(rock) * .6)
+  p.turn('shell', 27 * lid)
+  p.move('shell', 0, -.6 * shut)
+  p.turn('bloom', -9 * (lid - .5 * shut) * lid + 10 * rock, 0, 9 * rock)
+  // The neck slides in after the head and each piece closes up on the last.
+  p.move('neck_0', 0, 1.2 * inside, 10.3 * inside)
+  p.move('neck_1', 0, -.4 * inside, .9 * inside)
+  p.move('head', 0, -1 * inside, 1.6 * inside)
+  motion.neck(p, 8 * fright, 8 * look)
+  p.move('tail', 0, .8 * low, -3 * low)
+  p.turn('tail', 0, 16 * hold(u, .9, .93, .95, 1) * wave(u, 0, 20))
+  blink(p, eyes, u, [.2, .57, .8], .02)
+  // The elbows fold up under the rim: shoulders and hips slide inwards over the feet.
+  for (const {bones, knee, s, e} of legs) {
+   // The hind legs also draw together; the front ones leave the middle free for the head.
+   const inward = e > 0 ? 0 : 2.1
+   p.move(bones[0], -s * inward * low, 0, (e > 0 ? 3 : -2) * low)
+   plant(p, bones, {knee, x: -s * inward * low, z: (e > 0 ? 2.8 : -1.6) * low})
   }
-  p.move('tail', 0, 0, -2 * k)
  },
  hit(p, u) {
-  const k = breath(u)
-  p.move('head', 0, 0, 2.4 * k)
-  p.turn('heart', 0, 0, 4 * k)
-  p.turn('tail', 0, 12 * k)
+  const k = stops(u, [[0, 0], [.25, 1], [1, 0]])
+  p.move('heart', 0, -.8 * k, .8 * k)
+  p.turn('heart', 5 * k, 0, 3 * k)
+  p.move('neck_0', 0, -.2 * k, 1.4 * k)
+  p.move('head', 0, 0, .6 * k)
+  motion.neck(p, -12 * k, 10 * k)
+  p.turn('bloom', 10 * stops(u, [[0, 0], [.4, 1], [1, 0]]))
+  p.turn('tail', 0, 14 * k)
+  blink(p, eyes, u, [.25], .3)
+  for (const {bones, knee} of legs) plant(p, bones, {knee})
  },
  death(p, u) {
-  const k = smooth(u / .5), rest = smooth((u - .4) / .4)
-  p.move('heart', 0, -2.5 * k)
-  p.move('head', 0, -.5 * rest, 1.5 * k)
-  p.turn('head', -10 * rest, 16 * rest)
-  for (const s of sides) for (const [name, e] of [['front', 1], ['rear', -1]]) {
-   p.move('leg_' + name + '_' + side(s), s * 1.5 * k)
-   p.turn('leg_' + name + '_' + side(s), e * 20 * rest, 0, s * 75 * k)
+  // One leg after another slides out, the bowl settles and the chin comes down last.
+  const front = drop(u, .04, .24), rear = drop(u, .16, .36), down = (front + rear) / 2
+  const rock = wobble(u, .34, 4.5, 8), chin = drop(u, .3, .54), bounce = accent(u, .59, .05, .06)
+  p.move('heart', 0, -3.3 * down + .3 * Math.abs(rock))
+  p.turn('heart', -9 * (front - rear), 0, 5 * hold(u, .06, .2, .24, .36) + 4 * rock)
+  p.turn('bloom', 8 * rock + 7 * ramp(u, .45, .7), 0, 9 * rock - 9 * ramp(u, .45, .75))
+  p.move('neck_0', 0, .3 * chin, -1.6 * chin)
+  p.move('neck_1', 0, 0, -1.4 * chin)
+  p.turn('neck_0', -4 * chin)
+  p.turn('neck_1', -4 * chin)
+  p.turn('head', 8 * chin)
+  motion.neck(p, 26 * ramp(u, .04, .26) * (1 - chin) + 5 * bounce, 16 * chin, -3 * chin)
+  p.turn('tail', -6 * rear, 14 * ramp(u, .36, .6))
+  for (const eye of eyes) p.grow(eye, 1, 1 - .8 * ramp(u, .5, .66), 1)
+  for (const {bones, knee, s, e} of legs) {
+   const k = e > 0 ? ramp(u, .02 + (s > 0 ? .05 : 0), .24) : ramp(u, .14 + (s > 0 ? .05 : 0), .36)
+   p.move(bones[0], 0, -1.3 * k)
+   plant(p, bones, {knee, x: s * k, z: -e * .42 * motion.slide(3.3 * down) * k, turn: s * e * -20 * k})
   }
-  p.turn('tail', 0, 14 * rest)
  }
 }

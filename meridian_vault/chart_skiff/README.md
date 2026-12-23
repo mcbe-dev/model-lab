@@ -1,12 +1,12 @@
 # Chart Skiff
 
-A survey hovercraft with a bellows skirt, a ducted stern fan and a drafting board over its window. It sights the vault walls through a theodolite, and a plotter arm draws what it finds.
+A survey hovercraft with a bellows skirt, a ducted stern fan and a drafting board over its window. It sights the vault walls through the theodolite on its fan duct, and a plotter arm draws what it finds.
 
 ![Chart Skiff 3d](previews/chart_skiff-3d.png)
 
 [Standalone add-on](chart_skiff.mcaddon) · [Blockbench project](chart_skiff.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:chart_skiff ~ ~ ~`. This rig has 30 bones and 123 cubes.
+Enable both packs and run `/summon modelling:chart_skiff ~ ~ ~`. This rig has 30 bones and 118 cubes.
 
 Parts that turn without end keep one running angle in game: **fan** (360, 540, 720°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 

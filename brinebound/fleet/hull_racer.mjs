@@ -8,7 +8,7 @@ export function model({kartStart,use,box,hoop,porthole,axle,seat,helm,boosterRig
   for(const s of sides)box(paint,s*cx,(y+Y)/2,cz,t,h,Math.round(n),0,Math.asin(dy/n)/rad,-s*Math.asin(dx/flat)/rad)
  }
  const p=kartStart('hull_racer','A lifeboat hull that the salvage crew cut down, bolted to four wheels and fitted with a booster from a wrecked torpedo. One porthole lamp leads the way and the deck hatches hide a nitro stage behind the seat.',50,'#f4d69c',
-  {seat:{z:2,y:6},exhaust:[[5.5,9,19.7],[-5.5,9,19.7]],rollTurns:2,rearRadius:4.5})
+  {seat:{z:2,y:6},exhaust:[[5.5,9,19.7],[-5.5,9,19.7]],rollTurns:2,rearRadius:4.5,sagFront:.9})
  axle(true,9.5,3,-12,3)
  axle(false,10,4.5,11,3)
  // The axles stay with the wheels. The front beam drops below the bow, with a coil spring at each end.

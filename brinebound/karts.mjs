@@ -262,21 +262,54 @@ export function kartClips(p){
   hatchesShut(key)
  }
  {
-  // Breakdown: three engine coughs, the hatches pop on a puff of smoke, the springs give out and the chassis
-  // sinks onto the floor pan. The kart keeps its wheels on the ground.
+  // Breakdown: three engine coughs throw the hatches up. On a car the rear axle breaks first and the front one a
+  // moment later, so the tail hits the ground, then the nose, and the wheels splay out from under the hull. The
+  // cycle loses its balance instead.
   const len=2.4,key=add('death',len)
   const cough=s=>bump(s,.05,.2)+bump(s,.35,.5)+.7*bump(s,.65,.8)
-  key('chassis',s=>[0,.5*cough(s)-k.sag*ramp(s,.9,1.5),0],'position')
-  key('chassis',s=>[-1.2*cough(s)-1.5*ramp(s,.9,1.6),0,(bike?0:2.2)*ramp(s,1,1.7)])
-  key('hatch_l',s=>[0,0,35*ramp(s,.8,.9)-10*ramp(s,1.4,1.9)])
-  key('hatch_r',s=>[0,0,-30*ramp(s,.82,.92)+8*ramp(s,1.45,1.95)])
+  // A part that drops onto a stop: it gathers speed, rebounds twice and lies still.
+  const drop=(s,a,b,back=.26)=>s<=a?0:s<b?((s-a)/(b-a))**2:1-back*bump(s,b,b+.24)-.22*back*bump(s,b+.24,b+.38)
+  // A part that swings loose, from its start angle to its resting angle.
+  const swing=(s,a,to,rate=2.4,decay=3.2)=>s<=a?0:to*(1-Math.cos(TAU*rate*(s-a))*Math.exp(-decay*(s-a)))*ramp(s,a,a+.1)
+  const [tail,nose]=bike?[1.75,1.75]:[1.08,1.34]
+  key('hatch_l',s=>[0,0,38*bump(s,.05,.24)+46*bump(s,.35,.56)+swing(s,bike?.68:tail,bike?96:58)])
+  key('hatch_r',s=>[0,0,-24*bump(s,.36,.58)-(bike?24:16)*drop(s,.7,.84,.5)])
   if(bike){
-   // The cycle loses its balance and lays down on its left side, resting on the bar end and the tail.
-   key('body',s=>[0,0,-80*(ramp(s,1.1,1.75)-.06*bump(s,1.75,2.05))])
+   key('chassis',s=>[0,.35*cough(s),-.5*cough(s)],'position')
+   key('chassis',s=>[-1.4*cough(s),0,0])
+   // It lays down on its left side with the bars turned in and bounces once on the bar end.
+   key('body',s=>[0,0,4*ramp(s,.7,.95)-(k.lies??86)*drop(s,.95,1.62,.1)-4*ramp(s,.95,1.3)])
+   key('fork',s=>[0,-5*bump(s,.35,.6)-26*ramp(s,1,1.62)+9*bump(s,1.62,1.9),0])
    floor(p,clips['animation.modelling.'+p.id+'.death'])
+  }else{
+   // How far each end can sink: the lowest part of the chassis fore and aft of the middle.
+   const pan=p.bones.find(b=>b.name==='chassis').cubes
+   const low=side=>Math.min(...pan.filter(c=>side*(c.origin[2]+c.size[2]/2)>0).map(c=>underside(c)))
+   const ends=[k.sagFront??low(-1)-.1,k.sagRear??low(1)-.1],zs=[-1,1].map(side=>{const w=k.wheels.find(w=>side*w.z>0);return w.z})
+   const sink=s=>[ends[0]*drop(s,nose-.18,nose),ends[1]*drop(s,tail-.18,tail)]
+   key('chassis',s=>{
+    const [f,r]=sink(s),slope=(r-f)/(zs[1]-zs[0])
+    return [Math.atan(slope)*180/Math.PI-1.4*cough(s),0,1.6*bump(s,tail-.16,tail+.3)-1.2*bump(s,nose-.1,nose+.34)]
+   })
+   key('chassis',s=>{const [f,r]=sink(s),slope=(r-f)/(zs[1]-zs[0]);return [0,.4*cough(s)-(f-slope*zs[0]),-.5*cough(s)]},'position')
+   // The hubs slide outward and lean, and the lower edge of every tire stays on the ground.
+   for(const w of k.wheels){
+    const side=Math.sign(w.x),front=w.z<0,at=front?nose:tail,name=front?'knuckle_'+(side<0?'l':'r'):w.name
+    const lean=s=>15*drop(s,at-.18,at,.2),rad=Math.PI/180
+    key(name,s=>[0,front?(side<0?15:7)*ramp(s,at-.15,at+.12):0,-side*lean(s)])
+    key(name,s=>{const a=lean(s)*rad;return [side*1.5*drop(s,at-.18,at,.1),w.r*Math.cos(a)+w.w/2*Math.sin(a)-w.r,0]},'position')
+   }
+   key('lid',s=>[0,0,swing(s,nose,34,2.6,4)])
+   key('helm',s=>[0,0,8*Math.sin(TAU*9*s)*cough(s)+swing(s,tail,-64,1.3,2.2)])
   }
  }
  return clips
+}
+// The lowest corner of a cube.
+function underside({origin,size,rotation=[0,0,0]}){
+ const [a,b,c]=rotation.map((v,i)=>v*(i===1?1:-1)*Math.PI/180),[sa,ca,sb,cb,sc,cc]=[Math.sin(a),Math.cos(a),Math.sin(b),Math.cos(b),Math.sin(c),Math.cos(c)]
+ const row=[cb*sc,sa*sb*sc+ca*cc,ca*sb*sc-sa*cc]
+ return origin[1]+size[1]/2-row.reduce((sum,v,i)=>sum+Math.abs(v)*size[i]/2,0)
 }
 // Lift the whole kart wherever a pose would push a part through the floor. Lifts only, so resting contact stays.
 function floor(p,clip){

@@ -97,7 +97,8 @@ export function kit(dsl){
   use('body').pivot=[0,0,0]
   joint('chassis',[0,4,0],'body')
   p.joints={}
-  p.kart={seat,wheels:[],rear:[],parked:[],portals:new Set(),middle:7,drop:11,sag:1,...rest}
+  // sagFront and sagRear tell how far each end sinks in the breakdown when an axle beam stops it early.
+  p.kart={seat,wheels:[],rear:[],parked:[],portals:new Set(),middle:7,drop:11,...rest}
   return p
  }
  // A portal is a surface cube that a parked part passes through on its way out, such as a hatch well.

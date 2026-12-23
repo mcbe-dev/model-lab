@@ -137,7 +137,7 @@ export function hit(k,p){
  spin(k,'wheel_rotor',[0,1,0],at(s=>cue(s,[0,0],[.06,24,x=>x],[.2,40,out],[.6,360])))
  const jolt=s=>cue(s,[0,0],[.08,1,out],[.27,-.34],[.44,.1],[.6,0])
  k('body',at(s=>[13*jolt(s),-16*jolt(s-.01),-9*jolt(s-.02)]))
- k('body',at(s=>[0,-1.4*jolt(s-.03),2.6*jolt(s)]),'position')
+ k('body',at(s=>[0,-.4*jolt(s-.03),2.6*jolt(s)]),'position')
  blades(k,p,(t,i)=>{const s=.6*t;return 4*Math.min(1,s/.1)*(1-ease((s-.45)/.15))+(i%2?-7:8)*jolt(s-.03)})
  hose(k,(t,i)=>{const s=.6*t;return [-(10+5*i)*jolt(s-.03-.03*i)*(1-ease((s-.5)/.1)),0,(7+4*i)*jolt(s-.04-.03*i)*(1-ease((s-.5)/.1))]})
  pump(k,at(s=>-26*jolt(s-.04)*(1-ease((s-.5)/.1))))

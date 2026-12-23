@@ -118,7 +118,7 @@ export const death=[2.8,'The death clip buckles one knee, then the other. The be
  // One knee gives, it catches itself for a moment, then both feet slide away and it sits down.
  const sit=at(s=>cue(s,[.76,0],[1.34,1,fall])),kick=at(s=>cue(s,[1.32,0],[1.42,1,out],[1.56,0,fall],[1.63,.25],[1.7,0]))
  bell(k,at(s=>[cue(s,[.08,0],[.3,-7],[.6,-3])*(1-sit(s/2.8))+35.5*sit(s/2.8)-7*kick(s/2.8)+1.5*chime(s,1.7,2,5),cue(s,[.1,0],[.35,8],[.62,5],[1.3,-3],[1.6,0]),cue(s,[.1,0],[.34,8],[.62,3],[1.3,0])]),
-  at(s=>[cue(s,[.1,0],[.34,-1.6],[.64,-.6],[1.3,0]),cue(s,[.1,0],[.34,-4.4],[.46,-3.4],[.74,-4.2],[1.34,-16.2,fall])+1.6*kick(s/2.8),cue(s,[.7,0],[1.32,8.5,fall],[1.5,9.5]) ]))
+  at(s=>[cue(s,[.1,0],[.34,-1.6],[.64,-.6],[1.3,0]),cue(s,[.1,0],[.34,-4.4],[.46,-3.4],[.74,-4.2],[1.34,-16.2,fall])+cue(s,[1.02,0],[1.23,1.3],[1.34,0])+1.6*kick(s/2.8),cue(s,[.7,0],[1.32,8.5,fall],[1.5,9.5]) ]))
  ground(k,p,['body'],.5)
  const slide=at(s=>cue(s,[.54,0],[1.04,1,fall])),heel=at(s=>cue(s,[.56,0],[1.04,55],[1.38,55],[1.46,72,out],[1.6,58]))
  for(const [leg,x] of [[L,-1],[R,1]])plant(k,p,leg,t=>({x:x*1.4*slide(t),z:-15*slide(t),pitch:heel(t)}))

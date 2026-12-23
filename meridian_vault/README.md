@@ -175,7 +175,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Dome Walker](dome_walker/) | The front left knee gives way and the observatory crashes onto that corner. The other legs fold, the dome jumps off its teeth and the telescope slides out onto the floor. | 2.4 s |
 | [Orrery Racer](orrery_racer/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
 | [Ledger Roadster](ledger_roadster/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
-| [Chronograph Kart](chronograph_kart/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
+| [Chronograph Kart](chronograph_kart/) | The engine coughs twice and the mainspring lets go: the key whirls and the stopwatch hand spins loose. The left front wheel pops off and falls flat, the chassis drops onto that corner and the bow clanks down with its chain, hatch and gates hanging open. | 2.2 s |
 | [Sextant Cycle](sextant_cycle/) | The engine coughs and dies. The bike wobbles, loses its balance and lies down on its side. | 2.2 s |
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other thirty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.

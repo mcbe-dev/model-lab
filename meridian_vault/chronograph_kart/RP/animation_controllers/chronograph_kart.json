@@ -11,7 +11,14 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 0;",
+            "v.goal_key = 180;",
+            "v.goal_gear_r = 0;",
+            "v.goal_gear_l = 0;",
+            "v.goal_pinion_r = 0;",
+            "v.goal_pinion_l = 0;"
           ],
           "transitions": [
             {
@@ -74,7 +81,14 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_hour = 180;",
+            "v.goal_minute = 360;",
+            "v.goal_key = 360;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -134,7 +148,14 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_hour = -90;",
+            "v.goal_minute = -180;",
+            "v.goal_key = -180;",
+            "v.goal_gear_r = 90;",
+            "v.goal_gear_l = 90;",
+            "v.goal_pinion_r = -180;",
+            "v.goal_pinion_l = -180;"
           ],
           "transitions": [
             {
@@ -194,7 +215,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 1;"
+            "v.done = 1;",
+            "v.goal_hour = 240;",
+            "v.goal_minute = 600;",
+            "v.goal_key = 720;",
+            "v.goal_gear_r = -240;",
+            "v.goal_gear_l = -240;",
+            "v.goal_pinion_r = 480;",
+            "v.goal_pinion_l = 480;"
           ],
           "transitions": [
             {
@@ -221,7 +249,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 2;"
+            "v.done = 2;",
+            "v.goal_hour = 300;",
+            "v.goal_minute = 900;",
+            "v.goal_key = 900;",
+            "v.goal_gear_r = -270;",
+            "v.goal_gear_l = -270;",
+            "v.goal_pinion_r = 540;",
+            "v.goal_pinion_l = 540;"
           ],
           "transitions": [
             {
@@ -255,7 +290,14 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 3;",
-            "v.nitro_start = v.nitro_start;"
+            "v.nitro_start = v.nitro_start;",
+            "v.goal_hour = 420;",
+            "v.goal_minute = 1080;",
+            "v.goal_key = 1080;",
+            "v.goal_gear_r = -280;",
+            "v.goal_gear_l = -280;",
+            "v.goal_pinion_r = 560;",
+            "v.goal_pinion_l = 560;"
           ],
           "transitions": [
             {
@@ -282,7 +324,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 4;"
+            "v.done = 4;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 480;",
+            "v.goal_key = 720;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -309,7 +358,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 5;"
+            "v.done = 5;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 0;",
+            "v.goal_key = 180;",
+            "v.goal_gear_r = 0;",
+            "v.goal_gear_l = 0;",
+            "v.goal_pinion_r = 0;",
+            "v.goal_pinion_l = 0;"
           ],
           "transitions": [
             {
@@ -336,7 +392,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 6;"
+            "v.done = 6;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 480;",
+            "v.goal_key = 540;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -363,7 +426,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 7;"
+            "v.done = 7;",
+            "v.goal_hour = 240;",
+            "v.goal_minute = 600;",
+            "v.goal_key = 540;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -390,7 +460,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 8;"
+            "v.done = 8;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 600;",
+            "v.goal_key = 540;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -417,7 +494,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 9;"
+            "v.done = 9;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 0;",
+            "v.goal_key = 180;",
+            "v.goal_gear_r = 0;",
+            "v.goal_gear_l = 0;",
+            "v.goal_pinion_r = 0;",
+            "v.goal_pinion_l = 0;"
           ],
           "transitions": [
             {
@@ -444,7 +528,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 10;"
+            "v.done = 10;",
+            "v.goal_hour = 0;",
+            "v.goal_minute = 360;",
+            "v.goal_key = 360;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -471,7 +562,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 11;"
+            "v.done = 11;",
+            "v.goal_hour = 240;",
+            "v.goal_minute = 720;",
+            "v.goal_key = 0;",
+            "v.goal_gear_r = 0;",
+            "v.goal_gear_l = 0;",
+            "v.goal_pinion_r = 0;",
+            "v.goal_pinion_l = 0;"
           ],
           "transitions": [
             {
@@ -498,7 +596,14 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 12;"
+            "v.done = 12;",
+            "v.goal_hour = 180;",
+            "v.goal_minute = 480;",
+            "v.goal_key = 360;",
+            "v.goal_gear_r = -180;",
+            "v.goal_gear_l = -180;",
+            "v.goal_pinion_r = 360;",
+            "v.goal_pinion_l = 360;"
           ],
           "transitions": [
             {
@@ -537,6 +642,15 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_hour = 0;",
+            "v.goal_minute = 0;",
+            "v.goal_key = 180;",
+            "v.goal_gear_r = 0;",
+            "v.goal_gear_l = 0;",
+            "v.goal_pinion_r = 0;",
+            "v.goal_pinion_l = 0;"
           ]
         },
         "death": {

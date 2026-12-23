@@ -1,16 +1,18 @@
 # Chronograph Kart
 
-A compact kart with a pocket watch for a nose. The hands race when the engine revs, and the crown on top winds the booster out of the engine.
+A wind-up kart built around a pocket watch that lies open on the nose. Its bow is the bumper, a crown click starts the stopwatch hand, gears run along both flanks and a brass key turns over the engine.
 
 ![Chronograph Kart 3d](previews/chronograph_kart-3d.png)
 
 [Standalone add-on](chronograph_kart.mcaddon) · [Blockbench project](chronograph_kart.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:chronograph_kart ~ ~ ~`. This rig has 29 bones and 70 cubes.
+Enable both packs and run `/summon modelling:chronograph_kart ~ ~ ~`. This rig has 44 bones and 226 cubes.
+
+Parts that turn without end keep one running angle in game: **hour** (0, 90, 180, 240, 300, 420°/s), **minute** (0, 180, 360, 480, 600, 720, 900, 1080°/s), **key** (0, 180, 360, 540, 720, 900, 1080°/s), **gear_r** (0, 90, 180, 240, 270, 280°/s), **gear_l** (0, 90, 180, 240, 270, 280°/s), **pinion_r** (0, 180, 360, 480, 540, 560°/s), **pinion_l** (0, 180, 360, 480, 540, 560°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 ## Driving
 
-Ride it like a horse and steer with the movement keys. The seat is the open cockpit behind the steering wheel. Drive, steering, drift and actions are described in the [collection notes](../#driving-the-racers). The **hands** is the spinning part. It turns slowly at idle and races when the engine revs.
+Ride it like a horse and steer with the movement keys. The seat is the open cockpit behind the steering wheel. Drive, steering, drift and actions are described in the [collection notes](../#driving-the-racers). The **undefined** is the spinning part. It turns slowly at idle and races when the engine revs.
 
 | Action | Event | Property value |
 | --- | --- | --- |

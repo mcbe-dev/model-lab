@@ -6,13 +6,13 @@ A basset hound carries the heavy second-class bags. It walks slowly and has neve
 
 [Standalone add-on](mailbag_basset.mcaddon) · [Blockbench project](mailbag_basset.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:mailbag_basset ~ ~ ~`. This creature rig has 10 bones and 35 cubes. The entity has 22 health. It plays `sniff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:mailbag_basset ~ ~ ~`. This creature rig has 30 bones and 64 cubes. The entity has 22 health. It plays `sniff` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 13.7 s
 
 ![mailbag_basset full animation reel](previews/mailbag_basset-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/mailbag_basset-idle.gif) · 3.2 s · loop | [Waddle](previews/mailbag_basset-waddle.gif) · 0.8 s · loop |
+| [Idle](previews/mailbag_basset-idle.gif) · 4 s · loop | [Waddle](previews/mailbag_basset-waddle.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![mailbag_basset idle](previews/mailbag_basset-idle.gif) | ![mailbag_basset waddle](previews/mailbag_basset-waddle.gif) |
 
-| [Sniff](previews/mailbag_basset-sniff.gif) · 3 s · hold | [Hit](previews/mailbag_basset-hit.gif) · 0.4 s · hold |
+| [Sniff](previews/mailbag_basset-sniff.gif) · 3.8 s · hold | [Hit](previews/mailbag_basset-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![mailbag_basset sniff](previews/mailbag_basset-sniff.gif) | ![mailbag_basset hit](previews/mailbag_basset-hit.gif) |
 
-[Death](previews/mailbag_basset-death.gif) · 1.8 s · hold
+[Death](previews/mailbag_basset-death.gif) · 1.9 s · hold
 
 ![mailbag_basset death](previews/mailbag_basset-death.gif)
 

@@ -1,10 +1,10 @@
 # Hull Cog
 
-An eight-toothed brass cog from a propeller gearbox. The hull shop trades a sack of them for every crate. In the hand it is a stepped brass disc with eight teeth and a navy axle, carried on edge from its top tooth.
+An eight-toothed brass cog from a propeller gearbox. The hull shop trades a sack of them for every crate. In the hand it is an open brass gear with eight teeth, four spokes and a navy axle, carried on edge from its top tooth.
 
 ![Three-quarter view of Hull Cog](previews/hull_cog-3d.png)
 
-**5 wide × 14 high × 14 deep** · 9 cubes · [Blockbench source](hull_cog.bbmodel) · [Standalone add-on](hull_cog.mcaddon) · [Stormpost Quay](../)
+**6 wide × 14 high × 14 deep** · 20 cubes · [Blockbench source](hull_cog.bbmodel) · [Standalone add-on](hull_cog.mcaddon) · [Stormpost Quay](../)
 
 ## Hand poses
 
@@ -26,7 +26,7 @@ Position `[0, c.is_first_person ? -1.67 : -14.5, c.is_first_person ? -0.02 : -1]
 
 ## Texture and icon
 
-| Model texture · 64×32 | Inventory icon · 16×16 |
+| Model texture · 64×16 | Inventory icon · 16×16 |
 |:---:|:---:|
 | ![Enlarged model texture](previews/hull_cog-texture.png) | ![Enlarged icon](previews/hull_cog-icon.png) |
 
@@ -41,6 +41,6 @@ Enable both packs and run `/give @s modelling:hull_cog`. The item appears in the
 | View | Files |
 | --- | --- |
 | Inventory | [Item](BP/items/hull_cog.json) → `minecraft:icon` → `modelling_hull_cog` in the [item atlas](RP/textures/item_texture.json) → [16×16 icon](RP/textures/items/hull_cog.png) |
-| Held model | [Attachable](RP/attachables/hull_cog.json) → [Geometry](RP/models/entity/hull_cog.geo.json) + [Hand poses](RP/animations/hull_cog.animation.json) + [64×32 texture](RP/textures/entity/hull_cog.png) |
+| Held model | [Attachable](RP/attachables/hull_cog.json) → [Geometry](RP/models/entity/hull_cog.geo.json) + [Hand poses](RP/animations/hull_cog.animation.json) + [64×16 texture](RP/textures/entity/hull_cog.png) |
 
 The [collection tests](../check.mjs) cover the exports, the binding and the previews. The previews are offline renders of the model and PNG. In-game hand placement remains unverified.

@@ -6,7 +6,7 @@ The head of the sorting room fills its own head with warm air. Eight arms stamp,
 
 [Standalone add-on](balloon_octopus.mcaddon) · [Blockbench project](balloon_octopus.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:balloon_octopus ~ ~ ~`. This creature rig has 26 bones and 128 cubes. The entity has 36 health. It plays `sort` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:balloon_octopus ~ ~ ~`. This creature rig has 36 bones and 140 cubes. The entity has 36 health. It plays `sort` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 15.45 s
+### All animations · 17.05 s
 
 ![balloon_octopus full animation reel](previews/balloon_octopus-all.gif)
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/balloon_octopus-idle.gif) · 3.2 s · loop | [Float](previews/balloon_octopus-float.gif) · 1.6 s · loop |
+| [Idle](previews/balloon_octopus-idle.gif) · 4 s · loop | [Float](previews/balloon_octopus-float.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![balloon_octopus idle](previews/balloon_octopus-idle.gif) | ![balloon_octopus float](previews/balloon_octopus-float.gif) |
 
-| [Sort](previews/balloon_octopus-sort.gif) · 3.2 s · hold | [Whirl](previews/balloon_octopus-whirl.gif) · 2 s · hold |
+| [Sort](previews/balloon_octopus-sort.gif) · 3.2 s · hold | [Whirl](previews/balloon_octopus-whirl.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![balloon_octopus sort](previews/balloon_octopus-sort.gif) | ![balloon_octopus whirl](previews/balloon_octopus-whirl.gif) |
 
-| [Hit](previews/balloon_octopus-hit.gif) · 0.4 s · hold | [Death](previews/balloon_octopus-death.gif) · 2.4 s · hold |
+| [Hit](previews/balloon_octopus-hit.gif) · 0.4 s · hold | [Death](previews/balloon_octopus-death.gif) · 3 s · hold |
 |:---:|:---:|
 | ![balloon_octopus hit](previews/balloon_octopus-hit.gif) | ![balloon_octopus death](previews/balloon_octopus-death.gif) |
 

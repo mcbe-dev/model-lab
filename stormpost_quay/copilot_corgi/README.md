@@ -6,17 +6,17 @@ A corgi keeps the second seat warm on every flight. It has logged nine hundred h
 
 [Standalone add-on](copilot_corgi.mcaddon) · [Blockbench project](copilot_corgi.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:copilot_corgi ~ ~ ~`. This creature rig has 12 bones and 76 cubes. The entity has 20 health. It plays `play` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:copilot_corgi ~ ~ ~`. This creature rig has 22 bones and 75 cubes. The entity has 20 health. It plays `play` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.3 s
+### All animations · 11.6 s
 
 ![copilot_corgi full animation reel](previews/copilot_corgi-all.gif)
 
-idle → run ×4 → play → hit → death
+idle → run ×5 → play → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/copilot_corgi-idle.gif) · 2.4 s · loop | [Run](previews/copilot_corgi-run.gif) · 0.6 s · loop |
+| [Idle](previews/copilot_corgi-idle.gif) · 3.2 s · loop | [Run](previews/copilot_corgi-run.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![copilot_corgi idle](previews/copilot_corgi-idle.gif) | ![copilot_corgi run](previews/copilot_corgi-run.gif) |
 
-| [Play](previews/copilot_corgi-play.gif) · 2.4 s · hold | [Hit](previews/copilot_corgi-hit.gif) · 0.4 s · hold |
+| [Play](previews/copilot_corgi-play.gif) · 2.8 s · hold | [Hit](previews/copilot_corgi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![copilot_corgi play](previews/copilot_corgi-play.gif) | ![copilot_corgi hit](previews/copilot_corgi-hit.gif) |
 

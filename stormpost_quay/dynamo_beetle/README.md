@@ -6,7 +6,7 @@ A beetle swallowed the quay generator and never needed lunch again. Wind the key
 
 [Standalone add-on](dynamo_beetle.mcaddon) · [Blockbench project](dynamo_beetle.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:dynamo_beetle ~ ~ ~`. This creature rig has 17 bones and 109 cubes. The entity has 44 health. It plays `overcharge` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:dynamo_beetle ~ ~ ~`. This creature rig has 34 bones and 160 cubes. The entity has 44 health. It plays `overcharge` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 14.25 s
+### All animations · 15.85 s
 
 ![dynamo_beetle full animation reel](previews/dynamo_beetle-all.gif)
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/dynamo_beetle-idle.gif) · 3.2 s · loop | [Scuttle](previews/dynamo_beetle-scuttle.gif) · 0.8 s · loop |
+| [Idle](previews/dynamo_beetle-idle.gif) · 4 s · loop | [Scuttle](previews/dynamo_beetle-scuttle.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![dynamo_beetle idle](previews/dynamo_beetle-idle.gif) | ![dynamo_beetle scuttle](previews/dynamo_beetle-scuttle.gif) |
 
-| [Overcharge](previews/dynamo_beetle-overcharge.gif) · 3 s · hold | [Gore](previews/dynamo_beetle-gore.gif) · 1.8 s · hold |
+| [Overcharge](previews/dynamo_beetle-overcharge.gif) · 3.4 s · hold | [Gore](previews/dynamo_beetle-gore.gif) · 1.8 s · hold |
 |:---:|:---:|
 | ![dynamo_beetle overcharge](previews/dynamo_beetle-overcharge.gif) | ![dynamo_beetle gore](previews/dynamo_beetle-gore.gif) |
 
-| [Hit](previews/dynamo_beetle-hit.gif) · 0.4 s · hold | [Death](previews/dynamo_beetle-death.gif) · 2.4 s · hold |
+| [Hit](previews/dynamo_beetle-hit.gif) · 0.4 s · hold | [Death](previews/dynamo_beetle-death.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![dynamo_beetle hit](previews/dynamo_beetle-hit.gif) | ![dynamo_beetle death](previews/dynamo_beetle-death.gif) |
 

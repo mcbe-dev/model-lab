@@ -1,7 +1,11 @@
 {"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.storm_shard","texture_width":64,"texture_height":16,"visible_bounds_width":2,"visible_bounds_height":2,"visible_bounds_offset":[0,0.5,0]},"bones":[{"name":"grip_root","pivot":[0,0,0],"cubes":[],"binding":"q.item_slot_to_bone_name(c.item_slot)"},
-{"name":"body","pivot":[0,0,0],"cubes":[{"origin":[-1.5,-0.2,-2],"size":[3,8,2],"rotation":[90,60,90],"pivot":[0,3.8,-1],"uv":[0,0]},
-{"origin":[-0.5,-0.5971,0.75],"size":[1,1,1],"rotation":[90,60,90],"pivot":[0,-0.0971,1.25],"uv":[56,0]},
-{"origin":[-2,1.5679,-1.5],"size":[4,1,3],"rotation":[90,60,90],"pivot":[0,2.0679,0],"uv":[42,0]},
-{"origin":[-2,3.3,-2.5],"size":[4,1,3],"rotation":[90,60,90],"pivot":[0,3.8,-1],"uv":[42,0]},
-{"origin":[-3.5,7,-3],"size":[7,2,3],"rotation":[0,90,0],"pivot":[0,8,-1.5],"uv":[22,0]},
-{"origin":[-2,8.5,-3.5],"size":[4,7,2],"rotation":[90,60,90],"pivot":[0,12,-2.5],"uv":[10,0]}],"parent":"grip_root"}]}]}
+{"name":"body","pivot":[0,0,0],"cubes":[{"origin":[-1.5,0.8196,-2.3],"size":[3,7,2],"rotation":[90,60,90],"pivot":[0,4.3196,-1.3],"inflate":0.24,"uv":[0,0]},
+{"origin":[-1,-0.2945,-0.0598],"size":[2,2,1],"rotation":[90,60,90],"pivot":[0,0.7055,0.4402],"inflate":-0.24,"uv":[50,4]},
+{"origin":[-0.5,-1.2069,0.2938],"size":[1,1,1],"rotation":[90,60,90],"pivot":[0,-0.7069,0.7938],"uv":[56,4]},
+{"origin":[-2,1.5679,-1.5],"size":[4,1,3],"rotation":[90,60,90],"pivot":[0,2.0679,0],"uv":[50,0]},
+{"origin":[-2,3.3,-2.5],"size":[4,1,3],"rotation":[90,60,90],"pivot":[0,3.8,-1],"uv":[50,0]},
+{"origin":[-3.5,7,-3.1],"size":[7,2,3],"rotation":[-90,76,-90],"pivot":[0,8,-1.6],"uv":[30,0]},
+{"origin":[-2,7.5,-3.6],"size":[4,1,4],"rotation":[-90,76,-90],"pivot":[0,8,-1.6],"uv":[30,5]},
+{"origin":[-2,8.6,-3.7],"size":[4,6,2],"rotation":[90,60,90],"pivot":[0,11.6,-2.7],"uv":[10,0]},
+{"origin":[-1,13.7579,-4.3304],"size":[2,2,1],"rotation":[90,60,90],"pivot":[0,14.7579,-3.8304],"uv":[50,4]},
+{"origin":[-0.5,9.4268,-4.1],"size":[1,4,3],"rotation":[90,60,90],"pivot":[0,11.4268,-2.6],"uv":[22,0]}],"parent":"grip_root"}]}]}

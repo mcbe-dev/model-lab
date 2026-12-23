@@ -6,7 +6,7 @@ A ray rides the front edge of every storm with the overnight mail on its back. T
 
 [Standalone add-on](tempest_ray.mcaddon) · [Blockbench project](tempest_ray.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:tempest_ray ~ ~ ~`. This creature rig has 15 bones and 119 cubes. The entity has 48 health. It plays `roll` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tempest_ray ~ ~ ~`. This creature rig has 18 bones and 142 cubes. The entity has 48 health. It plays `roll` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,11 +20,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 14.85 s
+### All animations · 15.05 s
 
 ![tempest_ray full animation reel](previews/tempest_ray-all.gif)
 
-idle → glide ×2 → roll → dive → hit → death
+idle → glide → roll → dive → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tempest_ray-idle.gif) · 3.2 s · loop | [Glide](previews/tempest_ray-glide.gif) · 1.6 s · loop |
+| [Idle](previews/tempest_ray-idle.gif) · 4 s · loop | [Glide](previews/tempest_ray-glide.gif) · 2 s · loop |
 |:---:|:---:|
 | ![tempest_ray idle](previews/tempest_ray-idle.gif) | ![tempest_ray glide](previews/tempest_ray-glide.gif) |
 
-| [Roll](previews/tempest_ray-roll.gif) · 2.6 s · hold | [Dive](previews/tempest_ray-dive.gif) · 2 s · hold |
+| [Roll](previews/tempest_ray-roll.gif) · 2.6 s · hold | [Dive](previews/tempest_ray-dive.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![tempest_ray roll](previews/tempest_ray-roll.gif) | ![tempest_ray dive](previews/tempest_ray-dive.gif) |
 
-| [Hit](previews/tempest_ray-hit.gif) · 0.4 s · hold | [Death](previews/tempest_ray-death.gif) · 2.4 s · hold |
+| [Hit](previews/tempest_ray-hit.gif) · 0.4 s · hold | [Death](previews/tempest_ray-death.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![tempest_ray hit](previews/tempest_ray-hit.gif) | ![tempest_ray death](previews/tempest_ray-death.gif) |
 

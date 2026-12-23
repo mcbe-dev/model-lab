@@ -6,13 +6,13 @@ A stork walks the morning route with a red satchel. It claps its bill at every d
 
 [Standalone add-on](courier_stork.mcaddon) · [Blockbench project](courier_stork.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:courier_stork ~ ~ ~`. This creature rig has 15 bones and 62 cubes. The entity has 24 health. It plays `clatter` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:courier_stork ~ ~ ~`. This creature rig has 27 bones and 106 cubes. The entity has 24 health. It plays `clatter` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 15.5 s
 
 ![courier_stork full animation reel](previews/courier_stork-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/courier_stork-idle.gif) · 3.2 s · loop | [Walk](previews/courier_stork-walk.gif) · 1.2 s · loop |
+| [Idle](previews/courier_stork-idle.gif) · 5.2 s · loop | [Walk](previews/courier_stork-walk.gif) · 1.8 s · loop |
 |:---:|:---:|
 | ![courier_stork idle](previews/courier_stork-idle.gif) | ![courier_stork walk](previews/courier_stork-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![courier_stork clatter](previews/courier_stork-clatter.gif) | ![courier_stork hit](previews/courier_stork-hit.gif) |
 
-[Death](previews/courier_stork-death.gif) · 2.2 s · hold
+[Death](previews/courier_stork-death.gif) · 2.6 s · hold
 
 ![courier_stork death](previews/courier_stork-death.gif)
 

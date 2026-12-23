@@ -6,13 +6,13 @@ A mouse delivers the smallest parcels to the smallest doors. Return postage is o
 
 [Standalone add-on](parcel_mouse.mcaddon) · [Blockbench project](parcel_mouse.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:parcel_mouse ~ ~ ~`. This creature rig has 15 bones and 46 cubes. The entity has 8 health. It plays `present` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:parcel_mouse ~ ~ ~`. This creature rig has 30 bones and 71 cubes. The entity has 8 health. It plays `present` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 9.7 s
+### All animations · 12.45 s
 
 ![parcel_mouse full animation reel](previews/parcel_mouse-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/parcel_mouse-idle.gif) · 2.4 s · loop | [Scurry](previews/parcel_mouse-scurry.gif) · 0.4 s · loop |
+| [Idle](previews/parcel_mouse-idle.gif) · 4.8 s · loop | [Scurry](previews/parcel_mouse-scurry.gif) · 0.35 s · loop |
 |:---:|:---:|
 | ![parcel_mouse idle](previews/parcel_mouse-idle.gif) | ![parcel_mouse scurry](previews/parcel_mouse-scurry.gif) |
 
-| [Present](previews/parcel_mouse-present.gif) · 2.4 s · hold | [Hit](previews/parcel_mouse-hit.gif) · 0.4 s · hold |
+| [Present](previews/parcel_mouse-present.gif) · 3 s · hold | [Hit](previews/parcel_mouse-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![parcel_mouse present](previews/parcel_mouse-present.gif) | ![parcel_mouse hit](previews/parcel_mouse-hit.gif) |
 

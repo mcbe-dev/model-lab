@@ -6,13 +6,13 @@ A postbox grew tired of waiting for letters. It now walks the quay on four legs 
 
 [Standalone add-on](postbox_strider.mcaddon) · [Blockbench project](postbox_strider.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:postbox_strider ~ ~ ~`. This creature rig has 8 bones and 52 cubes. The entity has 34 health. It plays `deliver` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:postbox_strider ~ ~ ~`. This creature rig has 21 bones and 105 cubes. The entity has 34 health. It plays `deliver` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 14.3 s
 
 ![postbox_strider full animation reel](previews/postbox_strider-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/postbox_strider-idle.gif) · 3.2 s · loop | [Walk](previews/postbox_strider-walk.gif) · 1 s · loop |
+| [Idle](previews/postbox_strider-idle.gif) · 4 s · loop | [Walk](previews/postbox_strider-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![postbox_strider idle](previews/postbox_strider-idle.gif) | ![postbox_strider walk](previews/postbox_strider-walk.gif) |
 
-| [Deliver](previews/postbox_strider-deliver.gif) · 3.2 s · hold | [Hit](previews/postbox_strider-hit.gif) · 0.4 s · hold |
+| [Deliver](previews/postbox_strider-deliver.gif) · 3.4 s · hold | [Hit](previews/postbox_strider-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![postbox_strider deliver](previews/postbox_strider-deliver.gif) | ![postbox_strider hit](previews/postbox_strider-hit.gif) |
 
-[Death](previews/postbox_strider-death.gif) · 2 s · hold
+[Death](previews/postbox_strider-death.gif) · 2.6 s · hold
 
 ![postbox_strider death](previews/postbox_strider-death.gif)
 

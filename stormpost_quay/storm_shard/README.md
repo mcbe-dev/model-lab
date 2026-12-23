@@ -4,7 +4,7 @@ A splinter of lightning that the thunder ram shook loose. It stays warm in the h
 
 ![Three-quarter view of Storm Shard](previews/storm_shard-3d.png)
 
-**3 wide × 17 high × 8 deep** · 6 cubes · [Blockbench source](storm_shard.bbmodel) · [Standalone add-on](storm_shard.mcaddon) · [Stormpost Quay](../)
+**4 wide × 18 high × 8 deep** · 10 cubes · [Blockbench source](storm_shard.bbmodel) · [Standalone add-on](storm_shard.mcaddon) · [Stormpost Quay](../)
 
 ## Hand poses
 

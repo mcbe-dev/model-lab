@@ -5,7 +5,7 @@ import {sides} from './kit.mjs'
 import {smooth, hold} from './curves.mjs'
 import {matrix, exported, apply, flip, times, plus, minus, place as settle} from './matrix.mjs'
 
-const {sin, acos, asin, atan2, hypot, sqrt, PI, max, min} = Math
+const {sin, cos, acos, asin, atan2, hypot, sqrt, PI, max, min} = Math
 const clamp = v => max(-1, min(1, v))
 const mod = v => (v % 1 + 1) % 1
 const turnTo = angle => atan2(sin(angle), cos(angle))

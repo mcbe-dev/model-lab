@@ -51,6 +51,18 @@ export const travel = id => kartIds.includes(id) ? 'drive' : alias(id, c => c.tr
 export const gesture = id => alias(id, c => c.gesture)
 export const triggers = id => kartIds.includes(id) ? kartTriggers(id) : motions[id].clips.filter(c => c.trigger).map(c => c.key)
 
+// An effect is placed only in the frames that show it. While it is hidden it waits where it appears next, so it
+// grows on the spot instead of flying in, and its tracks run through the whole clip.
+function hidden(frames) {
+ for (const name of new Set(frames.flatMap(pose => Object.keys(pose)).filter(effect))) {
+  for (const key of ['rotation', 'position', 'scale']) {
+   const placed = frames.map(pose => pose[name]?.[key])
+   if (!placed.some(Boolean)) continue
+   frames.forEach((pose, i) => { (pose[name] ??= {})[key] = placed[i] ?? placed.slice(i).find(Boolean) ?? placed.slice(0, i).findLast(Boolean) })
+  }
+ }
+}
+
 const tidy = values => values.map(n => +n.toFixed(3) || 0)
 export function animate(id) {
  if (kartIds.includes(id)) return kartClips(id)
@@ -63,6 +75,7 @@ export function animate(id) {
    return p.pose
   })
   if (motion.trail) trail(solid(id), frames, motion.trail, {key, step, loop: loop === true})
+  hidden(frames)
   const bones = {}
   frames.forEach((pose, i) => {
    for (const [bone, channels] of Object.entries(pose)) for (const [channel, value] of Object.entries(channels)) {

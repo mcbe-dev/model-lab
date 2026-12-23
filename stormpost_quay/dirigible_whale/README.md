@@ -6,7 +6,7 @@ The flagship of the sky mail. It carries a parcel gondola beneath its keel and r
 
 [Standalone add-on](dirigible_whale.mcaddon) · [Blockbench project](dirigible_whale.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:dirigible_whale ~ ~ ~`. This boss rig has 16 bones and 289 cubes. The entity has 400 health. It plays `bellow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:dirigible_whale ~ ~ ~`. This boss rig has 18 bones and 222 cubes. The entity has 400 health. It plays `bellow` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -21,7 +21,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 7 clips
 
-### All animations · 18.4 s
+### All animations · 19.8 s
 
 ![dirigible_whale full animation reel](previews/dirigible_whale-all.gif)
 
@@ -33,19 +33,19 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/dirigible_whale-idle.gif) · 4 s · loop | [Fly](previews/dirigible_whale-fly.gif) · 2 s · loop |
+| [Idle](previews/dirigible_whale-idle.gif) · 4 s · loop | [Fly](previews/dirigible_whale-fly.gif) · 2.6 s · loop |
 |:---:|:---:|
 | ![dirigible_whale idle](previews/dirigible_whale-idle.gif) | ![dirigible_whale fly](previews/dirigible_whale-fly.gif) |
 
-| [Bellow](previews/dirigible_whale-bellow.gif) · 3.2 s · hold | [Ram](previews/dirigible_whale-ram.gif) · 2.2 s · hold |
+| [Bellow](previews/dirigible_whale-bellow.gif) · 3.2 s · hold | [Ram](previews/dirigible_whale-ram.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![dirigible_whale bellow](previews/dirigible_whale-bellow.gif) | ![dirigible_whale ram](previews/dirigible_whale-ram.gif) |
 
-| [Slap](previews/dirigible_whale-slap.gif) · 2.2 s · hold | [Hit](previews/dirigible_whale-hit.gif) · 0.4 s · hold |
+| [Slap](previews/dirigible_whale-slap.gif) · 2.4 s · hold | [Hit](previews/dirigible_whale-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![dirigible_whale slap](previews/dirigible_whale-slap.gif) | ![dirigible_whale hit](previews/dirigible_whale-hit.gif) |
 
-[Death](previews/dirigible_whale-death.gif) · 3.2 s · hold
+[Death](previews/dirigible_whale-death.gif) · 3.6 s · hold
 
 ![dirigible_whale death](previews/dirigible_whale-death.gif)
 

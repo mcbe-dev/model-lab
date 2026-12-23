@@ -24,16 +24,19 @@ export const items = [
   id: 'hull_cog', yaw: 1.05, category: 'items', stack: 64,
   hold: {third: {grip: [13, 0], pitch: 0}, first: {grip: [1, 0], pitch: 80}},
   model({box, within, round}) {
-   // An eight-toothed gear standing on edge, its faces toward the player's sides. The teeth
-   // are four thin bars through a thicker stepped disc, so no two faces share a plane.
+   // An eight-toothed gear standing on edge, its faces toward the player's sides: an open octagonal rim,
+   // a tooth on every side of it, and four spokes to a hub with a navy axle.
    within([0, 7, 0], {roll: 90}, () => {
-    round('gold', [0, 0, 0], 10, 3, 3)
-    for (let i = 0; i < 4; i++) box('gold', 0, 0, 0, 3, 2, 14, {yaw: i * 45})
-    box('gold', 0, 0, 0, 4, 4, 4)
-    box('navy', 0, 0, 0, 2, 5, 2)
+    for (let i = 0; i < 8; i++) within([0, 0, 0], {yaw: i * 45}, () => {
+     box('gold', 0, 0, -4.2, 4, i % 2 ? 3 : 4, 2)
+     box('gold', 0, 0, -6, 2, 2, 2)
+    })
+    for (const yaw of [0, 90]) box('gold', 0, 0, 0, 2, yaw ? 2 : 1, 7, {yaw})
+    box('gold', 0, 0, 0, 4, 4, 4, {yaw: 45})
+    box('navy', 0, 0, 0, 2, 6, 2)
    })
   },
-  summary: 'In the hand it is a stepped brass disc with eight teeth and a navy axle, carried on edge from its top tooth.',
+  summary: 'In the hand it is an open brass gear with eight teeth, four spokes and a navy axle, carried on edge from its top tooth.',
   story: 'An eight-toothed brass cog from a propeller gearbox. The hull shop trades a sack of them for every crate.',
   art: `
 ................
@@ -61,12 +64,20 @@ export const items = [
    // grip wound around the lower blade.
    within([0, 0, 0], {yaw: 90}, () => {
     within([1, 3.8, 0], {roll: -30}, () => {
-     box('bolt', 0, 0, 0, 3, 8, 2)
-     box('bolt', 0, -4.5, 0, 1, 1, 1)
+     box('bolt', 0, .6, 0, 3, 7, 2)
+     box('bolt', .3, -3.4, 0, 2, 2, 1)
+     box('bolt', .7, -4.8, 0, 1, 1, 1)
      for (const y of [-2, 0]) box('leather', 0, y, 0, 4, 1, 3)
     })
-    box('bolt', 1.5, 8, 0, 7, 2, 3)
-    within([2.5, 12, 0], {roll: -30}, () => box('bolt', 0, 0, 0, 4, 7, 2))
+    within([1.6, 8, 0], {roll: 14}, () => {
+     box('bolt', 0, 0, 0, 7, 2, 3)
+     box('glow', 0, 0, 0, 4, 1, 4)
+    })
+    within([2.7, 11.6, 0], {roll: -30}, () => {
+     box('bolt', 0, 0, 0, 4, 6, 2)
+     box('bolt', -.6, 3.3, 0, 2, 2, 1)
+     box('glow', 0, -.2, 0, 1, 4, 3)
+    })
    })
   },
   summary: 'In the hand it is a zigzag bolt with a leather grip around the lower blade, held out like a wand.',

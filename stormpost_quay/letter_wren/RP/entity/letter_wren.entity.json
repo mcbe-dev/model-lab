@@ -40,8 +40,8 @@
         "controller.render.modelling.letter_wren"
       ],
       "spawn_egg": {
-        "base_color": "#5c3927",
-        "overlay_color": "#c93a35"
+        "base_color": "5c3927",
+        "overlay_color": "c93a35"
       }
     }
   }

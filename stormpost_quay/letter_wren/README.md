@@ -6,17 +6,17 @@ An express letter folded itself into wings. It reaches the far islands before th
 
 [Standalone add-on](letter_wren.mcaddon) · [Blockbench project](letter_wren.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:letter_wren ~ ~ ~`. This creature rig has 7 bones and 30 cubes. The entity has 6 health. It plays `loop` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:letter_wren ~ ~ ~`. This creature rig has 10 bones and 74 cubes. The entity has 6 health. It plays `loop` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 10.5 s
 
 ![letter_wren full animation reel](previews/letter_wren-all.gif)
 
-idle ×2 → fly ×3 → loop → hit → death
+idle → fly ×4 → loop → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/letter_wren-idle.gif) · 1.6 s · loop | [Fly](previews/letter_wren-fly.gif) · 0.8 s · loop |
+| [Idle](previews/letter_wren-idle.gif) · 2.4 s · loop | [Fly](previews/letter_wren-fly.gif) · 0.64 s · loop |
 |:---:|:---:|
 | ![letter_wren idle](previews/letter_wren-idle.gif) | ![letter_wren fly](previews/letter_wren-fly.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![letter_wren loop](previews/letter_wren-loop.gif) | ![letter_wren hit](previews/letter_wren-hit.gif) |
 
-[Death](previews/letter_wren-death.gif) · 1.8 s · hold
+[Death](previews/letter_wren-death.gif) · 2.2 s · hold
 
 ![letter_wren death](previews/letter_wren-death.gif)
 

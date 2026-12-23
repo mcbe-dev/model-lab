@@ -6,7 +6,7 @@ A ram grazed on a thunderhead and kept the weather. The quay charges its lamps b
 
 [Standalone add-on](thunder_ram.mcaddon) · [Blockbench project](thunder_ram.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:thunder_ram ~ ~ ~`. This creature rig has 9 bones and 140 cubes. The entity has 40 health. It plays `crackle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:thunder_ram ~ ~ ~`. This creature rig has 28 bones and 120 cubes. The entity has 40 health. It plays `crackle` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.25 s
+### All animations · 16.15 s
 
 ![thunder_ram full animation reel](previews/thunder_ram-all.gif)
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/thunder_ram-idle.gif) · 3.2 s · loop | [Walk](previews/thunder_ram-walk.gif) · 1.2 s · loop |
+| [Idle](previews/thunder_ram-idle.gif) · 4.4 s · loop | [Walk](previews/thunder_ram-walk.gif) · 1.7 s · loop |
 |:---:|:---:|
 | ![thunder_ram idle](previews/thunder_ram-idle.gif) | ![thunder_ram walk](previews/thunder_ram-walk.gif) |
 
-| [Crackle](previews/thunder_ram-crackle.gif) · 2.4 s · hold | [Charge](previews/thunder_ram-charge.gif) · 1.8 s · hold |
+| [Crackle](previews/thunder_ram-crackle.gif) · 2.6 s · hold | [Charge](previews/thunder_ram-charge.gif) · 2.1 s · hold |
 |:---:|:---:|
 | ![thunder_ram crackle](previews/thunder_ram-crackle.gif) | ![thunder_ram charge](previews/thunder_ram-charge.gif) |
 
-| [Hit](previews/thunder_ram-hit.gif) · 0.4 s · hold | [Death](previews/thunder_ram-death.gif) · 2 s · hold |
+| [Hit](previews/thunder_ram-hit.gif) · 0.4 s · hold | [Death](previews/thunder_ram-death.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![thunder_ram hit](previews/thunder_ram-hit.gif) | ![thunder_ram death](previews/thunder_ram-death.gif) |
 

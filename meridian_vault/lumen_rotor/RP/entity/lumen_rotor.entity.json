@@ -24,7 +24,14 @@
         "animate": [
           "state"
         ],
+        "initialize": [
+          "v.spin_rotor = 0.0;",
+          "v.rate_rotor = 540;",
+          "v.goal_rotor = 540;"
+        ],
         "pre_animation": [
+          "v.rate_rotor = math.lerp(v.rate_rotor, v.goal_rotor, math.min(1.0, q.delta_time * 5));",
+          "v.spin_rotor = math.mod(v.spin_rotor + q.delta_time * v.rate_rotor, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },

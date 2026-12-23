@@ -1,22 +1,24 @@
 # Lumen Rotor
 
-A flying starlight lantern that patrols the high stacks. It hums over a clear aisle and drops motes where a lamp has gone out.
+A starlight lantern that hangs from a four-blade rotor and patrols the high stacks. Where a lamp has gone out it opens its shutters and its bud and sweeps the aisle with light.
 
 ![Lumen Rotor 3d](previews/lumen_rotor-3d.png)
 
 [Standalone add-on](lumen_rotor.mcaddon) · [Blockbench project](lumen_rotor.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:lumen_rotor ~ ~ ~`. This rig has 8 bones and 28 cubes.
+Enable both packs and run `/summon modelling:lumen_rotor ~ ~ ~`. This rig has 23 bones and 79 cubes.
+
+Parts that turn without end keep one running angle in game: **rotor** (540, 720, 760°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 11.7 s
 
 ![lumen_rotor full animation reel](previews/lumen_rotor-all.gif)
 
-idle → walk ×3 → beacon → hit → death
+idle → walk → beacon → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +26,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lumen_rotor-idle.gif) · 2 s · loop | [Walk](previews/lumen_rotor-walk.gif) · 1 s · loop |
+| [Idle](previews/lumen_rotor-idle.gif) · 4 s · loop | [Walk](previews/lumen_rotor-walk.gif) · 2 s · loop |
 |:---:|:---:|
 | ![lumen_rotor idle](previews/lumen_rotor-idle.gif) | ![lumen_rotor walk](previews/lumen_rotor-walk.gif) |
 

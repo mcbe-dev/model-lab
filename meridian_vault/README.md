@@ -167,7 +167,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
 | [Windup Bear](windup_bear/) | The key slows and stops. The toy bear takes one last stiff step and tips over onto its side. | 2.2 s |
-| [Lumen Rotor](lumen_rotor/) | The rotor sputters and slows. The lantern drops, tips onto its side and its window dims to a glow. | 2 s |
+| [Lumen Rotor](lumen_rotor/) | The rotor coughs and slows. The lantern drops faster and faster, tips onto a shutter, and the blade that meets the floor bends under it. | 2 s |
 | [Ledger Lifter](ledger_lifter/) | Both rotors stall. The lifter reels its crate in and settles nose down on the floor. | 2.2 s |
 | [Catalog Cart](catalog_cart/) | The lamp flickers out. The cart jolts, the drawer slides open and it tips over onto its side. | 2 s |
 | [Clock Hopper](clock_hopper/) | The hands race and stop. The piston buckles and the clock falls flat on its back with the bell still. | 2.2 s |

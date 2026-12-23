@@ -1,18 +1,18 @@
 # Brass Carillon
 
-A walking pipe organ strikes its temple bell with alternating mallets. The ivory pipes rise in a travelling chord. Both pillars and the roof stay fixed to the body. Only the toll gesture moves the mallets and swings the bell.
+A walking pipe organ strikes its temple bell with alternating mallets. The ivory pipes rise in a travelling chord. The posts and the roof stay fixed to the case. Each mallet swings on a jointed arm and meets the lip of the bell on the beat. Every strike starts a chord that runs along the pipes.
 
 ![Brass Carillon 3d](previews/brass_carillon-3d.png)
 
 [Standalone add-on](brass_carillon.mcaddon) · [Blockbench project](brass_carillon.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:brass_carillon ~ ~ ~`. This rig has 13 bones and 70 cubes.
+Enable both packs and run `/summon modelling:brass_carillon ~ ~ ~`. This rig has 36 bones and 95 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 14 s
 
 ![brass_carillon full animation reel](previews/brass_carillon-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/brass_carillon-idle.gif) · 2.4 s · loop | [Walk](previews/brass_carillon-walk.gif) · 1 s · loop |
+| [Idle](previews/brass_carillon-idle.gif) · 4.8 s · loop | [Walk](previews/brass_carillon-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![brass_carillon idle](previews/brass_carillon-idle.gif) | ![brass_carillon walk](previews/brass_carillon-walk.gif) |
 
-| [Toll](previews/brass_carillon-toll.gif) · 1.6 s · hold | [Hit](previews/brass_carillon-hit.gif) · 0.4 s · hold |
+| [Toll](previews/brass_carillon-toll.gif) · 3 s · hold | [Hit](previews/brass_carillon-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![brass_carillon toll](previews/brass_carillon-toll.gif) | ![brass_carillon hit](previews/brass_carillon-hit.gif) |
 
-[Death](previews/brass_carillon-death.gif) · 2.2 s · hold
+[Death](previews/brass_carillon-death.gif) · 2.4 s · hold
 
 ![brass_carillon death](previews/brass_carillon-death.gif)
 

@@ -32,8 +32,8 @@
         "controller.render.modelling.brass_carillon"
       ],
       "spawn_egg": {
-        "base_color": "#76452a",
-        "overlay_color": "#ffe7a2"
+        "base_color": "#2b243b",
+        "overlay_color": "#e2a95a"
       }
     }
   }

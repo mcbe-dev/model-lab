@@ -144,7 +144,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Vigil Cantor](vigil_cantor/) | The censers swing loose and the three flames go out one by one. The crown winds down as the cantor sinks and slumps forward. | 2.4 s |
 | [Vesper Arbiter](vesper_arbiter/) | The beam tips, then crashes to one side as the pans swing free. The arbiter sinks and bows. | 2.4 s |
 | [Aeon Spindle](aeon_spindle/) | The gimbal winds down like a spinning top. The spindle wobbles wider, sinks and falls onto its side. | 2.4 s |
-| [Brass Carillon](brass_carillon/) | The pipes slip in their sockets, the knees give way and the carillon falls on its face. | 2.2 s |
+| [Brass Carillon](brass_carillon/) | The knees buckle and the organ drops onto its own feet. The pipes sink into the chest, then it tips onto its side, the limbs go slack and the bell falls silent. | 2.4 s |
 | [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
 | [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
 | [Orrery Hound](orrery_hound/) | The hound yelps, its knees give way and it rolls onto its flank. The tail planet winds down beside it. | 2.4 s |

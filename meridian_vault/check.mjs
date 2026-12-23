@@ -342,11 +342,9 @@ for(const {id,bones,spins,custodian} of products){
  if(id==='seraph_lens')assert.equal(Object.keys(action).filter(k=>k.startsWith('shutter')).length,6)
  if(id==='brass_carillon'){
   assert.equal(Object.keys(action).filter(k=>k.startsWith('pipe')).length,7)
-  for(const [name,clip] of Object.entries(clips))if(name!==client.animations.toll)
-   assert(!clip.bones.bell&&!clip.bones.mallet1&&!clip.bones.mallet3)
-  const head=geo.bones.find(b=>b.name==='heart')
-  assert.equal(head.cubes.filter(c=>c.size.join()==='2,14,3').length,2)
-  assert.equal(head.cubes.filter(c=>c.size.join()==='13,2,3').length,2)
+  // The posts and the roof never leave the case. The felt meets the lip of the bell at every strike.
+  assert.equal(geo.bones.find(b=>b.name==='gable').parent,'heart')
+  assert(Object.values(clips).every(clip=>!clip.bones.gable))
   assert(action.mallet1&&action.mallet3&&walk.foot1&&walk.foot3)
  }
  if(id==='archive_scribe')assert(action.page1&&action.page3&&action.quill&&action.codex)

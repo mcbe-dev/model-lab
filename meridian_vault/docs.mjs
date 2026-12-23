@@ -124,7 +124,7 @@ for(const {id,title,story,bones} of products){
 
 ${story}${({
  aeon_spindle:' The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward.',
- brass_carillon:' Both pillars and the roof stay fixed to the body. Only the toll gesture moves the mallets and swings the bell.',
+ brass_carillon:' The posts and the roof stay fixed to the case. Each mallet swings on a jointed arm and meets the lip of the bell on the beat. Every strike starts a chord that runs along the pipes.',
  seraph_lens:' The vertical pupil twists inside a stationary diamond socket.',
  archive_scribe:' Every clip scales the quill to 70% around its nib.'
 })[id]??''}

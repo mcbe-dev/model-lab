@@ -3,8 +3,9 @@
 import {spells} from './spells.mjs'
 import {poser,settle} from './joints.mjs'
 import solstice_hart from './creatures/solstice_hart.mjs'
+import brass_carillon from './creatures/brass_carillon.mjs'
 
-export const custodians=[solstice_hart]
+export const custodians=[solstice_hart,brass_carillon]
 export const deaths=Object.fromEntries(custodians.map(c=>[c.id,c.death]))
 
 // Add a custodian to the collection in place of a rig written elsewhere.

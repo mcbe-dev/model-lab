@@ -6,7 +6,7 @@ A spirit wakes inside the oldest lotus. It folds four painted petals around anyo
 
 [Standalone add-on](lotus_oracle.mcaddon) · [Blockbench project](lotus_oracle.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_oracle ~ ~ ~`. This creature rig has 13 bones and 76 cubes. The entity has 60 health. It plays `bless` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_oracle ~ ~ ~`. This creature rig has 57 bones and 156 cubes. The entity has 60 health. It plays `bless` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 14.85 s
+### All animations · 15.75 s
 
 ![lotus_oracle full animation reel](previews/lotus_oracle-all.gif)
 
@@ -36,11 +36,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![lotus_oracle idle](previews/lotus_oracle-idle.gif) | ![lotus_oracle glide](previews/lotus_oracle-glide.gif) |
 
-| [Bless](previews/lotus_oracle-bless.gif) · 3 s · hold | [Banish](previews/lotus_oracle-banish.gif) · 1.8 s · hold |
+| [Bless](previews/lotus_oracle-bless.gif) · 3.4 s · hold | [Banish](previews/lotus_oracle-banish.gif) · 2 s · hold |
 |:---:|:---:|
 | ![lotus_oracle bless](previews/lotus_oracle-bless.gif) | ![lotus_oracle banish](previews/lotus_oracle-banish.gif) |
 
-| [Hit](previews/lotus_oracle-hit.gif) · 0.4 s · hold | [Death](previews/lotus_oracle-death.gif) · 2.6 s · hold |
+| [Hit](previews/lotus_oracle-hit.gif) · 0.4 s · hold | [Death](previews/lotus_oracle-death.gif) · 2.9 s · hold |
 |:---:|:---:|
 | ![lotus_oracle hit](previews/lotus_oracle-hit.gif) | ![lotus_oracle death](previews/lotus_oracle-death.gif) |
 

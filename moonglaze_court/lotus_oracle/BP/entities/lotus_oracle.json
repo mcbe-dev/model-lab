@@ -26,7 +26,7 @@
     "component_groups": {
       "modelling:banish": {
         "minecraft:timer": {
-          "time": 1.8,
+          "time": 2,
           "looping": false,
           "time_down_event": {
             "event": "modelling:reset",
@@ -39,7 +39,7 @@
       },
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 3.1,
+          "time": 3.4,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",

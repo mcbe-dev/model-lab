@@ -8,7 +8,7 @@ A kit dips its brush into a patch of glowing spores before setting out. Young Sh
 
 [Blockbench project](lantern_kit.bbmodel) · [Individual add-on](lantern_kit.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-56 cubes · 50 bones · 208×312 atlas · [32×32 gallery icon](lantern_kit.png)
+109 cubes · 64 bones · 256×256 atlas · [32×32 gallery icon](lantern_kit.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 20.45 s
 
 ![lantern_kit full animation reel](previews/lantern_kit-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×4 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/lantern_kit-summon.gif) · 1.2 s · hold | [Idle](previews/lantern_kit-idle.gif) · 3.2 s · loop |
+| [Summon](previews/lantern_kit-summon.gif) · 1.2 s · hold | [Idle](previews/lantern_kit-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![lantern_kit summon](previews/lantern_kit-summon.gif) | ![lantern_kit idle](previews/lantern_kit-idle.gif) |
 
-| [Walk](previews/lantern_kit-walk.gif) · 0.8 s · loop | [Run](previews/lantern_kit-run.gif) · 0.5 s · loop |
+| [Walk](previews/lantern_kit-walk.gif) · 0.7 s · loop | [Run](previews/lantern_kit-run.gif) · 0.45 s · loop |
 |:---:|:---:|
 | ![lantern_kit walk](previews/lantern_kit-walk.gif) | ![lantern_kit run](previews/lantern_kit-run.gif) |
 

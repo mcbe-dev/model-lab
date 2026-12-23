@@ -6,17 +6,17 @@ A cobalt teapot on four wheels. It brings tea to anyone sitting alone on the ter
 
 [Standalone add-on](teapot_buggy.mcaddon) · [Blockbench project](teapot_buggy.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:teapot_buggy ~ ~ ~`. This creature rig has 6 bones and 58 cubes. The entity has 30 health. It plays `pour` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teapot_buggy ~ ~ ~`. This creature rig has 16 bones and 99 cubes. The entity has 30 health. It plays `pour` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 13.9 s
 
 ![teapot_buggy full animation reel](previews/teapot_buggy-all.gif)
 
-idle → roll ×3 → pour → hit → death
+idle → roll ×2 → pour → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/teapot_buggy-idle.gif) · 2.4 s · loop | [Roll](previews/teapot_buggy-roll.gif) · 0.8 s · loop |
+| [Idle](previews/teapot_buggy-idle.gif) · 3.6 s · loop | [Roll](previews/teapot_buggy-roll.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![teapot_buggy idle](previews/teapot_buggy-idle.gif) | ![teapot_buggy roll](previews/teapot_buggy-roll.gif) |
 
-| [Pour](previews/teapot_buggy-pour.gif) · 3 s · hold | [Hit](previews/teapot_buggy-hit.gif) · 0.4 s · hold |
+| [Pour](previews/teapot_buggy-pour.gif) · 3.4 s · hold | [Hit](previews/teapot_buggy-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![teapot_buggy pour](previews/teapot_buggy-pour.gif) | ![teapot_buggy hit](previews/teapot_buggy-hit.gif) |
 
-[Death](previews/teapot_buggy-death.gif) · 2 s · hold
+[Death](previews/teapot_buggy-death.gif) · 2.4 s · hold
 
 ![teapot_buggy death](previews/teapot_buggy-death.gif)
 

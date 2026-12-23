@@ -36,6 +36,11 @@
           "state"
         ]
       },
+      "particle_effects": {
+        "stack": "minecraft:balloon_gas_particle",
+        "tire": "minecraft:balloon_gas_particle",
+        "skid_spark": "minecraft:balloon_gas_particle"
+      },
       "render_controllers": [
         "controller.render.modelling.paddle_sampan"
       ],

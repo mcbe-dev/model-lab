@@ -6,13 +6,13 @@ A moon lamp hung inside two gilt rings. It drifts along the colonnade and the ri
 
 [Standalone add-on](moon_gimbal.mcaddon) · [Blockbench project](moon_gimbal.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:moon_gimbal ~ ~ ~`. This creature rig has 3 bones and 26 cubes. The entity has 18 health. It plays `level` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:moon_gimbal ~ ~ ~`. This creature rig has 5 bones and 65 cubes. The entity has 18 health. It plays `level` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 19.9 s
 
 ![moon_gimbal full animation reel](previews/moon_gimbal-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/moon_gimbal-idle.gif) · 4 s · loop | [Drift](previews/moon_gimbal-drift.gif) · 2 s · loop |
+| [Idle](previews/moon_gimbal-idle.gif) · 10 s · loop | [Drift](previews/moon_gimbal-drift.gif) · 2.4 s · loop |
 |:---:|:---:|
 | ![moon_gimbal idle](previews/moon_gimbal-idle.gif) | ![moon_gimbal drift](previews/moon_gimbal-drift.gif) |
 
-| [Level](previews/moon_gimbal-level.gif) · 3 s · hold | [Hit](previews/moon_gimbal-hit.gif) · 0.4 s · hold |
+| [Level](previews/moon_gimbal-level.gif) · 3.4 s · hold | [Hit](previews/moon_gimbal-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![moon_gimbal level](previews/moon_gimbal-level.gif) | ![moon_gimbal hit](previews/moon_gimbal-hit.gif) |
 
-[Death](previews/moon_gimbal-death.gif) · 2 s · hold
+[Death](previews/moon_gimbal-death.gif) · 2.8 s · hold
 
 ![moon_gimbal death](previews/moon_gimbal-death.gif)
 

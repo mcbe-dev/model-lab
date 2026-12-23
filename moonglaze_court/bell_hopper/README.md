@@ -6,13 +6,13 @@ A temple bell that grew a spring where its clapper used to be. It hops along the
 
 [Standalone add-on](bell_hopper.mcaddon) · [Blockbench project](bell_hopper.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:bell_hopper ~ ~ ~`. This creature rig has 2 bones and 35 cubes. The entity has 24 health. It plays `ring` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bell_hopper ~ ~ ~`. This creature rig has 11 bones and 105 cubes. The entity has 24 health. It plays `ring` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 12.3 s
 
 ![bell_hopper full animation reel](previews/bell_hopper-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bell_hopper-idle.gif) · 2.4 s · loop | [Hop](previews/bell_hopper-hop.gif) · 0.8 s · loop |
+| [Idle](previews/bell_hopper-idle.gif) · 2.4 s · loop | [Hop](previews/bell_hopper-hop.gif) · 1 s · loop |
 |:---:|:---:|
 | ![bell_hopper idle](previews/bell_hopper-idle.gif) | ![bell_hopper hop](previews/bell_hopper-hop.gif) |
 
-| [Ring](previews/bell_hopper-ring.gif) · 2.6 s · hold | [Hit](previews/bell_hopper-hit.gif) · 0.4 s · hold |
+| [Ring](previews/bell_hopper-ring.gif) · 3.2 s · hold | [Hit](previews/bell_hopper-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bell_hopper ring](previews/bell_hopper-ring.gif) | ![bell_hopper hit](previews/bell_hopper-hit.gif) |
 
-[Death](previews/bell_hopper-death.gif) · 2 s · hold
+[Death](previews/bell_hopper-death.gif) · 2.4 s · hold
 
 ![bell_hopper death](previews/bell_hopper-death.gif)
 

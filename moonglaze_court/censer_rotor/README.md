@@ -1,22 +1,22 @@
 # Censer Rotor
 
-An incense burner that learned to fly. It hovers over the night terrace on a striped rotor and drips moonlight wherever the air smells of rain.
+An incense burner that learned to fly. It hovers over the night terrace on a striped rotor, drips moonlight wherever the air smells of rain and lifts its own lid to let the incense out.
 
 ![Censer Rotor 3d](previews/censer_rotor-3d.png)
 
 [Standalone add-on](censer_rotor.mcaddon) · [Blockbench project](censer_rotor.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:censer_rotor ~ ~ ~`. This creature rig has 9 bones and 38 cubes. The entity has 20 health. It plays `incense` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:censer_rotor ~ ~ ~`. This creature rig has 20 bones and 101 cubes. The entity has 20 health. It plays `incense` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 13.7 s
 
 ![censer_rotor full animation reel](previews/censer_rotor-all.gif)
 
-idle → fly ×3 → incense → hit → death
+idle → fly → incense → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/censer_rotor-idle.gif) · 2 s · loop | [Fly](previews/censer_rotor-fly.gif) · 1 s · loop |
+| [Idle](previews/censer_rotor-idle.gif) · 4 s · loop | [Fly](previews/censer_rotor-fly.gif) · 2 s · loop |
 |:---:|:---:|
 | ![censer_rotor idle](previews/censer_rotor-idle.gif) | ![censer_rotor fly](previews/censer_rotor-fly.gif) |
 
-| [Incense](previews/censer_rotor-incense.gif) · 3 s · hold | [Hit](previews/censer_rotor-hit.gif) · 0.4 s · hold |
+| [Incense](previews/censer_rotor-incense.gif) · 3.6 s · hold | [Hit](previews/censer_rotor-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![censer_rotor incense](previews/censer_rotor-incense.gif) | ![censer_rotor hit](previews/censer_rotor-hit.gif) |
 
-[Death](previews/censer_rotor-death.gif) · 2.2 s · hold
+[Death](previews/censer_rotor-death.gif) · 2.8 s · hold
 
 ![censer_rotor death](previews/censer_rotor-death.gif)
 

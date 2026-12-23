@@ -6,13 +6,13 @@ The hare from the moon came down with its mortar. It grinds fallen moonlight int
 
 [Standalone add-on](mortar_hare.mcaddon) · [Blockbench project](mortar_hare.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:mortar_hare ~ ~ ~`. This creature rig has 11 bones and 58 cubes. The entity has 14 health. It plays `pound` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:mortar_hare ~ ~ ~`. This creature rig has 30 bones and 127 cubes. The entity has 14 health. It plays `pound` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 13.5 s
 
 ![mortar_hare full animation reel](previews/mortar_hare-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/mortar_hare-idle.gif) · 2.8 s · loop | [Hop](previews/mortar_hare-hop.gif) · 1 s · loop |
+| [Idle](previews/mortar_hare-idle.gif) · 3.6 s · loop | [Hop](previews/mortar_hare-hop.gif) · 1 s · loop |
 |:---:|:---:|
 | ![mortar_hare idle](previews/mortar_hare-idle.gif) | ![mortar_hare hop](previews/mortar_hare-hop.gif) |
 
-| [Pound](previews/mortar_hare-pound.gif) · 2.4 s · hold | [Hit](previews/mortar_hare-hit.gif) · 0.4 s · hold |
+| [Pound](previews/mortar_hare-pound.gif) · 3 s · hold | [Hit](previews/mortar_hare-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![mortar_hare pound](previews/mortar_hare-pound.gif) | ![mortar_hare hit](previews/mortar_hare-hit.gif) |
 
-[Death](previews/mortar_hare-death.gif) · 2 s · hold
+[Death](previews/mortar_hare-death.gif) · 2.6 s · hold
 
 ![mortar_hare death](previews/mortar_hare-death.gif)
 

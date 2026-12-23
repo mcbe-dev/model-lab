@@ -63,7 +63,7 @@ export default {
   for(const s of sides)b('bronze',s*4.7,22.2,7,1,6,3)
   // A shutter rests inside the hood and drops over the window.
   j('visor',0,36.9,-11.9)
-  b('bronze',0,36.8,-11.9,11,4,1)
+  b('bronze',0,36.4,-11.9,11,4,1)
   j('rudder',0,31,12.5)
   b('bronze',0,31.5,13.2,2,8,2)
   b('enamel',0,33,16.5,1,8,6)
@@ -74,7 +74,7 @@ export default {
   for(const s of sides){
    b('gold',s*3.45,21.7,7,1,4,4)
    b('bronze',s*3.1,21.7,7,1,4,4,0,45)
-   b('ink',s*5.95,21.7,7,1,5,2)
+   b('ivory',s*5.95,21.7,7,1,5,2)
    b('gold',s*6.3,21.7,7,1,2,2,0,45)
   }
   // Skids
@@ -125,10 +125,10 @@ export default {
   b('ink',0,20,1,3,2,3)
   b('gold',0,20,1,2,1,4)
   j('crate',0,19,1,'hook')
-  b('bronze',0,18.8,1,15,1,2)
+  b('gold',0,18.8,1,15,1,2)
   b('bronze',0,13,1.5,12,8,8)
   b('ink',0,8.6,.8,13,1,11)
-  b('gold',0,17.4,.8,13,1,11)
+  b('enamel',0,17.4,.8,13,1,11)
   b('robe',0,13,2,13,7,3)
   b('ivory',0,13,5.4,9,6,1)
   b('ink',0,12.9,-2.4,10,7,1)
@@ -165,7 +165,7 @@ export default {
    q.turn('rudder',0,9*bob(u))
    q.turn('rig',-1.6*bob(u,-.1),0,-2.4*bob(u,-.07,2))
    q.turn('crate',-1.2*bob(u,-.14),2.5*bob(u,-.05),-1.6*bob(u,-.1,2))
-   q.move('visor',0,-2.9*hump(u,.3,.37),0)
+   q.move('visor',0,-2.6*hump(u,.3,.37),0)
    pay(q,inch)
    motes(q,u,falling,{cycles:2,fall:13})
   }],
@@ -205,7 +205,7 @@ export default {
    q.turn('pod_left',-12*k)
    q.turn('pod_right',10*k)
    q.turn('rudder',0,-16*k)
-   q.move('visor',0,-2.9*Math.max(0,k),0)
+   q.move('visor',0,-2.6*Math.max(0,k),0)
    q.turn('rig',-6*k,0,-6*k)
    q.turn('crate',-3*k,5*k,-3*k)
    q.turn('leg_left',0,0,3*k)
@@ -223,7 +223,7 @@ export default {
   p.turn('pod_left',-24*fail+8*bend)
   p.turn('pod_right',10*tip-4*bend)
   p.turn('rudder',0,-20*tip)
-  p.move('visor',0,-2.9*bend,0)
+  p.move('visor',0,-2.6*bend,0)
   for(const s of sides)yieldLeg(p,s)
   p.turn('rotor_left',0,-180*(1-(1-clamp(u/.3))**2)-20)
   p.turn('rotor_right',0,720*(1-(1-stop)**2))

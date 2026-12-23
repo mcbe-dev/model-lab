@@ -21,6 +21,10 @@
         "hit": "animation.modelling.tidelock_coffer.hit",
         "state": "controller.animation.modelling.tidelock_coffer"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_dust": "minecraft:balloon_gas_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +37,8 @@
         "controller.render.modelling.tidelock_coffer"
       ],
       "spawn_egg": {
-        "base_color": "#287977",
-        "overlay_color": "#f7fa37"
+        "base_color": "#2f6f64",
+        "overlay_color": "#c46a34"
       }
     }
   }

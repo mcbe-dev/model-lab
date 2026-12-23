@@ -1,97 +1,96 @@
+// Writes the collection README and one README per chest. Every image in previews/ appears in its page.
+//   node docs.mjs            every page
+//   node docs.mjs <ids>      single chests only
 import fs from 'node:fs'
 import {products} from './models.mjs'
-import {collectionTable,gallery} from '../_motion/catalog.mjs'
+import {vertices, bounds} from './rig.mjs'
+import {collectionTable, gallery} from '../_motion/catalog.mjs'
+
 process.chdir(import.meta.dirname)
-const write=(file,text)=>fs.writeFileSync(file,text.trim()+'\n')
-const summon=id=>'/summon modelling:'+id+' ~ ~ ~'
-const give=p=>'/give @s modelling:'+p.key.id
-const themes={brinebound:'Brinebound',meridian_vault:'Meridian Vault',void_hollow:'Void Hollow',moonglaze_court:'Moonglaze Court',cinder_foundry:'Cinder Foundry',aurora_caravan:'Aurora Caravan',bamboo_teahouse:'Bamboo Teahouse',stormpost_quay:'Stormpost Quay',treasure_trove:'Treasure Trove'}
-const source=p=>p.theme==='treasure_trove'?'An original Treasure Trove design.':'Styled after [' +themes[p.theme]+'](../../'+p.theme+'/).'
-const status='Offline previews use the exported rig and color texture. Glowing gems and seams use emissive alpha. They do not light nearby blocks. Minecraft import, the interaction, the property sync and controller timing still need a live world test.'
-const play='Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and enable both packs in a test world. Use the spawn eggs or enable cheats and run the commands below. Install either the collection or the standalone copies to avoid duplicate identifiers.'
-const sequence='Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.'
-write('README.md',`# Treasure Trove
-
-![Twelve reward chests in a gold vault](previews/treasure_trove.png)
-
-${collectionTable(products)}
-
-[Download Treasure Trove](treasure_trove.mcaddon) · [All collections](../README.md)
-
-## Reward chests
-
-Treasure Trove gathers animated reward chests in one pack. Eight chests borrow the palette and motifs of the other collections and four are original treasure designs. Every chest shares one rig. Each chest has its own key item. The key turns before the lid releases; then the loot rises out of the dark lining, with the topper following a beat later. The shell stays planted, and the hinge holds still in the closed and open states. The loot retracts before the lid reaches its seat.
-
-| Chest | Style | Loot | Topper | Key |
-| --- | --- | --- | --- | :---: |
-${products.map(p=>'| ['+p.title+']('+p.id+'/) | '+themes[p.theme]+' | '+p.loot+' | '+p.top+' | !['+p.key.name+']('+p.id+'/previews/'+p.id+'-key.png) |').join('\n')}
-
-The [scene](scene.mjs) uses the exported geometry, textures and poses of all twelve chests. The vault walls, floor and coin piles are preview scenery. Run \`node render.mjs --scene\` from this directory to refresh the cover.
-
-## Open a chest
-
-${play}
-
-\`\`\`text
-${products.map(p=>summon(p.id)).join('\n')}
-${products.map(p=>give(p)).join('\n')}
-\`\`\`
-
-${sequence}
-
-## Rebuild and review
-
-Run these commands from this directory with Node.js 24. The build writes the editable Blockbench sources, standalone packs, combined archive, previews and galleries. Save hand edits separately before rebuilding.
-
-\`\`\`sh
-npm ci --prefix ..
-npm run build
-npm test
-\`\`\`
-
-[Models](models.mjs) defines the shared chest and each design. [Paint](paint.mjs) packs individual box UV islands and paints six faces per cube with a dark lining on the body top. [Motion](motion.mjs) sets the reward timing. The [exporter](build.mjs) and [renderer](render.mjs) adapt the Brinebound tools. The [checks](check.mjs) cover the saved projects, package links, texture bytes, UVs, animation tracks, the interaction wiring, framing and GIF playback.
-
-${status}`)
-for(const p of products){
- const {id,title,story,collision}=p,stem='previews/'+id+'-'
- const im=k=>'!['+title+' '+k+']('+stem+k+'.png)'
- const model=JSON.parse(fs.readFileSync(id+'/'+id+'.bbmodel'))
- write(id+'/README.md',`# ${title}
-
-${story} ${source(p)}
-
-${im('3d')}
-
-[Treasure Trove](../README.md) · [Standalone add-on](${id}.mcaddon) · [Blockbench project](${id}.bbmodel) · [PNG icon](${id}.png)
-
-## In the world
-
-${play}
-
-\`\`\`text
-${summon(id)}
-${give(p)}
-\`\`\`
-
-The collision box measures ${collision.width} block across and ${collision.height} block high. The chest does not move or despawn. ${sequence}
-
-${gallery(id)}
-
-## Orthographic views
-
-| Front | Back | Left |
-|:---:|:---:|:---:|
-| ${im('front')} | ${im('back')} | ${im('left')} |
-| Right | Top | Bottom |
-| ${im('right')} | ${im('top')} | ${im('bottom')} |
-
-## Surface and silhouette
-
-| Box UV · ${model.resolution.width} × ${model.resolution.height} | Preview icon · 32 × 32 | ${p.key.name} · 16 × 16 |
-|:---:|:---:|:---:|
-| ${im('texture')} | ${im('icon')} | ${im('key')} |
-
-The editable project contains ${model.elements.length} cubes. The key item uses the [sprite](RP/textures/items/${id}_key.png) and [definition](BP/items/${id}_key.json). Its 3D copy is the hidden \`key\` bone in the chest. Inspect the [geometry](RP/models/entity/${id}.geo.json), [texture](RP/textures/entity/${id}.png), [clips](RP/animations/${id}.animation.json), [controller](RP/animation_controllers/${id}.json) and [behavior](BP/entities/${id}.json). The separate icon is for the gallery. Spawn eggs use two colors.
-
-${status}`)
+const picked = process.argv.slice(2)
+for (const id of picked) if (!products.some(p => p.id === id)) throw Error('Unknown chest ' + id)
+const chosen = products.filter(p => !picked.length || picked.includes(p.id))
+const list = rows => rows.join('\n')
+const table = (heads, ...rows) => list(['| ' + heads.join(' | ') + ' |', '|' + heads.map(() => ':---:').join('|') + '|', ...rows.map(row => '| ' + row.join(' | ') + ' |')])
+const titled = name => name.split('_').map(word => word[0].toUpperCase() + word.slice(1)).join(' ')
+const original = p => p.theme === 'treasure_trove'
+const summon = p => '/summon modelling:' + p.id + ' ~ ~ ~'
+const give = p => '/give @s modelling:' + p.key.id
+const size = bones => { const {low, high} = bounds(vertices(bones)); return high.map((v, i) => Math.round(v - low[i])).join(' × ') }
+const cubes = bones => bones.flatMap(b => b.cubes).length
+const code = lines => '```text\n' + list(lines) + '\n```'
+const atlasSize = (folder, id) => {
+ const {texture_width: w, texture_height: h} = JSON.parse(fs.readFileSync(folder + '/RP/models/entity/' + id + '.geo.json'))['minecraft:geometry'][0].description
+ return w + ' × ' + h
 }
+
+const play = 'Import the add-on, enable the behavior pack and the resource pack together, and turn on cheats for the commands. The packs target Bedrock 1.21.90 or later. Install either the collection or the standalone copies, because both use the same identifiers.'
+const sequence = 'Hold the matching key and use it on the shut chest. The chest takes one key, sets the synced property `modelling:open` and starts an eight-second timer. The key flies into the lock, turns a quarter and clicks. The lid swings back, the topper clears the way and the loot rises out of the hoard. The key stays in the lock until the timer clears the property. Then the loot drops, the key leaves and the lid slams shut with one small rebound. Other items do nothing, and an open chest takes no second key. A hit rattles the chest while it is shut.'
+const reward = 'The chests drop no items. Add a loot table or a script to the `modelling:open` event to hand out a real reward.'
+const status = 'The previews are offline renders of the exported geometry, textures and clips. The glow is emissive alpha and does not light nearby blocks. The import, the interaction, the held key and the particles still need a test in a live world.'
+
+const own = products.filter(original).length
+if (!picked.length) fs.writeFileSync('README.md', [
+ '# Treasure Trove',
+ '![The reward chests of Treasure Trove in a gold vault](previews/treasure_trove.png)',
+ `Treasure Trove holds ${products.length} animated reward chests. ${products.length - own} of them borrow the colors and motifs of another collection and ${own} are designs of their own. Each chest has its own key, which is both an inventory icon and a 3D model in the hand.`,
+ '[Download Treasure Trove](treasure_trove.mcaddon) · [Art and animation guide](GUIDE.md) · [All collections](../README.md)',
+ '## Reels',
+ 'Each reel plays every clip of a chest in order: idle, unlock, open, opened, close and hit.',
+ collectionTable(products),
+ '## Chests, loot and toppers',
+ list([
+  '| Chest | Story | Style | Loot | Topper | Key |', '| --- | --- | --- | --- | --- | :---: |',
+  ...products.map(p => `| [${p.title}](${p.id}/) | ${p.story} | ${original(p) ? 'Treasure Trove' : `[${titled(p.theme)}](../${p.theme}/)`} | ${p.loot} | ${p.top} | ![${p.key.name}](${p.id}/previews/${p.key.id}-icon.png) |`)
+ ]),
+ 'The [scene](scene.mjs) on the cover uses the exported models. Its walls, floor and coin piles are preview scenery and are not part of the add-on.',
+ '## Open a chest',
+ play,
+ code([...products.map(summon), ...products.map(give)]),
+ sequence,
+ reward,
+ '## Source and checks',
+ 'Run these commands from this folder with Node.js 24. The build replaces the generated projects, packs, previews and pages, so save manual edits elsewhere first.',
+ '```sh\nnpm ci --prefix ..\nnpm run build\nnpm test\n```',
+ 'Each chest is one module in [chests](chests/), and the [guide](GUIDE.md) explains how to write one. [Kit](kit.mjs) builds the boxes and bones, [paint](paint.mjs) draws the textures, [motion](motion.mjs) times the clips, [effects](fx.mjs) fire stock particles and [items](items.mjs) draws the keys. The [review](review.mjs) looks for parts that cut through each other and for poses that jump. The [checks](check.mjs) compare every export with its source, its archive and its editor project.',
+ status
+].join('\n\n') + '\n')
+
+for (const p of chosen) {
+ const {id, title, story, theme, loot, top, collision, bones, key} = p
+ const image = (name, alt, stem = id) => '![' + alt + '](previews/' + stem + '-' + name + '.png)'
+ const view = name => image(name, title + ' ' + name)
+ const link = (label, file) => '[' + label + '](' + file + ')'
+ const page = [
+  '# ' + title,
+  story + ' ' + (original(p) ? 'This is an original Treasure Trove design.' : `Its colors and motifs come from [${titled(theme)}](../../${theme}/).`),
+  table(['Shut', 'Open'], [view('3d'), image('reward', title + ' open')]),
+  [link('Standalone add-on', id + '.mcaddon'), link('Blockbench project', id + '.bbmodel'), link('Key project', key.id + '.bbmodel'), link('Treasure Trove', '../README.md')].join(' · '),
+  list(['| Part | Content |', '| --- | --- |', '| Loot | ' + loot + ' |', '| Topper | ' + top + ' |', '| Key | ' + key.name + ' |', `| Rig | ${cubes(bones)} boxes, ${bones.length} bones |`, `| Collision box | ${collision.width} × ${collision.height} blocks |`]),
+  '## In the world',
+  play,
+  code([summon(p), give(p)]),
+  sequence,
+  'The chest stays where it is placed and does not despawn. ' + reward,
+  gallery(id),
+  '## ' + key.name,
+  key.about,
+  table(['Inventory icon · 16 × 16', 'Model'], [image('icon', key.name + ' icon', key.id), image('3d', key.name + ' model', key.id)]),
+  table(['First person', 'Third person'], [image('hold-first', key.name + ' in first person', key.id), image('hold-third', key.name + ' in third person', key.id)]),
+  `The key opens only the ${title}, and each opening uses up one key. It stacks to 16. The model has ${cubes(key.bones)} boxes and measures ${size(key.bones)} units. An attachable binds its \`grip_root\` bone to the hand and plays one \`hold\` pose with a branch for each camera. The previews show that pose against a stand-in forearm, before the game adds its own arm transform. The key in the lock is a copy of the same model.`,
+  table(['Key texture · ' + atlasSize(id, key.id)], [image('texture', key.name + ' texture', key.id)]),
+  [link('Item', `BP/items/${key.id}.json`), link('Icon', `RP/textures/items/${key.id}.png`), link('Attachable', `RP/attachables/${key.id}.json`), link('Geometry', `RP/models/entity/${key.id}.geo.json`), link('Texture', `RP/textures/entity/${key.id}.png`), link('Hold pose', `RP/animations/items/${key.id}.animation.json`)].join(' · '),
+  '## Orthographic views',
+  table(['Front', 'Back', 'Left'], ['front', 'back', 'left'].map(view), ['**Right**', '**Top**', '**Bottom**'], ['right', 'top', 'bottom'].map(view)),
+  '## Texture and icon',
+  table(['Box UV texture · ' + atlasSize(id, id), 'Gallery icon · 32 × 32'], [view('texture'), view('icon')]),
+  [link('Geometry', `RP/models/entity/${id}.geo.json`), link('Texture', `RP/textures/entity/${id}.png`), link('Clips', `RP/animations/${id}.animation.json`), link('Controller', `RP/animation_controllers/${id}.json`), link('Client entity', `RP/entity/${id}.entity.json`), link('Behavior', `BP/entities/${id}.json`), link('Source module', `../chests/${id}.mjs`)].join(' · '),
+  'The icon is a gallery picture. The game shows a spawn egg in two colors.',
+  status
+ ].join('\n\n') + '\n'
+ // A preview without a place on the page would fail the docs check, so name it here first.
+ const lost = fs.readdirSync(id + '/previews').filter(f => /\.(png|gif)$/i.test(f) && !page.includes('](previews/' + f + ')'))
+ if (lost.length) console.warn(id + ' has previews without a place in its README: ' + lost.join(', '))
+ fs.writeFileSync(id + '/README.md', page)
+}
+console.log('Wrote', chosen.length + (picked.length ? 0 : 1), 'pages')

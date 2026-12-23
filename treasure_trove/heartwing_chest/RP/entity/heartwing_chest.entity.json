@@ -21,6 +21,10 @@
         "hit": "animation.modelling.heartwing_chest.hit",
         "state": "controller.animation.modelling.heartwing_chest"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_dust": "minecraft:balloon_gas_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +37,8 @@
         "controller.render.modelling.heartwing_chest"
       ],
       "spawn_egg": {
-        "base_color": "#f06aa6",
-        "overlay_color": "#ffd1e8"
+        "base_color": "#e87fa6",
+        "overlay_color": "#f3b83e"
       }
     }
   }

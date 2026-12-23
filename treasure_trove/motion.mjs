@@ -1,157 +1,194 @@
-// Reward sequence: idle, unlock, open, opened, close. Hit plays only from idle.
-// The floating topper keeps its own period, phase and delay so it never moves
-// in step with the chest, its wings or its loot.
-const times=(n,f)=>Object.fromEntries(Array.from({length:n+1},(_,i)=>[(i/20).toFixed(2),f(i/n).map(x=>+x.toFixed(3)+0)]))
-const mul=(v,k)=>v.map(a=>a*k)
-const wave=(x,n=1,phase=0)=>Math.sin(2*Math.PI*(n*x+phase))
-const clamp=x=>Math.max(0,Math.min(1,x))
-const ease=x=>.5-.5*Math.cos(Math.PI*clamp(x))
-const out=x=>1-(1-clamp(x))**3
-// Overshoots by about ten percent before settling.
-const back=x=>{x=clamp(x);const c=1.9;return 1+(c+1)*(x-1)**3+c*(x-1)**2}
-const span=(t,a,b)=>clamp((t-a)/(b-a))
-const bump=(t,a,b)=>Math.sin(Math.PI*span(t,a,b))**2
-// A lid has a physical stop. A heavy slab takes longer to release and rebounds less.
-const hingeProfiles={flat:{travel:.50,overshoot:2,rebound:2},barrel:{travel:.43,overshoot:3,rebound:3},peak:{travel:.47,overshoot:4,rebound:4}}
-const softWave=(t,n=1)=>wave(t,n)**3
-const hover=(t,n=1)=>(1-Math.cos(2*Math.PI*n*t))*.5
-export const LID=108,RISE=9,LIFT=8,GROW=1.25,TURN=90,DRAW=6
-// Spinners turn with the entity clock plus a per-clip offset. Every offset
-// starts at zero and ends on whole turns, so a state blend never has to
-// unwind a ring or a propeller. The base turns 150 degrees a second per turn.
-const ramps={
- idle:{length:2.4,turns:0,f:'0',js:()=>0},
- unlock:{length:1.5,turns:1,f:'math.pow(t.u, 2)',js:u=>u*u},
- open:{length:1.4,turns:2,f:'t.u * t.u * (3 - 2 * t.u)',js:u=>u*u*(3-2*u)},
- // No extra turns while open: a late close would otherwise start mid-turn.
- opened:{length:2,turns:0,f:'0',js:()=>0},
- close:{length:.9,turns:1,f:'1 - math.pow(1 - t.u, 3)',js:u=>1-(1-u)**3},
- hit:{length:.45,turns:0,f:'0',js:()=>0}
+// Reward sequence: idle, unlock, open, opened, close. Hit plays only from idle. The shell stays planted.
+// Every chest shares the key, hinge, loot and topper timing below; its module adds the moving parts of its own.
+import {mix, ramp, ease, quick, slow, back, bump, hop, wave, ring} from './curves.mjs'
+import {SPIN} from './rig.mjs'
+
+export const lengths = {idle: 3.2, unlock: 1.6, open: 1.6, opened: 3.2, close: 1.2, hit: .5}
+export const clipNames = Object.keys(lengths)
+export const LID = 108
+// Moments in seconds that a chest's own parts can lock on to.
+export const beats = {seat: .72, turn: .84, click: 1.1, pop: .05, clear: .24, drop: .38, slam: .75}
+const {seat, turn, click, pop, clear, drop, slam} = beats
+
+// Spinners turn with the entity clock plus a clip offset. Every offset starts at zero and ends on whole turns,
+// so a state blend never has to unwind a ring or a propeller.
+const surges = {
+ unlock: {turns: 1, curve: 'math.pow(t.u, 2)'}, open: {turns: 2, curve: 't.u * t.u * (3 - 2 * t.u)'},
+ close: {turns: 1, curve: '1 - math.pow(1 - t.u, 3)'}
 }
-export const SPIN=150
-export function spinExpr(clip,turns,sign=1){
- const {length,turns:n,f}=ramps[clip]
- const base='math.mod(q.life_time * '+SPIN*turns+', 360)'
- const k=sign<0?'-':''
- if(!n)return k+base
- return 't.u = math.clamp(q.anim_time / '+length+', 0, 1); return '+k+'('+base+' + '+360*n*turns+' * ('+f+'));'
+export function spinTrack(clip, {axis, turns}) {
+ const base = 'math.mod(q.life_time * ' + SPIN * turns + ', 360)', sign = axis === 'y' ? '' : '-', surge = surges[clip]
+ const value = surge
+  ? 't.u = math.clamp(q.anim_time / ' + lengths[clip] + ', 0, 1); return ' + sign + '(' + base + ' + ' + 360 * surge.turns * Math.sign(turns) + ' * (' + surge.curve + '));'
+  : sign + base
+ return ['x', 'y', 'z'].map(k => k === axis ? value : '0')
 }
-// The offline renderer adds the clock separately and keeps each offset in
-// (-180, 180] so blends between clips take the short way, as in game.
-export function spinOffset(clip,turns,time){
- const {length,turns:n,js}=ramps[clip]??ramps.idle
- const a=360*n*turns*js(Math.max(0,Math.min(1,time/length)))
- return ((a%360)+540)%360-180
-}
-export const clipNames=['idle','unlock','open','opened','close','hit']
-export function animate(p){
- const clips={}
- const add=(name,n,loop='hold_on_last_frame')=>{
-  const bones={}
-  clips['animation.modelling.'+p.id+'.'+name]={animation_length:n/20,loop,bones}
-  const key=(bone,f,channel='rotation')=>{
-   const target=bones[bone]??={}
-   target[channel]=times(n,t=>{
-    const v=f(t)
-    return channel==='rotation'?[-v[0],v[1],-v[2]]:v
-   })
-  }
-  key.raw=(bone,channel,v)=>{(bones[bone]??={})[channel]=v}
-  return key
+
+function poser(bones) {
+ const pose = {}, known = new Set(bones.map(b => b.name))
+ const channel = (name, key) => {
+  if (!known.has(name)) throw Error('No bone named ' + name)
+  return (pose[name] ??= {position: [0, 0, 0], rotation: [0, 0, 0], scale: [1, 1, 1]})[key]
  }
- const hinge=hingeProfiles[p.lidStyle]
- const joints=Object.entries(p.joints)
- const each=(kind,fn)=>{for(const [name,j] of joints)if(j.kind===kind)fn(name,j)}
- const axis=(a,v)=>a==='x'?[v,0,0]:a==='y'?[0,v,0]:[0,0,v]
- const spin=(key,clip)=>each('spin',(name,{axis:a,turns})=>{
-  // Bedrock negates X and Z rotations, as in add() below.
-  const sign=spinExpr(clip,turns,a==='y'?1:-1)
-  key.raw(name,'rotation',a==='x'?[sign,'0','0']:a==='y'?['0',sign,'0']:['0','0',sign])
- })
- const hidden=key=>{key('key',()=>[0,0,0],'scale')}
- const held=key=>{key('key',()=>[1,1,1],'scale');key('key',()=>[0,0,TURN])}
+ return {
+  pose, has: name => known.has(name),
+  turn(name, pitch = 0, yaw = 0, roll = 0) { [-pitch, yaw, -roll].forEach((v, i) => { channel(name, 'rotation')[i] += v }) },
+  move(name, x = 0, y = 0, z = 0) { [x, y, z].forEach((v, i) => { channel(name, 'position')[i] += v }) },
+  grow(name, x, y = x, z = x) { [x, y, z].forEach((v, i) => { channel(name, 'scale')[i] *= v }) }
+ }
+}
 
- const idle=add('idle',48,true)
- idle('topper',t=>[.45*wave(t,1,.1),.8*wave(t,1,.62),.35*wave(t,2,.3)],'position')
- idle('topper',t=>[3*wave(t,3,.15),18*wave(t,1,.4),2*wave(t,2,.7)])
- // The latch and shell stay seated; only the floating topper can flutter at rest.
- idle('lid',()=>[0,0,0])
- each('wing',(name,{side,floating})=>idle(name,t=>[0,0,side*(floating?12*wave(t,5,.35):0)]))
- each('petal',(name,{open})=>idle(name,t=>mul(open,.05*(1-Math.cos(4*Math.PI*t)))))
- each('sway',name=>idle(name,t=>[2*wave(t,1,.25),0,4*wave(t,2,.6)]))
- hidden(idle)
- spin(idle,'idle')
+function director({bones, flights, topper, motion}) {
+ const {stop = .48, over = 3, rebound = 3} = motion.lid ?? {}
+ const has = name => bones.some(b => b.name === name)
+ const handles = bones.filter(b => /^handle_/.test(b.name)).map(b => [b.name, b.pivot[0] < 0 ? -1 : 1])
+ const hingeOpen = t => t < stop ? (LID + over) * (1 - (1 - ramp(t, pop, stop)) ** 2)
+  : LID + over * Math.cos(2 * Math.PI * 2.1 * (t - stop)) * Math.exp(-5 * (t - stop)) * (1 - ramp(t, 1, 1.35))
+ const hingeClose = t => LID * (1 - ramp(t, drop, slam) ** 2.2) + rebound * bump(t, slam, slam + .2)
 
- // The key seats and turns against the latch. A small hinge release follows;
- // the floating topper notices it late, without moving the planted shell.
- const unlock=add('unlock',30)
- unlock('key',t=>{const s=back(span(t,0,.14));return [s,s,s]},'scale')
- unlock('key',t=>[0,0,-DRAW*(1-ease(span(t,.14,.4)))],'position')
- unlock('key',t=>[0,0,TURN*ease(span(t,.43,.69))+3*bump(t,.65,.81)])
- unlock('lid',t=>[2.5*bump(t,.69,.94),0,0])
- unlock('topper',t=>[0,-1.4*bump(t,.5,.72)+2.6*bump(t,.72,1),0],'position')
- unlock('topper',t=>[-6*bump(t,.74,1),0,9*bump(t,.6,.78)-5*bump(t,.82,1)])
- each('wing',(name,{side,floating})=>unlock(name,t=>[0,0,side*(floating?26*Math.sin(6*Math.PI*span(t,.72,1)):20*bump(t,.66,.8)-8*bump(t,.8,.95))]))
- each('sway',name=>unlock(name,t=>[0,0,16*Math.sin(3*Math.PI*span(t,.68,1))*(1-span(t,.68,1))]))
- each('petal',(name,{open})=>unlock(name,t=>mul(open,.12*bump(t,.72,1))))
- spin(unlock,'unlock')
+ // A hanging handle can only swing away from the wall.
+ function rattle(p, t, at, strength) {
+  for (const [name, s] of handles) p.turn(name, 0, 0, s * strength * Math.abs(ring(t, at, 2.4, 4.5)))
+ }
+ const flap = 104
+ function hasp(p, angle) { if (has('hasp')) p.turn('hasp', angle) }
+ function key(p, {size = 1, slide = 0, rise = 0, upright = 0, twist = 0, angle = 0}) {
+  p.grow('key', size)
+  p.move('key', 0, rise, slide)
+  p.turn('key', 90 * upright, twist, -90 * angle)
+  p.turn('lock', 0, 0, -90 * angle)
+ }
 
- const open=add('open',28)
- // The case remains planted as the hinge opens and settles.
- const hingeOpen=t=>LID*ease(span(t,.08,.08+hinge.travel))+hinge.overshoot*bump(t,.08+hinge.travel*.83,.74)
- open('lid',t=>[hingeOpen(t),0,0])
- // Wait until the mouth is clear before lifting the reward, then settle it once.
- open('loot',t=>[0,RISE*ease(span(t,.36,.84))+.55*bump(t,.76,1),0],'position')
- open('loot',t=>[0,180*ease(span(t,.36,1)),0])
- open('loot',t=>{const s=1+(GROW-1)*ease(span(t,.42,.93));return [s,s,s]},'scale')
- // The topper ducks as the lid swings, then rises after the loot.
- open('topper',t=>[0,-1.3*bump(t,.04,.38)+LIFT*ease(span(t,.47,.98)),0],'position')
- open('topper',t=>[5*bump(t,.44,.86),720*ease(span(t,.45,1)),0])
- open('topper',t=>{const s=1+.2*ease(span(t,.50,1));return [s,s,s]},'scale')
- each('wing',(name,{side,floating})=>open(name,t=>[0,0,side*(floating?22*softWave(span(t,.48,1),2):25*bump(t,.29,.79))]))
- each('petal',(name,{open:o})=>open(name,t=>mul(o,ease(span(t,.47,.96))+.045*bump(t,.79,1))))
- each('sway',name=>open(name,t=>[14*Math.sin(Math.PI*2.5*t)*(1-t),0,-10*Math.sin(Math.PI*3*t)*(1-t)]))
- held(open)
- spin(open,'open')
+ // The topper keeps its own period, phase and delay, so it never moves in step with the chest or the loot.
+ const {at, to, hover = .7, sway = 14, orbit = 0, grow = 1.12, whirl = 1} = topper
+ const drift = (p, t, open, k = 1) => {
+  const u = t / 3.2
+  if (open) {
+   p.move('topper', .35 * k * wave(u, 1, .2), 1.25 * hover * k * wave(u, 1, .58) + .2 * k * wave(u, 3, .1), .3 * k * wave(u, 2, .4))
+   p.turn('topper', 3 * k * wave(u, 2, .3), sway * k * wave(u, 1, .83), 2.5 * k * wave(u, 1, .05))
+  } else {
+   p.move('topper', .3 * k * wave(u, 1, .1), hover * k * wave(u, 1, .37) + .15 * k * wave(u, 3, .2), .25 * k * wave(u, 2, .7))
+   p.turn('topper', 2.5 * k * wave(u, 2, .15), sway * k * wave(u, 1, .62), 2 * k * wave(u, 1, .9))
+  }
+ }
+ const lift = to.map((v, i) => v - at[i]), alert = [0, 3, 0]
 
- const opened=add('opened',40,true)
- // The hinge is parked; the hovering reward and its topper carry the motion.
- opened('lid',()=>[LID,0,0])
- opened('loot',t=>[0,RISE+.65*hover(t),0],'position')
- opened('loot',t=>[0,180+7*softWave(t),0])
- opened('loot',()=>[GROW,GROW,GROW],'scale')
- opened('topper',t=>[.35*softWave(t),LIFT+.8*hover(t,2),.25*softWave(t,2)],'position')
- opened('topper',t=>[2*softWave(t,3),720+10*softWave(t),1.5*softWave(t,2)])
- opened('topper',()=>[1.2,1.2,1.2],'scale')
- each('wing',(name,{side,floating})=>opened(name,t=>[0,0,side*(floating?16*softWave(t,5):0)]))
- each('petal',(name,{open:o})=>opened(name,t=>mul(o,1+.04*hover(t,2))))
- each('sway',name=>opened(name,t=>[3*softWave(t),0,6*softWave(t)]))
- held(opened)
- spin(opened,'opened')
+ const hang = ({name, amp = .5, cycles = 1, phase = 0, swing = 10, orbit: turns = 0}, p, t, k = 1) => {
+  const u = t / 3.2
+  p.move(name, .15 * k * wave(u, 1, phase + .3), amp * k * wave(u, cycles, phase), .15 * k * wave(u, 1, phase + .55))
+  p.turn(name, .3 * swing * k * wave(u, 1, phase + .1), turns ? 360 * turns * u * k : swing * k * wave(u, 1, phase + .4), .25 * swing * k * wave(u, cycles, phase + .7))
+ }
+ const pieces = flights.map((flight, i) => ({phase: (i * .37) % 1, ...flight, at: flight.at, delay: flight.delay ?? i * .07}))
+ function reward(p, t, {name, at, to, delay, time = .8, toss = 1.6, grow = 1.15, turns = 1, tilt = [0, 0, 0], ...hover}) {
+  const x = ramp(t, clear + delay, clear + delay + time), k = back(x, .9)
+  p.move(name, ...[0, 1, 2].map(i => (to[i] - at[i]) * (i === 1 ? k : ease(x)) + (i === 1 ? toss * hop(x) * (1 - x) : 0)))
+  p.turn(name, ...tilt.map((v, i) => v * ease(x) - (i === 1 ? 360 * turns * (1 - ease(x)) : 0)))
+  p.grow(name, mix(1, grow, quick(x)))
+  hang({name, ...hover}, p, t - lengths.open, ease(ramp(t, clear + delay + time * .5, lengths.open)))
+ }
 
- const close=add('close',18)
- // Let the loot sink first. The lid never closes through its seat; it rebounds
- // slightly upward once and parks, with no squash or motion of the shell.
- const seat=t=>LID*(1-ease(span(t,.32,.72)))+hinge.rebound*bump(t,.72,.94)
- close('key',t=>{const s=1-ease(span(t,0,.28));return [s,s,s]},'scale')
- close('key',t=>[0,0,-3*out(span(t,0,.28))],'position')
- close('key',t=>[0,0,TURN*(1-span(t,0,.2))])
- close('lid',t=>[seat(t),0,0])
- close('loot',t=>[0,RISE*(1-ease(span(t,0,.43))),0],'position')
- close('loot',t=>[0,180+180*ease(span(t,0,.43)),0])
- close('loot',t=>{const s=GROW-(GROW-1)*ease(span(t,0,.42));return [s,s,s]},'scale')
- close('topper',t=>[0,LIFT*(1-ease(span(t,.3,1)))+.8*bump(t,.6,.8),0],'position')
- close('topper',t=>[-5*bump(t,.62,.9),720+360*out(span(t,.1,1)),0])
- close('topper',t=>{const s=1.2-.2*ease(span(t,.3,1));return [s,s,s]},'scale')
- each('wing',(name,{side,floating})=>close(name,t=>[0,0,side*(floating?20*Math.sin(Math.PI*6*t)*(1-t):24*Math.sin(Math.PI*4*t)*(1-t))]))
- each('petal',(name,{open:o})=>close(name,t=>mul(o,1-ease(span(t,0,.55)))))
- each('sway',name=>close(name,t=>[0,0,12*Math.sin(Math.PI*3*t)*(1-t)]))
- spin(close,'close')
+ return {
+  idle(p, t) {
+   key(p, {size: 0})
+   drift(p, t, false)
+  },
+  // The key hangs in the air, swings level, drives home and turns. The latch answers on the click.
+  unlock(p, t) {
+   const push = slow(ramp(t, .6, seat), 2.4), wind = bump(t, .5, .66)
+   key(p, {
+    size: back(ramp(t, 0, .24), 1.4), upright: 1 - ease(ramp(t, .26, .54)), twist: 360 * (1 - quick(ramp(t, 0, .4))),
+    rise: 1.4 * (1 - ease(ramp(t, .2, .5))), slide: -6.5 * (1 - push) - 1 * wind,
+    angle: back(ramp(t, turn, click), 1.3) - .08 * bump(t, turn - .08, turn + .08)
+   })
+   p.turn('lid', 2.8 * bump(t, click, click + .18) + 1.1 * bump(t, 1.34, 1.44) + 1.9 * bump(t, 1.46, 1.58))
+   hasp(p, flap * back(ramp(t, click, click + .28), 1.1))
+   rattle(p, t, click, 16)
+   drift(p, t, false, 1 - ease(ramp(t, click, 1.45)))
+   const hopUp = back(ramp(t, click + .04, 1.56), 1.2)
+   p.move('topper', ...alert.map((v, i) => v * hopUp - (i === 1 ? .8 * bump(t, .66, click + .06) : 0)))
+   p.turn('topper', 5 * ring(t, click, 3, 7), 0, 9 * ring(t, click + .03, 2.6, 6))
+  },
+  // The lid flies back and settles on its stop. The topper leaps out of its way before the loot comes out.
+  open(p, t) {
+   key(p, {angle: 1})
+   hasp(p, flap)
+   p.turn('lid', hingeOpen(t))
+   rattle(p, t, stop, 9)
+   for (const piece of pieces) reward(p, t, piece)
+   const leap = back(ramp(t, 0, .5), 1.1)
+   p.move('topper', ...lift.map((v, i) => i === 1 ? mix(alert[1], v, leap) : v * ease(ramp(t, .1, .9))))
+   p.turn('topper', 7 * bump(t, .02, .5), 360 * whirl * quick(ramp(t, 0, 1.25)))
+   p.grow('topper', mix(1, grow, ease(ramp(t, .3, 1.2))))
+   drift(p, t - lengths.open, true, ease(ramp(t, .6, lengths.open)))
+   if (orbit) p.turn('topper', 0, 360 * orbit * (t - lengths.open) / 3.2 * ease(ramp(t, .6, lengths.open)))
+  },
+  opened(p, t) {
+   key(p, {angle: 1})
+   hasp(p, flap)
+   p.turn('lid', LID)
+   for (const {name, at, to, grow = 1.15, tilt = [0, 0, 0], ...hover} of pieces) {
+    p.move(name, ...to.map((v, i) => v - at[i]))
+    p.turn(name, ...tilt)
+    p.grow(name, grow)
+    hang({name, ...hover}, p, t)
+   }
+   p.move('topper', ...lift)
+   p.turn('topper', 0, 360 * orbit * t / 3.2)
+   p.grow('topper', grow)
+   drift(p, t, true)
+  },
+  // The loot drops first and the key leaves. The lid slams, lifts off its seat once and parks.
+  close(p, t) {
+   key(p, {angle: 1 - ease(ramp(t, 0, .16)), slide: -5 * ease(ramp(t, .14, .36)), size: 1 - slow(ramp(t, .2, .38))})
+   hasp(p, flap * (1 - slow(ramp(t, slam + .02, slam + .26), 2)) + 12 * bump(t, slam + .26, slam + .4))
+   p.turn('lid', hingeClose(t))
+   rattle(p, t, slam, 24)
+   pieces.forEach(({name, at, to, grow = 1.15, tilt = [0, 0, 0], ...hover}, i) => {
+    const wait = (pieces.length - 1 - i) * .025, x = ramp(t, .02 + wait, .4 + wait), k = 1 - slow(x, 2)
+    p.move(name, ...to.map((v, i) => (v - at[i]) * (i === 1 ? k : 1 - ease(x)) + (i === 1 ? .9 * bump(t, 0, .16) : 0)))
+    p.turn(name, ...tilt.map(v => v * (1 - ease(ramp(x, 0, .55)))))
+    p.grow(name, mix(1, grow, 1 - ease(x)))
+    hang({name, ...hover, orbit: 0}, p, t, 1 - ease(ramp(t, 0, .2)))
+   })
+   const fall = ease(ramp(t, slam - .1, 1.08))
+   p.move('topper', ...lift.map((v, i) => v * (1 - fall) - (i === 1 ? .9 * bump(t, 1, lengths.close) : 0)))
+   p.turn('topper', 6 * bump(t, slam, 1.1), 360 * quick(ramp(t, .2, lengths.close)))
+   p.grow('topper', mix(grow, 1, ease(ramp(t, .3, 1))))
+   drift(p, t, true, 1 - ease(ramp(t, 0, .4)))
+   drift(p, t - lengths.close, false, ease(ramp(t, .8, lengths.close)))
+  },
+  hit(p, t) {
+   key(p, {size: 0})
+   p.turn('lid', (rebound + 2) * bump(t, 0, .16) + 1.6 * bump(t, .16, .3))
+   hasp(p, 16 * Math.abs(ring(t, .02, 3, 9)))
+   rattle(p, t, .02, 20)
+   drift(p, 0, false)
+   p.turn('topper', 8 * ring(t, .02, 3, 7), 0, 12 * ring(t, .05, 2.6, 6) * (1 - ramp(t, .36, .5)))
+   p.move('topper', 0, 1.2 * bump(t, .02, .3))
+  }
+ }
+}
 
- const hit=add('hit',9)
- hit('lid',t=>[(hinge.rebound+3)*bump(t,0,.69),0,0])
- hit('topper',t=>[0,0,8*bump(t,.22,1)])
- hidden(hit)
- spin(hit,'hit')
- return clips
+const neutral = {position: 0, rotation: 0, scale: 1}
+const tidy = values => values.map(n => +n.toFixed(3) || 0)
+export function animate(p) {
+ const shared = director(p)
+ return Object.fromEntries(clipNames.map(name => {
+  const length = lengths[name], count = Math.round(length * 20), tracks = {}
+  const frames = Array.from({length: count + 1}, (_, i) => {
+   const pose = poser(p.bones), t = i / 20
+   shared[name](pose, t)
+   p.motion[name]?.(pose, t, t / length)
+   return pose.pose
+  })
+  for (const {name: bone} of p.bones) for (const key of ['position', 'rotation', 'scale']) {
+   const values = frames.map(frame => tidy(frame[bone]?.[key] ?? Array(3).fill(neutral[key])))
+   if (key === 'rotation' && p.spins[bone] || values.every(v => v.every(n => n === neutral[key]))) continue
+   ;(tracks[bone] ??= {})[key] = Object.fromEntries(values.map((v, i) => [(i / 20).toFixed(2), v]))
+  }
+  for (const [bone, spin] of Object.entries(p.spins)) (tracks[bone] ??= {}).rotation = spinTrack(name, spin)
+  return ['animation.modelling.' + p.id + '.' + name, {
+   animation_length: length, loop: name === 'idle' || name === 'opened' ? true : 'hold_on_last_frame', bones: tracks
+  }]
+ }))
 }

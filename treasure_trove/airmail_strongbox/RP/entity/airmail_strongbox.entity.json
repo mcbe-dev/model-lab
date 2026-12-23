@@ -21,6 +21,10 @@
         "hit": "animation.modelling.airmail_strongbox.hit",
         "state": "controller.animation.modelling.airmail_strongbox"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_dust": "minecraft:balloon_gas_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +37,8 @@
         "controller.render.modelling.airmail_strongbox"
       ],
       "spawn_egg": {
-        "base_color": "#244a8a",
-        "overlay_color": "#ffe85a"
+        "base_color": "#2f62b4",
+        "overlay_color": "#f8f0e0"
       }
     }
   }

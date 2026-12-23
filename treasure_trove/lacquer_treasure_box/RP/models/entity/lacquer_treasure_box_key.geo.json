@@ -1,0 +1,12 @@
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.lacquer_treasure_box_key","texture_width":64,"texture_height":16,"visible_bounds_width":2,"visible_bounds_height":3,"visible_bounds_offset":[0,-0.09,0]},"bones":[{"name":"grip_root","pivot":[0,0,0],"binding":"q.item_slot_to_bone_name(c.item_slot)"},
+{"name":"key","pivot":[0,0,0],"parent":"grip_root","cubes":[{"origin":[-3,-6,-0.5],"size":[2,4,1],"inflate":-0.24,"uv":[6,0]},
+{"origin":[-2,-7,-0.5],"size":[4,2,1],"uv":[28,0]},
+{"origin":[1,-6,-0.5],"size":[2,4,1],"inflate":-0.24,"uv":[6,0]},
+{"origin":[-2,-3,-0.5],"size":[4,2,1],"inflate":0.24,"uv":[28,0]},
+{"origin":[-1.5,-1,-1],"size":[3,1,2],"uv":[38,0]},
+{"origin":[-1,0,-1],"size":[2,2,2],"uv":[20,0]},
+{"origin":[-1,2,-0.5],"size":[2,6,1],"uv":[0,0]},
+{"origin":[1,6,-0.5],"size":[3,2,1],"uv":[48,0]},
+{"origin":[1,4,-0.5],"size":[2,1,1],"uv":[56,0]},
+{"origin":[-0.5,-8,-0.5],"size":[1,1,1],"uv":[56,2]},
+{"origin":[-1,-11,-1],"size":[2,3,2],"uv":[12,0]}]}]}]}

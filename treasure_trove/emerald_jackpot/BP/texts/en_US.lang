@@ -1,4 +1,4 @@
 entity.modelling:emerald_jackpot.name=Emerald Jackpot
 item.spawn_egg.entity.modelling:emerald_jackpot.name=Spawn Emerald Jackpot
-item.modelling:emerald_jackpot_key.name=Jackpot Key
+item.modelling:emerald_jackpot_key.name=Emerald Key
 action.interact.modelling.unlock_chest=Unlock

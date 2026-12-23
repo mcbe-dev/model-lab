@@ -21,6 +21,10 @@
         "hit": "animation.modelling.lacquer_treasure_box.hit",
         "state": "controller.animation.modelling.lacquer_treasure_box"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_dust": "minecraft:balloon_gas_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +37,8 @@
         "controller.render.modelling.lacquer_treasure_box"
       ],
       "spawn_egg": {
-        "base_color": "#b5232a",
-        "overlay_color": "#7fe0a0"
+        "base_color": "#741722",
+        "overlay_color": "#f0be68"
       }
     }
   }

@@ -21,6 +21,10 @@
         "hit": "animation.modelling.glacier_chest.hit",
         "state": "controller.animation.modelling.glacier_chest"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_snow": "minecraft:falling_dust_top_snow_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +37,8 @@
         "controller.render.modelling.glacier_chest"
       ],
       "spawn_egg": {
-        "base_color": "#5a3b2a",
-        "overlay_color": "#6fffd2"
+        "base_color": "#925a30",
+        "overlay_color": "#d8eef5"
       }
     }
   }

@@ -1,27 +1,39 @@
 # Geode Chest
 
-A slate chest that cannot hold its crystals. Amethyst spears already split the lid, and the whole geode erupts when the gold lock turns. An original Treasure Trove design.
+A miner split a boulder and found the lock already inside. The crystals grow a little whenever the lid is up. This is an original Treasure Trove design.
 
-![Geode Chest 3d](previews/geode_chest-3d.png)
+| Shut | Open |
+|:---:|:---:|
+| ![Geode Chest 3d](previews/geode_chest-3d.png) | ![Geode Chest open](previews/geode_chest-reward.png) |
 
-[Treasure Trove](../README.md) · [Standalone add-on](geode_chest.mcaddon) · [Blockbench project](geode_chest.bbmodel) · [PNG icon](geode_chest.png)
+[Standalone add-on](geode_chest.mcaddon) · [Blockbench project](geode_chest.bbmodel) · [Key project](geode_chest_key.bbmodel) · [Treasure Trove](../README.md)
+
+| Part | Content |
+| --- | --- |
+| Loot | a raw crystal cluster, a cut sapphire, a cut ruby, a gold nugget and a gold bracelet |
+| Topper | a brilliant-cut amethyst in a spinning gold ring |
+| Key | Geode Key |
+| Rig | 170 boxes, 19 bones |
+| Collision box | 1 × 1 blocks |
 
 ## In the world
 
-Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and enable both packs in a test world. Use the spawn eggs or enable cheats and run the commands below. Install either the collection or the standalone copies to avoid duplicate identifiers.
+Import the add-on, enable the behavior pack and the resource pack together, and turn on cheats for the commands. The packs target Bedrock 1.21.90 or later. Install either the collection or the standalone copies, because both use the same identifiers.
 
 ```text
 /summon modelling:geode_chest ~ ~ ~
 /give @s modelling:geode_chest_key
 ```
 
-The collision box measures 1 block across and 1 block high. The chest does not move or despawn. Hold the matching key and interact with a closed chest. The interaction uses up one key, sets the synced `modelling:open` property and starts an eight-second timer. The client controller plays `unlock`, where the key slides into the lock, turns a quarter and clicks. It then plays `open` and the looping `opened` pose with the key still in the lock, and `close` when the timer clears the property. Other items and a second key do nothing while the chest is open. Damage plays `hit` from the closed idle state. The chests drop nothing. Add a loot table or script to the `modelling:open` event to grant a real reward.
+Hold the matching key and use it on the shut chest. The chest takes one key, sets the synced property `modelling:open` and starts an eight-second timer. The key flies into the lock, turns a quarter and clicks. The lid swings back, the topper clears the way and the loot rises out of the hoard. The key stays in the lock until the timer clears the property. Then the loot drops, the key leaves and the lid slams shut with one small rebound. Other items do nothing, and an open chest takes no second key. A hit rattles the chest while it is shut.
+
+The chest stays where it is placed and does not despawn. The chests drop no items. Add a loot table or a script to the `modelling:open` event to hand out a real reward.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 9.7 s
+### All animations · 12.35 s
 
 ![geode_chest full animation reel](previews/geode_chest-all.gif)
 
@@ -33,34 +45,56 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/geode_chest-idle.gif) · 2.4 s · loop | [Unlock](previews/geode_chest-unlock.gif) · 1.5 s · hold |
+| [Idle](previews/geode_chest-idle.gif) · 3.2 s · loop | [Unlock](previews/geode_chest-unlock.gif) · 1.6 s · hold |
 |:---:|:---:|
 | ![geode_chest idle](previews/geode_chest-idle.gif) | ![geode_chest unlock](previews/geode_chest-unlock.gif) |
 
-| [Open](previews/geode_chest-open.gif) · 1.4 s · hold | [Opened](previews/geode_chest-opened.gif) · 2 s · loop |
+| [Open](previews/geode_chest-open.gif) · 1.6 s · hold | [Opened](previews/geode_chest-opened.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![geode_chest open](previews/geode_chest-open.gif) | ![geode_chest opened](previews/geode_chest-opened.gif) |
 
-| [Close](previews/geode_chest-close.gif) · 0.9 s · hold | [Hit](previews/geode_chest-hit.gif) · 0.45 s · hold |
+| [Close](previews/geode_chest-close.gif) · 1.2 s · hold | [Hit](previews/geode_chest-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![geode_chest close](previews/geode_chest-close.gif) | ![geode_chest hit](previews/geode_chest-hit.gif) |
 
 <!-- clips:end -->
+
+## Geode Key
+
+A rough amethyst gripped by four gold prongs.
+
+| Inventory icon · 16 × 16 | Model |
+|:---:|:---:|
+| ![Geode Key icon](previews/geode_chest_key-icon.png) | ![Geode Key model](previews/geode_chest_key-3d.png) |
+
+| First person | Third person |
+|:---:|:---:|
+| ![Geode Key in first person](previews/geode_chest_key-hold-first.png) | ![Geode Key in third person](previews/geode_chest_key-hold-third.png) |
+
+The key opens only the Geode Chest, and each opening uses up one key. It stacks to 16. The model has 15 boxes and measures 7 × 15 × 5 units. An attachable binds its `grip_root` bone to the hand and plays one `hold` pose with a branch for each camera. The previews show that pose against a stand-in forearm, before the game adds its own arm transform. The key in the lock is a copy of the same model.
+
+| Key texture · 64 × 16 |
+|:---:|
+| ![Geode Key texture](previews/geode_chest_key-texture.png) |
+
+[Item](BP/items/geode_chest_key.json) · [Icon](RP/textures/items/geode_chest_key.png) · [Attachable](RP/attachables/geode_chest_key.json) · [Geometry](RP/models/entity/geode_chest_key.geo.json) · [Texture](RP/textures/entity/geode_chest_key.png) · [Hold pose](RP/animations/items/geode_chest_key.animation.json)
 
 ## Orthographic views
 
 | Front | Back | Left |
 |:---:|:---:|:---:|
 | ![Geode Chest front](previews/geode_chest-front.png) | ![Geode Chest back](previews/geode_chest-back.png) | ![Geode Chest left](previews/geode_chest-left.png) |
-| Right | Top | Bottom |
+| **Right** | **Top** | **Bottom** |
 | ![Geode Chest right](previews/geode_chest-right.png) | ![Geode Chest top](previews/geode_chest-top.png) | ![Geode Chest bottom](previews/geode_chest-bottom.png) |
 
-## Surface and silhouette
+## Texture and icon
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 | Geode Key · 16 × 16 |
-|:---:|:---:|:---:|
-| ![Geode Chest texture](previews/geode_chest-texture.png) | ![Geode Chest icon](previews/geode_chest-icon.png) | ![Geode Chest key](previews/geode_chest-key.png) |
+| Box UV texture · 128 × 96 | Gallery icon · 32 × 32 |
+|:---:|:---:|
+| ![Geode Chest texture](previews/geode_chest-texture.png) | ![Geode Chest icon](previews/geode_chest-icon.png) |
 
-The editable project contains 60 cubes. The key item uses the [sprite](RP/textures/items/geode_chest_key.png) and [definition](BP/items/geode_chest_key.json). Its 3D copy is the hidden `key` bone in the chest. Inspect the [geometry](RP/models/entity/geode_chest.geo.json), [texture](RP/textures/entity/geode_chest.png), [clips](RP/animations/geode_chest.animation.json), [controller](RP/animation_controllers/geode_chest.json) and [behavior](BP/entities/geode_chest.json). The separate icon is for the gallery. Spawn eggs use two colors.
+[Geometry](RP/models/entity/geode_chest.geo.json) · [Texture](RP/textures/entity/geode_chest.png) · [Clips](RP/animations/geode_chest.animation.json) · [Controller](RP/animation_controllers/geode_chest.json) · [Client entity](RP/entity/geode_chest.entity.json) · [Behavior](BP/entities/geode_chest.json) · [Source module](../chests/geode_chest.mjs)
 
-Offline previews use the exported rig and color texture. Glowing gems and seams use emissive alpha. They do not light nearby blocks. Minecraft import, the interaction, the property sync and controller timing still need a live world test.
+The icon is a gallery picture. The game shows a spawn egg in two colors.
+
+The previews are offline renders of the exported geometry, textures and clips. The glow is emissive alpha and does not light nearby blocks. The import, the interaction, the held key and the particles still need a test in a live world.

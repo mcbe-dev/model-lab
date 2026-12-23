@@ -21,6 +21,11 @@
         "hit": "animation.modelling.lotus_jewel_box.hit",
         "state": "controller.animation.modelling.lotus_jewel_box"
       },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_dust": "minecraft:balloon_gas_particle",
+        "stock_static": "minecraft:electric_spark_particle"
+      },
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
@@ -33,8 +38,8 @@
         "controller.render.modelling.lotus_jewel_box"
       ],
       "spawn_egg": {
-        "base_color": "#e9eef8",
-        "overlay_color": "#bfe9ff"
+        "base_color": "#f3e7da",
+        "overlay_color": "#2a3a9c"
       }
     }
   }

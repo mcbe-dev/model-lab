@@ -1,0 +1,22 @@
+{
+  "format_version": "1.8.0",
+  "animations": {
+    "animation.modelling.geode_chest_key.hold": {
+      "loop": true,
+      "bones": {
+        "grip_root": {
+          "rotation": [
+            "c.is_first_person ? -50 : -75",
+            "c.is_first_person ? 25 : 0",
+            "c.is_first_person ? 12 : 0"
+          ],
+          "position": [
+            "c.is_first_person ? -1 : 0",
+            "c.is_first_person ? 2 : 0",
+            0
+          ]
+        }
+      }
+    }
+  }
+}

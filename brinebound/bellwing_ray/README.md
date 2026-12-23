@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:bellwing_ray,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 0.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip falters through two weak wingbeats, glides down to the seabed and lays the bell on its side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 1.6 blocks across and 1.8 blocks high. The `toll` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip falters through two weak, uneven wingbeats, stalls and glides down onto its belly. The wings drape over the seabed from root to tip while the bell lands on its lip and tips onto its side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.75 s
+### All animations · 13.55 s
 
 ![bellwing_ray full animation reel](previews/bellwing_ray-all.gif)
 
-idle → walk ×3 → toll → hit → death
+idle → walk ×2 → toll → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bellwing_ray-idle.gif) · 2.6 s · loop | [Walk](previews/bellwing_ray-walk.gif) · 1 s · loop |
+| [Idle](previews/bellwing_ray-idle.gif) · 4 s · loop | [Walk](previews/bellwing_ray-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![bellwing_ray idle](previews/bellwing_ray-idle.gif) | ![bellwing_ray walk](previews/bellwing_ray-walk.gif) |
 
-| [Toll](previews/bellwing_ray-toll.gif) · 1.6 s · hold | [Hit](previews/bellwing_ray-hit.gif) · 0.45 s · hold |
+| [Toll](previews/bellwing_ray-toll.gif) · 2.4 s · hold | [Hit](previews/bellwing_ray-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![bellwing_ray toll](previews/bellwing_ray-toll.gif) | ![bellwing_ray hit](previews/bellwing_ray-hit.gif) |
 
-[Death](previews/bellwing_ray-death.gif) · 2.2 s · hold
+[Death](previews/bellwing_ray-death.gif) · 2.6 s · hold
 
 ![bellwing_ray death](previews/bellwing_ray-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 |
+| Box UV · 256 × 92 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Bellwing Ray texture](previews/bellwing_ray-texture.png) | ![Bellwing Ray icon](previews/bellwing_ray-icon.png) |
 
-The editable project contains 31 cubes. Inspect the [geometry](RP/models/entity/bellwing_ray.geo.json), [texture](RP/textures/entity/bellwing_ray.png), [clips](RP/animations/bellwing_ray.animation.json), [controller](RP/animation_controllers/bellwing_ray.json) and [behavior](BP/entities/bellwing_ray.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 80 cubes. Inspect the [geometry](RP/models/entity/bellwing_ray.geo.json), [texture](RP/textures/entity/bellwing_ray.png), [clips](RP/animations/bellwing_ray.animation.json), [controller](RP/animation_controllers/bellwing_ray.json) and [behavior](BP/entities/bellwing_ray.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

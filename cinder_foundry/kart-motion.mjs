@@ -293,7 +293,6 @@ export function kartMotion(product, own = {}) {
    shared(p, u)
    own[key]?.(p, u)
    const {position: [, rise] = [0, 0, 0], rotation = [0, 0, 0]} = p.pose.body ?? {}
-   if (!rise && rotation.every(v => !v)) return
    const [a, b, c] = rotation.map((v, i) => v * (i === 1 ? 1 : -1) * PI / 180)
    for (const {name, pivot, height} of springs) {
     const mount = [pivot[0] - seat[0], pivot[1] + height - seat[1], pivot[2] - seat[2]]

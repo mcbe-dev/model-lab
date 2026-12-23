@@ -6,17 +6,17 @@ An arctic hare runs ahead with the trail markers in its saddle pack. It thumps t
 
 Download the [standalone add-on](marker_hare.mcaddon), open the [Blockbench project](marker_hare.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:marker_hare ~ ~ ~`. This creature rig has 11 bones and 42 cubes. The entity has 12 health. It plays `thump` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:marker_hare ~ ~ ~`. This creature rig has 42 bones and 79 cubes. The entity has 12 health. It plays `thump` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 11.3 s
 
 ![marker_hare full animation reel](previews/marker_hare-all.gif)
 
-idle → hop ×4 → thump → hit → death
+idle → hop ×3 → thump → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/marker_hare-idle.gif) · 3.2 s · loop | [Hop](previews/marker_hare-hop.gif) · 0.7 s · loop |
+| [Idle](previews/marker_hare-idle.gif) · 3.2 s · loop | [Hop](previews/marker_hare-hop.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![marker_hare idle](previews/marker_hare-idle.gif) | ![marker_hare hop](previews/marker_hare-hop.gif) |
 

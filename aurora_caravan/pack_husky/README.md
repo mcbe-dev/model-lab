@@ -6,17 +6,17 @@ A husky carries the tea, the stove and every spare sock. It counts the party at 
 
 Download the [standalone add-on](pack_husky.mcaddon), open the [Blockbench project](pack_husky.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:pack_husky ~ ~ ~`. This creature rig has 14 bones and 70 cubes. The entity has 30 health. It plays `howl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pack_husky ~ ~ ~`. This creature rig has 36 bones and 75 cubes. The entity has 30 health. It plays `howl` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 13.35 s
+### All animations · 13.75 s
 
 ![pack_husky full animation reel](previews/pack_husky-all.gif)
 
-idle → walk ×3 → run ×5 → howl → hit → death
+idle → walk ×3 → run ×4 → howl → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/pack_husky-idle.gif) · 2.4 s · loop | [Walk](previews/pack_husky-walk.gif) · 0.8 s · loop |
+| [Idle](previews/pack_husky-idle.gif) · 2.4 s · loop | [Walk](previews/pack_husky-walk.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![pack_husky idle](previews/pack_husky-idle.gif) | ![pack_husky walk](previews/pack_husky-walk.gif) |
 
-| [Run](previews/pack_husky-run.gif) · 0.5 s · loop | [Howl](previews/pack_husky-howl.gif) · 2.8 s · hold |
+| [Run](previews/pack_husky-run.gif) · 0.6 s · loop | [Howl](previews/pack_husky-howl.gif) · 2.8 s · hold |
 |:---:|:---:|
 | ![pack_husky run](previews/pack_husky-run.gif) | ![pack_husky howl](previews/pack_husky-howl.gif) |
 
-| [Hit](previews/pack_husky-hit.gif) · 0.4 s · hold | [Death](previews/pack_husky-death.gif) · 1.8 s · hold |
+| [Hit](previews/pack_husky-hit.gif) · 0.4 s · hold | [Death](previews/pack_husky-death.gif) · 2 s · hold |
 |:---:|:---:|
 | ![pack_husky hit](previews/pack_husky-hit.gif) | ![pack_husky death](previews/pack_husky-death.gif) |
 

@@ -6,7 +6,7 @@ A narwhal swims through the aurora above the caravan with the spare bedrolls str
 
 Download the [standalone add-on](drift_narwhal.mcaddon), open the [Blockbench project](drift_narwhal.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:drift_narwhal ~ ~ ~`. This creature rig has 9 bones and 27 cubes. The entity has 26 health. It plays `breach` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:drift_narwhal ~ ~ ~`. This creature rig has 30 bones and 72 cubes. The entity has 26 health. It plays `breach` every twelve seconds at rest.
 
 ## Commanded clips
 

@@ -6,7 +6,7 @@ A snowy owl flies ahead of the caravan and reads the weather through two polishe
 
 Download the [standalone add-on](courier_owl.mcaddon), open the [Blockbench project](courier_owl.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:courier_owl ~ ~ ~`. This creature rig has 16 bones and 66 cubes. The entity has 18 health. It plays `scout` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:courier_owl ~ ~ ~`. This creature rig has 39 bones and 89 cubes. The entity has 18 health. It plays `scout` every twelve seconds at rest.
 
 ## Commanded clips
 

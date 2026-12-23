@@ -6,7 +6,7 @@ A small survey machine hangs below a striped balloon. It counts crystals and nev
 
 Download the [standalone add-on](balloon_scout.mcaddon), open the [Blockbench project](balloon_scout.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:balloon_scout ~ ~ ~`. This creature rig has 7 bones and 63 cubes. The entity has 30 health. It plays `survey` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:balloon_scout ~ ~ ~`. This creature rig has 28 bones and 119 cubes. The entity has 30 health. It plays `survey` every twelve seconds at rest.
 
 ## Commanded clips
 

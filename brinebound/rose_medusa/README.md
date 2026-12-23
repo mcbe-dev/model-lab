@@ -15,7 +15,7 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:rose_medusa,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 2.2 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives two weakening pulses before the bell loses its tension and sinks to the seabed, where the petals fall open one after another around the lantern and the filaments splay flat. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 2.2 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives two weakening pulses before the bell loses its tension and sinks to the seabed, where the filaments splay flat and the billowing petals drop one after another over the lantern. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
@@ -57,7 +57,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 80 × 100 | Preview icon · 32 × 32 |
+| Box UV · 128 × 56 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Rose Medusa texture](previews/rose_medusa-texture.png) | ![Rose Medusa icon](previews/rose_medusa-icon.png) |
 

@@ -27,9 +27,9 @@ export function model({start,joint,box}){
   box(paint,r*sin(a*rad),y,r*cos(a*rad),w,h,d,z,x,ry,inflate)
  }
  // Hangs a plate from a point and returns the point at its lower end.
- const hang=(paint,a,[r,y],w,l,d,tilt,twist=0)=>{
+ const hang=(paint,a,[r,y],w,l,d,tilt,twist=0,inflate=0)=>{
   const s=sin(tilt*rad),c=cos(tilt*rad)
-  put(paint,a,r+s*l/2,y-c*l/2,w,l,d,tilt,twist)
+  put(paint,a,r+s*l/2,y-c*l/2,w,l,d,tilt,twist,inflate)
   return [r+s*l,y-c*l]
  }
  const at=(a,[r,y])=>[r*sin(a*rad),y,r*cos(a*rad)]
@@ -46,20 +46,20 @@ export function model({start,joint,box}){
  // Four leaves wind around the bud, each tucked behind the next.
  for(const i of [0,1,2,3])put('bud',i*90,2.4,34-i%2*.3,4,2,1,-24,18)
  for(const {name,a,low} of petals){
-  const root=low?[5.6,27]:[4.8,30.8],kind=low?'skirt':'petal'
+  const root=low?[5.6,26.3]:[4.8,30.8],kind=low?'skirt':'petal'
   joint(name,at(a,root),'bell')
   // The shoulder runs out from the bell, the cup drops from it and the pale rim curls away again.
-  const edge=hang(kind+'_root',a,root,low?8:6,low?4:3,1,low?52:62,10)
-  const [r,y]=hang(kind,a,[edge[0]-.3,edge[1]+.3],low?9:7,4,1,low?12:20,10)
-  hang('curl',a,[r-.3,y+.2],low?7:5,2,1,low?64:72,10)
+  const edge=hang(kind+'_root',a,root,low?8:6,low?4:3,1,low?56:62,10)
+  const [r,y]=hang(kind,a,[edge[0]-.3,edge[1]+.3],low?10:7,4,1,low?20:18,10)
+  hang('curl',a,[r-.3,y+.2],low?8:5,2,1,low?72:72,10)
  }
- joint('core',[0,23.5,0],'body')
+ joint('core',[0,20,0],'body')
  for(const y of [22.5,13.8]){
-  box('gold',0,y,0,7,1,5)
-  box('gold',0,y,0,5,1,7)
+  box('rib',0,y,0,7,1,5)
+  box('rib',0,y,0,5,1,7)
  }
- box('gold',0,12.9,0,3,1,3)
- for(const x of [-1,1])for(const z of [-1,1])box('gold',x*2.8,18.2,z*2.8,1,8,1)
+ box('rib',0,12.9,0,3,1,3)
+ for(const x of [-1,1])for(const z of [-1,1])box('rib',x*2.8,18.2,z*2.8,1,8,1)
  joint('glow',[0,18,0],'core')
  box('light',0,18.1,0,3,7,3)
  box('light',0,18,0,5,5,5)
@@ -76,31 +76,31 @@ export function model({start,joint,box}){
   let end=[r,y]
   parts.forEach(({name,l,bend},j)=>{
    joint(name,at(a,end),j?parts[j-1].name:'body')
-   if(j)put('gold',a,...end,1,1,1,bend,0,.15)
-   end=hang(i%2?'stem':'thread',a,end,1,l,1,bend)
+   if(j)put('gold',a,...end,1,1,1,bend,0,.1)
+   end=hang(i%2?'stem':'thread',a,end,1,l,1,bend,0,-.12)
    if(j<parts.length-1)return
    if(i%2)hang('leaf',a,end,2,3,1,bend)
-   else put('light',a,end[0],end[1]-.4,1,1,1,bend,0,.4)
+   else put('light',a,end[0],end[1]-.4,1,1,1,bend,0,.3)
   })
  }
 }
 
-// Petals run from a deep root to a pale rim. Fine veins fan out from the middle of the root.
+// Petals run from a deep root to a pale rim. The bands bow and the veins fan out, so no line crosses another squarely.
 const petal=(deep,fresh,from)=>({x,y,W,H,side})=>{
  if(side==='top'||side==='bottom')return [fresh,3,true]
- if(W===1)return [fresh,from?4:3,true]
- const off=abs(x-(W-1)/2),vein=off<.6||abs(off-2-(from+y)/3)<.5
+ if(W===1)return [fresh,from?y>1?4:3:2,true]
+ const off=abs(x-(W>>1)),vein=off===0&&y<H-1||off===(from?2:1)+y&&off<W/2
  // The inner side only catches the lantern near its rim.
  if(side==='front')return [deep,(from&&y>1?2:1)-(vein?1:0),true]
- const tone=from?2+(y>0)+(y===H-1):1+(y>1)
- return [y?fresh:deep,off>(W-2)/2?tone+1:vein&&y<H-1?tone-1:tone,true]
+ const lit=y+off*.45,tone=from?2+(lit>1.4)+(lit>3.6):1+(lit>1.6)+(lit>3.4)
+ return [fresh,vein?tone-1:tone,true]
 }
 export const finishes={
  petal:petal('pink','pink',2),
  petal_root:petal('rose','pink',0),
  skirt:petal('pink','pink',2),
  skirt_root:petal('rose','rose',0),
- curl:({x,y,W,side})=>side==='front'?['pink',3,true]:side==='top'?['pink',4,true]:side==='bottom'||y===0?['pink',5,true]:['blush',x%4===1?5:4,true],
+ curl:({x,y,W,side})=>side==='front'?['pink',x===(W>>1)?2:3,true]:side==='top'?['pink',4,true]:side==='bottom'||y===0?['pink',5,true]:['blush',x%4===1?5:4,true],
  // Eight soft bands run down the bell from the bud.
  bell:({x,y,W,H,side,at:[u,v,w]})=>{
   if(side==='bottom')return ['rose',(x+y)%4?1:0,true]
@@ -111,7 +111,10 @@ export const finishes={
  },
  heart:({side,x,y})=>['rose',side==='top'?(x+y)%2?1:2:1,true],
  bud:({x,y,W,side})=>side==='top'?['blush',4,true]:side==='front'?['rose',1,true]:['pink',y?(x===0||x===W-1?3:2):4,true],
- frill:({x,y,W,side})=>W===1?['pink',y%2?3:4,true]:[x===0||x===W-1?'blush':'pink',x===0||x===W-1?4-(y%2):3,true],
+ // The arms are pale at the ruffled hem and deep along the fold.
+ frill:({x,y,W,side})=>W===1||side==='top'||side==='bottom'?['blush',y%2?3:4,true]:x?['pink',(y===2?1:2)+(x===1?1:0),true]:['blush',y===1?5:4,true],
+ // Dull gold keeps the ribs apart from the flame behind them.
+ rib:({x,y,W,H,side})=>['gold',side==='top'?W>1&&x%2?2:3:side==='bottom'?x%2:(W>H?x:y)%3===1?2:1,true],
  thread:({y,H})=>['blush',y%3===2?2:y>H/2?4:3,true],
  stem:({y})=>['pink',y%3===2?1:2+(y%3?1:0),true],
  leaf:({x,y,side})=>['reef',side==='bottom'?3:side==='top'?5:x%2?3:y===2?3:4,true]
@@ -153,10 +156,10 @@ const stroke=(u,push=.26)=>{
  u=((u%1)+1)%1
  return .5-.5*cos(PI*(u<push?u/push:1+(u-push)/(1-push)))
 }
-// Writes a chain of segments from their swings in the frame of the body: out(t,j), side(t,j) and stream(t,j), a
-// common pitch that lets everything trail behind. root moves the first joint.
-const string=(k,{a,parts},{out,side=()=>0,stream=()=>0,yaw=()=>0,root=()=>[0,0]})=>{
- const whole=(t,j)=>times(turn(['x',stream(t,j)],['y',yaw(t,j)]),swing(a,out(t,j),side(t,j)))
+// Writes a chain of segments from their swings in the frame of the body: out(t,j) and side(t,j) per string, stream(t,j)
+// and roll(t,j) as a common pitch and roll that let everything trail one way. root moves the first joint.
+const string=(k,{a,parts},{out,side=()=>0,stream=()=>0,roll=()=>0,yaw=()=>0,root=()=>[0,0]})=>{
+ const whole=(t,j)=>times(turn(['x',stream(t,j)],['z',roll(t,j)],['y',yaw(t,j)]),swing(a,out(t,j),side(t,j)))
  parts.forEach(({name},j)=>pose(k,name,t=>j?times(flip(whole(t,j-1)),whole(t,j)):whole(t,0)))
  k(parts[0].name,t=>{const [r,y]=root(t);return [r*sin(a*rad),y,r*cos(a*rad)]},'position')
 }
@@ -197,7 +200,7 @@ export const walk=(k,p)=>{
  for(const {name,i,a,low} of petals)pose(k,name,t=>swing(a,(low?6:4)-(low?17:11)*near(t-(low?.05:.01)-(i%3)*.012)))
  for(const s of arms)string(k,s,{out:(t,j)=>2-6*after[j](t),side:(t,j)=>5*wave(t-s.i*.27-j*.2),stream:(t,j)=>-6-7*j+[6,11][j]*(after[j](t)-.5)})
  for(const s of threads)string(k,s,{root:rim(c),
-  out:(t,j)=>[7,9,10][j]-[16,22,28][j]*after[j](t),
+  out:(t,j)=>[7,9,10][j]-[16,20,24][j]*after[j](t)+[2,6,9][j]*Math.max(0,-cos(s.a*rad)),
   side:(t,j)=>[2,5,9][j]*wave(t-s.i*.37-j*.2),
   stream:(t,j)=>-[4,11,17][j]+[5,10,16][j]*(after[j](t)-.5)})
 }
@@ -212,9 +215,9 @@ export const ritual=(k,{p})=>{
  k('bud',t=>[0,40*near(t),0])
  k('core',t=>[0,-10*mid(t),0])
  flash(k,t=>.26*Math.max(0,near(t))-.1*bump(t,.05,.34))
- for(const {name,i,a,low} of petals)pose(k,name,t=>{const v=near(t-(low?.02:0)-i*.004);return swing(a,(v<0?low?-42:-34:low?-20:-13)*v)})
- for(const s of arms)string(k,s,{out:(t,j)=>[-13,-12][j]*after[j](t)})
- for(const s of threads)string(k,s,{root:rim(c),out:(t,j)=>[-19,-27,-34][j]*after[j](t),side:(t,j)=>[0,10,16][j]*after[j](t)})
+ for(const {name,i,a,low} of petals)pose(k,name,t=>{const v=near(t-(low?.02:0)-i*.004);return swing(a,(v<0?low?-42:-34:low?-15:-11)*v)})
+ for(const s of arms)string(k,s,{out:(t,j)=>[-7,-3][j]*after[j](t),side:(t,j)=>[4,9][j]*after[j](t)})
+ for(const s of threads)string(k,s,{root:rim(c),out:(t,j)=>(s.parts[2]?[-17,-13,-17]:[-12,-6])[j]*after[j](t),side:(t,j)=>[0,8,13][j]*after[j](t)})
 }
 export const hit=(k,p)=>{
  const kick=through([[0,0],[.2,1],[.55,-.3],[.8,.08],[1,0]]),late=through([[0,0],[.1,0],[.4,1],[.75,-.22],[1,0]]),last=through([[0,0],[.15,0],[.55,1],[.85,-.12],[1,0]]),after=[kick,late,last]
@@ -226,11 +229,11 @@ export const hit=(k,p)=>{
  k('core',t=>[-9*late(t),0,9*late(t)])
  flash(k,t=>-.12*kick(t))
  // The side that takes the blow folds in and the far side flares.
- for(const {name,a,low} of petals)pose(k,name,t=>swing(a,(cos((a-140)*rad)>0?-1:1)*(low?16:11)*abs(cos((a-140)*rad))*(low?.6*kick(t)+.4*late(t):kick(t))))
- for(const s of arms)string(k,s,{out:()=>0,stream:(t,j)=>-12*after[j+1](t)})
- for(const s of threads)string(k,s,{out:()=>0,stream:(t,j)=>-[9,20,30][j]*after[j](t)})
+ for(const {name,a,low} of petals)pose(k,name,t=>swing(a,(cos((a-140)*rad)>0?-1:1)*(low?12:11)*abs(cos((a-140)*rad))*(low?.6*kick(t)+.4*late(t):kick(t))))
+ for(const s of arms)string(k,s,{out:()=>0,stream:(t,j)=>-[9,15][j]*after[j+1](t),roll:(t,j)=>-[9,17][j]*after[j+1](t)})
+ for(const s of threads)string(k,s,{root:t=>[-1.6*Math.max(0,cos((s.a-140)*rad))*kick(t),0],out:()=>0,stream:(t,j)=>-[8,18,28][j]*after[j](t),roll:(t,j)=>-[6,20,34][j]*after[j](t)})
 }
-export const death=[2.4,'The death clip gives two weakening pulses before the bell loses its tension and sinks to the seabed, where the petals fall open one after another around the lantern and the filaments splay flat.',(k,p)=>{
+export const death=[2.4,'The death clip gives two weakening pulses before the bell loses its tension and sinks to the seabed, where the filaments splay flat and the billowing petals drop one after another over the lantern.',(k,p)=>{
  const c=through([[0,0],[.1,.8],[.2,-.15],[.29,.42],[.42,0],[1,0]])
  const near=trail(k,c,4,.45),mid=trail(k,c,2.4,.5),far=trail(k,mid,2.4,.5),end=trail(k,far,2.4,.5),after=[mid,far,end]
  const sink=t=>land(t,.3,.68,.84),slack=t=>ramp(t,.56,.86)
@@ -239,12 +242,15 @@ export const death=[2.4,'The death clip gives two weakening pulses before the be
  k('body',t=>[0,2.4*mid(t)*fade(t,.3,.5)-22*sink(t),0],'position')
  k('bell',t=>[3*shudder(t,.4,4)-5*ramp(t,.62,.9),0,5*ramp(t,.62,.9)])
  k('bud',t=>[-16*ramp(t,.7,.96),20*near(t),14*ramp(t,.7,.96)])
+ // The soft cage gives way with the bell, so the lantern stays hidden beneath it.
+ k('core',t=>[1-.2*ramp(t,.42,.7),1-.42*ramp(t,.42,.7),1-.2*ramp(t,.42,.7)],'scale')
  k('core',t=>[0,9.6*ramp(t,.42,.7),0],'position')
  k('core',t=>[0,-8*ramp(t,.4,.8),0])
  flash(k,t=>.14*near(t)-.35*ramp(t,.6,.95))
  for(const {name,i,a,low} of petals){
-  const from=(low?.5:.6)+(i*5%6)*.03
-  pose(k,name,t=>swing(a,-(low?14:9)*near(t)+(low?42:27)*land(t,from,from+.2)))
+  // The sinking bell billows its petals, then they drop one after another until they rest on the filaments.
+  const from=(low?.58:.64)+(i*5%6)*.035
+  pose(k,name,t=>swing(a,-(low?14:9)*near(t)+(low?46:32)*ramp(t,.36,.58)-(low?20-i%3*2:17-i%2*3)*land(t,from,from+.13,from+.2)))
  }
  // Flat on the floor every segment lies at a right angle to its rest, turned along the floor into a loose curl.
  const lie=(s,a0,b0,turnBy)=>string(k,s,{

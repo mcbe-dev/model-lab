@@ -1,12 +1,12 @@
 # Ledger Lifter
 
-A flying crane with two shrouded rotors and a crate of ledgers on its winch. It sets the crate down, drops the front and turns out the one volume you asked for.
+A flying crane with two rotors and a crate of ledgers slung from its winch. It sets the crate down, drops the front and turns out the one volume you asked for.
 
 ![Ledger Lifter 3d](previews/ledger_lifter-3d.png)
 
 [Standalone add-on](ledger_lifter.mcaddon) · [Blockbench project](ledger_lifter.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:ledger_lifter ~ ~ ~`. This rig has 20 bones and 158 cubes.
+Enable both packs and run `/summon modelling:ledger_lifter ~ ~ ~`. This rig has 20 bones and 148 cubes.
 
 Parts that turn without end keep one running angle in game: **rotor_right** (360, 540, 720°/s), **rotor_left** (360, 540, 720°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 

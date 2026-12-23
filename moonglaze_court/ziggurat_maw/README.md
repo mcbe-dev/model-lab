@@ -6,7 +6,7 @@ A crocodile carries the court temple on its back. The great lotus opens above fo
 
 [Standalone add-on](ziggurat_maw.mcaddon) · [Blockbench project](ziggurat_maw.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:ziggurat_maw ~ ~ ~`. This boss rig has 30 bones and 282 cubes. The entity has 400 health. It plays `bloom` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ziggurat_maw ~ ~ ~`. This boss rig has 54 bones and 240 cubes. The entity has 400 health. It plays `bloom` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -21,7 +21,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 7 clips
 
-### All animations · 18.2 s
+### All animations · 18.9 s
 
 ![ziggurat_maw full animation reel](previews/ziggurat_maw-all.gif)
 
@@ -33,19 +33,19 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ziggurat_maw-idle.gif) · 4 s · loop | [Walk](previews/ziggurat_maw-walk.gif) · 1.6 s · loop |
+| [Idle](previews/ziggurat_maw-idle.gif) · 4 s · loop | [Walk](previews/ziggurat_maw-walk.gif) · 1.5 s · loop |
 |:---:|:---:|
 | ![ziggurat_maw idle](previews/ziggurat_maw-idle.gif) | ![ziggurat_maw walk](previews/ziggurat_maw-walk.gif) |
 
-| [Bite](previews/ziggurat_maw-bite.gif) · 1.4 s · hold | [Sweep](previews/ziggurat_maw-sweep.gif) · 2 s · hold |
+| [Bite](previews/ziggurat_maw-bite.gif) · 1.6 s · hold | [Sweep](previews/ziggurat_maw-sweep.gif) · 2.2 s · hold |
 |:---:|:---:|
 | ![ziggurat_maw bite](previews/ziggurat_maw-bite.gif) | ![ziggurat_maw sweep](previews/ziggurat_maw-sweep.gif) |
 
-| [Bloom](previews/ziggurat_maw-bloom.gif) · 3.2 s · hold | [Hit](previews/ziggurat_maw-hit.gif) · 0.4 s · hold |
+| [Bloom](previews/ziggurat_maw-bloom.gif) · 3.6 s · hold | [Hit](previews/ziggurat_maw-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ziggurat_maw bloom](previews/ziggurat_maw-bloom.gif) | ![ziggurat_maw hit](previews/ziggurat_maw-hit.gif) |
 
-[Death](previews/ziggurat_maw-death.gif) · 2.8 s · hold
+[Death](previews/ziggurat_maw-death.gif) · 2.9 s · hold
 
 ![ziggurat_maw death](previews/ziggurat_maw-death.gif)
 

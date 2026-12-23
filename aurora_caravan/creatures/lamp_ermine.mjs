@@ -208,7 +208,7 @@ export const motion = {
   const crouch = hold(u, 0, .06, .08, .15), land = hold(u, .89, .925, .935, 1)
   const up = (from, to, back) => ease(u, from, to) * (1 - ease(u, back, back + .13))
   const hips = up(.08, .22, .8), waist = up(.12, .26, .785), chest = up(.15, .29, .775), neck = up(.17, .31, .79)
-  const free = ease(u, .09, .16) * (1 - ease(u, .87, .925))
+  const free = ease(u, .09, .16) * (1 - ease(u, .86, .92))
   const left = look(u, .33, .38, .46, .5), right = look(u, .48, .54, .62, .67), sky = hold(u, .66, .7, .76, .8)
   const low = crouch + land
   p.move('heart', 0, -1.6 * low - .5 * hips + .8 * sky, 1.2 * crouch - .4 * hips)
@@ -219,8 +219,9 @@ export const motion = {
   // The chest points at the sky here, so its roll swings the neck around the horizon.
   p.turn('neck', -8 * low - 47 * neck + 6 * sky, 0, 24 * right - 24 * left)
   p.turn('head', 9 * low - 30 * neck + 16 * sky, 24 * left - 24 * right, 14 * right - 14 * left)
-  // The forelegs dangle in front of the chest with drooping paws.
+  // The forelegs dangle in front of the chest with drooping paws and tuck up as they leave and meet the snow.
   for (const s of sides) {
+   p.step('front_' + side(s), 0, 7 * free * (1 - free))
    p.loose('front_' + side(s), free, -58 + 5 * wave(u, s * .1, 3), 14, -78, -s * 3)
    p.turn('ear_' + side(s), 0, 0, -s * 8 * (left + right + sky))
   }
@@ -245,8 +246,8 @@ export const motion = {
  death(p, u) {
   const kneel = ease(u, .06, .3), chest = ease(u, .2, .46), rump = ease(u, .36, .66), head = ease(u, .32, .7), rest = ease(u, .56, .9)
   p.limp(ease(u, .3, .7))
-  p.move('heart', 2.2 * rest, -.9 * chest - 2.3 * rump, .8 * rump)
-  p.turn('heart', -12 * kneel * (1 - rump) - 7 * rump, 4 * rest, 5 * rest)
+  p.move('heart', 2.2 * rest, -.7 * chest - 2.4 * rump, .8 * rump)
+  p.turn('heart', -11 * kneel * (1 - rump) - 7 * rump, 4 * rest, 5 * rest)
   p.turn('loin', -5 * kneel * (1 - rump) + 2 * rump, 4 * rest)
   p.turn('ribs', 5 * rump, 5 * rest)
   p.turn('chest', 6 * kneel * (1 - chest) + 3 * chest, 4 * rest, -4 * rest)
@@ -254,7 +255,7 @@ export const motion = {
   p.turn('head', 10 * kneel * (1 - head) + 43 * head, 12 * rest, 5 * rest)
   p.turn('lantern', 88 * ease(u, .02, .32))
   for (const s of sides) {
-   p.step('front_' + side(s), s * (.8 * kneel + 2.4 * chest), 0, -2.6 * kneel - 1.4 * chest, 0, -s * 16 * chest)
+   p.step('front_' + side(s), s * (1.8 * kneel + 1.4 * chest), 0, -2.6 * kneel - 1.4 * chest, 0, -s * 16 * chest)
    p.step('rear_' + side(s), 1.4 * rest + s * 2.2 * rump, 0, 5.4 * rump, 0, -s * 24 * rump)
    p.turn('ear_' + side(s), 14 * rest, 0, s * 14 * rest)
   }

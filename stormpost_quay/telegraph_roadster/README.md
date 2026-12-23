@@ -6,7 +6,7 @@ A long brass roadster that carries the race results by telegraph. Its antenna wh
 
 [Standalone add-on](telegraph_roadster.mcaddon) · [Blockbench project](telegraph_roadster.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:telegraph_roadster ~ ~ ~`, then ride it with the interact button. This race kart rig has 27 bones and 85 cubes, and the vehicle has 34 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
+Enable both packs and run `/summon modelling:telegraph_roadster ~ ~ ~`, then ride it with the interact button. This race kart rig has 27 bones and 166 cubes, and the vehicle has 34 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
 
 ## Commanded clips
 

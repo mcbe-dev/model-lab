@@ -1,12 +1,12 @@
 # Parcel Hauler
 
-A parcel van cut down to a race kart. It is the heaviest machine on the grid, carries a crate on its roll cage and shrugs off a bump that would spin the others.
+A parcel van cut down to a race kart. It is the heaviest machine on the grid, hauls a strapped airmail parcel behind its roll cage and shrugs off a bump that would spin the others. Its back doors hide a brass booster.
 
 ![Parcel Hauler 3d](previews/parcel_hauler-3d.png)
 
 [Standalone add-on](parcel_hauler.mcaddon) · [Blockbench project](parcel_hauler.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:parcel_hauler ~ ~ ~`, then ride it with the interact button. This race kart rig has 26 bones and 90 cubes, and the vehicle has 60 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
+Enable both packs and run `/summon modelling:parcel_hauler ~ ~ ~`, then ride it with the interact button. This race kart rig has 26 bones and 162 cubes, and the vehicle has 60 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
 
 ## Commanded clips
 

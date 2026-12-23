@@ -51,7 +51,7 @@
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.post_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.post_fade + q.delta_time) : 0.0;",
           "v.back = q.ground_speed > 0.08 && (q.movement_direction(0) * -math.sin(q.body_y_rotation) + q.movement_direction(2) * math.cos(q.body_y_rotation)) < -0.3;",
-          "v.wheel_front_right = math.mod(v.wheel_front_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 203.718, 360); v.wheel_rear_right = math.mod(v.wheel_rear_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360); v.wheel_front_left = math.mod(v.wheel_front_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 203.718, 360); v.wheel_rear_left = math.mod(v.wheel_rear_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360);",
+          "v.wheel_front_right = math.mod(v.wheel_front_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360); v.wheel_rear_right = math.mod(v.wheel_rear_right + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 152.789, 360); v.wheel_front_left = math.mod(v.wheel_front_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 183.346, 360); v.wheel_rear_left = math.mod(v.wheel_rear_left + q.delta_time * q.ground_speed * (v.back ? -1 : 1) * 152.789, 360);",
           "v.turn = math.mod(q.body_y_rotation - v.yaw + 540, 360) - 180; v.yaw = q.body_y_rotation;",
           "v.steer = v.steer + (math.clamp(v.turn / math.max(q.delta_time, 0.01) / 120, -1, 1) * (q.ground_speed > 0.3) - v.steer) * math.min(1.0, q.delta_time * 6);",
           "v.accel = (q.ground_speed - v.speed) / math.max(q.delta_time, 0.01); v.speed = q.ground_speed;",

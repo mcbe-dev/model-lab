@@ -41,10 +41,10 @@
 | [Telegraph Stilts](telegraph_stilts/) | ![Telegraph Stilts](telegraph_stilts/previews/telegraph_stilts-3d.png) | ![Telegraph Stilts full animation](telegraph_stilts/previews/telegraph_stilts-all.gif) |
 | [Airmail Glider](airmail_glider/) | ![Airmail Glider](airmail_glider/previews/airmail_glider-3d.png) | ![Airmail Glider full animation](airmail_glider/previews/airmail_glider-all.gif) |
 | [Dynamo Monowheel](dynamo_monowheel/) | ![Dynamo Monowheel](dynamo_monowheel/previews/dynamo_monowheel-3d.png) | ![Dynamo Monowheel full animation](dynamo_monowheel/previews/dynamo_monowheel-all.gif) |
+| [Dispatch Bike](dispatch_bike/) | ![Dispatch Bike](dispatch_bike/previews/dispatch_bike-3d.png) | ![Dispatch Bike full animation](dispatch_bike/previews/dispatch_bike-all.gif) |
 | [Mail Kart](mail_kart/) | ![Mail Kart](mail_kart/previews/mail_kart-3d.png) | ![Mail Kart full animation](mail_kart/previews/mail_kart-all.gif) |
 | [Parcel Hauler](parcel_hauler/) | ![Parcel Hauler](parcel_hauler/previews/parcel_hauler-3d.png) | ![Parcel Hauler full animation](parcel_hauler/previews/parcel_hauler-all.gif) |
 | [Telegraph Roadster](telegraph_roadster/) | ![Telegraph Roadster](telegraph_roadster/previews/telegraph_roadster-3d.png) | ![Telegraph Roadster full animation](telegraph_roadster/previews/telegraph_roadster-all.gif) |
-| [Dispatch Bike](dispatch_bike/) | ![Dispatch Bike](dispatch_bike/previews/dispatch_bike-3d.png) | ![Dispatch Bike full animation](dispatch_bike/previews/dispatch_bike-all.gif) |
 | [Storm Crate](storm_crate/) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) | ![Storm Crate](storm_crate/previews/storm_crate-3d.png) |
 | [Airmail Parcel](airmail_parcel/) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) | ![Airmail Parcel](airmail_parcel/previews/airmail_parcel-3d.png) |
 | [Letter Stack](letter_stack/) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) | ![Letter Stack](letter_stack/previews/letter_stack-3d.png) |
@@ -76,7 +76,7 @@ The evening shift arrived with the last airship. A pug snorts at every doorstep 
 
 The night machines run the quay after the last lamp is lit. Each is a piece of post office kit with a brass-framed lamp window for a face and one part that never stops turning. A pillar box hangs from a striped rotor to collect from the rooftops. A franking machine rolls the sorting line on its own inked drum and slams a sprung press down on the letters. A weather buoy floats above the boards, counting the wind on its cups, reading its dial and ringing its bell before a storm. A telegraph cabinet walks the quay on two piston legs with its tape reel turning, a winged mail tray loops once over the landing behind its pusher propeller, and a dynamo rides inside its own striped wheel to charge the lamps.
 
-On race day the quay becomes a track. Four race karts line up on the front boards, each with an open seat for a rider. A pillar box rebuilt as a kart has a mail flap on its tail, a parcel van cut down to a kart carries a crate on its roll cage, a long brass roadster whips its telegraph antenna down the straights, and a dispatch motorbike leans into the bends with a mailbag on each side. Each one hides a brass booster behind a rear shutter, and for nitro the booster runs out further and unfolds two side nozzles. Warm amber boost and cool electric-blue nitro use pixel sprites with opaque cores and fading tips. The chassis is steady at rest and in straight-line cruising; steering, acceleration and impacts still move the appropriate parts.
+On race day the quay becomes a track. Four race karts line up on the front boards, each with an open seat for a rider. A pillar box rebuilt as a kart has a mail flap on its tail, a parcel van cut down to a kart straps a crate behind its roll cage, a long roadster on cream-walled tires whips its telegraph antenna down the straights, and a dispatch motorbike leans into the bends with a mailbag on each side. Their bodies ride on springs above the axles, so a landing, a wall or a hard launch rings out through the suspension. Each one hides a brass booster behind its rear doors, and for nitro the booster runs out further and unfolds two side nozzles. Warm amber boost and cool electric-blue nitro use pixel sprites with opaque cores and fading tips. The chassis is steady at rest and in straight-line cruising; steering, acceleration and impacts still move the appropriate parts.
 
 ## Playing in Bedrock
 
@@ -120,10 +120,10 @@ Import the combined add-on and enable its behavior and resource packs together. 
 /summon modelling:telegraph_stilts ~ ~ ~
 /summon modelling:airmail_glider ~ ~ ~
 /summon modelling:dynamo_monowheel ~ ~ ~
+/summon modelling:dispatch_bike ~ ~ ~
 /summon modelling:mail_kart ~ ~ ~
 /summon modelling:parcel_hauler ~ ~ ~
 /summon modelling:telegraph_roadster ~ ~ ~
-/summon modelling:dispatch_bike ~ ~ ~
 /give @s modelling:storm_crate
 /give @s modelling:airmail_parcel
 /give @s modelling:letter_stack
@@ -154,6 +154,16 @@ All forty-one creatures and vehicles are passive. The floating creatures move wi
 /event entity @e[type=modelling:balloon_octopus,c=1] modelling:whirl
 /event entity @e[type=modelling:beacon_tortoise,c=1] modelling:stomp
 /event entity @e[type=modelling:dynamo_beetle,c=1] modelling:gore
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:start
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:boost
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:nitro
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:item
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:bump
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:spin
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:launch
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:respawn
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:finish
+/event entity @e[type=modelling:dispatch_bike,c=1] modelling:showoff
 /event entity @e[type=modelling:mail_kart,c=1] modelling:start
 /event entity @e[type=modelling:mail_kart,c=1] modelling:boost
 /event entity @e[type=modelling:mail_kart,c=1] modelling:nitro
@@ -184,16 +194,6 @@ All forty-one creatures and vehicles are passive. The floating creatures move wi
 /event entity @e[type=modelling:telegraph_roadster,c=1] modelling:respawn
 /event entity @e[type=modelling:telegraph_roadster,c=1] modelling:finish
 /event entity @e[type=modelling:telegraph_roadster,c=1] modelling:showoff
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:start
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:boost
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:nitro
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:item
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:bump
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:spin
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:launch
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:respawn
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:finish
-/event entity @e[type=modelling:dispatch_bike,c=1] modelling:showoff
 /event entity @e[type=modelling:courier_stork,c=1] modelling:death
 ```
 

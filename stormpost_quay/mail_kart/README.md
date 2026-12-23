@@ -6,7 +6,7 @@ A pillar box rebuilt as a race kart. The lamp in front of its steering wheel lig
 
 [Standalone add-on](mail_kart.mcaddon) · [Blockbench project](mail_kart.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:mail_kart ~ ~ ~`, then ride it with the interact button. This race kart rig has 26 bones and 85 cubes, and the vehicle has 40 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
+Enable both packs and run `/summon modelling:mail_kart ~ ~ ~`, then ride it with the interact button. This race kart rig has 22 bones and 126 cubes, and the vehicle has 40 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
 
 ## Commanded clips
 

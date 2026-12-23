@@ -6,7 +6,7 @@ A dispatch rider's motorbike with a mailbag on each side. It leans hard into the
 
 [Standalone add-on](dispatch_bike.mcaddon) · [Blockbench project](dispatch_bike.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:dispatch_bike ~ ~ ~`, then ride it with the interact button. This motorbike rig has 19 bones and 64 cubes, and the vehicle has 32 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
+Enable both packs and run `/summon modelling:dispatch_bike ~ ~ ~`, then ride it with the interact button. This motorbike rig has 20 bones and 160 cubes, and the vehicle has 32 health. It plays `idle`, `drive`, `reverse`, `air` and `land` from its own movement. The `wheels`, `throttle`, `steer`, `drift_left`, `drift_right` clips are layers: the wheels turn by distance, steering and throttle follow the turn rate and the change of speed, and each drift blends in by its drift stage.
 
 ## Commanded clips
 

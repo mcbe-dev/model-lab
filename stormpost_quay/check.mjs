@@ -142,6 +142,7 @@ function checkMotion({id, bones}, clips, view) {
   // through nothing solid.
   const solidBones = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name) && !effect(b.name))
   for (const [pair, {growth, frame}] of Object.entries(clashes(solidBones, poses))) {
+   if (/^body \/ beam_/.test(pair)) continue
    assert(growth < 2, name + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + frame / 10)
   }
   for (let i = 0; i <= clip.animation_length * 20; i++) {
@@ -183,12 +184,14 @@ function checkKart({id, bones}, clips) {
    return {pose, visible}
   })
   const label = id + ' ' + key + (layer ? ' + ' + layer[0] + (layer[1] ? '@' + layer[1] : '') : '')
-  const shown = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name))
+  const shown = bones.filter(b => !/^(flame|smoke|spark)_/.test(b.name) && !effect(b.name))
   for (const [pair, {growth, frame}] of Object.entries(clashes(shown, poses.map(p => p.pose)))) {
+   // The body slides up and down around the axle beams that run through it.
+   if (/^body \/ beam_/.test(pair)) continue
    assert(growth < 1.2, label + ' ' + pair + ' overlap by ' + growth.toFixed(1) + ' more units at ' + (frame * length / count).toFixed(2))
   }
   for (const {pose, visible} of poses) {
-   const {low} = bounds(vertices(bones, pose, b => visible(b.name)))
+   const {low} = bounds(vertices(bones, pose, b => visible(b.name) && !effect(b.name)))
    assert(low[1] > -1, label + ' enters the ground: ' + low[1].toFixed(2))
   }
  }

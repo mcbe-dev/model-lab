@@ -36,7 +36,7 @@ const quills = (base, depth) => f => {
 }
 
 const body = feathers((x, y) => [down, y < 6 ? 4 : y < 8.5 ? 5 : 6])
-const breast = feathers((x, y) => [down, y < 7 ? 4.6 : y < 9 ? 5.6 : 6.4, 2])
+const breast = feathers((x, y) => [down, y < 7 ? 6 : 6.4, 2])
 const nape = feathers((x, y) => [down, y < 14.6 ? 5.4 : 6.4, 2], {seed: 2})
 const crown = f => shade(down, (f.side === 4 ? 7 : 6) - ((f.x + (f.y >> 1)) % 3 === 1 ? 1 : 0))
 const fluff = feathers((x, y) => [down, y < 4 ? 5.6 : 5, 1.6], {seed: 1})
@@ -154,7 +154,7 @@ export function model(creature) {
  box('breast', 0, 11.7, -2.7, 9, 4, 6, {pitch: 6})
  box('breast', 0, 9.2, -6.8, 9, 5, 2, {pitch: 3})
  box('breast', 0, 12.4, -4.1, 8, 4, 6, {pitch: 14})
- box('breast', 0, 6.7, -4, 7, 3, 6, {pitch: 24})
+ box('breast', 0, 6.8, -3.9, 7, 3, 6, {pitch: 18})
  // The mail strap climbs from the breast over the shoulders to the satchel.
  box('strap', 0, 11, -3.1, 11, 1, 9, {pitch: -28})
  box('strap', 0, 8.9, -7.4, 10, 1, 2, {pitch: -12})
@@ -171,7 +171,7 @@ export function model(creature) {
  box('bill', 0, 15.9, -9.3, 2, 1, 2, {pitch: -12})
  box('bill', 0, 15.3, -10.2, 1, 1, 1, {pitch: -24})
  // The comb is a thin arc of bare skin right over the eye. Its ends are drawn.
- for (const s of sides) box('comb', s * 2.85, 18.6, -6.6, 1, 1, 2, {roll: s * 6})
+ for (const s of sides) box('comb', s * 2.85, 18.3, -6.6, 1, 1, 2, {roll: s * 4})
  bone('eyes', 0, 16.8, -7.2, 'head')
  for (const s of sides) box('iris', s * 2.3, 16.8, -7.2, 2, 2, 2, {yaw: -s * 6})
  bone('jaw', 0, 15.2, -8.4, 'head')

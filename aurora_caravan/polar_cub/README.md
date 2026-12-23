@@ -6,7 +6,7 @@ A polar bear cub follows the caravan for the cocoa. Somebody gave it orange earm
 
 Download the [standalone add-on](polar_cub.mcaddon), open the [Blockbench project](polar_cub.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:polar_cub ~ ~ ~`. This juvenile rig has 24 bones and 62 cubes. The entity has 20 health. It plays `stand` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:polar_cub ~ ~ ~`. This juvenile rig has 24 bones and 71 cubes. The entity has 20 health. It plays `stand` every twelve seconds at rest.
 
 <!-- clips:start -->
 

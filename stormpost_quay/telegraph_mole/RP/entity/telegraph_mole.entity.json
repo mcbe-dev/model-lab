@@ -40,7 +40,7 @@
         "controller.render.modelling.telegraph_mole"
       ],
       "spawn_egg": {
-        "base_color": "#5c3927",
+        "base_color": "#43332b",
         "overlay_color": "#ee9ca3"
       }
     }

@@ -6,17 +6,17 @@ A pug delivers the small parcels within snorting distance of the quay. It snorts
 
 [Standalone add-on](parcel_pug.mcaddon) · [Blockbench project](parcel_pug.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:parcel_pug ~ ~ ~`. This creature rig has 10 bones and 31 cubes. The entity has 14 health. It plays `snort` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:parcel_pug ~ ~ ~`. This creature rig has 30 bones and 56 cubes. The entity has 14 health. It plays `snort` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 12.8 s
 
 ![parcel_pug full animation reel](previews/parcel_pug-all.gif)
 
-idle → trot ×4 → snort → hit → death
+idle → trot ×5 → snort → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/parcel_pug-idle.gif) · 2.8 s · loop | [Trot](previews/parcel_pug-trot.gif) · 0.6 s · loop |
+| [Idle](previews/parcel_pug-idle.gif) · 3.6 s · loop | [Trot](previews/parcel_pug-trot.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![parcel_pug idle](previews/parcel_pug-idle.gif) | ![parcel_pug trot](previews/parcel_pug-trot.gif) |
 
-| [Snort](previews/parcel_pug-snort.gif) · 2.4 s · hold | [Hit](previews/parcel_pug-hit.gif) · 0.4 s · hold |
+| [Snort](previews/parcel_pug-snort.gif) · 3.6 s · hold | [Hit](previews/parcel_pug-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![parcel_pug snort](previews/parcel_pug-snort.gif) | ![parcel_pug hit](previews/parcel_pug-hit.gif) |
 

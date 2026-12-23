@@ -6,13 +6,13 @@ A raccoon counts every parcel twice and the stamps three times. It washes its pa
 
 [Standalone add-on](tally_raccoon.mcaddon) · [Blockbench project](tally_raccoon.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:tally_raccoon ~ ~ ~`. This creature rig has 10 bones and 35 cubes. The entity has 14 health. It plays `tally` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tally_raccoon ~ ~ ~`. This creature rig has 27 bones and 53 cubes. The entity has 14 health. It plays `tally` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 14 s
 
 ![tally_raccoon full animation reel](previews/tally_raccoon-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tally_raccoon-idle.gif) · 2.8 s · loop | [Walk](previews/tally_raccoon-walk.gif) · 0.8 s · loop |
+| [Idle](previews/tally_raccoon-idle.gif) · 4.5 s · loop | [Walk](previews/tally_raccoon-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![tally_raccoon idle](previews/tally_raccoon-idle.gif) | ![tally_raccoon walk](previews/tally_raccoon-walk.gif) |
 
-| [Tally](previews/tally_raccoon-tally.gif) · 3.2 s · hold | [Hit](previews/tally_raccoon-hit.gif) · 0.4 s · hold |
+| [Tally](previews/tally_raccoon-tally.gif) · 4 s · hold | [Hit](previews/tally_raccoon-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![tally_raccoon tally](previews/tally_raccoon-tally.gif) | ![tally_raccoon hit](previews/tally_raccoon-hit.gif) |
 

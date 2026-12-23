@@ -6,17 +6,17 @@ A goose runs the parcel counter and lets nobody past without a stamp. The other 
 
 [Standalone add-on](courier_goose.mcaddon) · [Blockbench project](courier_goose.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:courier_goose ~ ~ ~`. This creature rig has 8 bones and 24 cubes. The entity has 14 health. It plays `honk` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:courier_goose ~ ~ ~`. This creature rig has 22 bones and 69 cubes. The entity has 14 health. It plays `honk` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 14.5 s
 
 ![courier_goose full animation reel](previews/courier_goose-all.gif)
 
-idle → walk ×4 → honk → hit → death
+idle → walk ×3 → honk → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/courier_goose-idle.gif) · 2.8 s · loop | [Walk](previews/courier_goose-walk.gif) · 0.7 s · loop |
+| [Idle](previews/courier_goose-idle.gif) · 4.5 s · loop | [Walk](previews/courier_goose-walk.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![courier_goose idle](previews/courier_goose-idle.gif) | ![courier_goose walk](previews/courier_goose-walk.gif) |
 
-| [Honk](previews/courier_goose-honk.gif) · 2.6 s · hold | [Hit](previews/courier_goose-hit.gif) · 0.4 s · hold |
+| [Honk](previews/courier_goose-honk.gif) · 4 s · hold | [Hit](previews/courier_goose-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![courier_goose honk](previews/courier_goose-honk.gif) | ![courier_goose hit](previews/courier_goose-hit.gif) |
 
-[Death](previews/courier_goose-death.gif) · 1.8 s · hold
+[Death](previews/courier_goose-death.gif) · 2 s · hold
 
 ![courier_goose death](previews/courier_goose-death.gif)
 

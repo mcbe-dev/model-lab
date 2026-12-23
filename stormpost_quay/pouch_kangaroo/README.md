@@ -6,17 +6,17 @@ A kangaroo carries the express letters in its pouch and hops them across the qua
 
 [Standalone add-on](pouch_kangaroo.mcaddon) · [Blockbench project](pouch_kangaroo.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:pouch_kangaroo ~ ~ ~`. This creature rig has 10 bones and 33 cubes. The entity has 20 health. It plays `deliver` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pouch_kangaroo ~ ~ ~`. This creature rig has 27 bones and 67 cubes. The entity has 20 health. It plays `deliver` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 13.5 s
 
 ![pouch_kangaroo full animation reel](previews/pouch_kangaroo-all.gif)
 
-idle → hop ×4 → deliver → hit → death
+idle → hop ×3 → deliver → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/pouch_kangaroo-idle.gif) · 3.2 s · loop | [Hop](previews/pouch_kangaroo-hop.gif) · 0.7 s · loop |
+| [Idle](previews/pouch_kangaroo-idle.gif) · 4 s · loop | [Hop](previews/pouch_kangaroo-hop.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![pouch_kangaroo idle](previews/pouch_kangaroo-idle.gif) | ![pouch_kangaroo hop](previews/pouch_kangaroo-hop.gif) |
 
-| [Deliver](previews/pouch_kangaroo-deliver.gif) · 3.2 s · hold | [Hit](previews/pouch_kangaroo-hit.gif) · 0.4 s · hold |
+| [Deliver](previews/pouch_kangaroo-deliver.gif) · 4 s · hold | [Hit](previews/pouch_kangaroo-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![pouch_kangaroo deliver](previews/pouch_kangaroo-deliver.gif) | ![pouch_kangaroo hit](previews/pouch_kangaroo-hit.gif) |
 

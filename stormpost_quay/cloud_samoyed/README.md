@@ -6,17 +6,17 @@ A samoyed flies weather reconnaissance in a leather cap. Pilots trust its report
 
 [Standalone add-on](cloud_samoyed.mcaddon) · [Blockbench project](cloud_samoyed.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:cloud_samoyed ~ ~ ~`. This creature rig has 10 bones and 52 cubes. The entity has 22 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cloud_samoyed ~ ~ ~`. This creature rig has 31 bones and 67 cubes. The entity has 22 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 12.8 s
 
 ![cloud_samoyed full animation reel](previews/cloud_samoyed-all.gif)
 
-idle → run ×4 → shake → hit → death
+idle → run ×5 → shake → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/cloud_samoyed-idle.gif) · 2.8 s · loop | [Run](previews/cloud_samoyed-run.gif) · 0.6 s · loop |
+| [Idle](previews/cloud_samoyed-idle.gif) · 4 s · loop | [Run](previews/cloud_samoyed-run.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![cloud_samoyed idle](previews/cloud_samoyed-idle.gif) | ![cloud_samoyed run](previews/cloud_samoyed-run.gif) |
 
-| [Shake](previews/cloud_samoyed-shake.gif) · 2.4 s · hold | [Hit](previews/cloud_samoyed-hit.gif) · 0.4 s · hold |
+| [Shake](previews/cloud_samoyed-shake.gif) · 3.2 s · hold | [Hit](previews/cloud_samoyed-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![cloud_samoyed shake](previews/cloud_samoyed-shake.gif) | ![cloud_samoyed hit](previews/cloud_samoyed-hit.gif) |
 

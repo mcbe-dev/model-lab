@@ -6,13 +6,13 @@ A crab guards the spare anchor of the quay. It drops it on any airship that trie
 
 [Standalone add-on](anchor_crab.mcaddon) · [Blockbench project](anchor_crab.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:anchor_crab ~ ~ ~`. This creature rig has 10 bones and 42 cubes. The entity has 18 health. It plays `heave` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:anchor_crab ~ ~ ~`. This creature rig has 30 bones and 84 cubes. The entity has 18 health. It plays `heave` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 12.9 s
 
 ![anchor_crab full animation reel](previews/anchor_crab-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/anchor_crab-idle.gif) · 2.8 s · loop | [Scuttle](previews/anchor_crab-scuttle.gif) · 0.6 s · loop |
+| [Idle](previews/anchor_crab-idle.gif) · 3.6 s · loop | [Scuttle](previews/anchor_crab-scuttle.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![anchor_crab idle](previews/anchor_crab-idle.gif) | ![anchor_crab scuttle](previews/anchor_crab-scuttle.gif) |
 
-| [Heave](previews/anchor_crab-heave.gif) · 2.8 s · hold | [Hit](previews/anchor_crab-hit.gif) · 0.4 s · hold |
+| [Heave](previews/anchor_crab-heave.gif) · 3.8 s · hold | [Hit](previews/anchor_crab-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![anchor_crab heave](previews/anchor_crab-heave.gif) | ![anchor_crab hit](previews/anchor_crab-hit.gif) |
 

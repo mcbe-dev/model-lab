@@ -40,7 +40,7 @@
         "controller.render.modelling.pouch_kangaroo"
       ],
       "spawn_egg": {
-        "base_color": "#845733",
+        "base_color": "#c58f57",
         "overlay_color": "#1f475e"
       }
     }

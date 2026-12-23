@@ -6,7 +6,7 @@ A porcelain cat from the gate shrine that stepped down from its shelf. When it s
 
 [Standalone add-on](beckon_cat.mcaddon) · [Blockbench project](beckon_cat.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:beckon_cat ~ ~ ~`. This companion rig has 9 bones and 24 cubes. The entity has 12 health. It plays `beckon` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:beckon_cat ~ ~ ~`. This companion rig has 26 bones and 40 cubes. The entity has 12 health. It plays `beckon` every twelve seconds at rest.
 
 <!-- clips:start -->
 

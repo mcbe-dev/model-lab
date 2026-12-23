@@ -6,7 +6,7 @@ A ptarmigan in its white winter coat carries the stamps for the caravan mail. It
 
 Download the [standalone add-on](trail_ptarmigan.mcaddon), open the [Blockbench project](trail_ptarmigan.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:trail_ptarmigan ~ ~ ~`. This creature rig has 22 bones and 60 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:trail_ptarmigan ~ ~ ~`. This creature rig has 26 bones and 60 cubes. The entity has 10 health. It plays `flutter` every twelve seconds at rest.
 
 <!-- clips:start -->
 

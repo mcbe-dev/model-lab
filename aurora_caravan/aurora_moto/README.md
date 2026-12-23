@@ -6,7 +6,7 @@ A narrow snow motorbike for the courier run. Its stove tank carries an aurora po
 
 Download the [standalone add-on](aurora_moto.mcaddon), open the [Blockbench project](aurora_moto.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:aurora_moto ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 47 bones and 110 cubes. The kart has 26 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:aurora_moto ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 51 bones and 187 cubes. The kart has 26 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 

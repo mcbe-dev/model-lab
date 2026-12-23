@@ -21,7 +21,7 @@ const each=(p,fn)=>{for(const [name,spin] of Object.entries(p.spins??{}))for(con
 export function bakeSpins(p,clips){
  for(const [name,clip] of Object.entries(clips)){
   const key=name.split('.').at(-1),loop=clip.loop===true
-  if(key==='death')continue
+  if(key==='death'||p.kart?.layers.has(key))continue
   each(p,(bone,spin)=>{
    if(clip.bones[bone]?.rotation)throw Error(p.id+' '+key+' keys the spinning bone '+bone)
    const steps=Math.round(clip.animation_length*20)
@@ -51,7 +51,7 @@ export function wireSpins(p,{client,states,clips}){
   for(const [key,state] of Object.entries(states))if(key!=='death')(state.on_entry??=[]).push(aim(name)+' = '+goal(s,state.animations[0])+';')
  }
  for(const [name,clip] of Object.entries(clips)){
-  if(name.endsWith('.death')||p.kart?.layers?.has(name.split('.').at(-1)))continue
+  if(name.endsWith('.death')||p.kart?.layers.has(name.split('.').at(-1)))continue
   each(p,(bone,s,name)=>{(clip.bones[bone]??={}).rotation={'0.00':track(s.axis,(flip[s.axis]<0?'-':'')+spin(name))}})
  }
 }
@@ -61,10 +61,11 @@ export function poseSpins(p,pose,key,t,loop){
  return pose
 }
 // The full reel runs one clock per part across every clip, then lets the death clip take over.
+// A loop keeps one speed from its first frame, so its repeats show the same poses.
 export function reelSpins(p){
  const now={}
  let falling
- return (pose,key)=>{
+ return (pose,key,loop)=>{
   if(key==='death'){
    falling??={}
    each(p,(bone,{axis},name)=>{
@@ -77,9 +78,9 @@ export function reelSpins(p){
   }
   for(const [name,spin] of Object.entries(p.spins)){
    const n=now[name]??={angle:0,rate:goal(spin,'idle')}
-   n.rate+=(goal(spin,key)-n.rate)*(spin.radius?1:Math.min(1,quick/20))
+   n.rate+=(goal(spin,key)-n.rate)*(loop||spin.radius?1:quick/20)
    for(const bone of spin.bones??[name])pose[bone].rotation=track(spin.axis,flip[spin.axis]*n.angle)
-   n.angle=(n.angle+n.rate/20)%360
+   n.angle=+((n.angle+n.rate/20)%360).toFixed(3)
   }
   return pose
  }

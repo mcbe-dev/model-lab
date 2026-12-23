@@ -356,7 +356,10 @@ if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--stil
     const kind=kartKind(key),k=kind==='layer'||kind==='drift'?'walk':key,clip=kartClips.find(c=>c.key===k)
     wheels+=clip?.loop?wheelTurn(k,.05):wheelTurn(k,Math.min(t+.05,clip?.length??2.2))-wheelTurn(k,t)
    }
-   if(spinReel&&index!==undefined)spinReel(reelPose,p.kart&&['layer','drift'].includes(kartKind(key))?'walk':key)
+   if(spinReel&&index!==undefined){
+    const under=p.kart&&['layer','drift'].includes(kartKind(key))?'walk':key
+    spinReel(reelPose,under,p.clips[under].loop===true)
+   }
    const rotor=rotors[p.id]
    if(rotor&&index!==undefined){
     reelPose[rotor.bone].rotation=angle(rotor,phase)

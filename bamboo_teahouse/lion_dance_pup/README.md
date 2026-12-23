@@ -6,13 +6,13 @@ A puppy who found the lion dance head after the new year parade and never gave i
 
 [Standalone add-on](lion_dance_pup.mcaddon) · [Blockbench project](lion_dance_pup.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:lion_dance_pup ~ ~ ~`. This juvenile rig has 10 bones and 22 cubes. The entity has 12 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lion_dance_pup ~ ~ ~`. This juvenile rig has 33 bones and 89 cubes. The entity has 12 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 14 s
 
 ![lion_dance_pup full animation reel](previews/lion_dance_pup-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lion_dance_pup-idle.gif) · 3 s · loop | [Walk](previews/lion_dance_pup-walk.gif) · 0.6 s · loop |
+| [Idle](previews/lion_dance_pup-idle.gif) · 4 s · loop | [Walk](previews/lion_dance_pup-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![lion_dance_pup idle](previews/lion_dance_pup-idle.gif) | ![lion_dance_pup walk](previews/lion_dance_pup-walk.gif) |
 
-| [Shake](previews/lion_dance_pup-shake.gif) · 2.8 s · hold | [Hit](previews/lion_dance_pup-hit.gif) · 0.4 s · hold |
+| [Shake](previews/lion_dance_pup-shake.gif) · 3.6 s · hold | [Hit](previews/lion_dance_pup-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![lion_dance_pup shake](previews/lion_dance_pup-shake.gif) | ![lion_dance_pup hit](previews/lion_dance_pup-hit.gif) |
 
-[Death](previews/lion_dance_pup-death.gif) · 2.2 s · hold
+[Death](previews/lion_dance_pup-death.gif) · 2.6 s · hold
 
 ![lion_dance_pup death](previews/lion_dance_pup-death.gif)
 

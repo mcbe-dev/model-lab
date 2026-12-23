@@ -1,22 +1,22 @@
 # Mandarin Duck
 
-A mandarin drake who waddles between the tables with his sails raised. He is only polite to the teapot.
+A mandarin drake who waddles between the tables with his sails raised like two paper fans. He is only polite to the teapot.
 
 ![Mandarin Duck 3d](previews/mandarin_duck-3d.png)
 
 [Standalone add-on](mandarin_duck.mcaddon) · [Blockbench project](mandarin_duck.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:mandarin_duck ~ ~ ~`. This creature rig has 9 bones and 20 cubes. The entity has 10 health. It plays `flap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:mandarin_duck ~ ~ ~`. This creature rig has 31 bones and 71 cubes. The entity has 10 health. It plays `flap` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.2 s
+### All animations · 13.2 s
 
 ![mandarin_duck full animation reel](previews/mandarin_duck-all.gif)
 
-idle → walk ×3 → flap → hit → death
+idle → walk ×4 → flap → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/mandarin_duck-idle.gif) · 2.8 s · loop | [Walk](previews/mandarin_duck-walk.gif) · 0.9 s · loop |
+| [Idle](previews/mandarin_duck-idle.gif) · 4 s · loop | [Walk](previews/mandarin_duck-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![mandarin_duck idle](previews/mandarin_duck-idle.gif) | ![mandarin_duck walk](previews/mandarin_duck-walk.gif) |
 
-| [Flap](previews/mandarin_duck-flap.gif) · 2.4 s · hold | [Hit](previews/mandarin_duck-hit.gif) · 0.4 s · hold |
+| [Flap](previews/mandarin_duck-flap.gif) · 3 s · hold | [Hit](previews/mandarin_duck-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![mandarin_duck flap](previews/mandarin_duck-flap.gif) | ![mandarin_duck hit](previews/mandarin_duck-hit.gif) |
 
-[Death](previews/mandarin_duck-death.gif) · 2 s · hold
+[Death](previews/mandarin_duck-death.gif) · 2.4 s · hold
 
 ![mandarin_duck death](previews/mandarin_duck-death.gif)
 

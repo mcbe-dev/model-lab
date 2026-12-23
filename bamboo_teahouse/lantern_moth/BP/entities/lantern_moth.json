@@ -26,7 +26,7 @@
       },
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 2.7,
+          "time": 3.3,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",
@@ -56,8 +56,8 @@
         "max": 8
       },
       "minecraft:collision_box": {
-        "width": 0.8,
-        "height": 0.9
+        "width": 1,
+        "height": 1.7
       },
       "minecraft:movement": {
         "value": 0.17

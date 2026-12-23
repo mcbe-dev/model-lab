@@ -6,13 +6,13 @@ A rhinoceros beetle that grew a hex bolt for a horn. It shoves stray ingots back
 
 [Standalone add-on](bolt_beetle.mcaddon) · [Blockbench project](bolt_beetle.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:bolt_beetle ~ ~ ~`. This creature rig has 11 bones and 33 cubes. The entity has 26 health. It plays `vent` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bolt_beetle ~ ~ ~`. This creature rig has 42 bones and 72 cubes. The entity has 26 health. It plays `vent` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 14.1 s
 
 ![bolt_beetle full animation reel](previews/bolt_beetle-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bolt_beetle-idle.gif) · 3 s · loop | [Scuttle](previews/bolt_beetle-scuttle.gif) · 0.7 s · loop |
+| [Idle](previews/bolt_beetle-idle.gif) · 4.4 s · loop | [Scuttle](previews/bolt_beetle-scuttle.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![bolt_beetle idle](previews/bolt_beetle-idle.gif) | ![bolt_beetle scuttle](previews/bolt_beetle-scuttle.gif) |
 
-| [Vent](previews/bolt_beetle-vent.gif) · 2.6 s · hold | [Hit](previews/bolt_beetle-hit.gif) · 0.4 s · hold |
+| [Vent](previews/bolt_beetle-vent.gif) · 3.2 s · hold | [Hit](previews/bolt_beetle-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bolt_beetle vent](previews/bolt_beetle-vent.gif) | ![bolt_beetle hit](previews/bolt_beetle-hit.gif) |
 
-[Death](previews/bolt_beetle-death.gif) · 2 s · hold
+[Death](previews/bolt_beetle-death.gif) · 2.4 s · hold
 
 ![bolt_beetle death](previews/bolt_beetle-death.gif)
 

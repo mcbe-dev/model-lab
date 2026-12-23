@@ -6,17 +6,17 @@ Its eyes are a pair of pressure gauges and it reads the boilers all night from t
 
 [Standalone add-on](gauge_owl.mcaddon) · [Blockbench project](gauge_owl.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:gauge_owl ~ ~ ~`. This creature rig has 8 bones and 20 cubes. The entity has 16 health. It plays `swivel` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:gauge_owl ~ ~ ~`. This creature rig has 26 bones and 67 cubes. The entity has 16 health. It plays `swivel` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.9 s
+### All animations · 14.7 s
 
 ![gauge_owl full animation reel](previews/gauge_owl-all.gif)
 
-idle → walk ×3 → swivel → hit → death
+idle → walk ×4 → swivel → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/gauge_owl-idle.gif) · 3.6 s · loop | [Walk](previews/gauge_owl-walk.gif) · 1 s · loop |
+| [Idle](previews/gauge_owl-idle.gif) · 4.6 s · loop | [Walk](previews/gauge_owl-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![gauge_owl idle](previews/gauge_owl-idle.gif) | ![gauge_owl walk](previews/gauge_owl-walk.gif) |
 
-| [Swivel](previews/gauge_owl-swivel.gif) · 3 s · hold | [Hit](previews/gauge_owl-hit.gif) · 0.4 s · hold |
+| [Swivel](previews/gauge_owl-swivel.gif) · 3.4 s · hold | [Hit](previews/gauge_owl-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![gauge_owl swivel](previews/gauge_owl-swivel.gif) | ![gauge_owl hit](previews/gauge_owl-hit.gif) |
 
-[Death](previews/gauge_owl-death.gif) · 2 s · hold
+[Death](previews/gauge_owl-death.gif) · 2.6 s · hold
 
 ![gauge_owl death](previews/gauge_owl-death.gif)
 

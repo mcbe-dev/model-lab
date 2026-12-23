@@ -6,13 +6,13 @@ A ram with a fleece of coke and horns of coiled steam pipe. It guards the fuel h
 
 [Standalone add-on](coke_ram.mcaddon) · [Blockbench project](coke_ram.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:coke_ram ~ ~ ~`. This creature rig has 9 bones and 25 cubes. The entity has 32 health. It plays `butt` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:coke_ram ~ ~ ~`. This creature rig has 29 bones and 68 cubes. The entity has 32 health. It plays `butt` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12 s
+### All animations · 13.25 s
 
 ![coke_ram full animation reel](previews/coke_ram-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/coke_ram-idle.gif) · 3.6 s · loop | [Walk](previews/coke_ram-walk.gif) · 0.9 s · loop |
+| [Idle](previews/coke_ram-idle.gif) · 4 s · loop | [Walk](previews/coke_ram-walk.gif) · 0.85 s · loop |
 |:---:|:---:|
 | ![coke_ram idle](previews/coke_ram-idle.gif) | ![coke_ram walk](previews/coke_ram-walk.gif) |
 
-| [Butt](previews/coke_ram-butt.gif) · 2.4 s · hold | [Hit](previews/coke_ram-hit.gif) · 0.4 s · hold |
+| [Butt](previews/coke_ram-butt.gif) · 2.8 s · hold | [Hit](previews/coke_ram-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![coke_ram butt](previews/coke_ram-butt.gif) | ![coke_ram hit](previews/coke_ram-hit.gif) |
 
-[Death](previews/coke_ram-death.gif) · 2 s · hold
+[Death](previews/coke_ram-death.gif) · 2.6 s · hold
 
 ![coke_ram death](previews/coke_ram-death.gif)
 

@@ -1,18 +1,18 @@
 # Hoist Giraffe
 
-The foundry crane grew legs and wandered off the gantry. It still carries the hook in its mouth and lowers it for anyone who needs a crucible lifted.
+The foundry crane grew legs and wandered off the gantry. A winch turns between its shoulders, and it lowers the hook from its chin for anyone who needs a crucible lifted.
 
 ![Hoist Giraffe 3d](previews/hoist_giraffe-3d.png)
 
 [Standalone add-on](hoist_giraffe.mcaddon) · [Blockbench project](hoist_giraffe.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:hoist_giraffe ~ ~ ~`. This creature rig has 9 bones and 38 cubes. The entity has 44 health. It plays `lower` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:hoist_giraffe ~ ~ ~`. This creature rig has 34 bones and 75 cubes. The entity has 44 health. It plays `lower` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.7 s
+### All animations · 14.1 s
 
 ![hoist_giraffe full animation reel](previews/hoist_giraffe-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/hoist_giraffe-idle.gif) · 4 s · loop | [Walk](previews/hoist_giraffe-walk.gif) · 1.4 s · loop |
+| [Idle](previews/hoist_giraffe-idle.gif) · 4.4 s · loop | [Walk](previews/hoist_giraffe-walk.gif) · 1.3 s · loop |
 |:---:|:---:|
 | ![hoist_giraffe idle](previews/hoist_giraffe-idle.gif) | ![hoist_giraffe walk](previews/hoist_giraffe-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![hoist_giraffe lower](previews/hoist_giraffe-lower.gif) | ![hoist_giraffe hit](previews/hoist_giraffe-hit.gif) |
 
-[Death](previews/hoist_giraffe-death.gif) · 2.4 s · hold
+[Death](previews/hoist_giraffe-death.gif) · 2.6 s · hold
 
 ![hoist_giraffe death](previews/hoist_giraffe-death.gif)
 

@@ -6,13 +6,13 @@ A bear that carries a kiln on its back and keeps it lit with the fat of the wint
 
 [Standalone add-on](kiln_bear.mcaddon) · [Blockbench project](kiln_bear.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:kiln_bear ~ ~ ~`. This creature rig has 10 bones and 45 cubes. The entity has 60 health. It plays `rear` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kiln_bear ~ ~ ~`. This creature rig has 30 bones and 69 cubes. The entity has 60 health. It plays `rear` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.7 s
+### All animations · 13.8 s
 
 ![kiln_bear full animation reel](previews/kiln_bear-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kiln_bear-idle.gif) · 4 s · loop | [Walk](previews/kiln_bear-walk.gif) · 1.4 s · loop |
+| [Idle](previews/kiln_bear-idle.gif) · 4.4 s · loop | [Walk](previews/kiln_bear-walk.gif) · 1.15 s · loop |
 |:---:|:---:|
 | ![kiln_bear idle](previews/kiln_bear-idle.gif) | ![kiln_bear walk](previews/kiln_bear-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![kiln_bear rear](previews/kiln_bear-rear.gif) | ![kiln_bear hit](previews/kiln_bear-hit.gif) |
 
-[Death](previews/kiln_bear-death.gif) · 2.4 s · hold
+[Death](previews/kiln_bear-death.gif) · 2.6 s · hold
 
 ![kiln_bear death](previews/kiln_bear-death.gif)
 

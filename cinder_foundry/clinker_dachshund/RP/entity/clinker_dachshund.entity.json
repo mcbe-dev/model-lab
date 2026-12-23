@@ -44,6 +44,10 @@
       "spawn_egg": {
         "base_color": "#2b252f",
         "overlay_color": "#c05648"
+      },
+      "particle_effects": {
+        "stock_spark": "minecraft:basic_crit_particle",
+        "stock_smoke": "minecraft:balloon_gas_particle"
       }
     }
   }

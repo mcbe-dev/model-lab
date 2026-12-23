@@ -6,17 +6,17 @@ A long low dog that noses through the ash pit for clinker. Its enamel ears drag 
 
 [Standalone add-on](clinker_dachshund.mcaddon) · [Blockbench project](clinker_dachshund.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:clinker_dachshund ~ ~ ~`. This creature rig has 10 bones and 24 cubes. The entity has 20 health. It plays `dig` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:clinker_dachshund ~ ~ ~`. This creature rig has 35 bones and 71 cubes. The entity has 20 health. It plays `dig` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 13.9 s
 
 ![clinker_dachshund full animation reel](previews/clinker_dachshund-all.gif)
 
-idle → walk ×4 → dig → hit → death
+idle → walk ×5 → dig → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/clinker_dachshund-idle.gif) · 3.4 s · loop | [Walk](previews/clinker_dachshund-walk.gif) · 0.6 s · loop |
+| [Idle](previews/clinker_dachshund-idle.gif) · 4.4 s · loop | [Walk](previews/clinker_dachshund-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![clinker_dachshund idle](previews/clinker_dachshund-idle.gif) | ![clinker_dachshund walk](previews/clinker_dachshund-walk.gif) |
 
-| [Dig](previews/clinker_dachshund-dig.gif) · 2.6 s · hold | [Hit](previews/clinker_dachshund-hit.gif) · 0.4 s · hold |
+| [Dig](previews/clinker_dachshund-dig.gif) · 3.2 s · hold | [Hit](previews/clinker_dachshund-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![clinker_dachshund dig](previews/clinker_dachshund-dig.gif) | ![clinker_dachshund hit](previews/clinker_dachshund-hit.gif) |
 
-[Death](previews/clinker_dachshund-death.gif) · 1.8 s · hold
+[Death](previews/clinker_dachshund-death.gif) · 2.5 s · hold
 
 ![clinker_dachshund death](previews/clinker_dachshund-death.gif)
 

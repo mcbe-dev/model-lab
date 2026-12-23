@@ -6,17 +6,17 @@ A squat guard dog with a pair of forge bellows strapped to its ribs. When it huf
 
 [Standalone add-on](bellows_bulldog.mcaddon) · [Blockbench project](bellows_bulldog.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:bellows_bulldog ~ ~ ~`. This creature rig has 14 bones and 38 cubes. The entity has 36 health. It plays `huff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:bellows_bulldog ~ ~ ~`. This creature rig has 40 bones and 74 cubes. The entity has 36 health. It plays `huff` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 13.4 s
 
 ![bellows_bulldog full animation reel](previews/bellows_bulldog-all.gif)
 
-idle → walk ×4 → huff → hit → death
+idle → walk ×3 → huff → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bellows_bulldog-idle.gif) · 3.2 s · loop | [Walk](previews/bellows_bulldog-walk.gif) · 0.7 s · loop |
+| [Idle](previews/bellows_bulldog-idle.gif) · 4 s · loop | [Walk](previews/bellows_bulldog-walk.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![bellows_bulldog idle](previews/bellows_bulldog-idle.gif) | ![bellows_bulldog walk](previews/bellows_bulldog-walk.gif) |
 
-| [Huff](previews/bellows_bulldog-huff.gif) · 2.4 s · hold | [Hit](previews/bellows_bulldog-hit.gif) · 0.4 s · hold |
+| [Huff](previews/bellows_bulldog-huff.gif) · 2.8 s · hold | [Hit](previews/bellows_bulldog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bellows_bulldog huff](previews/bellows_bulldog-huff.gif) | ![bellows_bulldog hit](previews/bellows_bulldog-hit.gif) |
 
-[Death](previews/bellows_bulldog-death.gif) · 2 s · hold
+[Death](previews/bellows_bulldog-death.gif) · 2.6 s · hold
 
 ![bellows_bulldog death](previews/bellows_bulldog-death.gif)
 

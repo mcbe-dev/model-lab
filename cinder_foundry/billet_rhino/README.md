@@ -6,13 +6,13 @@ A rhinoceros that wears a hot steel billet for a horn. It paws the floor plates 
 
 [Standalone add-on](billet_rhino.mcaddon) · [Blockbench project](billet_rhino.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:billet_rhino ~ ~ ~`. This creature rig has 11 bones and 35 cubes. The entity has 80 health. It plays `paw` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:billet_rhino ~ ~ ~`. This creature rig has 37 bones and 77 cubes. The entity has 80 health. It plays `paw` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.1 s
+### All animations · 13.8 s
 
 ![billet_rhino full animation reel](previews/billet_rhino-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/billet_rhino-idle.gif) · 4 s · loop | [Walk](previews/billet_rhino-walk.gif) · 1.2 s · loop |
+| [Idle](previews/billet_rhino-idle.gif) · 4.5 s · loop | [Walk](previews/billet_rhino-walk.gif) · 1.1 s · loop |
 |:---:|:---:|
 | ![billet_rhino idle](previews/billet_rhino-idle.gif) | ![billet_rhino walk](previews/billet_rhino-walk.gif) |
 
-| [Paw](previews/billet_rhino-paw.gif) · 3 s · hold | [Hit](previews/billet_rhino-hit.gif) · 0.4 s · hold |
+| [Paw](previews/billet_rhino-paw.gif) · 3.2 s · hold | [Hit](previews/billet_rhino-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![billet_rhino paw](previews/billet_rhino-paw.gif) | ![billet_rhino hit](previews/billet_rhino-hit.gif) |
 
-[Death](previews/billet_rhino-death.gif) · 2.4 s · hold
+[Death](previews/billet_rhino-death.gif) · 2.6 s · hold
 
 ![billet_rhino death](previews/billet_rhino-death.gif)
 

@@ -17,7 +17,7 @@
     "component_groups": {
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 2.9,
+          "time": 4.5,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",
@@ -48,7 +48,7 @@
       },
       "minecraft:collision_box": {
         "width": 1.2,
-        "height": 2.4
+        "height": 3.3
       },
       "minecraft:damage_sensor": {
         "triggers": [

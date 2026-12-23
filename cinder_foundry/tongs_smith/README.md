@@ -6,7 +6,7 @@ A thin automaton in a leather apron. It has held the same ingot since the first 
 
 [Standalone add-on](tongs_smith.mcaddon) · [Blockbench project](tongs_smith.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:tongs_smith ~ ~ ~`. This creature rig has 12 bones and 62 cubes. The entity has 40 health. It plays `inspect` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tongs_smith ~ ~ ~`. This creature rig has 23 bones and 130 cubes. The entity has 40 health. It plays `inspect` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,7 +20,7 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 15.45 s
+### All animations · 20.35 s
 
 ![tongs_smith full animation reel](previews/tongs_smith-all.gif)
 
@@ -32,15 +32,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tongs_smith-idle.gif) · 4 s · loop | [Walk](previews/tongs_smith-walk.gif) · 1.2 s · loop |
+| [Idle](previews/tongs_smith-idle.gif) · 6 s · loop | [Walk](previews/tongs_smith-walk.gif) · 1.25 s · loop |
 |:---:|:---:|
 | ![tongs_smith idle](previews/tongs_smith-idle.gif) | ![tongs_smith walk](previews/tongs_smith-walk.gif) |
 
-| [Quench](previews/tongs_smith-quench.gif) · 2 s · hold | [Inspect](previews/tongs_smith-inspect.gif) · 3.2 s · hold |
+| [Quench](previews/tongs_smith-quench.gif) · 3.4 s · hold | [Inspect](previews/tongs_smith-inspect.gif) · 4 s · hold |
 |:---:|:---:|
 | ![tongs_smith quench](previews/tongs_smith-quench.gif) | ![tongs_smith inspect](previews/tongs_smith-inspect.gif) |
 
-| [Hit](previews/tongs_smith-hit.gif) · 0.4 s · hold | [Death](previews/tongs_smith-death.gif) · 2.4 s · hold |
+| [Hit](previews/tongs_smith-hit.gif) · 0.4 s · hold | [Death](previews/tongs_smith-death.gif) · 3 s · hold |
 |:---:|:---:|
 | ![tongs_smith hit](previews/tongs_smith-hit.gif) | ![tongs_smith death](previews/tongs_smith-death.gif) |
 

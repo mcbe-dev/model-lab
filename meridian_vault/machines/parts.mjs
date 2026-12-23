@@ -11,5 +11,3 @@ export function motes(q,u,names,{cycles=1,fall=9,drift=[0,0]}){
   q.size(name,k,k,k)
  })
 }
-// Starmotes return inside the case so the falling body, not a mote, meets the floor.
-export const tuck=(p,names,y)=>names.forEach(n=>p.move(n,0,y,0))

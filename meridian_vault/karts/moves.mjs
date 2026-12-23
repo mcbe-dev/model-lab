@@ -1,7 +1,7 @@
 // The shared moves of the vault racers. Everything is mechanical: springs, steering, gates and a booster.
 // A racer tunes them with feel:{roll,pitch,dip,kick} and may replace a clip through its own moves.
 // Rules: idle, walk and reverse never move the body. Wheels stay on the floor unless the racer is in the air.
-import {TAU,clamp,smooth,hump,hold,sides,recoil,drop,bounce,shudder} from '../kit.mjs'
+import {TAU,clamp,smooth,hump,hold,sides,recoil,drop,bounce} from '../kit.mjs'
 import {side} from './bodywork.mjs'
 const {sin,cos,PI,max,min,abs,atan2,asin}=Math
 
@@ -245,18 +245,6 @@ export const deaths={
    // The other three wheels splay under the weight.
    const splay=smooth((u-.38)/.12)
    for(const n of ['hub_fr','wheel_rl','wheel_rr']){const s=n.endsWith('l')?1:-1;p.turn(n,0,0,-s*7*splay)}
-   windDown(p,K,u)
-   p.land()
-  }],
- bike:[2.2,'The engine coughs twice and dies. The bike rocks, loses its balance, falls onto its side and slides to a stop.',
-  (p,u,K)=>{
-   const cough=max(shove(u,.02,.03,.11),shove(u,.17,.03,.11)),rock=ring(u,.14,.46,1.5),fall=drop((u-.38)/.2),knock=bounce(u,.62,.05)+.4*bounce(u,.72,.04)
-   p.move('body',0,-K.feel.dip*cough,0)
-   p.turn('body',K.feel.pitch*cough)
-   p.turn('heart',0,6*smooth((u-.5)/.3),-9*rock-(K.fall??80)*fall+5*knock)
-   p.turn('fork',0,24*smooth((u-.36)/.24))
-   gates(p,K,.8*max(shove(u,.02,.04,.13),shove(u,.17,.04,.14)))
-   p.move('booster',0,0,K.out*.45*cough)
    windDown(p,K,u)
    p.land()
   }]

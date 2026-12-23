@@ -7,7 +7,7 @@ import {blocks} from './blocks.mjs'
 import {items} from './items.mjs'
 import {lengths,summaries} from './death.mjs'
 import {collectionTable,gallery} from '../_motion/catalog.mjs'
-import {clips as kartClips,actions as kartActions,actionIndex,nitroDeployed} from './karts.mjs'
+import {actions as kartActions,actionIndex,nitroDeployed} from './karts.mjs'
 process.chdir(import.meta.dirname)
 function use(p){
  return {material:'Crafting material, stacks to '+p.stack,drink:'Drink, restores 4 hunger and can always be consumed',trinket:'Held trinket that hangs from the hand and does not stack'}[p.kind]

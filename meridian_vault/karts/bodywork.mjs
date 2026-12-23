@@ -1,51 +1,21 @@
-// Bodywork for the vault racers: round tires, the steering wheel, the engine bay with its rear gates and roof hatch, and the seat.
+// Bodywork shared by the vault racers: round tires with their hidden effects, the steering wheel and the engine bay with its roof hatch.
 import {sides} from '../kit.mjs'
-import {side} from './parts.mjs'
-export {side,effects} from './parts.mjs'
 const {sin,cos,PI}=Math
+export const side=s=>s>0?'l':'r'
 
 // A round tire: two crossed bars at full width and two diagonal ones a step narrower, so the tread steps
 // like lugs and no side faces meet. The first bar is the core that hides the tire effects.
-// The rim is drawn on the outer face, or on both faces when the wheel has no side. X is the face plane.
-export function wheel(j,b,K,{name,x,z,r,w,s=0,parent='heart',rim=rims.disc}){
+// Each racer draws its own rim(b,X,y,z,s,r) on the outer face. X is the face plane.
+function wheel(j,b,K,{name,x,z,r,w,s,parent,rim}){
  const bar=r>3?3:2
  j(name,x,r,z,parent)
  b('ink',x,r,z,w,2*r,bar)
  b('ink',x,r,z,w,bar,2*r)
  for(const a of [-45,45])b('ink',x,r,z,w-1,2*r,bar,0,a)
- for(const f of s?[s]:sides)rim(b,x+f*w/2,r,z,f,r)
+ rim(b,x+s*w/2,r,z,s,r)
  // A plain bearing closes the inner face where the axle ends.
- if(s)b('bronze',x-s*w/2,r,z,1,bar+1,bar+1)
+ b('bronze',x-s*w/2,r,z,1,bar+1,bar+1)
  K.wheels.push({bone:name,r})
-}
-// Rims sit half inside the tire. Each one has a mark away from the hub, so a turning wheel reads as turning.
-export const rims={
- // A brass plate with a lit hub.
- disc(b,X,y,z,s,r){
-  b('bronze',X,y,z,1,2*r-3,2*r-3)
-  b('gold',X+s*.5,y,z,1,r-1,1)
-  b('jade',X+s*.8,y,z,1,1,1)
- },
- // Five spokes on a pale ring.
- spokes(b,X,y,z,s,r){
-  b('ivory',X,y,z,1,2*r-3,2*r-3)
-  b('gold',X+s*.4,y,z,1,2*r-3,1)
-  b('gold',X+s*.7,y,z,1,1,2*r-3)
-  b('bronze',X+s,y,z,1,2,2)
- },
- // A toothed gear with a pin off its center.
- gear(b,X,y,z,s,r){
-  b('gold',X,y,z,1,2*r-3,r>3?3:2)
-  b('gold',X-s*.3,y,z,1,r>3?3:2,2*r-3)
-  b('bronze',X+s*.5,y,z,1,2,2)
-  b('ink',X+s*.5,y+r/2-.2,z,1,1,1)
- },
- // A planet pin that circles a glowing hub.
- orbit(b,X,y,z,s,r){
-  b('bronze',X,y,z,1,2*r-3,2*r-3)
-  b('jade',X+s*.6,y,z,1,2,2)
-  b('gold',X+s*.6,y+r/2,z,1,1,1)
- }
 }
 // Front wheels steer on hub bones. Rear wheels hang on the heart like the axles, below the sprung body.
 export function axle(j,b,K,{front=false,x,z,r,w,rim}){
@@ -75,20 +45,14 @@ export function helm(j,b,K,{y,z,tilt=24,rim='gold',spoke='bronze',hub='jade',col
  at(hub,0,0,.6,2,2,1)
  if(column)at('ink',0,-.3,-column/2-.4,1,1,column)
 }
-// The rear gates: a brass frame on the engine wall with two doors that swing out before the booster slides through.
-// Back is the wall plane. The opening is a square of the given size.
-export function gates(j,b,K,{y,back,open=6,frame='bronze',door='enamel',swing=112}){
- K.gate={axis:'yaw',swing}
- const half=open/2
- j('stern',0,y,back,'body')
- b(frame,0,y+half+.2,back+.3,open+2,1,1)
- b(frame,0,y-half-.2,back+.3,open+2,1,1)
- for(const s of sides)b(frame,s*(half+.5),y,back+.05,1,open,1)
+// Smoke, teal sparks and starlight flares wait inside the rear tires until a drift or slide.
+// Stage one sparks are teal, stage two flares are copper. Both fit inside the tire core at rest.
+export function effects(j,b,x,y,z,wide=3){
  for(const s of sides){
-  j('gate_'+side(s),s*half,y,back+.9,'body')
-  b(door,s*half/2,y,back+.6,half,open,1)
-  b('ivory',s*(half-1),y+half-1.2,back+.9,1,1,1)
-  b('gold',s*.8,y,back+1,1,2,1)
+  const n=side(s),X=s*x
+  for(const i of ['','2']){j('smoke_'+n+i,X,y,z,'heart');b('ivory',X,y,z,2,2,2)}
+  j('spark_'+n,X,y,z,'heart');b('teal',X,y,z,wide,1,2)
+  j('flare_'+n,X,y,z,'heart');b('copper',X,y,z,wide,1,wide);b('star',X,y+.2,z,1,1,1)
  }
 }
 // The engine bay. The booster, both canisters and the item orb rest inside the solid engine block:
@@ -128,12 +92,4 @@ export function roof(j,b,{y,width,front,back,tankX,plate='bronze',lid='gold'}){
  j('hatch',0,y+.5,back,'body')
  b(lid,0,y,(front+2+back)/2,hatch,1,depth-2)
  b('ivory',0,y+.6,back-1.5,1,1,1)
-}
-// A bucket seat with side bolsters and a rolled top edge. The cushion top is the driver's seat height.
-export function bucket(b,{y=5.5,z,width=6,back=6,cloth='robe',shell='ivory',trim='gold'}){
- b(cloth,0,y,z,width,1,6)
- b(shell,0,y+back/2,z+3.5,width,back,1)
- b(cloth,0,y+back/2,z+3,width-2,back-2,1)
- b(trim,0,y+back+.3,z+3.5,width-2,1,1)
- for(const s of sides)b(shell,s*(width/2+.2),y+.8,z+.5,1,2,5)
 }

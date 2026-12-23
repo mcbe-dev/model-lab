@@ -54,8 +54,8 @@ const lore={
  lens_copter:'The Sentinels hung lamp boxes along the ledges to light the night walk. One of them grew a rotor and started following the moths instead.',
  halo_beacon:'Beacons float over the shrine paths after dark. The halo only slows when a Shardback reaches the Eye Reliquary, then speeds up again for the walk home.',
  geode_auger:'Augers bore new seams wherever the island cracks. Every geode they bring up rides on the front deck until a Shard Crow claims it.',
- duskmoss_mower:'The mowers keep the duskmoss short on the terraces so the buns can find dropped shards. Kits ride in the catcher bag when nobody is looking.',
- lamp_unicycle:'A unicycle carries a lit lamp along the narrowest garden wall. It keeps its balance pole level even when the lynx walks the same wall.',
+ duskmoss_mower:'The mowers keep the duskmoss short on the terraces so the buns can find dropped shards. Kits ride in the catcher when nobody is looking.',
+ lamp_unicycle:'A unicycle carries two lit lanterns along the narrowest garden wall. They hardly sway, even when the lynx walks the same wall.',
  gyre_top:'The tops were wound up to keep the shrine floor polished. They have been spinning since the star fell, and none of them has tipped over yet.',
  basalt_planter:'Duskcap Buns tend these troughs on the terraces. A shard planted in duskmoss sends up new shoots before the next moonrise.'
 }

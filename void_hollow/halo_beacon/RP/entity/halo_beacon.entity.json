@@ -48,13 +48,20 @@
           "v.void_fade = 0.0;",
           "v.void_wake = 0.0;",
           "v.spin_halo = 0.0;",
-          "v.rate_halo = 112.5;"
+          "v.pace_halo = 0.0;",
+          "v.rate_halo = 112.5;",
+          "v.spin_lens = 0.0;",
+          "v.pace_lens = 0.0;",
+          "v.rate_lens = -112.5;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
           "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
-          "v.spin_halo = math.mod(v.spin_halo + q.delta_time * v.rate_halo, 360.0);"
+          "v.pace_halo = v.pace_halo + (v.rate_halo - v.pace_halo) * math.min(1.0, q.delta_time * 5.0);",
+          "v.spin_halo = math.mod(v.spin_halo + q.delta_time * v.pace_halo, 360.0);",
+          "v.pace_lens = v.pace_lens + (v.rate_lens - v.pace_lens) * math.min(1.0, q.delta_time * 5.0);",
+          "v.spin_lens = math.mod(v.spin_lens + q.delta_time * v.pace_lens, 360.0);"
         ],
         "animate": [
           "state",

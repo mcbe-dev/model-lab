@@ -69,8 +69,8 @@
           "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
           "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
           "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
-          "v.spin_wheel_f = math.mod(v.spin_wheel_f + v.dt * v.speed * 183.346, 360.0);",
-          "v.spin_wheel_r = math.mod(v.spin_wheel_r + v.dt * v.speed * 183.346, 360.0);"
+          "v.spin_wheel_f = math.mod(v.spin_wheel_f + v.dt * v.speed * 152.789, 360.0);",
+          "v.spin_wheel_r = math.mod(v.spin_wheel_r + v.dt * v.speed * 152.789, 360.0);"
         ],
         "animate": [
           "motion",

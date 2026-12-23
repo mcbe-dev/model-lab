@@ -49,14 +49,16 @@
           "v.void_light = 0.0;",
           "v.void_fade = 0.0;",
           "v.void_wake = 0.0;",
-          "v.spin_gyre = 0.0;",
-          "v.rate_gyre = 562.5;"
+          "v.spin_disc = 0.0;",
+          "v.pace_disc = 0.0;",
+          "v.rate_disc = 337.5;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
           "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
-          "v.spin_gyre = math.mod(v.spin_gyre + q.delta_time * v.rate_gyre, 360.0);"
+          "v.pace_disc = v.pace_disc + (v.rate_disc - v.pace_disc) * math.min(1.0, q.delta_time * 5.0);",
+          "v.spin_disc = math.mod(v.spin_disc + q.delta_time * v.pace_disc, 360.0);"
         ],
         "animate": [
           "state",

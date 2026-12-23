@@ -1,6 +1,6 @@
 # Halo Beacon
 
-A floating basalt lantern under a stepped enamel roof. Its banded halo circles the roof and never stops turning.
+A floating basalt lantern under a stepped enamel roof. A banded halo rides on a gimbal around the crystal spire and never stops turning.
 
 Beacons float over the shrine paths after dark. The halo only slows when a Shardback reaches the Eye Reliquary, then speeds up again for the walk home.
 
@@ -8,7 +8,7 @@ Beacons float over the shrine paths after dark. The halo only slows when a Shard
 
 [Blockbench project](halo_beacon.bbmodel) · [Individual add-on](halo_beacon.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-72 cubes · 43 bones · 208×308 atlas · [32×32 gallery icon](halo_beacon.png)
+119 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](halo_beacon.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -54,7 +54,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The beacon rises, the halo whirls faster and the lantern swings forward to strike.
+The beacon winds up, dives and saws into the target twice with the edge of its halo.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-It drifts with a slow sway. In flight it leans forward and the halo speeds up.
+The halo tips round in a slow circle, rests level, and the spire clicks up once. In flight the lantern leans forward and the halo drags behind.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

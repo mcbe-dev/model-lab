@@ -71,10 +71,10 @@
           "v.rev_target = 360.0 + math.abs(v.speed) * 120.0 + (q.property('modelling:action') == 'start' ? 1500.0 : 0.0) + (q.property('modelling:action') == 'boost' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'nitro' ? 2400.0 : 0.0) + (q.property('modelling:action') == 'showoff' ? 2000.0 : 0.0);",
           "v.rev = v.rev + (v.rev_target - v.rev) * math.min(1.0, v.dt * 3.0);",
           "v.spin_rotor = math.mod(v.spin_rotor + v.dt * v.rev, 360.0);",
-          "v.spin_wheel_fr = math.mod(v.spin_wheel_fr + v.dt * v.speed * 305.577, 360.0);",
-          "v.spin_wheel_rr = math.mod(v.spin_wheel_rr + v.dt * v.speed * 203.718, 360.0);",
-          "v.spin_wheel_fl = math.mod(v.spin_wheel_fl + v.dt * v.speed * 305.577, 360.0);",
-          "v.spin_wheel_rl = math.mod(v.spin_wheel_rl + v.dt * v.speed * 203.718, 360.0);"
+          "v.spin_wheel_fr = math.mod(v.spin_wheel_fr + v.dt * v.speed * 229.183, 360.0);",
+          "v.spin_wheel_rr = math.mod(v.spin_wheel_rr + v.dt * v.speed * 152.789, 360.0);",
+          "v.spin_wheel_fl = math.mod(v.spin_wheel_fl + v.dt * v.speed * 229.183, 360.0);",
+          "v.spin_wheel_rl = math.mod(v.spin_wheel_rl + v.dt * v.speed * 152.789, 360.0);"
         ],
         "animate": [
           "motion",

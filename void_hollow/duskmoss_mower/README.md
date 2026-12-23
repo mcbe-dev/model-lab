@@ -1,14 +1,14 @@
 # Duskmoss Mower
 
-A low basalt reel mower that trims the duskmoss terraces. Its bladed reel spins under the eye and the clippings fill an enamel catcher bag.
+A low basalt reel mower that trims the duskmoss terraces. Its helical reel turns in front of the eye and the clippings fill a slatted catcher with a hinged lid.
 
-The mowers keep the duskmoss short on the terraces so the buns can find dropped shards. Kits ride in the catcher bag when nobody is looking.
+The mowers keep the duskmoss short on the terraces so the buns can find dropped shards. Kits ride in the catcher when nobody is looking.
 
 ![Duskmoss Mower 3d](previews/duskmoss_mower-3d.png)
 
 [Blockbench project](duskmoss_mower.bbmodel) · [Individual add-on](duskmoss_mower.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-71 cubes · 47 bones · 208×308 atlas · [32×32 gallery icon](duskmoss_mower.png)
+154 cubes · 56 bones · 256×256 atlas · [32×32 gallery icon](duskmoss_mower.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The mower revs its reel, rears on the back rollers and drops onto the target.
+The mower rolls back, lunges onto its front roller until the tail kicks up, then drops and chews forward in three bites.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-It rolls on two rear rollers with a steady frame while the reel churns in front.
+It rolls on two big wheels with a steady frame while the reel churns in front. Small bumps reach only the roller, the handle and the lid.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

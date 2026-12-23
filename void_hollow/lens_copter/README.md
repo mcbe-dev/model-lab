@@ -1,6 +1,6 @@
 # Lens Copter
 
-A basalt lamp box that learned to fly. One violet eye looks out through a basalt bezel and four ivory-tipped blades turn on the roof mast.
+A basalt lamp box that learned to fly. One violet eye looks out through a basalt bezel, two turbines sit on stub wings and four ivory-tipped blades turn on a steel mast.
 
 The Sentinels hung lamp boxes along the ledges to light the night walk. One of them grew a rotor and started following the moths instead.
 
@@ -8,7 +8,7 @@ The Sentinels hung lamp boxes along the ledges to light the night walk. One of t
 
 [Blockbench project](lens_copter.bbmodel) · [Individual add-on](lens_copter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-70 cubes · 42 bones · 256×256 atlas · [32×32 gallery icon](lens_copter.png)
+129 cubes · 54 bones · 256×256 atlas · [32×32 gallery icon](lens_copter.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-It hangs from the rotor with a slow bob. In flight it noses down and the blades speed up.
+It slides aside under its rotor, corrects and comes to rest. In flight it noses down, the blades cone up under the load and the tail trails behind.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

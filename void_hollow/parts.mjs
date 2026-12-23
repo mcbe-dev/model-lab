@@ -1,11 +1,12 @@
 // Building parts shared by the machines and the racing karts.
 // Coordinates use the horizontal center and the bottom of each box. The front faces -Z.
 import {styles} from './styles.mjs'
+import {worn} from './finish.mjs'
 export const sides=[-1,1]
 // A paint that belongs to one member: finish('drum',(side,x,y,w,h,size)=>hex color).
 export function finish(name,paint){
  if(styles[name])throw Error('The paint '+name+' exists already')
- styles[name]=paint
+ styles[name]=worn(paint)
 }
 // A box turned around its own center.
 export const turn=(x,y,z,w,h,d,paint,rotation)=>({origin:[x-w/2,y,z-d/2],size:[w,h,d],paint,rotation,pivot:[x,+(y+h/2).toFixed(3),z]})

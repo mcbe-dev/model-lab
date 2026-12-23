@@ -1,6 +1,6 @@
 # Geode Buggy
 
-A tall basalt buggy on four big tread wheels. The raised bucket seat is open, with raw geodes on its side pods and a turning fan on the rear deck.
+A tall basalt buggy on four big tread wheels. Long springs carry the open bucket seat, split geodes ride in the side racks and a fan turns on the rear deck.
 
 Buggies were built to haul geodes up from the lower terraces. Racing started when two drivers took the long way home at the same time.
 
@@ -8,7 +8,7 @@ Buggies were built to haul geodes up from the lower terraces. Racing started whe
 
 [Blockbench project](geode_buggy.bbmodel) · [Individual add-on](geode_buggy.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-74 cubes · 22 bones · 128×88 atlas · [32×32 gallery icon](geode_buggy.png)
+177 cubes · 49 bones · 128×128 atlas · [32×32 gallery icon](geode_buggy.png)
 
 ## Ride it
 
@@ -82,6 +82,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Animation design
 
+Long, soft springs let the wheels droop far below the frame in the air. The pipes kick with each rev, and the rack lids open for the canisters and clap on hard landings. The whip, the tow hook and the mud flaps swing freely.
+
+The frame rides on visible springs. The axles stay on the ground while it rolls, dives and squats, and each coil shortens with it. Loose parts are simulated as damped springs and baked into the clips.
+
 Three base loops carry the wheel and fan turns. In game the wheels follow the ground speed and the fan follows a smoothed engine speed, so changing between idle, drive and reverse never resets or reverses a wheel. The editor and the GIFs bake whole turns for each clip.
 
 The steering, acceleration and drift attitude inputs sample separate poses. Drifting blends the requested turn into counter-steering in the same front wheel and control-wheel sampler. Dust runs in its own controller while the drift state is active. The GIFs sweep both left and right.
@@ -97,20 +101,20 @@ Actions play once on top of whatever loop is running and start and end in the re
 | pitch | Layer | 1.8 s | Layer. Braking dips the nose on the springs. Throttle squats the frame without lifting the nose. The acceleration input picks the frame. |
 | drift | Layer | 0.9 s | Layer. The kart yaws into the corner and the front wheels counter-steer. A separate signed pose samples the bank and yaw. Wheel yaw and the control wheel share one counter-steering input. |
 | drift fx | Layer | 2.7 s | Layer. The vanilla falling dust emitter marks the rear tire patches only while drifting. The motorbike has one rear contact patch. |
-| start | Action | 2.4 s | Three revs and small vanilla vapor puffs come from the starter exhaust, then the clutch drops into a short squat. |
+| start | Action | 2.4 s | Three growing revs shake the engine while small vanilla vapor puffs leave the starter exhaust. Then the clutch drops into a short squat. |
 | boost | Action | 1.8 s | A hidden exhaust housing slides out, releases a violet-pink pixel trail and retracts. |
-| nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then two canisters leave the side pods and push their nozzles back. The center jet is pink-violet; the side jets are cooler and shed separate sparks. The bright pixel cores hold their opacity for about two thirds of each particle lifetime, then fade at the tail. |
+| nitro | Action | 2.7 s | Two stages. The booster housing deploys first, then the covers open and two canisters come out and push their nozzles back. The center jet is pink-violet; the side jets are cooler and shed separate sparks. The bright pixel cores hold their opacity for about two thirds of each particle lifetime, then fade at the tail. |
 | spin | Action | 1.8 s | A banana spin: two full turns that ease out, a wobble on the springs, then the kart settles. |
 | hit | Action | 1.8 s | An item hit launches the kart into one barrel roll about its center. It lands hard and the springs settle. |
 | slip | Action | 1.8 s | Oil slip: the tail swings left and right with decreasing amplitude and the kart drifts sideways. |
 | bump | Action | 0.9 s | Wall contact pushes the kart back and the frame dips forward on its springs. The nose never rises. |
 | ramp jump | Action | 1.8 s | The springs compress, the kart flies level with the wheels hanging, then it lands and settles. |
 | respawn | Action | 2 s | The kart drops back onto the track, bounces twice and settles. |
-| showoff | Action | 2.7 s | Hydraulic hops: one straight, one on the left springs, one on the right. The fan screams and the booster peeks out once. |
-| finish | Action | 2.7 s | A checkered flag rises out of the seat back and waves, the kart bounces twice, then the flag folds away. |
+| showoff | Action | 2.7 s | Hydraulic hops: one straight, one on the left springs, one on the right. The fan screams and the booster peeks out once. The motorbike drops its kickstand, leans on it and revs instead. |
+| finish | Action | 2.7 s | A checkered flag rises out of the seat back and waves, then folds away. The karts bounce twice and the motorbike weaves. |
 | item | Action | 1.8 s | The nose hatch opens, a crystal orb climbs out and flies ahead, then the hatch closes on the empty bay. |
 
-A motion review samples every clip at 20 Hz with full steering to both sides and rejects parts that cut into each other or sink into the floor. Wheels, fan and spinning parts end every clip on whole turns.
+A motion review samples every clip at 20 Hz with full steering, braking and throttle on top, and halfway through the blend back to driving. It rejects parts that cut into each other or sink into the floor. Wheels, fan and spinning parts end every clip on whole turns.
 
 ## Test in Bedrock
 

@@ -70,9 +70,13 @@ The adult Eclipse Engine has twelve vanes at 30 degree intervals. Mount the two 
 
 For optional regeneration, check out PixelFX revision 5294518ce7c72e48b6100a744596e0acf57f2826 beside this repository in a folder named pixelfx. Run **node void_hollow/bake-fx.mjs** from the modeling repository before rebuilding. The regular build consumes the checked-in sheet.
 
-### Ground machines and racing exhaust
+### Machines and karts
 
-Keep the Geode Auger and Duskmoss Mower chassis still at idle and level at steady speed. Let the drill and reel turn independently. The Auger compresses once at contact before recovering. Preserve the hover and balance cycles that explain how the flying and single-wheel machines stay up.
+Each of the six machines and four karts is one module in [machines](machines/) or [karts](karts/). They share [round tires and turned boxes](parts.mjs), [enamel, steel and tire paints](finish.mjs), [motion curves](curves.mjs) and [loose parts](follow.mjs). List a pendant, whip or flap under `loose` with its arm, stiffness and damping, and it swings after its mount in every clip. Positive X rotation tips the front down. A wheel rolls forward around positive X.
+
+Keep the Geode Auger and Duskmoss Mower chassis still at idle and level at steady speed. Let the drill and reel turn independently. The Auger compresses once at contact before it bores in again. Spinning parts ease from one speed to the next and carry their angle from clip to clip. Preserve the hover and balance cycles that explain how the flying and single-wheel machines stay up.
+
+Run `node void_hollow/machine-motion.mjs [ids]` and `node void_hollow/kart-motion.mjs [ids]` after every change. They measure parts that cut into each other in every clip, with a hit or the driver inputs on top and halfway through the blends. Make room for a part before you take motion away. The kart frames ride on visible springs: the axles stay on the ground and each coil shortens with the frame. Hidden boosters, canisters, flags and orbs rest completely inside a housing box marked with `mark`.
 
 The four racing karts hold a stable frame at rest and during steady forward and reverse motion. Steering, braking, drift and boost still shift their weight. The booster housing and nitro nozzles deploy before their locator flashes begin. The pink-violet center jet and cool-purple side jets keep an opaque pixel core for about two thirds of each particle's lifetime and fade smoothly at the tail. Separate boost embers travel in world space. The shared voxel-thrust code drives both Bedrock assets and offline previews. The starter outlet and rear tire contact points play vanilla balloon gas and tinted falling dust instead of mesh cubes. The front-wheel and control-wheel poses share one signed steer sampler; the inside wheel turns farther, and both counter-steer while the drift attitude uses a separate signed pose. Engine lighting, live particle facing and rider alignment still need a Bedrock test.
 

@@ -340,7 +340,7 @@ for(const {id,mob,friend,boss,young,adult,machine} of products){
        const v=exported('rotation',k.data_points[0])
        assert(v.every((a,i)=>Math.abs(a-(i===axis?angle(k.time):0))<.001),id+' '+name+' spin')
       }
-      assert.equal(Math.round(angle(edit.length)*1000)%90000,0,id+' '+name+' spin ends on a quarter turn')
+      assert.equal(Math.abs(Math.round(angle(edit.length)*1000)%90000),0,id+' '+name+' spin ends on a quarter turn')
       continue
      }
      if(Array.isArray(data)){

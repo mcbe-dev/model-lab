@@ -28,44 +28,17 @@ export function surface(style,side,x,y,w,h,size){
   }
   return web[y<h*.33?0:y<h*.65?1:2]
  }
- // Purpose-built panels: a removable auger cowl, the reel service hatch and catcher lid.
- // Reserve brighter violet for upper bevels; bolts are iron, and recessed seams stay dark.
- if(style==='auger_cowl'||style==='mower_service'||style==='mower_catcher'){
+ // A removable cowl: bolts are iron, the upper bevels carry the brighter violet and seams stay dark.
+ if(style==='auger_cowl'){
   const iron=panelIron,violet=panelViolet
-  if(!top)return surface(style==='mower_catcher'?'trim':'enamel',side,x,y,w,h)
-  const center=x===w/2-1||x===w/2
+  if(!top)return surface('enamel',side,x,y,w,h)
   if(edge===0)return lit?iron[3]:iron[0]
-  if(style==='mower_catcher'){
-   if(y===h-2&&(x===2||x===w-3))return iron[4] // catcher hinges
-   if(y===1&&center)return iron[5] // release latch
-   return y===2?iron[0]:violet[y<h/2?2:1]
-  }
   if((x===1||x===w-2)&&(y===1||y===h-2))return iron[y===1?5:4]
   if(edge===1)return iron[lit?2:0]
-  if(style==='auger_cowl'){
-   if(center)return iron[y===2?5:y===h-3?3:1] // lift spine
-   if((x===3||x===w-4)&&y>1&&y<h-2)return iron[y%2===0?0:3] // paired cooling slots
-   if(y===2||y===h-3)return violet[y===2?3:0]
-   return (x<w/2)===(y<h/2)?violet[1]:violet[2]
-  }
-  if(y===2&&(x===3||x===w-4))return iron[5] // two latch pins
-  if(center)return y===3?iron[4]:y===4?iron[0]:violet[1]
-  if(y===h-3&&(x===2||x===3||x===w-3||x===w-4))return iron[3]
-  if(x===2||x===w-3)return violet[x<w/2?3:0]
-  return y<h/2?violet[2]:violet[1]
- }
- // Machine enamel is the matte violet of the closed eyelid seam, so it never glows.
- if(style==='enamel'){
-  const E=['51265d','824596','a562bb','794079'].map(rgba)
-  if(edge===0)return (side<4?y===0:lit)?E[2]:x===0||y===0?E[1]:E[0]
-  if(w>=6&&h>=5&&(x===1||x===w-2)&&(y===1||y===h-2))return horn[4]
-  return (x*7+y*13+side*5)%9===0?E[0]:(x+2*y+side)%7===0?E[3]:E[1]
- }
- // Kart parts. Tread grooves cross the rolling faces, exhaust flames glow from a white core,
- // smoke is matte violet ash and the finish flag alternates basalt and ivory checks.
- if(style==='tread'){
-  if(side>=4)return stone[edge===0?4:2]
-  return stone[(x+y)%3===0?1:edge===0?5:3]
+  if(x===w/2-1||x===w/2)return iron[y===2?5:y===h-3?3:1] // lift spine
+  if((x===3||x===w-4)&&y>1&&y<h-2)return iron[y%2===0?0:3] // paired cooling slots
+  if(y===2||y===h-3)return violet[y===2?3:0]
+  return violet[(x<w/2)===(y<h/2)?1:2]
  }
  // A headlight eye: a violet lens with a slit pupil and one catchlight.
  if(style==='lamp'&&side===1){
@@ -75,8 +48,8 @@ export function surface(style,side,x,y,w,h,size){
   if(x===1&&y===1)return light[7]
   return light[r>.75?(lit?3:1):y<h/2?6:4]
  }
+ // Exhaust flames glow from a white core. The finish flag alternates basalt and ivory checks.
  if(style==='flame')return light[edge===0?(lit?5:3):7]
- if(style==='smoke')return rgba(side===4?'a87a92':'815975')
  if(style==='checker')return (Math.floor(x/2)+Math.floor(y/2))%2?stone[1]:horn[4]
  // Basalt blades end in an ivory tip behind a matte violet band.
  if(style==='blade'){

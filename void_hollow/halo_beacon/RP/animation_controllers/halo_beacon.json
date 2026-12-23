@@ -7,7 +7,8 @@
         "summon": {
           "on_entry": [
             "v.void_wake = 0.0;",
-            "v.rate_halo = 300;"
+            "v.rate_halo = 300.0;",
+            "v.rate_lens = -150.0;"
           ],
           "on_exit": [
             "v.void_wake = 3.0;"
@@ -54,7 +55,8 @@
           "blend_transition": 0.18,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_halo = 112.5;"
+            "v.rate_halo = 112.5;",
+            "v.rate_lens = -112.5;"
           ]
         },
         "fly": {
@@ -78,7 +80,8 @@
           "blend_transition": 0.18,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_halo = 600;"
+            "v.rate_halo = 600.0;",
+            "v.rate_lens = -600.0;"
           ]
         },
         "attack": {
@@ -102,7 +105,8 @@
             }
           ],
           "on_entry": [
-            "v.rate_halo = 540;"
+            "v.rate_halo = 720.0;",
+            "v.rate_lens = -432.0;"
           ]
         },
         "ranged": {
@@ -126,7 +130,8 @@
             }
           ],
           "on_entry": [
-            "v.rate_halo = 225;"
+            "v.rate_halo = 225.0;",
+            "v.rate_lens = -225.0;"
           ]
         },
         "death": {
@@ -134,7 +139,8 @@
             "death"
           ],
           "on_entry": [
-            "v.rate_halo = 75;"
+            "v.rate_halo = 0.0;",
+            "v.rate_lens = 0.0;"
           ]
         }
       }

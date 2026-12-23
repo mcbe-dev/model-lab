@@ -92,7 +92,7 @@ function at(track,t){
 // the bones that move. Nested bones move relative to their parent.
 // Summon and death add to the shared travel through the portal.
 export function machineMotion(p,clips,rig){
- const {spin,pose}=p.machine,shared=['summon','death']
+ const {spin,pose}=p.machine,shared=['summon','death'],open=[...shared,'jump']
  for(const [name,clip] of Object.entries(clips)){
   const action=name.split('.').at(-1),length=clip.animation_length
   const times=Array.from({length:Math.round(length*20)+1},(_,i)=>i/20)
@@ -102,6 +102,8 @@ export function machineMotion(p,clips,rig){
    for(const channel of ['position','rotation']){
     if(channel==='rotation'&&spin[bone])continue
     const values=times.map((t,i)=>at(base[channel],t).map((v,k)=>v+(poses[i][bone]?.[channel]?.[k]??0)))
+    // A closing clip ends exactly where it started, without a rounding step.
+    if(!open.includes(action)&&values.at(-1).every((v,k)=>Math.abs(v-values[0][k])<.01))values[values.length-1]=values[0]
     // The body and the arrival keep their tracks even where nothing moves.
     if(values.some(v=>v.some(x=>Math.abs(x)>=5e-4))||bone==='body'||channel==='position'&&(!parent||shared.includes(action)))tracks[channel]=keys(times,values)
    }

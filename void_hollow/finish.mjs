@@ -13,6 +13,22 @@ export const patch=(x,y,side,cw=3,ch=2)=>{
  const n=Math.sin(cell*127.1+row*311.7+side*74.7)*43758.5453
  return n-Math.floor(n)
 }
+// No face stays one tone. A plain one gets worn patches and a shaded foot, one step along its ramp.
+const ramps=[steel,plum,coat,stone,light,horn]
+export const worn=paint=>{
+ const plain=new Map()
+ return (side,x,y,w,h,size)=>{
+  const tone=paint(side,x,y,w,h,size),key=[side,w,h,size].join()
+  if(w*h<16)return tone
+  if(!plain.has(key)){
+   const all=Array.from({length:w*h},(_,i)=>paint(side,i%w,Math.floor(i/w),w,h,size))
+   plain.set(key,all.every(t=>t===tone))
+  }
+  if(!plain.get(key)||x+y===0||(h===1||y<h-1)&&patch(x,y,side)>.3)return tone
+  const ramp=ramps.find(r=>r.includes(tone)),i=ramp.indexOf(tone)
+  return ramp[i?i-1:1]
+ }
+}
 const rim=(x,y,w,h)=>Math.min(x,y,w-1-x,h-1-y)
 // Position along the longer side, and across it.
 const run=(x,y,w,h)=>w>=h?{q:x,n:w,a:y,m:h}:{q:y,n:h,a:x,m:w}

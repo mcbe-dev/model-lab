@@ -1,6 +1,6 @@
 # Gyre Top
 
-A spinning top with a basalt lamp box riding on its bearing. The banded disc underneath never stops, and the box precesses slowly above it.
+A spinning top with a basalt lamp box riding in a steel yoke. The studded disc underneath never stops, and the whole top circles slowly on its crystal tip.
 
 The tops were wound up to keep the shrine floor polished. They have been spinning since the star fell, and none of them has tipped over yet.
 
@@ -8,7 +8,7 @@ The tops were wound up to keep the shrine floor polished. They have been spinnin
 
 [Blockbench project](gyre_top.bbmodel) · [Individual add-on](gyre_top.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-64 cubes · 43 bones · 256×256 atlas · [32×32 gallery icon](gyre_top.png)
+118 cubes · 47 bones · 512×156 atlas · [32×32 gallery icon](gyre_top.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The top spins up, leans back and bowls straight into the target.
+The top leans back, draws its starter cord and whips around low into the target.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-It glides on the crystal tip, leaning into the direction of travel. The disc speeds up as it goes.
+It glides on the crystal tip and leans into the direction of travel while the yoke keeps the eye level.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

@@ -7,11 +7,11 @@
         "summon": {
           "on_entry": [
             "v.void_wake = 0.0;",
-            "v.rate_drill = 300;",
-            "v.rate_wheel_right_0 = 0;",
-            "v.rate_wheel_right_1 = 0;",
-            "v.rate_wheel_left_0 = 0;",
-            "v.rate_wheel_left_1 = 0;"
+            "v.rate_drill = 750.0;",
+            "v.rate_wheel_right_front = 0.0;",
+            "v.rate_wheel_left_front = 0.0;",
+            "v.rate_wheel_right_rear = 0.0;",
+            "v.rate_wheel_left_rear = 0.0;"
           ],
           "on_exit": [
             "v.void_wake = 3.0;"
@@ -64,11 +64,11 @@
           "blend_transition": 0.1,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_drill = 225;",
-            "v.rate_wheel_right_0 = 0;",
-            "v.rate_wheel_right_1 = 0;",
-            "v.rate_wheel_left_0 = 0;",
-            "v.rate_wheel_left_1 = 0;"
+            "v.rate_drill = 112.5;",
+            "v.rate_wheel_right_front = 0.0;",
+            "v.rate_wheel_left_front = 0.0;",
+            "v.rate_wheel_right_rear = 0.0;",
+            "v.rate_wheel_left_rear = 0.0;"
           ]
         },
         "walk": {
@@ -98,11 +98,11 @@
           "blend_transition": 0.1,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_drill = 450;",
-            "v.rate_wheel_right_0 = 450;",
-            "v.rate_wheel_right_1 = 450;",
-            "v.rate_wheel_left_0 = 450;",
-            "v.rate_wheel_left_1 = 450;"
+            "v.rate_drill = 450.0;",
+            "v.rate_wheel_right_front = 450.0;",
+            "v.rate_wheel_left_front = 450.0;",
+            "v.rate_wheel_right_rear = 450.0;",
+            "v.rate_wheel_left_rear = 450.0;"
           ]
         },
         "run": {
@@ -132,11 +132,11 @@
           "blend_transition": 0.1,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_drill = 720;",
-            "v.rate_wheel_right_0 = 720;",
-            "v.rate_wheel_right_1 = 720;",
-            "v.rate_wheel_left_0 = 720;",
-            "v.rate_wheel_left_1 = 720;"
+            "v.rate_drill = 720.0;",
+            "v.rate_wheel_right_front = 720.0;",
+            "v.rate_wheel_left_front = 720.0;",
+            "v.rate_wheel_right_rear = 720.0;",
+            "v.rate_wheel_left_rear = 720.0;"
           ]
         },
         "jump": {
@@ -166,11 +166,11 @@
           "blend_transition": 0.1,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_drill = 540;",
-            "v.rate_wheel_right_0 = 360;",
-            "v.rate_wheel_right_1 = 360;",
-            "v.rate_wheel_left_0 = 360;",
-            "v.rate_wheel_left_1 = 360;"
+            "v.rate_drill = 540.0;",
+            "v.rate_wheel_right_front = 360.0;",
+            "v.rate_wheel_left_front = 360.0;",
+            "v.rate_wheel_right_rear = 360.0;",
+            "v.rate_wheel_left_rear = 360.0;"
           ]
         },
         "attack": {
@@ -194,11 +194,11 @@
             }
           ],
           "on_entry": [
-            "v.rate_drill = 1080;",
-            "v.rate_wheel_right_0 = 540;",
-            "v.rate_wheel_right_1 = 540;",
-            "v.rate_wheel_left_0 = 540;",
-            "v.rate_wheel_left_1 = 540;"
+            "v.rate_drill = 1260.0;",
+            "v.rate_wheel_right_front = 0.0;",
+            "v.rate_wheel_left_front = 0.0;",
+            "v.rate_wheel_right_rear = 0.0;",
+            "v.rate_wheel_left_rear = 0.0;"
           ]
         },
         "ranged": {
@@ -222,11 +222,11 @@
             }
           ],
           "on_entry": [
-            "v.rate_drill = 450;",
-            "v.rate_wheel_right_0 = 0;",
-            "v.rate_wheel_right_1 = 0;",
-            "v.rate_wheel_left_0 = 0;",
-            "v.rate_wheel_left_1 = 0;"
+            "v.rate_drill = 0.0;",
+            "v.rate_wheel_right_front = 0.0;",
+            "v.rate_wheel_left_front = 0.0;",
+            "v.rate_wheel_right_rear = 0.0;",
+            "v.rate_wheel_left_rear = 0.0;"
           ]
         },
         "death": {
@@ -234,11 +234,11 @@
             "death"
           ],
           "on_entry": [
-            "v.rate_drill = 150;",
-            "v.rate_wheel_right_0 = 0;",
-            "v.rate_wheel_right_1 = 0;",
-            "v.rate_wheel_left_0 = 0;",
-            "v.rate_wheel_left_1 = 0;"
+            "v.rate_drill = 0.0;",
+            "v.rate_wheel_right_front = 0.0;",
+            "v.rate_wheel_left_front = 0.0;",
+            "v.rate_wheel_right_rear = 0.0;",
+            "v.rate_wheel_left_rear = 0.0;"
           ]
         }
       }

@@ -1,6 +1,6 @@
 # Geode Auger
 
-A basalt mining cart on four rolling wheels. Raw geode crystals ride on the front deck above a threaded auger that bores through the terraces.
+A basalt drilling rig on four rolling wheels. Raw geode crystals ride on the front deck above a stepped auger that slides out on a carriage.
 
 Augers bore new seams wherever the island cracks. Every geode they bring up rides on the front deck until a Shard Crow claims it.
 
@@ -8,7 +8,7 @@ Augers bore new seams wherever the island cracks. Every geode they bring up ride
 
 [Blockbench project](geode_auger.bbmodel) · [Individual add-on](geode_auger.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-78 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](geode_auger.png)
+153 cubes · 56 bones · 256×256 atlas · [32×32 gallery icon](geode_auger.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The cart backs up, spins the auger to a howl and drives it forward.
+The rig backs up, spins the auger to a howl and drives it forward and down. Contact throws the carriage back once before the auger bores in again.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The cart tracks level on its wheels while the auger turns. The cab compresses only when the drill bites.
+The rig tracks level on its wheels while the auger turns. The cab compresses only when the drill bites.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

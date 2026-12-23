@@ -45,14 +45,21 @@
           "v.void_light = 0.0;",
           "v.void_fade = 0.0;",
           "v.void_wake = 0.0;",
-          "v.spin_rotor_mast = 0.0;",
-          "v.rate_rotor_mast = 450;"
+          "v.spin_rotor = 0.0;",
+          "v.pace_rotor = 0.0;",
+          "v.rate_rotor = 450;",
+          "v.spin_stern = 0.0;",
+          "v.pace_stern = 0.0;",
+          "v.rate_stern = 900;"
         ],
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
           "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
-          "v.spin_rotor_mast = math.mod(v.spin_rotor_mast + q.delta_time * v.rate_rotor_mast, 360.0);"
+          "v.pace_rotor = v.pace_rotor + (v.rate_rotor - v.pace_rotor) * math.min(1.0, q.delta_time * 5.0);",
+          "v.spin_rotor = math.mod(v.spin_rotor + q.delta_time * v.pace_rotor, 360.0);",
+          "v.pace_stern = v.pace_stern + (v.rate_stern - v.pace_stern) * math.min(1.0, q.delta_time * 5.0);",
+          "v.spin_stern = math.mod(v.spin_stern + q.delta_time * v.pace_stern, 360.0);"
         ],
         "animate": [
           "state",

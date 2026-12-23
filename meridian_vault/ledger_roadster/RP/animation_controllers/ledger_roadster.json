@@ -12,7 +12,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.nitro_start = 0.0;",
-            "v.goal_crank = 180;"
+            "v.goal_fan = 180;"
           ],
           "transitions": [
             {
@@ -76,7 +76,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.nitro_start = 0.0;",
-            "v.goal_crank = 360;"
+            "v.goal_fan = 360;"
           ],
           "transitions": [
             {
@@ -137,7 +137,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.nitro_start = 0.0;",
-            "v.goal_crank = -180;"
+            "v.goal_fan = -180;"
           ],
           "transitions": [
             {
@@ -198,7 +198,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 1;",
-            "v.goal_crank = 1080;"
+            "v.goal_fan = 1080;"
           ],
           "transitions": [
             {
@@ -226,7 +226,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 2;",
-            "v.goal_crank = 1080;"
+            "v.goal_fan = 1080;"
           ],
           "transitions": [
             {
@@ -261,7 +261,7 @@
           "on_entry": [
             "v.done = 3;",
             "v.nitro_start = v.nitro_start;",
-            "v.goal_crank = 1440;"
+            "v.goal_fan = 1440;"
           ],
           "transitions": [
             {
@@ -289,7 +289,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 4;",
-            "v.goal_crank = 720;"
+            "v.goal_fan = 720;"
           ],
           "transitions": [
             {
@@ -317,7 +317,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 5;",
-            "v.goal_crank = 180;"
+            "v.goal_fan = 180;"
           ],
           "transitions": [
             {
@@ -345,7 +345,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 6;",
-            "v.goal_crank = 540;"
+            "v.goal_fan = 540;"
           ],
           "transitions": [
             {
@@ -373,7 +373,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 7;",
-            "v.goal_crank = 540;"
+            "v.goal_fan = 540;"
           ],
           "transitions": [
             {
@@ -401,7 +401,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 8;",
-            "v.goal_crank = 720;"
+            "v.goal_fan = 720;"
           ],
           "transitions": [
             {
@@ -429,7 +429,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 9;",
-            "v.goal_crank = 180;"
+            "v.goal_fan = 180;"
           ],
           "transitions": [
             {
@@ -457,7 +457,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 10;",
-            "v.goal_crank = 360;"
+            "v.goal_fan = 360;"
           ],
           "transitions": [
             {
@@ -485,7 +485,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 11;",
-            "v.goal_crank = 900;"
+            "v.goal_fan = 900;"
           ],
           "transitions": [
             {
@@ -513,7 +513,7 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 12;",
-            "v.goal_crank = 540;"
+            "v.goal_fan = 540;"
           ],
           "transitions": [
             {
@@ -554,7 +554,7 @@
             }
           ],
           "on_entry": [
-            "v.goal_crank = 180;"
+            "v.goal_fan = 180;"
           ]
         },
         "death": {

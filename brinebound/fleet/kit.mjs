@@ -42,6 +42,13 @@ export function kit(dsl){
   for(const a of [45,-45])box(paint,x,y-.25,z,D,h,s,0,0,a)
  }
 
+ // The same drum on its side, for a hull that runs from bow to stern.
+ function barrel(paint,x,y,z,r,d){
+  const D=2*r,s=round(.8284*r)
+  box(paint,x,y,z,D,s,d);box(paint,x,y,z,s,D,d)
+  for(const a of [45,-45])box(paint,x,y,z-.25,D,s,d,a)
+ }
+
  // ---- machine parts ---------------------------------------------------------------------------------------
  // The one lit porthole. (x, y, z) sits on the hull face and out is -1 on the bow or +1 on the stern. The lens is
  // recessed one unit behind its bolted ring.
@@ -235,6 +242,6 @@ export function kit(dsl){
   box('gilt',x,y,z+1.25,1,1,1)
   use('chassis')
  }
- return {...dsl,start,strut,slab,hoop,staves,porthole,sidelight,roller,wheels,stockOutlet,
+ return {...dsl,start,strut,slab,hoop,staves,barrel,porthole,sidelight,roller,wheels,stockOutlet,
   kartStart,portal,portalsAbove,parked,tire,axle,seat,helm,boosterRig,launcherRig,mastRig,fan}
 }

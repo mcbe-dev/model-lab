@@ -12,7 +12,7 @@ Enable both packs and run `/summon modelling:goggle_lynx ~ ~ ~`. This creature r
 
 ## Animation gallery · 5 clips
 
-### All animations · 16.3 s
+### All animations · 16.7 s
 
 ![goggle_lynx full animation reel](previews/goggle_lynx-all.gif)
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![goggle_lynx idle](previews/goggle_lynx-idle.gif) | ![goggle_lynx walk](previews/goggle_lynx-walk.gif) |
 
-| [Groom](previews/goggle_lynx-groom.gif) · 5.6 s · hold | [Hit](previews/goggle_lynx-hit.gif) · 0.4 s · hold |
+| [Groom](previews/goggle_lynx-groom.gif) · 6 s · hold | [Hit](previews/goggle_lynx-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![goggle_lynx groom](previews/goggle_lynx-groom.gif) | ![goggle_lynx hit](previews/goggle_lynx-hit.gif) |
 

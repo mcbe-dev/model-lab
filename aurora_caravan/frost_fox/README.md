@@ -6,17 +6,17 @@ An arctic fox scouts the drifts for mouse tunnels and for the caravan’s lost m
 
 Download the [standalone add-on](frost_fox.mcaddon), open the [Blockbench project](frost_fox.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:frost_fox ~ ~ ~`. This creature rig has 33 bones and 58 cubes. The entity has 14 health. It plays `pounce` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:frost_fox ~ ~ ~`. This creature rig has 32 bones and 60 cubes. The entity has 14 health. It plays `pounce` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 15.9 s
+### All animations · 16 s
 
 ![frost_fox full animation reel](previews/frost_fox-all.gif)
 
-idle → walk ×4 → pounce → hit → death
+idle → walk ×5 → pounce → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/frost_fox-idle.gif) · 4.4 s · loop | [Walk](previews/frost_fox-walk.gif) · 0.6 s · loop |
+| [Idle](previews/frost_fox-idle.gif) · 4.4 s · loop | [Walk](previews/frost_fox-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![frost_fox idle](previews/frost_fox-idle.gif) | ![frost_fox walk](previews/frost_fox-walk.gif) |
 

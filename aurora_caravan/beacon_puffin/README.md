@@ -6,7 +6,7 @@ A puffin carries a little aurora lamp on a cord around its neck. It stands at th
 
 Download the [standalone add-on](beacon_puffin.mcaddon), open the [Blockbench project](beacon_puffin.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:beacon_puffin ~ ~ ~`. This creature rig has 21 bones and 53 cubes. The entity has 10 health. It plays `bow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:beacon_puffin ~ ~ ~`. This creature rig has 21 bones and 64 cubes. The entity has 10 health. It plays `bow` every twelve seconds at rest.
 
 <!-- clips:start -->
 

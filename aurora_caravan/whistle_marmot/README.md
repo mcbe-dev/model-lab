@@ -6,7 +6,7 @@ A hoary marmot stands guard on the rocks by the trail. One whistle means snow is
 
 Download the [standalone add-on](whistle_marmot.mcaddon), open the [Blockbench project](whistle_marmot.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:whistle_marmot ~ ~ ~`. This creature rig has 35 bones and 61 cubes. The entity has 14 health. It plays `whistle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:whistle_marmot ~ ~ ~`. This creature rig has 36 bones and 68 cubes. The entity has 14 health. It plays `whistle` every twelve seconds at rest.
 
 <!-- clips:start -->
 

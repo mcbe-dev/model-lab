@@ -5,36 +5,41 @@ import {gait, gaits} from '../limbs.mjs'
 import {wave, breath, ramp as ease, hold, bump, hit, death, blink, look} from '../moves.mjs'
 
 const {cos, PI, max} = Math
-const ivory = ramp('96604a c08a68 dfb28e f1d1ae f9e6cc fdf3e2 fffcf5')
+const ivory = ramp('9c6a56 c99a7c e4bd9b f2d6b8 f8e6d0 fcf1e1 fffaf0 fffefa')
 const pink = ramp('a34a58 c9656f e58b8c f3aea3 f9cdbd')
 
-// A layer of long white hair: a lit crown, warm middle and a peach hem in ragged
-// locks, so every layer stands off the one below it.
-const fluff = (crown, middle, hem, {deep = 2, ...options} = {}) => coat((x, y, z, f) => {
- if (f.side === 4) return [ivory, crown - .3, .9]
- if (f.side === 5) return [ivory, hem]
- const drift = (y - f.at[1]) * 1.6, below = f.H - 1 - f.y + drift
- return below < deep ? [ivory, hem, .5] : [ivory, below > f.H - 3 ? crown : middle, .8]
-}, {length: 6, share: .5, ...options})
-const back = fluff(5.1, 4.2, 3)
-const mane = fluff(5.4, 4.4, 2.8, {deep: 3})
-const bib = fluff(4.6, 4.8, 3)
-const haunch = fluff(5.1, 4.3, 2.9, {deep: 3, rim: .8})
 const checks = f => (f.x >> 1) + (f.y >> 1) & 1
-const leg = coat((x, y, z, f) => [ivory, f.side > 3 ? 3.6 + checks(f) : y > 7 ? 3.4 : 4.6, .9], {length: 4, share: .5, rim: .9})
-const plume = fluff(5.4, 4.6, 3, {length: 5, share: .6})
-const cheek = fluff(5.2, 4.8, 2.8, {length: 5})
-const skull = coat((x, y) => [ivory, y > 32 ? 4.6 : 5, .8], {length: 5, share: .4})
+// The undercoat: calm warm white, a little darker toward the belly.
+const back = coat((x, y, z, f) => [ivory, f.side === 5 ? 3.4 : y > 21 ? 5.5 : y < 14 ? 4.4 : 5, .7], {length: 6, share: .5})
+const leg = coat((x, y, z, f) => [ivory, f.side > 3 ? 4 + checks(f) : y > 7 ? 4.2 : 5.2, .8], {length: 4, share: .5, rim: .8})
+
+// One lock of the topcoat. It is bright at the root and ends in a ragged peach
+// hem at its trailing edge and its lower edge, so each lock stands off the next
+// one. `ahead` puts the loose end at the front of the box, for the tail.
+const nicks = [0, 1, .4, 1.4, .2, .8, 1.2], far = 99
+const lock = (crown, hem, ahead = false) => (f, variant = 0) => {
+ const {side, x, y, W, H} = f, seed = +variant, nick = i => nicks[((i >> 1) + seed * 3) % 7]
+ const from = [x, far, W - 1 - x, far, y, H - 1 - y][side], to = [W - 1 - x, far, x, far, H - 1 - y, y][side]
+ const rim = Math.min(x, y, W - 1 - x, H - 1 - y), low = side > 3 ? far : !ahead ? H - 1 - y : side === 1 ? rim : far
+ const loose = Math.min((ahead ? to : from) + nick(side > 3 ? x : y), low + nick(x + side))
+ const strand = hash((side === 0 ? W - x + y : side === 2 ? x + y : x) >> 1, side, seed + 1)
+ const fur = crown + (strand > .72 ? .8 : strand < .3 ? -.8 : 0)
+ const light = [0, 0, 0, -.4, .5, (x + y >> 1) % 2 - 1.4][side]
+ return shade(ivory, light + (loose < 1 ? hem : loose < 2 ? (crown + hem) / 2 : fur))
+}
+const mane = lock(5.6, 2.9)
+const tuft = lock(5.1, 2.5)
+const plume = lock(5.6, 2.9, true)
+const skull = coat((x, y) => [ivory, y > 32 ? 5 : 5.4, .7], {length: 5, share: .4})
 const face = drawn(skull, {1: `
- ............
- ...s....s...
- .swws..swws.
- ...ssssss...
- ....ssss....
- ............
- .k........k.
- .pp......pp.
- ............`}, {s: [ivory, 3.6], w: [ivory, 6], k: [ivory, 2], p: [pink, 4]})
+ ..........
+ ..s....s..
+ .sw....ws.
+ ....ss....
+ ....ss....
+ ..........
+ p........p
+ ..........`}, {s: [ivory, 3.6], w: [ivory, 7], p: [pink, 4]})
 const muzzle = coat((x, y, z, f) => [ivory, f.side === 3 ? 3.6 + checks(f) : 5.4, .7], {length: 4, share: .4, edge: false})
 // The black lip line climbs at its back end: the smile of the breed.
 const root = drawn(muzzle, {0: `
@@ -43,13 +48,13 @@ const root = drawn(muzzle, {0: `
  .kk
  sss`, 1: `
  ........
+ ........
  k......k
- kk....kk
  ........`, 2: `
  ..k
  .kk
  kk.
- sss`}, {k: ['black', 1], s: [ivory, 3]})
+ sss`}, {k: ['black', 1], s: [ivory, 3.4]})
 const snout = drawn(muzzle, {
  0: `
   .....
@@ -82,14 +87,14 @@ const nose = drawn(() => shade('black', 2), {1: `
  hhh`}, {h: ['black', 4], k: ['black', 2], d: ['black', 0]})
 const tongue = f => shade(pink, (f.side === 4 ? 3 : f.side === 5 ? 1 : 2) - (f.side === 4 && f.x === 1 ? 1 : 0))
 // Dark rims run down the outer corners, and the lower lids lift in a smile.
-const lids = {k: ['black', 1], w: ['glow', 4], g: ['glow', 2], d: ['glow', 1], s: [ivory, 4]}
+const lids = {k: ['black', 1], w: ['glow', 4], g: ['glow', 2], d: ['glow', 1], s: [ivory, 5]}
 const rim = f => shade('black', 1 + (f.x + f.y) % 2)
 const eye_right = drawn(rim, {1: `
- kkk
+ skk
  kwg
  sgd`}, lids)
 const eye_left = drawn(rim, {1: `
- kkk
+ kks
  wgk
  gds`}, lids)
 const ear = drawn(coat(() => [ivory, 4.2], {length: 4, share: .5}), {1: `
@@ -169,33 +174,60 @@ export function model(creature) {
  const {bone, box, beam} = creature('sled_samoyed', {
   story: 'A samoyed in orange booties leads the sled team. It smiles at every storm, and the bell on its harness tells the others where to turn.',
   role: 'Creature', health: 30, collision: {width: 1, height: 1.8}, yaw: .74, pitch: .2, runs: true,
-  paints: {back, mane, bib, haunch, leg, plume, skull, face, root, snout, chin, nose, tongue, eye_left, eye_right, ear, cheek, fringe, web, buckle, bell, boot, cuff}
+  paints: {back, mane, tuft, leg, plume, skull, face, root, snout, chin, nose, tongue, eye_left, eye_right, ear, fringe, web, buckle, bell, boot, cuff}
  })
+ // Locks on both sides of the body. `lift` opens the trailing edge, `flare` the
+ // lower edge, `lean` tips the lock down toward the tail.
+ const locks = (s, rows) => rows.forEach(([style, x, y, z, w, h, d, lift = 0, flare = 0, lean = 0]) =>
+  box(style, s * x, y, z, w, h, d, {yaw: s * lift, roll: s * flare, pitch: lean}))
+
  bone('heart', 0, 15, 8, 'root')
- box('back', 0, 17.4, 4.6, 11, 10, 9)
- box('back', 0, 17.8, 10.4, 12, 12, 7)
- box('back', 0, 24, 9.2, 9, 2, 8)
- for (const s of sides) box('haunch', s * 3.4, 16, 14.2, 5, 8, 3, {pitch: -8, yaw: s * 10})
+ box('back', 0, 17.4, 8.6, 10, 12, 12)
+ box('back', 0, 18.2, 8.8, 12, 7, 10)
+ box('mane:0', 0, 23.4, 5.8, 8, 2, 6, {pitch: -6})
+ box('mane:1', 0, 23, 10.6, 7, 2, 6, {pitch: -4})
+ for (const s of sides) locks(s, [
+  ['mane:2', 3.5, 18, 14.4, 5, 6, 3, 14, 0, -10],
+  ['tuft:0', 3.6, 14.4, 14.6, 4, 5, 2, 12, 0, -14]
+ ])
  for (const s of sides) {
-  bone('skirt_' + side(s), s * 4.8, 12.8, 3, 'heart')
-  box('fringe', s * 4.8, 11, 4, 0, 5, 7)
+  bone('skirt_' + side(s), s * 4.8, 12.8, 6, 'heart')
+  box('fringe', s * 4.8, 11, 6.7, 0, 5, 7)
  }
 
  bone('chest', 0, 17, 0)
- box('back', 0, 17.6, -4.5, 12, 13, 11)
- box('mane', 0, 25, -2.8, 10, 4, 9, {pitch: 18})
- box('bib', 0, 14.2, -11, 8, 9, 4, {pitch: 8})
- box('web', 0, 17.4, 1.6, 13, 15, 3)
- box('web', 0, 17.7, -5.6, 13, 3, 16)
- for (const s of sides) box('buckle', s * 6.8, 17.8, 1.6, 1, 5, 5)
+ box('back', 0, 17.6, -4.8, 10, 13, 12)
+ box('mane:0', 0, 25, -1.4, 9, 3, 6, {pitch: -4})
+ box('tuft:1', 0, 13.8, -11.4, 4, 7, 2, {pitch: 6})
+ for (const s of sides) box('tuft:2', s * 2.9, 14.4, -10.8, 4, 7, 2, {pitch: 6, yaw: -s * 12})
+ // The harness: a girth strap that rounds the ribs and a breast strap.
+ box('web', 0, 17.4, 1.6, 10, 15, 3)
+ box('web', 0, 17.4, 1.95, 13, 11, 3)
+ box('web', 0, 17.7, -4.6, 13, 3, 14)
+ box('web', 0, 17.7, -5.8, 9, 3, 16)
+ for (const s of sides) box('buckle', s * 6.8, 17.8, 1.95, 1, 5, 5)
  box('brass', 0, 25.4, 1.6, 3, 2, 1)
+ for (const s of sides) {
+  bone('cape_' + side(s), s * 5, 25, -6, 'chest')
+  locks(s, [
+   ['mane:1', 5, 24.8, -3.4, 4, 5, 6, 10, 26, 12],
+   ['mane:2', 6.2, 21, -4, 4, 6, 6, 12, 8, 14],
+   ['tuft:0', 5.6, 15.4, -5.6, 3, 6, 6, 10, 6, 10]
+  ])
+ }
 
  bone('neck', 0, 21, -7, 'chest')
- box('mane', 0, 21.6, -12, 12, 6, 5, {pitch: 12})
- box('mane', 0, 26.6, -9, 13, 12, 7, {pitch: 4})
+ box('back', 0, 24, -9.4, 11, 10, 8, {pitch: 16})
+ box('mane:0', 0, 29.4, -7.2, 9, 4, 6, {pitch: 6})
+ box('mane:1', 0, 21.2, -13.2, 5, 6, 2, {pitch: -4})
+ for (const s of sides) box('mane:2', s * 3.9, 22.6, -12.2, 4, 5, 2, {yaw: -s * 20, pitch: -4, roll: s * 6})
  for (const s of sides) {
-  bone('ruff_' + side(s), s * 6, 28, -8.4, 'neck')
-  box('mane', s * 7, 23, -8.6, 4, 10, 8, {roll: s * 9})
+  bone('ruff_' + side(s), s * 5, 28, -9, 'neck')
+  locks(s, [
+   ['mane:2', 5.2, 29, -8.6, 4, 5, 6, 12, 28, 12],
+   ['mane:0', 6.6, 25, -9, 4, 5, 6, 14, 10, 14],
+   ['mane:1', 6.4, 21.4, -9.4, 4, 5, 6, 14, 2, 16]
+  ])
  }
 
  bone('bell', 0, 17.6, -14, 'chest')
@@ -205,37 +237,48 @@ export function model(creature) {
  box('bell', 0, 11.8, -14.8, 5, 1, 5)
 
  bone('head', 0, 25, -11, 'neck')
- box('face', 0, 28.5, -16, 12, 9, 9)
- box('skull', 0, 33.4, -15.6, 9, 2, 7)
- box('root', 0, 26.5, -21.2, 8, 4, 3)
- box('snout', 0, 26.6, -23.9, 6, 3, 5)
- box('nose', 0, 28, -26.7, 3, 2, 1)
- for (const s of sides) box('cheek', s * 6.4, 26.4, -15, 3, 8, 7, {roll: s * 12})
- bone('eyes', 0, 29.4, -20.6, 'head')
- for (const s of sides) box('eye_' + side(s), s * 3.5, 29.4, -20.3, 3, 3, 1)
+ box('face', 0, 28.6, -16, 10, 8, 8)
+ box('skull', 0, 32.8, -15.4, 8, 2, 6)
+ box('root', 0, 26.5, -21, 8, 4, 3)
+ box('snout', 0, 26.6, -23.7, 6, 3, 5)
+ box('nose', 0, 28, -26.5, 3, 2, 1)
+ for (const s of sides) locks(s, [
+  ['mane:1', 5.4, 28.6, -14.6, 3, 5, 5, 14, 10, 10],
+  ['mane:0', 5.6, 25.2, -15.4, 3, 5, 5, 16, 4, 14]
+ ])
+ bone('eyes', 0, 29.4, -20, 'head')
+ for (const s of sides) box('eye_' + side(s), s * 3.1, 29.6, -19.8, 3, 3, 1)
  for (const s of sides) {
-  bone('ear_' + side(s), s * 4.4, 32.6, -15, 'head')
-  box('ear', s * 4.9, 34, -15, 5, 3, 3, {roll: -s * 12, pivot: [s * 4.6, 32.6, -15]})
-  box('skull', s * 5, 35.8, -14.8, 3, 1, 2, {roll: -s * 12, pivot: [s * 4.6, 32.6, -15]})
+  bone('ear_' + side(s), s * 4.2, 32.2, -15, 'head')
+  box('ear', s * 4.7, 33.6, -15, 5, 3, 3, {roll: -s * 12, pivot: [s * 4.4, 32.2, -15]})
+  box('skull', s * 4.8, 35.4, -14.8, 3, 1, 2, {roll: -s * 12, pivot: [s * 4.4, 32.2, -15]})
  }
  bone('jaw', 0, 25, -20.4, 'head')
- box('chin', 0, 23.8, -22.9, 5, 2, 5, {pitch: -7})
- bone('tongue', 0, 25, -23.4, 'jaw')
- box('tongue', 0, 24.8, -24.6, 3, 1, 4, {pitch: -14})
- box('tongue', 0, 23.6, -26.6, 3, 1, 2, {pitch: -50})
+ box('chin', 0, 23.8, -22.7, 5, 2, 5, {pitch: -7})
+ bone('tongue', 0, 25, -23.2, 'jaw')
+ box('tongue', 0, 24.8, -24.4, 3, 1, 4, {pitch: -14})
+ box('tongue', 0, 23.6, -26.4, 3, 1, 2, {pitch: -50})
 
- // The plume climbs off the rump, rolls over the back and falls to one side.
- const curl = [[0, 21.6, 12.6], [0, 27.4, 15.4], [.8, 31.6, 11.8], [3.8, 31.6, 7.2], [8.8, 27.4, 6.6]]
- for (const [i, [w, h]] of [[6, 6], [8, 7], [7, 7], [5, 5]].entries()) {
-  bone('tail_' + i, ...curl[i], i ? 'tail_' + (i - 1) : 'heart')
-  beam('plume', curl[i], curl[i + 1], w, h, 2)
- }
- box('plume', 10, 25.8, 6.4, 3, 3, 3, {roll: 20, yaw: 10})
+ // The plume climbs off the rump, rolls over the back and falls to the left. Two
+ // or three short locks on each bone round the curl.
+ bone('tail_0', 0, 20.8, 12.6)
+ beam('plume:0', [0, 20.4, 12.2], [0, 24.6, 14.8], 5, 5, 2)
+ beam('plume:2', [0, 24.4, 14.8], [0, 28.8, 14.8], 6, 6, 1)
+ bone('tail_1', 0, 28.4, 14.6, 'tail_0')
+ beam('plume:2', [0, 28.2, 15], [0, 31.4, 12], 7, 6, 2)
+ beam('plume:0', [0, 31, 12.6], [0, 31.8, 7.8], 6, 6, 1)
+ bone('tail_2', 1, 31.4, 8.4, 'tail_1')
+ box('plume:2', 1, 30.8, 5.8, 5, 5, 4, {pitch: -32})
+ box('mane:1', 4, 31, 9, 4, 5, 5, {roll: -26})
+ box('mane:2', 5, 29.2, 5.6, 4, 5, 4, {roll: -18})
+ bone('tail_3', 6, 28, 7.4, 'tail_2')
+ box('mane:0', 6.6, 27.4, 8.8, 3, 5, 5, {roll: -12})
+ box('mane:1', 6.8, 25.8, 6.2, 3, 5, 4, {roll: -8})
 
  for (const s of sides) {
   const x = s * 4
   bone('leg_front_' + side(s), x, 17, -6.5, 'chest')
-  box('haunch', x + s * .5, 12.9, -5.4, 5, 9, 6)
+  box('tuft:1', x + s * .5, 13, -5.6, 4, 9, 5)
   bone('shin_front_' + side(s), x, 10.4, -3.8, 'leg_front_' + side(s))
   box('leg', x, 8.2, -5, 4, 10, 4)
   bone('paw_front_' + side(s), x, 3, -6, 'shin_front_' + side(s))
@@ -243,7 +286,10 @@ export function model(creature) {
   box('cuff', x, 3.8, -5.4, 6, 2, 6)
 
   bone('leg_rear_' + side(s), x, 17, 9.5, 'heart')
-  box('haunch', x + s * .8, 15, 9, 5, 8, 8)
+  locks(s, [
+   ['mane:0', 4.8, 17, 9, 4, 6, 7, 8, 8, 12],
+   ['tuft:2', 4.8, 12.8, 9.2, 4, 6, 6, 8, 4, 10]
+  ])
   bone('shin_rear_' + side(s), x, 11, 6.2, 'leg_rear_' + side(s))
   beam('leg', [x, 11, 6.6], [x, 6.4, 12], 4, 5, 1)
   bone('hock_rear_' + side(s), x, 6.4, 12, 'shin_rear_' + side(s))
@@ -257,13 +303,14 @@ export function model(creature) {
 const strand = (freq, damp, limit, more) => ({freq, damp, limit, ...more})
 export const motion = {
  clips: [
-  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: .8, loop: true, rate: 1.13}, {key: 'run', length: .55, loop: true, rate: 4.46},
+  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: .8, loop: true, rate: 1.13}, {key: 'run', length: .6, loop: true, rate: 4.51},
   {key: 'shake', length: 3.4, gesture: true}, hit(), death(2.4)
  ],
  limbs: {front: -1, rear: 1},
  soft: {
   ear_left: strand(5, .6, 11, {slack: .1}), ear_right: strand(5, .6, 11, {slack: .1}),
   ruff_left: strand(3.6, .35, 14, {slack: 0}), ruff_right: strand(3.6, .35, 14, {slack: 0}),
+  cape_left: strand(3.2, .35, 10, {slack: 0}), cape_right: strand(3.2, .35, 10, {slack: 0}),
   tail_0: strand(3, .6, 12, {slack: 0}), tail_1: strand(2.8, .5, 14, {slack: 0}), tail_2: strand(3, .5, 14, {slack: .1}), tail_3: strand(3.4, .6, 14, {slack: .2, thick: 3}),
   bell: strand(1.8, .25, 50, {hang: 1, slack: .2, thick: 2})
  },
@@ -306,17 +353,20 @@ export const motion = {
  // Gathered in the air at .95, stretched as the hind legs push off at .4.
  run(p, u) {
   const bend = cos(2 * PI * (u - .95)), late = cos(2 * PI * (u - 1.03))
-  gait(p, u, {order: gaits.gallop, stride: 11, rise: 3.4, duty: .28, front: {tuck: 36}})
-  p.move('heart', 0, .5 + 1.6 * cos(2 * PI * (u - .98)))
-  p.turn('heart', 7 * bend - 1)
-  p.turn('chest', -11 * bend + 1)
-  p.turn('neck', -6 + 6 * late)
-  p.turn('head', 6 - 1 * late)
-  for (const s of sides) p.turn('ear_' + side(s), 26, 0, s * 8)
-  p.turn('tail_0', 40 - 6 * late)
-  p.turn('tail_1', 40 - 7 * cos(2 * PI * (u - 1.12)))
-  p.turn('tail_2', 26 - 8 * cos(2 * PI * (u - 1.2)))
-  p.turn('tail_3', 10)
+  gait(p, u, {order: gaits.gallop, stride: 13, rise: 3.6, duty: .3, front: {tuck: 26}, rear: {rise: 3.2, tuck: 24}})
+  p.move('heart', 0, .3 + 2.1 * cos(2 * PI * (u - .95)))
+  p.turn('heart', 8 * bend - 1)
+  p.turn('chest', -14 * bend + 1)
+  p.turn('neck', -8 + 8 * late)
+  p.turn('head', 8 - 2 * late)
+  for (const s of sides) {
+   p.turn('ear_' + side(s), 26, 0, s * 8)
+   p.turn('ruff_' + side(s), -3 * late, s * 3)
+  }
+  p.turn('tail_0', 54 - 7 * late)
+  p.turn('tail_1', 56 - 9 * cos(2 * PI * (u - 1.14)))
+  p.turn('tail_2', 48 - 9 * cos(2 * PI * (u - 1.24)))
+  p.turn('tail_3', 26)
   motion.pant(p, u, 1, 1.4)
  },
  // A wave of rolls runs from the nose to the tail and dies away on the way.
@@ -326,8 +376,8 @@ export const motion = {
   p.move('heart', 0, -1.4 * brace)
   p.turn('heart', 0, 0, 5 * roll(.27, .7, .2))
   p.turn('chest', -4 * brace, 0, 6 * roll(.21, .64, .12))
-  p.turn('neck', -12 * brace + 4 * content, 0, 7 * roll(.16, .58, .06))
-  p.turn('head', -6 * brace + 8 * content, 5 * roll(.14, .56, .1), 18 * roll(.14, .56, 0) + 5 * content)
+  p.turn('neck', -12 * brace + 3 * content, 0, 7 * roll(.16, .58, .06))
+  p.turn('head', -6 * brace + 3 * content, 5 * roll(.14, .56, .1), 18 * roll(.14, .56, 0) + 5 * content)
   for (const s of sides) p.turn('ear_' + side(s), 12 * brace, 0, s * 10 * brace)
   p.turn('tail_0', -4 * brace, 0, 12 * roll(.33, .78, .3))
   p.turn('tail_1', 0, 0, 10 * roll(.36, .8, .36))
@@ -353,19 +403,20 @@ export const motion = {
  death(p, u) {
   const kneel = ease(u, .05, .32), sink = ease(u, .2, .52), rest = ease(u, .52, .84), fall = ease(u, .4, .86)
   p.limp(ease(u, .5, .9))
-  p.move('heart', 0, -8.2 * sink)
+  p.move('heart', 0, -8.4 * sink)
   p.turn('heart', -14 * kneel * (1 - sink))
-  p.turn('chest', -1.5 * rest)
-  p.turn('neck', -6 * kneel - 18 * rest)
-  p.turn('head', 10 * kneel * (1 - rest) + 12 * rest, 4 * rest, 7 * rest)
-  p.turn('jaw', -10 * hold(u, .05, .2, .4, .7) + 4 * rest)
+  p.turn('chest', -8.5 * rest)
+  p.turn('neck', -6 * kneel - 20.5 * rest)
+  p.turn('head', 10 * kneel * (1 - rest) - 5 * rest, 5 * rest, 9 * rest)
+  p.turn('jaw', -10 * hold(u, .05, .2, .4, .7) + 5 * rest)
+  p.turn('tongue', 16 * rest)
   for (const s of sides) {
    p.step('front_' + side(s), s * (.6 * kneel + 1.4 * sink), 0, -5 * kneel - 7.8 * sink, 0, -s * 6 * sink)
    p.step('rear_' + side(s), s * 6 * sink, 0, -.6 * sink, 0, -s * 26 * sink)
    p.turn('ear_' + side(s), 20 * rest, 0, s * 14 * rest)
    p.turn('skirt_' + side(s), 0, 0, -s * 74 * sink)
   }
-  ;[84, 89, 43, 34].forEach((angle, i) => p.turn('tail_' + i, angle * fall, 14 * fall))
+  ;[106, 76, 58, 24].forEach((angle, i) => p.turn('tail_' + i, angle * fall, 8 * fall))
   blink(p, 0, [], ease(u, .44, .66))
  }
 }

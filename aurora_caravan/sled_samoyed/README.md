@@ -6,17 +6,17 @@ A samoyed in orange booties leads the sled team. It smiles at every storm, and t
 
 Download the [standalone add-on](sled_samoyed.mcaddon), open the [Blockbench project](sled_samoyed.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:sled_samoyed ~ ~ ~`. This creature rig has 33 bones and 62 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:sled_samoyed ~ ~ ~`. This creature rig has 35 bones and 90 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 6 clips
 
-### All animations · 16.4 s
+### All animations · 16.05 s
 
 ![sled_samoyed full animation reel](previews/sled_samoyed-all.gif)
 
-idle → walk ×3 → run ×5 → shake → hit → death
+idle → walk ×3 → run ×4 → shake → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![sled_samoyed idle](previews/sled_samoyed-idle.gif) | ![sled_samoyed walk](previews/sled_samoyed-walk.gif) |
 
-| [Run](previews/sled_samoyed-run.gif) · 0.55 s · loop | [Shake](previews/sled_samoyed-shake.gif) · 3.4 s · hold |
+| [Run](previews/sled_samoyed-run.gif) · 0.6 s · loop | [Shake](previews/sled_samoyed-shake.gif) · 3.4 s · hold |
 |:---:|:---:|
 | ![sled_samoyed run](previews/sled_samoyed-run.gif) | ![sled_samoyed shake](previews/sled_samoyed-shake.gif) |
 

@@ -6,17 +6,17 @@ A grey lemur whose tail carries three brass orbit rings. It sits up to greet the
 
 [Standalone add-on](orbit_lemur.mcaddon) · [Blockbench project](orbit_lemur.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:orbit_lemur ~ ~ ~`. This rig has 11 bones and 20 cubes.
+Enable both packs and run `/summon modelling:orbit_lemur ~ ~ ~`. This rig has 33 bones and 63 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 13.8 s
 
 ![orbit_lemur full animation reel](previews/orbit_lemur-all.gif)
 
-idle → walk ×3 → salute → hit → death
+idle → walk → salute → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/orbit_lemur-idle.gif) · 3.6 s · loop | [Walk](previews/orbit_lemur-walk.gif) · 0.8 s · loop |
+| [Idle](previews/orbit_lemur-idle.gif) · 4.5 s · loop | [Walk](previews/orbit_lemur-walk.gif) · 2.2 s · loop |
 |:---:|:---:|
 | ![orbit_lemur idle](previews/orbit_lemur-idle.gif) | ![orbit_lemur walk](previews/orbit_lemur-walk.gif) |
 
-| [Salute](previews/orbit_lemur-salute.gif) · 2.8 s · hold | [Hit](previews/orbit_lemur-hit.gif) · 0.4 s · hold |
+| [Salute](previews/orbit_lemur-salute.gif) · 3.4 s · hold | [Hit](previews/orbit_lemur-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![orbit_lemur salute](previews/orbit_lemur-salute.gif) | ![orbit_lemur hit](previews/orbit_lemur-hit.gif) |
 
-[Death](previews/orbit_lemur-death.gif) · 2.2 s · hold
+[Death](previews/orbit_lemur-death.gif) · 2.4 s · hold
 
 ![orbit_lemur death](previews/orbit_lemur-death.gif)
 

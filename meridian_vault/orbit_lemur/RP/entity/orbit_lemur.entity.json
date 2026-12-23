@@ -32,8 +32,8 @@
         "controller.render.modelling.orbit_lemur"
       ],
       "spawn_egg": {
-        "base_color": "#aaa987",
-        "overlay_color": "#e2a95a"
+        "base_color": "#8593aa",
+        "overlay_color": "#1a1626"
       }
     }
   }

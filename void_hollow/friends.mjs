@@ -1,6 +1,7 @@
 import {side} from '../_build/sides.mjs'
 import {addRig} from './rigs/kit.mjs'
 import starfin from './rigs/starfin.mjs'
+import duskcapBun from './rigs/duskcap_bun.mjs'
 // Coordinates use the horizontal center and the bottom of each box.
 export function addFriends(product,products){
  const sides=[-1,1]
@@ -15,24 +16,7 @@ export function addFriends(product,products){
    bone('foot_'+side(s)+'_'+i,a,h,b)(a,0,b,w,h,d,'rock')
   }
  }
- {
-  const bone=create('duskcap_bun','A silent burrower with long, ivory-tipped ears. A Duskcap hardens into a shield of black stone above its single eye.',14,36,
-   'The ears fold back as the bun crouches, then spring upright on a bounding headbutt.',
-   'The front paws land together. The hind paws follow a half beat later, and the ears trail the jump.',.85,1.65)
-  const head=bone('head',0,11,-2)
-  head(0,7,-2,16,11,12,'iris')
-  head(0,17,-2,20,2,15,'brim')
-  head(0,19,-2,14,2,11,'brim')
-  head(0,21,-2,8,1,7,'brim')
-  for(const s of sides){
-   const ear=bone('ear_'+side(s),s*5,19,-3)
-   ear(s*5,19,-3,4,10,3,'petal')
-   ear(s*5,29,-3,2,1,2,'bone')
-  }
-  bone('body',0,6,2)(0,2,2,13,9,12,'rock')
-  bone('tail',0,6,8)(0,4,9,5,5,5,'armor')
-  paws(bone,4,4,4,4,5)
- }
+ addRig(product,products,duskcapBun)
  {
   const bone=create('lantern_kit','An obsidian fox with a blade-like ruff. A violet ember burns at the tip of its brush.',10,35,
    'The kit leans back, lashes its brush and pounces with both front paws.',

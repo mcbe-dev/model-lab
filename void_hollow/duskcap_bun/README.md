@@ -1,6 +1,6 @@
 # Duskcap Bun
 
-A silent burrower with long, ivory-tipped ears. A Duskcap hardens into a shield of black stone above its single eye.
+A silent burrower with long, ivory-tipped ears. A Duskcap grows on its head like a hat and shades its single eye.
 
 The first bun to hear a crystal fall drums three times on the basalt. Its stolen mushroom cap muffles the echo, so a Sentinel can tell which tunnel to open.
 
@@ -8,7 +8,7 @@ The first bun to hear a crystal fall drums three times on the basalt. Its stolen
 
 [Blockbench project](duskcap_bun.bbmodel) · [Individual add-on](duskcap_bun.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-51 cubes · 50 bones · 256×256 atlas · [32×32 gallery icon](duskcap_bun.png)
+106 cubes · 68 bones · 320×248 atlas · [32×32 gallery icon](duskcap_bun.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 20.3 s
 
 ![duskcap_bun full animation reel](previews/duskcap_bun-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/duskcap_bun-summon.gif) · 1.2 s · hold | [Idle](previews/duskcap_bun-idle.gif) · 3.2 s · loop |
+| [Summon](previews/duskcap_bun-summon.gif) · 1.2 s · hold | [Idle](previews/duskcap_bun-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![duskcap_bun summon](previews/duskcap_bun-summon.gif) | ![duskcap_bun idle](previews/duskcap_bun-idle.gif) |
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The front paws land together. The hind paws follow a half beat later, and the ears trail the jump.
+The front paws land one after the other. The long hind feet swing past them and land together, and the ears trail behind.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

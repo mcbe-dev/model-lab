@@ -220,7 +220,7 @@ export const motion = {
  munch(p, u) {
   // Down onto the bottom, both paws to the stem, a bite, a proud look at it, a second bite.
   const sit = stops(u, [[.04, 0], [.19, 1.06], [.24, .98], [.29, 1], [.8, 1], [.84, 1.05], [.96, 0]]), dip = accent(u, .05, .05, .06) + .6 * accent(u, .95, .05, .05)
-  const grab = ramp(u, .15, .3) - ramp(u, .78, .92), look = hold(u, .45, .5, .55, .6)
+  const grab = ramp(u, .12, .32) - ramp(u, .76, .96), look = hold(u, .45, .5, .55, .6)
   const plop = wobble(u, .19, 7, 12), sway = hold(u, .3, .36, .74, .8) * wave(u, .1, 3)
   motion.chew(p, hold(u, .3, .32, .42, .45) + hold(u, .61, .63, .73, .76), u, 8)
   p.turn('heart', 58 * sit - 5 * dip, 0, 3 * sway)

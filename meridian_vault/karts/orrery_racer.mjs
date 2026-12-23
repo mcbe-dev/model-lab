@@ -1,5 +1,5 @@
-import {sides,clamp,smooth,hump,drop,bounce} from '../kit.mjs'
-import {effects,bay,helm,axle} from './bodywork.mjs'
+import {sides,clamp,smooth,hump,hold,drop,bounce} from '../kit.mjs'
+import {side,effects,helm,axle} from './bodywork.mjs'
 import {shove,steer,body,droop,ring as swing,gates as doors} from './moves.mjs'
 const {sin,cos,PI,abs,min,max}=Math
 
@@ -40,6 +40,35 @@ function orbit(b,X,y,z,s,r){
  const o=r>3?1.7:1.5
  b('ivory',X+s*(r>3?.9:.5),y+o,z+o,1,1,1)
 }
+// The engine bay rests inside the engine block: a round-mouthed booster on the center line, a canister
+// under each roof slot and the item orb below the hatch.
+function bay(j,b){
+ const z=10.9,y=8
+ j('booster',0,y,z,'body')
+ b('bronze',0,y,z-.6,4,4,3)
+ // An open bell: a gold rim around a dark mouth with a lit core.
+ for(const s of sides){
+  b('gold',0,y+s*2,z+1.5,5,1,1)
+  b('gold',s*2,y,z+1.5,1,3,1)
+ }
+ b('ink',0,y,z+1.1,3,3,1)
+ b('jade',0,y,z+1.35,1,1,1)
+ j('flame',0,y,z-1,'booster')
+ b('star',0,y,z-.5,2,2,1)
+ for(const s of sides){
+  const n=side(s),x=s*2.5,Y=9.5,Z=11.3
+  j('tank_'+n,x,Y,Z,'body')
+  b('ivory',x,Y,Z-.5,2,2,2)
+  b('gold',x,Y,Z+1,2,2,1)
+  b('jade',x,Y,Z+1.3,1,1,1)
+  j('fin_'+n,x+s*.9,Y+.9,Z,'tank_'+n)
+  b('teal',x+s*1.2,Y,Z-.5,1,2,3)
+  j('jet_'+n,x,Y,Z-1,'tank_'+n)
+  b('jade',x,Y,Z,1,1,2)
+ }
+ j('orb',0,9,11.2,'body')
+ b('star',0,9,11.2,2,2,2)
+}
 // Light runs outward through the orrery: the sun flares first, then the inner planet, then the outer one.
 function flare(q,u,at,amp=1){
  const wave=d=>amp*shove(u,at+d,.04,.16)
@@ -54,7 +83,7 @@ export default {
  story:'An open-wheel vault racer with a starlight headlamp in its nose. Behind the seat the engine turns a brass orrery: a sun, an inner planet on an arm and an outer planet that rides the great ring. Its booster hides inside the engine until a boost slides it out.',
  view:{span:49,center:11.5,yaw:.9,pitch:.32},size:{width:1.4,height:1},egg:['#2b243b','#16c7aa'],seat:[0,7,1],
  spins:{ring:{axis:2,rate:rate(180,360,900)},arm:{axis:2,rate:rate(-360,-720,-1440)},sun:{axis:2,rate:rate(-180,-180,-540)}},
- spec:{out:4.4,tank:[0,3.6],splay:22,hatch:96,orbRise:17,spinner:'ring',spin:'roll',spinSign:1,sag:.3,slump:[3,4.5]},paints,
+ spec:{out:4.4,tank:[0,4],splay:22,hatch:96,orbRise:17,spinner:'ring',spin:'roll',spinSign:1,sag:.3,slump:[3,4.5]},paints,
  build({j,b,K}){
   j('body',0,5,0,'heart')
   // Floor pan and the tapered nose around the headlamp.
@@ -90,7 +119,9 @@ export default {
    b('ivory',s*6,8.6,-.2,3,1,8)
    b('gold',s*8.1,6.2,-.2,1,1,8)
    b('ink',s*6.25,3.9,.1,4,1,9)
-   b('night',s*5.8,9.7,2.2,2,1,5,0,-24)
+   // A solid fairing climbs from the deck toward the engine.
+   b('night',s*5.9,9.7,2,2,1,5,0,-24)
+   b('night',s*5.9,9.5,3.1,2,1,2)
   }
   // Bucket seat with a rolled edge and side bolsters.
   b('robe',0,5.5,.6,6,1,6)
@@ -119,7 +150,7 @@ export default {
   // Rear wing on raked struts above the gates.
   j('wing',0,11,13,'body')
   for(const s of sides){
-   b('ink',s*4.2,14,13.7,1,7,1,0,20)
+   b('ink',s*4.2,14,14,1,7,1,0,20)
    b('night',s*8.4,16.6,15.6,1,4,5)
    b('gold',s*8.1,18.8,15.6,1,1,4)
   }
@@ -159,16 +190,16 @@ export default {
    j('gate_'+(s>0?'l':'r'),s*3.1,7.6,13.8,'body')
    b('night',s*1.55,7.6,14.1,3,6,1)
    b('gold',s*.9,7.6,14.5,1,2,1)
-   b('ivory',s*2.2,9.4,14.4,1,1,1)
+   for(const y of [5.8,9.4])b('bronze',s*1.7,y,14.4,2,1,1)
   }
-  bay(j,b,K,{y:8,back:13.4,center:11.2,bell:4,tankX:2.5,tankY:9.5,tank:3})
+  bay(j,b)
   axle(j,b,K,{front:true,x:8.5,z:-10,r:3,w:3,rim:orbit})
   axle(j,b,K,{x:9,z:9,r:4,w:4,rim:orbit})
   // Wishbones reach from the hubs into the nose and the engine. They stay with the wheels.
   j('axles',0,3,0,'heart')
   for(const s of sides){
    for(const f of sides)b(f>0?'bronze':'gold',s*4.7,4.3+f*.15,-10+f*.6,4,1,1,-s*20,0,s*f*12)
-   b('ivory',s*4.9,6.1,-10,1,4,1,s*50)
+   b('bronze',s*4.65,6.1,-10,1,4,1,s*48)
    b('bronze',s*5.8,4.8,9.5,3,1,1,-s*30)
   }
   effects(j,b,9,4,9)
@@ -202,7 +233,13 @@ export default {
  moves:{
   idle(q,u){const k=1+.1*sin(PI*u)**2;q.size('sun',k,k,k)},
   boost(q,u,K,base){base.boost(q,u,K);flare(q,u,.13)},
-  nitro(q,u,K,base){base.nitro(q,u,K);if(u<.29)flare(q,u,.08);else flare(q,u,.3)},
+  // The canisters rise through the roof, then slide out onto its rails, clear of the wing struts.
+  nitro(q,u,K,base){
+   base.nitro(q,u,K)
+   const out=hold(u,.19,.27,.68,.76)
+   for(const s of sides)q.move('tank_'+side(s),s*3.5*out,0,-.3*out)
+   if(u<.29)flare(q,u,.08);else flare(q,u,.3)
+  },
   start(q,u,K,base){base.start(q,u,K);flare(q,u,u<.25?.05:u<.46?.26:u<.75?.47:.75)},
   // An oil slick: the tail swings twice and the steering answers a moment later.
   slip(q,u,K){
@@ -220,7 +257,14 @@ export default {
    body(q,K,{dip:2*land,pitch:.6*swing(u,.38,1,2)})
    flare(q,u,.36,.9)
   },
+  // The orb leaves with a flare. The shared clip parks it out ahead on its last frame, so hold the frame before.
+  item(q,u,K,base){base.item(q,min(u,.979),K);flare(q,u,.36)},
   finish(q,u,K,base){base.finish(q,u,K);flare(q,u,u<.27?.14:u<.41?.28:.42)},
-  show_off(q,u,K,base){base.show_off(q,u,K);flare(q,u,u<.59?.3:u<.76?.6:.78,1.2)}
+  show_off(q,u,K,base){
+   base.show_off(q,u,K)
+   const round=hold(u,0,.1,.44,.56),a=8*PI*u
+   body(q,K,{pitch:.6*cos(a)*round,roll:.6*sin(a)*round,dip:-.8*round})
+   flare(q,u,u<.59?.3:u<.76?.6:.78,1.2)
+  }
  }
 }

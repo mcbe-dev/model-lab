@@ -1,18 +1,18 @@
 # Vane Lantern
 
-A lamp stove that drinks the aurora. Four wind cups spin on its roof and its window glows brighter the harder the sky shimmers.
+A lamp stove that drinks the aurora. Four wind cups spin on its roof and its window glows brighter the harder the sky shimmers. When the sky is rich it swings its shutters open and lets the light out.
 
 ![Vane Lantern 3d](previews/vane_lantern-3d.png)
 
 Download the [standalone add-on](vane_lantern.mcaddon), open the [Blockbench project](vane_lantern.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:vane_lantern ~ ~ ~`. This creature rig has 6 bones and 22 cubes. The entity has 16 health. It plays `gather` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:vane_lantern ~ ~ ~`. This creature rig has 16 bones and 90 cubes. The entity has 16 health. It plays `gather` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 16.7 s
 
 ![vane_lantern full animation reel](previews/vane_lantern-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vane_lantern idle](previews/vane_lantern-idle.gif) | ![vane_lantern drift](previews/vane_lantern-drift.gif) |
 
-| [Gather](previews/vane_lantern-gather.gif) · 3.2 s · hold | [Hit](previews/vane_lantern-hit.gif) · 0.4 s · hold |
+| [Gather](previews/vane_lantern-gather.gif) · 6 s · hold | [Hit](previews/vane_lantern-hit.gif) · 0.6 s · hold |
 |:---:|:---:|
 | ![vane_lantern gather](previews/vane_lantern-gather.gif) | ![vane_lantern hit](previews/vane_lantern-hit.gif) |
 
-[Death](previews/vane_lantern-death.gif) · 2.2 s · hold
+[Death](previews/vane_lantern-death.gif) · 3.2 s · hold
 
 ![vane_lantern death](previews/vane_lantern-death.gif)
 

@@ -1,18 +1,18 @@
 # Cooker Hopper
 
-A rice cooker that sits on its own little stove and gets about on one bamboo spring. The lid rattles and lets off a puff of steam every time it lands.
+A rice cooker that sits on its own little stove and gets about on one big brass spring. The lid rattles and lets off a puff of steam every time it lands.
 
 ![Cooker Hopper 3d](previews/cooker_hopper-3d.png)
 
 [Standalone add-on](cooker_hopper.mcaddon) · [Blockbench project](cooker_hopper.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:cooker_hopper ~ ~ ~`. This creature rig has 6 bones and 26 cubes. The entity has 24 health. It plays `boil` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cooker_hopper ~ ~ ~`. This creature rig has 14 bones and 66 cubes. The entity has 24 health. It plays `boil` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 11.2 s
 
 ![cooker_hopper full animation reel](previews/cooker_hopper-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![cooker_hopper idle](previews/cooker_hopper-idle.gif) | ![cooker_hopper hop](previews/cooker_hopper-hop.gif) |
 
-| [Boil](previews/cooker_hopper-boil.gif) · 2.6 s · hold | [Hit](previews/cooker_hopper-hit.gif) · 0.4 s · hold |
+| [Boil](previews/cooker_hopper-boil.gif) · 2.6 s · hold | [Hit](previews/cooker_hopper-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![cooker_hopper boil](previews/cooker_hopper-boil.gif) | ![cooker_hopper hit](previews/cooker_hopper-hit.gif) |
 
-[Death](previews/cooker_hopper-death.gif) · 2 s · hold
+[Death](previews/cooker_hopper-death.gif) · 2.4 s · hold
 
 ![cooker_hopper death](previews/cooker_hopper-death.gif)
 

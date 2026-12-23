@@ -6,17 +6,17 @@ A river sampan that left the water for the courtyard. The stove in its cabin hea
 
 [Standalone add-on](fan_sampan.mcaddon) · [Blockbench project](fan_sampan.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:fan_sampan ~ ~ ~`. This creature rig has 6 bones and 26 cubes. The entity has 26 health. It plays `swerve` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:fan_sampan ~ ~ ~`. This creature rig has 11 bones and 79 cubes. The entity has 26 health. It plays `swerve` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 10.2 s
 
 ![fan_sampan full animation reel](previews/fan_sampan-all.gif)
 
-idle → glide ×3 → swerve → hit → death
+idle → glide → swerve → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/fan_sampan-idle.gif) · 2 s · loop | [Glide](previews/fan_sampan-glide.gif) · 1 s · loop |
+| [Idle](previews/fan_sampan-idle.gif) · 2 s · loop | [Glide](previews/fan_sampan-glide.gif) · 2 s · loop |
 |:---:|:---:|
 | ![fan_sampan idle](previews/fan_sampan-idle.gif) | ![fan_sampan glide](previews/fan_sampan-glide.gif) |
 
-| [Swerve](previews/fan_sampan-swerve.gif) · 2.4 s · hold | [Hit](previews/fan_sampan-hit.gif) · 0.4 s · hold |
+| [Swerve](previews/fan_sampan-swerve.gif) · 2.4 s · hold | [Hit](previews/fan_sampan-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![fan_sampan swerve](previews/fan_sampan-swerve.gif) | ![fan_sampan hit](previews/fan_sampan-hit.gif) |
 
-[Death](previews/fan_sampan-death.gif) · 2 s · hold
+[Death](previews/fan_sampan-death.gif) · 2.4 s · hold
 
 ![fan_sampan death](previews/fan_sampan-death.gif)
 

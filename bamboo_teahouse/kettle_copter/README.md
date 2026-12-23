@@ -6,17 +6,17 @@ A cast-iron kettle that learned to fly from the bamboo dragonfly toys sold at th
 
 [Standalone add-on](kettle_copter.mcaddon) · [Blockbench project](kettle_copter.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:kettle_copter ~ ~ ~`. This creature rig has 5 bones and 25 cubes. The entity has 20 health. It plays `pour` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kettle_copter ~ ~ ~`. This creature rig has 11 bones and 73 cubes. The entity has 20 health. It plays `pour` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 13.4 s
 
 ![kettle_copter full animation reel](previews/kettle_copter-all.gif)
 
-idle → fly ×3 → pour → hit → death
+idle → fly → pour → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kettle_copter-idle.gif) · 2 s · loop | [Fly](previews/kettle_copter-fly.gif) · 1 s · loop |
+| [Idle](previews/kettle_copter-idle.gif) · 4 s · loop | [Fly](previews/kettle_copter-fly.gif) · 2 s · loop |
 |:---:|:---:|
 | ![kettle_copter idle](previews/kettle_copter-idle.gif) | ![kettle_copter fly](previews/kettle_copter-fly.gif) |
 
-| [Pour](previews/kettle_copter-pour.gif) · 3 s · hold | [Hit](previews/kettle_copter-hit.gif) · 0.4 s · hold |
+| [Pour](previews/kettle_copter-pour.gif) · 3.4 s · hold | [Hit](previews/kettle_copter-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![kettle_copter pour](previews/kettle_copter-pour.gif) | ![kettle_copter hit](previews/kettle_copter-hit.gif) |
 
-[Death](previews/kettle_copter-death.gif) · 2.2 s · hold
+[Death](previews/kettle_copter-death.gif) · 2.6 s · hold
 
 ![kettle_copter death](previews/kettle_copter-death.gif)
 

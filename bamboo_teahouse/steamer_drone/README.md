@@ -6,13 +6,13 @@ Two bamboo rotors and a charcoal stove between them. It flies steamer baskets fr
 
 [Standalone add-on](steamer_drone.mcaddon) · [Blockbench project](steamer_drone.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:steamer_drone ~ ~ ~`. This creature rig has 9 bones and 38 cubes. The entity has 30 health. It plays `deliver` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:steamer_drone ~ ~ ~`. This creature rig has 16 bones and 76 cubes. The entity has 30 health. It plays `deliver` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 12.15 s
 
 ![steamer_drone full animation reel](previews/steamer_drone-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![steamer_drone idle](previews/steamer_drone-idle.gif) | ![steamer_drone fly](previews/steamer_drone-fly.gif) |
 
-| [Deliver](previews/steamer_drone-deliver.gif) · 3.4 s · hold | [Hit](previews/steamer_drone-hit.gif) · 0.4 s · hold |
+| [Deliver](previews/steamer_drone-deliver.gif) · 3.4 s · hold | [Hit](previews/steamer_drone-hit.gif) · 0.45 s · hold |
 |:---:|:---:|
 | ![steamer_drone deliver](previews/steamer_drone-deliver.gif) | ![steamer_drone hit](previews/steamer_drone-hit.gif) |
 
-[Death](previews/steamer_drone-death.gif) · 2.2 s · hold
+[Death](previews/steamer_drone-death.gif) · 2.4 s · hold
 
 ![steamer_drone death](previews/steamer_drone-death.gif)
 

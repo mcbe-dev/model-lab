@@ -6,13 +6,13 @@ A tea roaster on four wheels. It turns fresh leaves in its bamboo drum over a ch
 
 [Standalone add-on](roaster_cart.mcaddon) · [Blockbench project](roaster_cart.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:roaster_cart ~ ~ ~`. This creature rig has 6 bones and 30 cubes. The entity has 34 health. It plays `roast` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:roaster_cart ~ ~ ~`. This creature rig has 14 bones and 88 cubes. The entity has 34 health. It plays `roast` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 11.6 s
 
 ![roaster_cart full animation reel](previews/roaster_cart-all.gif)
 
@@ -28,11 +28,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![roaster_cart idle](previews/roaster_cart-idle.gif) | ![roaster_cart roll](previews/roaster_cart-roll.gif) |
 
-| [Roast](previews/roaster_cart-roast.gif) · 3 s · hold | [Hit](previews/roaster_cart-hit.gif) · 0.4 s · hold |
+| [Roast](previews/roaster_cart-roast.gif) · 3 s · hold | [Hit](previews/roaster_cart-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![roaster_cart roast](previews/roaster_cart-roast.gif) | ![roaster_cart hit](previews/roaster_cart-hit.gif) |
 
-[Death](previews/roaster_cart-death.gif) · 2 s · hold
+[Death](previews/roaster_cart-death.gif) · 2.4 s · hold
 
 ![roaster_cart death](previews/roaster_cart-death.gif)
 

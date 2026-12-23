@@ -1,12 +1,12 @@
 # Piston Cycle
 
-A racing cycle with a boiler for a tank and a piston that hammers under the seat. The tail hides a thruster that the yard riders swear is not allowed.
+A racing cycle with a boiler for a tank and a piston that hammers the rear wheel round. The tail hides a thruster that the yard riders swear is not allowed.
 
 ![Piston Cycle 3d](previews/piston_cycle-3d.png)
 
 [Standalone add-on](piston_cycle.mcaddon) · [Blockbench project](piston_cycle.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:piston_cycle ~ ~ ~`. This vehicle rig has 34 bones and 70 cubes. The entity has 30 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:piston_cycle ~ ~ ~`. This vehicle rig has 40 bones and 146 cubes. The entity has 30 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 

@@ -6,7 +6,7 @@ The first kart the foundry built for the yard races. A furnace sits behind the s
 
 [Standalone add-on](ingot_kart.mcaddon) · [Blockbench project](ingot_kart.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:ingot_kart ~ ~ ~`. This vehicle rig has 35 bones and 88 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ingot_kart ~ ~ ~`. This vehicle rig has 39 bones and 137 cubes. The entity has 40 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 

@@ -1,18 +1,18 @@
 # Dawn Rooster
 
-A rooster who wakes the kitchen before the first bun goes into the steamer. It crows from the roof ridge and then struts the tables looking for crumbs.
+A proud rooster who wakes the kitchen before the first bun goes into the steamer. The small brass gong on its chest hums along with every crow.
 
 ![Dawn Rooster 3d](previews/dawn_rooster-3d.png)
 
 [Standalone add-on](dawn_rooster.mcaddon) · [Blockbench project](dawn_rooster.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:dawn_rooster ~ ~ ~`. This creature rig has 9 bones and 20 cubes. The entity has 10 health. It plays `crow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:dawn_rooster ~ ~ ~`. This creature rig has 39 bones and 103 cubes. The entity has 10 health. It plays `crow` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 14.6 s
 
 ![dawn_rooster full animation reel](previews/dawn_rooster-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/dawn_rooster-idle.gif) · 3.2 s · loop | [Walk](previews/dawn_rooster-walk.gif) · 0.8 s · loop |
+| [Idle](previews/dawn_rooster-idle.gif) · 4 s · loop | [Walk](previews/dawn_rooster-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![dawn_rooster idle](previews/dawn_rooster-idle.gif) | ![dawn_rooster walk](previews/dawn_rooster-walk.gif) |
 
-| [Crow](previews/dawn_rooster-crow.gif) · 3 s · hold | [Hit](previews/dawn_rooster-hit.gif) · 0.4 s · hold |
+| [Crow](previews/dawn_rooster-crow.gif) · 3.6 s · hold | [Hit](previews/dawn_rooster-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![dawn_rooster crow](previews/dawn_rooster-crow.gif) | ![dawn_rooster hit](previews/dawn_rooster-hit.gif) |
 
-[Death](previews/dawn_rooster-death.gif) · 2.2 s · hold
+[Death](previews/dawn_rooster-death.gif) · 2.6 s · hold
 
 ![dawn_rooster death](previews/dawn_rooster-death.gif)
 

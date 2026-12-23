@@ -6,17 +6,17 @@ A mantis that took up chopsticks and never put them down. It will hand a dumplin
 
 [Standalone add-on](chopstick_mantis.mcaddon) · [Blockbench project](chopstick_mantis.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:chopstick_mantis ~ ~ ~`. This creature rig has 11 bones and 26 cubes. The entity has 10 health. It plays `offer` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:chopstick_mantis ~ ~ ~`. This creature rig has 37 bones and 75 cubes. The entity has 10 health. It plays `offer` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.5 s
+### All animations · 15 s
 
 ![chopstick_mantis full animation reel](previews/chopstick_mantis-all.gif)
 
-idle → walk ×3 → offer → hit → death
+idle → walk ×2 → offer → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/chopstick_mantis-idle.gif) · 3.2 s · loop | [Walk](previews/chopstick_mantis-walk.gif) · 1 s · loop |
+| [Idle](previews/chopstick_mantis-idle.gif) · 4.8 s · loop | [Walk](previews/chopstick_mantis-walk.gif) · 1.4 s · loop |
 |:---:|:---:|
 | ![chopstick_mantis idle](previews/chopstick_mantis-idle.gif) | ![chopstick_mantis walk](previews/chopstick_mantis-walk.gif) |
 
-| [Offer](previews/chopstick_mantis-offer.gif) · 2.8 s · hold | [Hit](previews/chopstick_mantis-hit.gif) · 0.4 s · hold |
+| [Offer](previews/chopstick_mantis-offer.gif) · 3.6 s · hold | [Hit](previews/chopstick_mantis-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![chopstick_mantis offer](previews/chopstick_mantis-offer.gif) | ![chopstick_mantis hit](previews/chopstick_mantis-hit.gif) |
 
-[Death](previews/chopstick_mantis-death.gif) · 2.2 s · hold
+[Death](previews/chopstick_mantis-death.gif) · 2.4 s · hold
 
 ![chopstick_mantis death](previews/chopstick_mantis-death.gif)
 

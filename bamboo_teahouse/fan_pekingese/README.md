@@ -6,13 +6,13 @@ A pekingese who carries a red folding fan where its tail should be. It opens the
 
 [Standalone add-on](fan_pekingese.mcaddon) · [Blockbench project](fan_pekingese.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:fan_pekingese ~ ~ ~`. This creature rig has 17 bones and 24 cubes. The entity has 16 health. It plays `flourish` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:fan_pekingese ~ ~ ~`. This creature rig has 32 bones and 81 cubes. The entity has 16 health. It plays `flourish` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 14.6 s
 
 ![fan_pekingese full animation reel](previews/fan_pekingese-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/fan_pekingese-idle.gif) · 3.4 s · loop | [Walk](previews/fan_pekingese-walk.gif) · 0.6 s · loop |
+| [Idle](previews/fan_pekingese-idle.gif) · 4.4 s · loop | [Walk](previews/fan_pekingese-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![fan_pekingese idle](previews/fan_pekingese-idle.gif) | ![fan_pekingese walk](previews/fan_pekingese-walk.gif) |
 
-| [Flourish](previews/fan_pekingese-flourish.gif) · 3 s · hold | [Hit](previews/fan_pekingese-hit.gif) · 0.4 s · hold |
+| [Flourish](previews/fan_pekingese-flourish.gif) · 3.4 s · hold | [Hit](previews/fan_pekingese-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![fan_pekingese flourish](previews/fan_pekingese-flourish.gif) | ![fan_pekingese hit](previews/fan_pekingese-hit.gif) |
 
-[Death](previews/fan_pekingese-death.gif) · 2.2 s · hold
+[Death](previews/fan_pekingese-death.gif) · 2.6 s · hold
 
 ![fan_pekingese death](previews/fan_pekingese-death.gif)
 

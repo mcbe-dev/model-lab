@@ -6,13 +6,13 @@ A piglet small enough to sleep in a teacup, and it insists on doing so. It hops 
 
 [Standalone add-on](teacup_piglet.mcaddon) · [Blockbench project](teacup_piglet.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:teacup_piglet ~ ~ ~`. This juvenile rig has 8 bones and 27 cubes. The entity has 8 health. It plays `dunk` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:teacup_piglet ~ ~ ~`. This juvenile rig has 23 bones and 102 cubes. The entity has 8 health. It plays `dunk` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.9 s
+### All animations · 14.5 s
 
 ![teacup_piglet full animation reel](previews/teacup_piglet-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/teacup_piglet-idle.gif) · 2.6 s · loop | [Hop](previews/teacup_piglet-hop.gif) · 0.8 s · loop |
+| [Idle](previews/teacup_piglet-idle.gif) · 4.4 s · loop | [Hop](previews/teacup_piglet-hop.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![teacup_piglet idle](previews/teacup_piglet-idle.gif) | ![teacup_piglet hop](previews/teacup_piglet-hop.gif) |
 
-| [Dunk](previews/teacup_piglet-dunk.gif) · 2.6 s · hold | [Hit](previews/teacup_piglet-hit.gif) · 0.4 s · hold |
+| [Dunk](previews/teacup_piglet-dunk.gif) · 3.2 s · hold | [Hit](previews/teacup_piglet-hit.gif) · 0.7 s · hold |
 |:---:|:---:|
 | ![teacup_piglet dunk](previews/teacup_piglet-dunk.gif) | ![teacup_piglet hit](previews/teacup_piglet-hit.gif) |
 
-[Death](previews/teacup_piglet-death.gif) · 2 s · hold
+[Death](previews/teacup_piglet-death.gif) · 2.6 s · hold
 
 ![teacup_piglet death](previews/teacup_piglet-death.gif)
 

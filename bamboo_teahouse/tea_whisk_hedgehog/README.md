@@ -6,17 +6,17 @@ A hedgehog whose spines grew in like the tines of a bamboo tea whisk. It froths 
 
 [Standalone add-on](tea_whisk_hedgehog.mcaddon) · [Blockbench project](tea_whisk_hedgehog.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:tea_whisk_hedgehog ~ ~ ~`. This creature rig has 8 bones and 29 cubes. The entity has 12 health. It plays `whisk` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tea_whisk_hedgehog ~ ~ ~`. This creature rig has 26 bones and 86 cubes. The entity has 12 health. It plays `whisk` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 13 s
 
 ![tea_whisk_hedgehog full animation reel](previews/tea_whisk_hedgehog-all.gif)
 
-idle → walk ×4 → whisk → hit → death
+idle → walk ×5 → whisk → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tea_whisk_hedgehog-idle.gif) · 3.2 s · loop | [Walk](previews/tea_whisk_hedgehog-walk.gif) · 0.7 s · loop |
+| [Idle](previews/tea_whisk_hedgehog-idle.gif) · 4 s · loop | [Walk](previews/tea_whisk_hedgehog-walk.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![tea_whisk_hedgehog idle](previews/tea_whisk_hedgehog-idle.gif) | ![tea_whisk_hedgehog walk](previews/tea_whisk_hedgehog-walk.gif) |
 
-| [Whisk](previews/tea_whisk_hedgehog-whisk.gif) · 2.4 s · hold | [Hit](previews/tea_whisk_hedgehog-hit.gif) · 0.4 s · hold |
+| [Whisk](previews/tea_whisk_hedgehog-whisk.gif) · 3.2 s · hold | [Hit](previews/tea_whisk_hedgehog-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![tea_whisk_hedgehog whisk](previews/tea_whisk_hedgehog-whisk.gif) | ![tea_whisk_hedgehog hit](previews/tea_whisk_hedgehog-hit.gif) |
 
-[Death](previews/tea_whisk_hedgehog-death.gif) · 2 s · hold
+[Death](previews/tea_whisk_hedgehog-death.gif) · 2.4 s · hold
 
 ![tea_whisk_hedgehog death](previews/tea_whisk_hedgehog-death.gif)
 

@@ -6,13 +6,13 @@ A pangolin whose scales are porcelain soup spoons. It rolls into a ball when sta
 
 [Standalone add-on](spoon_pangolin.mcaddon) · [Blockbench project](spoon_pangolin.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:spoon_pangolin ~ ~ ~`. This creature rig has 15 bones and 21 cubes. The entity has 18 health. It plays `curl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:spoon_pangolin ~ ~ ~`. This creature rig has 28 bones and 83 cubes. The entity has 18 health. It plays `curl` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.2 s
+### All animations · 16.5 s
 
 ![spoon_pangolin full animation reel](previews/spoon_pangolin-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/spoon_pangolin-idle.gif) · 3.4 s · loop | [Walk](previews/spoon_pangolin-walk.gif) · 0.9 s · loop |
+| [Idle](previews/spoon_pangolin-idle.gif) · 4 s · loop | [Walk](previews/spoon_pangolin-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![spoon_pangolin idle](previews/spoon_pangolin-idle.gif) | ![spoon_pangolin walk](previews/spoon_pangolin-walk.gif) |
 
-| [Curl](previews/spoon_pangolin-curl.gif) · 3.4 s · hold | [Hit](previews/spoon_pangolin-hit.gif) · 0.4 s · hold |
+| [Curl](previews/spoon_pangolin-curl.gif) · 5.5 s · hold | [Hit](previews/spoon_pangolin-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![spoon_pangolin curl](previews/spoon_pangolin-curl.gif) | ![spoon_pangolin hit](previews/spoon_pangolin-hit.gif) |
 
-[Death](previews/spoon_pangolin-death.gif) · 2.4 s · hold
+[Death](previews/spoon_pangolin-death.gif) · 2.6 s · hold
 
 ![spoon_pangolin death](previews/spoon_pangolin-death.gif)
 

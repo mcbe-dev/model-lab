@@ -6,17 +6,17 @@ A goat who brings fresh herbs down from the terraces in two baskets. It carries 
 
 [Standalone add-on](herb_goat.mcaddon) · [Blockbench project](herb_goat.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:herb_goat ~ ~ ~`. This creature rig has 14 bones and 32 cubes. The entity has 20 health. It plays `butt` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:herb_goat ~ ~ ~`. This creature rig has 38 bones and 121 cubes. The entity has 20 health. It plays `butt` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 14.2 s
 
 ![herb_goat full animation reel](previews/herb_goat-all.gif)
 
-idle → walk ×3 → butt → hit → death
+idle → walk ×4 → butt → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/herb_goat-idle.gif) · 3.8 s · loop | [Walk](previews/herb_goat-walk.gif) · 0.8 s · loop |
+| [Idle](previews/herb_goat-idle.gif) · 4.4 s · loop | [Walk](previews/herb_goat-walk.gif) · 0.65 s · loop |
 |:---:|:---:|
 | ![herb_goat idle](previews/herb_goat-idle.gif) | ![herb_goat walk](previews/herb_goat-walk.gif) |
 
-| [Butt](previews/herb_goat-butt.gif) · 2.8 s · hold | [Hit](previews/herb_goat-hit.gif) · 0.4 s · hold |
+| [Butt](previews/herb_goat-butt.gif) · 3.2 s · hold | [Hit](previews/herb_goat-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![herb_goat butt](previews/herb_goat-butt.gif) | ![herb_goat hit](previews/herb_goat-hit.gif) |
 
-[Death](previews/herb_goat-death.gif) · 2.4 s · hold
+[Death](previews/herb_goat-death.gif) · 2.6 s · hold
 
 ![herb_goat death](previews/herb_goat-death.gif)
 

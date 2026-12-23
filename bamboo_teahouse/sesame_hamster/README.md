@@ -6,13 +6,13 @@ A hamster who stole one sesame ball and has been carrying it ever since. It stuf
 
 [Standalone add-on](sesame_hamster.mcaddon) · [Blockbench project](sesame_hamster.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:sesame_hamster ~ ~ ~`. This juvenile rig has 10 bones and 29 cubes. The entity has 8 health. It plays `stuff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:sesame_hamster ~ ~ ~`. This juvenile rig has 30 bones and 75 cubes. The entity has 8 health. It plays `stuff` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.8 s
+### All animations · 14.6 s
 
 ![sesame_hamster full animation reel](previews/sesame_hamster-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sesame_hamster-idle.gif) · 2.4 s · loop | [Walk](previews/sesame_hamster-walk.gif) · 0.5 s · loop |
+| [Idle](previews/sesame_hamster-idle.gif) · 4 s · loop | [Walk](previews/sesame_hamster-walk.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![sesame_hamster idle](previews/sesame_hamster-idle.gif) | ![sesame_hamster walk](previews/sesame_hamster-walk.gif) |
 
-| [Stuff](previews/sesame_hamster-stuff.gif) · 2.8 s · hold | [Hit](previews/sesame_hamster-hit.gif) · 0.4 s · hold |
+| [Stuff](previews/sesame_hamster-stuff.gif) · 5 s · hold | [Hit](previews/sesame_hamster-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![sesame_hamster stuff](previews/sesame_hamster-stuff.gif) | ![sesame_hamster hit](previews/sesame_hamster-hit.gif) |
 
-[Death](previews/sesame_hamster-death.gif) · 1.8 s · hold
+[Death](previews/sesame_hamster-death.gif) · 2.2 s · hold
 
 ![sesame_hamster death](previews/sesame_hamster-death.gif)
 

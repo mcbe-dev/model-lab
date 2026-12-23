@@ -1,4 +1,4 @@
-import {TAU,clamp,smooth,hump,hold,shut,recoil,sides,drop} from '../kit.mjs'
+import {TAU,clamp,smooth,hump,hold,shut,recoil,sides,drop,poser} from '../kit.mjs'
 import {brass,cloth,starmap,visor} from '../surfaces.mjs'
 const {sin,cos,PI,exp,abs,hypot,atan2}=Math
 
@@ -218,6 +218,12 @@ export default {
   }
   q.land(smooth((t-.4)/.45))
  }],
+ // Pictures have no clock to read, so they show the glass half drained. `turned` is the pose after a flip.
+ preview(clip,t){
+  const q=poser()
+  sand(q,clip==='turned'?0:clip==='invert'?upright(flip(clamp(t/1.6))):1)
+  return q.pose
+ },
  // In the game the sand follows the real angle of the glass: whatever is above runs into whatever is below.
  wire({client,states,clips}){
   const {initialize,pre_animation}=client.scripts

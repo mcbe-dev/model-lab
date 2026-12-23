@@ -113,7 +113,7 @@ function plain(p,clip,t){
   result[rotor.bone].rotation=angle(rotor,turned(clip,t))
  }
  // Parts that run on MoLang clocks in the game show their sampled pose here.
- if(clip)for(const [name,own] of Object.entries(p.custodian?.preview?.(clip,t)??{}))result[name]={...result[name],...own}
+ for(const [name,own] of Object.entries(p.custodian?.preview?.(clip||'idle',t)??{}))result[name]={...result[name],...own}
  return result
 }
 function enlarge(src,n){
@@ -349,7 +349,10 @@ if(!blockOnly&&!process.argv.includes('--scene')&&!process.argv.includes('--stil
   (reelPose,key,t,index)=>{
    if(index!==undefined&&p.id==='aeon_spindle'){
     if(key==='invert')inverted=true
-    else if(inverted)reelPose.glass.rotation=[180,0,0]
+    else if(inverted){
+     reelPose.glass.rotation=[180,0,0]
+     for(const [name,own] of Object.entries(p.custodian.preview('turned',0)))reelPose[name]={...reelPose[name],...own}
+    }
    }
    if(p.kart&&index!==undefined){
     reelPose=Object.assign(reelPose,Object.fromEntries(p.kart.wheels.map(w=>[w.bone,{...reelPose[w.bone],rotation:[wheels*reference/w.r,0,reelPose[w.bone].rotation[2]]}])))
@@ -481,6 +484,7 @@ if(!reelsOnly&&!blockOnly&&wanted('scene')){
   const [u,v]=c.project([x,0,z])
   c.shade(u,v,i===4?90:165,42,.8,[2,5,12])
  }
- for(const [i,x,y,z,a] of cast)c.place(products[i],'idle',i*.23,[x,y,z],i===3?.89:1,a)
+ // The lens is caught between two blinks.
+ for(const [i,x,y,z,a] of cast)c.place(products[i],'idle',i===9?2.7:i*.23,[x,y,z],i===3?.89:1,a)
  save('previews/meridian_vault',c.im)
 }

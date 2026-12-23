@@ -90,7 +90,7 @@ const neck=[
  ['neck_1',[0,56.5,-22],[[0,59.5,-25.5],42,26,26]],
  ['neck_2',[0,62,-29],[[0,65,-31.5],44,22,23],[[0,69.5,-38],36,20,20]]
 ]
-const tailAt=j=>[.49*j*j,40-7.6*j+.56*j*j,36+6*j]
+const tailAt=j=>[.74*j*j-.042*j**3,40-7.6*j+.56*j*j,36+6*j]
 const tail=[...Array(11).keys()].map(j=>{
  const a=tailAt(j),d=sub(tailAt(j+1),a),z=unit(d),x=unit(cross([0,1,0],z)),y=cross(z,x)
  return {name:'spine_'+j,at:a.map(v=>+v.toFixed(3)),x,y,L:hypot(...d),w:20-round(1.5*j),frame:[x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0],slope:atan2(d[1],hypot(d[0],d[2]))/rad}
@@ -224,7 +224,7 @@ function buildWing(part,s){
  const id='wing_'+side(s)
  const list=[part(id,'body',[s*16,60,0]),part(id+'_tip',id,spars[0][0].map((v,i)=>i?+v.toFixed(3):s*v)),part(id+'_finger',id+'_tip',spars[1][0].map((v,i)=>i?+v.toFixed(3):s*v))].map(mid)
  const [arm,hand,finger]=list
- arm(s*17,60.5,-3,12,13,13,'scalehide',[0,0,-s*51])
+ arm(s*18.6,61.8,.4,11,11,10,'scalehide',[0,0,-s*51])
  for(const [k,j,from,to] of panels){
   const x=colX(j)
   list[k](s*x,(from+to)/2,colZ(x)+2,5,to-from,3,['wyrm_web',j,s>0?1:0,from].join('_'))
@@ -322,7 +322,11 @@ function lash(q,lift,swing=()=>0,twist=()=>0){
  })
 }
 const frills=(q,a)=>{for(const s of sides)q.turn('frill_'+side(s),0,s*a,0)}
-const legs=(q,f)=>{for(const s of sides)for(const i of [0,1])q.foot(side(s)+'_'+i,{hang:1,...f(s,i)})}
+// `out` shrugs a hip away from the flank, so a tucked thigh lies beside the belly.
+const legs=(q,f)=>{for(const s of sides)for(const i of [0,1]){
+ const n=side(s)+'_'+i,{out=0,...to}=f(s,i)
+ q.move('claw_'+n,s*out);q.foot(n,{hang:1,...to,x:(to.x??0)+s*out})
+}}
 // Idle holds the air with one slow beat and a long glide.
 const beatIdle=flow([[0,0],[.7,1],[1.5,-.85],[2.2,.14],[2.95,-.1],[3.5,.02]],4)
 const heave=flow([[0,-.5],[.7,-1],[1.65,1],[2.6,.45],[3.3,-.1]],4)
@@ -339,7 +343,7 @@ const clips={
   frills(q,5*breath+1.5*wave(u,.15,2))
   for(const s of sides){
    const w=k=>v(k+(s>0?0:.03))
-   wing(q,s,{raise:3+20*a,sweep:5+5*max(0,v(0)),pitch:13-9*w(.05),hand:15*w(.12)+3,finger:19*w(.27)+2})
+   wing(q,s,{raise:4.5+18.5*a,sweep:5+5*max(0,v(0)),pitch:13-9*w(.05),hand:15*w(.12)+3,finger:19*w(.27)+2})
   }
   lash(q,j=>1.1*1.1**j*wave(u,.2-.05*j)+(j?0:1.5*late),j=>1.15*1.13**j*wave(u,.62-.055*j))
   legs(q,(s,i)=>({y:.9*heave(t-.25)*-1+(i?.6:0),z:1.3*wave(u,(s>0?0:.12)+i*.2),pitch:3*wave(u,.3+(s>0?0:.12)+i*.2)}))
@@ -354,11 +358,11 @@ const clips={
   frills(q,-6+2*late)
   for(const s of sides){
    const up=k=>max(0,V(u-k)),down=k=>max(0,-V(u-k))
-   wing(q,s,{raise:4+29*a,sweep:24+6*up(.03)+12*max(0,a),pitch:43-13*V(u-.05),hand:6+30*up(.06)-13*down(.06),finger:5+30*up(.13)-17*down(.13)})
+   wing(q,s,{raise:4+29*a,sweep:24+6*up(.03)+3*(1+a)**2,pitch:43-13*V(u-.05),hand:6+30*up(.06)-13*down(.06),finger:5+30*up(.13)-17*down(.13)})
   }
   const calm=[17,3,0,-3,-5,-5,-3,-2,-1,0,0]
   lash(q,j=>calm[j]+1.3*1.12**j*wave(u,.45-.075*j),j=>.8*1.1**j*wave(u,.1-.05*j)-2)
-  legs(q,(s,i)=>({z:(i?10:7)+1.2*wave(u,(s>0?0:.08)-.1*i),y:(i?.5:0)+.8*wave(u,.4+(s>0?0:.08)),pitch:(i?34:26)+4*wave(u,.2-.1*i)}))
+  legs(q,(s,i)=>({out:i?1:5.5,z:(i?7:6)+1.2*wave(u,(s>0?0:.08)-.1*i),y:-1.4+.7*wave(u,.4+(s>0?0:.08)),pitch:(i?24:18)+4*wave(u,.2-.1*i)}))
  },
  // The neck draws back like a bow, the jaw drops, and the head stays put while the fire burns.
  attack(q,t){
@@ -369,12 +373,12 @@ const clips={
   // The push puts the open mouth on the muzzle point.
   q.move('body',0,2.5*back+5.2*push+.25*shake,8*back+.6*push)
   q.turn('body',-7*back-3*push,0,0)
-  crane(q,[-12*back+7*push,-8*back+2*push,7*back-3*push],0,8*back-3*push+.35*shake,0)
+  crane(q,[-10*back+7*push,-7*back+2*push,5*back-3*push],0,7*back-3*push+.35*shake,0)
   q.turn('jaw',q.key([[0,0],[1,4],[1.7,9],[1.96,30,'in'],[2.12,26],[3.22,27],[3.5,2],[3.62,3.5],[4,0]])+.8*shake,0,0)
   frills(q,-6*back+17*burn+.8*shake)
   for(const s of sides)wing(q,s,{raise:23*open-9*brace,sweep:15*open-7*brace,pitch:8*open+19*brace,hand:-7*open+13*brace+.5*shake,finger:-9*open+16*brace+.8*shake})
   lash(q,j=>(j?1.9:8)*back+(j?.5:4)*push,j=>1.5*1.06**j*burn*sin(t*2.4-j*.45)+1.2*back)
-  legs(q,(s,i)=>({x:s*2*back,y:3*back+1.5*burn,z:i?5*burn-2*back:-5*burn+4*back,pitch:i?8*burn:-10*burn+8*back}))
+  legs(q,(s,i)=>({out:(i?2:4)*back+burn,y:1.5*back+burn,z:i?4*burn-2*back:-5*burn+2*back,pitch:i?8*burn:-10*burn+6*back}))
  },
  // Three heaves bring the orb up the throat. The fourth throws the whole head after it.
  ranged(q,t){
@@ -384,12 +388,12 @@ const clips={
   const back=max(0,coil),push=max(0,-coil)
   q.move('body',0,1.2*gag+2*back+8.5*push-3*kick,2*gag+5*back+5*kick)
   q.turn('body',-2*gag-5*back+2*push-3.5*kick,0,0)
-  crane(q,[-4*gag-11*back+9*push-3*kick,3*gag-5*back+5*push-2*kick,5*gag+8*back-3*push],0,5*gag+7*back-6.5*push-2*kick,1.5*gag*sin(t*13))
+  crane(q,[-4*gag-9*back+9*push-3*kick,2.5*gag-5*back+5*push-2*kick,4*gag+6*back-3*push],0,4*gag+6*back-6.5*push-2*kick,1.5*gag*sin(t*13))
   q.turn('jaw',q.key([[0,0],[.5,5],[.7,2],[.95,7],[1.15,3],[1.4,9],[1.6,6],[1.78,9],[1.98,30,'in'],[2.2,24],[2.75,2],[3.1,0],[4,0]]),0,0)
   frills(q,-5*back+4*gag+15*kick)
   for(const s of sides)wing(q,s,{raise:5*gag+17*back-8*kick,sweep:4*gag+11*back-6*kick,pitch:6*back+15*kick,hand:-6*back+12*kick,finger:-7*back+5*gag+13*kick})
   lash(q,j=>(j?1.4:6)*back+(j?.8:3)*gag+(j?.3:3)*kick+q.key([[0,0],[2+.045*j,0],[2.25+.045*j,-1],[2.75+.045*j,1.5],[3.5,0]]),j=>1.1*back)
-  legs(q,(s,i)=>({y:1.2*gag+2.5*back+1.5*kick,z:i?3*kick-2*back:-4*kick+3*back,pitch:i?6*kick:-8*kick+7*back}))
+  legs(q,(s,i)=>({out:(i?2:4)*back+gag+.8*kick,y:gag+1.2*back+kick,z:i?3*kick-2*back:-4*kick+1.5*back,pitch:i?6*kick:-8*kick+5*back}))
  },
  // Too heavy to be thrown: the neck recoils, the wings catch the weight.
  hit(q,t){
@@ -418,7 +422,7 @@ const clips={
    wing(q,s,{raise:15*flail+24*air-(s>0?12:10)*down,sweep:(s>0?14:24)*down+5*air,pitch:74*down+16*air,hand:14*flail+20*air+(s>0?8:-9)*down,finger:12*flail+22*air-(s>0?12:-9)*down})
   }
   lash(q,j=>flat[j]*limp(.78+.05*j,.4)+(j?-.5:-3)*flail,j=>-1.5*limp(.9+.05*j),j=>j>8?42*limp(1.2):0)
-  legs(q,(s,i)=>({hang:1-drop,x:s*(i?11:9)*drop,y:(i?-5.5:-12.5)*drop,z:(i?-9:-9)*drop,yaw:-s*26*drop}))
+  legs(q,(s,i)=>({out:(i?3:5)*drop,hang:1-drop,x:s*(i?14:11)*drop,y:(i?-5.5:-12.5)*drop,z:(i?-9:-9)*drop,yaw:-s*26*drop}))
  },
  // It rises wrapped in its wings, opens them panel by panel and catches itself with one beat.
  summon(q,t){
@@ -430,8 +434,8 @@ const clips={
   q.turn('jaw',9*beat(t,1.98,.36),0,0)
   frills(q,-9*curl+10*beat(t,2,.38))
   for(const s of sides)wing(q,s,{raise:22*beatOne-4*shut(1,1.6),sweep:60*shut(.95,1.65),pitch:9*max(0,-beatOne)+4*curl,hand:150*shut(1.08,1.76)+10*v(.05)*(1-shut(1.08,1.76)),finger:-150*shut(1.2,1.9)+10*v(.1)*(1-shut(1.2,1.9))})
-  lash(q,j=>(j?1.5:14)*curl,j=>8*shut(.9+.05*j,1.7+.05*j))
-  legs(q,(s,i)=>({y:5*curl,z:(i?-3:4)*curl,pitch:14*curl}))
+  lash(q,j=>(j?1.5:14)*curl,j=>6*shut(.9+.05*j,1.7+.05*j))
+  legs(q,(s,i)=>({out:(i?1:5)*curl,y:1.5*curl,z:(i?-2:2)*curl,pitch:6*curl}))
  }
 }
 export default {

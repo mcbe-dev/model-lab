@@ -6,7 +6,7 @@ A fawn whose antlers grew as lotus stems. Buds open at the tips each spring, and
 
 [Standalone add-on](lotus_deer.mcaddon) · [Blockbench project](lotus_deer.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_deer ~ ~ ~`. This creature rig has 10 bones and 36 cubes. The entity has 20 health. It plays `graze` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_deer ~ ~ ~`. This creature rig has 27 bones and 60 cubes. The entity has 20 health. It plays `graze` every twelve seconds at rest.
 
 <!-- clips:start -->
 

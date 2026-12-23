@@ -6,7 +6,7 @@ A lapdog of the old court, small enough to sleep in a tea bowl. It carries its l
 
 [Standalone add-on](lotus_pekingese.mcaddon) · [Blockbench project](lotus_pekingese.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lotus_pekingese ~ ~ ~`. This companion rig has 9 bones and 53 cubes. The entity has 12 health. It plays `beg` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lotus_pekingese ~ ~ ~`. This companion rig has 30 bones and 84 cubes. The entity has 12 health. It plays `beg` every twelve seconds at rest.
 
 <!-- clips:start -->
 

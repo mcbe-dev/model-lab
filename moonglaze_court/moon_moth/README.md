@@ -6,7 +6,7 @@ A moth that only flies when the moon sits in the pool. It fans the lanterns with
 
 [Standalone add-on](moon_moth.mcaddon) · [Blockbench project](moon_moth.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:moon_moth ~ ~ ~`. This creature rig has 12 bones and 21 cubes. The entity has 8 health. It plays `dust` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:moon_moth ~ ~ ~`. This creature rig has 31 bones and 50 cubes. The entity has 8 health. It plays `dust` every twelve seconds at rest.
 
 <!-- clips:start -->
 

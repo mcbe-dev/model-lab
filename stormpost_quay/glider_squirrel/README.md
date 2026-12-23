@@ -6,13 +6,13 @@ A flying squirrel glides the urgent notes from the mooring masts to the counter.
 
 [Standalone add-on](glider_squirrel.mcaddon) · [Blockbench project](glider_squirrel.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:glider_squirrel ~ ~ ~`. This creature rig has 12 bones and 28 cubes. The entity has 8 health. It plays `glide` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:glider_squirrel ~ ~ ~`. This creature rig has 31 bones and 52 cubes. The entity has 8 health. It plays `glide` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.2 s
+### All animations · 12.7 s
 
 ![glider_squirrel full animation reel](previews/glider_squirrel-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/glider_squirrel-idle.gif) · 2.4 s · loop | [Glide](previews/glider_squirrel-glide.gif) · 2.4 s · hold |
+| [Idle](previews/glider_squirrel-idle.gif) · 3.6 s · loop | [Glide](previews/glider_squirrel-glide.gif) · 3.6 s · hold |
 |:---:|:---:|
 | ![glider_squirrel idle](previews/glider_squirrel-idle.gif) | ![glider_squirrel glide](previews/glider_squirrel-glide.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![glider_squirrel scamper](previews/glider_squirrel-scamper.gif) | ![glider_squirrel hit](previews/glider_squirrel-hit.gif) |
 
-[Death](previews/glider_squirrel-death.gif) · 1.6 s · hold
+[Death](previews/glider_squirrel-death.gif) · 1.7 s · hold
 
 ![glider_squirrel death](previews/glider_squirrel-death.gif)
 

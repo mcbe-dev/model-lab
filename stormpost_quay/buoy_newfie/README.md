@@ -6,17 +6,17 @@ A Newfoundland keeps a lifebuoy on its back in case a letter falls off the quay.
 
 [Standalone add-on](buoy_newfie.mcaddon) · [Blockbench project](buoy_newfie.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:buoy_newfie ~ ~ ~`. This creature rig has 10 bones and 37 cubes. The entity has 30 health. It plays `bark` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:buoy_newfie ~ ~ ~`. This creature rig has 26 bones and 70 cubes. The entity has 30 health. It plays `bark` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.8 s
+### All animations · 13.2 s
 
 ![buoy_newfie full animation reel](previews/buoy_newfie-all.gif)
 
-idle → walk ×3 → bark → hit → death
+idle → walk ×2 → bark → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/buoy_newfie-idle.gif) · 3.6 s · loop | [Walk](previews/buoy_newfie-walk.gif) · 1 s · loop |
+| [Idle](previews/buoy_newfie-idle.gif) · 4.4 s · loop | [Walk](previews/buoy_newfie-walk.gif) · 1.1 s · loop |
 |:---:|:---:|
 | ![buoy_newfie idle](previews/buoy_newfie-idle.gif) | ![buoy_newfie walk](previews/buoy_newfie-walk.gif) |
 
-| [Bark](previews/buoy_newfie-bark.gif) · 2.8 s · hold | [Hit](previews/buoy_newfie-hit.gif) · 0.5 s · hold |
+| [Bark](previews/buoy_newfie-bark.gif) · 3.2 s · hold | [Hit](previews/buoy_newfie-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![buoy_newfie bark](previews/buoy_newfie-bark.gif) | ![buoy_newfie hit](previews/buoy_newfie-hit.gif) |
 

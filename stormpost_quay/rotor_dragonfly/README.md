@@ -6,17 +6,17 @@ A dragonfly fitted itself with a nose propeller and now outruns the express. It 
 
 [Standalone add-on](rotor_dragonfly.mcaddon) · [Blockbench project](rotor_dragonfly.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:rotor_dragonfly ~ ~ ~`. This creature rig has 9 bones and 44 cubes. The entity has 8 health. It plays `dart` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:rotor_dragonfly ~ ~ ~`. This creature rig has 23 bones and 69 cubes. The entity has 8 health. It plays `dart` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 12.1 s
 
 ![rotor_dragonfly full animation reel](previews/rotor_dragonfly-all.gif)
 
-idle ×2 → cruise ×3 → dart → hit → death
+idle → cruise ×3 → dart → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/rotor_dragonfly-idle.gif) · 1.6 s · loop | [Cruise](previews/rotor_dragonfly-cruise.gif) · 0.8 s · loop |
+| [Idle](previews/rotor_dragonfly-idle.gif) · 3.2 s · loop | [Cruise](previews/rotor_dragonfly-cruise.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![rotor_dragonfly idle](previews/rotor_dragonfly-idle.gif) | ![rotor_dragonfly cruise](previews/rotor_dragonfly-cruise.gif) |
 
-| [Dart](previews/rotor_dragonfly-dart.gif) · 2.4 s · hold | [Hit](previews/rotor_dragonfly-hit.gif) · 0.4 s · hold |
+| [Dart](previews/rotor_dragonfly-dart.gif) · 3.2 s · hold | [Hit](previews/rotor_dragonfly-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![rotor_dragonfly dart](previews/rotor_dragonfly-dart.gif) | ![rotor_dragonfly hit](previews/rotor_dragonfly-hit.gif) |
 
-[Death](previews/rotor_dragonfly-death.gif) · 1.8 s · hold
+[Death](previews/rotor_dragonfly-death.gif) · 2 s · hold
 
 ![rotor_dragonfly death](previews/rotor_dragonfly-death.gif)
 

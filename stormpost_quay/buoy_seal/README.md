@@ -6,13 +6,13 @@ A seal balances the harbour buoy on its head while the airships moor. When the b
 
 [Standalone add-on](buoy_seal.mcaddon) · [Blockbench project](buoy_seal.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:buoy_seal ~ ~ ~`. This creature rig has 6 bones and 24 cubes. The entity has 16 health. It plays `balance` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:buoy_seal ~ ~ ~`. This creature rig has 16 bones and 66 cubes. The entity has 16 health. It plays `balance` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.5 s
+### All animations · 14.1 s
 
 ![buoy_seal full animation reel](previews/buoy_seal-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/buoy_seal-idle.gif) · 3.2 s · loop | [Scoot](previews/buoy_seal-scoot.gif) · 1 s · loop |
+| [Idle](previews/buoy_seal-idle.gif) · 4 s · loop | [Scoot](previews/buoy_seal-scoot.gif) · 1 s · loop |
 |:---:|:---:|
 | ![buoy_seal idle](previews/buoy_seal-idle.gif) | ![buoy_seal scoot](previews/buoy_seal-scoot.gif) |
 
-| [Balance](previews/buoy_seal-balance.gif) · 3.2 s · hold | [Hit](previews/buoy_seal-hit.gif) · 0.4 s · hold |
+| [Balance](previews/buoy_seal-balance.gif) · 3.8 s · hold | [Hit](previews/buoy_seal-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![buoy_seal balance](previews/buoy_seal-balance.gif) | ![buoy_seal hit](previews/buoy_seal-hit.gif) |
 
-[Death](previews/buoy_seal-death.gif) · 1.8 s · hold
+[Death](previews/buoy_seal-death.gif) · 2 s · hold
 
 ![buoy_seal death](previews/buoy_seal-death.gif)
 

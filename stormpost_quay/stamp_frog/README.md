@@ -6,13 +6,13 @@ A frog licks every stamp at the counter. It keeps one on its back for luck, and 
 
 [Standalone add-on](stamp_frog.mcaddon) · [Blockbench project](stamp_frog.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:stamp_frog ~ ~ ~`. This creature rig has 8 bones and 23 cubes. The entity has 10 health. It plays `snap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:stamp_frog ~ ~ ~`. This creature rig has 23 bones and 54 cubes. The entity has 10 health. It plays `snap` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 12.4 s
 
 ![stamp_frog full animation reel](previews/stamp_frog-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/stamp_frog-idle.gif) · 3.2 s · loop | [Hop](previews/stamp_frog-hop.gif) · 0.8 s · loop |
+| [Idle](previews/stamp_frog-idle.gif) · 3.6 s · loop | [Hop](previews/stamp_frog-hop.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![stamp_frog idle](previews/stamp_frog-idle.gif) | ![stamp_frog hop](previews/stamp_frog-hop.gif) |
 
-| [Snap](previews/stamp_frog-snap.gif) · 2 s · hold | [Hit](previews/stamp_frog-hit.gif) · 0.4 s · hold |
+| [Snap](previews/stamp_frog-snap.gif) · 3.2 s · hold | [Hit](previews/stamp_frog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![stamp_frog snap](previews/stamp_frog-snap.gif) | ![stamp_frog hit](previews/stamp_frog-hit.gif) |
 

@@ -6,13 +6,13 @@ An otter ties every airship to the quay with a knot from its grandmother. Nobody
 
 [Standalone add-on](harbor_otter.mcaddon) · [Blockbench project](harbor_otter.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:harbor_otter ~ ~ ~`. This creature rig has 9 bones and 34 cubes. The entity has 14 health. It plays `lookout` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:harbor_otter ~ ~ ~`. This creature rig has 33 bones and 76 cubes. The entity has 14 health. It plays `lookout` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 13.5 s
 
 ![harbor_otter full animation reel](previews/harbor_otter-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/harbor_otter-idle.gif) · 3.2 s · loop | [Lope](previews/harbor_otter-lope.gif) · 0.7 s · loop |
+| [Idle](previews/harbor_otter-idle.gif) · 4 s · loop | [Lope](previews/harbor_otter-lope.gif) · 0.65 s · loop |
 |:---:|:---:|
 | ![harbor_otter idle](previews/harbor_otter-idle.gif) | ![harbor_otter lope](previews/harbor_otter-lope.gif) |
 
-| [Lookout](previews/harbor_otter-lookout.gif) · 3.2 s · hold | [Hit](previews/harbor_otter-hit.gif) · 0.4 s · hold |
+| [Lookout](previews/harbor_otter-lookout.gif) · 3.8 s · hold | [Hit](previews/harbor_otter-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![harbor_otter lookout](previews/harbor_otter-lookout.gif) | ![harbor_otter hit](previews/harbor_otter-hit.gif) |
 

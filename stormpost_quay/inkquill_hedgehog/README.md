@@ -6,17 +6,17 @@ A hedgehog keeps the station quills in its spines and lends them out for signatu
 
 [Standalone add-on](inkquill_hedgehog.mcaddon) · [Blockbench project](inkquill_hedgehog.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:inkquill_hedgehog ~ ~ ~`. This creature rig has 9 bones and 36 cubes. The entity has 10 health. It plays `curl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:inkquill_hedgehog ~ ~ ~`. This creature rig has 27 bones and 113 cubes. The entity has 10 health. It plays `curl` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 13.1 s
 
 ![inkquill_hedgehog full animation reel](previews/inkquill_hedgehog-all.gif)
 
-idle → trundle ×4 → curl → hit → death
+idle → trundle ×5 → curl → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/inkquill_hedgehog-idle.gif) · 2.8 s · loop | [Trundle](previews/inkquill_hedgehog-trundle.gif) · 0.6 s · loop |
+| [Idle](previews/inkquill_hedgehog-idle.gif) · 4 s · loop | [Trundle](previews/inkquill_hedgehog-trundle.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![inkquill_hedgehog idle](previews/inkquill_hedgehog-idle.gif) | ![inkquill_hedgehog trundle](previews/inkquill_hedgehog-trundle.gif) |
 
-| [Curl](previews/inkquill_hedgehog-curl.gif) · 3 s · hold | [Hit](previews/inkquill_hedgehog-hit.gif) · 0.4 s · hold |
+| [Curl](previews/inkquill_hedgehog-curl.gif) · 4 s · hold | [Hit](previews/inkquill_hedgehog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![inkquill_hedgehog curl](previews/inkquill_hedgehog-curl.gif) | ![inkquill_hedgehog hit](previews/inkquill_hedgehog-hit.gif) |
 
-[Death](previews/inkquill_hedgehog-death.gif) · 1.6 s · hold
+[Death](previews/inkquill_hedgehog-death.gif) · 1.8 s · hold
 
 ![inkquill_hedgehog death](previews/inkquill_hedgehog-death.gif)
 

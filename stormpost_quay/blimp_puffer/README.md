@@ -6,13 +6,13 @@ A pufferfish swallowed enough warm air to float and now tows the small parcels b
 
 [Standalone add-on](blimp_puffer.mcaddon) · [Blockbench project](blimp_puffer.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:blimp_puffer ~ ~ ~`. This creature rig has 9 bones and 56 cubes. The entity has 12 health. It plays `puff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:blimp_puffer ~ ~ ~`. This creature rig has 22 bones and 89 cubes. The entity has 12 health. It plays `puff` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 13.9 s
 
 ![blimp_puffer full animation reel](previews/blimp_puffer-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/blimp_puffer-idle.gif) · 2.4 s · loop | [Cruise](previews/blimp_puffer-cruise.gif) · 1.2 s · loop |
+| [Idle](previews/blimp_puffer-idle.gif) · 4 s · loop | [Cruise](previews/blimp_puffer-cruise.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![blimp_puffer idle](previews/blimp_puffer-idle.gif) | ![blimp_puffer cruise](previews/blimp_puffer-cruise.gif) |
 
-| [Puff](previews/blimp_puffer-puff.gif) · 2.4 s · hold | [Hit](previews/blimp_puffer-hit.gif) · 0.4 s · hold |
+| [Puff](previews/blimp_puffer-puff.gif) · 3.4 s · hold | [Hit](previews/blimp_puffer-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![blimp_puffer puff](previews/blimp_puffer-puff.gif) | ![blimp_puffer hit](previews/blimp_puffer-hit.gif) |
 

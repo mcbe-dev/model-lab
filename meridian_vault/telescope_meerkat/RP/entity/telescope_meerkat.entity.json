@@ -32,8 +32,8 @@
         "controller.render.modelling.telescope_meerkat"
       ],
       "spawn_egg": {
-        "base_color": "#d6bf86",
-        "overlay_color": "#865134"
+        "base_color": "#e0b368",
+        "overlay_color": "#54332a"
       }
     }
   }

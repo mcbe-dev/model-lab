@@ -155,7 +155,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Lantern Jelly](lantern_jelly/) | The bell shudders and sinks. The tendrils spread across the floor and the lantern settles onto them, leaning to one side. | 2.4 s |
 | [Gnomon Beetle](gnomon_beetle/) | The beetle flips onto its back, kicks twice, curls its legs and rocks to rest. | 2.4 s |
 | [Chart Ferret](chart_ferret/) | The ferret startles under an arched back, its knees give way and it drops onto its side in a long curve. The tail falls last and the rolled chart stays strapped to its back. | 2.3 s |
-| [Brass Ibis](brass_ibis/) | The brass legs fold beneath the ibis. It sits down and lays its neck along the floor. | 2.4 s |
+| [Brass Ibis](brass_ibis/) | The ibis staggers back with open wings, its brass legs fold beneath it and the long neck sinks forward in a curve until the beak rests on the floor. | 2.4 s |
 | [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. A tired nose and four paws slip out, the gears wind down and the hubs go dark. | 2.3 s |
 | [Sextant Corgi](sextant_corgi/) | The corgi yelps, its short legs fold and it rolls onto its side. The spyglass comes to rest on its eyepiece, still pointing at the stars, and the sextant arm swings shut. | 2.4 s |
 | [Chime Dachshund](chime_dachshund/) | The bells jangle once more. The long dog lies down on its side and the bells fall still. | 2.4 s |
@@ -163,7 +163,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Astrolabe Cat](astrolabe_cat/) | The cat stiffens and rolls onto its side. Its tail sinks around the astrolabe, whose rings fall flat and stop. | 2.4 s |
 | [Ledger Mole](ledger_mole/) | The mole flinches and rolls onto its side with its spade hands in the air. They sink, the ledger flaps shut and the spectacles slip. | 2.2 s |
 | [Candle Snail](candle_snail/) | The flame gutters and goes out. The snail draws into its shell, and the shell tips over and rocks to rest on its side. | 2.4 s |
-| [Telescope Meerkat](telescope_meerkat/) | The meerkat stands up in alarm, sways and topples onto its side with the telescope still drawn out. | 2.2 s |
+| [Telescope Meerkat](telescope_meerkat/) | The meerkat pulls the telescope over its shoulder in alarm and gets it half open. It sways, its knees give way and it topples onto its side. The telescope rolls out of its paws. | 2.4 s |
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
 | [Windup Bear](windup_bear/) | The key ticks slower and slower and stops in the middle of a step. The toy bear hangs there on one leg, then tips over stiffly onto its side and shuts its eyes. | 2.4 s |

@@ -6,17 +6,17 @@ A meerkat lookout with a brass telescope strapped to its back. It stands tall an
 
 [Standalone add-on](telescope_meerkat.mcaddon) · [Blockbench project](telescope_meerkat.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:telescope_meerkat ~ ~ ~`. This rig has 9 bones and 22 cubes.
+Enable both packs and run `/summon modelling:telescope_meerkat ~ ~ ~`. This rig has 32 bones and 43 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 13.8 s
 
 ![telescope_meerkat full animation reel](previews/telescope_meerkat-all.gif)
 
-idle → walk ×4 → lookout → hit → death
+idle → walk ×5 → lookout → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/telescope_meerkat-idle.gif) · 3.2 s · loop | [Walk](previews/telescope_meerkat-walk.gif) · 0.6 s · loop |
+| [Idle](previews/telescope_meerkat-idle.gif) · 4.4 s · loop | [Walk](previews/telescope_meerkat-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![telescope_meerkat idle](previews/telescope_meerkat-idle.gif) | ![telescope_meerkat walk](previews/telescope_meerkat-walk.gif) |
 
-| [Lookout](previews/telescope_meerkat-lookout.gif) · 2.8 s · hold | [Hit](previews/telescope_meerkat-hit.gif) · 0.4 s · hold |
+| [Lookout](previews/telescope_meerkat-lookout.gif) · 3.2 s · hold | [Hit](previews/telescope_meerkat-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![telescope_meerkat lookout](previews/telescope_meerkat-lookout.gif) | ![telescope_meerkat hit](previews/telescope_meerkat-hit.gif) |
 
-[Death](previews/telescope_meerkat-death.gif) · 2.2 s · hold
+[Death](previews/telescope_meerkat-death.gif) · 2.4 s · hold
 
 ![telescope_meerkat death](previews/telescope_meerkat-death.gif)
 

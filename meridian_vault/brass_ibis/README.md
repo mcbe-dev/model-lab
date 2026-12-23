@@ -6,13 +6,13 @@ A wading ibis on brass legs that sounds the floor for hidden drawers with its cu
 
 [Standalone add-on](brass_ibis.mcaddon) · [Blockbench project](brass_ibis.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:brass_ibis ~ ~ ~`. This rig has 8 bones and 18 cubes.
+Enable both packs and run `/summon modelling:brass_ibis ~ ~ ~`. This rig has 34 bones and 58 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 14.5 s
 
 ![brass_ibis full animation reel](previews/brass_ibis-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/brass_ibis-idle.gif) · 3.6 s · loop | [Walk](previews/brass_ibis-walk.gif) · 1.2 s · loop |
+| [Idle](previews/brass_ibis-idle.gif) · 5 s · loop | [Walk](previews/brass_ibis-walk.gif) · 1.3 s · loop |
 |:---:|:---:|
 | ![brass_ibis idle](previews/brass_ibis-idle.gif) | ![brass_ibis walk](previews/brass_ibis-walk.gif) |
 
-| [Probe](previews/brass_ibis-probe.gif) · 2.6 s · hold | [Hit](previews/brass_ibis-hit.gif) · 0.4 s · hold |
+| [Probe](previews/brass_ibis-probe.gif) · 3.2 s · hold | [Hit](previews/brass_ibis-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![brass_ibis probe](previews/brass_ibis-probe.gif) | ![brass_ibis hit](previews/brass_ibis-hit.gif) |
 

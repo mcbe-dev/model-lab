@@ -1,6 +1,6 @@
 # Shard Crow
 
-A sharp-eyed crow with a crystal crest. It struts along the garden walls and pecks loose shards from the mortar.
+A clever, swaggering crow of basalt feathers. A mohawk of three leaning crystal shards stands above its single eye and its strong dagger beak.
 
 Crows pick loose shards out of the old basalt walls and stack them on the columns. Owlets complain about the noise, but the stacks mark every safe path home.
 
@@ -8,7 +8,7 @@ Crows pick loose shards out of the old basalt walls and stack them on the column
 
 [Blockbench project](shard_crow.bbmodel) · [Individual add-on](shard_crow.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-50 cubes · 48 bones · 208×296 atlas · [32×32 gallery icon](shard_crow.png)
+111 cubes · 74 bones · 256×256 atlas · [32×32 gallery icon](shard_crow.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.85 s
 
 ![shard_crow full animation reel](previews/shard_crow-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/shard_crow-summon.gif) · 1.2 s · hold | [Idle](previews/shard_crow-idle.gif) · 3.2 s · loop |
+| [Summon](previews/shard_crow-summon.gif) · 1.2 s · hold | [Idle](previews/shard_crow-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![shard_crow summon](previews/shard_crow-summon.gif) | ![shard_crow idle](previews/shard_crow-idle.gif) |
 
-| [Walk](previews/shard_crow-walk.gif) · 0.8 s · loop | [Run](previews/shard_crow-run.gif) · 0.5 s · loop |
+| [Walk](previews/shard_crow-walk.gif) · 0.9 s · loop | [Run](previews/shard_crow-run.gif) · 0.55 s · loop |
 |:---:|:---:|
 | ![shard_crow walk](previews/shard_crow-walk.gif) | ![shard_crow run](previews/shard_crow-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The crow hops twice, spreads its wings and stabs down with its beak.
+The crow hops twice, throws its wings high and stabs down with the dagger beak.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-Two-legged strut. The head pushes forward and pulls back on every step while the wings stay folded.
+A proud two-legged strut. The head stays still while a foot is planted and then thrusts forward. It hurries in two-footed hops with half-open wings.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

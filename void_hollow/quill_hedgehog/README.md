@@ -1,6 +1,6 @@
 # Quill Hedgehog
 
-A round hedgehog whose quills are basalt at the root and violet crystal at the tip.
+A small round hedgehog under a dome of layered quills, basalt at the root and violet at the point. A few old quills glow at the tip.
 
 A hedgehog grows a new crystal quill for every shard it carries home. The oldest ones glow so brightly that they sleep in burrows to keep the moths away.
 
@@ -8,7 +8,7 @@ A hedgehog grows a new crystal quill for every shard it carries home. The oldest
 
 [Blockbench project](quill_hedgehog.bbmodel) · [Individual add-on](quill_hedgehog.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-62 cubes · 49 bones · 208×296 atlas · [32×32 gallery icon](quill_hedgehog.png)
+132 cubes · 71 bones · 256×256 atlas · [32×32 gallery icon](quill_hedgehog.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 20.8 s
 
 ![quill_hedgehog full animation reel](previews/quill_hedgehog-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/quill_hedgehog-summon.gif) · 1.2 s · hold | [Idle](previews/quill_hedgehog-idle.gif) · 3.2 s · loop |
+| [Summon](previews/quill_hedgehog-summon.gif) · 1.2 s · hold | [Idle](previews/quill_hedgehog-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![quill_hedgehog summon](previews/quill_hedgehog-summon.gif) | ![quill_hedgehog idle](previews/quill_hedgehog-idle.gif) |
 
-| [Walk](previews/quill_hedgehog-walk.gif) · 0.8 s · loop | [Run](previews/quill_hedgehog-run.gif) · 0.5 s · loop |
+| [Walk](previews/quill_hedgehog-walk.gif) · 0.8 s · loop | [Run](previews/quill_hedgehog-run.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![quill_hedgehog walk](previews/quill_hedgehog-walk.gif) | ![quill_hedgehog run](previews/quill_hedgehog-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The hedgehog curls into a ball and rolls forward in one quick tumble.
+The hedgehog tucks into a ball, springs forward in one full somersault, hits with its bristling quills, bounces off and rolls home.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 

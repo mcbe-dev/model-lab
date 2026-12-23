@@ -6,17 +6,17 @@ A camp kettle that grew a spring and a snowshoe. It hops from tent to tent with 
 
 Download the [standalone add-on](kettle_hopper.mcaddon), open the [Blockbench project](kettle_hopper.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:kettle_hopper ~ ~ ~`. This creature rig has 7 bones and 23 cubes. The entity has 18 health. It plays `whistle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kettle_hopper ~ ~ ~`. This creature rig has 38 bones and 107 cubes. The entity has 18 health. It plays `whistle` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.9 s
+### All animations · 11.6 s
 
 ![kettle_hopper full animation reel](previews/kettle_hopper-all.gif)
 
-idle → hop ×3 → whistle → hit → death
+idle → hop ×2 → whistle → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kettle_hopper-idle.gif) · 2.4 s · loop | [Hop](previews/kettle_hopper-hop.gif) · 0.8 s · loop |
+| [Idle](previews/kettle_hopper-idle.gif) · 2.4 s · loop | [Hop](previews/kettle_hopper-hop.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![kettle_hopper idle](previews/kettle_hopper-idle.gif) | ![kettle_hopper hop](previews/kettle_hopper-hop.gif) |
 
-| [Whistle](previews/kettle_hopper-whistle.gif) · 2.8 s · hold | [Hit](previews/kettle_hopper-hit.gif) · 0.4 s · hold |
+| [Whistle](previews/kettle_hopper-whistle.gif) · 2.8 s · hold | [Hit](previews/kettle_hopper-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![kettle_hopper whistle](previews/kettle_hopper-whistle.gif) | ![kettle_hopper hit](previews/kettle_hopper-hit.gif) |
 
-[Death](previews/kettle_hopper-death.gif) · 2 s · hold
+[Death](previews/kettle_hopper-death.gif) · 2.6 s · hold
 
 ![kettle_hopper death](previews/kettle_hopper-death.gif)
 

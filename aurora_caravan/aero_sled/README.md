@@ -6,17 +6,17 @@ A stove on two long skis with a propeller on its tail. It tows the mail across t
 
 Download the [standalone add-on](aero_sled.mcaddon), open the [Blockbench project](aero_sled.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:aero_sled ~ ~ ~`. This creature rig has 6 bones and 31 cubes. The entity has 28 health. It plays `rev` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:aero_sled ~ ~ ~`. This creature rig has 33 bones and 118 cubes. The entity has 28 health. It plays `rev` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 13.7 s
 
 ![aero_sled full animation reel](previews/aero_sled-all.gif)
 
-idle → glide ×3 → rev → hit → death
+idle → glide → rev → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/aero_sled-idle.gif) · 2 s · loop | [Glide](previews/aero_sled-glide.gif) · 1 s · loop |
+| [Idle](previews/aero_sled-idle.gif) · 4 s · loop | [Glide](previews/aero_sled-glide.gif) · 2 s · loop |
 |:---:|:---:|
 | ![aero_sled idle](previews/aero_sled-idle.gif) | ![aero_sled glide](previews/aero_sled-glide.gif) |
 
-| [Rev](previews/aero_sled-rev.gif) · 2.8 s · hold | [Hit](previews/aero_sled-hit.gif) · 0.4 s · hold |
+| [Rev](previews/aero_sled-rev.gif) · 3 s · hold | [Hit](previews/aero_sled-hit.gif) · 0.6 s · hold |
 |:---:|:---:|
 | ![aero_sled rev](previews/aero_sled-rev.gif) | ![aero_sled hit](previews/aero_sled-hit.gif) |
 
-[Death](previews/aero_sled-death.gif) · 2.2 s · hold
+[Death](previews/aero_sled-death.gif) · 3.2 s · hold
 
 ![aero_sled death](previews/aero_sled-death.gif)
 

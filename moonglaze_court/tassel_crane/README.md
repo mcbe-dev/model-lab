@@ -6,13 +6,13 @@ A crane keeps the hours of the court. Two glass tassels hang from its crown and 
 
 [Standalone add-on](tassel_crane.mcaddon) · [Blockbench project](tassel_crane.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:tassel_crane ~ ~ ~`. This creature rig has 14 bones and 80 cubes. The entity has 24 health. It plays `bow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tassel_crane ~ ~ ~`. This creature rig has 36 bones and 138 cubes. The entity has 24 health. It plays `bow` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 13.9 s
 
 ![tassel_crane full animation reel](previews/tassel_crane-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/tassel_crane-idle.gif) · 3.2 s · loop | [Walk](previews/tassel_crane-walk.gif) · 1.2 s · loop |
+| [Idle](previews/tassel_crane-idle.gif) · 4.2 s · loop | [Walk](previews/tassel_crane-walk.gif) · 1.3 s · loop |
 |:---:|:---:|
 | ![tassel_crane idle](previews/tassel_crane-idle.gif) | ![tassel_crane walk](previews/tassel_crane-walk.gif) |
 
-| [Bow](previews/tassel_crane-bow.gif) · 2.4 s · hold | [Hit](previews/tassel_crane-hit.gif) · 0.4 s · hold |
+| [Bow](previews/tassel_crane-bow.gif) · 3.2 s · hold | [Hit](previews/tassel_crane-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![tassel_crane bow](previews/tassel_crane-bow.gif) | ![tassel_crane hit](previews/tassel_crane-hit.gif) |
 
-[Death](previews/tassel_crane-death.gif) · 2 s · hold
+[Death](previews/tassel_crane-death.gif) · 2.6 s · hold
 
 ![tassel_crane death](previews/tassel_crane-death.gif)
 

@@ -2,7 +2,7 @@
 // front, a high shell behind the seat and the engine in a riveted housing at the back.
 export function model({kartStart,use,box,strut,hoop,porthole,sidelight,axle,seat,helm,boosterRig,launcherRig,mastRig,fan,sides,rad}){
  const p=kartStart('bathy_buggy','A dune buggy built from the lower half of a retired bathysphere. The driver sits inside the ball behind its big window. It rides high on four balloon tires, breathes through two snorkel stacks and keeps its booster in the engine housing behind the seat.',56,'#509b7d',
-  {seat:{z:1,y:9},exhaust:[[6.75,20.5,11.75],[-6.75,20.5,11.75]],puffTravel:[0,7,4],rollTurns:1,rearRadius:5,middle:9,sagFront:2})
+  {seat:{z:1,y:9},exhaust:[[6.75,20.5,11.75],[-6.75,20.5,11.75]],puffTravel:[0,7,4],rollTurns:1,rearRadius:5,middle:9,sagFront:1.7})
  // One course of the ball: eight plates, with the front three moved forward and the back three moved back, so the
  // cockpit is longer than it is wide. from(angle) leaves plates out. 0 is the stern and 180 the bow.
  const course=(paint,y,h,r,t,from=()=>true)=>{

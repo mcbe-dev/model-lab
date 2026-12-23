@@ -127,10 +127,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 256 × 128 | Preview icon · 32 × 32 |
+| Box UV · 240 × 84 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Bathy Buggy texture](previews/bathy_buggy-texture.png) | ![Bathy Buggy icon](previews/bathy_buggy-icon.png) |
 
-The editable project contains 174 cubes. Inspect the [geometry](RP/models/entity/bathy_buggy.geo.json), [texture](RP/textures/entity/bathy_buggy.png), [clips](RP/animations/bathy_buggy.animation.json), [controllers](RP/animation_controllers/bathy_buggy.json) and [behavior](BP/entities/bathy_buggy.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+The editable project contains 169 cubes. Inspect the [geometry](RP/models/entity/bathy_buggy.geo.json), [texture](RP/textures/entity/bathy_buggy.png), [clips](RP/animations/bathy_buggy.animation.json), [controllers](RP/animation_controllers/bathy_buggy.json) and [behavior](BP/entities/bathy_buggy.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

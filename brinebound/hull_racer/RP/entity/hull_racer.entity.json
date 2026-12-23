@@ -79,7 +79,7 @@
         "nitro_embers": "modelling:brinebound_nitro_embers"
       },
       "spawn_egg": {
-        "base_color": "#31746b",
+        "base_color": "#f4d69c",
         "overlay_color": "#eeff59"
       }
     }

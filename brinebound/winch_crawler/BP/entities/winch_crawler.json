@@ -29,7 +29,7 @@
       },
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 2.7,
+          "time": 3.5,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",

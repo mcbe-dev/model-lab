@@ -15,13 +15,13 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:winch_crawler,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1.1 blocks across and 1.8 blocks high. The `haul` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The carriage rolls level on four separate wheels. Each wheel makes two full turns per one-second travel loop while the winch drum stays still. The death clip lets the hook drop to the floor, sags the crane arm and tips the crawler over onto its side. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 1.1 blocks across and 1.8 blocks high. The `haul` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The chassis rides on springs above four wheels, which make one turn per travel loop. The rope is five sliding segments, so it pays out at one thickness, and the drum turns with it. The death clip lets the brake slip, so the hook drops to the floor and drags the jib out over the starboard side. The crawler tips after it until the jib catches the fall, and it stays propped on two tires and the jib with the hook lying on the quay. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.75 s
+### All animations · 13.5 s
 
 ![winch_crawler full animation reel](previews/winch_crawler-all.gif)
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/winch_crawler-idle.gif) · 2.6 s · loop | [Walk](previews/winch_crawler-walk.gif) · 1 s · loop |
+| [Idle](previews/winch_crawler-idle.gif) · 3 s · loop | [Walk](previews/winch_crawler-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![winch_crawler idle](previews/winch_crawler-idle.gif) | ![winch_crawler walk](previews/winch_crawler-walk.gif) |
 
-| [Haul](previews/winch_crawler-haul.gif) · 1.6 s · hold | [Hit](previews/winch_crawler-hit.gif) · 0.45 s · hold |
+| [Haul](previews/winch_crawler-haul.gif) · 2.9 s · hold | [Hit](previews/winch_crawler-hit.gif) · 0.7 s · hold |
 |:---:|:---:|
 | ![winch_crawler haul](previews/winch_crawler-haul.gif) | ![winch_crawler hit](previews/winch_crawler-hit.gif) |
 
-[Death](previews/winch_crawler-death.gif) · 2.2 s · hold
+[Death](previews/winch_crawler-death.gif) · 3 s · hold
 
 ![winch_crawler death](previews/winch_crawler-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 |
+| Box UV · 112 × 136 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Winch Crawler texture](previews/winch_crawler-texture.png) | ![Winch Crawler icon](previews/winch_crawler-icon.png) |
 
-The editable project contains 56 cubes. Inspect the [geometry](RP/models/entity/winch_crawler.geo.json), [texture](RP/textures/entity/winch_crawler.png), [clips](RP/animations/winch_crawler.animation.json), [controller](RP/animation_controllers/winch_crawler.json) and [behavior](BP/entities/winch_crawler.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 87 cubes. Inspect the [geometry](RP/models/entity/winch_crawler.geo.json), [texture](RP/textures/entity/winch_crawler.png), [clips](RP/animations/winch_crawler.animation.json), [controller](RP/animation_controllers/winch_crawler.json) and [behavior](BP/entities/winch_crawler.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

@@ -15,13 +15,13 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:bilge_rotor,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 1 blocks across and 1.7 blocks high. The `pump` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The rotor turns three times per idle loop and twice per one-second travel loop. The death clip winds the rotor down, drops the pump onto the quay and tips it over onto its spout with the handle hanging loose. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 1 blocks across and 1.7 blocks high. The `pump` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The rotor turns four times per idle loop and twice per one-second travel loop. The death clip starves the rotor, drops the pump onto a corner of its skirt, bounces it once and tips it onto the pressure tank, where the drooping blades prop it up and the hose dangles from the cylinder. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.75 s
+### All animations · 11.5 s
 
 ![bilge_rotor full animation reel](previews/bilge_rotor-all.gif)
 
@@ -37,11 +37,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![bilge_rotor idle](previews/bilge_rotor-idle.gif) | ![bilge_rotor walk](previews/bilge_rotor-walk.gif) |
 
-| [Pump](previews/bilge_rotor-pump.gif) · 1.6 s · hold | [Hit](previews/bilge_rotor-hit.gif) · 0.45 s · hold |
+| [Pump](previews/bilge_rotor-pump.gif) · 2 s · hold | [Hit](previews/bilge_rotor-hit.gif) · 0.6 s · hold |
 |:---:|:---:|
 | ![bilge_rotor pump](previews/bilge_rotor-pump.gif) | ![bilge_rotor hit](previews/bilge_rotor-hit.gif) |
 
-[Death](previews/bilge_rotor-death.gif) · 2.2 s · hold
+[Death](previews/bilge_rotor-death.gif) · 2.4 s · hold
 
 ![bilge_rotor death](previews/bilge_rotor-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 128 | Preview icon · 32 × 32 |
+| Box UV · 96 × 124 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Bilge Rotor texture](previews/bilge_rotor-texture.png) | ![Bilge Rotor icon](previews/bilge_rotor-icon.png) |
 
-The editable project contains 46 cubes. Inspect the [geometry](RP/models/entity/bilge_rotor.geo.json), [texture](RP/textures/entity/bilge_rotor.png), [clips](RP/animations/bilge_rotor.animation.json), [controller](RP/animation_controllers/bilge_rotor.json) and [behavior](BP/entities/bilge_rotor.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 67 cubes. Inspect the [geometry](RP/models/entity/bilge_rotor.geo.json), [texture](RP/textures/entity/bilge_rotor.png), [clips](RP/animations/bilge_rotor.animation.json), [controller](RP/animation_controllers/bilge_rotor.json) and [behavior](BP/entities/bilge_rotor.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

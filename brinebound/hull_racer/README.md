@@ -127,10 +127,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 256 × 128 | Preview icon · 32 × 32 |
+| Box UV · 256 × 76 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Hull Racer texture](previews/hull_racer-texture.png) | ![Hull Racer icon](previews/hull_racer-icon.png) |
 
-The editable project contains 160 cubes. Inspect the [geometry](RP/models/entity/hull_racer.geo.json), [texture](RP/textures/entity/hull_racer.png), [clips](RP/animations/hull_racer.animation.json), [controllers](RP/animation_controllers/hull_racer.json) and [behavior](BP/entities/hull_racer.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+The editable project contains 166 cubes. Inspect the [geometry](RP/models/entity/hull_racer.geo.json), [texture](RP/textures/entity/hull_racer.png), [clips](RP/animations/hull_racer.animation.json), [controllers](RP/animation_controllers/hull_racer.json) and [behavior](BP/entities/hull_racer.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

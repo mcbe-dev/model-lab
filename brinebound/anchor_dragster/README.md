@@ -1,6 +1,6 @@
 # Anchor Dragster
 
-A long, low dragster with tiny front wheels, fat rear slicks and a ship's anchor bolted across its tail. The flukes curl up beside the slicks and the booster fires straight over the anchor stock.
+A long, low dragster built on a ship's anchor. The ring hangs from the nose lamp, the stock serves as a front wing and the shank runs back between tiny front wheels to an enamel cockpit. Behind the fat rear slicks the arms sweep up into two pointed flukes, and the booster fires straight out between them.
 
 ![Anchor Dragster 3d](previews/anchor_dragster-3d.png)
 
@@ -127,10 +127,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 256 × 128 | Preview icon · 32 × 32 |
+| Box UV · 224 × 60 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Anchor Dragster texture](previews/anchor_dragster-texture.png) | ![Anchor Dragster icon](previews/anchor_dragster-icon.png) |
 
-The editable project contains 164 cubes. Inspect the [geometry](RP/models/entity/anchor_dragster.geo.json), [texture](RP/textures/entity/anchor_dragster.png), [clips](RP/animations/anchor_dragster.animation.json), [controllers](RP/animation_controllers/anchor_dragster.json) and [behavior](BP/entities/anchor_dragster.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+The editable project contains 171 cubes. Inspect the [geometry](RP/models/entity/anchor_dragster.geo.json), [texture](RP/textures/entity/anchor_dragster.png), [clips](RP/animations/anchor_dragster.animation.json), [controllers](RP/animation_controllers/anchor_dragster.json) and [behavior](BP/entities/anchor_dragster.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

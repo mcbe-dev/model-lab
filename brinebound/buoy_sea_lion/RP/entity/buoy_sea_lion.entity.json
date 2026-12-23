@@ -32,7 +32,7 @@
         "controller.render.modelling.buoy_sea_lion"
       ],
       "spawn_egg": {
-        "base_color": "#7f6a5c",
+        "base_color": "#7d513c",
         "overlay_color": "#eeff59"
       }
     }

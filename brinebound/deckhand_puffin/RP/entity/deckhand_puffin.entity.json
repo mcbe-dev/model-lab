@@ -32,7 +32,7 @@
         "controller.render.modelling.deckhand_puffin"
       ],
       "spawn_egg": {
-        "base_color": "#ff5d8e",
+        "base_color": "#f8782c",
         "overlay_color": "#eeff59"
       }
     }

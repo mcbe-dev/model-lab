@@ -1,6 +1,6 @@
 # Bilge Rat
 
-A bilge rat hauls a corked message bottle strapped to its back. Its round pink ears swivel while it lifts its nose to sniff the salty air.
+A scruffy bilge rat hauls the crew's mail: a corked glass bottle with a sealed letter inside, roped to its back. It rears up to read the salt air before it scurries on.
 
 ![Bilge Rat 3d](previews/bilge_rat-3d.png)
 
@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:bilge_rat,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.6 blocks across and 0.7 blocks high. The `sniff` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip twitches the whiskers, curls the rat up with its nose on its paws and wraps the tail around the bottle. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 0.7 blocks across and 0.95 blocks high. The `sniff` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip staggers the rat, tips it onto its side and lets the legs go limp. The bottle comes to rest on the planks and the tail drops last. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.55 s
+### All animations · 12.6 s
 
 ![bilge_rat full animation reel](previews/bilge_rat-all.gif)
 
-idle → walk ×3 → sniff → hit → death
+idle → walk ×5 → sniff → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bilge_rat-idle.gif) · 2.6 s · loop | [Walk](previews/bilge_rat-walk.gif) · 1 s · loop |
+| [Idle](previews/bilge_rat-idle.gif) · 4 s · loop | [Walk](previews/bilge_rat-walk.gif) · 0.55 s · loop |
 |:---:|:---:|
 | ![bilge_rat idle](previews/bilge_rat-idle.gif) | ![bilge_rat walk](previews/bilge_rat-walk.gif) |
 
-| [Sniff](previews/bilge_rat-sniff.gif) · 1.6 s · hold | [Hit](previews/bilge_rat-hit.gif) · 0.45 s · hold |
+| [Sniff](previews/bilge_rat-sniff.gif) · 2.2 s · hold | [Hit](previews/bilge_rat-hit.gif) · 0.35 s · hold |
 |:---:|:---:|
 | ![bilge_rat sniff](previews/bilge_rat-sniff.gif) | ![bilge_rat hit](previews/bilge_rat-hit.gif) |
 
-[Death](previews/bilge_rat-death.gif) · 2 s · hold
+[Death](previews/bilge_rat-death.gif) · 2.4 s · hold
 
 ![bilge_rat death](previews/bilge_rat-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 32 | Preview icon · 32 × 32 |
+| Box UV · 128 × 64 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Bilge Rat texture](previews/bilge_rat-texture.png) | ![Bilge Rat icon](previews/bilge_rat-icon.png) |
 
-The editable project contains 30 cubes. Inspect the [geometry](RP/models/entity/bilge_rat.geo.json), [texture](RP/textures/entity/bilge_rat.png), [clips](RP/animations/bilge_rat.animation.json), [controller](RP/animation_controllers/bilge_rat.json) and [behavior](BP/entities/bilge_rat.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 79 cubes. Inspect the [geometry](RP/models/entity/bilge_rat.geo.json), [texture](RP/textures/entity/bilge_rat.png), [clips](RP/animations/bilge_rat.animation.json), [controller](RP/animation_controllers/bilge_rat.json) and [behavior](BP/entities/bilge_rat.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

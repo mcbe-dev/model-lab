@@ -32,7 +32,7 @@
         "controller.render.modelling.captain_bulldog"
       ],
       "spawn_egg": {
-        "base_color": "#d7a871",
+        "base_color": "#e59b5b",
         "overlay_color": "#eeff59"
       }
     }

@@ -32,7 +32,7 @@
         "controller.render.modelling.bilge_rat"
       ],
       "spawn_egg": {
-        "base_color": "#514756",
+        "base_color": "#a99282",
         "overlay_color": "#eeff59"
       }
     }

@@ -32,7 +32,7 @@
         "controller.render.modelling.galley_cat"
       ],
       "spawn_egg": {
-        "base_color": "#9fb2bf",
+        "base_color": "#9aabb7",
         "overlay_color": "#eeff59"
       }
     }

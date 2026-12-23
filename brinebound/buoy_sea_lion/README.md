@@ -1,6 +1,6 @@
 # Buoy Sea Lion
 
-A harbor sea lion performs for the dock crew. It props itself up on its front flippers and balances a striped marker buoy on its nose, spinning it without ever letting it fall.
+A harbor sea lion performs for the dock crew with a lit marker buoy on its nose. It tosses the buoy into a full spin, claps once and catches it again.
 
 ![Buoy Sea Lion 3d](previews/buoy_sea_lion-3d.png)
 
@@ -15,13 +15,13 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:buoy_sea_lion,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.8 blocks across and 1.4 blocks high. The `balance` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip wobbles the buoy off its nose, lays the sea lion flat on its belly and rolls the buoy away across the floor. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 1.1 blocks across and 1.9 blocks high. The `balance` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip lets the buoy tip off the nose, bounce and roll to rest, then sinks the neck and lays the sea lion flat on its belly beside it. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.95 s
+### All animations · 12.1 s
 
 ![buoy_sea_lion full animation reel](previews/buoy_sea_lion-all.gif)
 
@@ -33,11 +33,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/buoy_sea_lion-idle.gif) · 2.6 s · loop | [Walk](previews/buoy_sea_lion-walk.gif) · 1 s · loop |
+| [Idle](previews/buoy_sea_lion-idle.gif) · 4 s · loop | [Walk](previews/buoy_sea_lion-walk.gif) · 0.75 s · loop |
 |:---:|:---:|
 | ![buoy_sea_lion idle](previews/buoy_sea_lion-idle.gif) | ![buoy_sea_lion walk](previews/buoy_sea_lion-walk.gif) |
 
-| [Balance](previews/buoy_sea_lion-balance.gif) · 1.6 s · hold | [Hit](previews/buoy_sea_lion-hit.gif) · 0.45 s · hold |
+| [Balance](previews/buoy_sea_lion-balance.gif) · 2.2 s · hold | [Hit](previews/buoy_sea_lion-hit.gif) · 0.35 s · hold |
 |:---:|:---:|
 | ![buoy_sea_lion balance](previews/buoy_sea_lion-balance.gif) | ![buoy_sea_lion hit](previews/buoy_sea_lion-hit.gif) |
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 32 | Preview icon · 32 × 32 |
+| Box UV · 128 × 128 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Buoy Sea Lion texture](previews/buoy_sea_lion-texture.png) | ![Buoy Sea Lion icon](previews/buoy_sea_lion-icon.png) |
 
-The editable project contains 23 cubes. Inspect the [geometry](RP/models/entity/buoy_sea_lion.geo.json), [texture](RP/textures/entity/buoy_sea_lion.png), [clips](RP/animations/buoy_sea_lion.animation.json), [controller](RP/animation_controllers/buoy_sea_lion.json) and [behavior](BP/entities/buoy_sea_lion.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 68 cubes. Inspect the [geometry](RP/models/entity/buoy_sea_lion.geo.json), [texture](RP/textures/entity/buoy_sea_lion.png), [clips](RP/animations/buoy_sea_lion.animation.json), [controller](RP/animation_controllers/buoy_sea_lion.json) and [behavior](BP/entities/buoy_sea_lion.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

@@ -32,7 +32,7 @@
         "controller.render.modelling.tow_retriever"
       ],
       "spawn_egg": {
-        "base_color": "#6b402f",
+        "base_color": "#efb555",
         "overlay_color": "#eeff59"
       }
     }

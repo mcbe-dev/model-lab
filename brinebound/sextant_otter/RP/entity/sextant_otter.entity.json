@@ -32,7 +32,7 @@
         "controller.render.modelling.sextant_otter"
       ],
       "spawn_egg": {
-        "base_color": "#8e5a3b",
+        "base_color": "#8a4d2e",
         "overlay_color": "#eeff59"
       }
     }

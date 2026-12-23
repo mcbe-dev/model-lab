@@ -32,7 +32,7 @@
         "controller.render.modelling.compass_starfish"
       ],
       "spawn_egg": {
-        "base_color": "#d83356",
+        "base_color": "#f27a64",
         "overlay_color": "#eeff59"
       }
     }

@@ -32,7 +32,7 @@
         "controller.render.modelling.keg_hermit"
       ],
       "spawn_egg": {
-        "base_color": "#b3593c",
+        "base_color": "#dd5650",
         "overlay_color": "#eeff59"
       }
     }

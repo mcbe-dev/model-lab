@@ -32,7 +32,7 @@
         "controller.render.modelling.periscope_mudskipper"
       ],
       "spawn_egg": {
-        "base_color": "#509b7d",
+        "base_color": "#3fa68d",
         "overlay_color": "#eeff59"
       }
     }

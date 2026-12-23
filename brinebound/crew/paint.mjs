@@ -199,8 +199,9 @@ export function paintCrew(p){
    // Deep shade can level a covered face to one tone. A few nicks keep it alive when a joint opens.
    if(plain.size===1&&W*H>=9){
     const [color]=plain,ramp=Object.values(ramps).find(r=>r.includes(color)),tone=ramp.indexOf(color)
-    for(let j=0;j<H;j++)for(let i=0;i<W;i++)if(hash(i>>1,j>>1,index,name.length)>.72)
-     im.data.writeUInt32BE(ramp[tone<5?tone+1:4],4*((v+b0+j)*width+u+a0+i))
+    const nick=(i,j)=>hash(i>>1,j>>1,index,name.length)>.72,spots=[...Array(W*H).keys()].map(k=>[k%W,Math.floor(k/W)])
+    const worn=spots.filter(([i,j])=>nick(i,j)),marks=worn.length||W*H<16?worn:spots.filter(([i,j])=>i>>1===W>>2&&j>>1===H>>2)
+    for(const [i,j] of marks)im.data.writeUInt32BE(ramp[tone<5?tone+1:4],4*((v+b0+j)*width+u+a0+i))
    }
   }
  }

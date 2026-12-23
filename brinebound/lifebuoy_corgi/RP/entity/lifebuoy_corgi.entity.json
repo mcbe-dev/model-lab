@@ -32,7 +32,7 @@
         "controller.render.modelling.lifebuoy_corgi"
       ],
       "spawn_egg": {
-        "base_color": "#be7342",
+        "base_color": "#e78039",
         "overlay_color": "#eeff59"
       }
     }

@@ -1,6 +1,6 @@
 # Bell Snail
 
-A sea snail carries a tiny verdigris diving bell for a shell, with a glowing porthole above its head. When startled it pulls its head and eyestalks under the bell.
+A sea snail wears a bronze diving bell for a shell and keeps the lamps behind its portholes lit. When startled it pulls in and lets the bell drop, then checks the quay with one eye at a time.
 
 ![Bell Snail 3d](previews/bell_snail-3d.png)
 
@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:bell_snail,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.6 blocks across and 0.7 blocks high. The `hide` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip draws the eyestalks in, tips the diving bell over onto its side and lets the head slump onto the floor. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 0.95 blocks across and 1.15 blocks high. The `hide` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip sways twice, tips the diving bell off the back onto its side and lets the neck, the foot and both eyestalks sink limp onto the floor. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.75 s
+### All animations · 13.5 s
 
 ![bell_snail full animation reel](previews/bell_snail-all.gif)
 
-idle → walk ×3 → hide → hit → death
+idle → walk ×2 → hide → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bell_snail-idle.gif) · 2.6 s · loop | [Walk](previews/bell_snail-walk.gif) · 1 s · loop |
+| [Idle](previews/bell_snail-idle.gif) · 4 s · loop | [Walk](previews/bell_snail-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![bell_snail idle](previews/bell_snail-idle.gif) | ![bell_snail walk](previews/bell_snail-walk.gif) |
 
-| [Hide](previews/bell_snail-hide.gif) · 1.6 s · hold | [Hit](previews/bell_snail-hit.gif) · 0.45 s · hold |
+| [Hide](previews/bell_snail-hide.gif) · 2.4 s · hold | [Hit](previews/bell_snail-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bell_snail hide](previews/bell_snail-hide.gif) | ![bell_snail hit](previews/bell_snail-hit.gif) |
 
-[Death](previews/bell_snail-death.gif) · 2.2 s · hold
+[Death](previews/bell_snail-death.gif) · 2.6 s · hold
 
 ![bell_snail death](previews/bell_snail-death.gif)
 
@@ -61,6 +61,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Bell Snail texture](previews/bell_snail-texture.png) | ![Bell Snail icon](previews/bell_snail-icon.png) |
 
-The editable project contains 30 cubes. Inspect the [geometry](RP/models/entity/bell_snail.geo.json), [texture](RP/textures/entity/bell_snail.png), [clips](RP/animations/bell_snail.animation.json), [controller](RP/animation_controllers/bell_snail.json) and [behavior](BP/entities/bell_snail.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 95 cubes. Inspect the [geometry](RP/models/entity/bell_snail.geo.json), [texture](RP/textures/entity/bell_snail.png), [clips](RP/animations/bell_snail.animation.json), [controller](RP/animation_controllers/bell_snail.json) and [behavior](BP/entities/bell_snail.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

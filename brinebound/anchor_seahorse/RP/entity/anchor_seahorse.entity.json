@@ -32,7 +32,7 @@
         "controller.render.modelling.anchor_seahorse"
       ],
       "spawn_egg": {
-        "base_color": "#e9ad25",
+        "base_color": "#ffd934",
         "overlay_color": "#eeff59"
       }
     }

@@ -69,11 +69,11 @@ export function renderScene(camera,products){
  }
  put('pharaoh_colossus',0,0,16,0,.8,'summon',1.4)
  put('apep_serpent',-62,0,6,.6,.95,'attack',.5)
- put('sekhmet_lioness',64,0,6,-.5,1,'attack',.6)
+ put('sekhmet_lioness',69,0,8,-.5,1,'attack',.27)
  put('ammit_devourer',-40,0,-30,.55,1,'attack',.7)
  put('sha_stalker',-14,0,-46,.25,1,'walk',.3)
  put('serket_scorpion',18,0,-46,-.35,1,'attack',.55)
- put('babi_baboon',46,0,-30,-.6,1,'attack',.6)
+ put('babi_baboon',44,0,-32,-.6,1,'idle',.66)
  if(seen.size!==crew.size)throw Error('Incomplete Gilded Pyramid scene')
  // Bloom only the lemon lights actually visible after depth testing.
  const glow=new Float32Array(w*h)

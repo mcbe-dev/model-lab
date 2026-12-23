@@ -1,6 +1,6 @@
 # Rift Newt
 
-A low newt that slips between basalt seams. A crest of crystal spines runs from its brow to the tip of its long tail.
+A low crested newt that slips between basalt seams. A sail of violet fins with crystal points runs from its brow to the tip of its long, deep tail.
 
 Newts live in the narrow seams where the island cracked. They follow the faint heat of the fallen star and surface wherever a new crystal pushes through.
 
@@ -8,7 +8,7 @@ Newts live in the narrow seams where the island cracked. They follow the faint h
 
 [Blockbench project](rift_newt.bbmodel) · [Individual add-on](rift_newt.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-52 cubes · 47 bones · 208×296 atlas · [32×32 gallery icon](rift_newt.png)
+113 cubes · 67 bones · 256×256 atlas · [32×32 gallery icon](rift_newt.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.3 s
 
 ![rift_newt full animation reel](previews/rift_newt-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×2 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_newt-summon.gif) · 1.2 s · hold | [Idle](previews/rift_newt-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_newt-summon.gif) · 1.2 s · hold | [Idle](previews/rift_newt-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![rift_newt summon](previews/rift_newt-summon.gif) | ![rift_newt idle](previews/rift_newt-idle.gif) |
 
-| [Walk](previews/rift_newt-walk.gif) · 0.8 s · loop | [Run](previews/rift_newt-run.gif) · 0.5 s · loop |
+| [Walk](previews/rift_newt-walk.gif) · 1.2 s · loop | [Run](previews/rift_newt-run.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![rift_newt walk](previews/rift_newt-walk.gif) | ![rift_newt run](previews/rift_newt-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The newt rears on its forelegs and whips the long tail forward over its back.
+The newt rears onto its forelegs, draws its tail up like a scorpion and lashes the crystal tip down in front of its head.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The feet step in diagonal pairs while the body and tail swing from side to side.
+One slow wave runs from the head to the tail tip while the sprawled legs step in turn. In a hurry the whole body wriggles and the legs are swept along.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

@@ -4,6 +4,7 @@ import starJelly from './rigs/star_jelly.mjs'
 import veilRay from './rigs/veil_ray.mjs'
 import geodeCorgi from './rigs/geode_corgi.mjs'
 import hollowBat from './rigs/hollow_bat.mjs'
+import riftNewt from './rigs/rift_newt.mjs'
 // Ten newer garden residents. Each keeps the single eye on the front of its head
 // and exaggerates one feature: ears, a geode back, a tail, a horn, a bell, wings,
 // quills, a throat sac, a cape or a crest.
@@ -47,25 +48,7 @@ export function addKin(product,products){
   paws(bone,3,6,3,5,3)
  }
  addRig(product,products,geodeCorgi)
- {
-  const bone=create('rift_newt','A low newt that slips between basalt seams. A crest of crystal spines runs from its brow to the tip of its long tail.',6,36,
-   'The newt rears on its forelegs and whips the long tail forward over its back.',
-   'The feet step in diagonal pairs while the body and tail swing from side to side.',.8,.6)
-  const head=bone('head',0,5,-8)
-  head(0,2,-10,10,9,7,'scalehide')
-  head(0,2.5,-13.75,8,8,1,'iris')
-  head(0,1,-13,8,1,5,'armor')
-  head(0,11,-10,2,2,4,'crystal')
-  const body=bone('body',0,4,0)
-  body(0,1,0,8,6,13,'scalehide')
-  for(const z of [-3,2])body(0,7,z,2,2,2,'crystal')
-  const tail=bone('tail',0,4,7)
-  tail(0,2,9,6,3,5,'rock')
-  tail(0,2,13.5,4,2,4,'rock')
-  tail(0,2,17,2,2,3,'plume')
-  tail(0,4,17,2,1,2,'crystal')
-  paws(bone,5,4,3,3,3)
- }
+ addRig(product,products,riftNewt)
  {
   const bone=create('prism_beetle','A heavy beetle with a tiled wing case. A single prism horn rises above its eye and splits light into violet bands.',8,34,
    'The beetle lowers its horn, scrapes the ground and charges in a short straight line.',

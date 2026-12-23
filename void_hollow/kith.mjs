@@ -2,6 +2,8 @@ import {side} from '../_build/sides.mjs'
 import {addRig} from './rigs/kit.mjs'
 import crystalDragonfly from './rigs/crystal_dragonfly.mjs'
 import duskDachshund from './rigs/dusk_dachshund.mjs'
+import voidMole from './rigs/void_mole.mjs'
+import basaltCrab from './rigs/basalt_crab.mjs'
 // The second ten garden residents. Each sets its single eye into a basalt face
 // or raises it on a stalk, and exaggerates one feature: a pushed-in face, a long
 // back, a spiral shell, curled horns, digging claws, ear tufts, pincers, stilt
@@ -100,28 +102,7 @@ export function addKith(product,products){
    foot(s*3.5,0,z,3,1,3,'bone')
   }
  }
- {
-  const bone=create('void_mole','A wide mole that tunnels under the planters. Its spade paws end in ivory claws and its pink snout sniffs out buried shards.',6,34,
-   'The mole digs in, flings a spray of grit and lunges with both spade paws.',
-   'The broad front paws paddle the ground while the round body rocks forward on each pull.',.9,.6)
-  const head=bone('head',0,5,-7)
-  head(0,1,-8,10,9,5,'rock')
-  head(0,2,-10.75,8,8,1,'iris')
-  head(0,1,-12,4,2,3,'armor')
-  head(0,1.5,-13.75,2,2,1,'pink')
-  const body=bone('body',0,5,2)
-  body(0,1,2,12,8,12,'rock')
-  body(0,9,2,10,1,10,'crest')
-  body(0,1,8.5,9,6,1,'trim')
-  bone('tail',0,4,9)(0,3,10,2,2,2,'pink')
-  for(const s of sides){
-   const front=bone('foot_'+side(s)+'_0',s*6,4,-4)
-   front(s*7,0,-4,4,4,4,'rock')
-   front(s*8,0,-6.5,5,2,1,'bone')
-   for(const k of [-1.5,0,1.5])front(s*8+k,0,-7.5,1,1,1,'ivory')
-   bone('foot_'+side(s)+'_1',s*4,3,6)(s*4,0,6,3,3,3,'rock')
-  }
- }
+ addRig(product,products,voidMole)
  {
   const bone=create('eclipse_lynx','A lean lynx with tall tufted ears, a crystal-flecked ruff and a short bobbed tail. It stalks the garden walls at dusk.',12,38,
    'The lynx crouches, wiggles its haunches and pounces with both forepaws.',
@@ -150,30 +131,7 @@ export function addKith(product,products){
    foot(s*3,0,z-.5,3,1,4,'armor')
   }
  }
- {
-  const bone=create('basalt_crab','A wide crab with a tiled basalt shell, crystal spikes and two heavy pincers. Its single eye peers out on a short stalk.',6,40,
-   'The crab raises both pincers, clacks them once and snaps them shut in front.',
-   'Six legs step in alternating pairs. The shell stays low and the pincers sway at each step.',1.1,.65)
-  const body=bone('body',0,5,0)
-  body(0,3,0,14,5,10,'armor')
-  body(0,8,0,12,2,8,'tile')
-  for(const [x,z] of [[-4,1],[4,1],[0,3]])body(x,10,z,2,2,2,'crystal')
-  const head=bone('head',0,8,-4)
-  head(0,8,-4.5,2,3,2,'bone')
-  head(0,11,-4.5,8,8,6,'iris')
-  for(const s of sides){
-   const claw=bone('claw_'+side(s),s*6,6,-5)
-   claw(turn(s*8,5,-7,3,3,4,'rock',[0,s*20,0]))
-   claw(s*9,4,-11,5,5,5,'armor')
-   claw(s*10,4,-15,3,2,3,'ivory')
-   claw(s*8,6.5,-15,2,2,3,'ivory')
-   for(let i=0;i<3;i++){
-    const z=-2+3*i,foot=bone('foot_'+side(s)+'_'+i,s*7,5,z)
-    foot(s*9,4,z,6,2,2,'rock')
-    foot(s*12.5,0,z,1,5,1,'bone')
-   }
-  }
- }
+ addRig(product,products,basaltCrab)
  {
   const bone=create('rift_heron','A tall heron with stilt legs, a dagger beak and a crystal plume. It wades along the dark pools under the floating ledges.',20,40,
    'The heron draws its neck back into an S, then spears forward with the long beak.',

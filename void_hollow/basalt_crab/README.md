@@ -1,6 +1,6 @@
 # Basalt Crab
 
-A wide crab with a tiled basalt shell, crystal spikes and two heavy pincers. Its single eye peers out on a short stalk.
+A wide, stubborn crab like a walking slab of basalt. One pincer is huge, the other small, and a single eye peers out on a short stalk.
 
 Crabs sort the pebbles in the dark pools under the ledges. The ones with the most crystals on their shells win the best rocks.
 
@@ -8,7 +8,7 @@ Crabs sort the pebbles in the dark pools under the ledges. The ones with the mos
 
 [Blockbench project](basalt_crab.bbmodel) · [Individual add-on](basalt_crab.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-64 cubes · 52 bones · 208×296 atlas · [32×32 gallery icon](basalt_crab.png)
+139 cubes · 75 bones · 256×256 atlas · [32×32 gallery icon](basalt_crab.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 20.8 s
 
 ![basalt_crab full animation reel](previews/basalt_crab-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/basalt_crab-summon.gif) · 1.2 s · hold | [Idle](previews/basalt_crab-idle.gif) · 3.2 s · loop |
+| [Summon](previews/basalt_crab-summon.gif) · 1.2 s · hold | [Idle](previews/basalt_crab-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![basalt_crab summon](previews/basalt_crab-summon.gif) | ![basalt_crab idle](previews/basalt_crab-idle.gif) |
 
-| [Walk](previews/basalt_crab-walk.gif) · 0.8 s · loop | [Run](previews/basalt_crab-run.gif) · 0.5 s · loop |
+| [Walk](previews/basalt_crab-walk.gif) · 0.8 s · loop | [Run](previews/basalt_crab-run.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![basalt_crab walk](previews/basalt_crab-walk.gif) | ![basalt_crab run](previews/basalt_crab-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The crab raises both pincers, clacks them once and snaps them shut in front.
+The crab raises both pincers high and wide, clacks them once, lunges and snaps them shut in front of its eye.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-Six legs step in alternating pairs. The shell stays low and the pincers sway at each step.
+Six legs step in alternating tripods. The shell stays low and level while the pincers sway against the steps.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

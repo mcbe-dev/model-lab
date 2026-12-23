@@ -1,6 +1,6 @@
 # Void Mole
 
-A wide mole that tunnels under the planters. Its spade paws end in ivory claws and its pink snout sniffs out buried shards.
+A plump star-nosed mole in basalt velvet with enormous outward-turned spade paws. A star of little feelers around its wet nose sniffs out buried shards.
 
 Moles loosen the soil under the planters so new shards can root. A pink nose in the moss means the next crop is close.
 
@@ -8,7 +8,7 @@ Moles loosen the soil under the planters so new shards can root. A pink nose in 
 
 [Blockbench project](void_mole.bbmodel) · [Individual add-on](void_mole.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-57 cubes · 50 bones · 208×296 atlas · [32×32 gallery icon](void_mole.png)
+110 cubes · 69 bones · 256×256 atlas · [32×32 gallery icon](void_mole.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.1 s
 
 ![void_mole full animation reel](previews/void_mole-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×3 → run ×4 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/void_mole-summon.gif) · 1.2 s · hold | [Idle](previews/void_mole-idle.gif) · 3.2 s · loop |
+| [Summon](previews/void_mole-summon.gif) · 1.2 s · hold | [Idle](previews/void_mole-idle.gif) · 4.6 s · loop |
 |:---:|:---:|
 | ![void_mole summon](previews/void_mole-summon.gif) | ![void_mole idle](previews/void_mole-idle.gif) |
 
-| [Walk](previews/void_mole-walk.gif) · 0.8 s · loop | [Run](previews/void_mole-run.gif) · 0.5 s · loop |
+| [Walk](previews/void_mole-walk.gif) · 0.9 s · loop | [Run](previews/void_mole-run.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![void_mole walk](previews/void_mole-walk.gif) | ![void_mole run](previews/void_mole-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The mole digs in, flings a spray of grit and lunges with both spade paws.
+The mole scoops the ground three times, rears up and lunges, clapping both spade paws together in front.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The broad front paws paddle the ground while the round body rocks forward on each pull.
+The spade paws swim over the ground in alternating strokes while the body rocks forward on each pull and the hind feet patter. At speed both paws row together and the body slides.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

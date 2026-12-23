@@ -59,6 +59,8 @@ The build also writes six cooling textures for each creature. The render control
 
 [gait.mjs](gait.mjs) solves legs from the floor up. Pose the body first. Then call `walk` for a gait, or `stand` to keep every foot in place while the body breathes, leans or shakes. `place` sets one leg of up to three bones and `perch` sets a leg that stands out sideways. Give the walk clip `extra: paced(length, gait)` so the game plays it by distance and the feet hold the ground at any speed.
 
+[poses.mjs](poses.mjs) holds the small shared acts: `blink` and `lids` for eyes that sit on their own bones, `through` for a curve through timed points and `gaze` for a look shared by neck and head. [limbs.mjs](limbs.mjs) lays a `beam` from one joint to the next, so a rotated leg, neck or tail segment always meets its neighbors. [finish.mjs](finish.mjs) adds the finishes of the later creatures: a framed fire door, riveted straps, enamel with an ivory lip, hinge pins, small lamp eyes and cast paws. A creature exports the ones it uses in `styles`. Keep parallel faces at least 0.3 units apart, because the build inflates the larger box when they are closer and a small eye can vanish inside it.
+
 [clearance.mjs](clearance.mjs) measures how deep the cubes of different bones cut into each other in every frame and subtracts the overlap of the rest pose. The tests allow 1.3 units of growth. A joint buried at least 2.5 units inside its parent may grow by 2.4 units, since the surface hides it.
 
 ## Build and review

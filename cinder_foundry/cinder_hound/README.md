@@ -6,13 +6,13 @@ A night watch hound with a firebox in its chest and enamel ears that hang to its
 
 [Standalone add-on](cinder_hound.mcaddon) · [Blockbench project](cinder_hound.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:cinder_hound ~ ~ ~`. This creature rig has 10 bones and 30 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cinder_hound ~ ~ ~`. This creature rig has 27 bones and 54 cubes. The entity has 30 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 12.5 s
 
 ![cinder_hound full animation reel](previews/cinder_hound-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/cinder_hound-idle.gif) · 3.6 s · loop | [Walk](previews/cinder_hound-walk.gif) · 0.8 s · loop |
+| [Idle](previews/cinder_hound-idle.gif) · 4 s · loop | [Walk](previews/cinder_hound-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![cinder_hound idle](previews/cinder_hound-idle.gif) | ![cinder_hound walk](previews/cinder_hound-walk.gif) |
 
-| [Shake](previews/cinder_hound-shake.gif) · 2.2 s · hold | [Hit](previews/cinder_hound-hit.gif) · 0.4 s · hold |
+| [Shake](previews/cinder_hound-shake.gif) · 2.4 s · hold | [Hit](previews/cinder_hound-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![cinder_hound shake](previews/cinder_hound-shake.gif) | ![cinder_hound hit](previews/cinder_hound-hit.gif) |
 
-[Death](previews/cinder_hound-death.gif) · 2 s · hold
+[Death](previews/cinder_hound-death.gif) · 2.4 s · hold
 
 ![cinder_hound death](previews/cinder_hound-death.gif)
 

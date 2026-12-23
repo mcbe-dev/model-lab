@@ -67,8 +67,15 @@
           "v.drift_steer = math.lerp(v.drift_steer ?? 0.0, v.drift_active ?? 0.0, math.min(1.0, q.delta_time * 7.0));",
           "v.free = math.lerp(v.free ?? 1.0, q.property('modelling:act') == 0 && !(!q.is_alive || q.property('modelling:dying')) ? 1.0 : 0.0, 0.2);",
           "v.done = q.property('modelling:act') == 0 ? 0 : (v.done ?? 0);",
-          "v.roll_4 = math.mod((v.roll_4 ?? 0.0) + q.delta_time * v.vel * 229.183, 360.0);",
+          "v.roll_6 = math.mod((v.roll_6 ?? 0.0) + q.delta_time * v.vel * 152.789, 360.0);",
+          "v.rate_gyro = math.lerp(v.rate_gyro, v.goal_gyro, math.min(1.0, q.delta_time * 5));",
+          "v.spin_gyro = math.mod(v.spin_gyro + q.delta_time * v.rate_gyro, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "initialize": [
+          "v.spin_gyro = 0.0;",
+          "v.rate_gyro = 180;",
+          "v.goal_gyro = 180;"
         ]
       },
       "render_controllers": [

@@ -18,16 +18,17 @@ export const shove=(u,at,attack,release)=>u<=at?0:u<at+attack?smooth((u-at)/atta
 export const ring=(u,a,b,cycles)=>u<=a||u>=b?0:sin(TAU*cycles*(u-a)/(b-a))*(1-(u-a)/(b-a))**2
 
 // Turn the wheel about its own leaning column.
-function column(q,tilt,deg){
+function column(q,tilt,deg,bone='helm'){
  const t=tilt*PI/180,a=deg*PI/180,c=cos(a),s=sin(a),C=cos(t),S=sin(t)
  // Rotation about the axis (0,S,C) split into the X, Y and Z turns a bone applies in that order.
  const m=(i,k)=>[[c,-s*C,s*S],[s*C,C*C*c+S*S,C*S*(1-c)],[-s*S,C*S*(1-c),S*S*c+C*C]][i][k]
  const deg3=v=>v*180/PI
- q.turn('helm',deg3(atan2(m(2,1),m(2,2))),-deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
+ q.turn(bone,deg3(atan2(m(2,1),m(2,2))),-deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
 }
 // Positive input means rider-left. The front wheel and handlebar share the bike's fork.
 export function steer(q,K,a){
- if(K.bike){q.turn('fork',0,-.72*a);return}
+ // A raked fork turns about its own leaning axis.
+ if(K.bike){K.rake?column(q,90-K.rake,.72*a,'fork'):q.turn('fork',0,-.72*a);return}
  for(const s of sides)q.turn('hub_f'+side(s),0,-a)
  if(K.tilt===undefined)q.turn('helm',0,0,1.8*a)
  else column(q,K.tilt,1.8*a)
@@ -51,12 +52,19 @@ export function tanks(q,K,rise,splay,fins){
 }
 // Springs: the body leans, squats and drops over wheels that stay where they are.
 export function body(q,K,{pitch=0,roll=0,dip=0}){
+ if(K.ride)return K.ride.body(q,K,{pitch,roll,dip})
  q.turn('body',K.feel.pitch*pitch,0,K.feel.roll*roll)
  q.move('body',0,-K.feel.dip*dip,0)
 }
 // Free of the ground, the wheels hang on their springs.
 export function droop(q,K,a){
+ if(K.ride)return K.ride.droop(q,K,a)
  for(const n of K.bike?['wheel_f','wheel_r']:['hub_fl','hub_fr','wheel_rl','wheel_rr','axles'])q.move(n,0,-a,0)
+}
+// A bike banks about its own long axis, also while it is yawed, and rolls onto the edge of its tread.
+export function bank(q,K,deg){
+ q.turn(K.lean??'heart',0,0,deg)
+ if(K.tread)q.move(K.lean??'heart',0,K.tread*abs(sin(deg*PI/180)),0)
 }
 const shake=(u,cycles)=>sin(TAU*cycles*u)
 
@@ -116,7 +124,7 @@ export const moves={
   const decay=1-smooth(u),wave=sin(TAU*2*u)*decay
   q.turn('heart',0,24*wave)
   steer(q,K,-18*sin(TAU*2*u-.5)*decay)
-  if(K.bike)q.turn('heart',0,0,10*sin(TAU*2*u-.4)*decay)
+  if(K.bike)bank(q,K,10*sin(TAU*2*u-.4)*decay)
   else body(q,K,{roll:-1.1*sin(TAU*2*u-.35)*decay})
  },
  // A banana: two flat turns that slow down, then the springs catch the stop.
@@ -124,7 +132,7 @@ export const moves={
   const turn=whirl(u/.84)
   q.turn('heart',0,720*turn)
   const swing=hold(u,.02,.14,.55,.84)
-  if(K.bike)q.turn('heart',0,0,-9*swing)
+  if(K.bike)bank(q,K,-9*swing)
   else body(q,K,{roll:-1.2*swing+.9*ring(u,.8,1,1.5),dip:.5*swing})
   steer(q,K,24*hold(u,.03,.14,.6,.84))
  },
@@ -164,7 +172,7 @@ export const moves={
   const round=hold(u,0,.1,.44,.56),a=TAU*4*u,hopA=sin(PI*clamp((u-.6)/.12)),hopB=sin(PI*clamp((u-.78)/.12))
   const press=hump(u,.52,.62)+hump(u,.7,.8)+hump(u,.89,.99)
   if(K.bike){
-   q.turn('heart',0,0,7*sin(TAU*2*u)*round)
+   bank(q,K,7*sin(TAU*2*u)*round)
    body(q,K,{dip:-.8*sin(a)*round+1.6*press})
   }else body(q,K,{pitch:1.2*cos(a)*round,roll:1.4*sin(a)*round,dip:1.6*press})
   q.move('heart',0,2.6*(hopA+hopB),0)
@@ -179,7 +187,7 @@ export const moves={
   gates(q,K,hold(u,0,.06,.56,.66))
   booster(q,K,hold(u,.05,.13,.48,.58)*(.62-.22*pop))
   const brake=shove(u,.52,.1,.3),turn=hold(u,.46,.66,.76,.98)
-  if(K.bike)q.turn('heart',0,16*turn,-5*turn)
+  if(K.bike){q.turn('heart',0,16*turn);bank(q,K,-5*turn)}
   else q.turn('heart',0,20*turn)
   steer(q,K,20*turn)
   body(q,K,{pitch:.6*pop-1.3*brake+.7*ring(u,.72,1,1.5),roll:.9*turn,dip:.6*pop+.7*brake})
@@ -201,14 +209,14 @@ function whirl(x){
 }
 function lean(q,K,a){
  steer(q,K,22*a)
- if(K.bike)q.turn('heart',0,0,-14*a)
+ if(K.bike)bank(q,K,-14*a)
  else body(q,K,{roll:a})
 }
 function slide(q,u,K,s){
  const a=smooth(u/.12)
  q.turn('heart',0,s*20*a+s*2*sin(TAU*3*u)*a)
  steer(q,K,s*34*a+s*2*sin(TAU*3*u-.6)*a)
- if(K.bike)q.turn('heart',0,0,-s*18*a)
+ if(K.bike)bank(q,K,-s*18*a)
  else body(q,K,{roll:s*(1.15*a+.12*sin(TAU*3*u)*a),dip:.4*a})
 }
 

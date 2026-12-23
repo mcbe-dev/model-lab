@@ -68,7 +68,7 @@ The stack keepers walk the lower galleries. A corgi sights the lamps with the se
 
 The vault machines run themselves. A starlight lantern patrols the high stacks under its rotor and a twin-rotor lifter winches crates of ledgers to the top shelves. A card catalog rolls to whoever needs a card, a longcase clock hops on its piston to ring the hour, a chart skiff drifts along the map galleries on its stern fan and a small observatory walks to the open skylights on two brass legs.
 
-The vault racers are kart-racer machines with a seat for a driver. The Orrery Racer is an open-wheeler with an orrery ring over its engine, the Ledger Roadster carries a hood of stacked ledgers and drawer-front doors, the Chronograph Kart wears a pocket watch for a nose and the Sextant Cycle is a motorbike with a sextant arc around its headlamp. Each one hides a booster inside its engine that slides out only when it boosts.
+The vault racers are kart-racer machines with a seat for a driver. The Orrery Racer is an open-wheeler with an orrery ring over its engine, the Ledger Roadster carries a hood of stacked ledgers and drawer-front doors, the Chronograph Kart wears a pocket watch for a nose and the Sextant Cycle is a motorbike built on a sextant frame with a swinging index arm. Each one hides a booster inside its engine that slides out only when it boosts.
 
 ## Playing in Bedrock
 
@@ -176,7 +176,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Orrery Racer](orrery_racer/) | The engine coughs twice and seizes. The left front wheel pops off and falls flat, the chassis drops onto that corner, and the great ring swings to and fro until its planet hangs at the bottom. | 2.2 s |
 | [Ledger Roadster](ledger_roadster/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
 | [Chronograph Kart](chronograph_kart/) | The engine coughs twice and the mainspring lets go: the key whirls and the stopwatch hand spins loose. The left front wheel pops off and falls flat, the chassis drops onto that corner and the bow clanks down with its chain, hatch and gates hanging open. | 2.2 s |
-| [Sextant Cycle](sextant_cycle/) | The engine coughs and dies. The bike wobbles, loses its balance and lies down on its side. | 2.2 s |
+| [Sextant Cycle](sextant_cycle/) | The engine coughs twice and dies. The index arm drops, the bike rocks, loses its balance, falls onto its left side, slides forward and comes to rest. | 2.2 s |
 
 The keeper and cantor attack visible Survival and Adventure players within ten blocks outside Peaceful difficulty. The other thirty-nine entities remain passive. The floating poses use ground navigation. Each custodian performs its signature gesture during an idle window every eight seconds. The architecture in the scene is preview scenery.
 

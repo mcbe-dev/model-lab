@@ -11,7 +11,8 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_gyro = 180;"
           ],
           "transitions": [
             {
@@ -74,7 +75,8 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_gyro = 360;"
           ],
           "transitions": [
             {
@@ -134,7 +136,8 @@
           "blend_transition": 0.2,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.nitro_start = 0.0;"
+            "v.nitro_start = 0.0;",
+            "v.goal_gyro = -180;"
           ],
           "transitions": [
             {
@@ -194,7 +197,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 1;"
+            "v.done = 1;",
+            "v.goal_gyro = 1080;"
           ],
           "transitions": [
             {
@@ -221,7 +225,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 2;"
+            "v.done = 2;",
+            "v.goal_gyro = 1080;"
           ],
           "transitions": [
             {
@@ -255,7 +260,8 @@
           "blend_via_shortest_path": true,
           "on_entry": [
             "v.done = 3;",
-            "v.nitro_start = v.nitro_start;"
+            "v.nitro_start = v.nitro_start;",
+            "v.goal_gyro = 1440;"
           ],
           "transitions": [
             {
@@ -282,7 +288,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 4;"
+            "v.done = 4;",
+            "v.goal_gyro = 720;"
           ],
           "transitions": [
             {
@@ -309,7 +316,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 5;"
+            "v.done = 5;",
+            "v.goal_gyro = 180;"
           ],
           "transitions": [
             {
@@ -336,7 +344,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 6;"
+            "v.done = 6;",
+            "v.goal_gyro = 540;"
           ],
           "transitions": [
             {
@@ -363,7 +372,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 7;"
+            "v.done = 7;",
+            "v.goal_gyro = 540;"
           ],
           "transitions": [
             {
@@ -390,7 +400,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 8;"
+            "v.done = 8;",
+            "v.goal_gyro = 720;"
           ],
           "transitions": [
             {
@@ -417,7 +428,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 9;"
+            "v.done = 9;",
+            "v.goal_gyro = 180;"
           ],
           "transitions": [
             {
@@ -444,7 +456,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 10;"
+            "v.done = 10;",
+            "v.goal_gyro = 360;"
           ],
           "transitions": [
             {
@@ -471,7 +484,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 11;"
+            "v.done = 11;",
+            "v.goal_gyro = 900;"
           ],
           "transitions": [
             {
@@ -498,7 +512,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.done = 12;"
+            "v.done = 12;",
+            "v.goal_gyro = 540;"
           ],
           "transitions": [
             {
@@ -537,6 +552,9 @@
             {
               "idle": "q.all_animations_finished"
             }
+          ],
+          "on_entry": [
+            "v.goal_gyro = 180;"
           ]
         },
         "death": {

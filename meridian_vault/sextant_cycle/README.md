@@ -1,12 +1,14 @@
 # Sextant Cycle
 
-A vault motorbike with a sextant arc around its starlight headlamp and a gyroscope spinning on the tank. Its booster slides out of the tail cowl.
+A vault motorbike built around a navigator's sextant. The graduated arc cradles the engine, the index arm reads the speed and a brass telescope rides beside the tank. Its booster slides out of the tail cowl.
 
 ![Sextant Cycle 3d](previews/sextant_cycle-3d.png)
 
 [Standalone add-on](sextant_cycle.mcaddon) · [Blockbench project](sextant_cycle.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:sextant_cycle ~ ~ ~`. This rig has 24 bones and 63 cubes.
+Enable both packs and run `/summon modelling:sextant_cycle ~ ~ ~`. This rig has 33 bones and 191 cubes.
+
+Parts that turn without end keep one running angle in game: **gyro** (180, 360, 540, 720, 900, 1080, 1440°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 ## Driving
 

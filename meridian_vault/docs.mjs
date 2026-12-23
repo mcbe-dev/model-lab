@@ -47,7 +47,7 @@ The stack keepers walk the lower galleries. A corgi sights the lamps with the se
 
 The vault machines run themselves. A starlight lantern patrols the high stacks under its rotor and a twin-rotor lifter winches crates of ledgers to the top shelves. A card catalog rolls to whoever needs a card, a longcase clock hops on its piston to ring the hour, a chart skiff drifts along the map galleries on its stern fan and a small observatory walks to the open skylights on two brass legs.
 
-The vault racers are kart-racer machines with a seat for a driver. The Orrery Racer is an open-wheeler with an orrery ring over its engine, the Ledger Roadster carries a hood of stacked ledgers and drawer-front doors, the Chronograph Kart wears a pocket watch for a nose and the Sextant Cycle is a motorbike with a sextant arc around its headlamp. Each one hides a booster inside its engine that slides out only when it boosts.
+The vault racers are kart-racer machines with a seat for a driver. The Orrery Racer is an open-wheeler with an orrery ring over its engine, the Ledger Roadster carries a hood of stacked ledgers and drawer-front doors, the Chronograph Kart wears a pocket watch for a nose and the Sextant Cycle is a motorbike built on a sextant frame with a swinging index arm. Each one hides a booster inside its engine that slides out only when it boosts.
 
 ## Playing in Bedrock
 

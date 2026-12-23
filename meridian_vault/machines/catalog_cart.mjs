@@ -17,7 +17,8 @@ const A=[24,6.3],B=[A[0]+6*cos(rad(LEAN)),A[1]+6*sin(rad(LEAN))],C=[B[0]+7*sin(r
 const knock=(x,w=.03)=>x<=0?0:exp(-x/w)*sin(1.9*x/w)*2
 
 // Half sizes and turns of the loose wheel's boxes, to rest it on the floor at any lean.
-const tire=[[0,1.5,4,1.5,0],[0,1.5,1.5,4,0],[0,1,4,1.5,45],[0,1,4,1.5,-45],[-1.5,.5,2,2,0]]
+const treads=[0,1,2,3,4,5].map(i=>({turn:30*i,width:i%2?2:3}))
+const tire=[...treads.map(({turn,width})=>[0,width/2,4,1,turn]),[-1.5,.5,2,2,0]]
 function rideHeight(spin,lean){
  let low=0
  for(const [x,w,h,d,turn] of tire)for(const i of sides)for(const j of sides)for(const k of sides){
@@ -26,6 +27,11 @@ function rideHeight(spin,lean){
  }
  return -low
 }
+
+// The roller blind over the window: 1 is shut. The front slat stops halfway and the rear one goes on to the sill.
+const blind=(q,k)=>{q.move('slat1',0,-2.1*k,0);q.move('slat2',0,-3.9*k,0)}
+// The cabinet on its springs after a push at x=0, in seconds. The first swing peaks near 1.
+const sway=(x,w=.17)=>x<=0?0:1.9*exp(-x/w)*sin(TAU*x/.56)
 
 export default {
  id:'catalog_cart',action:'file',version:[1,1,0],
@@ -44,7 +50,6 @@ export default {
   b('blade',0,6.1,-11.4,13,2,1)
   for(const s of sides){
    b('gold',s*3.7,8.4,-11,3,3,1)
-   b('jade',s*3.7,8.4,-11.4,1,1,1)
   }
   b('enamel',0,7.4,9.9,11,4,1)
   b('gold',0,6.8,10.9,3,2,2)
@@ -57,6 +62,9 @@ export default {
    }
    b('bronze',s*7.6,6.7,0,4,1,3)
   }
+
+  j('beams',0,8.4,-11.4)
+  for(const s of sides)b('jade',s*3.7,8.4,-11.4,1,1,1)
 
   // Cabinet: a dark case behind bronze posts, a sill and a stepped cornice.
   j('body',0,10.3,0)
@@ -72,6 +80,8 @@ export default {
    }
   }
   b('window',0,16,-8.4,10,8,3)
+  // A hood over the window hides two slats that drop like an eyelid.
+  b('enamel',0,19.2,-10.2,11,3,2)
   b('enamel',0,16,8.2,10,10,1)
   // A library ladder hangs on the back.
   for(const s of sides)b('gold',s*3,16,9.2,1,9,1)
@@ -93,6 +103,10 @@ export default {
    b('ivory',s*7.1,y+.6,z,1,2,3)
    b('copper',s*7.5,y-1.1,z,1,1,2)
   }
+  j('slat1',0,19,-10.2,'body')
+  b('bronze',0,19,-10.2,8,2,1)
+  j('slat2',0,19,-9.9,'body')
+  b('bronze',0,19,-9.9,8,2,1)
   j('card',0,19.6,-4.6,'body')
   b('azure',0,16.1,-4.6,7,7,1)
   b('copper',1.6,19.8,-4.6,2,1,1)
@@ -120,14 +134,14 @@ export default {
   for(const s of sides)for(const a of sides){
    const x=s*HUB,z=a*BASE
    j(wheelAt(s,a),x,R,z,s>0&&a<0?'loose':'heart')
-   b('ink',x,R,z,3,8,3)
-   b('ink',x,R,z,3,3,8)
-   for(const e of [-45,45])b('ink',x,R,z,2,8,3,0,e)
+   // Six crossed bars make a round twelve-sided tire that rolls without a visible bump.
+   for(const {turn,width} of treads)b('ink',x,R,z,width,8,2,0,turn)
    b('bronze',x-s*1.5,R,z,1,4,4)
+   b('bronze',x+s*1.25,R,z,1,5,5,0,45)
    b('bronze',x+s*1.5,R,z,1,5,5)
-   b('ivory',x+s*1.9,R,z,1,6,1)
-   b('ivory',x+s*1.9,R,z,1,1,6)
-   b('gold',x+s*2.3,R,z,1,2,2)
+   b('ivory',x+s*1.85,R,z,1,4,1)
+   b('ivory',x+s*1.85,R,z,1,1,4)
+   b('gold',x+s*2.2,R,z,1,2,2)
   }
  },
  spins:{wheels:{bones:sides.flatMap(s=>sides.map(a=>wheelAt(s,a))),axis:0,radius:R,rate:{walk:-360}}},
@@ -143,6 +157,8 @@ export default {
    q.turn('bulb',-7*nod+3*snap)
    q.move('drawer311',3*peek)
    q.turn('body',0,0,.6*snap)
+   // The blind blinks at the snap and once more before the loop closes.
+   blind(q,hump(u,.54,.61)+hump(u,.91,.97))
   }],
   walk:[1,(q,u)=>{
    // The wheels carry the cart. Only the sprung cabinet sways, and the lamp trails behind it.
@@ -153,29 +169,34 @@ export default {
    q.turn('bulb',-4+3*bob(u,.15,2),0,-3*bob(u,-.2))
    for(const d of drawers)pull(q,d,.25+.2*bob(u,.17*d.col+.4*d.row+(d.s>0?0:.5)))
   }],
-  file:[2.8,(q,u)=>{
-   // A wave of drawers opens from front to back, a card rises, the lamp reads it, and the drawers slam in turn.
+  file:[2.8,(q,u,t)=>{
+   // The lamp looks at each bank of drawers and it opens. A card rises, the lamp bends over it, and it drops back.
+   // Then the banks slam one after the other from back to front, and each one throws the cabinet over to the far side.
    let roll=0,trail=0
    for(const d of drawers){
-    const {s,row,col}=d,late=s>0?0:.018
-    const from=.05+.035*col+.02*row+late,shut=.66+.036*(2*(2-col)+row)+late
-    const out=smooth((u-from)/.09)+.1*hump(u,from+.06,from+.17)
-    pull(q,d,(row?2.8:4.4)*out*(1-drop((u-shut)/.05))+.35*bounce(u,shut+.075,.02))
-    roll+=s*(knock(u-shut-.045)*1.1-.5*hump(u,from,from+.12))
-    trail+=s*knock(u-shut-.065)
+    const {s,row,col}=d,bank=s>0?0:1
+    const from=.1+.26*bank+.07*col+.04*row,shut=1.8+.4*bank+.1*(2-col)+.05*row
+    const out=smooth((t-from)/.24)+.1*hump(t,from+.16,from+.46)+.16*hump(t,shut-.4,shut-.1)
+    pull(q,d,(row?2.8:4.4)*out*(1-drop((t-shut+.15)/.15))+.6*hump(t,shut,shut+.15))
+    // An open bank weighs its side down. The slam kicks the other way.
+    roll+=s*(.95*sway(t-shut)-.2*out*(t<shut?1:0))
+    trail+=s*sway(t-shut-.07)
    }
-   const end=1-smooth((u-.93)/.07)
-   const rise=smooth((u-.25)/.1)+.06*hump(u,.32,.42),fall=drop((u-.58)/.07),card=rise*(1-fall)
-   const read=hold(u,.33,.41,.55,.62),back=hump(u,.2,.36),ding=knock(u-.645,.03)
-   const scan=sin(TAU*2*(u-.4)/.16)*hold(u,.39,.42,.53,.56)
+   const end=1-smooth((t-2.6)/.2)
+   const rise=smooth((u-.22)/.1)+.06*hump(u,.29,.39),fall=drop((u-.53)/.07),card=rise*(1-fall)
+   const read=hold(u,.3,.38,.5,.57),back=hump(u,.17,.33),ding=knock(u-.595,.03)
+   const scan=sin(TAU*2*(u-.37)/.14)*hold(u,.36,.39,.48,.51)
+   const slam=hump(t,1.95,2.25)+hump(t,2.35,2.65)
    q.turn('body',-.8*ding*end,0,roll*end)
    q.move('card',0,9.1*card)
-   q.turn('lamp',0,24*hump(u,.03,.17)-24*hump(u,.13,.28)+9*scan)
-   q.turn('arm',7*back-13*read-3*ding*end,0,-1.6*trail*end)
+   q.turn('lamp',0,-24*hump(t,0,.42)+24*hump(t,.3,.76)+9*scan)
+   q.turn('arm',7*back-13*read-3*ding*end,0,-1.1*trail*end)
    q.turn('neck',4*back+25*read-4*ding*end)
-   q.turn('bulb',-19*read+6*back+5*ding*end,0,-2.5*trail*end)
+   q.turn('bulb',-19*read+6*back+5*ding*end,0,-2*trail*end)
    q.size('glow',1+.14*read,1,1+.14*read)
-   q.move('bell',0,-.35*hump(u,.63,.68)+.25*hump(u,.67,.73))
+   q.move('bell',0,-.35*hump(u,.58,.63)+.25*hump(u,.62,.68))
+   // The blind squints while the lamp reads and flinches at each slam.
+   blind(q,.45*read+.6*slam)
   }],
   hit:(q,u)=>{
    // The blow rocks the cabinet on its springs. The lamp whips behind it and every drawer rattles.
@@ -186,11 +207,12 @@ export default {
    q.turn('bulb',14*late,0,-10*late)
    for(const d of drawers)pull(q,d,(d.row?1.5:1)*hump(u,.05+.06*d.col,.6+.1*d.col))
    q.move('bell',0,.25*hump(u,.1,.5))
+   blind(q,.9*hump(u,0,.75))
   }
  },
- death:[2,'An axle nut snaps and the front wheel rolls away, then topples flat. The cabinet drops onto that corner, the drawers slide out downhill and the lamp goes dark and droops onto the roof.',(p,u)=>{
-  const jolt=shudder(u,.16,2),slump=drop((u-.16)/.16),knockdown=bounce(u,.37,.06)
-  const tilt=17*slump-1.8*knockdown*(u>.32?1:0)
+ death:[2,'An axle nut snaps and the front wheel rolls away, then topples flat. The cabinet drops onto that corner, the drawers slide out downhill and the lamp goes dark and droops onto the roof as the blind rattles down over the window.',(p,u)=>{
+  const jolt=shudder(u,.16,2),slump=drop((u-.13)/.17),knockdown=bounce(u,.35,.06)
+  const tilt=17*slump-1.8*knockdown*(u>.3?1:0)
   // The corner drops around the line between the two wheels beside it.
   p.turn('heart',-.785*tilt,0,-.618*tilt)
   p.move('heart',0,-1.5*slump,0)
@@ -206,6 +228,8 @@ export default {
   const flicker=u<.3?hump(u,.06,.12)+hump(u,.16,.21):smooth((u-.3)/.04)
   const sag=drop((u-.3)/.22),hang=drop((u-.36)/.22)
   p.move('glow',0,1.6*cos(rad(TILT))*min(1,flicker),1.6*sin(rad(TILT))*min(1,flicker))
+  p.move('beams',0,0,.6*min(1,flicker))
+  blind(p,drop((u-.36)/.12)-.3*hump(u,.48,.56))
   p.turn('arm',-6*sag+4*jolt)
   p.turn('neck',-17*sag+3*bounce(u,.56,.05))
   p.turn('bulb',-10*hang+6*bounce(u,.62,.05)-5*bounce(u,.7,.04))

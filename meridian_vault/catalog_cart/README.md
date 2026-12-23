@@ -6,7 +6,7 @@ A card catalog on four sprung wheels with a jointed reading lamp for a head. It 
 
 [Standalone add-on](catalog_cart.mcaddon) · [Blockbench project](catalog_cart.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:catalog_cart ~ ~ ~`. This rig has 26 bones and 172 cubes.
+Enable both packs and run `/summon modelling:catalog_cart ~ ~ ~`. This rig has 29 bones and 187 cubes.
 
 Parts that turn without end keep one running angle in game: **wheels** (rolls with the ground speed). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 

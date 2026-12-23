@@ -23,6 +23,7 @@ export const paints = ({styles, ramps, flow, hash, drawing}) => ({
   const edge = Math.round(H * split / 100) + swell
   if (y < edge) return y === 1 && hash(along >> 1, W, side) > .45 ? ramps.cobalt[5] : styles.coat({...f, H: edge + 1}, 'cobalt')
   if (y === edge) return ramps.petal[(along + 1) % 8 < 4 ? 4 : 3]
+  if (y === edge + 1 && y < H - 1 && (along + 1) % 8 < 4) return ramps.marble[7]
   return styles.coat({...f, y: y - edge, H: H - edge})
  },
  // A dark cap that runs down to the nose, cream cheeks, and closed lids behind the eye plates.
@@ -40,19 +41,19 @@ export const paints = ({styles, ramps, flow, hash, drawing}) => ({
   kkk
   kce`}}),
  // One brushed curl of water on each shoulder and hip.
- otter_hip: drawing({base: 'coat:cobalt', faces: {sides: `
-  ......
-  .rs...
-  r..s..
-  r.r.s.
-  .r..r.
-  ....q.`}}),
- otter_arm: drawing({base: 'coat:cobalt', faces: {sides: `
-  .....
-  .rs..
-  r..s.
-  .r.r.
-  ...q.`}}),
+ otter_hip: drawing({base: 'coat:cobalt:0', faces: {sides: `
+  ..tt..
+  .t..s.
+  t.t..s
+  t.ts.s
+  .s..s.
+  ..ss..`}}),
+ otter_arm: drawing({base: 'coat:cobalt:0', faces: {sides: `
+  .tt..
+  t..s.
+  t.ts.
+  .s...
+  ..ss.`}}),
  otter_cheek: drawing({base: 'coat', faces: {front: `
   67777777776
   66777777766
@@ -92,8 +93,8 @@ export function model(creature) {
  })
  // The hips are the root, so the otter can stand up over its hind feet.
  bone('heart', 0, 8, 8, null)
- box('otter_hide:44', 0, 7.6, 7.4, 9, 8, 8)
- box('otter_hide:44', 0, 7.7, 11.6, 7, 6, 4, {pitch: 8})
+ box('otter_hide:36', 0, 7.6, 7.4, 9, 8, 8)
+ box('otter_hide:36', 0, 7.7, 11.6, 7, 6, 4, {pitch: 8})
  bone('waist', 0, 8.2, 4)
  box('otter_hide:34', 0, 8.1, 1.4, 7, 6, 7)
  bone('chest', 0, 8.2, -1.5, 'waist')
@@ -126,9 +127,9 @@ export function model(creature) {
  box('pearl', 0, 7, -11.9, 3, 3, 3)
 
  bone('tail_0', 0, 8, 12.4)
- box('otter_hide:60', 0, 7.4, 14.6, 6, 5, 6, {pitch: 8})
+ box('otter_hide:46', 0, 7.4, 14.6, 6, 5, 6, {pitch: 8})
  bone('tail_1', 0, 6.9, 16.8, 'tail_0')
- box('otter_hide:62', 0, 6.4, 18.7, 5, 4, 6, {pitch: 10})
+ box('otter_hide:46', 0, 6.4, 18.7, 5, 4, 6, {pitch: 10})
  bone('tail_2', 0, 5.8, 20.8, 'tail_1')
  box('coat:cobalt', 0, 5.4, 22.7, 5, 2, 5, {pitch: 6})
  box('coat:petal', 0, 5.2, 25, 3, 1, 2, {pitch: 6})
@@ -218,7 +219,7 @@ export const motion = {
   p.turn('head', -42 * up + 34 * poise - 8 * wind - 5 * catchIt - 7 * crouch, 8 * (left - .5) * up * (1 - poise), -1.5 * sway)
   p.turn('jaw', -16 * stops(u, [[.44, 0], [.5, 1], [.6, .1], [.68, 0], [.8, 0], [.85, .8], [.95, 0]]))
   for (const s of sides) p.turn('ear_' + side(s), 0, s * 14 * poise)
-  tail.forEach((name, i) => p.turn(name, -[46.5, 6.5, 1][i] * up + 4 * crouch, [3, 5, 7][i] * (sway + .6 * wave(u, .1 * i, 2) * up)))
+  tail.forEach((name, i) => p.turn(name, -[49.5, 7.5, 3][i] * up + 4 * crouch, [3, 5, 7][i] * (sway + .6 * wave(u, .1 * i, 2) * up)))
   stand(p, feet)
 
   // The hands wait below the pearl; the one that throws dips and follows through.

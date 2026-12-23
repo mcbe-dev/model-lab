@@ -173,7 +173,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Clock Hopper](clock_hopper/) | The hands race and stop as the spring gives way. The clock leans, topples onto its side and lies still with its bells silent. | 2.2 s |
 | [Chart Skiff](chart_skiff/) | The fan winds down. The skiff loses its lift, drops onto its keel and lists to one side. | 2 s |
 | [Dome Walker](dome_walker/) | The front left knee gives way and the observatory crashes onto that corner. The other legs fold, the dome jumps off its teeth and the telescope slides out onto the floor. | 2.4 s |
-| [Orrery Racer](orrery_racer/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
+| [Orrery Racer](orrery_racer/) | The engine coughs twice and seizes. The left front wheel pops off and falls flat, the chassis drops onto that corner, and the great ring swings to and fro until its planet hangs at the bottom. | 2.2 s |
 | [Ledger Roadster](ledger_roadster/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |
 | [Chronograph Kart](chronograph_kart/) | The engine coughs twice and the mainspring lets go: the key whirls and the stopwatch hand spins loose. The left front wheel pops off and falls flat, the chassis drops onto that corner and the bow clanks down with its chain, hatch and gates hanging open. | 2.2 s |
 | [Sextant Cycle](sextant_cycle/) | The engine coughs and dies. The bike wobbles, loses its balance and lies down on its side. | 2.2 s |

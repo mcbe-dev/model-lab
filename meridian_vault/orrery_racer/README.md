@@ -1,12 +1,14 @@
 # Orrery Racer
 
-An open-wheel vault racer with a starlight headlamp in its nose and an orrery ring turning over the engine. Its booster hides inside the engine until a boost slides it out.
+An open-wheel vault racer with a starlight headlamp in its nose. Behind the seat the engine turns a brass orrery: a sun, an inner planet on an arm and an outer planet that rides the great ring. Its booster hides inside the engine until a boost slides it out.
 
 ![Orrery Racer 3d](previews/orrery_racer-3d.png)
 
 [Standalone add-on](orrery_racer.mcaddon) · [Blockbench project](orrery_racer.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:orrery_racer ~ ~ ~`. This rig has 29 bones and 86 cubes.
+Enable both packs and run `/summon modelling:orrery_racer ~ ~ ~`. This rig has 38 bones and 181 cubes.
+
+Parts that turn without end keep one running angle in game: **ring** (90, 180, 360, 675, 900, 1125°/s), **arm** (180, 360, 720, 1080, 1440, 1800°/s), **sun** (90, 180, 405, 540, 675°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 ## Driving
 

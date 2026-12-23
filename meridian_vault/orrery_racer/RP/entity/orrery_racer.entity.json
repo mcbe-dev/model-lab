@@ -69,7 +69,24 @@
           "v.done = q.property('modelling:act') == 0 ? 0 : (v.done ?? 0);",
           "v.roll_3 = math.mod((v.roll_3 ?? 0.0) + q.delta_time * v.vel * 305.577, 360.0);",
           "v.roll_4 = math.mod((v.roll_4 ?? 0.0) + q.delta_time * v.vel * 229.183, 360.0);",
+          "v.rate_ring = math.lerp(v.rate_ring, v.goal_ring, math.min(1.0, q.delta_time * 5));",
+          "v.spin_ring = math.mod(v.spin_ring + q.delta_time * v.rate_ring, 360.0);",
+          "v.rate_arm = math.lerp(v.rate_arm, v.goal_arm, math.min(1.0, q.delta_time * 5));",
+          "v.spin_arm = math.mod(v.spin_arm + q.delta_time * v.rate_arm, 360.0);",
+          "v.rate_sun = math.lerp(v.rate_sun, v.goal_sun, math.min(1.0, q.delta_time * 5));",
+          "v.spin_sun = math.mod(v.spin_sun + q.delta_time * v.rate_sun, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
+        ],
+        "initialize": [
+          "v.spin_ring = 0.0;",
+          "v.rate_ring = 180;",
+          "v.goal_ring = 180;",
+          "v.spin_arm = 0.0;",
+          "v.rate_arm = -360;",
+          "v.goal_arm = -360;",
+          "v.spin_sun = 0.0;",
+          "v.rate_sun = -180;",
+          "v.goal_sun = -180;"
         ]
       },
       "render_controllers": [

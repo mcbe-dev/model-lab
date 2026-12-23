@@ -168,11 +168,11 @@ export const spec = {
   }
  }},
  doors(p, open) {
-  for (const s of sides) p.turn('hatch_' + side(s), 0, s * 112 * open)
+  for (const s of sides) p.turn('hatch_' + side(s), 0, s * 100 * open)
  },
  exhaust: [0, 26.5, -6.5], exhaustTravel: [0, 8, 6],
  mast: {at: [-3, 11.5, 9], pole: 7, w: 5, h: 4},
- tray: {hinge: [0, 15.5, -11], at: [0, 12.6, -13.2], size: 3, rise: 3.5, open: 64, toss: [0, 8, -12], build(box) {
+ tray: {hinge: [0, 15.5, -11], at: [0, 12.6, -13.2], size: 3, rise: 3.5, open: 58, toss: [0, 8, -12], build(box) {
   box('kettle_shell', 0, 16, -14, 12, 1, 6)
   box('kettle_shell', 0, 17, -14.5, 8, 1, 5)
   box('brass', 0, 18, -15.5, 2, 1, 2)

@@ -1,6 +1,7 @@
 import {side} from '../_build/sides.mjs'
 import {addRig} from './rigs/kit.mjs'
 import crystalDragonfly from './rigs/crystal_dragonfly.mjs'
+import duskDachshund from './rigs/dusk_dachshund.mjs'
 // The second ten garden residents. Each sets its single eye into a basalt face
 // or raises it on a stalk, and exaggerates one feature: a pushed-in face, a long
 // back, a spiral shell, curled horns, digging claws, ear tufts, pincers, stilt
@@ -46,30 +47,7 @@ export function addKith(product,products){
   tail(0,13,7,2,2,2,'crystal')
   paws(bone,3,4,3,3,3)
  }
- {
-  const bone=create('dusk_dachshund','A long dachshund with a basalt saddle, drooping ears and a slim crystal-tipped tail. It patrols the narrow terrace paths.',8,40,
-   'The dachshund stretches low, then springs forward and snaps with its long muzzle.',
-   'The short legs scurry under the long back. The ears swing and the tail keeps a slow beat.',.7,.75)
-  const head=bone('head',0,8,-11)
-  head(0,5,-12,10,10,7,'rock')
-  head(0,7,-15.75,8,8,1,'iris')
-  head(0,5,-18,4,3,5,'armor')
-  head(0,7,-20.75,2,1,1,'bone')
-  for(const s of sides){
-   const ear=bone('ear_'+side(s),s*5.5,14,-12)
-   ear(s*6,8,-12,2,6,4,'petal')
-   ear(s*6,7,-12,2,1,3,'plume')
-  }
-  const body=bone('body',0,6,0)
-  body(0,3,0,8,6,20,'rock')
-  body(0,9,0,6,1,14,'crest')
-  body(0,3,-9,9,6,3,'trim')
-  const tail=bone('tail',0,8,10)
-  tail(0,8,11.5,2,2,3,'rock')
-  tail(0,9,14,1,2,2,'rock')
-  tail(0,11,14.5,1,1,1,'crystal')
-  paws(bone,3,7,3,3,3)
- }
+ addRig(product,products,duskDachshund)
  {
   const bone=create('crystal_snail','A slow snail with a basalt spiral shell that grows violet crystals along its whorl. Its single eye rides on a tall stalk.',8,34,
    'The snail draws its eye down, lowers its shell and shoves forward like a battering ram.',

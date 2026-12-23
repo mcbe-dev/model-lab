@@ -1,6 +1,6 @@
 # Hollow Bat
 
-A round bat with ivory ear tips and webbed wings that carry a violet mark.
+A round, fluffy bat with huge ears, a violet collar and wide wings of violet skin stretched over basalt fingers.
 
 Bats roost under the floating ledges and listen for falling crystals. Their echoes map every tunnel, and the Sentinels trust them more than any lantern.
 
@@ -8,7 +8,7 @@ Bats roost under the floating ledges and listen for falling crystals. Their echo
 
 [Blockbench project](hollow_bat.bbmodel) · [Individual add-on](hollow_bat.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 48 bones · 208×296 atlas · [32×32 gallery icon](hollow_bat.png)
+131 cubes · 67 bones · 256×256 atlas · [32×32 gallery icon](hollow_bat.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 17 s
 
 ![hollow_bat full animation reel](previews/hollow_bat-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/hollow_bat-summon.gif) · 1.2 s · hold | [Idle](previews/hollow_bat-idle.gif) · 3.2 s · loop |
+| [Summon](previews/hollow_bat-summon.gif) · 1.2 s · hold | [Idle](previews/hollow_bat-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![hollow_bat summon](previews/hollow_bat-summon.gif) | ![hollow_bat idle](previews/hollow_bat-idle.gif) |
 
@@ -54,7 +54,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The bat folds its wings, drops toward the target and flares open at the last moment.
+The bat folds its wings, drops back, dives forward and flares wide open for one bite.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-Quick wingbeats with a short glide between them. The ears flick back on each downstroke.
+Every beat stretches the wings on the way down and folds wrist and fingers on the way up. The ears flick back on each downstroke.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

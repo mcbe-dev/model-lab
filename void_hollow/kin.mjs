@@ -2,6 +2,8 @@ import {side} from '../_build/sides.mjs'
 import {addRig} from './rigs/kit.mjs'
 import starJelly from './rigs/star_jelly.mjs'
 import veilRay from './rigs/veil_ray.mjs'
+import geodeCorgi from './rigs/geode_corgi.mjs'
+import hollowBat from './rigs/hollow_bat.mjs'
 // Ten newer garden residents. Each keeps the single eye on the front of its head
 // and exaggerates one feature: ears, a geode back, a tail, a horn, a bell, wings,
 // quills, a throat sac, a cape or a crest.
@@ -44,28 +46,7 @@ export function addKin(product,products){
   tail(0,16,14,2,2,2,'crystal')
   paws(bone,3,6,3,5,3)
  }
- {
-  const bone=create('geode_corgi','A stout corgi with tall pointed ears. Its back splits open like a geode and shows a row of violet crystals.',10,34,
-   'The corgi wiggles backwards, then bowls forward with its chest and big ears leading.',
-   'Short legs paddle quickly while the long body stays level. The stub tail wags on every step.',.85,.95)
-  const head=bone('head',0,10,-8)
-  head(0,6,-10,12,10,9,'rock')
-  head(0,7,-14.75,8,8,1,'iris')
-  head(0,4,-16,6,3,4,'armor')
-  head(0,7,-18.25,2,1,1,'bone')
-  for(const s of sides)head(s*5.5,6,-13,1,3,2,'petal')
-  for(const s of sides){
-   const ear=bone('ear_'+side(s),s*4,16,-9)
-   ear(s*4,16,-9,4,5,3,'petal')
-   ear(s*4,21,-9,2,2,2,'bone')
-  }
-  const body=bone('body',0,6,1)
-  body(0,3,1,10,7,16,'rock')
-  body(0,10,1,6,1,12,'amethyst')
-  for(const [x,z,h] of [[-1,-3,3],[1,1,4],[-1,5,2]])body(x,11,z,2,h,2,'crystal')
-  bone('tail',0,8,9)(0,7,10,3,3,2,'plume')
-  paws(bone,3.5,5,3,3,3)
- }
+ addRig(product,products,geodeCorgi)
  {
   const bone=create('rift_newt','A low newt that slips between basalt seams. A crest of crystal spines runs from its brow to the tip of its long tail.',6,36,
    'The newt rears on its forelegs and whips the long tail forward over its back.',
@@ -107,29 +88,7 @@ export function addKin(product,products){
   }
  }
  addRig(product,products,starJelly)
- {
-  const bone=create('hollow_bat','A round bat with ivory ear tips and webbed wings that carry a violet mark.',14,40,
-   'The bat folds its wings, drops toward the target and flares open at the last moment.',
-   'Quick wingbeats with a short glide between them. The ears flick back on each downstroke.',.8,1.2,{airborne:true})
-  const head=bone('head',0,14,-1)
-  head(0,10,-2,12,10,9,'rock')
-  head(0,11,-6.75,8,8,1,'iris')
-  for(const s of sides)head(s*2,9,-6,1,2,1,'ivory')
-  for(const s of sides){
-   const ear=bone('ear_'+side(s),s*4,20,-2)
-   ear(s*4,20,-2,3,5,3,'petal')
-   ear(s*4,25,-2,1,1,1,'ivory')
-  }
-  const body=bone('body',0,9,1)
-  body(0,5,1,8,6,7,'armor')
-  for(const s of sides)body(s*2,3,1,2,2,2,'bone')
-  for(const s of sides){
-   const wing=bone('wing_'+side(s),s*6,13,0)
-   wing(s*10,8,1,8,8,1,'wing')
-   wing(s*17,9,1,6,6,1,'wingmark')
-   wing(s*20,15,1,2,2,1,'ivory')
-  }
- }
+ addRig(product,products,hollowBat)
  {
   const bone=create('quill_hedgehog','A round hedgehog whose quills are basalt at the root and violet crystal at the tip.',8,30,
    'The hedgehog curls into a ball and rolls forward in one quick tumble.',

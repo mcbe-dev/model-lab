@@ -6,7 +6,7 @@ A plum vase that woke when the moon fell into the pool. It hops after visitors, 
 
 [Standalone add-on](vase_hopper.mcaddon) · [Blockbench project](vase_hopper.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:vase_hopper ~ ~ ~`. This creature rig has 9 bones and 53 cubes. The entity has 22 health. It plays `spin` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:vase_hopper ~ ~ ~`. This creature rig has 10 bones and 88 cubes. The entity has 22 health. It plays `spin` every twelve seconds at rest.
 
 <!-- clips:start -->
 

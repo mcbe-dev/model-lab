@@ -6,7 +6,7 @@ A fruit bat that sleeps inside the paper lanterns and carries their glow out on 
 
 [Standalone add-on](lantern_bat.mcaddon) · [Blockbench project](lantern_bat.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lantern_bat ~ ~ ~`. This creature rig has 10 bones and 19 cubes. The entity has 8 health. It plays `loop` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lantern_bat ~ ~ ~`. This creature rig has 17 bones and 51 cubes. The entity has 8 health. It plays `loop` every twelve seconds at rest.
 
 <!-- clips:start -->
 

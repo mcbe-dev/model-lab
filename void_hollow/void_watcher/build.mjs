@@ -18,26 +18,8 @@ const save=(file,data)=>{fs.mkdirSync(file.slice(0,file.lastIndexOf('/'))||'.',{
 const json=(file,data)=>save('./'+file,JSON.stringify(data,null,2)+'\n')
 const img=n=>new PNG({width:n,height:n}), atlas=new PNG({width:256,height:256})
 function pixel(im,x,y,hex){let i=(y*im.width+x)*4;im.data.writeUInt32BE(parseInt(hex+'ff',16),i)}
-import {rock,shell,gem,eye,ivory} from './palette.mjs'
-function tile(u,v,n,kind){
- for(let f=0;f<6;f++){
-  const ox=u+(f<4?f:f-3)*n,oy=v+(f<4?n:0)
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-   const edge=Math.min(x,y,n-1-x,n-1-y)
-   let c=shell(x,y,n,n,f)
-   if(kind==='body'&&f===1){
-    if(edge===1)c=rock[0]
-    if(edge>=2){let z=eye[y-2][x-2];c=z==='.'?'080411':gem[+z]}
-   }
-   if(kind==='moon'&&f===1&&edge>=1){
-    c=edge===1?'10091b':gem[['3553','5764','4653','2332'][y-2][x-2]]
-   }
-   pixel(atlas,ox+x,oy+y,c)
-  }
- }
-}
-tile(0,0,16,'body');tile(0,33,8,'moon');tile(32,33,8,'moon')
-
+import {ivory} from './palette.mjs'
+import {carve,moonParts,coreParts} from './shell.mjs'
 const icon=img(16)
 const rows=['................','..xxx......xxx..','..xPx......xpx..','..xxx######xxx..','...#bbbbbbbb#...','...#bPPppPPb#...','...#bPpvvpPb#...','...#bpvxxvpb#...','...#bpvxxvpb#...','...#bPpvvpPb#...','...#bPPppPPb#...','...#bbbbbbbb#...','..xxx######xxx..','..xpx......xPx..','..xxx......xxx..','................']
 rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c!=='.')pixel(icon,x,y,({x:'100b1d','#':'0c0914',b:'332742',P:'fb93ff',p:'d443ed',v:'73258c'})[c])}))
@@ -47,39 +29,24 @@ for(const s of [-1,1]){
 }
 save('./void_watcher.png',PNG.sync.write(icon))
 const bones=[],groups=[],elements=[]
-function cube(name,center,n,uv){
- const origin=center.map(a=>a-n/2),size=[n,n,n],pivot=[-center[0],...center.slice(1)]
- bones.push({name,pivot:center,cubes:[{origin,size,uv}]})
- const from=pivot.map(a=>a-n/2),to=pivot.map(a=>a+n/2)
- elements.push({name,type:'cube',uuid:uuid('cube'+name),from,to,origin:pivot,box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(f=>[f,{texture:0,uv:[0,0,1,1]}]))})
- groups.push({name,origin:pivot,uuid:uuid(name),children:[uuid('cube'+name)]})
-}
-cube('core',[0,18,0],16,[0,0])
-// Each stepped horn belongs to the core. Keep the four orbiters unadorned.
-for(const s of [-1,1]){
- const pieces=[
-  [4.5,25,0,3,2,3,0,86],
-  [5,27,.5,2,2,2,12,86],
-  [5.5,29,1,1,1,1,20,86]
- ]
- for(const [i,[x,y,z,w,h,d,u,v]] of pieces.entries()){
-  const origin=[s*x-w/2,y,z-d/2],size=[w,h,d],uv=[u,v]
-  const name='ivory_'+s+'_'+i,key=uuid(name)
-  const from=[-origin[0]-w,y,origin[2]]
-  bones[0].cubes.push({origin,size,uv})
-  groups[0].children.push(key)
-  elements.push({...elements[0],name,uuid:key,from,to:from.map((n,k)=>n+size[k]),uv_offset:uv})
-  for(let j=0;j<h+d;j++)for(let k=0;k<2*(w+d);k++){
-   if(j<d&&(k<d||k>=d+2*w))continue
-   const top=j<d&&k<d+w
-   const edge=k%(w+d),shade=edge===0||edge===d?1:0
-   const tone=j<d?top?3+i:2:i===0?2:i===1?(j===d?4:3):5
-   pixel(atlas,u+k,v+j,ivory[Math.min(5,tone+shade)])
-  }
+// Store one bone with its boxes. Boxes are given from the pivot, and the editor mirrors X.
+function part(name,pivot,parts){
+ const cubes=[],children=[]
+ for(const {key,at,size,uv,rule} of parts){
+  const origin=at.map((n,i)=>n+pivot[i]),id=uuid('cube'+name+key)
+  const from=[-origin[0]-size[0],origin[1],origin[2]]
+  cubes.push({origin,size,uv})
+  children.push(id)
+  elements.push({name:key,type:'cube',uuid:id,from,to:from.map((n,i)=>n+size[i]),origin:[-pivot[0]||0,...pivot.slice(1)],box_uv:true,uv_offset:uv,faces:Object.fromEntries(['north','south','east','west','up','down'].map(f=>[f,{texture:0,uv:[0,0,1,1]}]))})
+  carve(uv,size,rule,(x,y,hex)=>pixel(atlas,x,y,hex))
  }
+ bones.push({name,pivot,cubes})
+ groups.push({name,origin:[-pivot[0]||0,...pivot.slice(1)],uuid:uuid(name),children})
 }
-const moons=[[-13,10,-5],[13,10,6],[13,-10,-5],[-13,-10,6]]
-moons.forEach(([x,y,z],i)=>cube('satellite_'+i,[x,18+y,z],8,[i%2*32,33]))
+part('core',[0,18,0],coreParts)
+// The orbiters stay unadorned. Each one lost a different corner of its frame.
+const moons=[[-15.5,12,-5],[15.5,12,6],[15.5,-12,-5],[-15.5,-12,6]]
+moons.forEach(([x,y,z],i)=>part('satellite_'+i,[x,18+y,z],moonParts(i)))
 bones.push({name:'bolt',pivot:[0,18,0],cubes:[]})
 groups.push({name:'bolt',origin:[0,18,0],uuid:uuid('bolt'),children:[]})
 const layers=paintFrames(atlas,bones,reserve(bones,true),lift(id))

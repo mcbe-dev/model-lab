@@ -1,40 +1,51 @@
-import {frame,clips,duration} from './playback.mjs'
+// Keep every satellite clear of the shell, the horns and the other satellites.
+import {frame,composite,clips,duration} from './playback.mjs'
+import {boneMatrices,cubeMatrix,mul,apply,cross,dot} from '../rigs/matrix.mjs'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const bones=JSON.parse(fs.readFileSync('RP/models/entity/void_watcher.geo.json'))['minecraft:geometry'][0].bones
-const dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0)
-const cross=([x,y,z],[a,b,c])=>[y*c-z*b,z*a-x*c,x*b-y*a]
-function box({name,pivot},cube,pose){
- const {rotation,position}=pose[name]
- const [a,b,c]=rotation.map(x=>x*Math.PI/180),{sin,cos}=Math
- function turn([x,y,z]){
-  ;[y,z]=[cos(a)*y-sin(a)*z,sin(a)*y+cos(a)*z]
-  ;[x,z]=[cos(b)*x+sin(b)*z,-sin(b)*x+cos(b)*z]
-  return [x*cos(c)-y*sin(c),x*sin(c)+y*cos(c),z]
- }
- const axes=[[1,0,0],[0,1,0],[0,0,1]].map(turn)
- const center=turn(cube.origin.map((x,i)=>x+cube.size[i]/2-pivot[i])).map((x,i)=>x+position[i]+pivot[i])
- const radius=n=>axes.reduce((r,u,i)=>r+Math.abs(dot(n,u))*cube.size[i]/2,0)
- return {center,axes,radius}
+const bones=JSON.parse(fs.readFileSync('RP/models/entity/void_watcher.geo.json'))['minecraft:geometry'][0].bones.slice(0,5)
+const reach=c=>Math.hypot(...c.size)/2
+function boxes(pose){
+ const mats=boneMatrices(bones,pose)
+ return bones.map(bone=>bone.cubes.map((cube,n)=>{
+  const m=mul(mats[bone.name],cubeMatrix(cube)),mid=cube.origin.map((v,i)=>v+cube.size[i]/2)
+  return {horn:bone.name==='core'&&n>=bone.cubes.length-6,center:apply(m,mid),half:cube.size.map(v=>v/2),far:reach(cube),axes:[0,1,2].map(i=>[m[i],m[4+i],m[8+i]])}
+ }))
 }
+const radius=(b,n)=>b.axes.reduce((r,u,i)=>r+Math.abs(dot(n,u))*b.half[i],0)
 function overlap(a,b){
  const delta=a.center.map((x,i)=>x-b.center[i])
+ if(Math.hypot(...delta)>a.far+b.far)return false
  return [...a.axes,...b.axes,...a.axes.flatMap(u=>b.axes.map(v=>cross(u,v)))].every(n=>
-  Math.hypot(...n)<1e-6||Math.abs(dot(delta,n))<a.radius(n)+b.radius(n))
+  Math.hypot(...n)<1e-6||Math.abs(dot(delta,n))<radius(a,n)+radius(b,n))
 }
 const errors=[]
 let frames=0
-for(const [key,clip] of Object.entries({...clips,sequence:{animation_length:duration}})){
- for(let i=0;i<clip.animation_length*40;i++){
-  const pose=frame(key,i/40)
-  const horns=bones[0].cubes.slice(1).map(c=>box(bones[0],c,pose))
-  for(const b of bones.slice(1,5)){
-   const moon=box(b,b.cubes[0],pose)
-   if(horns.some(h=>overlap(h,moon)))errors.push([key,i/40,b.name])
-  }
-  frames++
+// On arrival they leave from inside the shell, so only the horns count until all four are out.
+function test(pose,key,t,nested=false){
+ const all=boxes(pose)
+ for(let i=0;i<5;i++)for(let j=i+1;j<5;j++){
+  if(nested&&i)continue
+  const first=nested?all[i].filter(b=>b.horn):all[i]
+  if(first.some(a=>all[j].some(b=>overlap(a,b))))errors.push([key,t.toFixed(3),bones[i].name,bones[j].name])
  }
+ frames++
 }
-console.log('Horn clearance',frames,'frames',errors.length,'collisions')
-if(errors.length)for(const [key,list] of Object.entries(Object.groupBy(errors,x=>x[0]+x[2])))console.log(key,list[0][1],list.at(-1)[1])
+for(const [key,clip] of Object.entries({...clips,sequence:{animation_length:duration}}))
+ for(let i=0;i<=clip.animation_length*40;i++)test(frame(key,i/40),key,i/40,key==='summon'&&i<=70)
+// Changes of state and blows at sixteen phases of the hover, and through the whole attack.
+for(let k=0;k<16;k++)for(let i=0;i<=26;i+=2){
+ const at=k/4,t=i/40
+ for(const next of ['glide','attack','death'])test(composite(at+t,[[0,'idle'],[at,next]],[]),'idle to '+next,at)
+ for(const next of ['idle','attack','death'])test(composite(at/2.5+t,[[0,'glide'],[at/2.5,next]],[]),'glide to '+next,at/2.5)
+ test(composite(at+t,[[0,'idle']],[at]),'idle and hit',at)
+ test(composite(at/2.5+t,[[0,'glide']],[at/2.5]),'glide and hit',at/2.5)
+}
+for(let k=0;k<=28;k++)for(let i=0;i<=26;i+=2){
+ const at=1+k/10
+ test(composite(at+i/40,[[0,'idle'],[1,'attack']],[at]),'attack and hit',k/10)
+ test(composite(at+i/40,[[0,'idle'],[1,'attack'],[at,'death']],[]),'attack to death',k/10)
+}
+console.log('Satellite clearance',frames,'poses',errors.length,'collisions')
+if(errors.length)for(const [key,list] of Object.entries(Object.groupBy(errors,x=>x[0]+' '+x[2]+' '+x[3])))console.log(key,list[0][1],list.at(-1)[1])
 assert.equal(errors.length,0)

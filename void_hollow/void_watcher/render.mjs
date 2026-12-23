@@ -91,8 +91,8 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=fals
 for(const [name,y,p] of [['front',0,0],['back',PI,0],['left',-PI/2,0],['right',PI/2,0],['top',0,PI/2],['bottom',0,-PI/2]]){
  still(name,render(576,576,single(null,0),y,p,42))
 }
-still('3d',render(864,864,frame("idle",.25),.43,.28,45,0,dustAt('idle',.25)))
-still('night',render(864,864,frame('idle',.25),.43,.28,45,0,[],0,true))
+still('3d',render(864,864,frame("idle",.25),.43,.28,48,0,dustAt('idle',.25)))
+still('night',render(864,864,frame('idle',.25),.43,.28,48,0,[],0,true))
 // Lock the body pose for a front view of the actual lid tracks and energy stages.
 if(!reelsOnly&&wanted('closure')){
  const gif=gifenc.GIFEncoder()
@@ -100,7 +100,7 @@ if(!reelsOnly&&wanted('closure')){
   const t=f/20,pose=single(null,0),death=single('death',t)
   for(const name of Object.keys(pose))if(name.startsWith('lid_'))pose[name]=death[name]
   pose.bolt.scale=[0,0,0]
-  const im=render(512,512,pose,0,0,36,0,[],stage(t)),palette=gifenc.quantize(im.data,240)
+  const im=render(512,512,pose,0,0,43,0,[],stage(t)),palette=gifenc.quantize(im.data,240)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),512,512,{palette,delay:f===25?650:50,repeat:0})
  }
  gif.finish()
@@ -117,7 +117,7 @@ if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
   const at=(key,time)=>lighting('void_watcher',key,time,clips)
   const light=type==='sequence'?(at('hit',t-1.95)||at('hit',t-4.55)||
    (t>=5.6?at('death',t-5.6):t>=4?at('idle',t-4):t>=1.2?at('attack',t-1.2):at('idle',t))):at(type,t)
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?53:48,0,dust,light)
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?58:52,0,dust,light)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
   palette=gifenc.quantize(im.data,240)
   if(type==='sequence')palette=palette.concat(inks)

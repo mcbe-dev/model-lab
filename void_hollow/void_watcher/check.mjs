@@ -148,11 +148,16 @@ for(const b of Object.values(single('hit',.6))){
 }
 assert.equal(client.particle_effects.purple_dust,'minecraft:falling_dust')
 assert.equal(g.bones.length,41)
-assert.equal(g.bones.flatMap(b=>b.cubes).length,45)
+assert.equal(g.bones.flatMap(b=>b.cubes).length,93)
 const coreCubes=g.bones.find(b=>b.name==='core').cubes
-assert.equal(coreCubes.length,7)
-assert.equal(Math.max(...coreCubes.slice(1).map(c=>c.origin[1]+c.size[1]))-26,4)
-for(const b of g.bones.filter(b=>b.name.startsWith('satellite_')))assert.equal(b.cubes.length,1)
+assert.equal(coreCubes.length,31)
+// The horns rise four units above the roof plates.
+const roof=m.elements.find(e=>e.name==='roof')
+assert.equal(Math.max(...coreCubes.map(c=>c.origin[1]+c.size[1]))-roof.to[1],4)
+for(const b of g.bones.filter(b=>b.name.startsWith('satellite_'))){
+ assert.equal(b.cubes.length,7)
+ for(const k of [0,1,2])assert.equal(Math.max(...b.cubes.map(c=>c.origin[k]+c.size[k]))-Math.min(...b.cubes.map(c=>c.origin[k])),8)
+}
 assert(!Object.keys(pack).some(p=>/^RP\/(particles|textures\/particle)\/.*dust/.test(p)))
 const core=g.bones.find(b=>b.name==='core')
 const used=new Set()

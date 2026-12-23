@@ -2,7 +2,7 @@
 
 The night the star broke, the Watcher sent one satellite to each edge of the garden. Three came back with the sound of crystal. The fourth still listens for the note that will wake the Eye Reliquary.
 
-A floating, square-eyed monster with an obsidian shell, two stepped ivory horns and four violet satellites. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. An animated locator carries a camera-facing PixelFX orb. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
+A floating, square-eyed monster with a carved basalt shell, two stepped ivory horns and four violet satellites. A raised frame surrounds the sunk eye, stepped armor covers the eight corners and a matte violet seam runs around the waist between overlapping plates. Each satellite repeats the frame and the seam at half size, and each has lost a different corner. The horns are attached only to the central cube. The satellites draw together around a bright charge, then scatter as the eye fires. An animated locator carries a camera-facing PixelFX orb. The resource pack references the built-in Minecraft falling dust effect and sets its tint to purple.
 
 ![Void Watcher with four satellites](previews/void_watcher-3d.png)
 
@@ -44,32 +44,32 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Summon · 2.4 seconds
 
-The spiral opens on the ground. Twelve PixelFX frames animate the surface. A second twelve-frame sequence gathers around the bolt and disperses at release. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair moves out at 1.30 s, the lower pair follows at 1.45 s, and all four settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
+The spiral opens on the ground. Twelve PixelFX frames animate the surface. A second twelve-frame sequence gathers around the bolt and disperses at release. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair slides out through the flanks at 1.30 s, the lower pair follows at 1.45 s, and all four swing up or down to their posts and settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
 
 ## Idle · 4 seconds
 
 The eye stays open at rest. The iris and energy markings dim gently and recover, flare at the peak of an attack and darken briefly on impact. A hit temporarily overrides the charge light. The current charge phase resumes after recovery.
 
-The eye floats through two breaths per loop. Each satellite drifts in depth on a different phase while purple dust falls from points around the shell.
+The eye floats through two breaths per loop. Each satellite draws its own slow figure of eight at its own radius and repeats the breath of the core a moment later while purple dust falls from points around the shell.
 
 ## Glide · 1.6 seconds
 
-When moved horizontally or vertically, the eye pitches forward and the satellites stream behind it. It returns to hovering at rest. The demonstration entity has no autonomous flight path.
+When moved horizontally or vertically, the eye pitches forward and the satellites string out behind it at four different distances. It returns to hovering at rest. The demonstration entity has no autonomous flight path.
 
 ## Attack · 2.8 seconds
 
 | Time | Action |
 | --- | --- |
-| 0–0.45 s | The shell draws back and the satellites open. The projectile stays hidden. |
+| 0–0.45 s | The shell draws back and the satellites swing outward. The projectile stays hidden. |
 | 0.45–1.95 s | Dust appears at alternating points around the muzzle. The orb grows continuously from zero to 1.75 times its base size. |
-| 1.95–2.45 s | The orb launches along local −Z. The eye kicks back and the satellites spread. |
+| 1.95–2.45 s | The orb launches along local −Z. The eye kicks back and throws the satellites outward. They swing past the shell and settle. |
 | 2.45–2.8 s | The invisible bolt resets while the body returns to its starting pose. |
 
 The projectile is a visual effect. It has no targeting AI, damage or independent collision.
 
 ## Hit · 0.6 seconds
 
-The shell recoils, the satellites follow 0.05 seconds later and the rig settles after a small overshoot. This additive layer leaves the base animation clock running. A hit during charging does not restart the attack. The standalone preview uses a fixed idle pose to isolate the response.
+The shell recoils, the upper satellites follow 0.05 seconds later, the lower ones 0.1 seconds later, and the rig settles after a small overshoot. This additive layer leaves the base animation clock running. A hit during charging does not restart the attack. The standalone preview uses a fixed idle pose to isolate the response.
 
 ## Death · 2.4 seconds
 
@@ -77,7 +77,7 @@ The shell recoils, the satellites follow 0.05 seconds later and the rig settles 
 
 The front view holds the body still to show the eye closing. Ten pixel drawings show the upper and lower lids moving together in straight horizontal rows. The pupil narrows from the top as violet iris pixels fill the space around it. A straight violet line remains at 0.95 seconds. The four satellites retain their square markings through three successively weaker pulses and go dark at 1 second. The pack and GIFs show the pulses. The editable Blockbench timeline shows the eye drawings alone.
 
-The shell rolls onto its side. The lower and upper satellites drop in pairs, bounce and sink through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
+The shell rolls onto its side. The satellites lose their hold one after another, the lower pair first. Each falls, tumbles, bounces once and sinks through a rotating portal at full size. The core follows them below the floor by 2 seconds. The portal closes at 2.4 seconds. The death state takes priority over attack and idle. It hides the bolt immediately and holds the final pose below the floor. GIFs repeat for review. The death state has no return transition.
 
 ## Transition review · 8.25 seconds
 
@@ -136,7 +136,7 @@ The [controllers](RP/animation_controllers/void_watcher.json) drive the [clips](
 |:---:|:---:|
 | ![Enlarged texture](previews/void_watcher-texture.png) | ![Enlarged project icon](previews/void_watcher-icon.png) |
 
-The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 11 solid cubes, 10 eye planes, 24 effect planes and 17 locators. The central cube is 16 units wide. Each three-piece ivory horn rises four pixels above the shell. Stepped diamonds repeat on the core and satellites, framing a square iris with one catchlight. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites are 8 units wide. A separate 12-frame sheet animates the orb. The project icon is separate from the two-color spawn egg.
+The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 59 solid cubes, 10 eye planes, 24 effect planes and 17 locators. The central cube is 16 units wide under one unit of armor. [shell.mjs](shell.mjs) lists every box with its paint rule. Each three-piece ivory horn rises four units above the violet roof plates. The square iris keeps one catchlight and sits two units behind its frame. Each [eye drawing](../eyes.mjs) occupies a separate 12×12 patch. The animation brings one patch at a time to the surface of the core before revealing the painted seam. The four satellites fill 8 units each way. A separate 12-frame sheet animates the orb. The project icon is separate from the two-color spawn egg.
 
 ## Rebuild and check
 
@@ -148,6 +148,6 @@ node render.mjs
 ```
 
 When using a custom MCP directory, replace the CLI path above accordingly. The reader verifies the pinned sample revision and both file hashes. A missing cache stops the render. The original sheet and effect definition stay outside the add-on and repository.
- The [horn clearance test](horns.mjs) checks the oriented boxes of the four satellites against every horn segment at 40 samples per second. The renderer assumes axis-aligned rest geometry, parented eye drawings, uniform body scale and linear keyframes.
+ The [clearance test](horns.mjs) checks the oriented boxes of the four satellites against the shell, the horns and each other at 40 samples per second, and again through state changes and hits. During arrival it checks only the horns until all four satellites have left the shell. The renderer assumes axis-aligned rest geometry, parented eye drawings, uniform body scale and linear keyframes.
 
 `npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. The live Blockbench viewport and in-game rendering remain unverified.

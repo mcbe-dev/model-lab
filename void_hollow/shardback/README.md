@@ -8,7 +8,7 @@ It sleeps under a Skitter shelf until a loose crystal takes root in its shell. W
 
 [Blockbench project](shardback.bbmodel) · [Individual add-on](shardback.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-50 cubes · 48 bones · 256×256 atlas · [32×32 gallery icon](shardback.png)
+110 cubes · 54 bones · 256×256 atlas · [32×32 gallery icon](shardback.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 8 clips
 
-### All animations · 18.75 s
+### All animations · 20.15 s
 
 ![shardback full animation reel](previews/shardback-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/shardback-summon.gif) · 1.2 s · hold | [Idle](previews/shardback-idle.gif) · 3.2 s · loop |
+| [Summon](previews/shardback-summon.gif) · 1.2 s · hold | [Idle](previews/shardback-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![shardback summon](previews/shardback-summon.gif) | ![shardback idle](previews/shardback-idle.gif) |
 
-| [Walk](previews/shardback-walk.gif) · 1.2 s · loop | [Run](previews/shardback-run.gif) · 0.8 s · loop |
+| [Walk](previews/shardback-walk.gif) · 1.5 s · loop | [Run](previews/shardback-run.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![shardback walk](previews/shardback-walk.gif) | ![shardback run](previews/shardback-run.gif) |
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The feet alternate in diagonal pairs. A shorter stride keeps the heavy shell nearly level at speed.
+One foot after another carries the heavy shell. In a hurry the feet pair up diagonally and the shell stays nearly level.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

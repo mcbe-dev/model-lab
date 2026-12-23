@@ -3,6 +3,7 @@ import {side} from '../../_build/sides.mjs'
 import {wave, breath, ramp, hold, stops, wobble, drop, accent, strideLength, hit, death} from '../curves.mjs'
 import {plant, pace, blink} from '../limbs.mjs'
 
+const {abs, floor} = Math
 export const id = 'pool_terrapin'
 
 // White scutes carry a flower and blue ones a petal. The gold lines are old breaks: the bowl was
@@ -12,6 +13,8 @@ export const paints = ({drawing, ramps, flow, shade, hash}) => {
   const outside = drawing({base, faces})
   return f => f.side === 3 ? ramps.maw[(f.x + f.y) % 3 ? 0 : 1] : outside(f)
  }
+ // The same art for both halves of a face.
+ const mirrored = art => (f, hand) => art(hand === 'r' && f.side !== 0 && f.side !== 2 ? {...f, x: f.W - 1 - f.x} : f)
  return {
   terrapin_flower: lined({front: `
    677776D
@@ -43,49 +46,95 @@ export const paints = ({drawing, ramps, flow, shade, hash}) => {
    if (y === 0) return ramps.gold[hash(x, W) > .7 ? 4 : 3]
    return x % 4 === 3 ? ramps.marble[6] : ramps.cobalt[x % 4 === 1 ? 3 : 2]
   },
-  // Loose skin folds across the neck under a cobalt back line.
-  terrapin_neck(f) {
-   const [along, across] = flow(f)
-   if (f.side === 4 && Math.abs(across + .5 - f.W / 2) < 1.1) return ramps.cobalt[along % 2 ? 2 : 3]
-   if (f.side % 2 === 0 && f.side < 4 && across === 1) return ramps.cobalt[along % 2 ? 2 : 4]
-   return shade('marble', (along % 2 ? 0 : 2) - (f.side === 5 ? 1 : 0))
+  // One fold of loose skin: lit where it bulges and dark where it slips under the next. A blue
+  // line runs along the back and a brighter one along each side, broken by the folds.
+  terrapin_fold(f) {
+   const [along, across] = flow(f), length = f.side % 2 === 0 ? f.side === 4 ? f.H : f.W : 1, last = along === length - 1
+   if (f.side === 4 && abs(across + .5 - f.W / 2) < 1.6) return ramps.cobalt[last ? 1 : 3]
+   if ((f.side === 0 || f.side === 2) && across === 1) return last ? ramps.cobalt[2] : ramps.petal[3]
+   return shade('marble', (last ? -1 : along ? 1 : 2) - (f.side === 5 ? 1 : 0))
   },
-  // A cobalt cap with a petal down the brow and two stripes that run back from the eye.
-  terrapin_skull: drawing({base: 'coat', faces: {
+  // Half of the face. A white rim frames the eye and a blue blush sits on the cheek, where the
+  // smile ends. The dash under the eye plate is the closed lid.
+  terrapin_face: mirrored(drawing({base: 'coat', faces: {
    front: `
-    77cddc77
-    777cc777
-    77777777
-    77777777
-    76777767
-    56777765`,
+    7777
+    7777
+    7bbb
+    7777
+    t7c7
+    7777`,
    sides: `
-    7ddccc
-    77cddd
-    7b7777
-    b77ccd
-    7bcd77
-    666655`}}),
+    7c
+    7c
+    7c
+    77
+    77
+    66`,
+   top: `
+    dccd
+    7777`
+  }})),
+  // The brow stripe ends in a point, so that white stays between the eyes.
+  terrapin_brow: drawing({base: 'coat', faces: {front: `
+   cc
+   cc
+   67
+   77`, top: `
+   dd
+   cc`}}),
+  // The stripe behind the eye that every terrapin has.
+  terrapin_skull: drawing({base: 'coat', faces: {sides: `
+   dcccc
+   cddcb
+   tstrb
+   77777
+   77777
+   66665`, top: `
+   cbccccbc
+   ccbccbcc
+   cbccccbc
+   ccbccbcc
+   dcccccdd`}}),
   terrapin_cheek: drawing({base: 'coat', faces: {sides: `
-    76666
-    dtsdc
-    65555`}}),
+   7777
+   77ss
+   6666`, front: `
+   77
+   77
+   66`}}),
+  terrapin_crown: drawing({base: 'coat:cobalt', faces: {top: `
+   bc77cb
+   c7DD7c
+   c7DD7c
+   de77ed`}}),
   // Deep glossy eyes: the glow stays with the flower.
   terrapin_eye: drawing({base: 'maw', faces: {front: `
-    kk
-    Lb
-    cr`}}),
-  terrapin_snout: drawing({base: 'coat', faces: {
-   front: `
-    67aa76
-    777777
-    b7777b
-    6bbbb6`,
-   sides: `
-    77
-    77
-    b6
-    65`}})
+   Lkk
+   kkb
+   bcr`}}),
+  // A beak that smiles, with two nostrils on the bridge.
+  terrapin_beak: drawing({base: 'coat', faces: {front: `
+   7777
+   7777
+   cbbc`, sides: `
+   7777
+   7c77
+   c766`, top: `
+   7cc7
+   7cc7
+   7777
+   b77b`}}),
+  terrapin_jaw: drawing({base: 'coat', faces: {front: '676', sides: '76665'}}),
+  // Blue skin with the pale stripe of a terrapin running down the middle of every side.
+  terrapin_leg(f) {
+   const {x, y, W, H, side} = f, m = side < 4 && !y || floor(abs(x + .5 - W / 2))
+   if (side === 5) return ramps.cobalt[(x + y) % 3 ? 0 : 1]
+   if (!m) return ramps.marble[y < H - 1 ? 7 : 6]
+   return ramps.cobalt[side === 4 ? (x + y) % 3 ? 3 : 4 : y ? y === H - 1 ? 1 : 2 : 4]
+  },
+  // Skin between the toes, ribbed like a lotus leaf.
+  terrapin_web: f => ramps.petal[f.side === 5 ? (f.x + f.y) % 3 ? 0 : 1 : f.side === 4 ? f.y === f.H - 1 ? 4 : f.x % 2 ? 3 : 2 : f.x % 2 ? 2 : 1]
  }
 }
 
@@ -116,18 +165,28 @@ export function model(creature) {
  ring(0, 15.4, 1, 1.4, 5, 30, 24, 3, 6, 2)
  box('pearl', 0, 18, 1, 2, 5, 2, {yaw: 45})
 
+ // Skin folds that get narrower towards the head.
  bone('neck_0', 0, 5.6, -5)
- box('terrapin_neck', 0, 5.4, -7, 6, 4, 5)
- bone('neck_1', 0, 5.8, -9, 'neck_0')
- box('terrapin_neck', 0, 6, -10, 5, 4, 4, {pitch: 8})
- bone('head', 0, 7, -11.5, 'neck_1')
- box('terrapin_skull', 0, 8, -14, 8, 6, 6)
- box('scale:cobalt', 0, 11.2, -14, 6, 1, 5)
- box('terrapin_snout', 0, 6.4, -17.6, 6, 4, 2)
- for (const s of sides) box('terrapin_cheek', s * 4, 6.8, -14.2, 1, 3, 5)
+ box('terrapin_fold', 0, 5.3, -6, 8, 5, 3, {pitch: 4})
+ box('terrapin_fold', 0, 5.6, -8.2, 7, 5, 2, {pitch: 10})
+ bone('neck_1', 0, 6, -9, 'neck_0')
+ box('terrapin_fold', 0, 6.1, -9.7, 6, 5, 2, {pitch: 12})
+ box('terrapin_fold', 0, 6.7, -11.1, 5, 4, 2, {pitch: 14})
+ // A chubby head: the two halves of the face turn outwards from a blue brow stripe. Below them
+ // a narrow beak slopes down over a small jaw, between round cheeks.
+ bone('head', 0, 7.4, -11.5, 'neck_1')
+ box('terrapin_skull', 0, 8.7, -13.2, 8, 6, 5)
+ box('terrapin_crown', 0, 11.8, -13.8, 6, 1, 4)
+ box('terrapin_brow', 0, 9.6, -16, 2, 4, 2)
+ box('terrapin_beak', 0, 7.5, -16.7, 4, 3, 4, {pitch: -10})
+ box('terrapin_jaw', 0, 5.6, -15.6, 3, 1, 5, {pitch: -4})
  for (const s of sides) {
-  bone('eye_' + side(s), s * 2.75, 9.1, -16.9, 'head')
-  box('terrapin_eye', s * 2.75, 9.1, -16.85, 2, 3, 1)
+  const hand = s > 0 ? ':r' : ''
+  box('terrapin_face' + hand, s * 2.3, 8.8, -15.5, 4, 6, 2, {yaw: -s * 25})
+  box('terrapin_cheek', s * 3.7, 6.8, -13.8, 2, 3, 4, {yaw: -s * 12})
+  const x = s * 2.65, z = -16.25
+  bone('eye_' + side(s), x, 9.5, z, 'head')
+  box('terrapin_eye' + hand, x, 9.5, z, 3, 3, 1, {yaw: -s * 25})
  }
 
  bone('tail', 0, 5.6, 7.5)
@@ -137,11 +196,14 @@ export function model(creature) {
  for (const s of sides) for (const [name, z, e] of [['front', -3.6, 1], ['rear', 6.2, -1]]) {
   const n = name + '_' + side(s)
   bone('leg_' + n, s * 5, 8, z)
-  box('scale:cobalt', s * 5.4, 5.1, z - e * .5, 4, 3, 3)
+  box('terrapin_leg', s * 5.4, 5, z - e * .4, 4, 3, 3)
   bone('shin_' + n, s * 6, 4.4, z - e * 1.5, 'leg_' + n)
-  box('scale:cobalt', s * 6.5, 3.2, z - e * .9, 3, 3, 3)
+  box('terrapin_leg', s * 6.2, 3, z - e * .75, 3, 3, 3)
   bone('paw_' + n, s * 6.9, 1.4, z, 'shin_' + n)
-  box('paw', s * 7.1, 1, z - 1, 5, 2, 5)
+  // Three round toes spread over a web.
+  box('coat:cobalt', s * 7, 1.5, z + .5, 4, 2, 4)
+  box('terrapin_web', s * 7, .75, z - 1.7, 6, 1, 4)
+  for (const t of [-1, 0, 1]) box('ivory', s * 7 + t * 2.5, 1, z - 3 + abs(t) * .9, 2, 2, 2, {yaw: -t * 22})
  }
 }
 
@@ -199,8 +261,8 @@ export const motion = {
   p.move('shell', 0, -.6 * shut)
   p.turn('bloom', -9 * (lid - .5 * shut) * lid + 10 * rock, 0, 9 * rock)
   // The neck slides in after the head and each piece closes up on the last.
-  p.move('neck_0', 0, 1.2 * inside, 10.3 * inside)
-  p.move('neck_1', 0, -.4 * inside, .9 * inside)
+  p.move('neck_0', 0, 1.5 * inside + .5 * low, 10.3 * inside)
+  p.move('neck_1', 0, -1.2 * inside, .9 * inside)
   p.move('head', 0, -1 * inside, 1.6 * inside)
   motion.neck(p, 8 * fright, 8 * look)
   p.move('tail', 0, .8 * low, -3 * low)
@@ -209,7 +271,7 @@ export const motion = {
   // The elbows fold up under the rim: shoulders and hips slide inwards over the feet.
   for (const {bones, knee, s, e} of legs) {
    // The hind legs also draw together; the front ones leave the middle free for the head.
-   const inward = e > 0 ? 0 : 2.1
+   const inward = e > 0 ? -.4 : 2.1
    p.move(bones[0], -s * inward * low, 0, (e > 0 ? 3 : -2) * low)
    plant(p, bones, {knee, x: -s * inward * low, z: (e > 0 ? 2.8 : -1.6) * low})
   }
@@ -233,8 +295,8 @@ export const motion = {
   p.move('heart', 0, -3.3 * down + .3 * Math.abs(rock))
   p.turn('heart', -9 * (front - rear), 0, 5 * hold(u, .06, .2, .24, .36) + 4 * rock)
   p.turn('bloom', 8 * rock + 7 * ramp(u, .45, .7), 0, 9 * rock - 9 * ramp(u, .45, .75))
-  p.move('neck_0', 0, .3 * chin, -1.6 * chin)
-  p.move('neck_1', 0, 0, -1.4 * chin)
+  p.move('neck_0', 0, .7 * front + .2 * chin, -1.6 * chin)
+  p.move('neck_1', 0, -.4 * front, -1.4 * chin)
   p.turn('neck_0', -4 * chin)
   p.turn('neck_1', -4 * chin)
   p.turn('head', 8 * chin)

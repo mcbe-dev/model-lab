@@ -6,7 +6,7 @@ A terrapin wearing an upturned rice bowl for a shell. It suns itself on the pool
 
 [Standalone add-on](pool_terrapin.mcaddon) · [Blockbench project](pool_terrapin.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:pool_terrapin ~ ~ ~`. This creature rig has 21 bones and 73 cubes. The entity has 20 health. It plays `tuck` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pool_terrapin ~ ~ ~`. This creature rig has 21 bones and 95 cubes. The entity has 20 health. It plays `tuck` every twelve seconds at rest.
 
 <!-- clips:start -->
 

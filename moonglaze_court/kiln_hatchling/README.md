@@ -6,17 +6,17 @@ A young maw, still warm from the kiln. It practices its roar on the snails and h
 
 [Standalone add-on](kiln_hatchling.mcaddon) · [Blockbench project](kiln_hatchling.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:kiln_hatchling ~ ~ ~`. This juvenile rig has 12 bones and 78 cubes. The entity has 20 health. It plays `roar` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kiln_hatchling ~ ~ ~`. This juvenile rig has 33 bones and 123 cubes. The entity has 20 health. It plays `roar` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 9.7 s
+### All animations · 11 s
 
 ![kiln_hatchling full animation reel](previews/kiln_hatchling-all.gif)
 
-idle → walk ×3 → roar → hit → death
+idle → walk ×4 → roar → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kiln_hatchling-idle.gif) · 2.4 s · loop | [Walk](previews/kiln_hatchling-walk.gif) · 0.8 s · loop |
+| [Idle](previews/kiln_hatchling-idle.gif) · 2.8 s · loop | [Walk](previews/kiln_hatchling-walk.gif) · 0.65 s · loop |
 |:---:|:---:|
 | ![kiln_hatchling idle](previews/kiln_hatchling-idle.gif) | ![kiln_hatchling walk](previews/kiln_hatchling-walk.gif) |
 
-| [Roar](previews/kiln_hatchling-roar.gif) · 1.8 s · hold | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · hold |
+| [Roar](previews/kiln_hatchling-roar.gif) · 2.1 s · hold | [Hit](previews/kiln_hatchling-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![kiln_hatchling roar](previews/kiln_hatchling-roar.gif) | ![kiln_hatchling hit](previews/kiln_hatchling-hit.gif) |
 
-[Death](previews/kiln_hatchling-death.gif) · 1.8 s · hold
+[Death](previews/kiln_hatchling-death.gif) · 2.2 s · hold
 
 ![kiln_hatchling death](previews/kiln_hatchling-death.gif)
 

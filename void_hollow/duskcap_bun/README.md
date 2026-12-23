@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 20.3 s
+### All animations · 19.8 s
 
 ![duskcap_bun full animation reel](previews/duskcap_bun-all.gif)
 
@@ -38,7 +38,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![duskcap_bun summon](previews/duskcap_bun-summon.gif) | ![duskcap_bun idle](previews/duskcap_bun-idle.gif) |
 
-| [Walk](previews/duskcap_bun-walk.gif) · 0.8 s · loop | [Run](previews/duskcap_bun-run.gif) · 0.5 s · loop |
+| [Walk](previews/duskcap_bun-walk.gif) · 0.8 s · loop | [Run](previews/duskcap_bun-run.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![duskcap_bun walk](previews/duskcap_bun-walk.gif) | ![duskcap_bun run](previews/duskcap_bun-run.gif) |
 

@@ -6,13 +6,13 @@ It sleeps in the sprue channels after a pour and wakes when the metal sets. The 
 
 [Standalone add-on](sprue_salamander.mcaddon) · [Blockbench project](sprue_salamander.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:sprue_salamander ~ ~ ~`. This creature rig has 10 bones and 32 cubes. The entity has 16 health. It plays `bask` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:sprue_salamander ~ ~ ~`. This creature rig has 35 bones and 75 cubes. The entity has 16 health. It plays `bask` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.2 s
+### All animations · 13.3 s
 
 ![sprue_salamander full animation reel](previews/sprue_salamander-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sprue_salamander-idle.gif) · 3.4 s · loop | [Crawl](previews/sprue_salamander-crawl.gif) · 0.9 s · loop |
+| [Idle](previews/sprue_salamander-idle.gif) · 4 s · loop | [Crawl](previews/sprue_salamander-crawl.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![sprue_salamander idle](previews/sprue_salamander-idle.gif) | ![sprue_salamander crawl](previews/sprue_salamander-crawl.gif) |
 
-| [Bask](previews/sprue_salamander-bask.gif) · 2.8 s · hold | [Hit](previews/sprue_salamander-hit.gif) · 0.4 s · hold |
+| [Bask](previews/sprue_salamander-bask.gif) · 3.2 s · hold | [Hit](previews/sprue_salamander-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![sprue_salamander bask](previews/sprue_salamander-bask.gif) | ![sprue_salamander hit](previews/sprue_salamander-hit.gif) |
 
-[Death](previews/sprue_salamander-death.gif) · 2 s · hold
+[Death](previews/sprue_salamander-death.gif) · 2.4 s · hold
 
 ![sprue_salamander death](previews/sprue_salamander-death.gif)
 

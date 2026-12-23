@@ -6,17 +6,17 @@ A length of steam pipe that learned to crawl. The valve on its head hisses when 
 
 [Standalone add-on](pipe_serpent.mcaddon) · [Blockbench project](pipe_serpent.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:pipe_serpent ~ ~ ~`. This creature rig has 10 bones and 24 cubes. The entity has 24 health. It plays `hiss` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pipe_serpent ~ ~ ~`. This creature rig has 31 bones and 79 cubes. The entity has 24 health. It plays `hiss` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 13.1 s
 
 ![pipe_serpent full animation reel](previews/pipe_serpent-all.gif)
 
-idle → slither ×2 → hiss → hit → death
+idle → slither → hiss → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/pipe_serpent-idle.gif) · 3.6 s · loop | [Slither](previews/pipe_serpent-slither.gif) · 1.2 s · loop |
+| [Idle](previews/pipe_serpent-idle.gif) · 4 s · loop | [Slither](previews/pipe_serpent-slither.gif) · 2.4 s · loop |
 |:---:|:---:|
 | ![pipe_serpent idle](previews/pipe_serpent-idle.gif) | ![pipe_serpent slither](previews/pipe_serpent-slither.gif) |
 
-| [Hiss](previews/pipe_serpent-hiss.gif) · 2.6 s · hold | [Hit](previews/pipe_serpent-hit.gif) · 0.4 s · hold |
+| [Hiss](previews/pipe_serpent-hiss.gif) · 2.8 s · hold | [Hit](previews/pipe_serpent-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![pipe_serpent hiss](previews/pipe_serpent-hiss.gif) | ![pipe_serpent hit](previews/pipe_serpent-hit.gif) |
 
-[Death](previews/pipe_serpent-death.gif) · 2 s · hold
+[Death](previews/pipe_serpent-death.gif) · 2.6 s · hold
 
 ![pipe_serpent death](previews/pipe_serpent-death.gif)
 

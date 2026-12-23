@@ -6,17 +6,17 @@ Its bill is a casting ladle and the pouch below it never cools. It waddles to th
 
 [Standalone add-on](ladle_pelican.mcaddon) · [Blockbench project](ladle_pelican.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:ladle_pelican ~ ~ ~`. This creature rig has 12 bones and 29 cubes. The entity has 22 health. It plays `pour` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ladle_pelican ~ ~ ~`. This creature rig has 27 bones and 60 cubes. The entity has 22 health. It plays `pour` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 14.4 s
 
 ![ladle_pelican full animation reel](previews/ladle_pelican-all.gif)
 
-idle → walk ×3 → pour → hit → death
+idle → walk ×4 → pour → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ladle_pelican-idle.gif) · 3.4 s · loop | [Walk](previews/ladle_pelican-walk.gif) · 1 s · loop |
+| [Idle](previews/ladle_pelican-idle.gif) · 4.6 s · loop | [Walk](previews/ladle_pelican-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![ladle_pelican idle](previews/ladle_pelican-idle.gif) | ![ladle_pelican walk](previews/ladle_pelican-walk.gif) |
 
-| [Pour](previews/ladle_pelican-pour.gif) · 2.6 s · hold | [Hit](previews/ladle_pelican-hit.gif) · 0.4 s · hold |
+| [Pour](previews/ladle_pelican-pour.gif) · 3.1 s · hold | [Hit](previews/ladle_pelican-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ladle_pelican pour](previews/ladle_pelican-pour.gif) | ![ladle_pelican hit](previews/ladle_pelican-hit.gif) |
 
-[Death](previews/ladle_pelican-death.gif) · 2 s · hold
+[Death](previews/ladle_pelican-death.gif) · 2.6 s · hold
 
 ![ladle_pelican death](previews/ladle_pelican-death.gif)
 

@@ -6,17 +6,17 @@ A crow that steals wrenches from the tool rack and hides them in the stack. It s
 
 [Standalone add-on](spanner_crow.mcaddon) · [Blockbench project](spanner_crow.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:spanner_crow ~ ~ ~`. This creature rig has 11 bones and 21 cubes. The entity has 12 health. It plays `tap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:spanner_crow ~ ~ ~`. This creature rig has 28 bones and 69 cubes. The entity has 12 health. It plays `tap` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.9 s
+### All animations · 13.5 s
 
 ![spanner_crow full animation reel](previews/spanner_crow-all.gif)
 
-idle → walk ×3 → tap → hit → death
+idle → walk ×4 → tap → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/spanner_crow-idle.gif) · 3 s · loop | [Walk](previews/spanner_crow-walk.gif) · 0.8 s · loop |
+| [Idle](previews/spanner_crow-idle.gif) · 4 s · loop | [Walk](previews/spanner_crow-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![spanner_crow idle](previews/spanner_crow-idle.gif) | ![spanner_crow walk](previews/spanner_crow-walk.gif) |
 
-| [Tap](previews/spanner_crow-tap.gif) · 2.4 s · hold | [Hit](previews/spanner_crow-hit.gif) · 0.4 s · hold |
+| [Tap](previews/spanner_crow-tap.gif) · 3.1 s · hold | [Hit](previews/spanner_crow-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![spanner_crow tap](previews/spanner_crow-tap.gif) | ![spanner_crow hit](previews/spanner_crow-hit.gif) |
 
-[Death](previews/spanner_crow-death.gif) · 1.8 s · hold
+[Death](previews/spanner_crow-death.gif) · 2.3 s · hold
 
 ![spanner_crow death](previews/spanner_crow-death.gif)
 

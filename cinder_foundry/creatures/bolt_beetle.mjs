@@ -278,7 +278,8 @@ export const motion = {
   motion.steam(p, u, 1, 0)
   for (const leg of legs) {
    const {y, z} = step(u - leg.at, gait)
-   reach(p, leg, {y, z, x: (leg.i > 1 ? 1.3 : .9) * y, droop: 7 * y})
+   // The rear legs step low and further forward, so they never stretch out straight.
+   reach(p, leg, leg.i > 1 ? {y: .65 * y, z: z - 2.4, x: 1 * y, droop: 7 * y} : {y, z, x: .9 * y, droop: 7 * y})
   }
  },
  vent(p, u) {

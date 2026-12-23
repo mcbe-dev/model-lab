@@ -6,7 +6,7 @@ A dynamo that rides inside its own wheel. It charges the quay lamps as it rolls,
 
 [Standalone add-on](dynamo_monowheel.mcaddon) · [Blockbench project](dynamo_monowheel.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:dynamo_monowheel ~ ~ ~`. This creature rig has 3 bones and 26 cubes. The entity has 28 health. It plays `spark` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:dynamo_monowheel ~ ~ ~`. This creature rig has 16 bones and 71 cubes. The entity has 28 health. It plays `spark` every twelve seconds at rest.
 
 <!-- clips:start -->
 

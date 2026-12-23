@@ -6,7 +6,7 @@ A pillar box that grew a rotor so it could collect from the rooftops. Its slot g
 
 [Standalone add-on](pillar_copter.mcaddon) · [Blockbench project](pillar_copter.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:pillar_copter ~ ~ ~`. This creature rig has 5 bones and 29 cubes. The entity has 22 health. It plays `collect` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pillar_copter ~ ~ ~`. This creature rig has 8 bones and 53 cubes. The entity has 22 health. It plays `collect` every twelve seconds at rest.
 
 <!-- clips:start -->
 

@@ -6,7 +6,7 @@ A harbour buoy that reads the weather. It floats just above the quay, counts the
 
 [Standalone add-on](gauge_buoy.mcaddon) · [Blockbench project](gauge_buoy.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:gauge_buoy ~ ~ ~`. This creature rig has 3 bones and 21 cubes. The entity has 24 health. It plays `toll` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:gauge_buoy ~ ~ ~`. This creature rig has 8 bones and 58 cubes. The entity has 24 health. It plays `toll` every twelve seconds at rest.
 
 <!-- clips:start -->
 

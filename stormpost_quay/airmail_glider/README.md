@@ -6,7 +6,7 @@ A mail tray with wings and a pusher propeller. It flies the short hops between t
 
 [Standalone add-on](airmail_glider.mcaddon) · [Blockbench project](airmail_glider.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:airmail_glider ~ ~ ~`. This creature rig has 2 bones and 17 cubes. The entity has 18 health. It plays `loop` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:airmail_glider ~ ~ ~`. This creature rig has 11 bones and 68 cubes. The entity has 18 health. It plays `loop` every twelve seconds at rest.
 
 <!-- clips:start -->
 

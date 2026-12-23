@@ -130,8 +130,10 @@ function checkMotion({id, bones}, clips, view) {
     const keys = Object.keys(track).map(Number)
     assert(keys.every((t, i) => !i || t > keys[i - 1]))
     assert.equal(keys.at(-1), clip.animation_length)
-    const ends = [Object.values(track)[0], Object.values(track).at(-1)].map(v => v.map(n => track === channels.rotation ? n % 360 : n))
-    if (clip.loop === true) near(...ends, .01, name + ' ' + bone + ' loop seam')
+    // A part that spins may end whole turns away from where it started.
+    const [start, end] = [Object.values(track)[0], Object.values(track).at(-1)]
+    const seam = start.map((n, i) => n - end[i]).map(d => track === channels.rotation ? d - 360 * Math.round(d / 360) : d)
+    if (clip.loop === true) near(seam, [0, 0, 0], .01, name + ' ' + bone + ' loop seam')
    }
   }
   const poses = Array.from({length: Math.round(clip.animation_length * 10) + 1}, (_, i) => poseAt(bones, clip, i / 10))

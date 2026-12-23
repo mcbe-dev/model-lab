@@ -6,7 +6,7 @@ A franking machine on three wheels. It rolls down the sorting line on its own in
 
 [Standalone add-on](franking_trike.mcaddon) · [Blockbench project](franking_trike.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:franking_trike ~ ~ ~`. This creature rig has 4 bones and 24 cubes. The entity has 30 health. It plays `frank` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:franking_trike ~ ~ ~`. This creature rig has 9 bones and 55 cubes. The entity has 30 health. It plays `frank` every twelve seconds at rest.
 
 <!-- clips:start -->
 

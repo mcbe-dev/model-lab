@@ -6,7 +6,7 @@ A telegraph cabinet on two piston legs. It walks the length of the quay reading 
 
 [Standalone add-on](telegraph_stilts.mcaddon) · [Blockbench project](telegraph_stilts.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:telegraph_stilts ~ ~ ~`. This creature rig has 7 bones and 24 cubes. The entity has 30 health. It plays `tap` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:telegraph_stilts ~ ~ ~`. This creature rig has 17 bones and 62 cubes. The entity has 30 health. It plays `tap` every twelve seconds at rest.
 
 <!-- clips:start -->
 

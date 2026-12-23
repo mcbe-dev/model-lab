@@ -6,7 +6,7 @@ The oldest mammoth on the ice carries the whole camp on its back. Its tusks froz
 
 Download the [standalone add-on](summit_mammoth.mcaddon), open the [Blockbench project](summit_mammoth.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:summit_mammoth ~ ~ ~`. This boss rig has 27 bones and 297 cubes. The entity has 450 health. It plays `trumpet` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:summit_mammoth ~ ~ ~`. This boss rig has 62 bones and 306 cubes. The entity has 450 health. It plays `trumpet` every twelve seconds at rest.
 
 ## Commanded clips
 

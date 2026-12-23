@@ -1,10 +1,10 @@
 # Gloom Nectar
 
-Glowing nectar that Gloom Moths sip from Duskcap gills, sealed in a glass vial inside a basalt cage and stoppered with ivory.
+Glowing nectar that Gloom Moths sip from Duskcap gills, sealed in a round glass flask inside a basalt cage and stoppered with ivory.
 
 ![Gloom Nectar three-quarter view](previews/gloom_nectar-3d.png)
 
-**7 wide × 14 high × 7 deep** · 12 cubes · 64×64 texture · [Blockbench project](gloom_nectar.bbmodel) · [Individual add-on](gloom_nectar.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**7 wide × 12 high × 7 deep** · 16 cubes · 64×64 texture · [Blockbench project](gloom_nectar.bbmodel) · [Individual add-on](gloom_nectar.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 
@@ -14,7 +14,7 @@ The item uses vanilla components only: `minecraft:icon`, `minecraft:display_name
 
 ## Hand poses
 
-An attachable replaces the flat sprite in both hands with the modeled prop. The `grip_root` bone sits at the middle of the caged vial and binds to the item slot. In third person the prop stays upright in the hand. First person uses its own fixed pose. Both previews apply only the grip rotation, before the player arm transform, and center the prop.
+An attachable replaces the flat sprite in both hands with the modeled prop. The `grip_root` bone sits at the middle of the caged flask and binds to the item slot. In third person the prop stays upright in the hand. First person uses its own fixed pose. Both previews apply only the grip rotation, before the player arm transform, and center the prop.
 
 | First person | Third person |
 |:---:|:---:|

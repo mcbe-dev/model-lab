@@ -4,7 +4,7 @@ A soft basalt-grey flight feather with a violet tip, shed by a Moon Owlet on its
 
 ![Owlet Feather three-quarter view](previews/owlet_feather-3d.png)
 
-**8 wide × 16 high × 2 deep** · 19 cubes · 64×64 texture · [Blockbench project](owlet_feather.bbmodel) · [Individual add-on](owlet_feather.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**7 wide × 15 high × 2 deep** · 15 cubes · 64×64 texture · [Blockbench project](owlet_feather.bbmodel) · [Individual add-on](owlet_feather.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 

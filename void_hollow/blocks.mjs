@@ -1,9 +1,10 @@
 import {rock,gem,ivory,membrane} from './void_watcher/palette.mjs'
+import {violet} from './rigs/paints.mjs'
 import {PNG} from 'pngjs'
 // Building blocks and inventory items for the Hollow. They reuse the Watcher
 // ramps: basalt for masonry, violet energy for crystal light and ivory for trim.
 const rgba=hex=>parseInt(hex+'ff',16)
-const R=rock.map(rgba),G=gem.map(rgba),I=ivory.map(rgba),M=membrane.map(rgba)
+const R=rock.map(rgba),G=gem.map(rgba),I=ivory.map(rgba),M=membrane.map(rgba),V=violet.map(rgba)
 // A repeatable per-texel hash keeps the masonry varied without random noise between builds.
 const hash=(x,y,s=0)=>{let n=(x*374761393+y*668265263+s*2147483647)>>>0;n=(n^n>>>13)*1274126177>>>0;return (n^n>>>16)/4294967296}
 const wrap=(n,m=16)=>(n%m+m)%m
@@ -105,6 +106,61 @@ const styles={
   if(y===h-1&&h>1)return R[mottle(x,y)-1]
   return R[mottle(x,y)]
  },
+ // Owlet feather: a bare quill, a violet shaft and plates with slanted barb lines.
+ calamus(side,x,y,w,h){return I[side>=4?1:(y===0?1:y<h-1?3:2)-(side%2?0:1)]},
+ shaft(side,x,y,w,h){return V[side>=4?4:side%2?(y===h-1?3:4):x===0?3:2]},
+ barb_left:(...at)=>barb(R,[6,5,4],-1,...at),
+ barb_right:(...at)=>barb(R,[6,5,4],1,...at),
+ band_left:(...at)=>barb(V,[4,3,3],-1,...at),
+ band_right:(...at)=>barb(V,[4,3,3],1,...at),
+ tip(side,x,y,w,h){return G[side===4?6:side===5?3:y===0?(x?6:7):x?4:5]},
+ // Matte violet metal: a lit left edge, a broad mid tone and a shaded foot.
+ metal(side,x,y,w,h){
+  if(side>=4)return V[side===4?4:1]
+  const tone=y===0?4:y===h-1?2:x===0&&w>1?4:3
+  return V[Math.max(1,tone-(side%2?0:1))]
+ },
+ collar(side,x,y,w,h){return side===5?V[x===0||y===0?2:1]:side===4?V[x===0||y===0||x===w-1||y===h-1?4:2]:V[x===w-1?2:x===0?4:3]},
+ ivorytip(side,x,y){return I[side===4?5:side===5?2:side%2?4:3]},
+ // Glass flask: empty glass with a glint above, the bright surface of the nectar, deeper color below.
+ flask(side,x,y,w,h){
+  if(side===4)return V[x===0||y===0?3:x===w-1||y===h-1?1:2]
+  if(side===5)return G[x===0||y===0||x===w-1||y===h-1?0:1]
+  if(y<2)return x===1&&w>2||x===2&&y===0?V[4]:V[y?0:1]
+  if(y===2)return G[x===w-1?5:x<2?7:6]
+  if(y===3)return G[x===1?6:x>=w-2?3:4]
+  return G[x===3?5:x>=w-2?2:3]
+ },
+ glass(side,x,y,w,h){
+  if(side===4)return V[x===0||y===0?4:2]
+  if(side===5)return V[x===0||y===0?1:0]
+  return V[x===1?(y===h-1?3:4):x===w-1?1:2]
+ },
+ rib(side,x,y,w,h){return R[side===4?6:side===5?2:y===0?6:y===h-1?3:side%2?5:4]},
+ cork(side,x,y,w,h){return I[side===4?(x+y?3:4):side===5?1:y===0?(x?3:4):2]},
+ wrap(side,x,y,w,h){
+  if(side>=4)return R[side===4?(x===0||y===0?6:5):2]
+  return h===1?R[x===w-1?4:5+(x===0?1:0)]:(x+y)%3===0?V[2]:R[y===0?6:y===h-1?3:5]
+ },
+ // Roasted Duskcap: matte violet skin with scorched rims and a few pale spots, over quiet gills.
+ pick(side,x,y,w,h){return I[side>=4?3:Math.max(1,(y<2?4:y%5===4?1:2)+(side%2?0:-1))]},
+ gills(side,x,y,w,h){return side>=4?((x+y)%2?I[0]:V[0]):x%2?V[1]:I[side%2?1:0]},
+ roast(side,x,y,w,h){
+  if(side===5)return V[(Math.min(x,y,w-1-x,h-1-y))?1:0]
+  if(side===4){
+   const edge=Math.min(x,y,w-1-x,h-1-y)
+   return V[edge?2:unit(x,y,w)>.7?2:4]
+  }
+  // One pale spot on two of the four sides, a dark scorch and a shaded lower row.
+  if(side!==2&&side!==3&&y===0&&x===(side?w-2:1))return I[3]
+  const scorch=x===(side*2+2)%w
+  return V[Math.max(0,(y===h-1&&h>1?2:3)-(scorch?1:0)-(side%2?0:1))]
+ },
+ crown(side,x,y,w,h){
+  if(side===4)return w>2&&x===1&&y===1?I[4]:V[(x*2+y)%5===4?2:x===w-1||y===h-1?3:4]
+  if(side===5)return V[x===0?0:1]
+  return V[side%2?4-(x===w-1?1:0):3-(x===w-1?1:0)]
+ },
  // The Reliquary die: a framed field with the Sentinel's eye cut in as a groove and a
  // set star crystal for a pupil. The groove has a lit lower-right edge, like real carving.
  glyph(side,x,y,w,h){
@@ -123,6 +179,14 @@ const styles={
   return R[m<.3?4:m>.85?6:5]
  }
 }
+// Barb lines that rise away from the quill, which lies left (`out` 1) or right (-1) of the plate.
+function barb(ramp,[lit,mid,low],out,side,x,y,w,h){
+ if(side===4)return ramp[lit]
+ if(side===5)return ramp[low-1]
+ if(side%2===0)return ramp[y===0?mid:low]
+ const away=(side===1)===(out>0)?x:w-1-x
+ return ramp[y===0&&away===w-1?lit:[mid,low,lit][(y+away)%3]]
+}
 function soil(x,y){
  // Basalt pebbles, each a lit 2x2 cluster, sit in a loam of three close tones.
  const px=x+Math.floor(y/3)%2*2
@@ -138,7 +202,7 @@ export function repaint(im,p){
   if(!style||seen.has(c.uv.join()))continue
   seen.add(c.uv.join())
   const [w,h,d]=c.size,[u,v]=c.uv
-  const face=(fu,fv,fw,fh,side)=>{for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)im.data.writeUInt32BE(style(side,i,j,fw,fh),4*((fv+j)*im.width+fu+i))}
+  const face=(fu,fv,fw,fh,side)=>{for(let j=0;j<fh;j++)for(let i=0;i<fw;i++)im.data.writeUInt32BE(style(side,i,j,fw,fh,c.size),4*((fv+j)*im.width+fu+i))}
   face(u,v+d,d,h,0);face(u+d,v+d,w,h,1);face(u+d+w,v+d,d,h,2);face(u+2*d+w,v+d,w,h,3);face(u+d,v,w,d,4);face(u+d+w,v,w,d,5)
  }
 }
@@ -216,7 +280,7 @@ export const blockRules={
 
 // 16x16 icons drawn at native resolution with a one-texel outline in a dark tone of the
 // item's main material: violet for the shard, ivory for the fork and basalt for the rest.
-const ink={o:R[0],1:R[1],2:R[2],3:R[3],4:R[4],5:R[5],6:R[6],A:G[0],B:G[1],C:G[2],D:G[3],E:G[4],F:G[5],H:G[6],W:G[7],p:I[0],q:I[1],r:I[2],s:I[3],t:I[4],u:I[5],m:M[0],n:M[1],w:M[2]}
+const ink={o:R[0],1:R[1],2:R[2],3:R[3],4:R[4],5:R[5],6:R[6],A:G[0],B:G[1],C:G[2],D:G[3],E:G[4],F:G[5],H:G[6],W:G[7],p:I[0],q:I[1],r:I[2],s:I[3],t:I[4],u:I[5],m:M[0],n:M[1],w:M[2],a:V[0],b:V[1],c:V[2],d:V[3],e:V[4]}
 export const items=[
  {id:'star_shard',title:'Star Shard',category:'items',stack:64,outline:'A',
   description:'A splinter of the fallen star. It hums a single note when two shards touch.',
@@ -243,79 +307,79 @@ export const items=[
   use:'A crafting material for fletching and garden charms.',
   art:[
   '................',
-  '............oo..',
-  '...........oFEo.',
-  '..........oFEDo.',
-  '.........o6EDCo.',
-  '........o65DCBo.',
-  '.......o654CBo..',
-  '......o65s43o...',
-  '.....o65s543o...',
-  '....o65s543o....',
-  '....o6s543o.....',
-  '...o5s543o......',
-  '...os443o.......',
-  '..ors3oo........',
-  '.or.oo..........',
+  '...........oooo.',
+  '.........ooFHWo.',
+  '........odceHFo.',
+  '.......ocdcecbo.',
+  '......o6dcedc4o.',
+  '.....o65cedcbo..',
+  '.....o54edcb3o..',
+  '....o65e54ooo...',
+  '....o5e6543o....',
+  '...o5e6543o.....',
+  '...oe543o.......',
+  '..ot4oo.........',
+  '.oto............',
+  'oso.............',
   '.o..............']},
  {id:'duskcap_skewer',title:'Duskcap Skewer',category:'equipment',stack:16,
-  description:'Three Duskcap slices roasted on an ivory pick with a basalt grip until the gills stop glowing.',
+  description:'Three Duskcaps of different sizes, roasted on a thin ivory pick with a wrapped grip until the gills stop glowing.',
   use:'Food. Restores 6 hunger points (3 shanks).',
   food:{nutrition:6,saturation_modifier:.6},anim:'eat',
   art:[
-  '................',
-  '............ot..',
-  '..........oooto.',
-  '.........oEDDoo.',
-  '........oEuDCBo.',
-  '........oDDCBAo.',
-  '......ooooBAoo..',
-  '.....oEDDooso...',
-  '....oEuDCBo.....',
-  '....oDDCBAo.....',
-  '..oooooBAoo.....',
-  '.oEDDooso.......',
-  'oEuDCBo.........',
-  'oDDCBAo.........',
-  '.ooo3o..........',
-  '...o1o..........']},
+  '...........oooot',
+  '..........oeteto',
+  '..........oeddto',
+  '.......ooooqdcbo',
+  '......oeeeospcbo',
+  '......oeddeoooo.',
+  '...ooooqddceo...',
+  '..oeeeooqccbo...',
+  '..oedteropcbo...',
+  '..oqdddtoooo....',
+  '..oqqdcceo......',
+  '...oqpccbo......',
+  '..oc4ppcbo......',
+  '.o54ooooo.......',
+  'or4o............',
+  'roo.............']},
  {id:'gloom_nectar',title:'Gloom Nectar',category:'equipment',stack:16,
-  description:'Glowing nectar that Gloom Moths sip from Duskcap gills, sealed in a glass vial inside a basalt cage and stoppered with ivory.',
+  description:'Glowing nectar that Gloom Moths sip from Duskcap gills, sealed in a round glass flask inside a basalt cage and stoppered with ivory.',
   use:'Drink. Restores 2 hunger points and can be drunk at any time.',
   food:{nutrition:2,saturation_modifier:.3,can_always_eat:true},anim:'drink',
   art:[
-  '................',
   '......oooo......',
   '......otso......',
-  '.....outtso.....',
-  '.....oooooo.....',
-  '......o43o......',
-  '...oooo21oooo...',
-  '...o54444321o...',
-  '...o4BCCCBA1o...',
-  '...o4HWWWHF1o...',
-  '...o4FHHHFE1o...',
-  '...o4EFFFED1o...',
-  '...o4DEEEDC1o...',
-  '...o54333221o...',
-  '...oooooooooo...',
-  '................']},
- {id:'crystal_tuning_fork',title:'Crystal Tuning Fork',category:'equipment',stack:1,hand:true,outline:'p',
-  description:'An ivory fork with a star crystal set in its basalt grip. Struck against a Rift Cluster, it rings the note the Eye Reliquary is missing.',
+  '.....o6543o.....',
+  '.....oedcbo.....',
+  '......odco......',
+  '....oo5dc4oo....',
+  '...o55edcb44o...',
+  '..o5aebaaaab4o..',
+  '..o5becbbbba4o..',
+  '..o5HWWWHHHF3o..',
+  '..o5FHFFFEFE3o..',
+  '..o4EEFEEEED3o..',
+  '..o4DEEEHEDC3o..',
+  '..oo4DDDDDC3oo..',
+  '....o543322o....',
+  '....oooooooo....']},
+ {id:'crystal_tuning_fork',title:'Crystal Tuning Fork',category:'equipment',stack:1,hand:true,outline:'a',
+  description:'A violet metal fork with ivory tips and a star crystal set in its basalt grip. Struck against a Rift Cluster, it rings the note the Eye Reliquary is missing.',
   use:'A held trinket. It is carried like a tool and does not stack.',
   art:[
   '....oo....oo....',
-  '...outo..otso...',
-  '...otso..otro...',
-  '...otso..osro...',
+  '...outo..outo...',
   '...osro..osro...',
-  '...osro..orqo...',
-  '...osro..orqo...',
-  '...osroooorqo...',
-  '...ottsssrrqo...',
-  '...orsssrrqpo...',
-  '.....o5443o.....',
-  '......o4Ho......',
+  '...oedo..oedo...',
+  '...oedo..oedo...',
+  '...oeco..oeco...',
+  '...oedo..oedo...',
+  '...oedcoocddo...',
+  '...ocedccdcbo...',
+  '....oocedboo....',
+  '.....obdcbo.....',
+  '......o5Ho......',
   '.....oHFEDo.....',
   '......oDCo......',
   '.....o5432o.....',

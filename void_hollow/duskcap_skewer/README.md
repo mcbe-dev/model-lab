@@ -1,10 +1,10 @@
 # Duskcap Skewer
 
-Three Duskcap slices roasted on an ivory pick with a basalt grip until the gills stop glowing.
+Three Duskcaps of different sizes, roasted on a thin ivory pick with a wrapped grip until the gills stop glowing.
 
 ![Duskcap Skewer three-quarter view](previews/duskcap_skewer-3d.png)
 
-**6 wide × 17 high × 6 deep** · 10 cubes · 64×64 texture · [Blockbench project](duskcap_skewer.bbmodel) · [Individual add-on](duskcap_skewer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**8 wide × 17 high × 7 deep** · 11 cubes · 64×64 texture · [Blockbench project](duskcap_skewer.bbmodel) · [Individual add-on](duskcap_skewer.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 
@@ -14,7 +14,7 @@ The item uses vanilla components only: `minecraft:icon`, `minecraft:display_name
 
 ## Hand poses
 
-An attachable replaces the flat sprite in both hands with the modeled prop. The `grip_root` bone sits at the basalt grip below the first slice and binds to the item slot. In third person the prop leans 52° forward from the fist, like a held tool. First person uses its own fixed pose. Both previews apply only the grip rotation, before the player arm transform, and center the prop.
+An attachable replaces the flat sprite in both hands with the modeled prop. The `grip_root` bone sits at the wrapped pick below the first cap and binds to the item slot. In third person the prop leans 52° forward from the fist, like a held tool. First person uses its own fixed pose. Both previews apply only the grip rotation, before the player arm transform, and center the prop.
 
 | First person | Third person |
 |:---:|:---:|

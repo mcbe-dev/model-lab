@@ -1,10 +1,10 @@
 # Crystal Tuning Fork
 
-An ivory fork with a star crystal set in its basalt grip. Struck against a Rift Cluster, it rings the note the Eye Reliquary is missing.
+A violet metal fork with ivory tips and a star crystal set in its basalt grip. Struck against a Rift Cluster, it rings the note the Eye Reliquary is missing.
 
 ![Crystal Tuning Fork three-quarter view](previews/crystal_tuning_fork-3d.png)
 
-**6 wide × 16 high × 4 deep** · 9 cubes · 64×64 texture · [Blockbench project](crystal_tuning_fork.bbmodel) · [Individual add-on](crystal_tuning_fork.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
+**7 wide × 16 high × 4 deep** · 13 cubes · 64×64 texture · [Blockbench project](crystal_tuning_fork.bbmodel) · [Individual add-on](crystal_tuning_fork.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
 ## Use
 

@@ -159,10 +159,10 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. | 2 s |
 | [Sextant Corgi](sextant_corgi/) | The corgi yelps, its short legs fold and it rolls onto its side. The spyglass comes to rest on its eyepiece, still pointing at the stars, and the sextant arm swings shut. | 2.4 s |
 | [Chime Dachshund](chime_dachshund/) | The bells jangle once more. The long dog lies down on its side and the bells fall still. | 2.4 s |
-| [Bookend Bulldog](bookend_bulldog/) | The bulldog huffs, its legs splay out and it flops onto its belly with its jaw on the floor. | 2.2 s |
-| [Astrolabe Cat](astrolabe_cat/) | The cat stiffens, settles onto its side and curls its tail around the still astrolabe ring. | 2.2 s |
+| [Bookend Bulldog](bookend_bulldog/) | It huffs, its legs splay out and it flops onto its belly with its jaw on the floor. The books topple against each other but stay on the harness. | 2.4 s |
+| [Astrolabe Cat](astrolabe_cat/) | The cat stiffens and rolls onto its side. Its tail sinks around the astrolabe, whose rings fall flat and stop. | 2.4 s |
 | [Ledger Mole](ledger_mole/) | The mole flinches and rolls onto its side with its spade hands in the air. They sink, the ledger flaps shut and the spectacles slip. | 2.2 s |
-| [Candle Snail](candle_snail/) | The flame gutters and goes out. The snail draws into its shell and the shell tips over onto its side. | 2.4 s |
+| [Candle Snail](candle_snail/) | The flame gutters and goes out. The snail draws into its shell, and the shell tips over and rocks to rest on its side. | 2.4 s |
 | [Telescope Meerkat](telescope_meerkat/) | The meerkat stands up in alarm, sways and topples onto its side with the telescope still drawn out. | 2.2 s |
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |
 | [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |

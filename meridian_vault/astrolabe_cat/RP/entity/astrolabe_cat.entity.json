@@ -32,8 +32,8 @@
         "controller.render.modelling.astrolabe_cat"
       ],
       "spawn_egg": {
-        "base_color": "#ece0bc",
-        "overlay_color": "#1e192e"
+        "base_color": "#dbe3e8",
+        "overlay_color": "#4f6a8c"
       }
     }
   }

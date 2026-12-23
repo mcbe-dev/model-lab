@@ -6,17 +6,17 @@ A stout bulldog with a brass bookend jaw. It braces against the end of a shelf s
 
 [Standalone add-on](bookend_bulldog.mcaddon) · [Blockbench project](bookend_bulldog.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:bookend_bulldog ~ ~ ~`. This rig has 10 bones and 22 cubes.
+Enable both packs and run `/summon modelling:bookend_bulldog ~ ~ ~`. This rig has 31 bones and 48 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 13.3 s
 
 ![bookend_bulldog full animation reel](previews/bookend_bulldog-all.gif)
 
-idle → walk ×3 → brace → hit → death
+idle → walk ×4 → brace → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/bookend_bulldog-idle.gif) · 3.6 s · loop | [Walk](previews/bookend_bulldog-walk.gif) · 1 s · loop |
+| [Idle](previews/bookend_bulldog-idle.gif) · 4 s · loop | [Walk](previews/bookend_bulldog-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![bookend_bulldog idle](previews/bookend_bulldog-idle.gif) | ![bookend_bulldog walk](previews/bookend_bulldog-walk.gif) |
 
-| [Brace](previews/bookend_bulldog-brace.gif) · 2.6 s · hold | [Hit](previews/bookend_bulldog-hit.gif) · 0.4 s · hold |
+| [Brace](previews/bookend_bulldog-brace.gif) · 2.8 s · hold | [Hit](previews/bookend_bulldog-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![bookend_bulldog brace](previews/bookend_bulldog-brace.gif) | ![bookend_bulldog hit](previews/bookend_bulldog-hit.gif) |
 
-[Death](previews/bookend_bulldog-death.gif) · 2.2 s · hold
+[Death](previews/bookend_bulldog-death.gif) · 2.4 s · hold
 
 ![bookend_bulldog death](previews/bookend_bulldog-death.gif)
 

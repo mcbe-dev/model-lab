@@ -6,17 +6,17 @@ A snail that carries a marked candle clock on its shell. It snuffs the flame whe
 
 [Standalone add-on](candle_snail.mcaddon) · [Blockbench project](candle_snail.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:candle_snail ~ ~ ~`. This rig has 7 bones and 17 cubes.
+Enable both packs and run `/summon modelling:candle_snail ~ ~ ~`. This rig has 25 bones and 57 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.5 s
+### All animations · 14.3 s
 
 ![candle_snail full animation reel](previews/candle_snail-all.gif)
 
-idle → walk → snuff → hit → death
+idle → walk ×2 → snuff → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/candle_snail-idle.gif) · 4 s · loop | [Walk](previews/candle_snail-walk.gif) · 2 s · loop |
+| [Idle](previews/candle_snail-idle.gif) · 4 s · loop | [Walk](previews/candle_snail-walk.gif) · 1.7 s · loop |
 |:---:|:---:|
 | ![candle_snail idle](previews/candle_snail-idle.gif) | ![candle_snail walk](previews/candle_snail-walk.gif) |
 
-| [Snuff](previews/candle_snail-snuff.gif) · 2.8 s · hold | [Hit](previews/candle_snail-hit.gif) · 0.4 s · hold |
+| [Snuff](previews/candle_snail-snuff.gif) · 3.2 s · hold | [Hit](previews/candle_snail-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![candle_snail snuff](previews/candle_snail-snuff.gif) | ![candle_snail hit](previews/candle_snail-hit.gif) |
 

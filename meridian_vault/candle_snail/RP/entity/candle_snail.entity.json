@@ -32,8 +32,8 @@
         "controller.render.modelling.candle_snail"
       ],
       "spawn_egg": {
-        "base_color": "#f0d89c",
-        "overlay_color": "#16c7aa"
+        "base_color": "#f0bf96",
+        "overlay_color": "#5c3630"
       }
     }
   }

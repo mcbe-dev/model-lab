@@ -32,8 +32,8 @@
         "controller.render.modelling.bookend_bulldog"
       ],
       "spawn_egg": {
-        "base_color": "#f0d89c",
-        "overlay_color": "#865134"
+        "base_color": "#d9b08c",
+        "overlay_color": "#8a3440"
       }
     }
   }

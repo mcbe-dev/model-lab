@@ -1,22 +1,22 @@
 # Astrolabe Cat
 
-A pale vault cat that hangs a brass astrolabe ring from its tail. It bats the ring to set the stars turning.
+A pale vault cat that hangs a brass astrolabe from the tip of its tail. It bats the ring to set the stars turning.
 
 ![Astrolabe Cat 3d](previews/astrolabe_cat-3d.png)
 
 [Standalone add-on](astrolabe_cat.mcaddon) · [Blockbench project](astrolabe_cat.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:astrolabe_cat ~ ~ ~`. This rig has 11 bones and 23 cubes.
+Enable both packs and run `/summon modelling:astrolabe_cat ~ ~ ~`. This rig has 36 bones and 58 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 14 s
 
 ![astrolabe_cat full animation reel](previews/astrolabe_cat-all.gif)
 
-idle → walk ×3 → bat → hit → death
+idle → walk ×4 → bat → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/astrolabe_cat-idle.gif) · 3.6 s · loop | [Walk](previews/astrolabe_cat-walk.gif) · 0.8 s · loop |
+| [Idle](previews/astrolabe_cat-idle.gif) · 4.5 s · loop | [Walk](previews/astrolabe_cat-walk.gif) · 0.65 s · loop |
 |:---:|:---:|
 | ![astrolabe_cat idle](previews/astrolabe_cat-idle.gif) | ![astrolabe_cat walk](previews/astrolabe_cat-walk.gif) |
 
-| [Bat](previews/astrolabe_cat-bat.gif) · 2.6 s · hold | [Hit](previews/astrolabe_cat-hit.gif) · 0.4 s · hold |
+| [Bat](previews/astrolabe_cat-bat.gif) · 3.2 s · hold | [Hit](previews/astrolabe_cat-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![astrolabe_cat bat](previews/astrolabe_cat-bat.gif) | ![astrolabe_cat hit](previews/astrolabe_cat-hit.gif) |
 
-[Death](previews/astrolabe_cat-death.gif) · 2.2 s · hold
+[Death](previews/astrolabe_cat-death.gif) · 2.4 s · hold
 
 ![astrolabe_cat death](previews/astrolabe_cat-death.gif)
 

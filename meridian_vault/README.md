@@ -165,7 +165,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Candle Snail](candle_snail/) | The flame gutters and goes out. The snail draws into its shell, and the shell tips over and rocks to rest on its side. | 2.4 s |
 | [Telescope Meerkat](telescope_meerkat/) | The meerkat pulls the telescope over its shoulder in alarm and gets it half open. It sways, its knees give way and it topples onto its side. The telescope rolls out of its paws. | 2.4 s |
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor while the rings slow down and settle around it. | 2.4 s |
-| [Nib Squid](nib_squid/) | The squid shudders and sinks. Its arms spread across the floor and the gold nib bows last. | 2.4 s |
+| [Nib Squid](nib_squid/) | The squid shudders and sinks onto its arms. The heavy nib tips over, pulls the body onto its side and comes to rest on the floor. | 2.4 s |
 | [Windup Bear](windup_bear/) | The key ticks slower and slower and stops in the middle of a step. The toy bear hangs there on one leg, then tips over stiffly onto its side and shuts its eyes. | 2.4 s |
 | [Lumen Rotor](lumen_rotor/) | The rotor coughs and slows. The lantern drops faster and faster, tips onto a shutter, and the blade that meets the floor bends under it. | 2 s |
 | [Ledger Lifter](ledger_lifter/) | The left rotor stalls and the winch brake slips. The crate drops first and spills a ledger, then the frame comes down on it and leans on a bent skid. | 2.4 s |

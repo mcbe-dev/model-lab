@@ -6,13 +6,13 @@ A floating squid with a gold pen nib for a mantle. It writes the night log in th
 
 [Standalone add-on](nib_squid.mcaddon) · [Blockbench project](nib_squid.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:nib_squid ~ ~ ~`. This rig has 11 bones and 20 cubes.
+Enable both packs and run `/summon modelling:nib_squid ~ ~ ~`. This rig has 57 bones and 82 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.7 s
+### All animations · 14.9 s
 
 ![nib_squid full animation reel](previews/nib_squid-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/nib_squid-idle.gif) · 3.2 s · loop | [Walk](previews/nib_squid-walk.gif) · 1.6 s · loop |
+| [Idle](previews/nib_squid-idle.gif) · 4.8 s · loop | [Walk](previews/nib_squid-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![nib_squid idle](previews/nib_squid-idle.gif) | ![nib_squid walk](previews/nib_squid-walk.gif) |
 
-| [Scribe](previews/nib_squid-scribe.gif) · 2.6 s · hold | [Hit](previews/nib_squid-hit.gif) · 0.4 s · hold |
+| [Scribe](previews/nib_squid-scribe.gif) · 3.2 s · hold | [Hit](previews/nib_squid-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![nib_squid scribe](previews/nib_squid-scribe.gif) | ![nib_squid hit](previews/nib_squid-hit.gif) |
 

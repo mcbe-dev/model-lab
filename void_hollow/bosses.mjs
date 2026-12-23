@@ -1,4 +1,6 @@
 import {side} from '../_build/sides.mjs'
+import {addRig} from './rigs/kit.mjs'
+import eclipseEngine from './rigs/eclipse_engine.mjs'
 // Angles below use the preview's right-handed model space. Box UVs stay integral.
 const sides=[-1,1]
 const rad=Math.PI/180
@@ -127,79 +129,5 @@ export function addBosses(product,products){
    if(j===10)for(const s of sides)tail(x+4,y+s*5,z+4,5,5,20,'tusk',0,-s*21,52)
   }
  }
- engine(product,products)
-}
-
-function engine(product,products){
- const bone=product('eclipse_engine','A mechanical eclipse with a spherical iron shell, a recessed mechanical iris and twelve orbiting vanes. A second ring turns behind the lens.',62,154,'**Meridian laser** · Twelve vanes separate as the focusing collar turns. A white-hot beam burns through three violet rings.')
- const p=products.at(-1)
- Object.assign(p,{adult:true,boss:true,airborne:true,collision:{width:5.2,height:7.2},movement:'Two swept ivory horns sit in sockets on the fixed brow. The twelve metal vanes turn continuously, advancing three slots each quarter turn. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.'})
- const core=joint(p,bone,'body',0,62,0)
- // Parallel chords on each latitude produce rounded shoulders, even in profile.
- for(let i=-7;i<=7;i++){
-  const y=i*5,r=Math.sqrt(40**2-y*y)
-  for(const [w,d] of [[.36,.98],[.66,.86],[.86,.66],[.98,.36]]){
-   core(0,62+y,0,2*Math.round(r*w),5,2*Math.round(r*d),'plate')
-  }
- }
- core(0,62,-36,38,38,10,'iris')
- for(const s of sides){
-  core(0,62+s*38,0,28,5,28,'mail')
-  core(0,62+s*41,0,20,3,20,'coil')
-  core(s*38,62,0,7,22,22,'mail')
-  core(s*42,62,0,4,14,14,'coil')
- }
- // Two sockets bridge the stationary lens bezel and the base of each horn.
- for(const s of sides){
-  core(s*14,78,-43,10,8,7,'plate',-s*30)
-  core(s*15,80,-47,8,7,5,'mail',-s*28)
-  core(s*16,82,-49,6,7,6,'tusk',-s*32)
-  core(s*19,86,-50,5,6,5,'tusk',-s*30)
-  core(s*21,90,-50,4,5,4,'tusk',-s*17)
-  core(s*22,94,-49,3,5,3,'tusk',-s*6)
-  core(s*22,97,-48,2,3,2,'tusk',s*7)
- }
- const dial=joint(p,bone,'dial',0,62,0)
- bone('rotor',0,62,0)
- // Radial components have their long side along the tangent.
- function ring(part,n,r,z,w,h,d,paint,offset=0){
-  for(let i=0;i<n;i++){
-   const a=i*360/n+offset
-   part(r*Math.sin(a*rad),62+r*Math.cos(a*rad),z,w,h,d,typeof paint==='function'?paint(i):paint,-a)
-  }
- }
- ring(core,24,20,-41,6,5,6,'mail')
- ring(core,24,23,-38,6,3,6,i=>i%3?'rock':'mail')
- ring(dial,24,27,-35,7,5,7,i=>i%2?'plate':'mail')
- ring(dial,12,27,-39,3,3,3,'vein')
- ring(core,24,32,-29,8,7,8,'mail',7.5)
- ring(core,12,33,-34,4,5,4,'coil',7.5)
- // Two meridians follow the shell behind the equatorial rotor.
- for(const s of sides)for(let i=0;i<18;i++){
-  const a=(i-8.5)*10
-  core(s*15,62+37*Math.cos(a*rad),37*Math.sin(a*rad),4,4,7,i%4===0?'vein':'mail',0,a)
- }
- ring(core,16,21,35,9,7,8,'mail')
- ring(core,12,13,39,6,5,8,'vein')
- core(0,62,40,21,21,6,'housing')
- for(let i=0;i<12;i++){
-  const a=i*30,t=a*rad
-  const vane=joint(p,bone,'gear_'+i,47*Math.sin(t),62+47*Math.cos(t),0)
-  p.bones.at(-1).parent='rotor'
-  const put=(r,z,w,h,d,style,dx=0,lean=0)=>vane(r*Math.sin(t)+dx*Math.cos(t),62+r*Math.cos(t)-dx*Math.sin(t),z,w,h,d,style,-a+lean)
-  put(47,0,15,12,19,'plate')
-  for(const s of sides)put(52,-3,5,8,12,'plate',s*6,s*27)
-  put(47,-10,13,9,4,'mail')
-  put(47,-13,9,6,3,'coil')
-  put(47,11,10,8,6,'housing')
-  put(47,15,6,4,3,'vein')
-  for(const s of sides){
-   put(47,-1,3,15,23,'mail',8*s)
-   put(48,-13,2,7,4,'plate',8*s)
-  }
-  put(53,0,12,4,13,'mail')
-  put(55,0,7,4,9,i%3?'rock':'plate',3,-16)
-  if(i%3!==0)put(56,0,3,5,5,'mail',7,-62)
-  if(i%3===0)put(56,0,3,8,6,'mail',8,-70)
- }
+ addRig(product,products,eclipseEngine)
 }

@@ -1,6 +1,6 @@
 # Eclipse Engine
 
-A mechanical eclipse with a spherical iron shell, a recessed mechanical iris and twelve orbiting vanes. A second ring turns behind the lens.
+A mechanical eclipse with a stepped iron shell, a recessed mechanical iris and twelve orbiting vanes on glowing rods. A violet dial turns behind the bezel.
 
 The shrine once used twelve counterweights to keep the island afloat. When the star broke, they locked around its darkest fragment. The machine now mistakes every returning spark for a fault to erase.
 
@@ -8,7 +8,7 @@ The shrine once used twelve counterweights to keep the island afloat. When the s
 
 [Blockbench project](eclipse_engine.bbmodel) · [Individual add-on](eclipse_engine.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-473 cubes · 60 bones · 992×440 atlas · [32×32 gallery icon](eclipse_engine.png)
+534 cubes · 77 bones · 256×492 atlas · [32×32 gallery icon](eclipse_engine.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -18,7 +18,7 @@ The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the char
 
 Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
 
-At rest the adult stands about 7.35 blocks tall. Its 436 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 130 body cubes.
+At rest the adult stands about 7.35 blocks tall. Its 497 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 130 body cubes.
 
 <!-- clips:start -->
 

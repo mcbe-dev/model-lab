@@ -1,6 +1,7 @@
 // Curves and motion helpers for the machines, on top of the shared ones in crew/curves.mjs. Machines move because
 // something drives them, so most of these answer a drive: a cam, a falling weight, a struck plate, a hanging hose.
 export * from '../crew/curves.mjs'
+import {corners} from '../../_build/depth.mjs'
 import {ease,bone} from '../crew/curves.mjs'
 import {frame,matrix,angles,apply,flip,times} from '../crew/gait.mjs'
 // Eased poses at given moments: cue(t, [start, value], [time, value, shape], ...). The shape eases into that key.
@@ -50,6 +51,17 @@ export function settle(k,p,name,spot){
  const key=t=>keys[Math.round(t*k.ticks)]
  k(name,t=>key(t).r)
  if(keys[0].q)k(name,t=>key(t).q,'position')
+}
+// Rests the body on the floor by the cubes of the named bones. Until from, a fraction of the clip, it only lifts them
+// clear of the floor. After that it keeps the lowest corner on it. Call it after the body's tracks and before the limbs
+// that are set down in the world.
+export function ground(k,p,names,from=1){
+ const y=k.bones.body.position
+ for(let i=0;i<=k.ticks;i++){
+  const low=Math.min(...names.flatMap(name=>{const {m,t}=frame(k,p,name,i);return bone(p,name).cubes.flatMap(corners).map(c=>apply(m,c)[1]+t[1])}))
+  const pin=ease((i/k.ticks-from)/.06),key=(i/20).toFixed(2)
+  y[key]=y[key].map((v,j)=>j===1?+(v-low*pin+Math.max(0,-low)*(1-pin)).toFixed(3):v)
+ }
 }
 // The swing of a load that hangs from point on a parent bone, driven by the way that point moves: [forward, sideways]
 // in degrees, for the turn of a bone that settle() keeps plumb. The point leads and the load lags. Write the parents'

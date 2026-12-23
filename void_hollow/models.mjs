@@ -8,6 +8,7 @@ import {addMachines} from './machines.mjs'
 import {addBlocks,spire} from './blocks.mjs'
 import {addRig} from './rigs/kit.mjs'
 import hollowSentinel from './rigs/hollow_sentinel.mjs'
+import riftSkitter from './rigs/rift_skitter.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
  const bones=[]
@@ -24,35 +25,7 @@ function product(id,description,center,span,attack,light=0){
  }
 }
 const sides=[-1,1]
-{
- const bone=product('rift_skitter','A low, six-legged hunter that hides under the crystal shelves. Its ivory mandibles frame a single square pupil.',8,38,'The legs brace and the jaws open before a short forward bite.')
- const body=bone('body',0,7,0)
- body(0,4,3.5,11,9,11,'armor')
- body(0,12,3,8,2,8,'crest')
- body(0,5,-5,12,8,6,'eye')
- body(0,4,-4,9,1,6,'amethyst')
- body(0,6,9.5,6,5,1,'sigil')
- for(const s of sides){
-  body(s*5,11,-5,3,3,4,'armor')
-  body(s*6,13,-4,2,3,2,'bone')
-  body(s*6.5,15,-3.5,1,2,1,'ivory')
-  const jaw=bone('jaw_'+side(s),4*s,6,-7)
-  jaw(4*s,3,-8.5,3,4,3,'armor')
-  jaw(4*s,2,-10,2,4,2,'bone')
-  jaw(3*s,2,-11.5,2,2,1,'ivory')
-  jaw(2*s,2,-12,1,1,2,'ivory')
-  for(let j=0;j<3;j++){
-   const z=(j-1)*7,reach=j===1?14:12
-   const leg=bone('leg_'+side(s)+'_'+j,5*s,7,z*.65)
-   leg(7*s,6,z*.72,5,3,3,'rock')
-   leg(9*s,8,z*.87,3,3,3,'amethyst')
-   leg((reach+9)/2*s,8,z,reach-7,4,4,'armor')
-   leg(reach*s,5,z,3,4,3,'rock')
-   leg((reach+.5)*s,2,z+.4*(j-1),2,4,2,'bone')
-   leg((reach+1)*s,0,z+(j-1),1,3,2,'ivory')
-  }
- }
-}
+addRig(product,products,riftSkitter)
 {
  const bone=product('gloom_moth','A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face.',18,55,'The wings lift, fold into a narrow dive and flare on recovery.')
  const body=bone('body',0,18,0)

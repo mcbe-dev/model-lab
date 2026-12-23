@@ -8,7 +8,7 @@ When a Rift Cluster cracks, the skitter is first on the scene. It pries loose th
 
 [Blockbench project](rift_skitter.bbmodel) · [Individual add-on](rift_skitter.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-92 cubes · 49 bones · 208×300 atlas · [32×32 gallery icon](rift_skitter.png)
+116 cubes · 67 bones · 256×256 atlas · [32×32 gallery icon](rift_skitter.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19 s
+### All animations · 19.8 s
 
 ![rift_skitter full animation reel](previews/rift_skitter-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_skitter-summon.gif) · 1.2 s · hold | [Idle](previews/rift_skitter-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_skitter-summon.gif) · 1.2 s · hold | [Idle](previews/rift_skitter-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![rift_skitter summon](previews/rift_skitter-summon.gif) | ![rift_skitter idle](previews/rift_skitter-idle.gif) |
 

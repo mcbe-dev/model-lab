@@ -1,6 +1,6 @@
 # Frost Fox
 
-An arctic fox scouts the drifts for mouse tunnels and for the caravan’s lost mittens. It keeps both in the same scarf.
+An arctic fox scouts the drifts for mouse tunnels and for the caravan’s lost mittens. The brass pin on its scarf was a finder’s fee.
 
 ![Frost Fox 3d](previews/frost_fox-3d.png)
 

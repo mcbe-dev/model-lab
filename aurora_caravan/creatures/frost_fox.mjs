@@ -50,7 +50,7 @@ const knot = f => shade(ramps.cloth, f.side === 4 || f.y === 0 ? 4.6 : f.x === f
 
 export function model(creature) {
  const {bone, box, beam} = creature('frost_fox', {
-  story: 'An arctic fox scouts the drifts for mouse tunnels and for the caravan’s lost mittens. It keeps both in the same scarf.',
+  story: 'An arctic fox scouts the drifts for mouse tunnels and for the caravan’s lost mittens. The brass pin on its scarf was a finder’s fee.',
   role: 'Creature', health: 14, collision: {width: .7, height: 1.1}, yaw: .7, pitch: .2,
   paints: {back, fluff_: fluff, haunch, leg, paw, brush, tip, face, cheek, snout, muzzle, bridge, chin, nose, ear_: ear, point, gem, liner, knot}
  })
@@ -220,8 +220,8 @@ export const motion = {
    p.turn('ear_' + name, -8 * alert + 20 * rise + 14 * nose, s * 12 * tilt, s * 6 * nose)
   }
   const lag = ease(t, dive - .3, dive + .5) * (1 - ease(t, out, out + .5))
-  p.turn('tail_0', -6 * creep - 10 * rise - 16 * lag, 6 * wriggle + 9 * wag)
-  p.turn('tail_1', 6 * creep - 6 * rise - 10 * lag, 5 * wriggle + 7 * wag)
+  p.turn('tail_0', -6 * creep - 10 * rise - 16 * lag, 3 * wriggle + 9 * wag)
+  p.turn('tail_1', 6 * creep - 6 * rise - 10 * lag, 2 * wriggle + 7 * wag)
   p.turn('tail_2', -6 * lag, 6 * wag)
   p.turn('tail_3', -8 * creep - 4 * lag, 4 * wag)
   blink(p, t, [.15, 1.62, 5.1], max(nose, .7 * abs(shake)))

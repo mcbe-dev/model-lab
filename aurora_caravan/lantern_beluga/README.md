@@ -6,13 +6,13 @@ A beluga swims through the aurora with a lantern on a rod above its forehead. It
 
 Download the [standalone add-on](lantern_beluga.mcaddon), open the [Blockbench project](lantern_beluga.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:lantern_beluga ~ ~ ~`. This creature rig has 9 bones and 22 cubes. The entity has 28 health. It plays `sing` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lantern_beluga ~ ~ ~`. This creature rig has 24 bones and 78 cubes. The entity has 28 health. It plays `sing` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 14.5 s
+### All animations · 16.7 s
 
 ![lantern_beluga full animation reel](previews/lantern_beluga-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lantern_beluga-idle.gif) · 3.6 s · loop | [Swim](previews/lantern_beluga-swim.gif) · 1.8 s · loop |
+| [Idle](previews/lantern_beluga-idle.gif) · 4.4 s · loop | [Swim](previews/lantern_beluga-swim.gif) · 1.7 s · loop |
 |:---:|:---:|
 | ![lantern_beluga idle](previews/lantern_beluga-idle.gif) | ![lantern_beluga swim](previews/lantern_beluga-swim.gif) |
 
-| [Sing](previews/lantern_beluga-sing.gif) · 3.6 s · hold | [Hit](previews/lantern_beluga-hit.gif) · 0.4 s · hold |
+| [Sing](previews/lantern_beluga-sing.gif) · 5 s · hold | [Hit](previews/lantern_beluga-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![lantern_beluga sing](previews/lantern_beluga-sing.gif) | ![lantern_beluga hit](previews/lantern_beluga-hit.gif) |
 
-[Death](previews/lantern_beluga-death.gif) · 2.4 s · hold
+[Death](previews/lantern_beluga-death.gif) · 2.6 s · hold
 
 ![lantern_beluga death](previews/lantern_beluga-death.gif)
 

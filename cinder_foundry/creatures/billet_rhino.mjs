@@ -114,10 +114,10 @@ export function model(creature) {
  box('stripes', 0, 11, 20.1, 3, 3, 2)
 
  bone('neck', 0, 19, -7)
- box('iron', 0, 18.3, -10.4, 8, 9, 7)
+ box('iron', 0, 19.3, -10.4, 8, 11, 7)
  bone('collar', 0, 19, -10, 'neck')
- box('trim', 0, 23.6, -10.2, 11, 2, 3)
- for (const s of sides) box('guard', s * 4.16, 19, -10.8, 1, 6, 4, {roll: -s * 5})
+ box('trim', 0, 25.2, -8.9, 9, 2, 4)
+ for (const s of sides) box('guard', s * 4.16, 19.6, -9.9, 1, 8, 5, {roll: -s * 5})
 
  bone('head', 0, 19, -13, 'neck')
  box('iron', 0, 17.7, -17.4, 9, 7, 8)

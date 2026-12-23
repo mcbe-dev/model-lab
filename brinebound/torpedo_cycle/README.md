@@ -127,10 +127,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 112 × 108 | Preview icon · 32 × 32 |
+| Box UV · 112 × 104 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Torpedo Cycle texture](previews/torpedo_cycle-texture.png) | ![Torpedo Cycle icon](previews/torpedo_cycle-icon.png) |
 
-The editable project contains 115 cubes. Inspect the [geometry](RP/models/entity/torpedo_cycle.geo.json), [texture](RP/textures/entity/torpedo_cycle.png), [clips](RP/animations/torpedo_cycle.animation.json), [controllers](RP/animation_controllers/torpedo_cycle.json) and [behavior](BP/entities/torpedo_cycle.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+The editable project contains 168 cubes. Inspect the [geometry](RP/models/entity/torpedo_cycle.geo.json), [texture](RP/textures/entity/torpedo_cycle.png), [clips](RP/animations/torpedo_cycle.animation.json), [controllers](RP/animation_controllers/torpedo_cycle.json) and [behavior](BP/entities/torpedo_cycle.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

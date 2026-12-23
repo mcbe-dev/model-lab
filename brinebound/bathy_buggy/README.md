@@ -1,6 +1,6 @@
 # Bathy Buggy
 
-A dune buggy built around the open crew ring of a retired bathysphere. It rides high on four balloon tires, breathes through two snorkel stacks and keeps its booster in the engine bell behind the seat.
+A dune buggy built from the lower half of a retired bathysphere. The driver sits inside the ball behind its big window. It rides high on four balloon tires, breathes through two snorkel stacks and keeps its booster in the engine housing behind the seat.
 
 ![Bathy Buggy 3d](previews/bathy_buggy-3d.png)
 
@@ -127,10 +127,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 240 × 84 | Preview icon · 32 × 32 |
+| Box UV · 208 × 68 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Bathy Buggy texture](previews/bathy_buggy-texture.png) | ![Bathy Buggy icon](previews/bathy_buggy-icon.png) |
 
-The editable project contains 169 cubes. Inspect the [geometry](RP/models/entity/bathy_buggy.geo.json), [texture](RP/textures/entity/bathy_buggy.png), [clips](RP/animations/bathy_buggy.animation.json), [controllers](RP/animation_controllers/bathy_buggy.json) and [behavior](BP/entities/bathy_buggy.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
+The editable project contains 212 cubes. Inspect the [geometry](RP/models/entity/bathy_buggy.geo.json), [texture](RP/textures/entity/bathy_buggy.png), [clips](RP/animations/bathy_buggy.animation.json), [controllers](RP/animation_controllers/bathy_buggy.json) and [behavior](BP/entities/bathy_buggy.json). The rider seat position and the turn, drift and speed thresholds are first estimates that still need a live world test.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

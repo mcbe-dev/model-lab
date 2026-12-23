@@ -1,6 +1,6 @@
 # Rift Heron
 
-A tall heron with stilt legs, a dagger beak and a crystal plume. It wades along the dark pools under the floating ledges.
+A tall heron on stilt legs, wrapped in folded wings like a cloak. Its long neck rests in an S behind a dagger beak, and two dark plumes trail from its violet cap.
 
 Herons stand in the dark pools for hours, waiting for a falling crystal to ripple the water. Their stilt legs never seem to get wet.
 
@@ -8,7 +8,7 @@ Herons stand in the dark pools for hours, waiting for a falling crystal to rippl
 
 [Blockbench project](rift_heron.bbmodel) · [Individual add-on](rift_heron.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-52 cubes · 47 bones · 208×300 atlas · [32×32 gallery icon](rift_heron.png)
+106 cubes · 71 bones · 256×256 atlas · [32×32 gallery icon](rift_heron.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 22 s
 
 ![rift_heron full animation reel](previews/rift_heron-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×2 → run ×4 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/rift_heron-summon.gif) · 1.2 s · hold | [Idle](previews/rift_heron-idle.gif) · 3.2 s · loop |
+| [Summon](previews/rift_heron-summon.gif) · 1.2 s · hold | [Idle](previews/rift_heron-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![rift_heron summon](previews/rift_heron-summon.gif) | ![rift_heron idle](previews/rift_heron-idle.gif) |
 
-| [Walk](previews/rift_heron-walk.gif) · 0.8 s · loop | [Run](previews/rift_heron-run.gif) · 0.5 s · loop |
+| [Walk](previews/rift_heron-walk.gif) · 1.4 s · loop | [Run](previews/rift_heron-run.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![rift_heron walk](previews/rift_heron-walk.gif) | ![rift_heron run](previews/rift_heron-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The heron draws its neck back into an S, then spears forward with the long beak.
+The heron takes one slow step, draws its neck back into a tight S, then spears forward and down with the long beak and swallows with its head raised.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-Slow, high steps on the stilt legs. The neck pushes forward on each step and pulls back while the foot is planted.
+Slow, high steps on the stilt legs. The toes fold in the air, and the head stays still in space until the neck glides forward again.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

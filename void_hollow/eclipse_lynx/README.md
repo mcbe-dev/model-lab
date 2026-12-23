@@ -1,6 +1,6 @@
 # Eclipse Lynx
 
-A lean lynx with tall tufted ears, a crystal-flecked ruff and a short bobbed tail. It stalks the garden walls at dusk.
+A silent lynx with tall tufted ears, a wide forked cheek ruff and dark rosettes on a basalt coat. A thin moon glows on its brow, and it stalks the garden walls at dusk.
 
 The lynx walks the top of the garden walls and never misses a step. Bats leave the ledges when its ear tufts twitch.
 
@@ -8,7 +8,7 @@ The lynx walks the top of the garden walls and never misses a step. Bats leave t
 
 [Blockbench project](eclipse_lynx.bbmodel) · [Individual add-on](eclipse_lynx.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-60 cubes · 51 bones · 208×300 atlas · [32×32 gallery icon](eclipse_lynx.png)
+124 cubes · 74 bones · 256×256 atlas · [32×32 gallery icon](eclipse_lynx.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.2 s
 
 ![eclipse_lynx full animation reel](previews/eclipse_lynx-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×2 → run ×4 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/eclipse_lynx-summon.gif) · 1.2 s · hold | [Idle](previews/eclipse_lynx-idle.gif) · 3.2 s · loop |
+| [Summon](previews/eclipse_lynx-summon.gif) · 1.2 s · hold | [Idle](previews/eclipse_lynx-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![eclipse_lynx summon](previews/eclipse_lynx-summon.gif) | ![eclipse_lynx idle](previews/eclipse_lynx-idle.gif) |
 
-| [Walk](previews/eclipse_lynx-walk.gif) · 0.8 s · loop | [Run](previews/eclipse_lynx-run.gif) · 0.5 s · loop |
+| [Walk](previews/eclipse_lynx-walk.gif) · 1.2 s · loop | [Run](previews/eclipse_lynx-run.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![eclipse_lynx walk](previews/eclipse_lynx-walk.gif) | ![eclipse_lynx run](previews/eclipse_lynx-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The lynx crouches, wiggles its haunches and pounces with both forepaws.
+The lynx crouches, wiggles its haunches three times and pounces in a high arc. Both forepaws slam down and rake back before it hops home.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-A smooth, low prowl that turns into long bounding strides. The ear tufts flick on every landing.
+A low stalking walk with rolling shoulder blades and a perfectly level head. At speed the spine bends and stretches in long bounds.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

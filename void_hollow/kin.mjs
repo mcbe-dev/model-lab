@@ -5,6 +5,9 @@ import veilRay from './rigs/veil_ray.mjs'
 import geodeCorgi from './rigs/geode_corgi.mjs'
 import hollowBat from './rigs/hollow_bat.mjs'
 import riftNewt from './rigs/rift_newt.mjs'
+import basaltHound from './rigs/basalt_hound.mjs'
+import gloomToad from './rigs/gloom_toad.mjs'
+import prismBeetle from './rigs/prism_beetle.mjs'
 // Ten newer garden residents. Each keeps the single eye on the front of its head
 // and exaggerates one feature: ears, a geode back, a tail, a horn, a bell, wings,
 // quills, a throat sac, a cape or a crest.
@@ -22,54 +25,10 @@ export function addKin(product,products){
    bone('foot_'+side(s)+'_'+i,a,h,b)(a,0,b,w,h,d,paint)
   }
  }
- {
-  const bone=create('basalt_hound','A lean basalt hound with long ivory-tipped ears and a crystal tag on its collar.',11,36,
-   'The hound drops its chest, flattens its ears and lunges with a snap of the muzzle.',
-   'A loose trot turns into a stretched gallop. The long ears swing a beat behind the head.',.8,1.3)
-  const head=bone('head',0,12,-6)
-  head(0,8,-8,11,11,9,'rock')
-  head(0,10,-12.75,8,8,1,'iris')
-  head(0,7,-14,6,3,6,'armor')
-  head(0,9,-17.5,2,1,1,'bone')
-  head(0,6,-13,4,1,4,'bone')
-  for(const s of sides){
-   const ear=bone('ear_'+side(s),s*6,18,-7)
-   ear(s*7,10,-7,2,9,4,'petal')
-   ear(s*7,8,-7,2,2,3,'ivory')
-  }
-  const body=bone('body',0,8,1)
-  body(0,4,2,10,8,14,'rock')
-  body(0,4,-4,12,9,3,'trim')
-  body(0,1,-6,3,3,1,'crystal')
-  const tail=bone('tail',0,10,9)
-  tail(0,10,11,3,3,4,'rock')
-  tail(0,12,14,2,4,2,'plume')
-  tail(0,16,14,2,2,2,'crystal')
-  paws(bone,3,6,3,5,3)
- }
+ addRig(product,products,basaltHound)
  addRig(product,products,geodeCorgi)
  addRig(product,products,riftNewt)
- {
-  const bone=create('prism_beetle','A heavy beetle with a tiled wing case. A single prism horn rises above its eye and splits light into violet bands.',8,34,
-   'The beetle lowers its horn, scrapes the ground and charges in a short straight line.',
-   'Six legs step in alternating tripods. The shell rocks only slightly.',1,.85)
-  const head=bone('head',0,5,-6)
-  head(0,1,-8,10,9,4,'armor')
-  head(0,1.5,-10.25,8,8,1,'iris')
-  head(0,10,-8,2,4,2,'crystal')
-  head(0,14,-8,2,3,2,'pink')
-  for(const s of sides){
-   head(s*3.5,0,-11.5,2,1,3,'bone')
-   head(s*2.5,0,-13.5,1,1,2,'ivory')
-  }
-  const body=bone('body',0,5,2)
-  body(0,2,2,12,6,12,'armor')
-  body(0,8,2,10,3,10,'tile')
-  body(0,11,2,4,1,8,'crest')
-  for(const s of sides)for(const [i,z] of [-3,2,7].entries()){
-   bone('foot_'+side(s)+'_'+i,s*6,3,z)(s*7,0,z,2,3,2,'bone')
-  }
- }
+ addRig(product,products,prismBeetle)
  addRig(product,products,starJelly)
  addRig(product,products,hollowBat)
  {
@@ -89,23 +48,7 @@ export function addKin(product,products){
   }
   paws(bone,4,3,3,2,3)
  }
- {
-  const bone=create('gloom_toad','A broad toad with warty basalt skin and a violet throat sac that swells before it sings.',8,34,
-   'The toad puffs its throat, crouches on its hind legs and leaps into a belly slam.',
-   'Short hops land on the front feet first. The heavy hind legs gather under the body for the next push.',1,.9)
-  const head=bone('head',0,7,-4)
-  head(0,4,-6,14,9,10,'rock')
-  head(0,4.5,-11.25,8,8,1,'iris')
-  head(0,1,-9,8,3,4,'amethyst')
-  for(const s of sides)head(s*5.5,12,-7,3,2,4,'armor')
-  const body=bone('body',0,5,3)
-  body(0,1,4,14,6,10,'rock')
-  for(const [x,z] of [[-4,3],[3,6],[0,8]])body(x,7,z,2,1,2,'crystal')
-  for(const s of sides){
-   bone('foot_'+side(s)+'_0',s*6,3,-5)(s*6,0,-5,3,3,3,'armor')
-   bone('foot_'+side(s)+'_1',s*7,3,6)(s*7.5,0,6,4,3,6,'armor')
-  }
- }
+ addRig(product,products,gloomToad)
  addRig(product,products,veilRay)
  {
   const bone=create('shard_crow','A sharp-eyed crow with a crystal crest. It struts along the garden walls and pecks loose shards from the mortar.',12,36,

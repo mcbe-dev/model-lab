@@ -1,6 +1,6 @@
 # Gloom Toad
 
-A broad toad with warty basalt skin and a violet throat sac that swells before it sings.
+A grumpy, broad basalt toad with heavy violet eyelids, warty poison glands and a pleated throat sac that swells into a glowing ball when it sings in the dark.
 
 At dusk the toads sing from the planters. Each throat sac rings a different note, and together they try to match the song the star lost.
 
@@ -8,7 +8,7 @@ At dusk the toads sing from the planters. Each throat sac rings a different note
 
 [Blockbench project](gloom_toad.bbmodel) · [Individual add-on](gloom_toad.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-50 cubes · 47 bones · 208×300 atlas · [32×32 gallery icon](gloom_toad.png)
+105 cubes · 69 bones · 256×256 atlas · [32×32 gallery icon](gloom_toad.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.6 s
 
 ![gloom_toad full animation reel](previews/gloom_toad-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×2 → run ×4 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/gloom_toad-summon.gif) · 1.2 s · hold | [Idle](previews/gloom_toad-idle.gif) · 3.2 s · loop |
+| [Summon](previews/gloom_toad-summon.gif) · 1.2 s · hold | [Idle](previews/gloom_toad-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![gloom_toad summon](previews/gloom_toad-summon.gif) | ![gloom_toad idle](previews/gloom_toad-idle.gif) |
 
-| [Walk](previews/gloom_toad-walk.gif) · 0.8 s · loop | [Run](previews/gloom_toad-run.gif) · 0.5 s · loop |
+| [Walk](previews/gloom_toad-walk.gif) · 1.2 s · loop | [Run](previews/gloom_toad-run.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![gloom_toad walk](previews/gloom_toad-walk.gif) | ![gloom_toad run](previews/gloom_toad-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The toad puffs its throat, crouches on its hind legs and leaps into a belly slam.
+The toad puffs itself up, crouches deep, leaps and drops into a belly slam with all four limbs splayed.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-Short hops land on the front feet first. The heavy hind legs gather under the body for the next push.
+It travels in short hops with a rest in between. The hind legs push, the bowed forelegs land first and the long feet gather under the belly.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

@@ -1,6 +1,6 @@
 # Crystal Snail
 
-A slow snail with a basalt spiral shell that grows violet crystals along its whorl. Its single eye rides on a tall stalk.
+A slow, dignified snail under a real spiral shell. Basalt bands follow the violet whorls to a glowing heart, crystals rise along the rim, and the single big eye rides on a thick stalk.
 
 Each crystal on the snail’s whorl marks a night it spent beside a Rift Cluster. The oldest snails carry enough to light their own path.
 
@@ -8,7 +8,7 @@ Each crystal on the snail’s whorl marks a night it spent beside a Rift Cluster
 
 [Blockbench project](crystal_snail.bbmodel) · [Individual add-on](crystal_snail.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-52 cubes · 47 bones · 208×304 atlas · [32×32 gallery icon](crystal_snail.png)
+115 cubes · 72 bones · 256×256 atlas · [32×32 gallery icon](crystal_snail.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 8 clips
 
-### All animations · 18.75 s
+### All animations · 20.95 s
 
 ![crystal_snail full animation reel](previews/crystal_snail-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/crystal_snail-summon.gif) · 1.2 s · hold | [Idle](previews/crystal_snail-idle.gif) · 3.2 s · loop |
+| [Summon](previews/crystal_snail-summon.gif) · 1.2 s · hold | [Idle](previews/crystal_snail-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![crystal_snail summon](previews/crystal_snail-summon.gif) | ![crystal_snail idle](previews/crystal_snail-idle.gif) |
 
-| [Walk](previews/crystal_snail-walk.gif) · 1.2 s · loop | [Run](previews/crystal_snail-run.gif) · 0.8 s · loop |
+| [Walk](previews/crystal_snail-walk.gif) · 1.4 s · loop | [Run](previews/crystal_snail-run.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![crystal_snail walk](previews/crystal_snail-walk.gif) | ![crystal_snail run](previews/crystal_snail-run.gif) |
 
@@ -54,7 +54,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The snail draws its eye down, lowers its shell and shoves forward like a battering ram.
+The snail draws its eye down, lowers its shell and gathers its foot like a spring. Then it shoves forward and rams with the rim of the shell.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -64,7 +64,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-The foot ripples forward in a slow glide. The eye stalk sways and the feelers trail behind.
+A muscular wave runs along the foot from the tail to the head. The shell rocks a beat late and the eye sways on its stalk.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

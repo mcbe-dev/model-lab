@@ -1,6 +1,6 @@
 # Prism Beetle
 
-A heavy beetle with a tiled wing case. A single prism horn rises above its eye and splits light into violet bands.
+A heavy rhinoceros beetle with a high domed violet wing case and a broad basalt shield. One tall crystal horn sweeps forward from its brow and forks at the end.
 
 Prism Beetles polish their horns against Rift Clusters. A beetle that catches the moonlight just right throws a violet band across the garden, and the moths gather in it.
 
@@ -8,7 +8,7 @@ Prism Beetles polish their horns against Rift Clusters. A beetle that catches th
 
 [Blockbench project](prism_beetle.bbmodel) · [Individual add-on](prism_beetle.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 48 bones · 208×296 atlas · [32×32 gallery icon](prism_beetle.png)
+118 cubes · 71 bones · 256×256 atlas · [32×32 gallery icon](prism_beetle.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.1 s
 
 ![prism_beetle full animation reel](previews/prism_beetle-all.gif)
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/prism_beetle-summon.gif) · 1.2 s · hold | [Idle](previews/prism_beetle-idle.gif) · 3.2 s · loop |
+| [Summon](previews/prism_beetle-summon.gif) · 1.2 s · hold | [Idle](previews/prism_beetle-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![prism_beetle summon](previews/prism_beetle-summon.gif) | ![prism_beetle idle](previews/prism_beetle-idle.gif) |
 
-| [Walk](previews/prism_beetle-walk.gif) · 0.8 s · loop | [Run](previews/prism_beetle-run.gif) · 0.5 s · loop |
+| [Walk](previews/prism_beetle-walk.gif) · 0.9 s · loop | [Run](previews/prism_beetle-run.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![prism_beetle walk](previews/prism_beetle-walk.gif) | ![prism_beetle run](previews/prism_beetle-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The beetle lowers its horn, scrapes the ground and charges in a short straight line.
+The beetle lowers its horn to the floor, scrapes the ground twice with a foreleg, charges and scoops the horn upwards.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 

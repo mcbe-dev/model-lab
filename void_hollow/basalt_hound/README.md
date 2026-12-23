@@ -1,6 +1,6 @@
 # Basalt Hound
 
-A lean basalt hound with long ivory-tipped ears and a crystal tag on its collar.
+A lean, noble sighthound of basalt with a matte violet saddle, very long hanging ears and a crystal tag on its collar.
 
 The hound walks the shrine paths every night. The crystal tag on its collar rings when a new shard falls, and the hound follows the sound until it finds it.
 
@@ -8,7 +8,7 @@ The hound walks the shrine paths every night. The crystal tag on its collar ring
 
 [Blockbench project](basalt_hound.bbmodel) · [Individual add-on](basalt_hound.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-56 cubes · 50 bones · 208×304 atlas · [32×32 gallery icon](basalt_hound.png)
+110 cubes · 72 bones · 224×288 atlas · [32×32 gallery icon](basalt_hound.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,11 +22,11 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 9 clips
 
-### All animations · 19.5 s
+### All animations · 21.7 s
 
 ![basalt_hound full animation reel](previews/basalt_hound-all.gif)
 
-summon → idle → walk ×3 → run ×5 → jump → attack → ranged → hit → death
+summon → idle → walk ×4 → run ×5 → jump → attack → ranged → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -34,11 +34,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/basalt_hound-summon.gif) · 1.2 s · hold | [Idle](previews/basalt_hound-idle.gif) · 3.2 s · loop |
+| [Summon](previews/basalt_hound-summon.gif) · 1.2 s · hold | [Idle](previews/basalt_hound-idle.gif) · 5 s · loop |
 |:---:|:---:|
 | ![basalt_hound summon](previews/basalt_hound-summon.gif) | ![basalt_hound idle](previews/basalt_hound-idle.gif) |
 
-| [Walk](previews/basalt_hound-walk.gif) · 0.8 s · loop | [Run](previews/basalt_hound-run.gif) · 0.5 s · loop |
+| [Walk](previews/basalt_hound-walk.gif) · 0.7 s · loop | [Run](previews/basalt_hound-run.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![basalt_hound walk](previews/basalt_hound-walk.gif) | ![basalt_hound run](previews/basalt_hound-run.gif) |
 
@@ -58,7 +58,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Combat and summoning
 
-The hound drops its chest, flattens its ears and lunges with a snap of the muzzle.
+The hound bows with its chest low and its rump high, trembles, then leaps forward and snaps its long jaws shut.
 
 The physical attack holds its wind-up for 1.3 seconds before the strike. The separate ranged cast charges for 1.4 seconds.
 
@@ -68,7 +68,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 ## Movement
 
-A loose trot turns into a stretched gallop. The long ears swing a beat behind the head.
+A loose trot turns into a stretched gallop. The spine folds and opens while the long ears stream a beat behind the head.
 
 Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 

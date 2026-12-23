@@ -1,6 +1,6 @@
 # Penny Squid
 
-The smallest courier wears a patinated thimble for a helmet. Its striped arms fan out and tuck under the visor for a jet hop.
+The smallest courier wears a patinated thimble for a helmet and delivers one penny at a time. Its striped arms fan out and tuck under the visor for a jet hop.
 
 ![Penny Squid 3d](previews/penny_squid-3d.png)
 
@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:penny_squid,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.66 blocks across and 1.1 blocks high. The `jet` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives one last jet before the squid rolls onto its side with the arms curled. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 0.66 blocks across and 1.5 blocks high. The `jet` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip sputters through half a jet, tips the squid over and rolls its thimble to a stop with the arms limp and the penny flat on the floor. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.55 s
+### All animations · 12.1 s
 
 ![penny_squid full animation reel](previews/penny_squid-all.gif)
 
-idle → walk ×3 → jet → hit → death
+idle → walk ×2 → jet → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/penny_squid-idle.gif) · 2.6 s · loop | [Walk](previews/penny_squid-walk.gif) · 1 s · loop |
+| [Idle](previews/penny_squid-idle.gif) · 3.6 s · loop | [Walk](previews/penny_squid-walk.gif) · 1.4 s · loop |
 |:---:|:---:|
 | ![penny_squid idle](previews/penny_squid-idle.gif) | ![penny_squid walk](previews/penny_squid-walk.gif) |
 
-| [Jet](previews/penny_squid-jet.gif) · 1.6 s · hold | [Hit](previews/penny_squid-hit.gif) · 0.45 s · hold |
+| [Jet](previews/penny_squid-jet.gif) · 1.8 s · hold | [Hit](previews/penny_squid-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![penny_squid jet](previews/penny_squid-jet.gif) | ![penny_squid hit](previews/penny_squid-hit.gif) |
 
-[Death](previews/penny_squid-death.gif) · 2 s · hold
+[Death](previews/penny_squid-death.gif) · 2.5 s · hold
 
 ![penny_squid death](previews/penny_squid-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 64 | Preview icon · 32 × 32 |
+| Box UV · 128 × 108 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Penny Squid texture](previews/penny_squid-texture.png) | ![Penny Squid icon](previews/penny_squid-icon.png) |
 
-The editable project contains 33 cubes. Inspect the [geometry](RP/models/entity/penny_squid.geo.json), [texture](RP/textures/entity/penny_squid.png), [clips](RP/animations/penny_squid.animation.json), [controller](RP/animation_controllers/penny_squid.json) and [behavior](BP/entities/penny_squid.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 63 cubes. Inspect the [geometry](RP/models/entity/penny_squid.geo.json), [texture](RP/textures/entity/penny_squid.png), [clips](RP/animations/penny_squid.animation.json), [controller](RP/animation_controllers/penny_squid.json) and [behavior](BP/entities/penny_squid.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

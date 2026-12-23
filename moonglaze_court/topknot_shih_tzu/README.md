@@ -6,7 +6,7 @@ A lion dog of the inner court whose coat sweeps the terrace like a robe. A maid 
 
 [Standalone add-on](topknot_shih_tzu.mcaddon) · [Blockbench project](topknot_shih_tzu.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:topknot_shih_tzu ~ ~ ~`. This companion rig has 10 bones and 34 cubes. The entity has 12 health. It plays `shake` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:topknot_shih_tzu ~ ~ ~`. This companion rig has 35 bones and 75 cubes. The entity has 12 health. It plays `shake` every twelve seconds at rest.
 
 <!-- clips:start -->
 

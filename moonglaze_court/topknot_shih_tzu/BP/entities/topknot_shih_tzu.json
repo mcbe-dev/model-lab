@@ -41,7 +41,7 @@
       },
       "minecraft:collision_box": {
         "width": 0.7,
-        "height": 1.1
+        "height": 1.2
       },
       "minecraft:damage_sensor": {
         "triggers": [

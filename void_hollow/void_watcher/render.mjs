@@ -117,7 +117,7 @@ if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
   const at=(key,time)=>lighting('void_watcher',key,time,clips)
   const light=type==='sequence'?(at('hit',t-1.95)||at('hit',t-4.55)||
    (t>=5.6?at('death',t-5.6):t>=4?at('idle',t-4):t>=1.2?at('attack',t-1.2):at('idle',t))):at(type,t)
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?58:52,0,dust,light)
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?58:type==='glide'?56:52,0,dust,light)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
   palette=gifenc.quantize(im.data,240)
   if(type==='sequence')palette=palette.concat(inks)

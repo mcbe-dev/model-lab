@@ -260,7 +260,7 @@ const clips={
  }
 }
 export default {
- id:'hollow_sentinel',center:22,span:54,paints,
+ id:'hollow_sentinel',center:22,span:54,frame:{attack:1.62},paints,
  description:'A towering guardian assembled from the same stone as the Eye Reliquary. Its paired fists float free of the shoulder plates.',
  attack:'Both fists rise above the mask and slam into the floor together.',
  props:{},

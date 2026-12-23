@@ -57,7 +57,7 @@ New and rebuilt creatures live in one file each under `rigs/`. The file lists th
 - Pose the body and name the footfalls. The kit bends each leg on every game tick so a planted foot keeps its mark while the body bobs and tips. Loose parts listed under `follow` trail behind their joint like a weight on a spring. Give each one its own frequency.
 - Write paint rules in box coordinates from [paints.mjs](rigs/paints.mjs) so a stripe continues around the corners. The matte violet ramp `34163f 51265d 794079 824596 a562bb` is the second material beside basalt. It never glows.
 - The exporter lowers the whole body through the floor in death and raises it in summon. Pose only the fold and the landing.
-- Run `node void_hollow/rig-look.mjs <id> [clips]` for stills and frame sheets in `/tmp/look/<id>`. Run `node void_hollow/rig-motion.mjs <id>` to measure parts that cut into each other within a clip or halfway through a blend, open joints, sliding feet, legs that are too short, loop seams and flat faces. List deliberate contacts under `touch`.
+- Run `node void_hollow/rig-look.mjs <id> [clips]` for stills and frame sheets in `/tmp/look/<id>`. Run `node void_hollow/rig-motion.mjs <id>` to measure parts that cut into each other within a clip or halfway through a blend, open joints, sliding feet, legs that are too short, loop seams and flat faces. List deliberate contacts under `touch`. Set `icon:[center,turn,tilt,span]` for the icon view and `frame:{attack:1.6}` when a clip reaches out of its GIF.
 - Build and render only the members you changed with `HOLLOW_RIG=<id>,<id>` in front of the build and render commands.
 
 ## Rotor and effects

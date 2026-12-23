@@ -255,7 +255,7 @@ if(!process.argv.includes('--still')){
      // A part keeps the angle it has reached and only adds the turn of this frame.
      for(const part in phases)phases[part]+=key==='hit'?0:turnAt(p,part,key,t+.05)-turnAt(p,part,key,t)
     }
-    return render({...p,reelPose},384,.45,.32,key,t,'hero',1.4,[0,0,p.span*.10])
+    return render({...p,reelPose},384,.45,.32,key,t,'hero',Math.max(1.4,...Object.values(p.rig?.frame??{})),[0,0,p.span*.10])
    })
   if(reelsOnly)continue
   for(const [action,clip] of Object.entries(p.clips)){
@@ -270,7 +270,8 @@ if(!process.argv.includes('--still')){
     animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,512,.86,.26,action,t,'hero',1.72,[0,0,p.span*.36]))
     continue
    }
-   const extra=action==='idle'?1:action==='hit'?1.09:1.27
+   // A rig file may widen the frame of a clip that reaches far: frame:{attack:1.6}.
+   const extra=p.rig?.frame?.[action]??(action==='idle'?1:action==='hit'?1.09:1.27)
    animateGif(p.out+action,Math.round(clip.animation_length*20),t=>render(p,384,p.yaw,p.pitch,action,t,'hero',extra))
   }
  }

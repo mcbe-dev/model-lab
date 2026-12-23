@@ -6,7 +6,7 @@ A stove that lost its legs and grew one piston. It gets about by hopping and let
 
 [Standalone add-on](piston_hopper.mcaddon) · [Blockbench project](piston_hopper.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:piston_hopper ~ ~ ~`. This creature rig has 5 bones and 22 cubes. The entity has 24 health. It plays `vent` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:piston_hopper ~ ~ ~`. This creature rig has 11 bones and 84 cubes. The entity has 24 health. It plays `vent` every twelve seconds at rest.
 
 <!-- clips:start -->
 

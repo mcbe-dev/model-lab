@@ -6,7 +6,7 @@ A lantern stove hung inside two spinning rings. It drifts above the night shift 
 
 [Standalone add-on](gyro_lantern.mcaddon) · [Blockbench project](gyro_lantern.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:gyro_lantern ~ ~ ~`. This creature rig has 6 bones and 28 cubes. The entity has 18 health. It plays `level` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:gyro_lantern ~ ~ ~`. This creature rig has 7 bones and 49 cubes. The entity has 18 health. It plays `level` every twelve seconds at rest.
 
 <!-- clips:start -->
 

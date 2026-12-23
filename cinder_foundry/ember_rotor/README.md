@@ -6,7 +6,7 @@ A flying stove inspects the chimneys. It hums when a flue is clear and drops spa
 
 [Standalone add-on](ember_rotor.mcaddon) · [Blockbench project](ember_rotor.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:ember_rotor ~ ~ ~`. This creature rig has 7 bones and 28 cubes. The entity has 20 health. It plays `flare` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ember_rotor ~ ~ ~`. This creature rig has 12 bones and 64 cubes. The entity has 20 health. It plays `flare` every twelve seconds at rest.
 
 <!-- clips:start -->
 

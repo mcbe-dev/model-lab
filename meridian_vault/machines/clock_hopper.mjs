@@ -1,6 +1,6 @@
 // A mantel clock that hops on a coil spring and rings two bells with its own hammers.
 import {TAU,clamp,smooth,bounce,shudder,recoil,sides} from '../kit.mjs'
-const {sin,cos,PI,max,min,abs,exp,floor}=Math
+const {sin,cos,atan2,abs,PI,exp,floor}=Math
 const rad=PI/180
 
 // A curve through [time,value] keys that never overshoots a key. With loop it closes on itself.
@@ -18,26 +18,31 @@ function curve(keys,loop=false){
 // An escapement step: a quick jump with a small overshoot, then rest until the next one.
 const tick=v=>{const n=floor(v),f=v-n;return n+(f<.25?1.12*smooth(f/.25):1+.12*(1-smooth((f-.25)/.2)))}
 
-// The coil spans from the foot plate to the cup under the case.
-const PLATE=3.2,CUP=10.7,JOINT=5,coils=[0,1,2,3],share=i=>(i+.5)/coils.length
+// One round wire climbs from the foot plate to the cup under the case, eight straight pieces to a turn. Each bone holds
+// half a turn and tips about its middle, so its ends stay on its neighbours while the spring opens and closes.
+const PLATE=3.3,CUP=10.7,JOINT=5,WIRE=1,RADIUS=4.1,TURNS=3
+const coils=Array.from({length:TURNS*2},(_,i)=>i),share=i=>(i+.5)/coils.length
+const climb=(CUP-PLATE-WIRE)/coils.length,facing=i=>PI*(i+1.125)
 // Place the case over the foot and lay the coils between them, so the spring follows every squash and lean.
 // squash moves the case along the rod, pitch and roll lean it, foot tips the foot, wave runs along the coil.
 function spring(q,{squash=0,pitch=0,roll=0,foot=0,wave=0}){
  q.move('case',0,squash,0)
  q.turn('case',pitch,0,roll)
  q.turn('foot',foot)
- const top=CUP-JOINT,base=PLATE-1.5
+ const top=CUP-WIRE/2-JOINT,base=PLATE+WIRE/2-1.5
  const from=[0,1.5+base*cos(foot*rad),base*sin(foot*rad)]
  const to=[-top*sin(roll*rad),JOINT+squash+top*cos(pitch*rad)*cos(roll*rad),top*sin(pitch*rad)]
- const flat=6*(1-clamp((CUP-PLATE+squash-4.3)/3.2))
  for(const i of coils){
   const f=share(i),w=f+wave*f*(1-f),at=from.map((v,n)=>v+(to[n]-v)*w)
-  q.move('coil'+i,at[0],at[1]-(PLATE+(CUP-PLATE)*f),at[2])
-  q.turn('coil'+i,foot+(pitch-foot)*f,0,roll*f-flat)
+  const steep=(atan2(climb+squash/coils.length*(1+wave*(1-2*f)),2*RADIUS)-atan2(climb,2*RADIUS))/rad
+  q.move('coil'+i,at[0],at[1]-(PLATE+WIRE/2+(CUP-PLATE-WIRE)*f),at[2])
+  q.turn('coil'+i,foot+(pitch-foot)*f+steep*sin(facing(i)),0,roll*f+steep*cos(facing(i)))
  }
 }
 // A bell trembles after each strike and dies down.
 const tremble=(t,size=5)=>t<0?0:size*exp(-t*7)*cos(TAU*5*t)
+
+const LEAN=16,FLARE=20
 
 export default {
  id:'clock_hopper',action:'chime',version:[1,1,0],
@@ -45,25 +50,23 @@ export default {
  view:{span:56,center:21,yaw:.56,pitch:.2},size:{width:.8,height:2},egg:['#98643e','#9effdf'],
  build({j,b}){
   j('foot',0,1.5,0)
-  b('ink',0,.5,0,12,1,12)
-  b('bronze',0,1.7,0,15,2,9)
-  b('bronze',0,2,0,9,2,15)
-  b('ink',0,1.3,0,13,2,13)
-  b('gold',0,2.8,0,9,1,9)
-  for(const s of sides){
-   b('enamel',s*7,2.5,0,3,3,5)
-   b('enamel',0,2.2,s*7,5,3,3)
-  }
+  b('ink',0,.75,0,13,1,13)
+  b('bronze',0,1.75,0,15,2,11)
+  b('bronze',0,1.5,0,11,2,15)
+  b('ink',0,2.8,0,10,1,10)
+  for(const s of sides)for(const r of sides)b('enamel',s*5.8,1.5,r*5.8,4,3,5,0,0,45*s*r)
   b('ink',0,5,0,4,4,4)
-  // The coil narrows toward the case, so its turns still show when they are pressed together.
   for(const i of coils){
-   const y=PLATE+(CUP-PLATE)*share(i)
+   const y=PLATE+WIRE/2+(CUP-PLATE-WIRE)*share(i)
    j('coil'+i,0,y,0)
-   b('gold',0,y,0,10-i,1,10-i,6)
+   for(const n of [-1.5,-.5,.5,1.5]){
+    const a=facing(i)+n*PI/4
+    b('gold',RADIUS*sin(a),y+climb*n/4,RADIUS*cos(a),WIRE,WIRE,4,0,-atan2(climb/4,3.4)/rad,a/rad+90)
+   }
   }
   j('case',0,JOINT,0)
   b('blade',0,7.6,0,2,8,2)
-  b('ink',0,11.7,0,6,2,6)
+  b('ink',0,11.2,0,10,1,10)
   b('bronze',0,12.7,0,17,2,12)
   for(const s of sides)b('gold',s*6.2,14,0,4,1,11)
   b('gold',0,14,4,7,1,3)
@@ -81,7 +84,7 @@ export default {
   for(const s of sides){
    b('gold',0,25+s*6.1,-6,6,2,4)
    b('gold',s*6.1,25,-6,2,6,4)
-   for(const r of sides)b('bronze',s*4.6,25+r*4.6,-5.6,5,3,4,-45*s*r)
+   for(const r of sides)b('gold',s*4.55,25+r*4.55,-5.7,5,3,4,-45*s*r)
    b('ivory',0,25+s*6.1,-7.9,2,1,1)
    b('ivory',s*6.1,25,-7.9,1,2,1)
   }
@@ -102,17 +105,23 @@ export default {
   j('key',0,24,6.5,'case')
   b('bronze',0,24,7,1,1,2)
   for(const s of sides)b('gold',s*1.9,24,8,3,3,1)
+  // Twin alarm bells lean outward on their posts. Eight slanted plates close each one into a round, flared dome.
   for(const s of sides){
-   j('bell'+(s+2),s*5,34.4,0,'case')
-   b('bronze',s*5,34.8,0,2,2,2)
-   b('gold',s*5,35.8,0,6,1,6)
-   b('copper',s*5,37.2,0,5,3,5)
-   b('ivory',s*5,38.8,0,2,1,2)
+   const at=(d,x=0,z=0)=>[s*4.7+x*cos(LEAN*rad)+s*d*sin(LEAN*rad),35+d*cos(LEAN*rad)-s*x*sin(LEAN*rad),z]
+   j('bell'+(s+2),...at(0),'case')
+   b('ink',...at(1.2),2,3,2,-LEAN*s)
+   for(let n=0;n<8;n++){
+    const a=n*PI/4,ring=(d,r)=>at(d,r*sin(a),r*cos(a))
+    b('gold',...ring(1.9,3.1),3,1,1,-LEAN*s,-14,a/rad)
+    b('copper',...ring(3.6,2.3),2,3,1,-LEAN*s,-FLARE,a/rad)
+   }
+   b('gold',...at(5.1),3,1,3,-LEAN*s)
+   b('ivory',...at(6),2,1,2,-LEAN*s)
   }
   for(const s of sides){
    j('hammer'+(s+2),0,34.5,s*1.7,'case')
-   b('ink',0,35.7,s*1.7,1,3,1)
-   b('jade',0,37.9,s*1.7,2,2,2)
+   b('ink',0,36.8,s*1.7,1,4,1)
+   b('jade',0,39.6,s*1.7,2,2,2)
   }
  },
  clips:{
@@ -133,7 +142,9 @@ export default {
    const squash=curve([[.02,-1.9],[.12,-3],[.26,2.6],[.46,-.6],[.7,1.4],[.84,-2.9]],true)(u)
    const lean=curve([[.1,-4],[.28,-11],[.5,-5],[.74,3]],true)(u)
    const air=clamp((u-.26)/.46),h=6.5*4*air*(1-air)
-   q.move('heart',0,h,-14*sin(lean*rad))
+   // The foot stays on its spot while the clock travels on, then swings ahead in the air.
+   const travel=air>0&&air<1?4.2-8.4*smooth(air):8.4*(((u+.28)%1)/.54)-4.2
+   q.move('heart',0,h,travel)
    spring(q,{squash,pitch:lean,foot:curve([[.26,0],[.36,-13],[.56,3],[.7,0]],true)(u),wave:curve([[.12,0],[.24,.22],[.5,-.15],[.76,-.25],[.9,.1]],true)(u)})
    const lag=curve([[.14,-1],[.32,1],[.56,-.4],[.76,-.6],[.88,1]],true)(u)
    q.turn('pendulum',0,0,15*sin(TAU*u))
@@ -154,8 +165,8 @@ export default {
    q.move('heart',0,hop(.145,.29,4.5)+hop(.395,.54,5.5),0)
    spring(q,{squash,roll:2.2*sin(beat)*ring+curve([[0,0],[.29,0],[.34,-3],[.44,0],[.54,0],[.59,3],[.66,0],[1,0]])(u),
     foot:0,wave:.2*sin(TAU*4*u)*(1-smooth(u/.9))})
-   q.turn('hammer3',0,0,a-13*(1+sin(beat))*ring+7*ring)
-   q.turn('hammer1',0,0,b+13*(1-sin(beat))*ring-7*ring)
+   q.turn('hammer3',0,0,a-12*(1+sin(beat))*ring+7*ring)
+   q.turn('hammer1',0,0,b+12*(1-sin(beat))*ring-7*ring)
    q.turn('bell3',0,0,tremble(t-.7,6)+4*ring*cos(beat*2))
    q.turn('bell1',0,0,-tremble(t-1.3,6)-4*ring*cos(beat*2))
    q.turn('minute',0,0,-720*curve([[0,0],[.08,-.015],[.7,.93],[.84,1.012],[.9,1],[1,1]])(u))
@@ -179,7 +190,7 @@ export default {
  },
  death:[2.2,'The hands race and stop as the spring gives way. The clock leans, topples onto its side and lies still with its bells silent.',(p,u)=>{
   const lean=smooth((u-.1)/.2),t=clamp((u-.2)/.38),fall=t**2.4,knock=bounce(u,.655,.075)
-  const roll=5*lean+82.8*fall-5*knock
+  const roll=5*lean+84.1*fall-5*knock
   spring(p,{squash:curve([[0,0],[.1,-2.9],[.17,-1.4],[.24,-2.5],[.58,1.2],[.66,-.6],[.74,0],[1,0]])(u),
    roll:3*shudder(u,.3,6)-6*lean*(1-fall)})
   p.turn('heart',0,0,roll)
@@ -190,7 +201,7 @@ export default {
   p.turn('key',0,0,220*smooth(u/.5))
   p.turn('pendulum',0,0,16*shudder(u,.4,4)-21*fall+9*knock)
   for(const s of sides){
-   p.turn('hammer'+(s+2),0,0,s*10*shudder(u,.4,5)+24*fall-14*knock)
+   p.turn('hammer'+(s+2),0,0,s*10*shudder(u,.4,5)+17*fall-9*knock)
    p.turn('bell'+(s+2),0,0,tremble((u-.58)*2.2,6)*(1-smooth((u-.6)/.2)))
   }
   p.land()

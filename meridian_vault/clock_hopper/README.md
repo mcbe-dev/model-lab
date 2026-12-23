@@ -6,7 +6,7 @@ A mantel clock that hops on one coil spring. It keeps the reading room on time a
 
 [Standalone add-on](clock_hopper.mcaddon) · [Blockbench project](clock_hopper.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:clock_hopper ~ ~ ~`. This rig has 15 bones and 70 cubes.
+Enable both packs and run `/summon modelling:clock_hopper ~ ~ ~`. This rig has 17 bones and 119 cubes.
 
 <!-- clips:start -->
 

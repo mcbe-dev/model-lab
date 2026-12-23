@@ -8,7 +8,7 @@ Each new engine starts as a seed with twelve square teeth. It learns to hold its
 
 [Blockbench project](eclipse_seed.bbmodel) · [Individual add-on](eclipse_seed.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-115 cubes · 58 bones · 896×352 atlas · [32×32 gallery icon](eclipse_seed.png)
+167 cubes · 70 bones · 512×256 atlas · [32×32 gallery icon](eclipse_seed.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -24,7 +24,7 @@ This juvenile retains the original Eclipse Engine geometry and texture. Bedrock 
 
 ## Animation gallery · 7 clips
 
-### All animations · 21.7 s
+### All animations · 22.5 s
 
 ![eclipse_seed full animation reel](previews/eclipse_seed-all.gif)
 
@@ -36,7 +36,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/eclipse_seed-summon.gif) · 2.4 s · hold | [Idle](previews/eclipse_seed-idle.gif) · 3.2 s · loop |
+| [Summon](previews/eclipse_seed-summon.gif) · 2.4 s · hold | [Idle](previews/eclipse_seed-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![eclipse_seed summon](previews/eclipse_seed-summon.gif) | ![eclipse_seed idle](previews/eclipse_seed-idle.gif) |
 

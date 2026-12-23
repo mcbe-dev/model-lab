@@ -18,7 +18,7 @@ The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the char
 
 Offline preview of the [shared emission mask](../GUIDE.md). The resource pack preserves the iris and violet accents in low light. Blockbench uses opaque editor colors.
 
-At rest the adult stands about 7.35 blocks tall. Its 436 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 78 body cubes.
+At rest the adult stands about 7.35 blocks tall. Its 436 body cubes exclude projectiles, portal parts and eye overlays. The [Eclipse Seed](../eclipse_seed/) has 130 body cubes.
 
 <!-- clips:start -->
 

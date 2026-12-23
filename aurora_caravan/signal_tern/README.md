@@ -6,13 +6,13 @@ An arctic tern flies from one end of the world to the other and carries the cara
 
 Download the [standalone add-on](signal_tern.mcaddon), open the [Blockbench project](signal_tern.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:signal_tern ~ ~ ~`. This creature rig has 27 bones and 49 cubes. The entity has 10 health. It plays `dive` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:signal_tern ~ ~ ~`. This creature rig has 27 bones and 53 cubes. The entity has 10 health. It plays `dive` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.5 s
+### All animations · 13.9 s
 
 ![signal_tern full animation reel](previews/signal_tern-all.gif)
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![signal_tern idle](previews/signal_tern-idle.gif) | ![signal_tern fly](previews/signal_tern-fly.gif) |
 
-| [Dive](previews/signal_tern-dive.gif) · 3.6 s · hold | [Hit](previews/signal_tern-hit.gif) · 0.4 s · hold |
+| [Dive](previews/signal_tern-dive.gif) · 4 s · hold | [Hit](previews/signal_tern-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![signal_tern dive](previews/signal_tern-dive.gif) | ![signal_tern hit](previews/signal_tern-hit.gif) |
 

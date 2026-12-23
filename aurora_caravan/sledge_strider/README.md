@@ -6,13 +6,13 @@ A brass walker on four snowshoes hauls the heavy crates across the crevasse fiel
 
 Download the [standalone add-on](sledge_strider.mcaddon), open the [Blockbench project](sledge_strider.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:sledge_strider ~ ~ ~`. This creature rig has 35 bones and 74 cubes. The entity has 30 health. It plays `scan` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:sledge_strider ~ ~ ~`. This creature rig has 35 bones and 79 cubes. The entity has 30 health. It plays `scan` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 17.1 s
+### All animations · 16.9 s
 
 ![sledge_strider full animation reel](previews/sledge_strider-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sledge_strider-idle.gif) · 4.8 s · loop | [Walk](previews/sledge_strider-walk.gif) · 1.5 s · loop |
+| [Idle](previews/sledge_strider-idle.gif) · 4.8 s · loop | [Walk](previews/sledge_strider-walk.gif) · 1.4 s · loop |
 |:---:|:---:|
 | ![sledge_strider idle](previews/sledge_strider-idle.gif) | ![sledge_strider walk](previews/sledge_strider-walk.gif) |
 

@@ -4,31 +4,33 @@ import {coat, plumage, ramp, shade} from '../coat.mjs'
 import {wave, ramp as ease, hold, bump, hit, death, blink, look, settle} from '../moves.mjs'
 
 const {sin, cos, PI, max} = Math
-const pearl = ramp('566078 727e93 8f9aac aab4c2 c3cbd5 d9dfe5 ecf0f2')
+const pearl = ramp('4a556d 63708a 7f8ca4 9ba8bc b5c0cf ced7e0 e8edf1')
 const white = ramp('8a94a6 a9b2be c8ced4 e0e2e2 f0efea faf8f2 fffefa')
 const ink = ramp('0e1118 171b25 222834 2f3746 414b5d')
-const coral = ramp('7d1f22 a62f2c cc4735 ea6547 fb8a68 ffb594')
+const coral = ramp('6b1524 94212b bf2f30 e04a3a f46c50 ffa384')
 
 // Pearl grey over the back, white from the flanks down.
 const body = coat((x, y, z) => y > 12.3 ? [pearl, 4] : [white, y > 9.4 ? 4.8 : 3.8, .8], {length: 4, jag: 1.4, share: .5})
 const mantle = plumage(() => [pearl, 3.6], {width: 3, height: 3})
 // The cap ends in one clean line from the bill through the eye to the nape.
 const hood = coat((x, y, z) => y > 14.3 - max(0, z + 6.4) * .7 ? [ink, y > 16.6 ? 2.6 : 1.6, .9] : [white, y > 13.2 ? 5.4 : 4.4, .8], {length: 4, jag: 0, share: .7, edge: false})
+const cheek = coat((x, y) => [white, y > 13 ? 5.6 : 4.4, .6], {length: 4, jag: 0, share: .5, edge: false})
 const lore = coat((x, y) => y > 14.3 ? [ink, 1.6] : [white, 5], {jag: 0, edge: false, share: 0})
+// The eye sits between the brow and the cheek and looks forward past the bill.
 const eye = f => {
- const glow = {0: ['kwg', 'kgg'], 1: ['g', 'g'], 2: ['gwk', 'ggk']}[f.side]?.[f.y][f.x]
+ const glow = {0: ['gwk', 'ggg'], 1: ['k', 'g'], 2: ['kwg', 'ggg']}[f.side]?.[f.y][f.x]
  return glow === 'g' ? shade('glow', f.y ? 1 : 2) : glow === 'w' ? shade('glow', 4) : shade(ink, 1 + (f.x + f.y) % 2)
 }
-const bill = f => shade(coral, f.side === 4 ? 4 : f.side === 5 ? 1 : f.y ? 2 : f.side === 1 ? 4 : 3 + (f.x % 3 === 1 ? 1 : 0))
+const bill = f => shade(coral, f.side === 4 ? f.y % 3 === 1 ? 5 : 4 : f.side === 5 ? 1 : f.side === 1 ? 3 : 3 - (f.x % 3 === 1 ? 1 : 0))
 const mouth = f => shade(coral, f.side === 5 ? 1 : 2 - (f.x % 2))
-const foot = f => shade(coral, f.side === 4 ? 3 + f.x % 2 : f.side === 5 ? 1 + f.x % 2 : 2 + (f.y ? 0 : 1))
+const foot = f => shade(coral, f.side === 4 ? 3 + f.y % 2 : f.side === 5 ? 1 + f.y % 2 : 2 + (f.y ? 0 : 1))
 
 // Wing plates are painted along the wing: `out` counts from the shoulder and
 // `lead` from the leading edge.
 const vane = art => (f, s) => {
  const {side: at, x, y, W, H} = f, left = Number(s) > 0
  const out = at === 3 ? left ? W - 1 - x : x : left ? x : W - 1 - x
- if (at === 0 || at === 2) return art({at, out: W, lead: at ? x : W - 1 - x, W, D: W, edge: true})
+ if (at === 0 || at === 2) return at === (left ? 0 : 2) ? shade(pearl, 3) : art({at, out: W, lead: at ? x : W - 1 - x, W, D: W, edge: true})
  return art({at, out, lead: at === 4 ? H - 1 - y : at === 5 ? y : at === 1 ? 0 : H, W, D: at > 3 ? H : 0, edge: at < 4})
 }
 const covert = vane(({at, out, lead, D, edge}) => {
@@ -84,40 +86,45 @@ export function model(creature) {
  const {bone, box} = creature('signal_tern', {
   story: 'An arctic tern flies from one end of the world to the other and carries the caravan’s messages on the way. It never stops to ask for directions.',
   role: 'Creature', health: 10, collision: {width: .7, height: 1}, yaw: .5, pitch: .16, floats: true,
-  paints: {body, mantle, hood, lore, iris: eye, coral: bill, mouth, foot, covert, arm, hand, quill, plume, streamer, band, tube}
+  paints: {body, mantle, hood, lore, iris: eye, cheek, coral: bill, mouth, foot, covert, arm, hand, quill, plume, streamer, band, tube}
  })
  bone('heart', 0, 11, 0, 'root')
  box('body', 0, 11, -1.6, 5, 5, 7)
- box('body', 0, 10.7, -5, 4, 4, 3, {pitch: 14})
+ box('body', 0, 10.5, -5.2, 3, 3, 3, {pitch: 30})
  box('body', 0, 11.15, 3, 4, 4, 5)
  box('body', 0, 11.3, 6.8, 3, 3, 5)
  box('body', 0, 10, 5.4, 2, 2, 5, {pitch: 12})
  box('mantle', 0, 13.35, -1.5, 3, 1, 8)
- box('band', 0, 11.2, -3.2, 6, 6, 2)
- box('brass', 0, 7.9, -3.2, 3, 1, 3)
+ // The belt runs under the wings and up over the tube.
+ box('band', 0, 11.2, -1.4, 6, 6, 2)
+ box('brass', 0, 7.9, -1.4, 3, 1, 3)
 
- bone('tube', 0, 13.8, 1)
- box('strap', 0, 14.1, 1, 4, 1, 4)
- box('tube', 0, 15.6, 1, 3, 3, 7)
- box('brass', 0, 15.6, -2.8, 4, 4, 1)
- box('brass', 0, 15.6, 4.8, 4, 4, 1)
- box('brass', 0, 15.6, 5.6, 2, 2, 1)
- box('iron', 0, 18.2, 4.8, 1, 3, 1)
- bone('pennant', 0, 18.6, 5.2, 'tube')
- box('tag', 0, 18.6, 8.7, 0, 3, 7)
+ bone('tube', 0, 13.8, 1.5)
+ box('strap', 0, 14.1, 1.6, 5, 1, 4)
+ box('tube', 0, 15.6, 1.5, 3, 3, 7)
+ box('strap', 0, 15.6, -.9, 4, 4, 1)
+ box('strap', 0, 15.6, 3.9, 4, 4, 1)
+ box('brass', 0, 15.6, -2.3, 4, 4, 1)
+ box('brass', 0, 15.6, 5.3, 4, 4, 1)
+ box('brass', 0, 15.6, 6.1, 2, 2, 1)
+ box('brass', 0, 18.2, 5.6, 1, 3, 1)
+ bone('pennant', 0, 18.6, 5.7, 'tube')
+ box('tag', 0, 18.6, 9.2, 0, 3, 7)
 
  bone('neck', 0, 12, -4.6)
- box('hood', 0, 12.9, -5.9, 4, 4, 4, {pitch: 34})
+ box('hood', 0, 12.7, -6.2, 4, 4, 5, {pitch: 45})
  bone('head', 0, 13.8, -6.8, 'neck')
  box('hood', 0, 14.8, -8.6, 5, 5, 5)
- box('hood', 0, 17.2, -8.4, 4, 1, 4)
+ box('hood', 0, 16.45, -9.7, 6, 1, 4)
+ box('hood', 0, 17.3, -8.6, 4, 1, 4)
+ box('cheek', 0, 12.75, -8.6, 6, 2, 4)
  box('lore', 0, 14.5, -11.6, 3, 3, 2)
- box('coral', 0, 14.4, -13.8, 2, 2, 3)
- box('coral', 0, 14.3, -16.8, 1, 1, 4, {pitch: -4})
+ box('coral', 0, 14.6, -13.7, 2, 1, 4)
+ box('coral', 0, 14.4, -17.4, 1, 1, 4, {pitch: -4})
  bone('eyes', 0, 15, -9.8, 'head')
- for (const s of sides) box('iris', s * 2.3, 15, -9.8, 1, 2, 3)
- bone('jaw', 0, 13.4, -12, 'head')
- box('mouth', 0, 13.2, -13.9, 1, 1, 4)
+ for (const s of sides) box('iris', s * 2.25, 15, -9.9, 1, 2, 3)
+ bone('jaw', 0, 13.8, -12, 'head')
+ box('mouth', 0, 13.8, -13.3, 1, 1, 4)
 
  for (const s of sides) {
   const inner = plan(2, -2.2, 13), [wx, wz] = inner(7.4, -.8)
@@ -151,18 +158,19 @@ export function model(creature) {
 
   bone('leg_' + side(s), s * 1.5, 10, 6)
   box('foot', s * 1.5, 8.8, 6, 1, 2, 1)
-  box('foot', s * 1.5, 7.4, 5.6, 2, 1, 2)
+  box('foot', s * 1.6, 7.5, 5.3, 1, 1, 3, {yaw: s * -14})
  }
 }
 
 const each = (p, part, pitch, yaw = 0, roll = 0) => { for (const s of sides) p.turn(part + '_' + side(s), pitch, s * yaw, s * roll) }
 // Wingbeats by a running phase in whole beats: down for the longer half, up in a
-// flick. The wrist follows late and folds while the wing rises.
+// flick. The wrist follows late and folds while the wing rises, and the hand
+// feathers close over each other and fan out again on the way down.
 function beat(p, phase, {raise = 8, swing = 26, flex = 16, share = 1} = {}) {
  const at = phase + .18 + .05 * sin(2 * PI * (phase + .18)), up = max(0, cos(2 * PI * (at - .06))) ** 1.4
  each(p, 'arm', -7 * cos(2 * PI * at) * share, (3 + 5 * up) * share, (raise + swing * sin(2 * PI * at)) * share)
  each(p, 'hand', 0, -flex * up * share, (2 + swing * .75 * sin(2 * PI * (at - .13)) - flex * .8 * up) * share)
- for (const i of [0, 1, 2]) each(p, 'quill_' + i, 0, -flex * (.3 + .12 * i) * up * share)
+ for (const i of [0, 1, 2]) each(p, 'quill_' + i, 0, -flex * (.54 - .12 * i) * up * share)
 }
 // Body tilt and lift with the head held still in the air over them.
 const swivel = ([y, z], pitch) => {
@@ -188,7 +196,7 @@ const pair = (name, spring) => Object.fromEntries(sides.map(s => [name + '_' + s
 export const motion = {
  clips: [
   {key: 'idle', length: 4, loop: true}, {key: 'fly', length: 1.2, loop: true, travel: true},
-  {key: 'dive', length: 3.6, gesture: true}, hit(), death(2.2)
+  {key: 'dive', length: 4, gesture: true}, hit(), death(2.2)
  ],
  soft: {
   ...pair('quill_0', {freq: 7, damp: .5, limit: 20, thick: .6}), ...pair('quill_1', {freq: 6.4, damp: .5, limit: 22, thick: .6}),
@@ -219,24 +227,28 @@ export const motion = {
   each(p, 'leg', -68)
  },
  dive(p, u, t) {
-  const spot = hold(u, .02, .09, .3, .38), gather = hold(u, .13, .24, .27, .34), fold = hold(u, .2, .29, .4, .46)
-  const drop = ease(u, .27, .43) ** 1.6, climb = ease(u, .56, .8), brake = hold(u, .39, .46, .55, .64), snatch = bump(u, .52, .06)
-  const shake = settle(u, .82, {swings: 13, fade: .05})
-  const beats = 2 * t + .8 * ease(u, .5, .82), work = 1 - fold - .85 * brake
-  const tilt = 17 + 8 * gather - 82 * fold * ease(u, .25, .31) + 14 * brake - 16 * snatch
-  hover(p, {tilt, bend: -4 - 10 * snatch, lift: -.7 * wave(beats, .12) * max(0, work), still: 1 - ease(u, .1, .2) + ease(u, .8, .95), gaze: -8 - 34 * spot - 24 * fold - 30 * snatch, height: 12 + 4 * gather - 10 * drop * (1 - climb)})
-  p.move('root', 0, 0, -5 * drop * (1 - climb))
-  beat(p, beats, {swing: 25 + 12 * hold(u, .56, .62, .74, .84), flex: 16 + 14 * hold(u, .56, .62, .74, .84), share: max(0, work)})
-  each(p, 'arm', 14 * brake, 26 * fold + 8 * brake, 20 * fold + 40 * brake)
-  each(p, 'hand', 0, -78 * fold, -16 * fold + 6 * brake)
-  for (const i of [0, 1, 2]) each(p, 'quill_' + i, 0, (12 - 10 * i) * fold + (4 - 4 * i) * brake)
-  p.turn('heart', 0, 0, 9 * shake)
-  p.turn('head', 0, 14 * shake, -12 * shake)
-  p.turn('tail', 6 - 6 * fold + 26 * brake)
-  each(p, 'fork', 0, 5 - 14 * fold + 16 * brake)
-  each(p, 'leg', 6 - 60 * fold + 34 * brake)
-  p.turn('jaw', -22 * hold(u, .46, .5, .52, .54))
-  blink(p, t, [.4, 3.1], .5 * bump(u, .84, .06))
+  // It spots something, gathers height, folds up and drops, brakes over the
+  // floor, jabs at the catch, climbs away, gulps it down and shakes off the wet.
+  const spot = hold(t, .08, .35, 1.05, 1.3), gather = hold(t, .45, .9, 1, 1.25), fold = hold(t, .85, 1.15, 1.5, 1.75)
+  const low = ease(t, .98, 1.68) ** 1.4 * (1 - ease(t, 2.5, 3.35)), brake = hold(t, 1.48, 1.78, 2.42, 2.8), jab = hold(t, 1.98, 2.16, 2.36, 2.7)
+  const surge = hold(t, 2.5, 2.7, 3, 3.4), gulp = hold(t, 2.95, 3.12, 3.24, 3.42), shake = settle(t, 3.4, {swings: 3.6, fade: .15}) * (1 - ease(t, 3.75, 4))
+  const beats = 2 * t + ease(t, 2.4, 3.5), work = max(0, 1 - fold - .92 * brake)
+  hover(p, {
+   tilt: 17 + 8 * gather - 84 * fold + 12 * brake - 52 * jab + 10 * surge, bend: -4 - 12 * jab + 8 * gulp, lift: -.7 * wave(beats, .12) * work,
+   still: 1 - ease(t, .4, .75) + ease(t, 3.4, 3.8), gaze: -8 - 32 * spot - 34 * fold - 46 * jab + 40 * gulp, height: 12 + 4 * gather - 8.5 * low - 4.5 * jab
+  })
+  p.move('root', 0, 0, -5 * low)
+  beat(p, beats, {swing: 25 + 14 * surge, flex: 16 + 16 * surge, share: work})
+  each(p, 'arm', 12 * brake - 10 * jab, 26 * fold + 8 * brake, 20 * fold + 38 * brake + 12 * jab)
+  each(p, 'hand', 0, -78 * fold, -16 * fold + 6 * brake + 8 * jab)
+  for (const i of [0, 1, 2]) each(p, 'quill_' + i, 0, (6 * i - 6) * fold + (5 - 5 * i) * brake)
+  p.turn('heart', 0, 0, 10 * shake)
+  p.turn('head', 0, 16 * shake, -13 * shake)
+  p.turn('tail', 6 - 6 * fold + 14 * brake)
+  each(p, 'fork', 0, 5 - 14 * fold + 17 * brake)
+  each(p, 'leg', -14 - 50 * fold + 40 * brake)
+  p.turn('jaw', -24 * hold(t, 1.95, 2.1, 2.18, 2.24) - 20 * bump(t, 3.16, .12))
+  blink(p, t, [.4, 3.16], .6 * bump(t, 3.5, .2))
  },
  hit(p, u) {
   const k = hold(u, 0, .22, .3, 1)

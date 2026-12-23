@@ -11,6 +11,7 @@ const umber = ramp('1f1512 32211a 483024 604131 7b5740')
 const pink = ramp('9a4a54 c26a74 e08e98 f3b4b6 fcd6d2')
 const parchment = ramp('86643e ac8857 ccab79 e4ca9a f3e2bd fdf5df')
 const ink = ramp('4a3026 6e4a36 947052')
+const red = ramp('a8321c d23a22')
 // Height and depth of the roll on the back.
 const axis = [9.6, 2]
 
@@ -74,19 +75,19 @@ const lip = drawn(paper, {0: `
  lll`, 2: `
  lll`}, {l: [parchment, 4.6]})
 const thin = f => shade(parchment, (f.x === 0 || f.x === f.W - 1 ? 2.4 : 3.6) + (f.side < 4 ? (f.y ? -.8 : .8) : 0))
-// Mountains, a lake, a dotted route and a red cross. The ink shows through on the back.
+// A mountain, a lake, a dotted route and a red cross. The ink shows through on the back.
 const chart = `
  bppppppb
- bpppxpxb
- bpmppxpb
- bmMmxpxb
- bMpMoppb
- bpopppwb
- bopppwWb
- bppppwwb`
+ bpmpxpxb
+ bmMmpxpb
+ bMMMxpxb
+ bppppopb
+ bppopwwb
+ bopppWWb
+ bppppppb`
 const flipped = chart.split('\n').map(row => [...row.trim()].reverse().join('')).join('\n')
 const sheet = drawn(f => shade(parchment, f.side > 3 ? 2 : 3), {1: chart, 3: flipped}, {
- p: [parchment, 4.4], b: [parchment, 2.6], m: [ink, 2], M: [ink, 0], x: ['cloth', 0], o: ['cloth', 2], w: ['glacier', 3], W: ['glacier', 1]
+ p: [parchment, 4.4], b: [parchment, 2.6], m: [ink, 2], M: [ink, 0], x: [red, 1], o: [red, 0], w: ['glacier', 3], W: ['glacier', 1]
 })
 const pad = f => {
  const {side, x, y, W, H} = f, rim = side > 3 ? min(x, y, W - 1 - x, H - 1 - y) === 0 : true
@@ -135,7 +136,7 @@ export function model(creature) {
  box('belt', 0, cy + 2.4, cz + .6, 2, 1, 4)
  bone('strap_end', 0, cy + 2.4, cz - 1.1, 'strap')
  beam('belt', [0, cy + 2.3, cz - 1.1], [0, cy + .2, cz - 2.5], 2, 1)
- box('brass', 0, cy, cz - 2.8, 3, 2, 1)
+ box('brass', 0, cy, cz - 3, 3, 2, 1)
 
  bone('map', 0, cy, cz, 'heart')
  bone('roll', 0, cy, cz, 'map')
@@ -159,8 +160,8 @@ export function model(creature) {
  box('crown', 0, 8.9, -5.4, 5, 1, 4)
  box('muzzle', 0, 4.7, -8.5, 4, 3, 2)
  box('teeth', 0, 2.8, -8.7, 2, 1, 1)
+ for (const s of sides) box('cheek', s * 3.4, 4.7, -5.6, 2, 4, 4, {roll: s * 12})
  for (const s of sides) {
-  box('cheek', s * 3.4, 4.7, -5.6, 2, 4, 4, {roll: s * 12})
   bone('ear_' + side(s), s * 2.8, 8.4, -4.2, 'head')
   box('ear', s * 3, 9.3, -4.2, 2, 2, 1, {roll: -s * 18, yaw: -s * 16})
  }
@@ -303,7 +304,7 @@ export const motion = {
   p.turn('head', -44 * rear + 6 * crouch + track - 9 * line - 11 * again + 8 * puzzled - 6 * nod, scan * line - 14 * puzzled, 16 * puzzled)
   const reach = h(.66, .94, 4.54, 4.74), open = h(.62, .8, .94, 1.06) + h(4.5, 4.57, 4.64, 4.84), grip = 2 - .8 * min(1, length / 5)
   for (const s of sides) {
-   p.step('front_' + side(s), s * (reach + 2 * open), rear * 4.5 * (1 - reach) + (hands[0] + grip - .3) * reach, -1.5 * rear * (1 - reach) + (hands[1] + 3.7) * reach, 20 * rear * (1 - reach) - 20 * reach)
+   p.step('front_' + side(s), s * (reach + 2 * open), rear * 4.5 * (1 - reach) + (hands[0] + grip - .3) * reach, -1.5 * rear * (1 - reach) + (hands[1] + 3.7 + 1.2 * open) * reach, 20 * rear * (1 - reach) - 20 * reach)
    p.step('rear_' + side(s), s * .8 * rear, 0, -2.4 * rear, 0, -s * 12 * rear)
    p.turn('ear_' + side(s), 14 * crouch - 12 * puzzled, 0, 0)
   }

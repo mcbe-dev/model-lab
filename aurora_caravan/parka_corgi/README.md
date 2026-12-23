@@ -6,13 +6,13 @@ A corgi in a tiny orange parka herds the caravan from behind. Nobody asked it to
 
 Download the [standalone add-on](parka_corgi.mcaddon), open the [Blockbench project](parka_corgi.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:parka_corgi ~ ~ ~`. This creature rig has 10 bones and 26 cubes. The entity has 18 health. It plays `wiggle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:parka_corgi ~ ~ ~`. This creature rig has 27 bones and 60 cubes. The entity has 18 health. It plays `wiggle` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.3 s
+### All animations · 15.2 s
 
 ![parka_corgi full animation reel](previews/parka_corgi-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/parka_corgi-idle.gif) · 2.4 s · loop | [Walk](previews/parka_corgi-walk.gif) · 0.6 s · loop |
+| [Idle](previews/parka_corgi-idle.gif) · 4 s · loop | [Walk](previews/parka_corgi-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![parka_corgi idle](previews/parka_corgi-idle.gif) | ![parka_corgi walk](previews/parka_corgi-walk.gif) |
 
-| [Wiggle](previews/parka_corgi-wiggle.gif) · 2.4 s · hold | [Hit](previews/parka_corgi-hit.gif) · 0.4 s · hold |
+| [Wiggle](previews/parka_corgi-wiggle.gif) · 5.4 s · hold | [Hit](previews/parka_corgi-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![parka_corgi wiggle](previews/parka_corgi-wiggle.gif) | ![parka_corgi hit](previews/parka_corgi-hit.gif) |
 
-[Death](previews/parka_corgi-death.gif) · 1.8 s · hold
+[Death](previews/parka_corgi-death.gif) · 2.1 s · hold
 
 ![parka_corgi death](previews/parka_corgi-death.gif)
 

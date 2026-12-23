@@ -148,7 +148,7 @@ const clips={
   fist(q,-1,[.4*wave(u,.4,2),.8*wave(u,.3)+.45*wave(u,.05,2)+.8*grasp,-.7*wave(u,.55)-1.2*grasp],[-3*wave(u,.4)-9*grasp,4*wave(u,.3),-3*wave(u,.15,2)],grasp)
  },
  walk(q,t,u){
-  for(const s of sides)q.foot(side(s),stomp(u+(s>0?0:.5),{}))
+  for(const s of sides)q.foot(side(s),stomp(u+(s>0?0:.5),{stride:8}))
   const sink=(w)=>flow(w,[[0,-1.1],[.15,-2],[.34,-1.35],[.66,-.5],[.86,-.55]],1)
   const w=2*u
   q.move('body',1.4*crest(u,.3),sink(w),0)
@@ -164,7 +164,7 @@ const clips={
   }
  },
  run(q,t,u){
-  for(const s of sides)q.foot(side(s),stomp(u+(s>0?0:.5),{duty:.54,stride:11,lift:3,toe:9}))
+  for(const s of sides)q.foot(side(s),stomp(u+(s>0?0:.5),{duty:.54,stride:9.6,lift:3,toe:8}))
   const w=2*u,sink=w=>flow(w,[[0,-1.3],[.16,-2.3],[.36,-1.7],[.68,-.4],[.86,-.5]],1)
   q.move('body',1.3*crest(u,.27),sink(w),-1)
   q.turn('body',8,5*crest(u,0),4.4*crest(u,.27))
@@ -221,8 +221,9 @@ const clips={
   const drop=flow(t,[[.3,0,'stop'],[.55,.35],[.86,1,'hit'],[.94,.95],[1.04,1,'stop']])
   q.move('body',0,-7.4*drop,2.5*drop)
   q.turn('body',flow(t,[[.3,0],[.86,-9],[1.1,-6,'stop']]),0,0)
-  q.move('ring_0',0,-.2*drop,0)
-  q.move('ring_1',0,-.2*drop,0)
+  // The lowest ring rests on the folded knees.
+  q.move('ring_0',0,drop,0)
+  q.move('ring_1',0,-.9*drop,0)
   q.move('chest',0,-.2*drop,0)
   bend(q,flow(t,[[.1,0],[.3,-4],[.86,11],[1.1,18,'stop']]),0,flow(t,[[.5,0],[1.1,5,'stop']]))
   q.move('head',0,1.2*drop,-2.5*drop)
@@ -243,7 +244,7 @@ const clips={
   const up=flow(t,[[.3,0],[.85,1.1],[1.05,-1.1],[1.2,0]])
   q.move('body',0,-7.4*k+up,2.5*k)
   q.turn('body',-6*k,0,0)
-  for(const n of ['ring_0','ring_1','chest'])q.move(n,0,-.2*k+.3*up,0)
+  for(const [n,y] of [['ring_0',1],['ring_1',-.9],['chest',-.2]])q.move(n,0,y*k+.3*up,0)
   bend(q,18*k-3*up,0,5*k)
   q.move('head',0,1.2*k,-2.5*k)
   q.turn('head',13*k-4*up,0,0)

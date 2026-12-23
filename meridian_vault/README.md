@@ -154,7 +154,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Metronome Fox](metronome_fox/) | The tail stops in the middle of a beat, the knees give way and the fox rolls onto its flank. The tail falls flat behind it. | 2.4 s |
 | [Lantern Jelly](lantern_jelly/) | The bell shudders and sinks. The tendrils spread across the floor and the lantern settles onto them, leaning to one side. | 2.4 s |
 | [Gnomon Beetle](gnomon_beetle/) | The beetle flips onto its back, kicks twice and curls its legs. | 2 s |
-| [Chart Ferret](chart_ferret/) | The ferret startles, drops onto its side and lets the tail fall. The rolled chart stays strapped to its back. | 2.2 s |
+| [Chart Ferret](chart_ferret/) | The ferret startles under an arched back, its knees give way and it drops onto its side in a long curve. The tail falls last and the rolled chart stays strapped to its back. | 2.3 s |
 | [Brass Ibis](brass_ibis/) | The brass legs fold beneath the ibis. It sits down and lays its neck along the floor. | 2.4 s |
 | [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. | 2 s |
 | [Sextant Corgi](sextant_corgi/) | The corgi yelps, its short legs fold and it rolls onto its side. The sextant arm swings shut. | 2.2 s |

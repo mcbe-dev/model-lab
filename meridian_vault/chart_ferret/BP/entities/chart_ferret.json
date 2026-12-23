@@ -25,7 +25,7 @@
         "height": 1.1
       },
       "minecraft:movement": {
-        "value": 0.17
+        "value": 0.185
       },
       "minecraft:movement.basic": {},
       "minecraft:navigation.walk": {
@@ -82,7 +82,7 @@
       },
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 2.7,
+          "time": 2.8,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",

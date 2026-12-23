@@ -6,13 +6,13 @@ A ferret courier that carries rolled star charts across the stacks. It sits up t
 
 [Standalone add-on](chart_ferret.mcaddon) · [Blockbench project](chart_ferret.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:chart_ferret ~ ~ ~`. This rig has 10 bones and 24 cubes.
+Enable both packs and run `/summon modelling:chart_ferret ~ ~ ~`. This rig has 34 bones and 42 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 14.1 s
 
 ![chart_ferret full animation reel](previews/chart_ferret-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/chart_ferret-idle.gif) · 3.2 s · loop | [Walk](previews/chart_ferret-walk.gif) · 0.6 s · loop |
+| [Idle](previews/chart_ferret-idle.gif) · 4.5 s · loop | [Walk](previews/chart_ferret-walk.gif) · 0.7 s · loop |
 |:---:|:---:|
 | ![chart_ferret idle](previews/chart_ferret-idle.gif) | ![chart_ferret walk](previews/chart_ferret-walk.gif) |
 
-| [Unroll](previews/chart_ferret-unroll.gif) · 2.6 s · hold | [Hit](previews/chart_ferret-hit.gif) · 0.4 s · hold |
+| [Unroll](previews/chart_ferret-unroll.gif) · 3.2 s · hold | [Hit](previews/chart_ferret-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![chart_ferret unroll](previews/chart_ferret-unroll.gif) | ![chart_ferret hit](previews/chart_ferret-hit.gif) |
 
-[Death](previews/chart_ferret-death.gif) · 2.2 s · hold
+[Death](previews/chart_ferret-death.gif) · 2.3 s · hold
 
 ![chart_ferret death](previews/chart_ferret-death.gif)
 

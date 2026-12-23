@@ -32,8 +32,8 @@
         "controller.render.modelling.chart_ferret"
       ],
       "spawn_egg": {
-        "base_color": "#f0d89c",
-        "overlay_color": "#2b243b"
+        "base_color": "#e3c086",
+        "overlay_color": "#50352c"
       }
     }
   }

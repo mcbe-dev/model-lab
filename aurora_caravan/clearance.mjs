@@ -7,17 +7,19 @@ const units = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 function solids(bones, pose) {
  const space = transforms(bones, pose)
  return bones.flatMap(({name, cubes}) => cubes.map(cube => {
-  const local = cubeSpace(cube)
+  const local = cubeSpace(cube), center = space[name](local([0, 0, 0]))
+  // A shrunk part counts at the size it is drawn.
+  const drawn = units.map(axis => Math.hypot(...space[name](local(axis)).map((v, i) => v - center[i])))
   return {
-   bone: name, paint: cube.paint,
-   center: space[name](local([0, 0, 0])),
+   bone: name, paint: cube.paint, center,
    axes: units.map(axis => space[name](local(axis, true), true)),
-   half: cube.size.map(v => v / 2)
+   half: cube.size.map((v, i) => v / 2 * (drawn[i] / (v / 2 + (cube.inflate ?? 0)) || 0))
   }
  }))
 }
 const radius = ({axes, half}, axis) => axes.reduce((sum, a, i) => sum + Math.abs(dot(a, axis)) * half[i], 0)
 function depth(a, b) {
+ if (Math.max(...a.half) < .05 || Math.max(...b.half) < .05) return 0
  const gap = b.center.map((v, i) => v - a.center[i])
  const reach = Math.hypot(...a.half) + Math.hypot(...b.half)
  if (dot(gap, gap) >= reach * reach) return 0

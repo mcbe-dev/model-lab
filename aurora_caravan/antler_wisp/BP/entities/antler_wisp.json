@@ -26,7 +26,7 @@
     "component_groups": {
       "modelling:volley": {
         "minecraft:timer": {
-          "time": 2.2,
+          "time": 2.6,
           "looping": false,
           "time_down_event": {
             "event": "modelling:reset",

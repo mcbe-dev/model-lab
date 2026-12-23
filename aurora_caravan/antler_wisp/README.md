@@ -6,7 +6,7 @@ A spirit in a borrowed hood leads lost sleds home. Four snowballs circle it and 
 
 Download the [standalone add-on](antler_wisp.mcaddon), open the [Blockbench project](antler_wisp.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:antler_wisp ~ ~ ~`. This creature rig has 11 bones and 51 cubes. The entity has 20 health. It plays `kindle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:antler_wisp ~ ~ ~`. This creature rig has 48 bones and 117 cubes. The entity has 20 health. It plays `kindle` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -20,11 +20,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 6 clips
 
-### All animations · 15.65 s
+### All animations · 16.45 s
 
 ![antler_wisp full animation reel](previews/antler_wisp-all.gif)
 
-idle → drift ×2 → kindle → volley → hit → death
+idle → drift → kindle → volley → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -32,11 +32,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/antler_wisp-idle.gif) · 3.2 s · loop | [Drift](previews/antler_wisp-drift.gif) · 1.6 s · loop |
+| [Idle](previews/antler_wisp-idle.gif) · 4 s · loop | [Drift](previews/antler_wisp-drift.gif) · 2 s · loop |
 |:---:|:---:|
 | ![antler_wisp idle](previews/antler_wisp-idle.gif) | ![antler_wisp drift](previews/antler_wisp-drift.gif) |
 
-| [Kindle](previews/antler_wisp-kindle.gif) · 3.2 s · hold | [Volley](previews/antler_wisp-volley.gif) · 2.2 s · hold |
+| [Kindle](previews/antler_wisp-kindle.gif) · 4 s · hold | [Volley](previews/antler_wisp-volley.gif) · 2.6 s · hold |
 |:---:|:---:|
 | ![antler_wisp kindle](previews/antler_wisp-kindle.gif) | ![antler_wisp volley](previews/antler_wisp-volley.gif) |
 

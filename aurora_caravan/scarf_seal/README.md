@@ -6,13 +6,13 @@ A spotted seal guards the breathing hole beside the camp. Someone knitted it a s
 
 Download the [standalone add-on](scarf_seal.mcaddon), open the [Blockbench project](scarf_seal.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:scarf_seal ~ ~ ~`. This creature rig has 8 bones and 34 cubes. The entity has 20 health. It plays `applaud` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:scarf_seal ~ ~ ~`. This creature rig has 23 bones and 51 cubes. The entity has 20 health. It plays `applaud` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 11.7 s
 
 ![scarf_seal full animation reel](previews/scarf_seal-all.gif)
 
@@ -28,7 +28,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![scarf_seal idle](previews/scarf_seal-idle.gif) | ![scarf_seal scoot](previews/scarf_seal-scoot.gif) |
 
-| [Applaud](previews/scarf_seal-applaud.gif) · 2.4 s · hold | [Hit](previews/scarf_seal-hit.gif) · 0.4 s · hold |
+| [Applaud](previews/scarf_seal-applaud.gif) · 2.6 s · hold | [Hit](previews/scarf_seal-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![scarf_seal applaud](previews/scarf_seal-applaud.gif) | ![scarf_seal hit](previews/scarf_seal-hit.gif) |
 

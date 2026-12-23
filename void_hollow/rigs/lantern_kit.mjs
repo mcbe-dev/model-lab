@@ -116,11 +116,11 @@ const clips={
   for(const n in gaits.bound){
    const front=n.endsWith('0'),s=n.startsWith('left')?1:-1
    foot(n,step(u,{at:gaits.bound[n],duty:.32,stride:4.7,lift:3,roll:26}))
-   foot(n,front?{z:-2,x:-s*.4}:{z:2.6,x:s*1.7})
+   foot(n,front?{z:-1.5,x:-s*.4}:{z:2.6,x:s*1.7})
   }
   // The back folds while the hind feet reach under it and stretches as they push off.
   const fold=wave(u,.32)
-  move('body',0,.5*wave(u,-.02,2)+.5*wave(u,.62)+.05,.5*wave(u,.1))
+  move('body',0,.6*wave(u,-.02,2)+.6*wave(u,.62)+0,.5*wave(u,.1))
   turn('body',-6.5*wave(u,.02),0,0)
   turn('hips',-10*fold,0,0)
   turn('neck',4+5*wave(u,.02),0,0)
@@ -227,7 +227,7 @@ const clips={
  }
 }
 export default {
- id:'lantern_kit',center:14.5,span:43,paints,
+ id:'lantern_kit',center:14.5,span:43,icon:[15.6,.42,.2,45],paints,
  description:'An obsidian fox with a blade-like ruff. A violet ember burns at the tip of its brush.',
  attack:'The kit leans back, lashes its brush and pounces with both front paws.',
  props:{friend:true,airborne:false,collision:{width:.82,height:1.26},movement:'Diagonal steps turn into a gallop. The tail swings wide to balance the landing.'},

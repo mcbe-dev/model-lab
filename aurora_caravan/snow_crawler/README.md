@@ -6,17 +6,17 @@ A stove on two caterpillar tracks pushes a plough blade ahead of the caravan. It
 
 Download the [standalone add-on](snow_crawler.mcaddon), open the [Blockbench project](snow_crawler.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:snow_crawler ~ ~ ~`. This creature rig has 15 bones and 37 cubes. The entity has 36 health. It plays `plow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:snow_crawler ~ ~ ~`. This creature rig has 66 bones and 155 cubes. The entity has 36 health. It plays `plow` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 16.8 s
 
 ![snow_crawler full animation reel](previews/snow_crawler-all.gif)
 
-idle → crawl ×2 → plow → hit → death
+idle → crawl → plow → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/snow_crawler-idle.gif) · 2.4 s · loop | [Crawl](previews/snow_crawler-crawl.gif) · 1.2 s · loop |
+| [Idle](previews/snow_crawler-idle.gif) · 3.2 s · loop | [Crawl](previews/snow_crawler-crawl.gif) · 3.2 s · loop |
 |:---:|:---:|
 | ![snow_crawler idle](previews/snow_crawler-idle.gif) | ![snow_crawler crawl](previews/snow_crawler-crawl.gif) |
 
-| [Plow](previews/snow_crawler-plow.gif) · 3.2 s · hold | [Hit](previews/snow_crawler-hit.gif) · 0.4 s · hold |
+| [Plow](previews/snow_crawler-plow.gif) · 5.6 s · hold | [Hit](previews/snow_crawler-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![snow_crawler plow](previews/snow_crawler-plow.gif) | ![snow_crawler hit](previews/snow_crawler-hit.gif) |
 
-[Death](previews/snow_crawler-death.gif) · 2.2 s · hold
+[Death](previews/snow_crawler-death.gif) · 3.4 s · hold
 
 ![snow_crawler death](previews/snow_crawler-death.gif)
 

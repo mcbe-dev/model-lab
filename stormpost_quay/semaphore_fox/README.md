@@ -6,13 +6,13 @@ A fox signals the incoming airships with two flags on its harness. It also signa
 
 [Standalone add-on](semaphore_fox.mcaddon) · [Blockbench project](semaphore_fox.bbmodel) · [Stormpost Quay](../)
 
-Enable both packs and run `/summon modelling:semaphore_fox ~ ~ ~`. This creature rig has 12 bones and 40 cubes. The entity has 16 health. It plays `signal` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:semaphore_fox ~ ~ ~`. This creature rig has 28 bones and 46 cubes. The entity has 16 health. It plays `signal` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 13.1 s
 
 ![semaphore_fox full animation reel](previews/semaphore_fox-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/semaphore_fox-idle.gif) · 2.8 s · loop | [Trot](previews/semaphore_fox-trot.gif) · 0.6 s · loop |
+| [Idle](previews/semaphore_fox-idle.gif) · 4 s · loop | [Trot](previews/semaphore_fox-trot.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![semaphore_fox idle](previews/semaphore_fox-idle.gif) | ![semaphore_fox trot](previews/semaphore_fox-trot.gif) |
 

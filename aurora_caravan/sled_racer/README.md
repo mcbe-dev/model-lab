@@ -6,7 +6,7 @@ The caravan's fastest kart wears a ski tip for a nose and a striped wing on its 
 
 Download the [standalone add-on](sled_racer.mcaddon), open the [Blockbench project](sled_racer.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:sled_racer ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 130 cubes. The kart has 30 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:sled_racer ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 60 bones and 202 cubes. The kart has 30 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 

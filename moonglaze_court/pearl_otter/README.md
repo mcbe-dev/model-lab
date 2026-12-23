@@ -6,7 +6,7 @@ An otter that dives for the pearls the moon left in the pool. It keeps the best 
 
 [Standalone add-on](pearl_otter.mcaddon) · [Blockbench project](pearl_otter.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:pearl_otter ~ ~ ~`. This creature rig has 9 bones and 24 cubes. The entity has 16 health. It plays `juggle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pearl_otter ~ ~ ~`. This creature rig has 26 bones and 43 cubes. The entity has 16 health. It plays `juggle` every twelve seconds at rest.
 
 <!-- clips:start -->
 

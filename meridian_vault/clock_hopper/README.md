@@ -1,18 +1,18 @@
 # Clock Hopper
 
-A longcase clock that hops on one brass piston. It keeps the reading room on time and rings the hour by bouncing on the spot.
+A mantel clock that hops on one coil spring. It keeps the reading room on time and rings the hour on its own two bells.
 
 ![Clock Hopper 3d](previews/clock_hopper-3d.png)
 
 [Standalone add-on](clock_hopper.mcaddon) · [Blockbench project](clock_hopper.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:clock_hopper ~ ~ ~`. This rig has 6 bones and 18 cubes.
+Enable both packs and run `/summon modelling:clock_hopper ~ ~ ~`. This rig has 15 bones and 70 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 13.1 s
 
 ![clock_hopper full animation reel](previews/clock_hopper-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/clock_hopper-idle.gif) · 3 s · loop | [Walk](previews/clock_hopper-walk.gif) · 0.8 s · loop |
+| [Idle](previews/clock_hopper-idle.gif) · 4.8 s · loop | [Walk](previews/clock_hopper-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![clock_hopper idle](previews/clock_hopper-idle.gif) | ![clock_hopper walk](previews/clock_hopper-walk.gif) |
 

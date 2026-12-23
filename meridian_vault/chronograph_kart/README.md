@@ -12,7 +12,7 @@ Parts that turn without end keep one running angle in game: **hour** (0, 90, 180
 
 ## Driving
 
-Ride it like a horse and steer with the movement keys. The seat is the open cockpit behind the steering wheel. Drive, steering, drift and actions are described in the [collection notes](../#driving-the-racers). The **undefined** is the spinning part. It turns slowly at idle and races when the engine revs.
+Ride it like a horse and steer with the movement keys. The seat is the open cockpit behind the steering wheel. Drive, steering, drift and actions are described in the [collection notes](../#driving-the-racers). The **key** is the spinning part. It turns slowly at idle and races when the engine revs.
 
 | Action | Event | Property value |
 | --- | --- | --- |

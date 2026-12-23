@@ -95,7 +95,7 @@ function hang(q,ahead,out=0,lift=0){
 const press=(q,k)=>q.move('crown',0,0,.8*k)
 const sweep=(q,deg)=>q.turn('sweep',0,deg)
 
-const own={
+const moves={
  // The stopwatch hand beats four times per turn.
  idle(q,u){
   sweep(q,360*tick(u,4))
@@ -183,12 +183,6 @@ const own={
  },
  hit(q,u,K){base.hit(q,u,K);const k=sin(PI*u)*(1-u);hang(q,-26*k,-16*k,7*k);press(q,.6*k)}
 }
-// The shared steering column yaws the wheel against its own lean, so the rim wobbles. Mirror that part back.
-const moves=Object.fromEntries(Object.keys(base).map(key=>[key,(q,u,K)=>{
- ;(own[key]??base[key])(q,u,K)
- const turn=q.pose.helm?.rotation
- if(turn)turn[1]=-turn[1]
-}]))
 function trail(q,u,s){
  const a=smooth(u/.12)
  hang(q,0,s*(20*a+3*sin(TAU*3*u-1)*a))
@@ -208,8 +202,6 @@ const death=[length,'The engine coughs twice and the mainspring lets go: the key
   p.turn('bow',-9*smooth((u-.45)/.05)+6*abs(ring(u,.5,.8,1.5)))
   p.turn('chain',12*ring(u,.05,.5,3)+5*abs(ring(u,.5,.84,1.5))+25*smooth((u-.42)/.08),0,4*smooth((u-.47)/.1))
   p.turn('fob',47*smooth((u-.42)/.08)+8*abs(ring(u,.5,.84,1.5)))
-  // The loose wheel straightens while it tips. Yawed, it would come to rest on its edge.
-  p.turn('hub_fl',0,30*smooth((u-.34)/.26)*smooth((u-.4)/.2))
   p.move('hub_fl',0,-.4*smooth((u-.5)/.12),0)
   p.land()
  }]
@@ -228,7 +220,7 @@ export default {
   ...pair('gear_',{idle:0,walk:-180,reverse:90,start:-240,boost:-270,nitro:-280,ramp:-180,slip:-180,spin:-180,launch:-180,item:-180,finish:-180}),
   ...pair('pinion_',{idle:0,walk:360,reverse:-180,start:480,boost:540,nitro:560,ramp:360,slip:360,spin:360,launch:360,item:360,finish:360})
  },
- spec:{out:5,tank:[0,5],splay:22,hatch:-105,orbRise:14,sag:2.4},paints,moves,death,
+ spec:{out:5,tank:[0,5],splay:22,hatch:-105,orbRise:14,spinner:'key',spin:'roll',spinSign:1,sag:2.4},paints,moves,death,
  build({j,b,K}){
   const {y:Y,z:Z}=DIAL
   j('body',0,5,0,'heart')

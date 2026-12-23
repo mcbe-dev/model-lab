@@ -258,7 +258,7 @@ export default {
    flare(q,u,.36,.9)
   },
   // The orb leaves with a flare. The shared clip parks it out ahead on its last frame, so hold the frame before.
-  item(q,u,K,base){base.item(q,min(u,.979),K);flare(q,u,.36)},
+  item(q,u,K,base){base.item(q,u,K);flare(q,u,.36)},
   finish(q,u,K,base){base.finish(q,u,K);flare(q,u,u<.27?.14:u<.41?.28:.42)},
   show_off(q,u,K,base){
    base.show_off(q,u,K)

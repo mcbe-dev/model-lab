@@ -17,18 +17,18 @@ export const shove=(u,at,attack,release)=>u<=at?0:u<at+attack?smooth((u-at)/atta
 // Springs ringing out between a and b.
 export const ring=(u,a,b,cycles)=>u<=a||u>=b?0:sin(TAU*cycles*(u-a)/(b-a))*(1-(u-a)/(b-a))**2
 
-// Turn the wheel about its own leaning column. The hand of the yaw is +1 for a true turn about that axis.
-function column(q,tilt,deg,bone='helm',hand=-1){
+// Turn a steering wheel or a raked fork about its own leaning axis.
+function column(q,tilt,deg,bone='helm'){
  const t=tilt*PI/180,a=deg*PI/180,c=cos(a),s=sin(a),C=cos(t),S=sin(t)
  // Rotation about the axis (0,S,C) split into the X, Y and Z turns a bone applies in that order.
  const m=(i,k)=>[[c,-s*C,s*S],[s*C,C*C*c+S*S,C*S*(1-c)],[-s*S,C*S*(1-c),S*S*c+C*C]][i][k]
  const deg3=v=>v*180/PI
- q.turn(bone,deg3(atan2(m(2,1),m(2,2))),hand*deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
+ q.turn(bone,deg3(atan2(m(2,1),m(2,2))),deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
 }
 // Positive input means rider-left. The front wheel and handlebar share the bike's fork.
 export function steer(q,K,a){
  // A raked fork turns about its own leaning axis.
- if(K.bike){K.rake?column(q,90-K.rake,-.72*a,'fork',1):q.turn('fork',0,-.72*a);return}
+ if(K.bike){K.rake?column(q,90-K.rake,-.72*a,'fork'):q.turn('fork',0,-.72*a);return}
  for(const s of sides)q.turn('hub_f'+side(s),0,-a)
  if(K.tilt===undefined)q.turn('helm',0,0,1.8*a)
  else column(q,K.tilt,1.8*a)
@@ -123,7 +123,7 @@ export const moves={
  slip(q,u,K){
   const decay=1-smooth(u),wave=sin(TAU*2*u)*decay
   q.turn('heart',0,24*wave)
-  steer(q,K,-18*sin(TAU*2*u-.5)*decay)
+  steer(q,K,-18*sin(TAU*2*u-.5*smooth(u/.12))*decay)
   if(K.bike)bank(q,K,10*sin(TAU*2*u-.4)*decay)
   else body(q,K,{roll:-1.1*sin(TAU*2*u-.35)*decay})
  },
@@ -157,13 +157,12 @@ export const moves={
  },
  // The hatch snaps open, an orb rises clear of the bodywork and flies off ahead, then the hatch shuts.
  item(q,u,K){
-  const open=hold(u,0,.11,.62,.8)+.09*hump(u,.09,.2),rise=smooth((u-.12)/.2),fly=smooth((u-.36)/.26),gone=u>.64&&u<.98
+  const open=hold(u,0,.11,.62,.8)+.09*hump(u,.09,.2),rise=smooth((u-.12)/.2),fly=smooth((u-.36)/.26)
+  // A new orb waits in the engine once the thrown one has faded.
+  const k=u>.64?smooth((u-.92)/.06):(1+.7*rise)*(1-fly)
   q.turn('hatch',K.hatch*open)
-  if(!gone){
-   q.move('orb',0,K.orbRise*rise+3*fly,-16*fly)
-   const k=(1+.7*rise)*(1-fly)
-   q.size('orb',k,k,k)
-  }else{const k=u<.92?0:smooth((u-.92)/.06);q.size('orb',k,k,k)}
+  if(u<=.64)q.move('orb',0,K.orbRise*rise+3*fly,-16*fly)
+  q.size('orb',k,k,k)
   const kick=shove(u,.36,.05,.28)
   body(q,K,{pitch:.9*kick,dip:.5*hump(u,.04,.2)+.8*kick})
  },
@@ -236,12 +235,12 @@ export const deaths={
    gates(p,K,.8*max(shove(u,.02,.04,.13),shove(u,.18,.04,.14))+.55*smooth((u-.4)/.14))
    p.move('booster',0,-.2*cough,K.out*.45*cough)
    p.turn('hatch',K.hatch*(.55*smooth((u-.46)/.08)+.12*ring(u,.54,.8,2)))
-   // The loose wheel hops out, tips with its rim up and rattles flat.
+   // The loose wheel hops out, straightens while it tips with its rim up and rattles flat.
    const fly=clamp((u-.34)/.26),flat=smooth((u-.4)/.2),out=r+w/2+1.5
    const tip=90*flat-10*abs(sin(TAU*1.5*clamp((u-.6)/.22)))*(1-clamp((u-.6)/.22))
    const lean=tip*PI/180,low=r*cos(lean)+(w/2+.5)*sin(lean)
    p.move('hub_fl',out*smooth(fly),4*sin(PI*fly)*(fly<1)+low-r,-2*smooth(fly))
-   p.turn('hub_fl',0,-30*smooth(fly),tip)
+   p.turn('hub_fl',0,-30*smooth(fly)*(1-flat),tip)
    // The other three wheels splay under the weight.
    const splay=smooth((u-.38)/.12)
    for(const n of ['hub_fr','wheel_rl','wheel_rr']){const s=n.endsWith('l')?1:-1;p.turn(n,0,0,-s*7*splay)}

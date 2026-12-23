@@ -10,13 +10,13 @@ export const paints = ({drawing, ramps}) => ({
  // The hood: a light brow over each eye and a sheen on the cheek keep the dark head readable.
  magpie_hood: drawing({base: 'covert:cobalt', faces: {
   sides: `
-   uttsed
+   detsed
    ....dc
    ....tc
    ...stc
    bcstcb`,
   front: `
-   ueccet
+   decced
    ......
    ......
    ......
@@ -25,36 +25,58 @@ export const paints = ({drawing, ramps}) => ({
  // One sparkle wraps round the outer corner, so the eye reads from the front and the side alike.
  magpie_eye({x, y, W, side}, hand) {
   const far = side === 1 ? (hand === 'r' ? x : W - 1 - x) : side === 0 ? W - 1 - x : x
-  if (side > 2 || !y) return ramps.maw[y || side > 2 ? 1 : 0]
-  return y === 1 ? far ? ramps.maw[0] : ramps.glow[5] : far === 1 ? ramps.petal[2] : ramps.cobalt[far ? 0 : 3]
+  if (side > 2) return ramps.maw[1]
+  if (y === 1 && !far) return side === 1 ? ramps.glow[5] : ramps.petal[6]
+  return y < 2 ? ramps.maw[y ? 0 : 1] : far === 1 ? ramps.petal[3] : ramps.cobalt[far ? 1 : 4]
  },
  // A dark beak with a light ridge and a gilt tip, from the last shard it opened.
  magpie_beak: ({y, side}) => side === 4 ? ramps.cobalt[5] : side === 5 ? ramps.maw[0] : ramps.maw[y ? 0 : 2],
- // The dark hood runs out over the white breast in three soft points.
- magpie_bib: drawing({base: 'covert:marble', faces: {
-  front: `
-   cddddc
-   bcddcb
-   cbccbc
-   6bccb6
-   76bb67
-   777777`,
-  sides: `
-   dcb
-   cbb
-   cbc
-   6bc
-   66b
-   566`
+ // The dark hood ends in a soft curve on the white breast. The curve runs over three boxes: the
+ // broad breast, the keel in front of it and the lower keel that turns under to the belly.
+ magpie_breast: drawing({base: 'coat:marble:0', faces: {
+  front: 'cddddc\ncddddc\nbcddcb\n66cc66', sides: 'ccb\nccb\nbbc\n766', top: 'cddddc\ncdcddc\ncddddc'
  }}),
- // Folded wing: the white shoulder patch, dark coverts and pale edges on the flight feathers.
+ magpie_keel: drawing({base: 'covert:cobalt', faces: {front: 'deed\ndeed\ncddc', sides: 'dd\ndc\ncb'}}),
+ magpie_apron: drawing({base: 'coat:marble:0', faces: {front: '.bbb.\n.....', sides: 'b6\n76', top: 'ccccc\ncbbbc'}}),
+ // White belly up to the flank; only the edge under the wing is dark.
+ magpie_flank: drawing({base: 'coat:marble:0', faces: {sides: `
+  bbbccc
+  66bbbc
+  7666bb
+  776665`}}),
+ // Pale rump band: two rows of small feathers that close over the dark tail.
+ magpie_rump: drawing({base: 'coat:marble:0', faces: {top: `
+  c66c
+  6776
+  7667
+  c77c`, sides: `
+  c766
+  b656
+  bb5b`, back: `
+  5665
+  4554
+  bccb`}}),
+ // Dark feathers under the tail that thin out into the white belly.
+ magpie_vent: drawing({base: 'coat:marble:0', faces: {back: 'bccb\nbccb\n5bb5', sides: '..bc\n...b\n....'}}),
+ // Folded wing: dark at the bend, pale edges on the flight feathers. The white shoulder patch is
+ // a group of feathers that lie over each other and end in round tips towards the tail.
  magpie_wing: drawing({base: 'quill:cobalt:petal:25', faces: {sides: `
-  bcddddccb
-  c6777cddc
-  c56777edc
-  cb567776d
-  bcb5667ds
-  abbccdsst`}}),
+  dc77776cd
+  dc6777665
+  cc5667776
+  bcb556665
+  bbccb555c
+  abbccdest`}}),
+ magpie_scapular: drawing({base: 'coat:marble:0', faces: {
+  top: `
+   c6
+   67
+   77
+   76
+   dd
+   cd`,
+  sides: 'dd6776', front: 'dc', back: '56'
+ }}),
  // One leg wears a gilt ring: somebody once tried to keep this bird.
  magpie_leg: ({y, side}, ring) => ring && side < 4 && y === 1 ? ramps.gold[side ? 4 : 2] : ramps.cobalt[side === 4 ? 4 : y % 2 ? 1 : 3]
 })
@@ -66,19 +88,25 @@ export function model(creature) {
   story: 'A magpie dipped tail first in cobalt glaze. It collects every shard that falls from the broken columns and chatters at anyone who walks too close to its hoard.',
   role: 'Creature', health: 8, collision: {width: .5, height: .9}, yaw: .62, pitch: .22
  })
- // A plump teardrop: white belly in front, dark back that runs out into the tail.
+ // A plump teardrop, round from the front and from the side: every box is a little narrower or
+ // more tilted than its neighbour. The dark back runs out into the tail over a pale rump.
  bone('heart', 0, 8, 1, null)
- box('covert:cobalt', 0, 9.9, 1.1, 6, 5, 8, {pitch: 18})
- box('covert:marble', 0, 7.8, .2, 5, 5, 7, {pitch: 14})
- box('covert:marble', 0, 6, .4, 4, 2, 5, {pitch: 6})
- box('covert:cobalt', 0, 9.6, 5.6, 5, 4, 4, {pitch: 2})
+ box('covert:cobalt:petal', 0, 11.2, 1.4, 6, 3, 7, {pitch: 20})
+ box('magpie_flank', 0, 8.7, .3, 5, 4, 6, {pitch: 16})
+ box('coat:marble:0', 0, 6.5, .6, 4, 2, 5, {pitch: 8})
+ box('coat:marble:0', 0, 5.6, .8, 3, 1, 4, {pitch: 2})
+ box('magpie_vent', 0, 7.7, 4, 4, 3, 4, {pitch: -20})
+ box('magpie_rump', 0, 10.2, 5, 4, 3, 4, {pitch: 6})
  bone('breast', 0, 9.5, -2)
- box('magpie_bib', 0, 9.3, -3.2, 6, 6, 3, {pitch: 16})
+ box('magpie_breast', 0, 10, -2.6, 6, 4, 3, {pitch: 8})
+ box('magpie_keel', 0, 10.4, -4.1, 4, 3, 2, {pitch: 12})
+ box('magpie_apron', 0, 8.5, -3.75, 5, 2, 2, {pitch: -12})
+ box('coat:marble:0', 0, 7.15, -2.45, 4, 2, 3, {pitch: -32})
 
  bone('head', 0, 12.4, -3)
  box('covert:cobalt', 0, 12.6, -2.5, 5, 3, 4, {pitch: 20})
  box('magpie_hood', 0, 15.1, -4.3, 6, 5, 6)
- box('covert:cobalt', 0, 17.7, -3.7, 4, 1, 4, {pitch: 6})
+ box('covert:cobalt', 0, 17.5, -3.9, 4, 1, 5, {pitch: 5})
  box('covert:cobalt', 0, 14.8, -1, 4, 4, 2, {pitch: 14})
  box('magpie_beak', 0, 14.9, -8.3, 2, 2, 3, {pitch: -4})
  box('brass', 0, 14.7, -10.2, 1, 1, 2, {pitch: -14})
@@ -95,7 +123,9 @@ export function model(creature) {
  // Folded wings hang from the shoulder, with the long flight feathers crossing over the rump.
  for (const s of sides) {
   bone('wing_' + side(s), s * 3.3, 12.4, -1.6)
-  box('magpie_wing', s * 3.75, 9.9, 1.7, 1, 6, 9, {pitch: 16})
+  box('magpie_wing', s * 3.6, 9.7, 1.7, 1, 6, 9, {pitch: 16, roll: s * 7})
+  // White shoulder feathers round the edge between wing and back: from behind they form a V.
+  box('magpie_scapular', s * 2.7, 12.75, 1.5, 2, 1, 6, {pitch: 18, roll: -s * 24, yaw: -s * 9})
   bone('tip_' + side(s), s * 3.7, 9.4, 4.6, 'wing_' + side(s))
   box('quill:cobalt:petal:45', s * 3.4, 8.6, 7.2, 1, 3, 7, {pitch: 6})
  }
@@ -117,13 +147,17 @@ export function model(creature) {
   bone('shin_' + n, x, 4.1, 2, 'leg_' + n)
   box(s > 0 ? 'magpie_leg:ring' : 'magpie_leg', x, 2.6, 1.7, 1, 4, 1, {pitch: 10})
   bone('foot_' + n, x, .9, 1.3, 'shin_' + n)
-  // Two toes in front and one behind, at slightly different heights so they stay thin.
-  for (const t of sides) box('magpie_leg', x + t * .95, .62 + t * .12, -.1, 1, 1, 3, {yaw: -t * 16})
+  // Two jointed toes in front and one behind, at slightly different heights so they stay thin.
+  for (const t of sides) box('magpie_leg', x + t * .72, .74 + t * .12, .6, 1, 1, 2, {yaw: -t * 24})
   box('magpie_leg', x + s * .26, 1, 2.4, 1, 1, 2, {pitch: 12})
+  bone('toes_' + n, x, .8, -.1, 'foot_' + n)
+  for (const t of sides) box('magpie_leg', x + t * 1.15, .68 + t * .05, -.9, 1, 1, 2, {yaw: -t * 10, pitch: -8})
  }
 }
 
 const legs = sides.map(s => ['leg_', 'shin_', 'foot_'].map(n => n + side(s)))
+// The roots of the toes stand this far above the floor; the claws touch it.
+const sole = .12
 const eyes = ['eye_right', 'eye_left'], feathers = ['tail_0', 'tail_1', 'tail_2', 'tail_3']
 export const motion = {
  fine: true,
@@ -132,7 +166,7 @@ export const motion = {
   {key: 'peck', length: 2.4, gesture: true}, hit(), death(2)
  ],
  stand(p, foot = {}) {
-  for (const leg of legs) plant(p, leg, {knee: -1, ...foot})
+  for (const leg of legs) plant(p, leg, {knee: -1, ...foot, y: sole + (foot.y ?? 0)})
  },
  // Positive lifts the tail; each joint follows a little less.
  rudder(p, lift, late = lift) {
@@ -166,7 +200,8 @@ export const motion = {
   for (const s of sides) {
    p.turn('wing_' + side(s), -4 * air, 0, s * (14 * air + 2))
    const {fore, up} = stride(u, s > 0 ? 0 : -.03, .5)
-   plant(p, ['leg_', 'shin_', 'foot_'].map(n => n + side(s)), {z: -2.4 * fore, y: 2.6 * up, toe: -26 * up, knee: -1})
+   p.turn('toes_' + side(s), -46 * up)
+   plant(p, ['leg_', 'shin_', 'foot_'].map(n => n + side(s)), {z: -2.4 * fore, y: sole + 2.6 * up, toe: -26 * up, knee: -1})
   }
  },
  peck(p, u) {
@@ -175,8 +210,8 @@ export const motion = {
   const aim = hold(u, .03, .07, .18, .23), down = hold(u, .28, .34, .63, .69), proud = hold(u, .72, .79, .87, .94)
   const tap = [.37, .5, .62].reduce((sum, at) => sum + accent(u, at, .045, .055), 0), flip = hold(u, .64, .7, .8, .88)
   p.move('heart', 0, 1.8 * leap - 1.5 * down - .7 * hold(u, .17, .205, .21, .24) + .5 * proud, -3 * near)
-  p.turn('heart', -25 * down - 16 * tap + 13 * proud + 3 * leap)
-  p.turn('head', -14 * down - 24 * tap + 5 * aim + 40 * flip * (1 - proud) + 14 * proud, 38 * aim + 16 * hold(u, .42, .44, .45, .47), 26 * aim)
+  p.turn('heart', -25 * down - 15 * tap + 13 * proud + 3 * leap)
+  p.turn('head', -14 * down - 22 * tap + 5 * aim + 40 * flip * (1 - proud) + 14 * proud, 38 * aim + 16 * hold(u, .42, .44, .45, .47), 26 * aim)
   p.turn('jaw', 0); p.turn('jaw', -16 * hold(u, .56, .6, .61, .64) - 24 * hold(u, .7, .73, .755, .79))
   motion.rudder(p, 12 * down + 14 * tap + 34 * proud - 10 * leap, 6 * down + 10 * tap + 24 * hold(u, .75, .83, .89, .96) - 14 * leap)
   p.move('breast', 0, .5 * proud, -1.1 * proud)
@@ -222,9 +257,11 @@ export const motion = {
   feathers.forEach((name, i) => p.turn(name, 0, (i ? 7 : 4) * hold(u, .36, .5, .56 + i * .03, .72 + i * .04) - 2.5 * wobble(u, .74 + i * .03, 5, 16)))
   for (const s of sides) {
    const n = side(s), curl = smooth((u - .5 - (s > 0 ? .05 : 0)) / .24), step = hold(u, s > 0 ? .1 : .2, s > 0 ? .15 : .25, s > 0 ? .16 : .26, s > 0 ? .22 : .32)
-   p.turn('leg_' + n, 26 * step + (s > 0 ? 34 : 22) * curl)
-   p.turn('shin_' + n, -34 * step - 58 * curl)
-   p.turn('foot_' + n, 8 * step - 62 * curl)
+   // The legs fold up against the belly and the toes close like a fist, the upper leg a little less.
+   p.turn('leg_' + n, 26 * step + (s > 0 ? 76 : 92) * curl)
+   p.turn('shin_' + n, -34 * step - (s > 0 ? 136 : 158) * curl)
+   p.turn('foot_' + n, 8 * step - (s > 0 ? 54 : 62) * curl)
+   p.turn('toes_' + n, -84 * smooth((u - .56 - (s > 0 ? .06 : 0)) / .24))
   }
   for (const name of eyes) p.grow(name, 1, 1 - .88 * smooth((u - .5) / .16), 1)
   p.land(1)

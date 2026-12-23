@@ -6,7 +6,7 @@ A fox that stole a drop of moonlight from the pool and hid it in the tip of its 
 
 [Standalone add-on](moon_fox.mcaddon) · [Blockbench project](moon_fox.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:moon_fox ~ ~ ~`. This creature rig has 24 bones and 44 cubes. The entity has 16 health. It plays `pounce` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:moon_fox ~ ~ ~`. This creature rig has 24 bones and 49 cubes. The entity has 16 health. It plays `pounce` every twelve seconds at rest.
 
 <!-- clips:start -->
 

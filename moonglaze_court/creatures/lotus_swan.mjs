@@ -221,12 +221,13 @@ export const motion = {
   const beat = t => stops(t, [[.08, 0], [.29, 42], [.36, 38], [.54, 41], [.6, 44], [.69, -6], [.77, 24], [.93, 0]])
   const up = i => beat(u - i * .025), flex = i => i ? .5 * (beat(u - i * .03) - beat(u)) + 5 * rise : 0
   const push = (beat(u - .02) - beat(u + .02)) / 26
-  p.move('heart', 0, -1.2 * gather + 1.1 * rise * push)
+  p.move('heart', 0, -1.2 * gather - .5 * rise + .7 * rise * push)
   p.turn('heart', -4 * gather + 10 * rise - 2 * push * rise)
   neck(p, [6 * rise - 10 * gather, 2 * rise + 4 * gather, -8 * rise], 6 * rise - 4 * gather + 3 * push * rise)
   p.turn('tail', -14 * rise, 10 * ramp(u, .88, .9) * (1 - ramp(u, .97, 1)) * wave(u, .88, 13))
   unfold(p, out, up, flex)
   p.turn('bloom', -4 * rise)
+  p.move('bloom', 0, 0, .9 * rise)
   bloom(p, petals, 19 * ramp(u, .2, .4) * (1 - ramp(u, .76, .94)))
   p.grow('pearl', 1 + .35 * ramp(u, .22, .4) * (1 - ramp(u, .76, .92)))
   stand(p)

@@ -42,21 +42,29 @@ export const paints = ({ramps, styles, cutouts, flow, hash, drawing}) => {
   qilin_snout: drawing({base: 'coat', faces: {
    front: `.....
     5...5
-    .ccc.`,
+    bbbbb`,
    sides: `.....
-    ..bb.
-    cc...`,
+    ....b
+    bbbb.`,
    top: `.ded.
     .ede.
     ..d..
     ..d..
     .....`}}),
   qilin_horn: f => f.side > 3 ? ramps.gold[4] : f.y % 3 === 2 ? ramps.gold[1] : ramps.gold[f.x ? 3 : 5],
-  // Clouds gather above each hoof.
-  qilin_cloud: drawing({base: 'coat', faces: {front: `7667
-   v66v`, back: `7667
-   v66v`, sides: `6776
-   6vv6`}}),
+  // Scales run down the shin from a gilt hem, so the white clouds stand out against it.
+  qilin_shin: f => f.side > 3 || f.y > 1 ? styles.scale(f, 'cobalt') : f.y ? ramps.gold[f.x % 2 ? 4 : 3] : styles.coat(f),
+  // Small clouds gather above each hoof; one brush stroke winds into the bigger one.
+  qilin_curl: drawing({base: 'coat', faces: {sides: `6776
+   7tt7
+   77t6`, front: `77
+   76
+   v6`, back: `77
+   76
+   6v`}}),
+  qilin_puff: drawing({base: 'coat', faces: {sides: `77
+   v6`, front: `77
+   6v`}}),
   // Moonfire: ragged licks that pale towards their tips.
   qilin_flame: drawing({base: 'coat', faces: {sides: `_____v_
    __v__vw
@@ -151,16 +159,20 @@ export function model(creature) {
  bone('tail_3', 0, 30.4, 19.4, 'tail_2')
  box('petal:2:40:100', 0, 32, 19.2, 2, 4, 2, {pitch: -12})
 
+ // A cloud cuff: a curl outside, a puff in front of it and a wisp that trails behind the heel.
+ const cloud = (s, z) => {
+  box('qilin_curl', s * 3.8, 4.1, z + .5, 2, 3, 4, {pitch: 10})
+  box('qilin_puff', s * 2.6, 3.3, z - 1.1, 2, 2, 2, {pitch: -8})
+  box('petal:2:20:100', s * 3.3, 6.2, z + 2.7, 1, 3, 1, {pitch: 38})
+ }
  for (const s of sides) {
   const n = 'front_' + side(s), m = 'rear_' + side(s)
   bone('leg_' + n, s * 3, 15, -2.8)
   box('qilin_scroll', s * 3.2, 14.6, -3, 3, 7, 5, {pitch: -10})
   strut(box, 'coat', [s * 3, 12, -3.6], [s * 3, 8, -4.8], 3, 3)
   bone('shin_' + n, s * 3, 8, -4.8, 'leg_' + n)
-  strut(box, 'coat', [s * 3, 8.2, -4.7], [s * 3, 3, -3.7], 2, 2, .6)
-  box('qilin_cloud', s * 3, 3.5, -3.8, 4, 2, 4)
-  box('petal:2:0:100', s * 3, 4.9, -3.9, 3, 1, 3)
-  box('petal:2:20:100', s * 3, 5, -1.6, 2, 3, 1, {pitch: 50})
+  strut(box, 'qilin_shin', [s * 3, 8.2, -4.7], [s * 3, 2.4, -3.6], 2, 2, .4)
+  cloud(s, -3.7)
   bone('hoof_' + n, s * 3, 2.3, -3.6, 'shin_' + n)
   box('hoof', s * 3, 1, -3.9, 3, 2, 3)
 
@@ -168,17 +180,15 @@ export function model(creature) {
   box('qilin_scroll', s * 3.4, 15.4, 8.8, 3, 8, 6, {pitch: -12})
   strut(box, 'coat', [s * 3, 12, 9.8], [s * 3, 8.2, 11.7], 3, 3)
   bone('shin_' + m, s * 3, 8.2, 11.7, 'leg_' + m)
-  strut(box, 'coat', [s * 3, 8.4, 11.6], [s * 3, 3, 10], 2, 2, .6)
-  box('qilin_cloud', s * 3, 3.5, 10.1, 4, 2, 4)
-  box('petal:2:0:100', s * 3, 4.9, 10.4, 3, 1, 3)
-  box('petal:2:20:100', s * 3, 5, 12.4, 2, 3, 1, {pitch: 50})
+  strut(box, 'qilin_shin', [s * 3, 8.4, 11.6], [s * 3, 2.4, 9.9], 2, 2, .2)
+  cloud(s, 10.1)
   bone('hoof_' + m, s * 3, 2.3, 9.8, 'shin_' + m)
   box('hoof', s * 3, 1, 9.5, 3, 2, 3)
  }
 }
 
 const legs = sides.flatMap(s => [['front', 1], ['rear', -1]].map(([name, knee]) => ({
- s, knee, front: knee > 0, delay: s * knee > 0 ? 0 : .5, reach: knee > 0 ? 4.2 : 4, raise: knee > 0 ? 4.6 : 3,
+ s, knee, front: knee > 0, delay: s * knee > 0 ? 0 : .5, reach: knee > 0 ? 4.2 : 4, raise: knee > 0 ? 4.2 : 3,
  bones: ['leg_', 'shin_', 'hoof_'].map(part => part + name + '_' + side(s))
 })))
 const eyes = sides.map(s => 'eye_' + side(s))
@@ -276,21 +286,23 @@ export const motion = {
  death(p, u) {
   // The rump sinks first, it sits and looks up once more, then the forelegs slide out and the flames die.
   const sit = ramp(u, .04, .28), look = hold(u, .22, .32, .38, .48), slide = ramp(u, .36, .58)
-  const bow = stops(u, [[.4, 0], [.66, 1.05], [.71, .97], [.76, 1]]), out = ramp(u, .45, .85), jolt = accent(u, .58, .02, .07)
-  p.turn('heart', 47 * sit * (1 - slide) - 1.5 * jolt, 0, -9 * ramp(u, .5, .68))
-  p.turn('neck', -24 * sit * (1 - slide) + 12 * look - 58 * bow)
+  const bow = stops(u, [[.4, 0], [.66, 1.02], [.71, .97], [.76, 1]]), out = ramp(u, .45, .85), jolt = accent(u, .58, .02, .07)
+  p.turn('heart', 47 * sit * (1 - slide) - 1.5 * jolt, 0, -5 * ramp(u, .5, .68))
+  p.move('neck', 0, .8 * bow, -1.6 * bow)
+  p.turn('neck', -24 * sit * (1 - slide) + 12 * look - 80 * bow)
   p.turn('nape', 6 * look - 22 * bow, 0, 8 * out)
-  p.turn('head', -12 * sit * (1 - slide) + 8 * look + 66 * bow, 0, 14 * ramp(u, .62, .78))
+  p.turn('head', -12 * sit * (1 - slide) + 8 * look + 94 * bow, 0, 14 * ramp(u, .62, .78))
   for (const {bones: [leg, shin, hoof], front, s} of legs) {
    if (front) {
-    p.move(leg, .9 * s * slide)
-    p.turn(leg, -36 * sit * (1 - slide) + 66 * slide)
+    p.move(leg, .9 * s * slide, .8 * slide)
+    p.turn(leg, -36 * sit * (1 - slide) + 80 * slide, -16 * s * slide)
     p.turn(shin, 14 * slide + 22 * hold(u, .36, .44, .48, .58) * -1)
-    p.turn(hoof, -76 * slide)
+    p.turn(hoof, -40 * slide)
    } else {
-    p.move(leg, 1.6 * s * sit, -2 * sit * (1 - slide), -5 * sit)
+    p.move(leg, 1.6 * s * sit, -2 * sit * (1 - slide) + 2 * slide, -5 * sit)
     p.turn(leg, -(54 + 22 * (1 - slide)) * sit)
-    p.turn(shin, 108 * sit)
+    p.move(shin, 1.2 * s * sit)
+    p.turn(shin, 98 * sit + 12 * slide)
     p.turn(hoof, (-4 - 26 * (1 - slide)) * sit)
    }
   }
@@ -299,10 +311,11 @@ export const motion = {
    p.turn('whisker_' + side(s), -8 * out, -s * 6 * out)
   }
   burn(p, u, 5, 5 * (1 - ramp(u, .3, .7)))
-  p.turn('tail_0', -14 * sit * (1 - slide) + 16 * ramp(u, .5, .8))
-  tails.forEach((name, i) => p.turn(name, [24, 18, 14][i] * ramp(u, .52 + i * .05, .82 + i * .03), 8 * out))
-  manes.forEach((name, i) => p.turn(name, [-52, 50, 24, 14][i] * ramp(u, .44 + i * .04, .66 + i * .04)))
-  flames(p, 1 + .12 * look - .38 * out)
+  p.turn('tail_0', -14 * sit * (1 - slide) + 56 * ramp(u, .5, .8))
+  tails.forEach((name, i) => p.turn(name, [18, 10, 10][i] * ramp(u, .52 + i * .05, .82 + i * .03), 8 * out))
+  manes.forEach((name, i) => p.turn(name, [-34, 62, 32, 20][i] * ramp(u, .42 + i * .015, .64 + i * .03)))
+  p.move('mane_1', 0, -2 * bow, 1.1 * bow) // The crest slides down the nape as the head tips back.
+  flames(p, 1 + .12 * look - .5 * out)
   p.grow('bud', 1 - .3 * out)
   for (const name of eyes) p.grow(name, 1, 1 - .88 * ramp(u, .7, .8), 1)
   p.land(1, /heart|leg|shin|hoof/)

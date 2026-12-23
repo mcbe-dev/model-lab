@@ -3,6 +3,7 @@ import {side} from '../../_build/sides.mjs'
 import {wave, ramp, stops, accent, wobble, drop, hold, strideLength, hit, death} from '../curves.mjs'
 import {plant, pace, blink} from '../limbs.mjs'
 
+const {min} = Math
 export const id = 'temple_chow'
 
 export const paints = ({drawing, styles, ramps, glaze, gilt, flow}) => ({
@@ -51,6 +52,27 @@ export const paints = ({drawing, styles, ramps, glaze, gilt, flow}) => ({
    c.c..c
    .c.cb.
    ......`}}),
+ // The same curl, grown large, on each haunch.
+ chow_thigh: drawing({base: 'coat', faces: {sides: `
+   ..cddc..
+   .c....d.
+   c..cd..d
+   c.c..d.d
+   c.c.dc.c
+   .c.....c
+   ........`}}),
+ // Hair that runs around the tail curl. The glaze starts as a line inside and takes over at the tip.
+ chow_curl(f, dip = 0) {
+  const {x, y, W, side} = f, glazed = Number(dip)
+  if (side % 2 === 0 && side < 4) {
+   const [along, across] = flow(f), row = across + (along === 1 && across ? 1 : 0)
+   if (row > 2 - glazed) return ramps.cobalt[row > 2 ? 2 : across ? 3 : 4]
+   return ramps.marble[[6, 5, 4][across % 3]]
+  }
+  const strand = (x + (y >> 1) % 2) % 3
+  if (glazed > 2 || glazed && !strand && x > 0 && x < W - 1 && (glazed > 1 || y % 4 < 2)) return ramps.cobalt[[2, 4, 3][strand]]
+  return ramps.marble[[4, 6, 5][strand] - (side === 5 ? 1 : 0)]
+ },
  chow_tag: drawing({base: 'brass', faces: {front: `
    .ECE.
    EbebC
@@ -72,25 +94,25 @@ export function model(creature) {
  bone('heart', 0, 13, 3, null)
  box('chow_cloud', 0, 14, -1.5, 14, 12, 10)
  box('chow_cloud', 0, 14.7, 6, 13, 10, 10)
- box('chow_cloud', 0, 15, 12.2, 14, 11, 7)
+ box('chow_cloud', 0, 15.5, 12.2, 14, 10, 7)
 
  // The ruff stands on the neck, so it can puff up without stretching the head.
  bone('neck', 0, 17, -4)
  box('coat', 0, 20.6, -7.6, 13, 13, 7)
  bone('ruff', 0, 21, -7, 'neck')
- for (let i = 0; i < 10; i++) {
-  const a = i * 36, r = a * Math.PI / 180
-  box('locks:marble:cobalt:34', 8 * Math.sin(r), 21.4 - 8 * Math.cos(r), -6.6 - i % 2 * .6, 7, 7, 4, {roll: a})
+ // Three rings of locks swept back like a mane, long and short in turn, every third one dipped.
+ const mane = (total, from, radius, z, [w, d], pitch, look) => {
+  for (let i = 0; i < total; i++) {
+   const a = from + i * 360 / total, turn = a * Math.PI / 180, [paint, long, back = 0] = look(i), out = radius + long / 2
+   box(paint, out * Math.sin(turn), 21.4 - out * Math.cos(turn), z + back, w, long, d, {roll: a, pitch: pitch - back * 4})
+  }
  }
- // Shorter locks behind the ring let the ruff run out over the shoulders.
- for (const [i, a] of [60, 100, 140, 180, 220, 260, 300].entries()) {
-  const r = a * Math.PI / 180
-  box('locks:cobalt:cobalt:0', 6.6 * Math.sin(r), 20.6 - 6.6 * Math.cos(r), -3.3 + i % 2 * .5, 6, 6, 4, {roll: a})
- }
- for (let i = 0; i < 8; i++) {
-  const a = 22.5 + i * 45, r = a * Math.PI / 180
-  box('locks:marble:marble:0', 7 * Math.sin(r), 21.6 - 7 * Math.cos(r), -10.4 - i % 2 * .5, 6, 6, 4, {roll: a})
- }
+ mane(10, 0, 4.6, -6.8, [7, 4], -18, i => {
+  const [long, back, dip] = [[7, 0, 34], [8, .7, 0], [7, -.4, 24], [8, .8, 16], [7, -.2, 30], [6, .6, 0]][min(i, 10 - i)]
+  return ['locks:marble:cobalt:' + dip, long, back]
+ })
+ mane(9, 20, 3.8, -3.6, [6, 4], -30, i => ['locks:cobalt:cobalt:0', 6 + i % 2, i % 2 * .5])
+ mane(8, 22.5, 4, -10.4, [6, 4], -10, i => ['locks:marble:cobalt:' + (i % 4 === 1 ? 26 : 0), 6, -(i % 2) * .5])
  bone('tag', 0, 14.6, -13, 'ruff')
  box('chow_tag', 0, 12.2, -13.5, 5, 5, 1)
  box('pearl', 0, 9.3, -13.2, 1, 2, 1)
@@ -118,27 +140,50 @@ export function model(creature) {
  bone('tongue_tip', 0, 18.3, -21.3, 'tongue')
  box('chow_tongue', 0, 17, -21.6, 3, 3, 1)
 
- // A tight curl that lies on the back.
- bone('tail_0', 0, 18.5, 14.6)
- box('locks:marble:cobalt:0', 0, 22.4, 15.4, 6, 8, 5, {pitch: 10})
- bone('tail_1', 0, 25.4, 15, 'tail_0')
- box('curl:marble:cobalt', 0, 26.6, 11.6, 7, 6, 8)
- bone('tail_2', 0, 26, 8.4, 'tail_1')
- box('locks:marble:cobalt:45', 0, 23.6, 7.2, 6, 7, 4, {pitch: -14})
+ // The tail rolls up into one thick curl that rests on the back: eight pieces around a glazed middle.
+ const coil = (degrees, dip, w) => {
+  const a = degrees * Math.PI / 180
+  box('chow_curl:' + dip, 0, 25.1 + 4 * Math.sin(a), 8.6 + 4 * Math.cos(a), w, 3, 5, {pitch: 90 - degrees})
+ }
+ // Loose hair breaks the round edge.
+ const wisp = (x, degrees, h) => {
+  const a = degrees * Math.PI / 180
+  box('tuft:marble', x, 25.1 + (4.4 + h / 2) * Math.sin(a), 8.6 + (4.4 + h / 2) * Math.cos(a), 0, h, 5, {pitch: 250 - degrees})
+ }
+ bone('tail_0', 0, 19.5, 13.6)
+ box('locks:marble:cobalt:0', 0, 20.6, 13.2, 5, 5, 4, {pitch: -34})
+ coil(-45, 0, 6)
+ coil(0, 0, 7)
+ bone('tail_1', 0, 27, 12, 'tail_0')
+ coil(45, 0, 6)
+ coil(90, 1, 7)
+ for (const s of sides) {
+  wisp(s * 1.8, 22, 4)
+  wisp(s * 2.4, 66, 3)
+  wisp(s * 1.5, 108, 4)
+ }
+ bone('tail_2', 0, 28, 6.6, 'tail_1')
+ coil(135, 1, 6)
+ coil(180, 2, 7)
+ coil(225, 2, 6)
+ coil(270, 3, 5)
+ box('curl:cobalt:marble', 0, 25.1, 8.6, 5, 5, 5)
 
  for (const s of sides) {
   const n = side(s), x = s * 4.7
   bone('leg_front_' + n, x, 12, -3.4)
-  box('chow_arm', x, 10, -3.4, 5, 7, 6)
+  box('chow_arm', x, 10.5, -3.4, 5, 6, 6)
   bone('shin_front_' + n, x, 6.2, -4.8, 'leg_front_' + n)
-  box('coat:cobalt', x, 4.6, -4.2, 4, 5, 4)
+  box('coat:cobalt', x, 5.1, -4.2, 4, 6, 4)
   bone('paw_front_' + n, x, 2.4, -3.4, 'shin_front_' + n)
   box('paw', x, 1.5, -4.6, 6, 3, 6)
   box('collar', x, 3.4, -3.8, 5, 2, 5)
   bone('leg_rear_' + n, x, 13, 10.4)
-  box('locks:marble:cobalt:0', x + s * .4, 10.2, 11, 6, 9, 8)
-  // Breeches: long hair behind the thigh.
-  box('locks:marble:cobalt:26', x - s * .8, 11.2, 16.2, 6, 9, 3, {pitch: -8, yaw: -s * 10})
+  box('chow_thigh', x + s * .8, 11.3, 10.5, 6, 7, 8)
+  // Breeches: hair in steps below and behind the thigh.
+  box('locks:marble:cobalt:26', x, 7.2, 11.2, 5, 5, 5, {pitch: -6})
+  box('locks:marble:cobalt:0', x + s * .1, 12.4, 15.2, 6, 7, 3, {pitch: -14})
+  box('locks:marble:cobalt:34', x - s * .2, 7.9, 15.7, 5, 6, 3, {pitch: -22})
   bone('shin_rear_' + n, x, 6, 11.6, 'leg_rear_' + n)
   box('coat:cobalt', x, 4.4, 11.5, 4, 5, 4)
   bone('paw_rear_' + n, x, 2.4, 11, 'shin_rear_' + n)
@@ -151,6 +196,11 @@ const legs = sides.flatMap(s => [['front', 1, s < 0 ? .75 : .25], ['rear', -1, s
 })))
 const stand = (p, step = () => ({})) => legs.forEach(leg => plant(p, leg.bones, {knee: leg.knee, ...step(leg)}))
 const reach = 4.4, duty = .66
+// Turns for the leg, shin and paw at rest: the lower (right) legs stretch, the upper ones fold and sag over them.
+const limbo = {
+ front_right: [[26], [-22], [-46]], front_left: [[4, 0, -16], [-36], [-26]],
+ rear_right: [[-22], [16], [-44]], rear_left: [[20, 0, -14], [-42], [-26]]
+}
 
 export const motion = {
  fine: true,
@@ -178,7 +228,7 @@ export const motion = {
  },
  walk(p, u) {
   // Stilted: short, straight steps under a level head; only the hair moves.
-  p.move('heart', .5 * wave(u, .02), -.8 - .35 * wave(u, .02, 2))
+  p.move('heart', .5 * wave(u, .02), -.6 - .35 * wave(u, .02, 2))
   p.turn('heart', .8 * wave(u, .1, 2), 2.4 * wave(u, .1), 2 * wave(u, .02))
   p.turn('neck', -.6 * wave(u, .1, 2), -1.6 * wave(u, .12), -1.2 * wave(u, .02))
   p.turn('head', 1.2 * wave(u, .2, 2), -.8 * wave(u, .1), -.8 * wave(u, .02))
@@ -190,14 +240,14 @@ export const motion = {
   p.turn('tail_1', 2 * wave(u, .32, 2), 0, 3 * wave(u, .22))
   p.turn('tail_2', 4 * wave(u, .38, 2), 0, 3 * wave(u, .28))
   for (const s of sides) p.turn('ear_' + side(s), 3 * wave(u, .3, 2))
-  pace(p, u, legs, {duty, reach, raise: 1.6, roll: 8})
+  pace(p, u, legs, {duty, reach, raise: 1.4, roll: 8})
  },
  growl(p, u) {
   // Feet apart, head down, the ruff swells, one snapping bark, and it was nothing after all.
   const wide = stops(u, [[.05, 0], [.2, 1], [.78, 1], [.92, 0]]), low = stops(u, [[.02, 0], [.1, -.35], [.28, 1], [.46, 1.1], [.52, .2], [.6, .7], [.74, .5], [.9, 0]])
   const puff = stops(u, [[.12, 0], [.32, .75], [.46, .85], [.51, 1.25], [.6, .9], [.72, .8], [.9, -.12], [1, 0]])
   const bark = accent(u, .51, .04, .12), growl = hold(u, .28, .34, .43, .47) * wave(u, 0, 5)
-  p.move('heart', 0, -1.6 * wide - .5 * low, 1.6 * low - 3.4 * bark)
+  p.move('heart', 0, -1.6 * wide - .5 * low, 1.6 * low - 2.9 * bark)
   p.turn('heart', -5 * low + 7 * bark, 0, 1.2 * growl)
   p.turn('neck', -10 * low + 14 * bark)
   p.move('neck', 0, 1.4 * low, -1.8 * low - 1.4 * bark)
@@ -215,7 +265,7 @@ export const motion = {
    const at = s > 0 ? .05 : .14, back = s > 0 ? .77 : .86
    if (name !== 'front') return {}
    const out = ramp(u, at, at + .1) - ramp(u, back, back + .1)
-   return {x: s * 1.8 * out, z: -1.2 * out, y: 1.4 * (accent(u, at + .05, .05, .05) + accent(u, back + .05, .05, .05))}
+   return {x: s * 1.8 * out, z: -1.2 * out, y: 1.4 * (accent(u, at + .05, .065, .065) + accent(u, back + .05, .065, .065))}
   })
  },
  hit(p, u) {
@@ -231,7 +281,7 @@ export const motion = {
   p.turn('tag', 26 * late)
   for (const s of sides) p.turn('ear_' + side(s), -20 * k)
   p.turn('tail_0', -10 * late)
-  p.turn('tail_2', 14 * late)
+  p.turn('tail_2', 8 * late)
   stand(p)
  },
  death(p, u) {
@@ -239,7 +289,7 @@ export const motion = {
   const buckle = ramp(u, .02, .2), tip = drop(u, .16, .42), land = accent(u, .42, .01, .14), rest = ramp(u, .4, .6)
   const settle = wobble(u, .42, 5, 14)
   p.turn('heart', -12 * buckle * (1 - tip), 6 * tip, 84 * tip - 7 * land)
-  p.move('heart', 6 * tip, 0, 0)
+  p.move('heart', 6 * tip, -1.4 * buckle * (1 - tip), 0)
   p.turn('neck', -8 * buckle + 6 * tip, 0, 6 * tip)
   p.move('neck', 2.2 * tip, 0, 0)
   p.turn('head', 10 * buckle - 6 * rest, -8 * rest, -10 * tip + 8 * rest + 8 * settle)
@@ -248,18 +298,17 @@ export const motion = {
   p.turn('tongue_tip', 20 * settle, 0, 0)
   p.turn('tongue', 0, 0, -14 * rest)
   p.turn('tag', 0, 0, 24 * tip - 20 * settle)
-  for (const s of sides) {
-   const n = side(s)
-   p.turn('leg_front_' + n, 32 * buckle - 16 * tip, 0, -s * 4 * tip - (s > 0 ? 9 : 0) * rest)
-   p.turn('shin_front_' + n, -76 * buckle + 52 * tip)
-   p.turn('paw_front_' + n, 34 * buckle - 6 * tip)
-   p.turn('leg_rear_' + n, 14 * tip - 8 * rest, 0, -s * 4 * tip - (s > 0 ? 9 : 0) * rest)
-   p.turn('shin_rear_' + n, 24 * rest)
-   p.turn('paw_rear_' + n, -22 * rest)
-   p.turn('ear_' + n, -16 * rest, 0, -s * 8 * settle)
-  }
+  for (const s of sides) p.turn('ear_' + side(s), -16 * rest, 0, -s * 8 * settle)
+  // The feet hold the floor while the front sinks and let go one after the other as it tips.
+  stand(p)
+  const held = 1 - ramp(u, .2, .36)
+  for (const {bones, name, s} of legs) bones.forEach((bone, i) => {
+   const [pitch, yaw = 0, roll = 0] = limbo[name + '_' + side(s)][i], late = ramp(u, .22 + .05 * i, .5 + .05 * i)
+   p.pose[bone].rotation = p.pose[bone].rotation.map(v => v * held)
+   p.turn(bone, pitch * late + (i ? 0 : 6 * settle), yaw * late, roll * late)
+  })
   p.turn('tail_0', -8 * rest, 0, 12 * tip - 10 * settle)
-  p.turn('tail_2', -12 * rest - 12 * settle)
+  p.turn('tail_2', 5 * rest - 6 * settle)
   p.land(1)
  }
 }

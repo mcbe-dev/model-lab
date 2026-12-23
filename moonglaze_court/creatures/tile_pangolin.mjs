@@ -6,74 +6,84 @@ import {plant, pace, blink} from '../limbs.mjs'
 const {sin, cos, abs, floor, PI} = Math
 export const id = 'tile_pangolin'
 
-export const paints = ({drawing, styles, ramps, flow, hash}) => ({
- // One course of roof tiles. The glaze darkens where the course ahead covers it, and every
- // rounded end shows bare porcelain, or gold where the ridge was mended.
+export const paints = ({drawing, ramps, flow}) => ({
+ // One course of roof tiles. The glaze darkens evenly towards the course ahead that covers it, and
+ // every free edge shows an unbroken line of bare porcelain, or gold where the ridge was mended.
  tile_course(f, trim = 'marble') {
-  const {x, y, W, H, side} = f, end = trim === 'gold' ? ramps.gold : ramps.marble
-  if (side === 5) return ramps.cobalt[hash(x >> 1, y >> 1) > .6 ? 1 : 0]
+  const {x, y, W, H, side} = f, gold = trim === 'gold', end = gold ? ramps.gold : ramps.marble
+  if (side === 5 || side === 1) return ramps.cobalt[(x + (side === 5 ? y : 0)) % 3 ? 0 : 1]
   const lateral = side === 0 || side === 2, across = lateral ? y : x, wide = lateral ? H : W
-  const key = lateral ? (y + 1) % 3 === 0 ? 2 : 0 : floor(abs(across + .5 - wide / 2)) % 3, joint = key === 2 && wide > 3
-  if (side === 3) return y === 0 ? end[trim === 'gold' ? 4 : 7] : y === 1 && !joint ? end[trim === 'gold' ? 2 : 4] : ramps.cobalt[joint ? 0 : 1]
-  if (side === 1) return ramps.cobalt[joint ? 0 : 1]
+  // Soft joints between the tiles, and a glint on the crown of each one.
+  const key = floor(abs(across + .5 - wide / 2)) % 3, joint = wide > 3 && key === (wide % 2 ? 1 : 2)
+  if (side === 3) return y < 2 ? end[(gold ? 4 : 7) - 2 * y - joint] : ramps.cobalt[joint ? 0 : 1]
   const [along] = flow(f), left = (lateral ? W : H) - 1 - along
-  if (left === 0) return joint ? ramps.cobalt[0] : end[trim === 'gold' ? 4 : 6]
-  // A long face shows the course ahead as well, with its joints staggered.
-  if (left > 2) return ramps.cobalt[(lateral ? y % 3 === 0 : key === 0) ? 1 : left === 3 ? 4 : 2]
-  if (joint) return ramps.cobalt[0]
-  const n = hash(floor((across + .5 - wide / 2) / 3) + 9, side, W + H * 3)
-  return ramps.cobalt[Math.min(5, (left === 1 ? 4 : left === 2 ? 3 : 2) + (n > .7 ? 1 : 0) + (side === 4 && key === 0 && left < 3 ? 1 : 0))]
+  if (left === 0) return end[(gold ? 4 : 7) - joint]
+  return ramps.cobalt[Math.max(0, [0, 4, 3, 2, 1, 1][Math.min(left, 5)] - joint + (key === 0 && left === 1))]
  },
+ // A pale face under a small blue peak.
  tile_skull: drawing({base: 'coat', faces: {
   front: `
-   cddddc
    7cddc7
-   667766
-   566665
-   556655`,
+   77cc77
+   777777
+   777777
+   666666`,
   sides: `
-   dddcc
-   7cddc
-   667cc
-   66677
-   55666`,
+   77ccd
+   777cc
+   77777
+   77777
+   66665`,
   top: `
    dcccd
    ddcdd
    cdddc
    dcdcd
-   cdddc`
+   77777`
  }}),
+ // Round eyes that wrap the corner of the skull.
  tile_eye: drawing({base: 'coat', faces: {
   front: `
    kk
    Lk
-   ks`,
+   cr`,
   sides: `
-   kk
-   kk
-   sk`
+   k7
+   k7
+   c7`,
+  top: `
+   77
+   77`
  }}),
  tile_muzzle: drawing({base: 'coat', faces: {
   top: `
-   7667
    7777
-   6776
-   6776`,
-  sides: `
    7777
-   7766
-   bb56`
- }}),
- tile_snout: drawing({base: 'coat', faces: {
+   7667`,
   sides: `
    777
-   b66`
+   77c
+   cc6`
  }}),
+ tile_snout: drawing({base: 'coat', faces: {
+  front: `
+   dd
+   66`,
+  top: `
+   77
+   77
+   dd`,
+  sides: `
+   777
+   c66`
+ }}),
+ tile_cheek: drawing({base: 'coat', faces: {sides: `
+   7ss
+   666`}}),
  tile_ear: drawing({base: 'coat', faces: {sides: `
    77
-   7v
-   6u`}})
+   7s
+   6r`}})
 })
 
 export function model(creature) {
@@ -110,13 +120,13 @@ export function model(creature) {
  box('coat', 0, 7.1, -7.6, 5, 5, 3)
  box('tile_course', 0, 9.4, -7.8, 5, 2, 4, {pitch: -14})
  bone('head', 0, 6, -8.8, 'neck')
- box('tile_skull', 0, 7.5, -10.8, 6, 5, 5)
+ box('tile_skull', 0, 7.5, -10.9, 6, 5, 5)
  box('tile_course:gold', 0, 10.1, -10.5, 4, 1, 4, {pitch: -7})
- box('tile_muzzle', 0, 6.4, -14.2, 4, 3, 4, {pitch: -8})
- box('tile_snout', 0, 5.7, -16.9, 2, 2, 3, {pitch: -5})
- box('nose', 0, 6, -18.4, 2, 1, 1)
+ box('tile_muzzle', 0, 6.5, -13.9, 4, 3, 3, {pitch: -10})
+ box('tile_snout', 0, 5.9, -16, 2, 2, 3, {pitch: -7})
  for (const s of sides) {
   bone('ear_' + side(s), s * 3, 8.8, -9, 'head')
+  box('tile_cheek', s * 3, 6.5, -11.4, 1, 2, 3, {yaw: -s * 6})
   box('tile_ear', s * 3.5, 9, -9, 1, 3, 2, {roll: -s * 16, yaw: s * 24})
  }
  for (const s of sides) {
@@ -126,32 +136,32 @@ export function model(creature) {
 
  // A broad tail that sinks to the floor and lifts its lantern again at the tip.
  let at = [6, 7.6], parent = 'hips'
- for (const [i, [w, h, rise]] of [[7, 4, -13], [6, 4, -15], [5, 3, -9], [4, 3, 3], [3, 2, 18]].entries()) {
+ for (const [i, [w, h, rise]] of [[6, 4, -13], [6, 4, -15], [5, 3, -9], [4, 3, 3], [3, 2, 18]].entries()) {
   const a = rise * PI / 180, on = (far, up = 0) => [at[0] + sin(a) * far + cos(a) * up, at[1] + cos(a) * far - sin(a) * up]
   bone('tail_' + i, 0, ...at, parent)
   parent = 'tail_' + i
   box('plates', 0, ...on(2.2, -h / 2 + 1), w - 2, 2, 5, {pitch: -rise})
   box('tile_course' + (i % 2 ? '' : ':gold'), 0, ...on(2.4, 1), w, h - 1, 6, {pitch: -rise - 7})
   if (i < 4) for (const s of sides) box('tile_course', s * (w / 2 + .2), ...on(2.6, .2), 2, h - 1, 5, {pitch: -rise - 3, yaw: s * 9, roll: -s * 12})
-  if (i === 4) box('pearl', 0, ...on(6, .8), 3, 3, 3, {pitch: -rise})
-  at = on(2.9)
+  if (i === 4) box('pearl', 0, ...on(5.6, .8), 3, 3, 3, {pitch: -rise})
+  at = on(2.5)
  }
 
  for (const s of sides) {
   const n = side(s)
   bone('leg_front_' + n, s * 3.1, 8, -5.4, 'chest')
-  box('coat:cobalt', s * 3.4, 6, -5, 3, 5, 4, {pitch: -12})
+  box('scale:marble', s * 2.9, 6, -5, 3, 5, 4, {pitch: -12})
   bone('shin_front_' + n, s * 3.5, 4.4, -4.2, 'leg_front_' + n)
-  box('coat:cobalt', s * 3.6, 3.2, -4.6, 2, 3, 3, {pitch: 18})
+  box('coat', s * 3.6, 3.2, -4.6, 2, 3, 3, {pitch: 18})
   bone('paw_front_' + n, s * 3.6, 1.9, -5.4, 'shin_front_' + n)
   box('paw', s * 3.6, 1.2, -5.5, 3, 2, 3)
   // Digging claws: a long one between two short ones.
   box('ivory', s * 3.6, 1, -7.8, 1, 2, 3, {pitch: -12})
   for (const e of sides) box('ivory', s * 3.6 + e * 1.3, .7, -7.2, 1, 1, 2, {yaw: -e * 8})
   bone('leg_rear_' + n, s * 3.1, 8, 5, 'hips')
-  box('scale:cobalt:petal', s * 3.6, 6, 5.6, 3, 5, 5, {pitch: -10})
+  box('scale:marble', s * 3.6, 6, 5.6, 3, 5, 5, {pitch: -10})
   bone('shin_rear_' + n, s * 3.5, 4.2, 6.9, 'leg_rear_' + n)
-  box('coat:cobalt', s * 3.6, 3, 6.3, 2, 3, 3, {pitch: 20})
+  box('coat', s * 3.6, 3, 6.3, 2, 3, 3, {pitch: 20})
   bone('paw_rear_' + n, s * 3.6, 1.8, 5.8, 'shin_rear_' + n)
   box('paw', s * 3.6, 1, 5.2, 3, 2, 4)
  }
@@ -174,7 +184,7 @@ function roll(p, body, head, wrap) {
  p.turn('hips', 36 * body)
  p.turn('neck', -34 * head)
  p.turn('head', -66 * head)
- tail.forEach((name, i) => p.turn(name, [45, 50, 48, 40, 52][i] * wrap(i)))
+ tail.forEach((name, i) => p.turn(name, [18, 40, 45, 39, 48][i] * wrap(i)))
 }
 
 export const motion = {

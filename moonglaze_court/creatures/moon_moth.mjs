@@ -56,8 +56,11 @@ export const paints = ({drawing, cutouts, shade, flow, hash}) => {
  return {
   moth_fore_in: wing(foreWing, 0, 9), moth_fore_out: wing(foreWing, 9, 18),
   moth_hind: wing(hindWing, 0, 13), moth_train: wing(train, 0, 6),
-  moth_comb: drawing({faces: {sides: 'uuwuu\n__w__\nuuwuu\n__w__\n_uwu_\n__w__'}}),
-  moth_comb_tip: drawing({faces: {sides: '__u__\n_uwu_\n__w__\nuuwuu\n__w__'}}),
+  // A gilt stem with porcelain teeth, longest in the middle, so the comb stands out against blue wings.
+  moth_comb: drawing({faces: {sides: '677E776\n___E___\n677E776\n___E___\n_67E76_\n___D___'}}),
+  moth_comb_tip: drawing({faces: {sides: '___7___\n__7E7__\n___E___\n_67E76_\n___E___'}}),
+  // A cobalt crescent on the brow.
+  moth_brow: drawing({base: 'coat', faces: {top: '.......\n.b...b.\n.cb.bc.\n..ccc..\n.......'}}),
   moth_saddle: drawing({base: 'coat:cobalt', faces: {top: '.DE.\nD...\nE...\nD...\n.DE.\n....'}}),
   // Big wet eyes: almost black, one moonlit spark and a glaze glow along the lower rim.
   moth_eye: drawing({base: 'maw', faces: {front: 'kkk\nLkk\nkkb\nbdI', sides: 'kkk\nkkn\nkbn\nbcb', top: 'nkn\nknk\nknk'}}),
@@ -75,43 +78,46 @@ const motes = Array.from({length: 8}, (_, i) => i), limbs = [0, 1, 2]
 export function model(creature) {
  const {bone, box, use} = creature(id, {
   story: 'A moth that only flies when the moon sits in the pool. It fans the lanterns with four pale wings and never lands on a lit one.',
-  role: 'Creature', health: 8, collision: {width: .8, height: .8}, yaw: .62, pitch: .5, floats: true
+  role: 'Creature', health: 8, collision: {width: .8, height: .8}, yaw: .62, pitch: .68, floats: true
  })
  bone('heart', 0, 22, 0, null)
- box('locks:marble:cobalt:18', 0, 22, -.6, 6, 6, 7)
- box('coat', 0, 25.2, -2.2, 5, 1, 3)
- box('moth_saddle', 0, 25.45, 1.4, 4, 1, 6)
+ box('locks:marble:cobalt:18', 0, 22.1, -.4, 7, 6, 6)
+ // A deep blue collar makes the shoulders the widest part and sets off the pale head and combs.
+ box('locks:cobalt:marble:26', 0, 22.8, -2.5, 8, 7, 3)
+ box('moth_saddle', 0, 25.45, 1.6, 4, 1, 5)
  // A ruff of fur fans out behind the head, shorter below so the moth can lie flat.
  for (const [i, a] of [26, -26, 72, -72, 112, -112, 150, -150].entries()) {
-  const z = -3.35 + i * .3, h = i < 2 ? 3 : 4
-  box('tuft:marble', 0, 22.4 - (i < 2 ? 3.2 : 4.4), z, 0, h, 5, {yaw: 90, roll: a, pivot: [0, 22.4, z]})
+  const z = -3.95 + i * .3, h = i < 2 ? 3 : 5
+  box(i > 5 ? 'tuft:cobalt' : 'tuft:marble', 0, 22.4 - (i < 2 ? 3.4 : 5), z, 0, h, 5, {yaw: 90, roll: a, pivot: [0, 22.4, z]})
  }
- for (const s of sides) box('tuft:marble', s * 3.6, 24.6, -1.6, 0, 4, 6, {roll: -s * 118, pivot: [s * 2.6, 26.2, -1.6]})
+ for (const s of sides) box('tuft:cobalt', s * 3.6, 25.2, -1.2, 0, 4, 6, {roll: -s * 124, pivot: [s * 2.6, 26.8, -1.2]})
 
  bone('head', 0, 22.4, -4)
  box('coat', 0, 22.4, -6.5, 6, 5, 4)
- box('coat', 0, 24.9, -6.7, 7, 1, 5)
+ box('moth_brow', 0, 24.9, -6.7, 7, 1, 5)
  box('ivory', 0, 21.2, -8.6, 1, 2, 2)
  box('glaze', 0, 19.7, -8.9, 1, 1, 1)
  for (const s of sides) {
   use('head')
   box('moth_eye', s * 2.3, 22.6, -7.9, 3, 4, 3)
   box('tuft:marble', s * .6, 26.4, -6.2, 0, 2, 3, {roll: s * 162})
-  // Comb antennae lean outwards, turned so they show from the front and from the side.
-  const root = [s * 1.6, 25, -7.9], lean = {yaw: s * 58, roll: -s * 40, pivot: root}
+  // Comb antennae lean outwards, turned mostly to the front, so both show at once.
+  const root = [s * 1.6, 25, -7.9], lean = {yaw: s * 74, roll: -s * 40, pivot: root}
   bone('antenna_' + side(s), ...root, 'head')
-  box('moth_comb', root[0], root[1] + 3, root[2], 0, 6, 5, lean)
+  box('moth_comb', root[0], root[1] + 3, root[2], 0, 6, 7, lean)
   bone('comb_' + side(s), root[0] + s * 5.6 * sin(rad(40)), root[1] + 5.6 * cos(rad(40)), root[2], 'antenna_' + side(s))
-  box('moth_comb_tip', root[0], root[1] + 8.5, root[2], 0, 5, 5, lean)
+  box('moth_comb_tip', root[0], root[1] + 8.5, root[2], 0, 5, 7, lean)
  }
 
- for (const s of sides) for (const [name, y, z, sweep, dihedral] of [['fore', 24.8, -2, -5, 12], ['hind', 23.8, 2.5, 10, 5]]) {
-  const root = [s * 2, y, z], turn = {pitch: sweep, roll: -s * (90 - dihedral), pivot: root}
+ for (const s of sides) for (const [name, x, y, z, sweep, dihedral, tilt] of [['fore', 3, 24.8, -2, -5, 19, 13], ['hind', 3, 23.6, 2.7, 10, 10, 8]]) {
+  // `tilt` lowers the front edge, which turns the painted side towards the viewer.
+  const root = [s * x, y, z], turn = {pitch: sweep, yaw: -s * tilt, roll: -s * (90 - dihedral), pivot: root}
   // Planes are placed upright along the wing (`out` from the root) and then laid down.
   const plane = (paint, from, to, back, chord) => box(paint, root[0], y + (from + to) / 2, z + back, 0, to - from, chord, turn)
   const point = (out, back) => {
-   const up = out * cos(rad(sweep)) - back * sin(rad(sweep))
-   return [root[0] + s * up * cos(rad(dihedral)), y + up * sin(rad(dihedral)), z + back * cos(rad(sweep)) + out * sin(rad(sweep))]
+   const up = out * cos(rad(sweep)) - back * sin(rad(sweep)), far = back * cos(rad(sweep)) + out * sin(rad(sweep))
+   const [c, d, rise] = [cos(rad(dihedral)), sin(rad(dihedral)), far * sin(rad(tilt))]
+   return [root[0] + s * (up * c - rise * d), y + up * d + rise * c, z + far * cos(rad(tilt))]
   }
   bone('wing_' + name + '_' + side(s), ...root)
   if (name === 'fore') {
@@ -125,8 +131,8 @@ export function model(creature) {
   }
  }
 
- let [y, z] = [21.6, 2.6]
- for (const [i, [w, length, sag]] of [[5, 4, 5], [4, 4, 10], [3, 3, 16]].entries()) {
+ let [y, z] = [22, 2.4]
+ for (const [i, [w, length, sag]] of [[6, 4, 3], [5, 4, 8], [4, 4, 14]].entries()) {
   bone('abdomen_' + i, 0, y, z, i ? 'abdomen_' + (i - 1) : 'heart')
   box('moth_band', 0, y - .2, z + length / 2, w, w, length, {pitch: sag, pivot: [0, y, z]})
   y -= .9 * length * sin(rad(sag))
@@ -167,7 +173,7 @@ export const motion = {
  idle(p, u) {
   // Three slow beats, the middle one widest, so it seems to rest on the air in between.
   const depth = .4 + .6 * breath(u), speed = wave(u, -.25, 3) * depth
-  beat(p, {angle: 30 * depth * wave(u, 0, 3) - 2 * depth, speed})
+  beat(p, {angle: 28 * depth * wave(u, 0, 3) - 2 * depth, speed})
   p.move('heart', .8 * wave(u, .25), 1.1 * wave(u, -.18, 3) * depth + .9 * wave(u, .1))
   p.turn('heart', 2.5 * wave(u, -.1, 3) * depth, 5 * wave(u, .3), 2.5 * wave(u, .05))
   p.turn('head', -2 * wave(u, 0, 3) * depth, 9 * (hold(u, .1, .16, .34, .42) - hold(u, .58, .64, .8, .88)))
@@ -181,7 +187,7 @@ export const motion = {
  },
  fly(p, u) {
   const speed = wave(u, -.25, 2)
-  beat(p, {angle: 6 + 44 * wave(u, 0, 2), speed: 1.3 * speed})
+  beat(p, {angle: 42 * wave(u, 0, 2), speed: 1.3 * speed})
   p.move('heart', .7 * wave(u, .2), 1.5 * wave(u, -.2, 2))
   p.turn('heart', -11 + 4 * wave(u, -.1, 2), 3 * wave(u, .1), 7 * wave(u, .15))
   p.turn('head', 7 - 3 * wave(u, 0, 2), -2 * wave(u, .1), -4 * wave(u, .15))
@@ -194,8 +200,8 @@ export const motion = {
  },
  dust(p, u) {
   // Gather, throw the wings forward and up, hold them wide while the dust drifts down, shake off the rest.
-  const raise = stops(u, [[0, 0], [.15, -24], [.34, 66], [.4, 56], [.64, 52], [.72, 20], [.78, 38], [.85, -8], [.91, 10], [1, 0]])
-  const before = stops(u - .02, [[0, 0], [.15, -24], [.34, 66], [.4, 56], [.64, 52], [.72, 20], [.78, 38], [.85, -8], [.91, 10], [1, 0]])
+  const raise = stops(u, [[0, 0], [.15, -24], [.34, 56], [.4, 47], [.64, 43], [.72, 14], [.78, 30], [.85, -8], [.91, 10], [1, 0]])
+  const before = stops(u - .02, [[0, 0], [.15, -24], [.34, 56], [.4, 47], [.64, 43], [.72, 14], [.78, 30], [.85, -8], [.91, 10], [1, 0]])
   const open = hold(u, .16, .36, .62, .74), gather = hold(u, 0, .14, .16, .28)
   beat(p, {angle: raise + 2 * open * wave(u, 0, 5), speed: (raise - before) / 11, spread: 16 * open - 6 * gather, drag: .8})
   p.move('heart', 0, -1.8 * gather + 2.6 * open + .5 * wobble(u, .7, 7, 9), -.8 * open)
@@ -218,7 +224,7 @@ export const motion = {
  },
  hit(p, u) {
   const k = accent(u, .25, .25, .75), late = accent(u, .4, .3, .6)
-  beat(p, {angle: 38 * k, speed: 1.2 * (k - late), spread: 14 * k})
+  beat(p, {angle: 23 * k, speed: 1.2 * (k - late), spread: -11 * k})
   p.move('heart', 0, 1.2 * k, 2.6 * k)
   p.turn('heart', 16 * k, 0, -8 * k)
   p.turn('head', -10 * late, 8 * k)
@@ -229,25 +235,28 @@ export const motion = {
   }
  },
  death(p, u) {
-  // One wing fails, it spirals down in a half turn, and the wings sink to the floor one after another.
-  const fall = drop(u, .1, .56), down = ramp(u, .1, .5), landed = ramp(u, .54, .6)
+  // It sails down like a falling leaf: a long swing to one side, a shorter one back, each with a short
+  // pause at its end. It lands on its feet and the wings sink to the floor one after another.
+  const fall = stops(u, [[0, 0], [.08, 0], [.25, .34], [.43, .78], [.56, 1], [1, 1]])
+  const sway = stops(u, [[0, 0], [.08, 0], [.25, 6], [.43, -4], [.56, 0], [1, 0]])
+  const bank = stops(u, [[0, 0], [.08, 5], [.17, 13], [.27, -13], [.36, -12], [.45, 9], [.56, 0], [1, 0]])
+  const gasp = hold(u, 0, .06, .08, .18), glide = ramp(u, .06, .2) * (1 - ramp(u, .5, .62)), down = ramp(u, .44, .6)
+  const sit = wobble(u, .55, 4, 11), droop = ramp(u, .68, .88)
   for (const s of sides) {
-   const late = s > 0 ? 0 : .09
-   const flutter = 30 * wave(u, s > 0 ? 0 : .12, 7) * (1 - ramp(u, .3, .54)) * (s > 0 ? .5 : 1)
-   const up = 44 * ramp(u, .22, .46) * (1 - ramp(u, .58 + late, .76 + late))
-   const flat = ramp(u, .58 + late, .76 + late), bounce = 5 * wobble(u, .76 + late, 5, 14)
-   p.turn('wing_fore_' + side(s), 0, s * 6 * flat, s * (flutter + up - 24 * flat + bounce))
-   p.turn('tip_' + side(s), 0, 0, s * (.4 * up + 9 * flat - bounce))
-   p.turn('wing_hind_' + side(s), 0, 0, s * (flutter * .8 + up * .8 - 6 * (1 - flat) * ramp(u, 0, .1) - 15 * flat + bounce * .6))
-   p.turn('train_' + side(s), 12 * up / 44 - 2 * flat)
-   p.turn('antenna_' + side(s), 14 * down * (1 - landed) - 52 * ramp(u, .6 + late, .84), 0, -s * 44 * ramp(u, .6 + late, .84))
-   p.turn('comb_' + side(s), 16 * down * (1 - landed) - 6 * ramp(u, .68 + late, .9), 0, -s * 14 * ramp(u, .68 + late, .9))
-   for (const i of limbs) p.turn('limb_' + side(s) + '_' + i, (i * 30 - 30) * down, 0, -s * 40 * down)
+   const late = s > 0 ? 0 : .1, flat = ramp(u, .57 + late, .73 + late), bounce = wobble(u, .72 + late, 5, 14)
+   const flutter = 7 * wave(u, s > 0 ? 0 : .1, 6) * glide
+   p.turn('wing_fore_' + side(s), 0, 0, s * (26 * gasp + 12 * glide + flutter + s * .4 * bank + 10 * down * (1 - flat) - 39 * flat + 3 * bounce))
+   p.turn('tip_' + side(s), 0, 0, s * (10 * glide - .8 * flutter + 5 * flat - 5 * bounce))
+   p.turn('wing_hind_' + side(s), 0, 0, s * (18 * gasp + 6 * glide + .8 * flutter + s * .3 * bank + 4 * down * (1 - flat) - 24 * flat + 2 * bounce))
+   p.turn('train_' + side(s), 10 * glide - 3 * flat)
+   p.turn('antenna_' + side(s), 10 * glide - 6 * sit - 34 * droop, 0, -s * 26 * droop)
+   p.turn('comb_' + side(s), 14 * glide - 8 * sit - 16 * droop, 0, -s * 14 * droop)
+   for (const i of limbs) p.turn('limb_' + side(s) + '_' + i, (i * 14 - 14) * glide, 0, -s * (18 * down + 22 * ramp(u, .58, .72)))
   }
-  p.turn('heart', 10 * hold(u, 0, .12, .16, .34) - 14 * hold(u, .16, .34, .46, .58), 175 * ramp(u, .08, .6), 16 * hold(u, .06, .24, .4, .56))
-  p.move('heart', 5 * wave(ramp(u, .08, .6), 0, .5), 1.6 * hold(u, 0, .1, .12, .26), 0)
-  p.turn('head', -8 * landed + 5 * wobble(u, .58, 4, 9))
-  for (const i of limbs) p.turn('abdomen_' + i, -6 * landed + 5 * hold(u, .1, .3, .44, .58))
+  p.turn('heart', 8 * gasp - 9 * glide + 3 * sit, stops(u, [[0, 0], [.08, 0], [.27, 34], [.45, -20], [.6, 8], [1, 8]]), bank)
+  p.move('heart', sway, 1.4 * gasp + .8 * Math.max(0, sit), -.4 * Math.abs(sway))
+  p.turn('head', 6 * glide - 5 * sit - 7 * droop, 0, -.4 * bank + 5 * droop)
+  for (const i of limbs) p.turn('abdomen_' + i, 5 * glide - 3 * down + 3 * sit)
   p.land(fall, /heart|head|abdomen|limb/)
  }
 }

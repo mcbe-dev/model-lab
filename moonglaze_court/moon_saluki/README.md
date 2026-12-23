@@ -6,7 +6,7 @@ A sighthound that races the moon along the terrace rim every night and has never
 
 [Standalone add-on](moon_saluki.mcaddon) · [Blockbench project](moon_saluki.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:moon_saluki ~ ~ ~`. This creature rig has 28 bones and 50 cubes. The entity has 18 health. It plays `bow` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:moon_saluki ~ ~ ~`. This creature rig has 28 bones and 56 cubes. The entity has 18 health. It plays `bow` every twelve seconds at rest.
 
 <!-- clips:start -->
 

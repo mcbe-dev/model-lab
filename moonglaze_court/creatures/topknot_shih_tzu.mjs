@@ -3,13 +3,24 @@ import {side} from '../../_build/sides.mjs'
 import {wave, hold, ramp, stops, accent, wobble, drop, strideLength, hit, death} from '../curves.mjs'
 import {plant, pace, hang, blink} from '../limbs.mjs'
 
-const {sin, PI, max} = Math
+const {sin, asin, atan2, hypot, round, min, max, PI} = Math
 export const id = 'topknot_shih_tzu'
 
 const hem = ['.s..', 'svs.', '.s..']
 export const paints = ({drawing, styles, ramps, flow, hash}) => ({
- // Hair tied from below: the locks run upwards, so the dipped tips are at the top.
- tzu_spray: (f, tone, tip, dip) => styles.locks(f.side < 4 ? {...f, y: f.H - 1 - f.y} : f, f.side === 4 ? tip : tone, tip, dip),
+ // Combed strands: every column keeps its tone from root to tip, and `dip` texels at the uneven
+ // end are brushed with glaze.
+ tzu_lock(f, tone = 'marble', dip = 0, tip = 'cobalt') {
+  const {side, x, y, W, H} = f, c = side % 2 ? x : flow(f)[side > 3 ? 1 : 0]
+  const strand = [1, 0, -1, 0][(c + 2 * (side % 2)) % 4] + (hash(c, W, H) > .7 ? 1 : 0)
+  const tint = (name, step) => {
+   const [base, top] = {marble: [5, 7], petal: [3, 5]}[name] ?? [2, 5]
+   return ramps[name][max(1, min(top, base + step))]
+  }
+  if (side > 3) return side === 5 && dip > 1 ? tint(tip, strand - 1) : tint(tone, strand + (side === 4 ? 1 : -1))
+  if (H - 1 - y - [0, 1, -.6, .5][c % 4] * min(1, dip / 2) < dip) return tint(tip, strand + (y === H - 1 ? 1 : 0))
+  return tint(tone, strand + (y === 0 ? 1 : 0))
+ },
  // Combed hair that ends in a woven border: a white fringe, gold thread and cobalt brocade.
  // The blue saddle patch hangs over the middle panel and thins out on its neighbours.
  tzu_robe(f, panel) {
@@ -62,6 +73,10 @@ export const paints = ({drawing, styles, ramps, flow, hash}) => ({
   776677
   777777`}}),
  // The underbite: a dark mouth and one small tooth.
+ tzu_bow: drawing({base: 'coat:cobalt', faces: {front: `
+  edde
+  daad
+  cddc`}}),
  tzu_jaw: drawing({base: 'coat', faces: {front: `
   kk7k
   6mm6`}})
@@ -72,10 +87,19 @@ export function model(creature) {
   story: 'A lion dog of the inner court whose coat sweeps the terrace like a robe. A maid ties its topknot with a cobalt cord each morning and hangs a moon bead from the bow.',
   role: 'Companion', health: 12, collision: {width: .7, height: 1.2}, yaw: .72, pitch: .22
  })
+ // One lock of hair from its root over any bends to its tip, thinner with every piece.
+ const lock = (dip, tip, sizes, ...points) => {
+  for (const [i, [w, d]] of sizes.entries()) {
+   const last = i === sizes.length - 1, [x, y, z] = points[i], [X, Y, Z] = points[i + 1], v = [X - x, Y - y, Z - z], length = hypot(...v)
+   const h = round(length + (i ? 1.4 : 0)), k = h / length / 2
+   box(last ? 'tzu_lock:marble:' + dip + ':' + tip : 'tzu_lock', X - v[0] * k, Y - v[1] * k, Z - v[2] * k, w, h, d, {pitch: -asin(v[2] / length) * 180 / PI, roll: atan2(v[0], -v[1]) * 180 / PI})
+  }
+ }
+ const mirror = (s, points) => points.map(([x, y, z]) => [s * x, y, z])
  // A slim dog inside a big robe. The hair is parted along the spine by one glazed line.
  bone('heart', 0, 8, 2, null)
- box('coat', 0, 8.6, -1.8, 9, 8, 7)
- box('coat', 0, 8.3, 4.2, 8, 7, 6)
+ box('coat', 0, 8.6, -2, 9, 8, 7)
+ box('coat', 0, 8.4, 4.2, 8, 7, 6)
  box('coat', 0, 8.8, 8.8, 9, 7, 5)
  box('coat:cobalt', 0, 12.4, 3.4, 1, 2, 14)
  for (const s of sides) box('tzu_back', s * 2.9, 12.3, 3.5, 5, 2, 15, {roll: s * 12})
@@ -86,74 +110,77 @@ export function model(creature) {
   box('tzu_robe:' + name, s * 5.9, y, z, 2, 11, d, {roll: s * 5})
  }
  bone('coat_front', 0, 11.4, -5.4)
- box('tzu_robe', 0, 6.3, -6.2, 9, 10, 2, {pitch: 3})
+ box('tzu_robe', 0, 6.3, -6.2, 10, 10, 2, {pitch: 3})
  bone('coat_rear', 0, 12, 11.3)
- box('tzu_robe', 0, 6.6, 12.3, 9, 11, 2, {pitch: -4})
+ box('tzu_robe', 0, 6.6, 12.3, 10, 11, 2, {pitch: -4})
 
  bone('head', 0, 13, -5.6)
  box('tzu_face', 0, 15.6, -8.6, 12, 9, 7)
- box('coat', 0, 19.7, -8.3, 9, 2, 6)
+ box('tzu_lock', 0, 19.7, -8.6, 9, 2, 6)
  box('tzu_lip', 0, 13.1, -12.8, 6, 3, 2)
  box('nose', 0, 14.9, -13.3, 2, 2, 2)
  bone('jaw', 0, 11.6, -11.8, 'head')
  box('tzu_jaw', 0, 10.9, -12.45, 4, 2, 2)
- box('locks:marble:cobalt:30', 0, 8.6, -12.1, 5, 4, 2)
+ box('tzu_lock:marble:1:petal', 0, 8.6, -12.1, 5, 4, 2)
  for (const s of sides) {
   // The moustache sweeps out from the lip in two locks.
   bone('whisker_' + side(s), s * 2.4, 13.4, -13, 'head')
-  box('locks:marble:petal:20', s * 4.1, 11.9, -12.5, 3, 5, 2, {roll: s * 26})
-  box('locks:marble:cobalt:24', s * 5.4, 10.4, -12, 2, 5, 2, {roll: s * 14})
+  box('tzu_lock', s * 4.1, 11.9, -12.5, 3, 5, 2, {roll: s * 26})
+  box('tzu_lock:marble:2', s * 5.4, 10.4, -12, 2, 5, 2, {roll: s * 14})
   bone('eye_' + side(s), s * 3.2, 15, -11.9, 'head')
-  box('tzu_eye', s * 3.8, 15.5, -11.95, 4, 4, 1)
+  box('tzu_eye', s * 3.7, 15.5, -11.95, 4, 4, 1)
   // Ears hidden in long hair: a pale curtain at the temple over a darker fall behind it.
   bone('ear_' + side(s), s * 5, 19.2, -8.4, 'head')
   box('coat:petal', s * 5.6, 18.6, -7.9, 3, 3, 5, {roll: s * 34})
   box('locks:petal:cobalt:26', s * 7, 13.8, -7.7, 2, 10, 6, {roll: s * 7})
   box('locks:petal:cobalt:34', s * 8, 12.9, -7.5, 1, 8, 4, {roll: s * 11})
-  box('locks:marble:petal:24', s * 6.2, 15.6, -11.1, 2, 7, 2, {roll: s * 12})
+  box('tzu_lock:marble:2:petal', s * 6.9, 15.7, -11.8, 2, 7, 2, {roll: s * 9})
  }
 
- // The topknot: gathered hair, a cobalt cord with a bow, and a fountain that opens upwards.
+ // The topknot: gathered hair, a cobalt cord with a bow, and strands that spring up and bend over.
  bone('topknot', 0, 20.4, -8.6, 'head')
- box('locks:marble:petal:0', 0, 21.2, -8.6, 5, 2, 5)
- box('collar', 0, 22.7, -8.7, 4, 2, 4)
+ box('tzu_lock', 0, 21.4, -8.6, 4, 2, 4)
+ box('glaze', 0, 22.9, -8.7, 5, 2, 5)
  for (const s of sides) {
-  box('glaze', s * 2.6, 23.2, -11, 3, 2, 1, {roll: -s * 24})
-  box('glaze', s * 1.5, 21.3, -11.2, 1, 3, 1, {roll: s * 24})
+  box('tzu_bow', s * 2.9, 23.3, -11.9, 4, 3, 1, {roll: -s * 16})
+  box('glaze', s * 1.6, 21.7, -11.6, 1, 3, 1, {roll: s * 24})
  }
- box('brass', 0, 22.8, -11.3, 2, 2, 1)
+ box('brass', 0, 22.8, -12.2, 2, 2, 1)
  bone('bead', 0, 21.9, -11.8, 'topknot')
  box('pearl', 0, 20.7, -12.4, 2, 2, 2)
  bone('fountain', 0, 23.6, -8.7, 'topknot')
- box('tzu_spray:marble:petal:24', 0, 26.4, -8.7, 3, 6, 3)
- for (const [i, a] of [36, 108, 180, 252, 324].entries()) {
-  const x = -sin(a * PI / 180), z = -Math.cos(a * PI / 180)
-  box('tzu_spray:marble:' + (i % 2 ? 'petal:34' : 'cobalt:34'), 2.7 * x, 25.6, -8.7 + 2.7 * z, 3, 5, 1, {pitch: -34, yaw: a})
-  box('locks:marble:cobalt:44', 5 * x, 26, -8.7 + 5 * z, 2, 3, 1, {pitch: 24, yaw: a})
+ lock(2, 'petal', [[3, 3]], [0, 23.4, -8.7], [0, 30, -8.3])
+ lock(2, 'cobalt', [[4, 2], [2, 1]], [0, 24, -7.6], [0, 28, -5.2], [0, 25, -3.6])
+ for (const s of sides) {
+  lock(1, 'petal', [[2, 2]], ...mirror(s, [[1, 24, -9.8], [2.4, 28.8, -11]]))
+  lock(2, 'petal', [[2, 3], [1, 2]], ...mirror(s, [[1.2, 24, -8.2], [4.2, 27.4, -7.6], [5.9, 23.6, -7.2]]))
  }
 
- // The plume rises from the rump, arches forward and falls to both sides in long locks.
+ // The tail is a fountain too: a tall stem, tied like the topknot, that bends forward at the top
+ // and lets long strands fall all around, with air between them and the stem.
  bone('tail_0', 0, 12.4, 10.6)
- box('coat', 0, 14.8, 11.2, 3, 6, 3, {pitch: -8})
- bone('tail_1', 0, 17.2, 11.4, 'tail_0')
- box('coat', 0, 18.8, 9.8, 4, 3, 6, {pitch: 26})
+ lock(0, 'petal', [[3, 3]], [0, 12, 10.6], [0, 20, 12.4])
+ box('glaze', 0, 16.6, 11.6, 4, 2, 4, {pitch: -12})
+ bone('tail_1', 0, 19.4, 12.2, 'tail_0')
+ lock(0, 'petal', [[4, 4]], [0, 19, 12.8], [0, 24.6, 9.6])
+ lock(3, 'cobalt', [[4, 3], [3, 2]], [0, 22.6, 11.8], [0, 20.6, 15.8], [0, 13.2, 17.8])
  for (const s of sides) {
-  box('locks:marble:cobalt:30', s * 2.8, 16.8, 9.8, 2, 7, 5, {pitch: 14, roll: s * 24})
-  box('tuft:marble', s * 3.4, 15.6, 11.8, 0, 6, 5, {pitch: 14, roll: s * 20})
+  lock(3, 'petal', [[3, 4], [2, 3]], ...mirror(s, [[1, 22.8, 11.4], [3.6, 20.4, 14], [5, 15, 15.6]]))
+  lock(3, 'cobalt', [[3, 4], [2, 3]], ...mirror(s, [[1.2, 24, 9.4], [4.6, 20.8, 9.6], [6, 14, 9.8]]))
  }
- bone('tail_2', 0, 19.4, 7.6, 'tail_1')
- box('coat', 0, 19.2, 5.2, 5, 3, 6, {pitch: -20})
- for (const s of sides) box('locks:marble:petal:34', s * 3.1, 17, 5.1, 2, 6, 5, {pitch: -14, roll: s * 28})
- box('locks:petal:cobalt:40', 0, 16.6, 2.3, 4, 5, 2, {pitch: -34})
+ bone('tail_2', 0, 22.8, 8.6, 'tail_1')
+ lock(0, 'petal', [[4, 4]], [0, 24, 10], [0, 22.8, 4.8])
+ for (const s of sides) lock(2, 'petal', [[3, 4], [2, 3]], ...mirror(s, [[1.2, 23.4, 6], [4, 20.6, 4.8], [5.2, 16, 4]]))
+ lock(3, 'cobalt', [[4, 3], [3, 2]], [0, 22.8, 5.4], [0, 20.4, 1.8], [0, 15.2, .6])
 
  for (const s of sides) for (const [name, z, back] of [['front', -3, -.7], ['rear', 8.2, .8]]) {
   const n = name + '_' + side(s), x = s * 2.25
   bone('leg_' + n, x, 6, z)
-  box('coat', x, 5.4, z, 3, 4, 3)
+  box('coat', x, 5.4, z - back * .15, 3, 4, 3)
   bone('shin_' + n, x + s * .2, 3.8, z + back, 'leg_' + n)
-  box('coat', x + s * .2, 2.8, z + back * .7, 2, 3, 2)
+  box('coat', x + s * .2, 2.8, z + back * .9, 2, 3, 2)
   bone('paw_' + n, x + s * .2, 1.6, z, 'shin_' + n)
-  box('paw', x + s * .2, 1, z - 1.3, 4, 2, 5)
+  box('paw', x, 1, z - 1.3, 4, 2, 5)
  }
  use('heart')
 }
@@ -228,7 +255,8 @@ export const motion = {
   const proud = hold(u, .72, .8, .9, .98), settle = wobble(u, .74, 7, 13)
   p.move('heart', 0, -.7 * dip + .2 * proud - .25 * settle)
   p.turn('heart', -3 * dip + 1.5 * proud, 0, 9 * twist(.5))
-  p.turn('head', -13 * dip + 11 * proud, 7 * twist(.1), 27 * twist(0))
+  p.turn('head', -13 * dip + 11 * proud, 7 * twist(.1), 24 * twist(0))
+  p.move('head', 0, 1.1 * twist(0) ** 2) // Clear of the robe while it rolls.
   p.turn('jaw', -5 * flare(0))
   for (const s of sides) {
    p.turn('ear_' + side(s), 0, 0, s * 34 * flare(0) + 16 * twist(.35) + s * 5 * settle)
@@ -238,7 +266,7 @@ export const motion = {
   p.turn('fountain', -8 * dip + 5 * proud, 0, -32 * twist(.6) + 8 * settle)
   motion.robe(p, (s, i) => 26 * flare(.3 + i * .4) + s * 11 * twist(.7 + i * .3) + 5 * settle, 7 * flare(.4) + 3 * settle, 20 * flare(1.2) + 4 * settle)
   p.turn('tail_0', 0, 12 * twist(1.2), 8 * twist(1.1))
-  p.turn('tail_1', 0, 12 * twist(1.4), 12 * twist(1.3))
+  p.turn('tail_1', 0, 13 * twist(1.4), 16 * twist(1.3))
   p.turn('tail_2', 3 * settle, 12 * twist(1.6), 12 * twist(1.5))
   blink(p, eyes, u, [.84], .05)
   hang(p, 'bead', 12 * dip - 8 * settle, 22 * twist(.6))
@@ -246,8 +274,8 @@ export const motion = {
  },
  hit(p, u) {
   const k = stops(u, [[0, 0], [.25, 1], [.55, .35], [1, 0]]), late = stops(u, [[0, 0], [.4, 1], [.7, .3], [1, 0]])
-  p.move('heart', 0, -.5 * k, 1.1 * k)
-  p.turn('heart', 4 * k, 0, 3 * k)
+  p.move('heart', 0, 0, 1.1 * k)
+  p.turn('heart', 3 * k, 0, 2.5 * k)
   p.turn('head', 11 * k, -7 * k, -6 * k)
   for (const s of sides) {
    p.turn('ear_' + side(s), 0, 0, s * 18 * late)
@@ -278,10 +306,12 @@ export const motion = {
   p.turn('topknot', -4 * nod, 0, -5 * sway + 16 * flop - 3 * tip)
   p.turn('fountain', -6 * nod, 0, 34 * flop - 7 * tip)
   motion.robe(p, (s, i) => 42 * ramp(u, .16 + i * .02, .42 + i * .03) + 6 * bounce, 12 * ramp(u, .17, .44) + 3 * bounce, 42 * ramp(u, .2, .48) + 5 * bounce)
-  p.turn('tail_0', 8 * k, 0, 19 * ramp(u, .42, .7))
-  p.turn('tail_1', 4 * k, 0, 11 * ramp(u, .46, .74))
-  p.turn('tail_2', -4 * k, 0, 12 * ramp(u, .5, .78))
+  const dry = ramp(u, .4, .7) - .12 * tip // The fountain runs dry and tips over backwards.
+  p.grow('tail_0', 1 + .06 * dry, 1 - .27 * dry, 1 + .06 * dry)
+  p.turn('tail_0', 6 * k + 16 * dry, 0, 8 * dry)
+  p.turn('tail_1', 3 * k - 8 * dry, 0, 6 * ramp(u, .46, .74))
+  p.turn('tail_2', -4 * k - 14 * ramp(u, .5, .76))
   hang(p, 'bead', 10 * nod, 12 * wobble(u, .6, 5, 9))
-  motion.stand(p, ({end, s}) => ({x: s * 1.2 * k, z: (end === 'front' ? -2.6 : 2.6) * k, turn: -s * 10 * k}))
+  motion.stand(p, ({end, s}) => ({x: s * 1.6 * k, z: (end === 'front' ? -2.6 : 3.4) * k, turn: -s * 10 * k}))
  }
 }

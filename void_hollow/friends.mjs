@@ -2,6 +2,7 @@ import {side} from '../_build/sides.mjs'
 import {addRig} from './rigs/kit.mjs'
 import starfin from './rigs/starfin.mjs'
 import duskcapBun from './rigs/duskcap_bun.mjs'
+import moonOwlet from './rigs/moon_owlet.mjs'
 // Coordinates use the horizontal center and the bottom of each box.
 export function addFriends(product,products){
  const sides=[-1,1]
@@ -53,22 +54,5 @@ export function addFriends(product,products){
   paws(bone,7,5,5,5,5)
  }
  addRig(product,products,starfin)
- {
-  const bone=create('moon_owlet','A small owl with an obsidian mask, ivory ear tufts and a single violet eye.',14,38,
-   'The owlet lifts its wings, extends its talons and dives feet first.',
-   'The wings sweep from the shoulders, with a slow upstroke and a quick downstroke.',.95,1.52,true)
-  const head=bone('head',0,16,-1)
-  head(0,11,-1,16,12,13,'iris')
-  head(0,10,-8,2,2,2,'bone')
-  const body=bone('body',0,11,0)
-  body(0,6,1,13,10,11,'armor')
-  for(const s of sides){
-   head(6*s,22,-2,4,3,6,'rock')
-   head(7*s,25,-2,2,2,4,'ivory')
-   body(3*s,4,-2,3,3,4,'bone')
-   const wing=bone('wing_'+side(s),6*s,14,0)
-   wing(9*s,10,1,7,5,9,'rock')
-   for(let j=0;j<3;j++)wing((13-j)*s,9-j,3*j-2,5,3,3,'plume')
-  }
- }
+ addRig(product,products,moonOwlet)
 }

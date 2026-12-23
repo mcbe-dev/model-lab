@@ -1,6 +1,6 @@
 # Moon Owlet
 
-A small owl with an obsidian mask, ivory ear tufts and a single violet eye.
+A small owl with an obsidian mask, ivory-tipped ear tufts and a single violet eye.
 
 From the highest basalt column, the owlet listens for the note missing from the shrine. When a Shardback arrives with the right crystal, it calls Starfin down.
 
@@ -8,7 +8,7 @@ From the highest basalt column, the owlet listens for the note missing from the 
 
 [Blockbench project](moon_owlet.bbmodel) · [Individual add-on](moon_owlet.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-54 cubes · 46 bones · 208×312 atlas · [32×32 gallery icon](moon_owlet.png)
+112 cubes · 59 bones · 256×256 atlas · [32×32 gallery icon](moon_owlet.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 17 s
 
 ![moon_owlet full animation reel](previews/moon_owlet-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/moon_owlet-summon.gif) · 1.2 s · hold | [Idle](previews/moon_owlet-idle.gif) · 3.2 s · loop |
+| [Summon](previews/moon_owlet-summon.gif) · 1.2 s · hold | [Idle](previews/moon_owlet-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![moon_owlet summon](previews/moon_owlet-summon.gif) | ![moon_owlet idle](previews/moon_owlet-idle.gif) |
 

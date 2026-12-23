@@ -102,8 +102,10 @@ export function kartMotion(product) {
  const deploy = (p, k) => {
   p.move('booster', 0, -.5 * k, 5.5 * k)
  }
- const pods = (p, k) => {
+ // `open` tells how far a pod is out; the right one follows the left a beat later.
+ const pods = (p, open) => {
   for (const s of sides) {
+   const k = open(s < 0 ? 0 : .05)
    p.move('pod_' + sideOf(s), s * (bike ? 2.4 : 3.2) * k, 0, 1.5 * k)
    p.turn('pod_' + sideOf(s), 0, -s * 12 * k)
   }
@@ -195,21 +197,24 @@ export function kartMotion(product) {
   drift_left(p, u) { motion.drift(p, u, -1) },
   drift_right(p, u) { motion.drift(p, u, 1) },
   sparks() {},
-  boost(p, u) {
-   const k = hold(u, 0, .16, .74, .94), f = hold(u, .14, .22, .66, .76)
-   body(p, -.09 * f, 1.2 * f)
-   p.move('body', 0, 0, .6 * f)
-   deploy(p, k)
-   spinTrim(p, 360 * 2 * smooth(u))
+  // The deck takes the weight of the ram, the unit runs out and latches, and only then it fires: the kick
+  // squats the shell on its tail. Cut off, the shell rocks forward and the unit runs home.
+  boost(p, u, t) {
+   body(p, stops(t, [[0, 0], [.08, -.5], [.18, .2], [.32, -.4], [.5, -.15], [1.1, -.15], [1.22, .3], [1.4, 0]]),
+    stops(t, [[0, 0], [.08, -.7], [.24, .3], [.33, 2.6], [.5, 1.3], [1.1, 1.3], [1.23, -1], [1.38, .3], [1.5, 0]]))
+   p.move('body', 0, 0, stops(t, [[.24, 0], [.32, 1.1], [.5, .6], [1.1, .6], [1.24, -.3], [1.42, 0]]))
+   deploy(p, stops(t, [[.06, 0], [.19, 1.07], [.27, 1], [1.14, 1], [1.42, 0]]))
+   spinTrim(p, 720 * ramp(t, .1, 1.45))
   },
-  nitro(p, u) {
-   const k = hold(u, 0, .08, .86, .96), k2 = hold(u, .1, .2, .74, .86)
-   const f = hold(u, .07, .12, .8, .86), j = hold(u, .2, .26, .7, .78)
-   body(p, -.12 * f - .07 * j, .85 * f + .7 * j)
-   p.move('body', 0, 0, .6 * f + .5 * j)
-   deploy(p, k)
-   pods(p, k2)
-   spinTrim(p, 360 * 4 * smooth(u))
+  // The same start, then the pods swing out one after the other and light the second, harder stage.
+  // They fold before the unit runs home.
+  nitro(p, u, t) {
+   body(p, stops(t, [[0, 0], [.1, -.5], [.24, .2], [.42, -.4], [.6, -.15], [.8, -.7], [1.05, -.3], [2.38, -.3], [2.6, .3], [2.84, -.1], [3.1, 0]]),
+    stops(t, [[0, 0], [.1, -.7], [.32, .3], [.43, 2.4], [.62, 1.1], [.79, 3.6], [1.05, 1.9], [2.36, 1.9], [2.6, -1.2], [2.82, .4], [3.02, -.3], [3.18, 0]]))
+   p.move('body', 0, 0, stops(t, [[.34, 0], [.43, .9], [.62, .5], [.79, 1.4], [1.05, .9], [2.36, .9], [2.6, -.4], [2.84, 0]]))
+   deploy(p, stops(t, [[.08, 0], [.24, 1.07], [.33, 1], [2.72, 1], [3.04, 0]]))
+   pods(p, late => stops(t, [[.46 + late, 0], [.58 + late, 1.1], [.66 + late, 1], [2.4 + late, 1], [2.64 + late, 0]]))
+   spinTrim(p, 1440 * ramp(t, .1, 3.1))
   },
   // A flick the wrong way, two turns that lose speed, and a stop that rocks the shell on its springs.
   // While it slides the shell keeps leaning the way the kart was going, whatever way the nose points.

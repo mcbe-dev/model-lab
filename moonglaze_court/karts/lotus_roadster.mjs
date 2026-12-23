@@ -1,7 +1,7 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
 import {kartParts} from './parts.mjs'
-import {wave, hold, ramp, strike} from '../curves.mjs'
+import {wave, hold, ramp, stops, strike} from '../curves.mjs'
 
 export const id = 'lotus_roadster'
 const {sin, cos, asin, atan2, PI, SQRT2, abs, hypot, min, max, round} = Math
@@ -86,6 +86,8 @@ function hinge(p, name, degrees) {
 const each = open => Object.keys(hinges).forEach((name, i) => open(name, i % 7 / 7, /^bloom_[34]/.test(name) ? .4 : i % 2 ? 1 : .82))
 const late = (delay, by) => (u, ...at) => hold(u, ...at.map(t => t + delay * by))
 export const moves = {
+ // The second stage of the pole lifts the flag clear over the petals and the wing.
+ finish: (p, u) => p.move('pennant', 0, stops(u, [[.03, 0], [.13, 5.4], [.18, 5], [.79, 5], [.88, 0]])),
  idle: (p, u) => each((name, d, k) => hinge(p, name, 2.4 * k * wave(u, d))),
  drive: (p, u) => each((name, d, k) => hinge(p, name, 1.2 * k * wave(u, d))),
  lean: (p, u) => each((name, d, k) => hinge(p, name, u < .5 ? 36 * k * (u - .5) : 12 * k * (u - .5))),
@@ -102,7 +104,7 @@ export function model(creature) {
   role: 'Kart', health: 40, collision: {width: 1.5, height: 1}, yaw: .7, pitch: .3,
   kart: {radius: 5, pivot: 'roadster', seat: [0, 6, 5]}
  })
- const {bone, box, use} = kit, {tyre, booster, exhaust, seatBack, launcher, wheelRing} = kartParts(kit)
+ const {bone, box, use} = kit, {tyre, booster, exhaust, launcher, wheelRing} = kartParts(kit)
  // A petal grows `along` one direction from its hinge `at` and shows its inside to `face`. Each plate
  // [width, length] bends `curl` degrees further inwards than the last, and a small square turned on
  // its corner makes the point.
@@ -164,7 +166,14 @@ export function model(creature) {
  pad(0, 3.5, -17.5, 8, [[-4, 2, 4, 4], [-4, 2, 4, -4], [-2, 2, 6, 4], [-2, 2, 6, -4], [.5, 3, 16]])
  box('brass', 0, 2.5, -18, 11, 1, 5)
  exhaust(sides.map(s => [s * 4, 5, 19.5]))
- seatBack(6, 9, 8, 8)
+ // The flag pole telescopes out of the seat back, because the petal fan and the wing would hide a short one.
+ box('cloison', 0, 10, 9, 8, 8, 2)
+ bone('mast', 0, 7, 9, 'body')
+ box('brass', 0, 10, 9, 1, 6, 1)
+ bone('pennant', 0, 7, 9, 'mast')
+ box('brass', 0, 10, 9, 1, 6, 1)
+ box('pane', 2, 11.5, 9, 3, 2, 1)
+ use('body')
  box('cloison', 0, 15, 9, 5, 2, 1)
  booster(8.5, 14)
  launcher(7.5, -9.5, 10)

@@ -166,14 +166,17 @@ export function model(creature) {
 
  bone('head', 0, 15, -4.4, 'neck')
  box('skull', 0, 16.4, -5, 6, 4, 6)
- box('crown', 0, 18.5, -4.9, 5, 2, 5, {pitch: -3})
+ // Two leaning slabs and a narrow cap round the top of the head off.
+ for (const s of sides) box('crown', s * 1.55, 18, -4.6, 2, 2, 5, {roll: -s * 24})
+ box('crown', 0, 18.5, -4.8, 3, 2, 5, {pitch: -5})
+ box('crown', 0, 17.3, -2.7, 5, 2, 3, {pitch: -36})
  box('face', 0, 15.6, -7.9, 3, 3, 2, {pitch: -4})
  box('bill', 0, 15.9, -9.3, 2, 1, 2, {pitch: -12})
  box('bill', 0, 15.3, -10.2, 1, 1, 1, {pitch: -24})
  // The comb is a thin arc of bare skin right over the eye. Its ends are drawn.
- for (const s of sides) box('comb', s * 2.85, 18.3, -6.6, 1, 1, 2, {roll: s * 4})
+ for (const s of sides) box('comb', s * 2.85, 18.25, -6.7, 1, 1, 2, {roll: s * 5})
  bone('eyes', 0, 16.8, -7.2, 'head')
- for (const s of sides) box('iris', s * 2.3, 16.8, -7.2, 2, 2, 2, {yaw: -s * 6})
+ for (const s of sides) box('iris', s * 2.7, 16.75, -7.3, 1, 2, 2, {yaw: -s * 4})
  bone('jaw', 0, 15.2, -8.4, 'head')
  box('bill', 0, 14.95, -9, 1, 1, 1)
 

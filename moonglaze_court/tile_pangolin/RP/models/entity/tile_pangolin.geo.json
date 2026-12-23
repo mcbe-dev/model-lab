@@ -1,4 +1,4 @@
-{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.tile_pangolin","texture_width":128,"texture_height":48,"visible_bounds_width":5,"visible_bounds_height":3,"visible_bounds_offset":[0,0.68,0]},"bones":[{"name":"heart","pivot":[0,4.6,0],"cubes":[{"origin":[-3.5,4.2,-3],"size":[7,7,6],"uv":[0,0]},
+{"format_version":"1.16.0","minecraft:geometry":[{"description":{"identifier":"geometry.modelling.tile_pangolin","texture_width":128,"texture_height":48,"visible_bounds_width":5,"visible_bounds_height":3,"visible_bounds_offset":[0,0.7,0]},"bones":[{"name":"heart","pivot":[0,4.6,0],"cubes":[{"origin":[-3.5,4.2,-3],"size":[7,7,6],"uv":[0,0]},
 {"origin":[-2.5,3.0999999999999996,-3.5],"size":[5,2,7],"uv":[72,10]}]},
 {"name":"chest","pivot":[0,4.6,-2.6],"cubes":[{"origin":[-3,4.1,-7.1],"size":[6,6,5],"inflate":0.24,"uv":[50,0]},
 {"origin":[-2,2.8,-6.9],"size":[4,2,5],"uv":[24,21]}],"parent":"heart"},

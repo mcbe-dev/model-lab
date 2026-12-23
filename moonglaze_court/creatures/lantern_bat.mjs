@@ -29,7 +29,7 @@ export const paints = ({drawing, cutouts, ramps, hash}) => {
   bat_inner: cut(0, 5), bat_mid: cut(5, 10), bat_hand: cut(10, 17),
   // A cobalt cap over a white face. The dark lines are closed lids, seen only in a blink.
   bat_face: drawing({base: 'coat:cobalt', faces: {
-   front: '........\n...67...\n..6776..\nnkk67kkn\n56677665\n55666655',
+   front: '.66..66.\n...67...\n..6776..\nnkk67kkn\n56677665\n55666655',
    sides: '.....\n.....\n6....\n66...\n565..\n5655.'
   }}),
   // Wet dark eyes with one spark, so the lantern stays the brightest thing on it.

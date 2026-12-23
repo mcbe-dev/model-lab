@@ -112,7 +112,7 @@ export function model(creature) {
  bone('heart', 0, 17, 0, null)
  box('saluki_moon', 0, 15, -1, 6, 10, 8)
  box('coat:cobalt', 0, 19.7, -1.4, 4, 1, 6)
- box('coat', 0, 14.6, -5, 4, 7, 2, {pitch: 8})
+ box('coat', 0, 14.2, -4.9, 5, 8, 2, {pitch: 6})
  box('coat', 0, 9.8, -.6, 4, 2, 6, {pitch: -8})
  // Tucked waist under an arched loin, then a sloping croup.
  bone('rump', 0, 17.6, 3)

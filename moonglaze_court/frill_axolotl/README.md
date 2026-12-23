@@ -6,7 +6,7 @@ An axolotl that lives under the lily pads and breathes through six glass petals.
 
 [Standalone add-on](frill_axolotl.mcaddon) · [Blockbench project](frill_axolotl.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:frill_axolotl ~ ~ ~`. This creature rig has 11 bones and 28 cubes. The entity has 12 health. It plays `smile` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:frill_axolotl ~ ~ ~`. This creature rig has 36 bones and 78 cubes. The entity has 12 health. It plays `smile` every twelve seconds at rest.
 
 <!-- clips:start -->
 

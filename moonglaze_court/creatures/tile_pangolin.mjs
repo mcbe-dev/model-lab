@@ -219,7 +219,8 @@ export const motion = {
   const raise = accent(u, .18, .1, .12) + accent(u, .77, .09, .13)
   const rock = 20 * wobble(u, .35, 7, 11), shake = hold(u, .87, .89, .92, .97) * wave(u, .02, 18)
   p.move('heart', 0, -.2 * body, .12 * rock)
-  p.turn('heart', -rock - 6 * body + 3 * start, 0, 2.5 * shake)
+  // It rises on its hind legs to make room for the nose, and again when it comes out.
+  p.turn('heart', 26 * (accent(u, .17, .08, .12) + accent(u, .83, .09, .1)) - rock - 6 * body + 3 * start, 0, 2.5 * shake)
   roll(p, body, head, wrap)
   p.turn('head', 12 * start - 4 * accent(u, .56, .03, .05), 0, 5 * shake)
   tiles.forEach((name, i) => p.turn(name, -5 * body - 3 * start, 0, 4 * hold(u, .87 + i * .012, .89 + i * .012, .92 + i * .012, .97 + i * .01) * wave(u, .02 + i * .1, 18)))
@@ -249,10 +250,10 @@ export const motion = {
   p.turn('heart', -3 * sag * (1 - tip), 0, 6 * sag + 80 * tip - 6 * thud)
   roll(p, .75 * half * (1 - .7 * limp(0)), .1 * sag + .8 * half * (1 - .75 * limp(0)), i => .72 * half * (1 - (.7 + .06 * i) * limp(i)))
   // Thinner than the body, head and tail sag from it until they touch the floor.
-  p.turn('neck', 0, 9 * limp(0))
-  p.turn('head', 4 * wobble(u, .7, 4, 14), 10 * limp(0))
+  p.turn('neck', 0, 6 * limp(0))
+  p.turn('head', 4 * wobble(u, .7, 4, 14), 6 * limp(0))
   for (const name of tiles) p.turn(name, -9 * accent(u, .35, .03, .14) - 2 * limp(1))
-  tail.forEach((name, i) => p.turn(name, 0, -[7, 6, 4, 3, 1][i] * limp(i) + 5 * wobble(u, .35 + i * .02, 4, 13) - 4 * wobble(u, .72 + i * .035, 5, 22)))
+  tail.forEach((name, i) => p.turn(name, 0, -[5, 4, 3, 2, 0][i] * limp(i) + 5 * wobble(u, .35 + i * .02, 4, 13) - 4 * wobble(u, .72 + i * .035, 5, 22)))
   for (const l of legs) {
    plant(p, l.bones, {knee: -1, x: l.s * .8 * sag})
    const loose = l.rear ? [[-14, 0, -4], [34, 0, 0], [-38, 0, 0]] : [[20, 0, -4], [-30, 0, 0], [-26, 0, 0]], late = l.s > 0 ? .06 : 0

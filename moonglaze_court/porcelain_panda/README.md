@@ -6,7 +6,7 @@ A panda cub painted in blue and white like the court dishes. It steals lotus ste
 
 [Standalone add-on](porcelain_panda.mcaddon) · [Blockbench project](porcelain_panda.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:porcelain_panda ~ ~ ~`. This creature rig has 10 bones and 23 cubes. The entity has 20 health. It plays `munch` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:porcelain_panda ~ ~ ~`. This creature rig has 23 bones and 46 cubes. The entity has 20 health. It plays `munch` every twelve seconds at rest.
 
 <!-- clips:start -->
 

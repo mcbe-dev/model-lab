@@ -1,102 +1,314 @@
 import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
-import {wave, breath, smooth, hold, hit, death} from '../curves.mjs'
+import {wave, stops, ramp, hold, accent, wobble, drop, hit, death} from '../curves.mjs'
+import {rotate, transforms, vertices, bounds} from '../rig.mjs'
 
 export const id = 'glaze_darter'
+
+const {sin, cos, asin, atan2, hypot, round, floor, abs, min, max, PI} = Math
+const rad = v => v * PI / 180, deg = v => v * 180 / PI
+// Where a point of an upright part lands once the part is turned about its pivot.
+const turned = (point, {pitch = 0, yaw = 0, roll = 0, pivot}) =>
+ rotate(point.map((v, i) => v - pivot[i]), [pitch, yaw, roll].map(rad)).map((v, i) => v + pivot[i])
+
+// Wings are built upright from the root and laid flat. `inner` and `outer` are the lengths
+// before and after the nodus, the flexible joint halfway along the leading edge.
+const wings = {
+ fore: {root: [3.4, 27, -2.5], lift: 13, sweep: -11, tilt: 9, inner: 12, outer: 16, chord: [7, 7]},
+ hind: {root: [3.4, 26, 3], lift: 5, sweep: 13, tilt: 7, inner: 12, outer: 15, chord: [10, 8]}
+}
+const wingNames = sides.flatMap(s => Object.keys(wings).map(kind => ({s, kind, name: 'wing_' + kind + '_' + side(s)})))
+// Width, height, length and slope of each part of the abdomen, from the thorax to the tip.
+const abdomen = [[6, 6, 3, 9], [5, 6, 4, 6], [4, 4, 4, 3], [3, 4, 4, 1], [3, 3, 5, -1], [4, 3, 5, -3], [5, 4, 5, -4], [4, 3, 3, -3]]
+const tail = abdomen.map((_, i) => 'tail_' + i)
+// Hip, knee and foot of each leg on the left side.
+const legs = [
+ [[2.4, 15.8, -7], [4.6, 13.6, -9.6], [2.8, 10.6, -12.8]],
+ [[2.6, 15.4, -4.5], [6.2, 12.6, -6.4], [4.2, 8.4, -9]],
+ [[2.6, 15.4, -2], [6.8, 12.4, -2.2], [4.8, 7.4, -5]]
+]
 
 export function model(creature) {
  const {bone, box} = creature(id, {
   story: 'A dragonfly patrols the lantern row on four painted panes. It stops in midair to check each flame.',
   role: 'Creature', health: 10, collision: {width: .8, height: .9}, yaw: .72, pitch: .42, floats: true
  })
- bone('heart', 0, 20, 0, null)
- box('marble', 0, 20, 0, 8, 8, 10)
- box('glaze', 0, 24, 0, 6, 2, 9)
- box('glaze', 0, 20, -4, 9, 5, 2)
- box('marble', 0, 20, 6.5, 6, 6, 4)
+ // A thin rod between two points.
+ function rod(paint, a, b, w = 1, d = 1) {
+  const way = b.map((v, i) => v - a[i]), long = hypot(...way)
+  box(paint, ...a.map((v, i) => (v + b[i]) / 2), w, round(long), d, {pitch: deg(asin(-way[2] / long)), roll: deg(atan2(way[0], -way[1]))})
+ }
+ // The heart carries place and heading, the core inside it pitch and roll.
+ bone('heart', 0, 21, 0, null)
+ bone('core', 0, 21, 0)
+ box('darter_flank', 0, 21, -1.5, 9, 10, 10, {pitch: 18})
+ box('darter_saddle', 0, 26.3, .2, 7, 3, 9, {pitch: 12})
+ box('marble', 0, 20.8, 5.2, 7, 7, 5, {pitch: 10})
+ box('plates', 0, 16.6, -3.6, 7, 4, 9, {pitch: 7})
+ box('collar', 0, 21.6, -7.6, 6, 7, 2, {pitch: 12})
+ for (const s of sides) for (const {root: [x, y, z]} of Object.values(wings)) box('brass', s * (x - .4), y - .6, z, 3, 2, 4, {pitch: 10})
 
- bone('head', 0, 20, -5)
- box('marble', 0, 20, -8, 8, 7, 5)
- box('ivory', 0, 17, -10, 4, 3, 3)
+ bone('head', 0, 21.6, -8.6, 'core')
+ box('glaze', 0, 21.6, -9, 4, 4, 3)
+ box('marble', 0, 22, -10.6, 9, 7, 3)
  for (const s of sides) {
-  box('glaze', s * 4, 21.5, -8.5, 5, 6, 5)
-  box('eye', s * 4.3, 21.5, -10, 4, 5, 4)
-  box('ivory', s * 2, 25.5, -10, 1, 4, 1, {pitch: -24, roll: -s * 16})
+  const at = [s * 4.1, 22.8, -13], turn = {yaw: -s * 16, roll: s * 12, pivot: at}
+  for (const [part, ...size] of [['core', 7, 7, 7], ['side', 9, 5, 5], ['top', 5, 9, 5], ['front', 5, 5, 9]]) box('darter_eye:' + part + ':' + s, ...at, ...size, turn)
+ }
+ box('brass', 0, 24.6, -13.2, 1, 3, 6)
+ box('darter_face', 0, 20, -16, 5, 4, 3, {pitch: 8})
+ box('ivory', 0, 17.6, -15.2, 4, 2, 3)
+ for (const s of sides) box('glaze', s * 1.4, 22.6, -17.6, 1, 3, 1, {pitch: -38, roll: -s * 22})
+ bone('jaw', 0, 17, -13.2, 'head')
+ box('glaze', 0, 16.2, -14.8, 3, 1, 3)
+
+ for (const {s, kind, name} of wingNames) {
+  const {root: [x, y, z], lift, sweep, tilt, inner, outer, chord} = wings[kind]
+  const root = [s * x, y, z], turn = {pitch: sweep, yaw: s * tilt, roll: -s * (90 - lift), pivot: root}
+  bone(name, ...root, 'core')
+  box('glaze', root[0], y + 1, z, 2, 3, 3, turn)
+  box('darter_spar', root[0], y + 1 + inner / 2, z - 1, 1, inner, 1, turn)
+  box('darter_wing:' + kind + ':0', root[0], y + 1 + inner / 2, z - .5 + chord[0] / 2, 0, inner, chord[0], turn)
+  const bend = y + 1 + inner
+  bone(name + '_tip', ...turned([root[0], bend, z - 1], turn), name)
+  box('brass', root[0], bend, z - 1, 2, 2, 2, turn)
+  box('darter_spar', root[0], bend + outer / 2, z - 1, 1, outer, 1, turn)
+  box('darter_wing:' + kind + ':1', root[0], bend + outer / 2, z - .5 + chord[1] / 2, 0, outer, chord[1], turn)
+  box('pearl', root[0], bend + outer - 3.5, z - .7, 2, 3, 2, turn)
  }
 
- for (const s of sides) for (const [name, z, sweep, lift] of [['fore', -2, 14, 26], ['hind', 3, -24, 12]]) {
-  bone('wing_' + name + '_' + side(s), s * 3, 24, z)
-  const turn = {yaw: s * sweep, roll: s * lift, pivot: [s * 3, 24, z]}
-  box('glaze', s * 5.5, 24, z, 5, 2, 3, turn)
-  box('pane', s * 13.5, 24, z, 12, 1, 6, turn)
-  box('pane', s * 24.5, 24, z + .5, 10, 1, 8, turn)
-  box('pane', s * 31, 24, z + .5, 3, 1, 5, turn)
+ for (const s of sides) legs.forEach((joints, i) => {
+  const [hip, knee, foot] = joints.map(([x, y, z]) => [s * x, y, z]), name = side(s) + '_' + i
+  bone('leg_' + name, ...hip, 'core')
+  rod('glaze', hip, knee)
+  bone('shin_' + name, ...knee, 'leg_' + name)
+  rod('darter_shin', knee, foot)
+ })
+
+ let at = [0, 20.4, 7]
+ abdomen.forEach(([w, h, d, slope], i) => {
+  const turn = {pitch: slope, pivot: at}
+  bone(tail[i], ...at, i ? tail[i - 1] : 'core')
+  box(i % 2 ? 'glaze' : 'brass', 0, at[1], at[2] + .2, w + 1, h + 1, 1, turn)
+  box('darter_segment', 0, at[1], at[2] + d / 2, w, h, d, turn)
+  at = turned([0, at[1], at[2] + d], turn)
+ })
+ for (const s of sides) box('glaze', s * 1.6, at[1], at[2] + 1.4, 1, 1, 4, {yaw: s * 10})
+ box('brass', 0, at[1], at[2] + .2, 3, 3, 1)
+ box('pearl', 0, at[1], at[2] + 2, 2, 2, 3)
+}
+
+export const paints = ({ramps, cutouts, clamp, cluster, hash, flow, motif, porcelain, stone, glaze, gilt}) => {
+ cutouts.add('darter_wing')
+ const {marble, cobalt, petal, glow, gold, maw} = ramps
+ // Compound eye: a dark dome that lightens towards the top, pricked with staggered facets.
+ // The front plate holds one moonlit glint and the dark false pupil that seems to follow whoever looks.
+ const lens = [maw[0], cobalt[0], cobalt[1], cobalt[2], cobalt[3], petal[3], petal[4], petal[5]]
+ function darter_eye({side, x, y, W, H}, part, way) {
+  const px = way > 0 ? W - 1 - x : x
+  if (part === 'front' && side === 1) {
+   if (y === 0 && (px === 1 || px === 2) || y === 1 && px === 1) return glow[5]
+   if (y === 0 && px === 3 || y === 1 && px === 2) return glow[2]
+   if (y > 1 && y < 4 && px > 1 && px < 4) return maw[y === 2 && px === 2 ? 1 : 0]
+  }
+  const pit = y % 2 && (x + floor(y / 2) * 2) % 4 === 1 ? -1 : (x + y) % 5 === 0 ? .5 : 0
+  const base = side === 4 ? {top: 6, core: 5}[part] ?? 4.4 : side === 5 ? 0 : {top: 5, core: 4, front: 3.6, side: 3.4}[part] - (y + .5) / H * (part === 'top' ? 1 : part === 'core' ? 3 : 2) - (side === 3 ? 1 : 0)
+  return lens[clamp(base + pit, 7)]
  }
- for (const s of sides) for (let i = 0; i < 3; i++) {
-  bone('leg_' + side(s) + '_' + i, s * 3, 17, i * 3 - 3)
-  box('ivory', s * 4.5, 15.5, i * 3 - 3, 4, 1, 1, {roll: -s * 38})
-  box('ivory', s * 6, 12.6, i * 3 - 3, 1, 4, 1)
+ // Two broad glaze stripes slant across the marble flanks. Only the first has a gilt seam.
+ function darter_flank(f) {
+  const {side, x, y, W} = f, [along] = flow(f)
+  if (side === 0 || side === 2) {
+   const k = along + .4 * y - 3.4
+   if (k >= 0 && k < 1) return gilt(f, 3)
+   if (k >= 1 && k < 3 || k >= 6 && k < 8) return glaze({...f, y: max(1, y), H: f.H + 4})
+   return stone(f, 1)
+  }
+  if (side === 1) return abs(x + .5 - W / 2) < 1.6 ? glaze({...f, y: max(1, y)}) : stone(f, 1)
+  return stone(f)
  }
- let z = 8, y = 20
- for (let i = 0; i < 5; i++) {
-  const w = [5, 4, 4, 3, 3][i]
-  bone('tail_' + i, 0, y, z, i ? 'tail_' + (i - 1) : 'heart')
-  box('marble', 0, y, z + 2, w, w, 4)
-  box('glaze', 0, y, z + 5, w + 1, w + 1, 3)
-  if (i === 4) box('lamp', 0, y, z + 8, 2, 2, 4)
-  z += 6
+ function darter_saddle(f) {
+  const {side, x, y, W, H} = f
+  if (side !== 4) return glaze(f)
+  if (min(x, W - 1 - x) === 0) return gilt(f, 3)
+  const height = motif(x, y, W, H, 1)
+  return height ? porcelain(height) : glaze({...f, side: 1, y: max(1, min(H - 2, y))})
  }
+ // Each part of the abdomen wears a glaze saddle that widens towards the next ring.
+ function darter_segment(f) {
+  const {side, x, y, W, H} = f, [along] = flow(f)
+  if (side === 5) return stone(f)
+  if (side === 1 || side === 3) return glaze(f)
+  const far = along / (side === 4 ? H : W), deep = side === 4 ? abs(x + .5 - W / 2) / W : .5 + (y + .5) / H * .7
+  return deep < .2 + far * .75 ? glaze({...f, side: 1, y: 2, H: 9}) : stone(f, 1)
+ }
+ const darter_spar = f => f.side > 3 ? glaze(f) : cobalt[clamp(1 + (f.y % 5 === 1 ? 2 : 0) + (cluster(f.x, f.y, f.W, f.H, f.side) > .7 ? 1 : 0), 5)]
+ const darter_shin = f => f.y === 0 && f.side < 4 ? gold[4] : f.y === f.H - 1 && f.side < 4 ? cobalt[1] : stone(f, 1)
+ function darter_face(f) {
+  const {side, x, y, W} = f
+  if (side === 1) {
+   const X = abs(x + .5 - W / 2)
+   if (y === 0 && X < 2 || y === 1 && X < 1) return cobalt[y ? 2 : 4]
+   if (y === 3 && X > 1) return marble[3]
+  }
+  return stone(f, 1)
+ }
+ const glass = Object.fromEntries(Object.entries(plans).map(([kind, plan]) => [kind, glaziery(plan, hash)]))
+ function darter_wing({side, x, y, W, H}, kind, part) {
+  if (side !== 0 && side !== 2) return
+  const across = side === 2 ? x : W - 1 - x, along = H - 1 - y + (Number(part) ? wings[kind].inner : 0)
+  const [ramp, step] = glass[kind][across]?.[along] ?? []
+  return ramp && ramps[ramp][step]
+ }
+ return {darter_eye, darter_flank, darter_saddle, darter_segment, darter_spar, darter_shin, darter_face, darter_wing}
+}
+
+// Leaded glass. `edge` holds the last row of glass behind the leading edge at a few columns,
+// `long` the veins that run outwards and `short` the bars between them.
+const plans = {
+ fore: {
+  length: 28, rows: 7, edge: [[0, 2], [4, 4], [10, 5], [16, 6], [22, 6], [25, 5], [27, 2]],
+  long: [[[0, 1], [5, 2], [11, 3], [26, 3]]],
+  short: [[5, 0, 2], [11, 0, 3], [17, 0, 3], [23, 0, 3], [8, 3, 5], [14, 3, 6], [20, 3, 6]]
+ },
+ hind: {
+  length: 27, rows: 10, edge: [[0, 5], [2, 8], [6, 9], [11, 9], [16, 7], [22, 6], [24, 5], [26, 2]],
+  long: [[[0, 1], [5, 2], [11, 3], [25, 3]], [[0, 3], [5, 5], [11, 6], [20, 6]]],
+  short: [[5, 0, 2], [11, 0, 3], [17, 0, 3], [22, 0, 3], [8, 3, 6], [14, 3, 6], [19, 3, 6], [5, 6, 9], [11, 6, 9]]
+ }
+}
+function between(points, at) {
+ const next = points.findIndex(([x]) => x >= at)
+ if (next <= 0) return points.at(next)[1]
+ const [[x0, y0], [x1, y1]] = [points[next - 1], points[next]]
+ return y0 + (y1 - y0) * (at - x0) / (x1 - x0)
+}
+const clampTone = v => max(3, min(8, round(v)))
+function glaziery({length, rows, edge, long, short}, hash) {
+ const grid = Array.from({length: rows}, () => Array(length)), last = c => round(between(edge, c))
+ const inside = (c, r) => c >= 0 && c < length && r >= 0 && r <= last(c), vein = Array.from({length: rows}, () => Array(length).fill(0))
+ for (let c = 0; c < length; c++) {
+  vein[last(c)][c] = 1
+  for (let r = min(last(c), last(min(length - 1, c + 1))); r < last(c); r++) vein[r + 1][c] = 1
+  for (const line of long) if (c >= line[0][0] && c <= line.at(-1)[0]) { const r = round(between(line, c)); if (inside(c, r)) vein[r][c] = 2 }
+ }
+ for (const [c, a, b] of short) for (let r = a; r <= b; r++) { const k = c + floor((r - a) / 3); if (inside(k, r) && !vein[r][k]) vein[r][k] = 1 }
+ // Flood each pane and give it one tint: deep at the root, clear in the middle, pale outside.
+ const seen = Array.from({length: rows}, () => Array(length)); let pane = 0
+ for (let r = 0; r < rows; r++) for (let c = 0; c < length; c++) if (inside(c, r) && !vein[r][c] && seen[r][c] === undefined) {
+  const queue = [[c, r]]; seen[r][c] = pane
+  while (queue.length) {
+   const [a, b] = queue.pop()
+   for (const [i, j] of [[a + 1, b], [a - 1, b], [a, b + 1], [a, b - 1]]) if (inside(i, j) && !vein[j][i] && seen[j][i] === undefined) { seen[j][i] = pane; queue.push([i, j]) }
+  }
+  pane++
+ }
+ for (let r = 0; r < rows; r++) for (let c = 0; c < length; c++) {
+  if (!inside(c, r)) continue
+  const out = c / length
+  if (vein[r][c] === 2) grid[r][c] = ['cobalt', 1 + (c % 6 === 0 ? 1 : 0)]
+  else if (vein[r][c]) grid[r][c] = ['cobalt', r === last(c) ? 3 : 2]
+  else {
+   const corner = !inside(c - 1, r) || vein[r][c - 1] || r && vein[r - 1][c], clear = seen[r][c] % 4 === 2 && out > .2
+   grid[r][c] = clear ? undefined : ['petal', clampTone(4 + out * 3 + (corner ? 1 : 0))]
+  }
+ }
+ return grid
 }
 
 export const motion = {
+ fine: true,
  clips: [
-  {key: 'idle', length: 2, loop: true}, {key: 'fly', length: .8, loop: true, travel: true},
-  {key: 'dart', length: 1.6, gesture: true}, hit(), death(1.6)
+  {key: 'idle', length: 2.6, loop: true}, {key: 'fly', length: 1, loop: true, travel: true},
+  {key: 'dart', length: 2, gesture: true}, hit(), death(2.4)
  ],
- beat(p, u, cycles, amount) {
-  for (const s of sides) {
-   p.turn('wing_fore_' + side(s), 0, 0, s * amount * wave(u, 0, cycles))
-   p.turn('wing_hind_' + side(s), 0, 0, s * amount * wave(u, .25, cycles))
+ // `at` counts wing beats. The hind pair works half a beat behind the fore pair.
+ beat(p, at, amount, {twist = 10, flex = 7, lift = 0, sweep = 0} = {}) {
+  for (const {s, kind, name} of wingNames) {
+   const t = at + (kind === 'hind' ? .5 : 0)
+   p.turn(name, twist * cos(2 * PI * t), s * sweep, s * (amount * sin(2 * PI * t) + lift))
+   p.turn(name + '_tip', 0, 0, s * flex * sin(2 * PI * (t - .2)))
   }
  },
- legs(p, pitch) {
-  for (const s of sides) for (let i = 0; i < 3; i++) p.turn('leg_' + side(s) + '_' + i, pitch)
+ // Bend the abdomen as one curve. Positive `pitch` lowers the tip, positive `yaw` swings it to the left.
+ curl(p, pitch, yaw = 0) {
+  tail.forEach((name, i) => {
+   const share = i < 2 ? .6 : 1.1
+   p.turn(name, (typeof pitch === 'function' ? pitch(i) : pitch) * share, (typeof yaw === 'function' ? yaw(i) : yaw) * share)
+  })
  },
+ basket(p, fold, spread = 0) {
+  for (const s of sides) for (let i = 0; i < 3; i++) {
+   p.turn('leg_' + side(s) + '_' + i, fold * (1 - i * .15), 0, s * spread)
+   p.turn('shin_' + side(s) + '_' + i, -fold * 1.3)
+  }
+ },
+ // Dead still, a quick slide to the left, a look back, and a slide home.
  idle(p, u) {
-  p.move('heart', .8 * wave(u, .25), 1.2 * wave(u))
-  motion.beat(p, u, 8, 20)
-  p.turn('head', 0, 9 * wave(u))
-  for (let i = 0; i < 5; i++) p.turn('tail_' + i, 3 * wave(u, i * .1) + 2)
+  motion.beat(p, u * 13, 17)
+  const at = v => stops(v, [[.12, 0], [.24, 1], [.6, 1], [.72, 0]])
+  const sway = v => stops(v, [[.1, 0], [.15, 1], [.22, -.8], [.3, 0], [.58, 0], [.63, -1], [.7, .8], [.78, 0]])
+  p.move('heart', 6 * at(u), 1.2 * at(u) + .25 * wave(u, 0, 13), 0)
+  p.turn('core', 0, 0, -11 * sway(u))
+  p.turn('heart', 0, -4 * hold(u, .3, .36, .52, .6))
+  p.turn('head', 5 * hold(u, .84, .88, .93, .98), stops(u, [[.02, 0], [.07, -20], [.2, -16], [.3, 0], [.34, 0], [.4, 24], [.66, 18], [.76, 0]]), stops(u, [[.36, 0], [.42, -10], [.5, -10], [.56, 8], [.64, 8], [.74, 0]]))
+  p.turn('jaw', -12 * (hold(u, .42, .45, .46, .5) + hold(u, .5, .53, .54, .58)))
+  motion.curl(p, i => .5 * wave(u, i * .04, 2), i => -3.4 * sway(u - .015 - i * .008))
+  motion.basket(p, 3 * wave(u, .1, 1))
+  for (const s of sides) p.turn('shin_' + side(s) + '_0', 14 * (hold(u, .84, .88, .89, .93) + hold(u, .91, .94, .95, .99)))
  },
+ // Nose down behind long strokes, legs tucked, with a slow bank from side to side.
  fly(p, u) {
-  p.turn('heart', -10)
-  p.move('heart', 0, .8 * wave(u))
-  motion.beat(p, u, 4, 26)
-  motion.legs(p, -30)
-  for (let i = 0; i < 5; i++) p.turn('tail_' + i, 2 + 2 * wave(u, i * .1), 3 * wave(u, i * .1))
+  motion.beat(p, u * 5, 27, {twist: 16, flex: 9, sweep: -4})
+  p.move('heart', 1.4 * wave(u, .25), .5 * wave(u, 0, 5) + .6 * wave(u, .1))
+  p.turn('heart', 0, -3 * wave(u, .1))
+  p.turn('core', -11, 0, 7 * wave(u))
+  p.turn('head', 7, 2 * wave(u, .05), -5 * wave(u))
+  motion.curl(p, i => -.4 + .5 * wave(u, i * .05), i => 1.1 * wave(u, .1 + i * .05))
+  motion.basket(p, 16)
  },
+ // Draw back and hang, shoot forward, brake with the abdomen under the body, then drift home.
  dart(p, u) {
-  const pull = hold(u, 0, .25, .3, .42), rush = hold(u, .32, .46, .55, .95)
-  p.move('heart', 0, 2 * pull, 7 * pull - 14 * rush)
-  p.turn('heart', 18 * pull - 14 * rush, 0, 10 * rush)
-  motion.beat(p, u, 8, 28)
-  motion.legs(p, -40 * rush)
-  for (let i = 0; i < 5; i++) p.turn('tail_' + i, 4 * pull - 4 * rush)
+  const pull = hold(u, .04, .24, .31, .36), rush = hold(u, .3, .36, .41, .47), brake = hold(u, .41, .49, .56, .72)
+  motion.beat(p, u * 10, 17 + 6 * pull + 10 * rush + 14 * brake, {twist: 10 + 8 * rush, lift: 10 * pull + 6 * brake, sweep: 12 * pull - 13 * rush + 12 * brake})
+  p.move('heart', 0, stops(u, [[.04, 0], [.24, 2.5], [.31, 2.5], [.42, 0], [.52, 5], [.6, 4.5], [.9, 0]]), stops(u, [[.04, 0], [.24, 7], [.31, 7.6], [.45, -17], [.6, -17.5], [.94, 0]]))
+  p.turn('core', 13 * pull - 20 * rush + 16 * brake - 4 * hold(u, .66, .74, .84, .95))
+  p.turn('head', -10 * pull + 14 * rush - 12 * brake)
+  p.turn('jaw', -26 * hold(u, .38, .42, .5, .56))
+  motion.curl(p, i => 2.6 * hold(u - i * .006, .06, .24, .31, .37) - 1 * rush + 5 * hold(u - i * .008, .42, .52, .58, .76) - 3 * wobble(u, .74, 5, 9))
+  motion.basket(p, -10 * pull + 18 * rush - 26 * brake, 8 * brake)
  },
  hit(p, u) {
-  const k = breath(u)
-  p.turn('heart', 12 * k, 0, 20 * k)
-  motion.beat(p, u, 2, 30)
+  const k = accent(u, .2, .2, .75), late = accent(u, .32, .24, .66)
+  motion.beat(p, u * 2, 17, {lift: 26 * k})
+  p.move('heart', 2.5 * k, 3 * k, 3.5 * k)
+  p.turn('heart', 0, 12 * k)
+  p.turn('core', 16 * k, 0, 20 * k)
+  p.turn('head', -20 * late, -16 * k, -14 * late)
+  p.turn('jaw', -20 * k)
+  motion.curl(p, i => 3 * accent(u, .22 + i * .02, .2, .6), i => -3 * accent(u, .24 + i * .02, .2, .55))
+  motion.basket(p, -16 * k, 14 * k)
  },
+ // The beat stumbles, a last climb stalls, and the darter rolls over and drops onto its back.
+ // The wings trail above the fall and slap down flat, then the legs close.
  death(p, u) {
-  const sink = smooth(u / .7)
-  p.move('heart', 0, -13.2 * sink)
-  p.turn('heart', -10 * hold(u, 0, .3, .5, .75), 200 * sink)
-  for (const s of sides) {
-   p.turn('wing_fore_' + side(s), 0, -s * 16 * sink, -s * 22 * sink)
-   p.turn('wing_hind_' + side(s), 0, 0, -s * 10 * sink)
+  const climb = 7 * ramp(u, .06, .27), fall = drop(u, .29, .56), bounce = hold(u, .57, .61, .62, .67)
+  const alive = 1 - ramp(u, .22, .4), phase = u < .1 ? u * 12 : 1.2 + (u - .1) * 9
+  for (const {s, kind, name} of wingNames) {
+   const t = phase + (kind === 'hind' ? .5 : 0) + (s < 0 ? .3 * ramp(u, .05, .2) : 0), late = kind === 'hind' ? .015 : 0
+   const trail = stops(u - late, [[.08, 0], [.24, s < 0 ? 44 : 14], [.29, s < 0 ? 44 : 14], [.4, -34], [.54, -40], [.6, -wings[kind].lift]])
+   p.turn(name, 8 * alive * cos(2 * PI * t), 0, s * ((s < 0 ? 24 : 18) * alive * sin(2 * PI * t) + trail - 8 * bounce))
+   p.turn(name + '_tip', 0, 0, s * (8 * alive * sin(2 * PI * (t - .2)) - 9 * hold(u, .34, .44, .54, .59) - 6 * bounce - ramp(u, .6, .7)))
   }
-  motion.legs(p, -58 * sink)
-  for (let i = 0; i < 5; i++) p.turn('tail_' + i, 0, 9 * sink)
+  p.turn('heart', 0, stops(u, [[.08, 0], [.2, 40], [.56, 330], [.64, 345]]))
+  p.move('heart', 3 * sin(2 * PI * ramp(u, .12, .56)), 0, 3 * (cos(2 * PI * ramp(u, .12, .56)) - 1))
+  p.turn('core', stops(u, [[0, 0], [.06, 10], [.2, 16], [.36, -8], [.56, 0]]), 0, stops(u, [[0, 0], [.07, 11], [.15, -12], [.24, 16], [.46, 180]]))
+  p.turn('head', stops(u, [[0, 0], [.08, -12], [.2, 8], [.5, -8], [.57, 6], [.62, -8], [.7, 4]]), 0, 10 * hold(u, .1, .2, .4, .56))
+  motion.curl(p, i => stops(u - i * .006, [[0, 0], [.1, 4], [.2, 3], [.4, 5], [.54, 4], [.62, -5], [.72, -3.4]]), i => 3 * hold(u, .1, .3, .44, .58))
+  const twitch = hold(u, .8, .83, .84, .9)
+  motion.basket(p, stops(u, [[0, 0], [.1, -18], [.5, -14], [.66, 6], [.78, 30]]) - 12 * twitch, stops(u, [[0, 0], [.1, 14], [.56, 16], [.78, -8]]))
+  // Fall towards the floor, but let no hanging wing reach through it on the way.
+  const low = bounds(vertices(p.bones, p.pose)).low[1]
+  p.move('heart', 0, max(-low, climb * (1 - fall) - low * fall) + 2.4 * bounce)
  }
 }

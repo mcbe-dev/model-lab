@@ -6,13 +6,13 @@ A dragonfly patrols the lantern row on four painted panes. It stops in midair to
 
 [Standalone add-on](glaze_darter.mcaddon) · [Blockbench project](glaze_darter.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:glaze_darter ~ ~ ~`. This creature rig has 17 bones and 51 cubes. The entity has 10 health. It plays `dart` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:glaze_darter ~ ~ ~`. This creature rig has 32 bones and 85 cubes. The entity has 10 health. It plays `dart` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 8.9 s
+### All animations · 11.3 s
 
 ![glaze_darter full animation reel](previews/glaze_darter-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/glaze_darter-idle.gif) · 2 s · loop | [Fly](previews/glaze_darter-fly.gif) · 0.8 s · loop |
+| [Idle](previews/glaze_darter-idle.gif) · 2.6 s · loop | [Fly](previews/glaze_darter-fly.gif) · 1 s · loop |
 |:---:|:---:|
 | ![glaze_darter idle](previews/glaze_darter-idle.gif) | ![glaze_darter fly](previews/glaze_darter-fly.gif) |
 
-| [Dart](previews/glaze_darter-dart.gif) · 1.6 s · hold | [Hit](previews/glaze_darter-hit.gif) · 0.4 s · hold |
+| [Dart](previews/glaze_darter-dart.gif) · 2 s · hold | [Hit](previews/glaze_darter-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![glaze_darter dart](previews/glaze_darter-dart.gif) | ![glaze_darter hit](previews/glaze_darter-hit.gif) |
 
-[Death](previews/glaze_darter-death.gif) · 1.6 s · hold
+[Death](previews/glaze_darter-death.gif) · 2.4 s · hold
 
 ![glaze_darter death](previews/glaze_darter-death.gif)
 

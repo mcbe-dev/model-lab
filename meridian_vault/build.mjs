@@ -107,7 +107,7 @@ for(const p of products){
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:{default:'textures/entity/'+id},materials:{default:'entity_emissive_alpha'},
   animations:{...aliases,state:ctl},scripts:{animate:['state']},render_controllers:[rc],
-  spawn_egg:p.egg?{base_color:p.egg[0],overlay_color:p.egg[1]}:{base_color:{calibrate:'#292338',bow:'#eadcb9',pinch:'#8e5739',bank:'#283e58',present:'#fff2cc',chime:'#142536',weigh:'#232d40',invert:'#e8d7ab',toll:'#76452a',unseal:'#146564',inscribe:'#352641'}[p.action],overlay_color:{calibrate:'#efbf69',bow:'#d35e43',pinch:'#ffe494',bank:'#3de5bc',present:'#46617a',chime:'#0cbfc7',weigh:'#f3c66e',invert:'#10cdb8',toll:'#ffe7a2',unseal:'#ffde88',inscribe:'#32dfd2'}[p.action]}
+  spawn_egg:{base_color:p.egg[0],overlay_color:p.egg[1]}
  }}}
  files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
   description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false},

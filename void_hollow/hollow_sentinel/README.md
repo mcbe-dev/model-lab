@@ -8,7 +8,7 @@ The Sentinel keeps its fists raised until it hears the right knock. Three taps f
 
 [Blockbench project](hollow_sentinel.bbmodel) · [Individual add-on](hollow_sentinel.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-81 cubes · 46 bones · 256×256 atlas · [32×32 gallery icon](hollow_sentinel.png)
+132 cubes · 60 bones · 320×256 atlas · [32×32 gallery icon](hollow_sentinel.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 8 clips
 
-### All animations · 18.75 s
+### All animations · 19.55 s
 
 ![hollow_sentinel full animation reel](previews/hollow_sentinel-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/hollow_sentinel-summon.gif) · 1.2 s · hold | [Idle](previews/hollow_sentinel-idle.gif) · 3.2 s · loop |
+| [Summon](previews/hollow_sentinel-summon.gif) · 1.2 s · hold | [Idle](previews/hollow_sentinel-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![hollow_sentinel summon](previews/hollow_sentinel-summon.gif) | ![hollow_sentinel idle](previews/hollow_sentinel-idle.gif) |
 

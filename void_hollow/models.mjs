@@ -6,6 +6,8 @@ import {addKin} from './kin.mjs'
 import {addKith} from './kith.mjs'
 import {addMachines} from './machines.mjs'
 import {addBlocks,spire} from './blocks.mjs'
+import {addRig} from './rigs/kit.mjs'
+import hollowSentinel from './rigs/hollow_sentinel.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
  const bones=[]
@@ -82,40 +84,7 @@ const sides=[-1,1]
   tail(s*11,1,2.5,2,4,2,'pink')
  }
 }
-{
- const bone=product('hollow_sentinel','A towering guardian assembled from the same stone as the Eye Reliquary. Its paired fists float free of the shoulder plates.',22,54,'Both fists rise above the mask and slam into the floor together.')
- const body=bone('body',0,20,0)
- body(0,9,0,6,5,6,'rock')
- body(0,12,0,10,6,8,'armor')
- body(0,15,0,14,3,10,'trim')
- body(0,17,0,16,10,10,'armor')
- body(0,17,-5.5,10,10,1,'sigil')
- body(0,21,5.5,8,4,1,'crest')
- body(0,27,0,8,2,7,'amethyst')
- const head=bone('head',0,29,0)
- head(0,28,-1,12,10,10,'eye')
- head(0,37,-1,14,2,11,'trim')
- head(0,26,-4,5,3,3,'bone')
- for(const s of sides){
-  head(6*s,36,0,3,6,3,'bone')
-  head(7*s,41,0,2,3,2,'ivory')
-  body(s*10,22,0,7,7,11,'armor')
-  body(s*10,28,0,8,2,12,'trim')
-  body(s*11,30,0,4,2,7,'rock')
-  body(s*6,13,-5,2,7,2,'bone')
-  const hand=bone('hand_'+side(s),s*15,15,-2)
-  hand(15*s,10,-2,9,10,10,'armor')
-  hand(15*s,18,-2,10,3,11,'trim')
-  hand(15*s,11,-7.5,7,7,1,'sigil')
-  for(let j=-1;j<=1;j++)hand((15+j*3)*s,7,-4,2,4,5,'bone')
-  hand(11*s,9,-6,3,5,4,'rock')
-  const foot=bone('foot_'+side(s),s*5,10,0)
-  foot(5*s,4,0,6,7,6,'armor')
-  foot(5*s,3,0,7,2,7,'amethyst')
-  foot(5*s,0,-1,8,4,10,'rock')
-  foot(5*s,0,-6,6,2,2,'bone')
- }
-}
+addRig(product,products,hollowSentinel)
 {
  const b=product('rift_cluster','A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds.',8,23,null,7)('base',0,0,0)
  // Broken basalt with a dark rift. Crystals fan out of it at different leans.

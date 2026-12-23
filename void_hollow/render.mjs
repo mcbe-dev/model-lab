@@ -172,7 +172,8 @@ for(const p of products){
  if(p.mob)save(p.out+'night',render(p,p.adult?1080:720,yaw,pitch,'idle',p.id==='gloom_moth'?.28:p.id==='rift_wyrm'?.55:0,'night'))
  const tex=enlarge(editorArt(p.tex),p.boss?2:Math.max(1,768/p.tex.width|0))
  save(p.out+'texture',tex)
- const iconView={
+ // A rig file may bring its own icon view: [center,turn,tilt,span].
+ const iconView=p.rig?.icon??{
   rift_wyrm:[60,0,0,240],eclipse_engine:[62,0,0,132],
   duskcap_bun:[15,0,0,32],lantern_kit:[11,.42,.18,34],
   shardback:[10,.36,.24,32],starfin:[14,.67,.22,46],moon_owlet:[15,0,0,34]

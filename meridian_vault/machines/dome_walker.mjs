@@ -39,6 +39,23 @@ function stand(q,feet=()=>({})){
  }
 }
 
+// In death the telescope slides out of its cradle, tips over the front lip of the turntable and leans there
+// with the bell on the floor. `free` is the length of barrel left behind the lip and `tip` 1 is contact.
+const lips=[[28.9,-7.5],[28.6,-8.5],[27.95,-10]]
+function spill(p,first,second,free,tip){
+ const [H,D]=[p.pose.heart,p.pose.dome],[A,B]=[frame(H),frame(D)],[h,d]=[H.position??[0,0,0],D.position??[0,0,0]]
+ const height=(x,y,z)=>{const v=[0,1,2].map(i=>B[i][0]*x+B[i][1]*(y-27.5)+B[i][2]*z+d[i]+(i===1?27.5:0));return A[1][0]*v[0]+A[1][1]*(v[1]-heart[1])+A[1][2]*v[2]+heart[1]+h[1]}
+ const cradle=angle=>{
+  const [s,c]=[sin(angle),cos(angle)],along=28.6*-s+8.5*c-free,over=max(...lips.map(([y,z])=>y*c-z*s))+2.1
+  return {y:over*c-along*s,z:-over*s-along*c,s,c}
+ }
+ const low=angle=>{const {y,z,s,c}=cradle(angle);return min(...[[2.5,10.9],[2,11.6],[1,12.1]].flatMap(([k,l])=>sides.map(i=>height(i*k,y-k*c-(l+first+second)*s,z+k*s-(l+first+second)*c))))}
+ let [a,b]=[0,1.3];for(let i=0;i<30;i++){const m=(a+b)/2;if(low(m)>.03)a=m;else b=m}
+ const {y,z}=cradle(a*tip)
+ p.turn('scope',-a*tip*deg);p.move('scope',0,y-31,z-.5)
+ p.move('tube',0,0,-first);p.move('lens',0,0,-second)
+}
+
 // The dome turns in steps of one tooth pair and its pinion runs the other way, 12 teeth on 8.
 function dial(q,yaw){
  q.turn('dome',0,yaw)
@@ -98,23 +115,23 @@ export default {
    b('gold',8.5*sin(t),27.45,8.5*cos(t),2,1,3,0,0,30*i)
   }
   for(const s of sides){
-   b('bronze',s*5.5,29.7,0,5,3,8)
-   b('bronze',s*4.8,29.4,0,3,3,13)
-   b('bronze',s*4.6,30,0,2,3,15)
-   b('bronze',s*5.3,32.6,0,4,3,7)
-   b('bronze',s*4.7,33.05,0,2,3,11)
-   b('bronze',s*4.1,35.15,0,2,2,7)
+   b('enamel',s*5.5,29.7,0,5,3,8)
+   b('enamel',s*4.8,29.4,0,3,3,13)
+   b('enamel',s*4.6,30,0,2,3,15)
+   b('enamel',s*5.3,32.6,0,4,3,7)
+   b('enamel',s*4.7,33.05,0,2,3,11)
+   b('enamel',s*4.1,35.15,0,2,2,7)
    // Ribs over the flank.
-   b('enamel',s*8.2,30,0,1,3,3)
-   b('enamel',s*7.2,33.3,0,1,4,2,s*28)
-   b('enamel',s*5.6,35.1,0,3,1,1,-s*32)
+   b('gold',s*8.2,30,0,1,3,3)
+   b('gold',s*7.2,33.3,0,1,4,2,s*28)
+   b('gold',s*5.6,35.1,0,3,1,1,-s*32)
   }
-  b('bronze',0,30.3,5.2,9,3,6)
-  b('bronze',0,33.3,4.6,8,3,4)
-  b('bronze',0,35.4,3,7,2,4)
-  b('enamel',0,30,8.4,3,3,1)
-  b('enamel',0,33.4,7.1,2,4,1,0,-28)
-  b('enamel',0,36.1,5.2,1,1,3,0,32)
+  b('enamel',0,30.3,5.2,9,3,6)
+  b('enamel',0,33.3,4.6,8,3,4)
+  b('enamel',0,35.4,3,7,2,4)
+  b('gold',0,30,8.4,3,3,1)
+  b('gold',0,33.4,7.1,2,4,1,0,-28)
+  b('gold',0,36.1,5.2,1,1,3,0,32)
   b('gold',0,36.6,3.4,5,1,4)
   b('gold',0,37.6,3.4,2,1,2)
   b('star',0,38.5,3.4,1,1,1)
@@ -180,8 +197,8 @@ export default {
    open(q,.16*hold(u,.18,.21,.36,.4)+.16*hold(u,.68,.71,.82,.86))
   }],
   walk:[1.2,(q,u)=>{
-   const lag=cos(TAU*(u-.03)),step=(4*u+.02)%1,thump=step<.7?sin(PI*step/.7)**2:0
-   q.move('heart',-1.5*lag,-1.1-.55*thump,.4*sin(2*TAU*u))
+   const lag=cos(TAU*(u+.05)),step=(4*u+.02)%1,thump=step<.7?sin(PI*step/.7)**2:0
+   q.move('heart',-2*lag,-1.1-.55*thump,.4*sin(2*TAU*u))
    q.turn('heart',-1.5+1.1*sin(2*TAU*u+.6),1.6*sin(TAU*u),2.4*lag)
    // The feet cover the ground at the walking speed of the entity: 20.4 units per second.
    const duty=.62,reach=7.6
@@ -229,28 +246,31 @@ export default {
    open(q,.3*hump(u,.05,.8))
   }
  },
- death:[2.4,'The front left knee gives way and the observatory crashes onto that corner. The other legs fold, the dome jumps off its teeth and the telescope slides out onto the floor.',(p,u)=>{
+ death:[2.4,'The front left knee gives way and the observatory crashes onto that corner. The rear left leg folds next, then both right legs. The dome jumps off its teeth and the telescope slides out over the edge until its lens rests on the floor.',(p,u)=>{
   const t=2.4*u
-  const buckle=drop((u-.14)/.17),fold=drop((u-.42)/.17),strain=hold(u,.31,.34,.4,.44)*sin(TAU*9*u)
-  const pitch=-13*buckle+9*fold+.8*strain-1.6*bounce(u,.64,.05),roll=-12*buckle+8*fold+.6*strain-1.2*bounce(u,.64,.05)
-  p.turn('heart',pitch,3*buckle,roll)
+  // Falls of the front left corner, the rear left corner and the right side.
+  const one=drop((u-.12)/.16),two=drop((u-.38)/.1),three=drop((u-.5)/.12),strain=hold(u,.28,.31,.35,.4)*sin(TAU*9*u)
+  const thud=1.4*bounce(u,.67,.045),knock=1.2*bounce(u,.505,.03)
+  p.turn('heart',-13*one+8*two+1*three+.8*strain-thud,3*one-1*two,-12*one-2.5*two+10.5*three+.6*strain+knock-thud)
   // Height of the lowest corner of the undercarriage over the floor.
-  const clear=keys(u,[.14,12.5],[.31,4.2,'in'],[.34,5],[.37,4.6],[.42,4.6],[.59,0,'in'],[.635,.9,'out'],[.68,0,'in'])
+  const clear=keys(u,[.12,12.5],[.28,4.4,'in'],[.31,5.1],[.34,4.7],[.38,4.7],[.48,1.6,'in'],[.505,2.1,'out'],[.53,1.6,'in'],[.62,0,'in'],[.665,.8,'out'],[.71,0,'in'])
   const R=frame(p.pose.heart),low=min(...[[2.1,12.44,2.1],[4,13,4.5],[7,14.5,7]].flatMap(([x,y,z])=>sides.flatMap(i=>sides.map(k=>R[1][0]*i*x+R[1][1]*(y-heart[1])+R[1][2]*k*z))))
   p.move('heart',0,clear-low-heart[1],0)
-  stand(p,({s,a})=>{
-   const first=s>0&&a<0,slip=first?keys(u,[.12,0],[.3,5,'in'],[.42,5],[.6,6,'in']):keys(u,[.14,0],[.3,s>0?2.5:.8,'in'],[.42,s>0?2.5:.8],...(s>0?[[.51,7.4],[.6,10,'out']]:[[.6,8.5,'in'],[.66,9,'out']]))
-   return {z:a*slip,loose:first?smooth((u-.14)/.14):smooth((u-.4)/.14)}
-  })
-  const off=drop((u-.5)/.12)
-  const dome=8*off-1.5*bounce(u,.68,.05)
-  p.turn('dome',-dome,keys(u,[0,0],[.1,8],[.16,4],[.3,-6],[.5,-6],[.66,-20,'out']),-.6*dome)
+  const slip={
+   '31':[[.11,0],[.27,5,'in'],[.5,5],[.62,6,'in']],
+   '33':[[.14,0],[.28,2,'in'],[.38,2],[.48,9.6,'in'],[.51,10,'out']],
+   '11':[[.14,0],[.28,.8,'in'],[.49,.8],[.58,8.2,'in'],[.65,9,'out']],
+   '13':[[.14,0],[.28,.8,'in'],[.5,.8],[.6,8.2,'in'],[.67,9,'out']]
+  },give={'31':.12,'33':.36,'11':.48,'13':.5}
+  stand(p,({a,key})=>({z:a*keys(u,...slip[key]),loose:smooth((u-give[key])/.14)}))
+  const off=drop((u-.54)/.1),dome=8*off-2*bounce(u,.69,.05)
+  p.turn('dome',-dome,keys(u,[0,0],[.08,8],[.13,4],[.27,-6],[.5,-6],[.68,4,'out']),-.6*dome)
   p.move('dome',0,8*sin(dome*1.15/deg),-.4*off)
-  p.turn('pinion',0,keys(u,[0,0],[.1,-12],[.16,-6],[.3,9],[.5,9],[.6,30,'out']))
-  const slide=keys(u,[.46,0],[.6,1,'in'],[.63,.9],[.67,1])
-  p.move('tube',0,0,-3.4*slide)
-  p.move('lens',0,0,-3.8*slide)
-  p.move('shutter1',-2.6*keys(u,[.24,0],[.31,.3,'in'],[.5,.3],[.61,1,'in'],[.65,.86],[.69,1]),0,0)
-  p.move('shutter3',.9*keys(u,[.5,0],[.61,1,'in'],[.65,.7],[.69,1]),0,0)
+  p.turn('pinion',0,keys(u,[0,0],[.08,-12],[.13,-6],[.27,9],[.5,9],[.62,30,'out']))
+  // The first crash shakes the doors and the draw tubes loose, the last one throws the telescope out.
+  const out=keys(u,[.26,0],[.31,.24,'out'],[.5,.28],[.6,.45,'in'],[.69,1,'out'],[.75,1],[.775,.9,'out'],[.81,1])
+  p.move('shutter1',-3.5*keys(u,[.25,0],[.3,.35,'out'],[.5,.35],[.6,1,'in'],[.64,.88],[.68,1]),0,0)
+  p.move('shutter3',2.6*keys(u,[.25,0],[.3,.12,'out'],[.5,.12],[.61,1,'in'],[.65,.86],[.69,1]),0,0)
+  spill(p,6.2*out,6.2*out,keys(u,[.56,9],[.7,3.5]),drop((u-.61)/.14))
  }]
 }

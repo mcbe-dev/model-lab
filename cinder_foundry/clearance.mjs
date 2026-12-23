@@ -7,12 +7,13 @@ const units = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
 function solids(bones, pose) {
  const space = transforms(bones, pose)
  return bones.flatMap(({name, cubes}) => cubes.map(cube => {
-  const local = cubeSpace(cube)
+  const local = cubeSpace(cube), center = space[name](local([0, 0, 0]))
+  // A squashed bone shrinks its cubes. Growth stays out of the test: only glow and bellows swell.
+  const reach = units.map(axis => Math.hypot(...space[name](local(axis)).map((v, i) => v - center[i])))
   return {
-   bone: name, paint: cube.paint,
-   center: space[name](local([0, 0, 0])),
+   bone: name, paint: cube.paint, center,
    axes: units.map(axis => space[name](local(axis, true), true)),
-   half: cube.size.map(v => v / 2)
+   half: reach.map((v, i) => Math.min(1, v / (cube.size[i] / 2 + (cube.inflate ?? 0))) * cube.size[i] / 2)
   }
  }))
 }

@@ -6,7 +6,7 @@ A furnace raft that rides a cushion of its own hot air. The big fan at the stern
 
 [Standalone add-on](fan_skiff.mcaddon) · [Blockbench project](fan_skiff.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:fan_skiff ~ ~ ~`. This creature rig has 6 bones and 26 cubes. The entity has 26 health. It plays `swerve` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:fan_skiff ~ ~ ~`. This creature rig has 16 bones and 69 cubes. The entity has 26 health. It plays `swerve` every twelve seconds at rest.
 
 <!-- clips:start -->
 

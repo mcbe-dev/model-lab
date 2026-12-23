@@ -6,7 +6,7 @@ A boiler on four wheels with a drill on its nose. It bores ore out of the quarry
 
 [Standalone add-on](auger_buggy.mcaddon) · [Blockbench project](auger_buggy.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:auger_buggy ~ ~ ~`. This creature rig has 12 bones and 36 cubes. The entity has 34 health. It plays `bore` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:auger_buggy ~ ~ ~`. This creature rig has 19 bones and 88 cubes. The entity has 34 health. It plays `bore` every twelve seconds at rest.
 
 <!-- clips:start -->
 

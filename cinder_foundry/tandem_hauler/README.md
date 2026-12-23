@@ -6,7 +6,7 @@ Two rotors and a boiler between them. It lifts crates of hot ingots from the cas
 
 [Standalone add-on](tandem_hauler.mcaddon) · [Blockbench project](tandem_hauler.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:tandem_hauler ~ ~ ~`. This creature rig has 5 bones and 32 cubes. The entity has 30 health. It plays `winch` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tandem_hauler ~ ~ ~`. This creature rig has 17 bones and 70 cubes. The entity has 30 health. It plays `winch` every twelve seconds at rest.
 
 <!-- clips:start -->
 

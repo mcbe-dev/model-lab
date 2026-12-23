@@ -6,7 +6,7 @@ A long kart with an anvil horn for a nose and drive wheels as tall as a coal bin
 
 [Standalone add-on](anvil_dragster.mcaddon) · [Blockbench project](anvil_dragster.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:anvil_dragster ~ ~ ~`. This vehicle rig has 46 bones and 92 cubes. The entity has 50 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:anvil_dragster ~ ~ ~`. This vehicle rig has 50 bones and 156 cubes. The entity has 50 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 

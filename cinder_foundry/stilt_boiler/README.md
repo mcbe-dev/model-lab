@@ -6,7 +6,7 @@ A boiler that walks the gantry on two long pistons. It blows its whistle at the 
 
 [Standalone add-on](stilt_boiler.mcaddon) · [Blockbench project](stilt_boiler.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:stilt_boiler ~ ~ ~`. This creature rig has 8 bones and 26 cubes. The entity has 30 health. It plays `whistle` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:stilt_boiler ~ ~ ~`. This creature rig has 16 bones and 73 cubes. The entity has 30 health. It plays `whistle` every twelve seconds at rest.
 
 <!-- clips:start -->
 

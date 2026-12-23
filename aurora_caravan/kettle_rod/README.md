@@ -1,12 +1,12 @@
 # Kettle Rod
 
-A hot rod built around the camp kettle. The stove engine up front breathes through a chimney with a turning wind cowl, the rear wheels are taller than the seat, and the tail hides a brass booster.
+A hot rod built around the camp kettle. The boiler up front stares through a round aurora window and breathes through a chimney with a turbine cowl, brass headers sweep into its side pipes, and the speckled kettle between the tall rear wheels hides a booster behind its firebox doors.
 
 ![Kettle Rod 3d](previews/kettle_rod-3d.png)
 
 Download the [standalone add-on](kettle_rod.mcaddon), open the [Blockbench project](kettle_rod.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:kettle_rod ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 131 cubes. The kart has 34 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:kettle_rod ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 62 bones and 254 cubes. The kart has 34 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 

@@ -6,7 +6,7 @@ The foundry built a furnace that could carry its own hammer. It still works the 
 
 [Standalone add-on](furnace_titan.mcaddon) · [Blockbench project](furnace_titan.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:furnace_titan ~ ~ ~`. This boss rig has 18 bones and 109 cubes. The entity has 500 health. It plays `stoke` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:furnace_titan ~ ~ ~`. This boss rig has 32 bones and 168 cubes. The entity has 500 health. It plays `stoke` every twelve seconds at rest.
 
 ## Commanded clips
 
@@ -21,11 +21,11 @@ These clips run from entity events and deal no damage.
 
 ## Animation gallery · 7 clips
 
-### All animations · 18.6 s
+### All animations · 18.4 s
 
 ![furnace_titan full animation reel](previews/furnace_titan-all.gif)
 
-idle → walk ×2 → slam → roar → stoke → hit → death
+idle → walk → slam → roar → stoke → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,11 +33,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/furnace_titan-idle.gif) · 4 s · loop | [Walk](previews/furnace_titan-walk.gif) · 1.6 s · loop |
+| [Idle](previews/furnace_titan-idle.gif) · 4 s · loop | [Walk](previews/furnace_titan-walk.gif) · 2 s · loop |
 |:---:|:---:|
 | ![furnace_titan idle](previews/furnace_titan-idle.gif) | ![furnace_titan walk](previews/furnace_titan-walk.gif) |
 
-| [Slam](previews/furnace_titan-slam.gif) · 2 s · hold | [Roar](previews/furnace_titan-roar.gif) · 2.4 s · hold |
+| [Slam](previews/furnace_titan-slam.gif) · 2.6 s · hold | [Roar](previews/furnace_titan-roar.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![furnace_titan slam](previews/furnace_titan-slam.gif) | ![furnace_titan roar](previews/furnace_titan-roar.gif) |
 
@@ -45,7 +45,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![furnace_titan stoke](previews/furnace_titan-stoke.gif) | ![furnace_titan hit](previews/furnace_titan-hit.gif) |
 
-[Death](previews/furnace_titan-death.gif) · 3 s · hold
+[Death](previews/furnace_titan-death.gif) · 3.4 s · hold
 
 ![furnace_titan death](previews/furnace_titan-death.gif)
 

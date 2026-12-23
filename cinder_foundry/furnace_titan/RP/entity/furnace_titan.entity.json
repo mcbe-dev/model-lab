@@ -48,7 +48,8 @@
         "overlay_color": "#fa8e16"
       },
       "particle_effects": {
-        "stock_smoke": "minecraft:balloon_gas_particle"
+        "stock_smoke": "minecraft:balloon_gas_particle",
+        "stock_spark": "minecraft:basic_crit_particle"
       }
     }
   }

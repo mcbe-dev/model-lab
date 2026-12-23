@@ -6,7 +6,7 @@ A pangolin that grew its scales from fallen roof tiles. When a lantern goes out 
 
 [Standalone add-on](tile_pangolin.mcaddon) · [Blockbench project](tile_pangolin.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:tile_pangolin ~ ~ ~`. This creature rig has 8 bones and 31 cubes. The entity has 24 health. It plays `curl` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:tile_pangolin ~ ~ ~`. This creature rig has 29 bones and 84 cubes. The entity has 24 health. It plays `curl` every twelve seconds at rest.
 
 <!-- clips:start -->
 

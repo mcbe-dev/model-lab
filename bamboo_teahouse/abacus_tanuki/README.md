@@ -6,17 +6,17 @@ A tanuki who keeps the teahouse accounts on an abacus strapped to its back. The 
 
 [Standalone add-on](abacus_tanuki.mcaddon) · [Blockbench project](abacus_tanuki.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:abacus_tanuki ~ ~ ~`. This creature rig has 13 bones and 28 cubes. The entity has 18 health. It plays `tally` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:abacus_tanuki ~ ~ ~`. This creature rig has 35 bones and 106 cubes. The entity has 18 health. It plays `tally` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.3 s
+### All animations · 15.5 s
 
 ![abacus_tanuki full animation reel](previews/abacus_tanuki-all.gif)
 
-idle → walk ×4 → tally → hit → death
+idle → walk ×5 → tally → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/abacus_tanuki-idle.gif) · 3.6 s · loop | [Walk](previews/abacus_tanuki-walk.gif) · 0.7 s · loop |
+| [Idle](previews/abacus_tanuki-idle.gif) · 4.4 s · loop | [Walk](previews/abacus_tanuki-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![abacus_tanuki idle](previews/abacus_tanuki-idle.gif) | ![abacus_tanuki walk](previews/abacus_tanuki-walk.gif) |
 
-| [Tally](previews/abacus_tanuki-tally.gif) · 3.2 s · hold | [Hit](previews/abacus_tanuki-hit.gif) · 0.4 s · hold |
+| [Tally](previews/abacus_tanuki-tally.gif) · 4.6 s · hold | [Hit](previews/abacus_tanuki-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![abacus_tanuki tally](previews/abacus_tanuki-tally.gif) | ![abacus_tanuki hit](previews/abacus_tanuki-hit.gif) |
 
-[Death](previews/abacus_tanuki-death.gif) · 2.4 s · hold
+[Death](previews/abacus_tanuki-death.gif) · 2.6 s · hold
 
 ![abacus_tanuki death](previews/abacus_tanuki-death.gif)
 

@@ -6,17 +6,17 @@ A red panda who keeps the soup ladle strapped to its back like a sword. When any
 
 [Standalone add-on](ladle_red_panda.mcaddon) · [Blockbench project](ladle_red_panda.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:ladle_red_panda ~ ~ ~`. This creature rig has 13 bones and 23 cubes. The entity has 16 health. It plays `rear` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:ladle_red_panda ~ ~ ~`. This creature rig has 26 bones and 73 cubes. The entity has 16 health. It plays `rear` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.1 s
+### All animations · 13.8 s
 
 ![ladle_red_panda full animation reel](previews/ladle_red_panda-all.gif)
 
-idle → walk ×4 → rear → hit → death
+idle → walk ×3 → rear → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ladle_red_panda-idle.gif) · 3.6 s · loop | [Walk](previews/ladle_red_panda-walk.gif) · 0.7 s · loop |
+| [Idle](previews/ladle_red_panda-idle.gif) · 4 s · loop | [Walk](previews/ladle_red_panda-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![ladle_red_panda idle](previews/ladle_red_panda-idle.gif) | ![ladle_red_panda walk](previews/ladle_red_panda-walk.gif) |
 
-| [Rear](previews/ladle_red_panda-rear.gif) · 3 s · hold | [Hit](previews/ladle_red_panda-hit.gif) · 0.4 s · hold |
+| [Rear](previews/ladle_red_panda-rear.gif) · 3.4 s · hold | [Hit](previews/ladle_red_panda-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![ladle_red_panda rear](previews/ladle_red_panda-rear.gif) | ![ladle_red_panda hit](previews/ladle_red_panda-hit.gif) |
 
-[Death](previews/ladle_red_panda-death.gif) · 2.4 s · hold
+[Death](previews/ladle_red_panda-death.gif) · 2.6 s · hold
 
 ![ladle_red_panda death](previews/ladle_red_panda-death.gif)
 

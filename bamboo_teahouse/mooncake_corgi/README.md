@@ -6,17 +6,17 @@ A corgi who delivers mooncakes during the harvest festival. The gift box on its 
 
 [Standalone add-on](mooncake_corgi.mcaddon) · [Blockbench project](mooncake_corgi.bbmodel) · [Bamboo Teahouse](../)
 
-Enable both packs and run `/summon modelling:mooncake_corgi ~ ~ ~`. This creature rig has 11 bones and 23 cubes. The entity has 16 health. It plays `beg` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:mooncake_corgi ~ ~ ~`. This creature rig has 28 bones and 63 cubes. The entity has 16 health. It plays `beg` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 13 s
 
 ![mooncake_corgi full animation reel](previews/mooncake_corgi-all.gif)
 
-idle → walk ×4 → beg → hit → death
+idle → walk ×5 → beg → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/mooncake_corgi-idle.gif) · 3.4 s · loop | [Walk](previews/mooncake_corgi-walk.gif) · 0.6 s · loop |
+| [Idle](previews/mooncake_corgi-idle.gif) · 4 s · loop | [Walk](previews/mooncake_corgi-walk.gif) · 0.4 s · loop |
 |:---:|:---:|
 | ![mooncake_corgi idle](previews/mooncake_corgi-idle.gif) | ![mooncake_corgi walk](previews/mooncake_corgi-walk.gif) |
 
-| [Beg](previews/mooncake_corgi-beg.gif) · 3 s · hold | [Hit](previews/mooncake_corgi-hit.gif) · 0.4 s · hold |
+| [Beg](previews/mooncake_corgi-beg.gif) · 3.2 s · hold | [Hit](previews/mooncake_corgi-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![mooncake_corgi beg](previews/mooncake_corgi-beg.gif) | ![mooncake_corgi hit](previews/mooncake_corgi-hit.gif) |
 
-[Death](previews/mooncake_corgi-death.gif) · 2.2 s · hold
+[Death](previews/mooncake_corgi-death.gif) · 2.4 s · hold
 
 ![mooncake_corgi death](previews/mooncake_corgi-death.gif)
 

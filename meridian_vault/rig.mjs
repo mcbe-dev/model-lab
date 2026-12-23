@@ -1,7 +1,7 @@
 // The creature rig. A creature module names its limbs and springs, and its clips only say where the
 // body and the feet go. The rig keeps planted feet on their spot, bends knees to reach them, lets
 // ears, tails and bells trail behind the body and lays a falling body on the floor.
-import {TAU,clamp,smooth} from './kit.mjs'
+import {TAU,bounce,clamp,sides,smooth} from './kit.mjs'
 const {sin,cos,PI,max,min,abs,hypot,asin,acos,atan2,sqrt,round,ceil}=Math
 const deg=180/PI,fps=20
 
@@ -132,6 +132,21 @@ export function keys(u,...list){
 }
 // A knock at the given second that rings and dies away. Use it to settle a stop.
 export const ring=(t,at,hz=3,fade=5)=>t<at?0:sin(TAU*hz*(t-at))*Math.exp(-fade*(t-at))
+
+// A four-legged fall: the knees give way, the body rolls onto its -X flank and knocks once. The lower
+// legs reach out and the upper ones fold back over the gap between them, so no leg crosses another.
+export function topple(q,u,{from=.12,over=.27,down=.49,sink=1.4,dip=8,angle=90,knock=5,body='torso'}={}){
+ const kneel=smooth((u-from)/(over-from)),roll=smooth((u-over)/(down-over)),mix=(a,b)=>a*kneel*(1-roll)+b*roll
+ q.turn(body,-dip*kneel*(1-roll));q.move(body,0,-sink*kneel*(1-roll),0)
+ q.turn('heart',0,0,angle*roll-knock*bounce(u,down+.06,.05))
+ q.limp(smooth((u-over+.04)/.06))
+ for(const s of sides){
+  const low=s<0,k=s+2,out=(low?5:-17)*roll
+  q.turn('leg'+k+1,mix(-50,low?20:-20),0,out);q.turn('shin'+k+1,mix(98,low?14:26));q.turn('paw'+k+1,mix(-44,-14))
+  q.turn('leg'+k+3,mix(36,low?-22:18),0,out);q.turn('shin'+k+3,mix(-70,low?-12:-30));q.turn('paw'+k+3,mix(34,10))
+ }
+ return {kneel,roll}
+}
 
 function stage(p){
  const {bones,limbs={}}=p,find=Object.fromEntries(bones.map(b=>[b.name,b]))

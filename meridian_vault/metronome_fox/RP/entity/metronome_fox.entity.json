@@ -32,7 +32,7 @@
         "controller.render.modelling.metronome_fox"
       ],
       "spawn_egg": {
-        "base_color": "#c96d34",
+        "base_color": "#cf6a28",
         "overlay_color": "#fff4d5"
       }
     }

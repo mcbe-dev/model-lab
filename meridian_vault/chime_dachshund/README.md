@@ -6,17 +6,17 @@ A long dachshund with three brass bells on a rail along its back. It shakes them
 
 [Standalone add-on](chime_dachshund.mcaddon) · [Blockbench project](chime_dachshund.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:chime_dachshund ~ ~ ~`. This rig has 12 bones and 27 cubes.
+Enable both packs and run `/summon modelling:chime_dachshund ~ ~ ~`. This rig has 34 bones and 63 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.9 s
+### All animations · 12.8 s
 
 ![chime_dachshund full animation reel](previews/chime_dachshund-all.gif)
 
-idle → walk ×4 → ring → hit → death
+idle → walk ×5 → ring → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/chime_dachshund-idle.gif) · 3.6 s · loop | [Walk](previews/chime_dachshund-walk.gif) · 0.6 s · loop |
+| [Idle](previews/chime_dachshund-idle.gif) · 4 s · loop | [Walk](previews/chime_dachshund-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![chime_dachshund idle](previews/chime_dachshund-idle.gif) | ![chime_dachshund walk](previews/chime_dachshund-walk.gif) |
 
-| [Ring](previews/chime_dachshund-ring.gif) · 2.4 s · hold | [Hit](previews/chime_dachshund-hit.gif) · 0.4 s · hold |
+| [Ring](previews/chime_dachshund-ring.gif) · 2.6 s · hold | [Hit](previews/chime_dachshund-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![chime_dachshund ring](previews/chime_dachshund-ring.gif) | ![chime_dachshund hit](previews/chime_dachshund-hit.gif) |
 
-[Death](previews/chime_dachshund-death.gif) · 2.2 s · hold
+[Death](previews/chime_dachshund-death.gif) · 2.4 s · hold
 
 ![chime_dachshund death](previews/chime_dachshund-death.gif)
 

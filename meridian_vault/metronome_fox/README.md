@@ -6,17 +6,17 @@ The fox keeps time for the bell ringers. Its tail swings like a metronome arm wi
 
 [Standalone add-on](metronome_fox.mcaddon) · [Blockbench project](metronome_fox.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:metronome_fox ~ ~ ~`. This rig has 9 bones and 25 cubes.
+Enable both packs and run `/summon modelling:metronome_fox ~ ~ ~`. This rig has 28 bones and 46 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 13.4 s
 
 ![metronome_fox full animation reel](previews/metronome_fox-all.gif)
 
-idle → walk ×3 → tick → hit → death
+idle → walk ×5 → tick → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/metronome_fox-idle.gif) · 3.2 s · loop | [Walk](previews/metronome_fox-walk.gif) · 0.8 s · loop |
+| [Idle](previews/metronome_fox-idle.gif) · 4 s · loop | [Walk](previews/metronome_fox-walk.gif) · 0.5 s · loop |
 |:---:|:---:|
 | ![metronome_fox idle](previews/metronome_fox-idle.gif) | ![metronome_fox walk](previews/metronome_fox-walk.gif) |
 
-| [Tick](previews/metronome_fox-tick.gif) · 2.4 s · hold | [Hit](previews/metronome_fox-hit.gif) · 0.4 s · hold |
+| [Tick](previews/metronome_fox-tick.gif) · 3.2 s · hold | [Hit](previews/metronome_fox-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![metronome_fox tick](previews/metronome_fox-tick.gif) | ![metronome_fox hit](previews/metronome_fox-hit.gif) |
 
-[Death](previews/metronome_fox-death.gif) · 2.2 s · hold
+[Death](previews/metronome_fox-death.gif) · 2.4 s · hold
 
 ![metronome_fox death](previews/metronome_fox-death.gif)
 

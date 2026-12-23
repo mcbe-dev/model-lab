@@ -6,13 +6,13 @@ A velvet mole in tiny gold spectacles. It digs out lost ledgers and carries the 
 
 [Standalone add-on](ledger_mole.mcaddon) · [Blockbench project](ledger_mole.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:ledger_mole ~ ~ ~`. This rig has 8 bones and 16 cubes.
+Enable both packs and run `/summon modelling:ledger_mole ~ ~ ~`. This rig has 27 bones and 50 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.6 s
+### All animations · 14.1 s
 
 ![ledger_mole full animation reel](previews/ledger_mole-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ledger_mole-idle.gif) · 3.2 s · loop | [Walk](previews/ledger_mole-walk.gif) · 0.9 s · loop |
+| [Idle](previews/ledger_mole-idle.gif) · 4.4 s · loop | [Walk](previews/ledger_mole-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![ledger_mole idle](previews/ledger_mole-idle.gif) | ![ledger_mole walk](previews/ledger_mole-walk.gif) |
 
-| [Dig](previews/ledger_mole-dig.gif) · 2.4 s · hold | [Hit](previews/ledger_mole-hit.gif) · 0.4 s · hold |
+| [Dig](previews/ledger_mole-dig.gif) · 3.2 s · hold | [Hit](previews/ledger_mole-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![ledger_mole dig](previews/ledger_mole-dig.gif) | ![ledger_mole hit](previews/ledger_mole-hit.gif) |
 
-[Death](previews/ledger_mole-death.gif) · 2 s · hold
+[Death](previews/ledger_mole-death.gif) · 2.2 s · hold
 
 ![ledger_mole death](previews/ledger_mole-death.gif)
 

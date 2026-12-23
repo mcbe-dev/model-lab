@@ -1,18 +1,18 @@
 # Lantern Jelly
 
-A drifting lantern that lights the deep stacks. Four brass-beaded tendrils trail below its starglass core.
+A drifting lantern that lights the deep stacks. Eight brass-beaded tendrils trail below its starglass bell.
 
 ![Lantern Jelly 3d](previews/lantern_jelly-3d.png)
 
 [Standalone add-on](lantern_jelly.mcaddon) · [Blockbench project](lantern_jelly.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:lantern_jelly ~ ~ ~`. This rig has 11 bones and 21 cubes.
+Enable both packs and run `/summon modelling:lantern_jelly ~ ~ ~`. This rig has 44 bones and 90 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.5 s
+### All animations · 13.7 s
 
 ![lantern_jelly full animation reel](previews/lantern_jelly-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lantern_jelly-idle.gif) · 3.2 s · loop | [Walk](previews/lantern_jelly-walk.gif) · 1.6 s · loop |
+| [Idle](previews/lantern_jelly-idle.gif) · 4 s · loop | [Walk](previews/lantern_jelly-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![lantern_jelly idle](previews/lantern_jelly-idle.gif) | ![lantern_jelly walk](previews/lantern_jelly-walk.gif) |
 
-| [Pulse](previews/lantern_jelly-pulse.gif) · 2.4 s · hold | [Hit](previews/lantern_jelly-hit.gif) · 0.4 s · hold |
+| [Pulse](previews/lantern_jelly-pulse.gif) · 2.8 s · hold | [Hit](previews/lantern_jelly-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![lantern_jelly pulse](previews/lantern_jelly-pulse.gif) | ![lantern_jelly hit](previews/lantern_jelly-hit.gif) |
 

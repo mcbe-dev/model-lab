@@ -1,5 +1,5 @@
 import {TAU,smooth,hump,hold,bounce,recoil,shut,sides} from '../kit.mjs'
-import {quadruped,fourLegs,keys,ring} from '../rig.mjs'
+import {quadruped,fourLegs,keys,ring,topple} from '../rig.mjs'
 const {sin,cos}=Math
 // The planet spins one way while its ring drifts the other way on a tilted axis.
 const orbit=(q,turns)=>{q.turn('orb',0,360*turns);q.turn('ring',0,-360*turns,16)}
@@ -105,22 +105,13 @@ export default {
   }]
  },
  death:[2.4,'The hound yelps, its knees give way and it rolls onto its flank. The tail planet winds down beside it.',(q,u)=>{
-  const yelp=hold(u,0,.07,.12,.24),kneel=smooth((u-.12)/.15),roll=smooth((u-.27)/.22),rest=smooth((u-.46)/.2)
-  const mix=(a,b)=>a*kneel*(1-roll)+b*roll
-  q.turn('torso',7*yelp-8*kneel*(1-roll));q.move('torso',0,-1.4*kneel*(1-roll),0)
-  q.turn('heart',0,0,90*roll-5*bounce(u,.55,.05))
+  const yelp=hold(u,0,.07,.12,.24),rest=smooth((u-.46)/.2),{roll}=topple(q,u)
+  q.turn('torso',7*yelp)
   // The head is wider than the body, so the neck lifts it to let the flank reach the floor.
   q.turn('head',20*yelp-12*rest,0,5*bounce(u,.57,.06));q.move('head',2.2*roll,0,0)
   q.turn('jaw',-16*yelp-7*rest)
   q.size('eyes',1,1-.88*Math.max(hold(u,0,.05,.12,.2),smooth((u-.5)/.08)))
-  q.limp(smooth((u-.23)/.06))
   q.firm(roll,'ear1','lobe1','ear3','lobe3','tail','brush','orb')
-  // The lower legs reach out and the upper ones fold back over the gap between them.
-  for(const s of sides){
-   const low=s<0
-   q.turn('leg'+(s+2)+1,mix(-50,low?20:-20),0,(low?5:-17)*roll);q.turn('shin'+(s+2)+1,mix(98,low?14:26));q.turn('paw'+(s+2)+1,mix(-44,-14))
-   q.turn('leg'+(s+2)+3,mix(36,low?-22:18),0,(low?5:-17)*roll);q.turn('shin'+(s+2)+3,mix(-70,low?-12:-30));q.turn('paw'+(s+2)+3,mix(34,10))
-  }
   // The planet settles beside the rump without lifting it.
   q.turn('tail',-26*roll,10*roll,-10*roll+3*ring(2.4*u,1.3,2,3))
   orbit(q,.6*smooth(u/.8))

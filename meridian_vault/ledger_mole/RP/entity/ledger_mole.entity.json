@@ -32,8 +32,8 @@
         "controller.render.modelling.ledger_mole"
       ],
       "spawn_egg": {
-        "base_color": "#243249",
-        "overlay_color": "#f0d89c"
+        "base_color": "#443a76",
+        "overlay_color": "#ee9a98"
       }
     }
   }

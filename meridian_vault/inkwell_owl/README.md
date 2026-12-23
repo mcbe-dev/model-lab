@@ -6,13 +6,13 @@ A night clerk in brass spectacles. It swivels its head to read two shelves at on
 
 [Standalone add-on](inkwell_owl.mcaddon) · [Blockbench project](inkwell_owl.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:inkwell_owl ~ ~ ~`. This rig has 8 bones and 24 cubes.
+Enable both packs and run `/summon modelling:inkwell_owl ~ ~ ~`. This rig has 26 bones and 58 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.7 s
+### All animations · 13.3 s
 
 ![inkwell_owl full animation reel](previews/inkwell_owl-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/inkwell_owl-idle.gif) · 3.2 s · loop | [Walk](previews/inkwell_owl-walk.gif) · 0.8 s · loop |
+| [Idle](previews/inkwell_owl-idle.gif) · 4.4 s · loop | [Walk](previews/inkwell_owl-walk.gif) · 0.8 s · loop |
 |:---:|:---:|
 | ![inkwell_owl idle](previews/inkwell_owl-idle.gif) | ![inkwell_owl walk](previews/inkwell_owl-walk.gif) |
 
-| [Swivel](previews/inkwell_owl-swivel.gif) · 2.6 s · hold | [Hit](previews/inkwell_owl-hit.gif) · 0.4 s · hold |
+| [Swivel](previews/inkwell_owl-swivel.gif) · 2.8 s · hold | [Hit](previews/inkwell_owl-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![inkwell_owl swivel](previews/inkwell_owl-swivel.gif) | ![inkwell_owl hit](previews/inkwell_owl-hit.gif) |
 
-[Death](previews/inkwell_owl-death.gif) · 2.2 s · hold
+[Death](previews/inkwell_owl-death.gif) · 2.4 s · hold
 
 ![inkwell_owl death](previews/inkwell_owl-death.gif)
 

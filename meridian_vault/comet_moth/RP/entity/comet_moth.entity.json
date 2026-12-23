@@ -32,7 +32,7 @@
         "controller.render.modelling.comet_moth"
       ],
       "spawn_egg": {
-        "base_color": "#f0d89c",
+        "base_color": "#f0e6c8",
         "overlay_color": "#16c7aa"
       }
     }

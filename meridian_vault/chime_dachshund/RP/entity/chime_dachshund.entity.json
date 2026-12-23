@@ -32,8 +32,8 @@
         "controller.render.modelling.chime_dachshund"
       ],
       "spawn_egg": {
-        "base_color": "#2b243b",
-        "overlay_color": "#e2a95a"
+        "base_color": "#2a1c22",
+        "overlay_color": "#e08a45"
       }
     }
   }

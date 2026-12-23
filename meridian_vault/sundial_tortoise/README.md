@@ -6,13 +6,13 @@ A slow archivist whose shell is a working sundial. It turns the gnomon to follow
 
 [Standalone add-on](sundial_tortoise.mcaddon) · [Blockbench project](sundial_tortoise.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:sundial_tortoise ~ ~ ~`. This rig has 8 bones and 20 cubes.
+Enable both packs and run `/summon modelling:sundial_tortoise ~ ~ ~`. This rig has 24 bones and 56 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.9 s
+### All animations · 14.9 s
 
 ![sundial_tortoise full animation reel](previews/sundial_tortoise-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/sundial_tortoise-idle.gif) · 3.6 s · loop | [Walk](previews/sundial_tortoise-walk.gif) · 1.6 s · loop |
+| [Idle](previews/sundial_tortoise-idle.gif) · 4.8 s · loop | [Walk](previews/sundial_tortoise-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![sundial_tortoise idle](previews/sundial_tortoise-idle.gif) | ![sundial_tortoise walk](previews/sundial_tortoise-walk.gif) |
 
-| [Bask](previews/sundial_tortoise-bask.gif) · 2.6 s · hold | [Hit](previews/sundial_tortoise-hit.gif) · 0.4 s · hold |
+| [Bask](previews/sundial_tortoise-bask.gif) · 3.2 s · hold | [Hit](previews/sundial_tortoise-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![sundial_tortoise bask](previews/sundial_tortoise-bask.gif) | ![sundial_tortoise hit](previews/sundial_tortoise-hit.gif) |
 
-[Death](previews/sundial_tortoise-death.gif) · 2.2 s · hold
+[Death](previews/sundial_tortoise-death.gif) · 2.4 s · hold
 
 ![sundial_tortoise death](previews/sundial_tortoise-death.gif)
 

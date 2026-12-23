@@ -32,8 +32,8 @@
         "controller.render.modelling.lantern_jelly"
       ],
       "spawn_egg": {
-        "base_color": "#ece0bc",
-        "overlay_color": "#0bc2bb"
+        "base_color": "#543636",
+        "overlay_color": "#4df4ce"
       }
     }
   }

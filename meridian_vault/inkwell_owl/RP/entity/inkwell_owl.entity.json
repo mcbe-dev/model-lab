@@ -32,7 +32,7 @@
         "controller.render.modelling.inkwell_owl"
       ],
       "spawn_egg": {
-        "base_color": "#22324a",
+        "base_color": "#34476a",
         "overlay_color": "#e2a95a"
       }
     }

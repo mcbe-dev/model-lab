@@ -6,13 +6,13 @@ A pale moth that sheds glowing dust along the vault ceiling. Its jade tail marks
 
 [Standalone add-on](comet_moth.mcaddon) · [Blockbench project](comet_moth.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:comet_moth ~ ~ ~`. This rig has 7 bones and 18 cubes.
+Enable both packs and run `/summon modelling:comet_moth ~ ~ ~`. This rig has 36 bones and 51 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.3 s
+### All animations · 13.5 s
 
 ![comet_moth full animation reel](previews/comet_moth-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/comet_moth-idle.gif) · 3.2 s · loop | [Walk](previews/comet_moth-walk.gif) · 1 s · loop |
+| [Idle](previews/comet_moth-idle.gif) · 4 s · loop | [Walk](previews/comet_moth-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![comet_moth idle](previews/comet_moth-idle.gif) | ![comet_moth walk](previews/comet_moth-walk.gif) |
 
-| [Dust](previews/comet_moth-dust.gif) · 2.4 s · hold | [Hit](previews/comet_moth-hit.gif) · 0.4 s · hold |
+| [Dust](previews/comet_moth-dust.gif) · 2.8 s · hold | [Hit](previews/comet_moth-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![comet_moth dust](previews/comet_moth-dust.gif) | ![comet_moth hit](previews/comet_moth-hit.gif) |
 

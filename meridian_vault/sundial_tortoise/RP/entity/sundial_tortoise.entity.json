@@ -32,8 +32,8 @@
         "controller.render.modelling.sundial_tortoise"
       ],
       "spawn_egg": {
-        "base_color": "#6d4a32",
-        "overlay_color": "#9fd8c8"
+        "base_color": "#7b966c",
+        "overlay_color": "#e2a95a"
       }
     }
   }

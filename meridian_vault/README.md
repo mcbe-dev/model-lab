@@ -148,20 +148,20 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
 | [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
 | [Orrery Hound](orrery_hound/) | The hound yelps, its knees give way and it rolls onto its flank. The tail planet winds down beside it. | 2.4 s |
-| [Sundial Tortoise](sundial_tortoise/) | The head and legs pull into the shell, the shell drops onto the floor and the gnomon tips over. | 2.2 s |
-| [Inkwell Owl](inkwell_owl/) | The owl ruffles, its head droops and it topples sideways with one wing spread. | 2.2 s |
+| [Sundial Tortoise](sundial_tortoise/) | Head and legs shoot into the shell and it drops onto the floor with a knock. The gnomon tips over, then the head slides out and comes to rest. | 2.4 s |
+| [Inkwell Owl](inkwell_owl/) | The owl ruffles up, its head droops and it topples sideways with one wing spread on the floor. The spectacles slip. | 2.4 s |
 | [Comet Moth](comet_moth/) | The moth stalls, spirals down with failing wingbeats and lands flat with its wings spread. | 2.4 s |
-| [Metronome Fox](metronome_fox/) | The tail stops mid-beat and falls flat. The fox lies down on its side with its head on the floor. | 2.2 s |
-| [Lantern Jelly](lantern_jelly/) | The bell shudders and sinks. The tendrils spread across the floor as the lantern settles onto them. | 2.4 s |
+| [Metronome Fox](metronome_fox/) | The tail stops in the middle of a beat, the knees give way and the fox rolls onto its flank. The tail falls flat behind it. | 2.4 s |
+| [Lantern Jelly](lantern_jelly/) | The bell shudders and sinks. The tendrils spread across the floor and the lantern settles onto them, leaning to one side. | 2.4 s |
 | [Gnomon Beetle](gnomon_beetle/) | The beetle flips onto its back, kicks twice and curls its legs. | 2 s |
 | [Chart Ferret](chart_ferret/) | The ferret startles, drops onto its side and lets the tail fall. The rolled chart stays strapped to its back. | 2.2 s |
 | [Brass Ibis](brass_ibis/) | The brass legs fold beneath the ibis. It sits down and lays its neck along the floor. | 2.4 s |
 | [Cog Hedgehog](cog_hedgehog/) | The hedgehog curls into its cog shell and tips onto its side. | 2 s |
 | [Sextant Corgi](sextant_corgi/) | The corgi yelps, its short legs fold and it rolls onto its side. The sextant arm swings shut. | 2.2 s |
-| [Chime Dachshund](chime_dachshund/) | The bells jangle once more. The long dog lies down on its side and the bells fall still. | 2.2 s |
+| [Chime Dachshund](chime_dachshund/) | The bells jangle once more. The long dog lies down on its side and the bells fall still. | 2.4 s |
 | [Bookend Bulldog](bookend_bulldog/) | The bulldog huffs, its legs splay out and it flops onto its belly with its jaw on the floor. | 2.2 s |
 | [Astrolabe Cat](astrolabe_cat/) | The cat stiffens, settles onto its side and curls its tail around the still astrolabe ring. | 2.2 s |
-| [Ledger Mole](ledger_mole/) | The mole flinches, rolls onto its back with its spade hands in the air and the ledger flaps shut beneath it. | 2 s |
+| [Ledger Mole](ledger_mole/) | The mole flinches and rolls onto its side with its spade hands in the air. They sink, the ledger flaps shut and the spectacles slip. | 2.2 s |
 | [Candle Snail](candle_snail/) | The flame gutters and goes out. The snail draws into its shell and the shell tips over onto its side. | 2.4 s |
 | [Telescope Meerkat](telescope_meerkat/) | The meerkat stands up in alarm, sways and topples onto its side with the telescope still drawn out. | 2.2 s |
 | [Orbit Lemur](orbit_lemur/) | The lemur sways, slumps onto its side and lays its ringed tail along the floor as the rings slow down. | 2.2 s |

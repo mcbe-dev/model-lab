@@ -6,13 +6,13 @@ It hatched in the coal bin and the red comb came in by morning. Every spark on t
 
 [Standalone add-on](coal_chick.mcaddon) · [Blockbench project](coal_chick.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:coal_chick ~ ~ ~`. This juvenile rig has 7 bones and 23 cubes. The entity has 6 health. It plays `peck` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:coal_chick ~ ~ ~`. This juvenile rig has 25 bones and 59 cubes. The entity has 6 health. It plays `peck` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 9.5 s
+### All animations · 12.4 s
 
 ![coal_chick full animation reel](previews/coal_chick-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/coal_chick-idle.gif) · 2.4 s · loop | [Walk](previews/coal_chick-walk.gif) · 0.6 s · loop |
+| [Idle](previews/coal_chick-idle.gif) · 4 s · loop | [Walk](previews/coal_chick-walk.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![coal_chick idle](previews/coal_chick-idle.gif) | ![coal_chick walk](previews/coal_chick-walk.gif) |
 
-| [Peck](previews/coal_chick-peck.gif) · 2 s · hold | [Hit](previews/coal_chick-hit.gif) · 0.4 s · hold |
+| [Peck](previews/coal_chick-peck.gif) · 2.8 s · hold | [Hit](previews/coal_chick-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![coal_chick peck](previews/coal_chick-peck.gif) | ![coal_chick hit](previews/coal_chick-hit.gif) |
 
-[Death](previews/coal_chick-death.gif) · 1.4 s · hold
+[Death](previews/coal_chick-death.gif) · 1.9 s · hold
 
 ![coal_chick death](previews/coal_chick-death.gif)
 

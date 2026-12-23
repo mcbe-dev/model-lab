@@ -1,6 +1,6 @@
 # Rose Medusa
 
-The rosy bell folds over a lemon lantern. Eight trailing filaments sweep inward in a delayed wave.
+A rose that breathes light. Two tiers of petals fold over a lemon lantern, and each strong pulse closes the bloom, shoots it upward and draws its eight beaded filaments in under the bell.
 
 ![Rose Medusa 3d](previews/rose_medusa-3d.png)
 
@@ -15,17 +15,17 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /event entity @e[type=modelling:rose_medusa,c=1] modelling:death
 ```
 
-Give this passive rig room on the seabed. The collision box measures 0.85 blocks across and 1.4 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives two weakening pulses before the bell flares open and the filaments splay across the seabed. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
+Give this passive rig room on the seabed. The collision box measures 0.9 blocks across and 2.2 blocks high. The `pulse` animation plays during a recurring idle window. Move the entity to see the travel cycle or deal damage for the hit reaction. The death clip gives two weakening pulses before the bell loses its tension and sinks to the seabed, where the petals fall open one after another around the lantern and the filaments splay flat. A natural kill plays the full clip: the fatal blow is intercepted, the rig stops moving and ignores further damage, holds the final pose briefly and then despawns without the vanilla sideways flop. The `modelling:death` event starts the same sequence on demand.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.55 s
+### All animations · 13.1 s
 
 ![rose_medusa full animation reel](previews/rose_medusa-all.gif)
 
-idle → walk ×3 → pulse → hit → death
+idle → walk ×2 → pulse → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -33,15 +33,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/rose_medusa-idle.gif) · 2.6 s · loop | [Walk](previews/rose_medusa-walk.gif) · 1 s · loop |
+| [Idle](previews/rose_medusa-idle.gif) · 4 s · loop | [Walk](previews/rose_medusa-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![rose_medusa idle](previews/rose_medusa-idle.gif) | ![rose_medusa walk](previews/rose_medusa-walk.gif) |
 
-| [Pulse](previews/rose_medusa-pulse.gif) · 1.6 s · hold | [Hit](previews/rose_medusa-hit.gif) · 0.45 s · hold |
+| [Pulse](previews/rose_medusa-pulse.gif) · 2.1 s · hold | [Hit](previews/rose_medusa-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![rose_medusa pulse](previews/rose_medusa-pulse.gif) | ![rose_medusa hit](previews/rose_medusa-hit.gif) |
 
-[Death](previews/rose_medusa-death.gif) · 2 s · hold
+[Death](previews/rose_medusa-death.gif) · 2.4 s · hold
 
 ![rose_medusa death](previews/rose_medusa-death.gif)
 
@@ -57,10 +57,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 128 × 64 | Preview icon · 32 × 32 |
+| Box UV · 80 × 100 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Rose Medusa texture](previews/rose_medusa-texture.png) | ![Rose Medusa icon](previews/rose_medusa-icon.png) |
 
-The editable project contains 45 cubes. Inspect the [geometry](RP/models/entity/rose_medusa.geo.json), [texture](RP/textures/entity/rose_medusa.png), [clips](RP/animations/rose_medusa.animation.json), [controller](RP/animation_controllers/rose_medusa.json) and [behavior](BP/entities/rose_medusa.json). The separate icon is for the gallery. Spawn eggs use two colors.
+The editable project contains 115 cubes. Inspect the [geometry](RP/models/entity/rose_medusa.geo.json), [texture](RP/textures/entity/rose_medusa.png), [clips](RP/animations/rose_medusa.animation.json), [controller](RP/animation_controllers/rose_medusa.json) and [behavior](BP/entities/rose_medusa.json). The separate icon is for the gallery. Spawn eggs use two colors.
 
 Offline previews use the exported rig and color texture. The yellow lenses use emissive alpha. They do not illuminate nearby blocks. Minecraft import, controller timing, navigation and material response still need a live world test.

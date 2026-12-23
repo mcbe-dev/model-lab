@@ -6,13 +6,13 @@ A musk ox walks at the back of the caravan and breaks the wind for everyone in f
 
 Download the [standalone add-on](musk_ox.mcaddon), open the [Blockbench project](musk_ox.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:musk_ox ~ ~ ~`. This creature rig has 9 bones and 59 cubes. The entity has 40 health. It plays `snort` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:musk_ox ~ ~ ~`. This creature rig has 38 bones and 82 cubes. The entity has 40 health. It plays `snort` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.3 s
+### All animations · 15.3 s
 
 ![musk_ox full animation reel](previews/musk_ox-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/musk_ox-idle.gif) · 4 s · loop | [Walk](previews/musk_ox-walk.gif) · 1.4 s · loop |
+| [Idle](previews/musk_ox-idle.gif) · 4.6 s · loop | [Walk](previews/musk_ox-walk.gif) · 1.2 s · loop |
 |:---:|:---:|
 | ![musk_ox idle](previews/musk_ox-idle.gif) | ![musk_ox walk](previews/musk_ox-walk.gif) |
 
-| [Snort](previews/musk_ox-snort.gif) · 2.8 s · hold | [Hit](previews/musk_ox-hit.gif) · 0.4 s · hold |
+| [Snort](previews/musk_ox-snort.gif) · 4.4 s · hold | [Hit](previews/musk_ox-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![musk_ox snort](previews/musk_ox-snort.gif) | ![musk_ox hit](previews/musk_ox-hit.gif) |
 
-[Death](previews/musk_ox-death.gif) · 2.4 s · hold
+[Death](previews/musk_ox-death.gif) · 2.6 s · hold
 
 ![musk_ox death](previews/musk_ox-death.gif)
 

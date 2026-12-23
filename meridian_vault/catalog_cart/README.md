@@ -1,18 +1,20 @@
 # Catalog Cart
 
-A rolling card catalog with a reading lamp for a face. It files returned cards by itself and rolls to whoever needs one.
+A card catalog on four sprung wheels with a jointed reading lamp for a head. It reads each returned card, files it and rolls to whoever needs the next one.
 
 ![Catalog Cart 3d](previews/catalog_cart-3d.png)
 
 [Standalone add-on](catalog_cart.mcaddon) · [Blockbench project](catalog_cart.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:catalog_cart ~ ~ ~`. This rig has 9 bones and 37 cubes.
+Enable both packs and run `/summon modelling:catalog_cart ~ ~ ~`. This rig has 26 bones and 172 cubes.
+
+Parts that turn without end keep one running angle in game: **wheels** (rolls with the ground speed). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 13.1 s
 
 ![catalog_cart full animation reel](previews/catalog_cart-all.gif)
 
@@ -24,7 +26,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/catalog_cart-idle.gif) · 3 s · loop | [Walk](previews/catalog_cart-walk.gif) · 1 s · loop |
+| [Idle](previews/catalog_cart-idle.gif) · 4 s · loop | [Walk](previews/catalog_cart-walk.gif) · 1 s · loop |
 |:---:|:---:|
 | ![catalog_cart idle](previews/catalog_cart-idle.gif) | ![catalog_cart walk](previews/catalog_cart-walk.gif) |
 

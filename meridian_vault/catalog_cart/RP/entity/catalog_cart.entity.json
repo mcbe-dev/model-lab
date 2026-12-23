@@ -24,7 +24,11 @@
         "animate": [
           "state"
         ],
+        "initialize": [
+          "v.spin_wheels = 0.0;"
+        ],
         "pre_animation": [
+          "v.spin_wheels = math.mod(v.spin_wheels + q.delta_time * q.ground_speed * -229.183, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },

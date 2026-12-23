@@ -6,7 +6,7 @@ A heavy kart built around a cracked crucible. The pot still holds a puddle of me
 
 [Standalone add-on](crucible_coupe.mcaddon) · [Blockbench project](crucible_coupe.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:crucible_coupe ~ ~ ~`. This vehicle rig has 39 bones and 95 cubes. The entity has 46 health. It plays `showoff` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:crucible_coupe ~ ~ ~`. This vehicle rig has 44 bones and 143 cubes. The entity has 46 health. It plays `showoff` every twelve seconds at rest.
 
 ## Commanded clips
 

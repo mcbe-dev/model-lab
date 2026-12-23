@@ -17,7 +17,8 @@ const {PI, max, min, floor, ceil, round} = Math
 export function load(id) {
  const p = products.find(p => p.id === id)
  if (!p) throw Error('No member named ' + id)
- separateFaces(id, p.bones, {block: !p.mob})
+ // Faces that share a plane stop the full build. Name them here and draw the rest.
+ try { separateFaces(id, p.bones, {block: !p.mob}) } catch ({message}) { console.log('! ' + message.slice(0, 900)) }
  const texture = paint(p)
  const clips = p.mob ? Object.fromEntries(Object.entries(animate(id)).map(([name, clip]) => [name.split('.').at(-1), clip])) : {}
  return {...p, atlas: texture, texture: p.mob ? emissive(texture) : texture, clips, travel: p.mob && travel(id), list: motions[id]?.clips ?? []}

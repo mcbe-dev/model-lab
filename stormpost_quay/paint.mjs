@@ -227,6 +227,7 @@ export function paint({bones, coats, marks}) {
     const hex = color(paint, {side, x, y, W, H, size, at: cube && spot(cube, side, x, y)}, styles, layers)
     // Only a flat box, one with no width, may leave texels clear.
     if (!hex && w) throw Error('No color for ' + [paint, side, x, y, W, H])
+    if (hex && !/^[\da-f]{6}$/i.test(hex)) throw Error(paint + ' returns ' + hex + ', not six hexadecimal digits')
     if (hex) image.data.writeUInt32BE(parseInt(hex + 'ff', 16), 4 * ((v + top + y) * width + u + left + x))
    }
   })

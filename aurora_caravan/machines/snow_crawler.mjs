@@ -320,7 +320,8 @@ export const motion = {
   linkage(p, {height: carry + 1.4})
   chuff(p, t, [.4, 1.2, 2, 2.8], {length: crawl})
   gate(p, [...blade, ...leak], false)
-  gate(p, tails, true)
+  // Snow comes loose whenever one of the two packed cleats rounds the sprocket.
+  gate(p, tails, abs(t % (crawl / 2) - .7) < .22)
  },
  // Blade down, one long push while the snow piles up, then lift, tip the pile onto
  // the bank, pat it flat and back up to the start.

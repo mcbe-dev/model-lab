@@ -79,7 +79,7 @@ const lowest=q=>{
  return Math.min(...solid(rig).flatMap(b=>b.cubes.flatMap(c=>corners(c,mul(m[b.name],cubeMatrix(c))))).map(v=>v[1]))
 }
 export default {
- id:'moon_owlet',center:17.5,span:56,icon:[18,0,0,54],paints,
+ id:'moon_owlet',center:17.5,span:56,icon:[19.5,.3,.12,36],paints,
  description:'A small owl with an obsidian mask, ivory-tipped ear tufts and a single violet eye.',
  attack:'The owlet lifts its wings, extends its talons and dives feet first.',
  props:{friend:true,airborne:true,collision:{width:.95,height:1.52},movement:'The wings sweep from the shoulders, with a slow upstroke and a quick downstroke.'},
@@ -183,7 +183,7 @@ export default {
    move('body',.3*wave(u),y,0)
    turn('body',1.2*drag(p),0,1.5*wave(u,.1))
    steady(y,1.2*drag(p),.9*hold(t,1.6,1.74,2.35,2.6))
-   turn('head',key([[0,0],[1.6,0],[1.72,-5],[2.5,-5],[2.7,0]]),key([[0,0],[.95,0],[1.12,38,'out'],[2.7,38],[2.88,-14,'out'],[3.35,-14],[3.5,0,'out'],[4,0]]),key([[0,0],[1.6,0],[1.74,14,'out'],[2.35,14],[2.55,0],[4,0]]))
+   turn('head',key([[0,0],[1.6,0],[1.72,-5],[2.5,-5],[2.7,0]]),key([[0,0],[.95,0],[1.12,33,'out'],[2.7,33],[2.88,-14,'out'],[3.35,-14],[3.5,0,'out'],[4,0]]),key([[0,0],[1.6,0],[1.74,14,'out'],[2.35,14],[2.55,0],[4,0]]))
    legs(6+3*wave(u,.2,2),5*wave(u,.45,2))
    spread(q,2.5*drag(p-.1))
   }
@@ -244,11 +244,11 @@ export default {
    // The left wing gives out first. It tumbles, wraps itself in its wings and stays where it falls.
    const fail=smooth((t-.05)/.3),wrap=smooth((t-.35)/.5),fall=key([[0,0],[.22,-.12],[.82,1,'in'],[.92,.93],[1.03,1]])
    turn('body',key([[0,0],[.25,-12],[.8,18],[1.05,15]]),10*wrap,key([[0,0],[.35,16],[.6,22],[.84,2],[1.05,6]]))
-   turn('head',key([[0,0],[.3,-10],[.8,8],[.95,17],[1.1,13]]),-10*wrap,key([[0,0],[.4,-14],[.85,6],[1.1,13]]))
+   turn('head',key([[0,0],[.3,-10],[.8,8],[.95,17],[1.1,13]]),-10*wrap,key([[0,0],[.4,-9],[.85,6],[1.1,13]]))
    move('head',0,1.1*wrap,-1.2*wrap)
    wing(q,1,{raise:-34*fail*(1-wrap)+3*wrap,sweep:78*wrap,pitch:-36*wrap,fold:30*fail*(1-wrap)-4*wrap,bend:-10*fail*(1-wrap)})
    const flail=1-smooth((t-.3)/.35)
-   wing(q,-1,{raise:21*beat(t,.24,.2)-18*beat(t,.46,.14)+3*wrap,sweep:78*wrap,pitch:-36*wrap,fold:10*fail*flail-4*wrap})
+   wing(q,-1,{raise:18*beat(t,.24,.2)-18*beat(t,.46,.14)+3*wrap,sweep:78*wrap,pitch:-36*wrap,fold:10*fail*flail-4*wrap})
    legs(-64*wrap,-12*wrap)
    turn('tail',26*wrap,0,0)
    spread(q,-5*wrap)

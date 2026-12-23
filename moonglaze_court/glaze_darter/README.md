@@ -6,7 +6,7 @@ A dragonfly patrols the lantern row on four painted panes. It stops in midair to
 
 [Standalone add-on](glaze_darter.mcaddon) · [Blockbench project](glaze_darter.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:glaze_darter ~ ~ ~`. This creature rig has 32 bones and 85 cubes. The entity has 10 health. It plays `dart` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:glaze_darter ~ ~ ~`. This creature rig has 38 bones and 107 cubes. The entity has 10 health. It plays `dart` every twelve seconds at rest.
 
 <!-- clips:start -->
 

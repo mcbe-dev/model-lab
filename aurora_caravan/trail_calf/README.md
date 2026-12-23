@@ -6,7 +6,7 @@ A mammoth calf on its first crossing. It carries the mail because nobody trusts 
 
 Download the [standalone add-on](trail_calf.mcaddon), open the [Blockbench project](trail_calf.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:trail_calf ~ ~ ~`. This juvenile rig has 16 bones and 92 cubes. The entity has 30 health. It plays `spray` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:trail_calf ~ ~ ~`. This juvenile rig has 50 bones and 115 cubes. The entity has 30 health. It plays `spray` every twelve seconds at rest.
 
 <!-- clips:start -->
 

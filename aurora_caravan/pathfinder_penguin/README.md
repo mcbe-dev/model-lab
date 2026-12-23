@@ -6,13 +6,13 @@ A penguin in an orange parka cuts steps for everyone behind it. It has never bee
 
 Download the [standalone add-on](pathfinder_penguin.mcaddon), open the [Blockbench project](pathfinder_penguin.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:pathfinder_penguin ~ ~ ~`. This creature rig has 8 bones and 57 cubes. The entity has 24 health. It plays `chip` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:pathfinder_penguin ~ ~ ~`. This creature rig has 26 bones and 94 cubes. The entity has 24 health. It plays `chip` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.1 s
+### All animations · 11.6 s
 
 ![pathfinder_penguin full animation reel](previews/pathfinder_penguin-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/pathfinder_penguin-idle.gif) · 3.2 s · loop | [Walk](previews/pathfinder_penguin-walk.gif) · 0.8 s · loop |
+| [Idle](previews/pathfinder_penguin-idle.gif) · 3.2 s · loop | [Walk](previews/pathfinder_penguin-walk.gif) · 0.9 s · loop |
 |:---:|:---:|
 | ![pathfinder_penguin idle](previews/pathfinder_penguin-idle.gif) | ![pathfinder_penguin walk](previews/pathfinder_penguin-walk.gif) |
 
@@ -32,7 +32,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![pathfinder_penguin chip](previews/pathfinder_penguin-chip.gif) | ![pathfinder_penguin hit](previews/pathfinder_penguin-hit.gif) |
 
-[Death](previews/pathfinder_penguin-death.gif) · 1.8 s · hold
+[Death](previews/pathfinder_penguin-death.gif) · 2 s · hold
 
 ![pathfinder_penguin death](previews/pathfinder_penguin-death.gif)
 

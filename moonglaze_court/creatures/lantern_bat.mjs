@@ -6,39 +6,51 @@ import {blink} from '../limbs.mjs'
 const {sin, cos, PI} = Math
 export const id = 'lantern_bat'
 
-// The right wing from the front: shoulder on the left, wrist at the peak, a scallop between fingers.
+// The right wing from the front: shoulder on the left, wrist at the peak. The membrane is dark along
+// the bones, light where the lantern shines through, and its hem hangs in a scallop between fingers.
 const wing = `
-_________________
-_________cc______
-_______crrrrc____
-ccc___crrsrrssc__
-rrrrrcrrssrssssst
-rrsssrrsst5rsssst
-rrsssrssst5srssst
-rsssrsstts6srsstt
-rsssrssttt6ssrstu
-rsstrstttt5ssrst_
-rstuuuttttrsttst_
-rtu___uuttrtu_tt_
-u________utc__u__`.trim().split('\n')
+________qqrrqq______
+______qrrrsrrrrqq___
+qqqrrrrssrrssrrsrq__
+rrrrsrssrsrrssrrssrq
+ssrrrsstsrrssrsrstsr
+tssrsstssrsrtsrrsttr
+ttsstttsrstrstsrsttu
+tttttttsrsttrsstsuvv
+uttuuutsrsttsrsuuv__
+uuuvvuusrtuutsrtv___
+uvv__vvtruvvvtrsv___
+v______vrv___vsrv___
+________srv___vrv___
+________wv_____w____`.trim().split('\n')
+// Where each stretch of membrane starts, in columns: arm, forearm, hand and wing tip.
+const folds = [0, 4, 9, 15, 20], root = 2.5
+const bones = {shoulder: [3, 22.2], elbow: [7, 20.6], wrist: [11.6, 24.8], knuckle: [17.5, 23.5], tips: [[22, 18.4], [17.2, 12.4], [11.1, 12]]}
 
 export const paints = ({drawing, cutouts, ramps, hash}) => {
- const cut = (from, to) => drawing({faces: {sides: wing.map(row => row.slice(from, to)).join('\n')}})
- for (const name of ['inner', 'mid', 'hand']) cutouts.add('bat_' + name)
+ const skins = [0, 1, 2, 3].map(i => 'bat_skin_' + i)
+ for (const name of skins) cutouts.add(name)
+ const rib = ({x, y, side}, bare) => bare ? ramps.marble[(side === 1 ? 7 : side === 3 || side > 3 ? 5 : 6) - (hash(y >> 1, side) > .7 ? 1 : 0)]
+  : ramps.cobalt[(side === 3 ? 2 : 3) - (hash(y >> 1, side) > .6 ? 1 : 0)]
  return {
-  bat_inner: cut(0, 5), bat_mid: cut(5, 10), bat_hand: cut(10, 17),
+  ...Object.fromEntries(skins.map((name, i) => [name, drawing({faces: {sides: wing.map(row => row.slice(folds[i], folds[i + 1])).join('\n')}})])),
   // A cobalt cap over a white face. The dark lines are closed lids, seen only in a blink.
   bat_face: drawing({base: 'coat:cobalt', faces: {
-   front: '.66..66.\n...67...\n..6776..\nnkk67kkn\n56677665\n55666655',
+   front: '........\n..6776..\n.677776.\n66777766\n56677665\n55666655',
    sides: '.....\n.....\n6....\n66...\n565..\n5655.'
   }}),
+  // A porcelain ring lifts each eye off the dark cap. The line across it is the closed lid of a blink.
+  bat_rim: drawing({base: 'coat', faces: {sides: 'c\nc\n6\n5', top: 'cccc', front: 'd77d\n7667\n7nn7\n6776'}}),
   // Wet dark eyes with one spark, so the lantern stays the brightest thing on it.
   bat_eye: drawing({base: 'maw', faces: {front: 'kkk\nkLb\nceI'}}),
-  bat_muzzle: drawing({base: 'coat', faces: {front: '676\n7n7\nn7n'}}),
+  bat_muzzle: drawing({base: 'coat', faces: {front: '676\n7n7\n565'}}),
   bat_ear: drawing({base: 'coat:cobalt', faces: {front: '....\n.st.\n.tu.\n.tu.\n.st.\n.rs.'}}),
-  // Finger bones are porcelain at the wrist and dipped in glaze at the tip.
-  bat_bone: ({x, y, W, H, side}) => side > 3 ? ramps[side === 5 ? 'cobalt' : 'marble'][side === 5 ? 2 : 6]
-   : y < H * .55 + (x + side) % 2 ? ramps.marble[(side === 1 ? 7 : side === 3 ? 4 : 5) - (hash(y >> 1, side) > .7 ? 1 : 0)] : ramps.cobalt[y > H - 3 ? 3 : 5 - (y & 1)],
+  // The forearm is a painted porcelain pipe, with cobalt rings at both ends.
+  bat_arm: drawing({base: 'coat', faces: {sides: 'cb\n66\n76\n75\n66\n65\ndc', front: 'dc\n77\n77\n76\n67\n66\ndc'}}),
+  // The leading finger is porcelain and dipped at its tip. The two ribs behind it are glazed almost to
+  // the wrist, with a pale joint halfway, so they draw lines on the light membrane.
+  bat_bone: f => rib(f, f.H > 6 ? f.y < f.H - 3 : true),
+  bat_rib: f => rib(f, f.y < 3 || f.y === 7),
   // A thin moon on the back, between the wings.
   bat_back: drawing({base: 'coat:cobalt', faces: {back: '..67...\n.67....\n.67....\n.676.6.\n..5665.\n.......'}}),
   // Oiled paper over bamboo hoops, brightest where the flame would sit.
@@ -83,8 +95,9 @@ export function model(creature) {
  for (const s of sides) {
   use('head')
   box('tuft:marble', s * 4.6, 24.6, -2, 0, 3, 4, {roll: s * 38})
-  bone('eye_' + side(s), s * 2.2, 26.1, -4.15, 'head')
-  box('bat_eye', s * 2.2, 27.3, -4.15, 3, 3, 1)
+  box('bat_rim', s * 2.25, 27.2, -4.05, 4, 4, 1)
+  bone('eye_' + side(s), s * 2.25, 26.1, -4.4, 'head')
+  box('bat_eye', s * 2.25, 27.2, -4.4, 3, 3, 1)
   const root = [s * 2.6, 29.2, -.6], lean = {yaw: -s * 14, roll: -s * 17, pivot: root}
   bone('ear_' + side(s), ...root, 'head')
   box('bat_ear', s * 2.7, 32, -.6, 4, 6, 1, lean)
@@ -93,19 +106,27 @@ export function model(creature) {
  }
 
  for (const s of sides) {
-  const z = 1.9, flat = (paint, from, to) => box(paint, s * (2.5 + (from + to) / 2), 19, z, 0, 13, to - from, {yaw: s * 90})
-  // Upper arm, forearm and hand each own a strip of the membrane and hinge along its edge.
+  // Arm, forearm, hand and wing tip each own a strip of the membrane and hinge along its edge.
+  const z = 1.9, {shoulder, elbow, wrist, knuckle, tips} = bones
+  const skin = i => box('bat_skin_' + i, s * (root + (folds[i] + folds[i + 1]) / 2), 18, z, 0, 14, folds[i + 1] - folds[i], {yaw: s * 90})
+  // A bone from one joint to the next, both given as [out, up].
+  const rod = (paint, [a, b], [c, d], thick = 1, deep = 1, shift = 0) => box(paint, s * (a + c) / 2, (b + d) / 2, z + shift, thick, Math.round(Math.hypot(c - a, d - b)), deep, {roll: s * Math.atan2(a - c, b - d) * -180 / PI})
   bone('wing_' + side(s), s * 3, 21.6, z)
-  box('coat:cobalt', s * 5, 21.5, z, 5, 2, 2)
-  flat('bat_inner', 0, 5)
-  bone('arm_' + side(s), s * 7.5, 21.4, z, 'wing_' + side(s))
-  box('coat:cobalt', s * 9.8, 23, z, 7, 1, 1, {roll: s * 33})
-  flat('bat_mid', 5, 10)
-  bone('hand_' + side(s), s * 12.5, 24.4, z, 'arm_' + side(s))
-  box('brass', s * 12.3, 26, z - .4, 1, 2, 1, {pitch: 16, roll: -s * 12})
-  box('coat:cobalt', s * 16, 23, z, 8, 1, 1, {roll: -s * 26})
-  box('bat_bone', s * 14.9, 18.7, z - .1, 1, 11, 1, {roll: s * 21})
-  flat('bat_hand', 10, 17)
+  rod('coat:cobalt', shoulder, elbow, 2, 3)
+  skin(0)
+  bone('arm_' + side(s), s * 6.5, 21, z, 'wing_' + side(s))
+  rod('bat_arm', wrist, elbow, 2, 2)
+  skin(1)
+  bone('hand_' + side(s), s * 11.5, 24.5, z, 'arm_' + side(s))
+  box('brass', s * 11.3, 24.6, z, 3, 1, 3, {roll: s * 48})
+  box('ivory', s * 11.7, 26.6, z - .5, 1, 3, 1, {pitch: 14, roll: s * 4})
+  rod('bat_bone', wrist, knuckle)
+  rod('bat_rib', wrist, tips[1], 1, 1, -.25)
+  rod('bat_rib', wrist, tips[2], 1, 1, .25)
+  skin(2)
+  bone('tip_' + side(s), s * 17.5, 23.6, z, 'hand_' + side(s))
+  rod('bat_bone', knuckle, tips[0], 1, 1, .25)
+  skin(3)
 
   bone('leg_' + side(s), s * 1.5, 14.8, 2)
   box('coat:cobalt', s * 1.5, 13.9, 2, 2, 2, 2)
@@ -114,23 +135,27 @@ export function model(creature) {
  }
 }
 
-// One wing beat: a broad push down and forward, then the wing folds at elbow and wrist on its way
-// up and back. `at` shifts the phase, so a beat can start with the wings raised.
+// Every wing pose in degrees: `angle` lifts the wing, the rest fold it forward (+) or back (-) at
+// shoulder, elbow, wrist and knuckle.
+function flex(p, s, {angle = 0, lag = 0, sweep = 0, arm = 0, hand = 0, tip = 0}) {
+ const n = side(s)
+ p.turn('wing_' + n, 0, s * sweep, s * angle)
+ p.turn('arm_' + n, 0, s * arm, s * lag * .3)
+ p.turn('hand_' + n, 0, s * hand, s * lag * .5)
+ p.turn('tip_' + n, 0, s * tip, s * lag * .5)
+}
+// One wing beat: a broad push down with the membrane cupped, then the wing folds like a fan on its way
+// up, elbow first and wing tip last. `at` shifts the phase, so a beat can start with the wings raised.
 function beat(p, u, {cycles, at = -.3, amp, mean = 0, sweep = 10, fold = 1}) {
- const a = wave(u, at, cycles), rise = wave(u, at - .25, cycles), late = wave(u, at - .15, cycles)
- const k = fold * smooth((rise + .25) / 1.25), tip = fold * smooth((late + .25) / 1.25)
- for (const s of sides) {
-  p.turn('wing_' + side(s), 0, s * (-sweep * a - 24 * k), s * (mean + amp * a))
-  p.turn('arm_' + side(s), 0, s * 54 * k, -s * amp * .3 * rise)
-  p.turn('hand_' + side(s), 0, -s * 72 * tip, -s * amp * .45 * late)
- }
+ const a = wave(u, at, cycles), rise = wave(u, at - .25, cycles)
+ const [k, l, m] = [.25, .17, .09].map(d => fold * (.5 + .5 * wave(u, at - d, cycles)))
+ for (const s of sides) flex(p, s, {angle: mean + amp * a, lag: -amp * .3 * rise, sweep: -sweep * a - 22 * k, arm: 50 * k - 4, hand: 10 - 56 * l, tip: 12 - 46 * m})
  return -a
 }
 // Hold the wings in one shape: `wrap` closes them around the front, `tuck` folds them back.
-function pose(p, s, {angle = 0, sweep = 0, tuck = 0, wrap = 0}) {
- p.turn('wing_' + side(s), 0, s * (sweep - 30 * tuck + 62 * wrap), s * angle)
- p.turn('arm_' + side(s), 0, s * (66 * tuck + (s > 0 ? 58 : 64) * wrap), s * angle * .15)
- p.turn('hand_' + side(s), 0, s * (-96 * tuck + (s > 0 ? 40 : 52) * wrap), s * angle * .2)
+function pose(p, s, {angle = 0, sweep = 0, tuck = 0, wrap = 0, lag = 0}) {
+ const outer = s > 0 ? 0 : 6
+ flex(p, s, {angle, lag, sweep: sweep - 30 * tuck + 62 * wrap, arm: 62 * tuck + (58 + outer) * wrap, hand: -54 * tuck + (26 + outer) * wrap, tip: -42 * tuck + (18 + outer) * wrap})
 }
 export const motion = {
  fine: true,
@@ -196,21 +221,25 @@ export const motion = {
   p.turn('lantern', 16 * k - 9 * late)
  },
  death(p, u) {
-  // The light gutters, the wings close around it and it turns over onto its back. One wing slides open.
-  const gasp = hold(u, 0, .07, .09, .18), shut = ramp(u, .1, .27), fall = drop(u, .16, .5), lie = ramp(u, .22, .5)
-  const open = ramp(u, .6, .82), bump = wobble(u, .5, 3.4, 9), rest = ramp(u, .58, .84)
-  pose(p, 1, {angle: 34 * gasp + 4 * shut * (1 - open), sweep: 10 * gasp - 9 * open, wrap: shut * (1 - open)})
-  pose(p, -1, {angle: 34 * gasp + 2 * shut, sweep: 10 * gasp + 5 * open, wrap: shut * (1 - .1 * open)})
-  p.turn('arm_right', 0, 5 * open)
-  p.turn('hand_right', 0, 4 * open + 9 * wobble(u, .8, 4, 12))
-  p.turn('heart', 7 * gasp + 86 * lie + 3 * bump, 76 * ramp(u, .18, .54), 10 * hold(u, .16, .32, .36, .52))
-  p.move('heart', 0, 1.2 * gasp + 1.6 * Math.max(0, bump), -3 * lie)
-  p.turn('head', -12 * hold(u, .1, .26, .4, .54) + 5 * bump, 34 * rest, 12 * rest)
-  p.turn('lantern', 5 * bump)
+  // The light gutters and the wings close around it. It touches down upright in its own cloak, slumps
+  // onto its chin with the face to the front, and one wing slides open flat across the floor.
+  const gasp = hold(u, 0, .07, .09, .18), fall = drop(u, .1, .39), slump = ramp(u, .5, .71)
+  const land = wobble(u, .39, 4, 11), chin = wobble(u, .69, 4, 12), rest = ramp(u, .64, .82)
+  // The left wing closes last and lies outside, so it is also the first to slip away.
+  const inner = ramp(u, .1, .27) * (1 - ramp(u, .44, .61)), outer = ramp(u, .13, .32) * (1 - ramp(u, .41, .58))
+  const open = ramp(u, .6, .82), tuck = ramp(u, .58, .76)
+  flex(p, 1, {angle: 34 * gasp - 14 * inner - 22 * tuck, sweep: 10 * gasp + 45 * inner + 20 * tuck, arm: 52 * inner + 4 * tuck, hand: 45 * inner - 6 * tuck, tip: 30 * inner})
+  flex(p, -1, {angle: 34 * gasp - 14 * outer + 10 * open, sweep: 10 * gasp + 35 * outer + 17 * open, arm: 45 * outer, hand: 40 * outer + 4 * wobble(u, .8, 4, 12), tip: 42 * outer})
+  p.turn('heart', 7 * gasp - 4 * land - 86 * slump, 0, 5 * hold(u, .37, .43, .46, .58) + 3 * chin)
+  p.move('heart', 0, 1.2 * gasp + 1.2 * Math.max(0, land) + .8 * Math.max(0, chin), 0)
+  p.turn('head', -10 * hold(u, .08, .2, .38, .48) + 72 * slump - 4 * chin, 0, 7 * rest)
+  p.move('head', 0, 1.6 * slump, -.6 * slump)
+  p.turn('lantern', 6 * land)
   for (const s of sides) {
-   p.turn('ear_' + side(s), 18 * hold(u, .1, .3, .44, .56) - 8 * rest + 6 * bump, 0, -s * 24 * rest)
-   p.turn('leg_' + side(s), 40 * shut - (s > 0 ? 66 : 50) * rest, 0, -s * 14 * rest)
-   p.turn('claw_' + side(s), -20 * rest)
+   p.turn('ear_' + side(s), 14 * hold(u, .1, .25, .39, .47) + (s > 0 ? 44 : 34) * rest + 8 * chin, 0, -s * 12 * rest)
+   p.grow('eye_' + side(s), 1, 1 - .9 * ramp(u, .66, .78), 1)
+   p.turn('leg_' + side(s), 14 * land - 20 * slump)
+   p.turn('claw_' + side(s), -30 * slump)
   }
   p.land(fall)
  }

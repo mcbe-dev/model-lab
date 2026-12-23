@@ -7,146 +7,209 @@ import {plant, pace, blink} from '../limbs.mjs'
 const {max, min} = Math
 export const id = 'pearl_otter'
 
-// Wet fur: glazed cobalt above a painted ripple, cream porcelain below. `split` is the share
-// of a side that stays dark, and the ripple runs on from box to box along the flank.
-export const paints = ({styles, ramps, flow, hash, drawing}) => ({
- otter_hide(f, split = 55) {
-  const {x, y, W, H, side} = f, [along] = flow(f)
+// Wet fur: glazed cobalt with long streaks of sheen, cream porcelain below, and one painted wave
+// between them. `dark` is how many texels of a side the glaze covers. `at` is where the box starts
+// along the body, so wave and streaks run on from box to box.
+const flip = rows => rows.trim().split('\n').map(row => [...row.trim()].reverse().join('')).join('\n')
+const pad = `
+  6777
+  7d7d
+  d665`
+export const paints = ({styles, ramps, flow, drawing}) => ({
+ otter_hide(f, dark = 4, at = 0) {
+  const {x, y, W, H, side} = f, [along] = flow(f), z = along + Number(at), {cobalt, petal, marble} = ramps
   if (side === 5) return styles.coat(f)
+  const far = Math.abs(x + .5 - W / 2)
   if (side === 4) {
-   const far = Math.abs(x + .5 - W / 2)
-   if (far < 1 && hash(y >> 1, W, H) > .3) return ramps.petal[y % 4 ? 2 : 3]
-   if (far > 1 && (along + Math.floor(far)) % 4 === 0) return ramps[far > 2 ? 'cobalt' : 'petal'][far > 2 ? 5 : 2]
-   return styles.coat(f, 'cobalt')
+   if (far < 1) return cobalt[3]
+   if (far > W / 2 - 1) return cobalt[z % 7 < 5 ? 5 : 4]
+   const run = (z + (x < W / 2 ? 0 : 4)) % 9
+   return far < 2.6 && far >= 1.4 && run < 6 ? petal[run > 0 && run < 5 ? 4 : 3] : cobalt[4]
   }
-  const swell = side % 2 ? (Math.abs(x + .5 - W / 2) < W * .28 ? -1 : 0) : [0, 0, 1, 1, 0, 0, -1, -1][(along + 1) % 8]
-  const edge = Math.round(H * split / 100) + swell
-  if (y < edge) return y === 1 && hash(along >> 1, W, side) > .45 ? ramps.cobalt[5] : styles.coat({...f, H: edge + 1}, 'cobalt')
-  if (y === edge) return ramps.petal[(along + 1) % 8 < 4 ? 4 : 3]
-  if (y === edge + 1 && y < H - 1 && (along + 1) % 8 < 4) return ramps.marble[7]
-  return styles.coat({...f, y: y - edge, H: H - edge})
+  // From the front the cream climbs up the middle, from behind it stays low.
+  const swell = side % 2 ? (side === 1 && far < W * .3 ? -2 : 0) : [0, 0, 1, 1, 1, 1, 0, 0][z % 8]
+  const edge = Math.min(H - 1, Number(dark) + swell)
+  if (y > edge) return marble[y === edge + 1 ? 7 : y === H - 1 ? 4 : y > edge + 3 ? 5 : 6]
+  if (y === edge) return petal[4]
+  if (y === 1 && edge > 3 && side % 2 < 1 && z % 9 < 5) return petal[z % 9 % 4 ? 3 : 2]
+  return cobalt[y === 0 ? 5 : y < edge * .5 ? 4 : y < edge - 1 ? 3 : 2]
  },
- // A dark cap that runs down to the nose, cream cheeks, and closed lids behind the eye plates.
- otter_face: drawing({base: 'otter_hide:52', faces: {front: `
-  cddeeeddc
-  dedefeded
-  766ded667
-  7kkdedkk7
-  677dcd776
-  777666777
-  566555665`}}),
+ // A glazed cap with a peak between the eyes. Cream runs around the eyes and down the cheeks.
+ otter_face: drawing({base: 'otter_hide:3:2', faces: {front: `
+  dsttfftttd
+  7kkkeekkk7
+  7kkk66kkk7
+  7kkk77kkk7
+  7777777777
+  6777777776
+  6666666666`, sides: `
+  feeeddd
+  7teeedd
+  77teedd
+  777ttee
+  777777t
+  7777777
+  6666666`}}),
+ otter_cheek: drawing({base: 'coat', faces: {sides: `
+  eeedd
+  7tedd
+  77tte
+  77777
+  66666`, front: `
+  dddddddddddd
+  777777777777
+  777777777777
+  777777777777
+  666666666666`, back: `
+  dddddddddddd
+  dddddddddddd
+  dddddddddddd
+  tddddddddddt
+  6tttddddttt6`, top: `
+  dddddddddddd
+  eeeeeeeeeeee
+  eeeeeeeeeeee
+  eeeeeeeeeeee
+  eeeeeeeeeeee`}}),
+ otter_crown: drawing({base: 'coat:cobalt:0', faces: {top: `
+  dddddddd
+  dedddded
+  eeeeeeee
+  esteeeee
+  esttseee
+  eeeeeeee`, front: 'eeffffee'}}),
  // Wet, shiny eyes: one spark above and a little blue light below.
  otter_eye: drawing({base: 'maw', faces: {front: `
   Lkk
-  kkk
-  kce`}}),
- // One brushed curl of water on each shoulder and hip.
+  kkc
+  kde`}}),
+ // Calm haunch and shoulder: one brushed highlight follows the round of the muscle.
  otter_hip: drawing({base: 'coat:cobalt:0', faces: {sides: `
-  ..tt..
-  .t..s.
-  t.t..s
-  t.ts.s
-  .s..s.
-  ..ss..`}}),
+  feeffee
+  eettsee
+  eeeeeed
+  eeeeddd
+  ddddddd
+  dddcccd`}}),
  otter_arm: drawing({base: 'coat:cobalt:0', faces: {sides: `
-  .tt..
-  t..s.
-  t.ts.
-  .s...
-  ..ss.`}}),
- otter_cheek: drawing({base: 'coat', faces: {front: `
-  67777777776
-  66777777766
-  55666666655`}}),
- otter_pad: drawing({base: 'coat', faces: {front: `
-  777
-  7c7
-  676`}}),
- otter_chin: drawing({base: 'coat', faces: {front: `
+  feffe
+  ettse
+  eeeed
+  eeedd
+  ddddd
+  dcccd`}}),
+ otter_pad: drawing({base: 'coat:marble:0', faces: {front: pad}}),
+ otter_pad_r: drawing({base: 'coat:marble:0', faces: {front: flip(pad)}}),
+ otter_nose: drawing({base: 'maw', faces: {front: `
+  cfc
+  nkn`, top: `
+  ddd
+  dfd`}}),
+ otter_chin: drawing({base: 'coat:marble:0', faces: {front: `
   mkkkm
   67776`, top: `
   mnnnm
   mvwvm
   nvwvn
   kvvvk`}}),
- otter_web: drawing({base: 'coat:cobalt', faces: {top: `
-  bcb
-  cdc
-  rsr
-  srs
-  tst`, front: `
-  tst
-  sks`}}),
- otter_hand: drawing({base: 'coat:cobalt', faces: {top: `
-  bcb
-  cdc
-  rsr
-  tst`, front: `
-  tst
-  sks`}})
+ otter_sock: drawing({base: 'coat:marble:0', faces: {sides: `
+  ee
+  dd
+  dd
+  tt`, front: `
+  ee
+  ee
+  dd
+  tt`, back: `
+  dd
+  dd
+  cc
+  ss`}}),
+ // Mitts of cream with cobalt webs between the toes.
+ otter_web: drawing({base: 'coat:marble:0', faces: {top: `
+  ddd
+  6t6
+  777
+  7s7
+  7s7`, front: `
+  7s7
+  6c6`}}),
+ otter_hand: drawing({base: 'coat:marble:0', faces: {top: `
+  ddd
+  6t6
+  777
+  7s7`, front: `
+  7s7
+  6c6`}}),
+ // A porcelain pearl with a crescent of light, so it still reads when the light is out.
+ otter_pearl: drawing({base: 'pearl', faces: Object.fromEntries(['front', 'back', 'sides', 'top', 'bottom'].map(face => [face, `
+  77I
+  7JI
+  777`]))})
 })
 
 export function model(creature) {
- const {bone, box, use} = creature(id, {
+ const {bone, box} = creature(id, {
   story: 'An otter that dives for the pearls the moon left in the pool. It keeps the best one on its belly and rolls it from paw to paw.',
   role: 'Creature', health: 16, collision: {width: .7, height: .9}, yaw: .74, pitch: .26
  })
- // The hips are the root, so the otter can stand up over its hind feet.
- bone('heart', 0, 8, 8, null)
- box('otter_hide:36', 0, 7.6, 7.4, 9, 8, 8)
- box('otter_hide:36', 0, 7.7, 11.6, 7, 6, 4, {pitch: 8})
- bone('waist', 0, 8.2, 4)
- box('otter_hide:34', 0, 8.1, 1.4, 7, 6, 7)
- bone('chest', 0, 8.2, -1.5, 'waist')
- box('otter_hide:30', 0, 7.9, -4.3, 8, 7, 7)
- bone('neck', 0, 9, -6, 'chest')
- box('otter_hide:46', 0, 10.4, -8.3, 7, 6, 5, {pitch: 22})
- box('collar', 0, 8.5, -8.6, 8, 3, 5, {pitch: -16})
- box('brass', 0, 5.3, -11.4, 3, 1, 2)
+ // The hips are the root, so the otter can stand up over its hind feet. The back climbs from the
+ // shoulders to the loins and falls away into the tail.
+ bone('heart', 0, 8.6, 8, null)
+ box('otter_hide:4:7', 0, 9.2, 6.9, 9, 8, 8, {pitch: 2})
+ box('otter_hide:3:5', 0, 8.6, 12, 8, 7, 5, {pitch: 20})
+ bone('waist', 0, 8.8, 4)
+ box('otter_hide:2:0', 0, 9.1, .6, 7, 6, 8, {pitch: -13})
+ bone('chest', 0, 8.4, -2, 'waist')
+ box('otter_hide:2:0', 0, 7.6, -4.4, 8, 7, 8, {pitch: -3})
+ box('brass', 0, 4.7, -9.3, 3, 1, 3)
+ bone('neck', 0, 9, -6.5, 'chest')
+ box('otter_hide:2:2', 0, 11.1, -8.8, 7, 6, 7, {pitch: 32})
+ box('collar', 0, 8.9, -8.7, 8, 2, 6, {pitch: -22})
 
- bone('head', 0, 11.6, -9.4, 'neck')
- box('otter_face', 0, 13.3, -13.2, 9, 7, 7)
- box('coat:cobalt', 0, 16.8, -13, 7, 1, 5)
- box('otter_cheek', 0, 10.4, -12.8, 11, 3, 5)
- box('nose', 0, 11.8, -17.4, 3, 2, 2)
+ bone('head', 0, 13, -9.8, 'neck')
+ box('otter_face', 0, 13.8, -13, 10, 7, 7)
+ box('otter_cheek', 0, 13.4, -12.6, 12, 5, 5)
+ box('otter_crown', 0, 17.7, -12.8, 8, 1, 6)
+ box('otter_nose', 0, 13.1, -18.4, 3, 2, 2)
  for (const s of sides) {
-  box('otter_pad', s * 1.6, 10.7, -16.5, 3, 3, 3)
+  box(s > 0 ? 'otter_pad_r' : 'otter_pad', s * 2.1, 11.8, -17.4, 4, 3, 3)
   // Whiskers are flat slivers, so they stay hair thin from the front.
-  for (const [y, tilt, sweep] of [[11.5, 16, 14], [10.6, 0, 22], [9.8, -16, 14]])
-   box('ivory', s * 2.6, y + 2.5, -16.8, 0, 5, 1, {roll: -s * (90 - tilt), pitch: sweep, pivot: [s * 2.6, y, -16.8]})
-  bone('ear_' + side(s), s * 4.3, 15, -11, 'head')
-  box('coat:cobalt', s * 5.1, 15.2, -11.2, 2, 2, 1)
-  box('blush', s * 5, 15.2, -11.6, 1, 1, 1)
-  bone('eye_' + side(s), s * 2.7, 13.3, -16.6, 'head')
-  box('otter_eye', s * 2.7, 13.6, -16.55, 3, 3, 1)
+  for (const [y, tilt, sweep] of [[12.6, 16, 14], [11.9, 3, 22], [11.1, -14, 14]])
+   box('ivory', s * 3.6, y + 2.5, -17.6, 0, 5, 1, {roll: -s * (90 - tilt), pitch: sweep, pivot: [s * 3.6, y, -17.6]})
+  bone('ear_' + side(s), s * 5, 16.4, -11.2, 'head')
+  box('coat:cobalt', s * 5.8, 16.7, -11.4, 2, 2, 1)
+  box('blush', s * 5.7, 16.7, -11.8, 1, 1, 1)
+  bone('eye_' + side(s), s * 2.5, 14.8, -16.4, 'head')
+  box('otter_eye', s * 2.5, 14.8, -16.35, 3, 3, 1)
  }
- bone('jaw', 0, 9.4, -13, 'head')
- box('otter_chin', 0, 8.5, -15.4, 5, 2, 4)
+ bone('jaw', 0, 10.8, -13.4, 'head')
+ box('otter_chin', 0, 9.75, -16, 5, 2, 4)
 
- bone('pearl', 0, 7, -11.9, 'chest')
- box('pearl', 0, 7, -11.9, 3, 3, 3)
+ bone('pearl', 0, 6.7, -11, 'chest')
+ box('otter_pearl', 0, 6.7, -11, 3, 3, 3)
 
- bone('tail_0', 0, 8, 12.4)
- box('otter_hide:46', 0, 7.4, 14.6, 6, 5, 6, {pitch: 8})
- bone('tail_1', 0, 6.9, 16.8, 'tail_0')
- box('otter_hide:46', 0, 6.4, 18.7, 5, 4, 6, {pitch: 10})
- bone('tail_2', 0, 5.8, 20.8, 'tail_1')
- box('coat:cobalt', 0, 5.4, 22.7, 5, 2, 5, {pitch: 6})
- box('coat:petal', 0, 5.2, 25, 3, 1, 2, {pitch: 6})
+ bone('tail_0', 0, 8, 13.6)
+ box('otter_hide:3:3', 0, 7.1, 16.4, 6, 5, 7, {pitch: 14})
+ bone('tail_1', 0, 6.2, 19, 'tail_0')
+ box('otter_hide:2:1', 0, 5.6, 21.4, 5, 4, 6, {pitch: 9})
+ bone('tail_2', 0, 5.2, 23.8, 'tail_1')
+ box('otter_hide:2:6', 0, 5.1, 25.6, 4, 3, 5, {pitch: 2})
+ box('coat:petal', 0, 5.2, 28.4, 3, 2, 2, {pitch: -4})
 
  for (const s of sides) {
   const n = side(s)
   bone('leg_front_' + n, s * 3.4, 7.8, -4, 'chest')
-  box('otter_arm', s * 3.9, 6.3, -3.3, 3, 5, 5, {pitch: -20})
+  box('otter_arm', s * 3.9, 6.6, -3.4, 3, 6, 5, {pitch: -14})
   bone('shin_front_' + n, s * 4, 4.7, -2.4, 'leg_front_' + n)
-  box('coat:cobalt', s * 4, 3.3, -3.4, 2, 4, 2, {pitch: 34})
+  box('otter_sock', s * 4, 3.3, -3.4, 2, 4, 2, {pitch: 34})
   bone('paw_front_' + n, s * 4, 1.7, -4.4, 'shin_front_' + n)
   box('otter_hand', s * 4, 1, -5.3, 3, 2, 4)
 
-  bone('leg_rear_' + n, s * 3.5, 7.4, 9)
-  box('otter_hip', s * 4.3, 6.4, 7.9, 3, 6, 6, {pitch: 14})
+  bone('leg_rear_' + n, s * 3.5, 8, 9)
+  box('otter_hip', s * 4.4, 7.7, 8, 3, 6, 7, {pitch: 10})
   bone('shin_rear_' + n, s * 4.3, 4.4, 6.4, 'leg_rear_' + n)
-  box('coat:cobalt', s * 4.3, 3.2, 7.6, 2, 4, 2, {pitch: -36})
+  box('otter_sock', s * 4.3, 3.2, 7.6, 2, 4, 2, {pitch: -36})
   bone('paw_rear_' + n, s * 4.3, 1.7, 8.8, 'shin_rear_' + n)
   box('otter_web', s * 4.3, 1, 7.4, 3, 2, 5)
  }
@@ -161,7 +224,7 @@ const stand = (p, legs) => { for (const {bones, knee} of legs) plant(p, bones, {
 // Where a point drawn on a bone has gone in this pose, in world space.
 const spot = (p, bone, point) => transforms(p.bones, p.pose)[bone](point)
 // Carry the pearl to a place in the world, whatever the chest does.
-const home = [0, 7, -11.9]
+const home = [0, 6.7, -11]
 function carry(p, target) {
  const space = transforms(p.bones, p.pose).chest, now = space(home)
  p.move('pearl', ...[[1, 0, 0], [0, 1, 0], [0, 0, 1]].map(axis => space(axis, true).reduce((sum, v, i) => sum + v * (target[i] - now[i]), 0)))
@@ -193,14 +256,14 @@ export const motion = {
  walk(p, u) {
   const arch = wave(u, .2), late = wave(u, .28)
   p.move('heart', 0, -.1 + .7 * wave(u, .42), -.6 * arch)
-  p.turn('heart', 2 + 11 * arch)
-  p.turn('waist', -9 * arch)
-  p.turn('chest', -4 - 10 * arch, 0, 1.6 * wave(u, .1))
+  p.turn('heart', 2 + 12 * arch)
+  p.turn('waist', -12 * arch)
+  p.turn('chest', -4 - 9.5 * arch, 0, 1.6 * wave(u, .1))
   p.turn('neck', 3 + 6 * late)
   p.turn('head', -1 + 5 * late)
   for (const s of sides) p.turn('ear_' + side(s), 0, s * (10 + 8 * late))
   p.move('pearl', 0, .3 * max(0, wave(u, .5)), 0)
-  tail.forEach((name, i) => p.turn(name, [-5, -4, -3][i] - (6 + 3 * i) * wave(u, .32 + .13 * i), 2 * wave(u, .2 + .1 * i)))
+  tail.forEach((name, i) => p.turn(name, [-6, -5, -5][i] - (6 + 3 * i) * wave(u, .32 + .13 * i), 2 * wave(u, .2 + .1 * i)))
   pace(p, u, [
    ...hands.map(leg => ({...leg, delay: leg.s > 0 ? 0 : .91, x: -leg.s * .5, z: 1})),
    ...feet.map(leg => ({...leg, delay: leg.s > 0 ? .49 : .58, x: leg.s * .5, raise: 1.7, roll: 9}))
@@ -216,10 +279,12 @@ export const motion = {
   p.turn('waist', 12 * up - 5 * wind + 3 * poise)
   p.turn('chest', 8 * up - 4 * wind, -7 * (left - .4 * up) * up, -2 * sway)
   p.turn('neck', -28 * up + 10 * poise)
-  p.turn('head', -42 * up + 34 * poise - 8 * wind - 5 * catchIt - 7 * crouch, 8 * (left - .5) * up * (1 - poise), -1.5 * sway)
-  p.turn('jaw', -16 * stops(u, [[.44, 0], [.5, 1], [.6, .1], [.68, 0], [.8, 0], [.85, .8], [.95, 0]]))
+  p.turn('head', -38 * up + 30 * poise - 3 * wind - 5 * catchIt - 7 * crouch, 8 * (left - .5) * up * (1 - poise), -1.5 * sway)
+  // Upright, the head slides back over the neck, so throat and nape stay in one line.
+  p.move('head', 0, 1.6 * up, .4 * up)
+  p.turn('jaw', -13 * stops(u, [[.47, 0], [.51, 1], [.6, .1], [.68, 0], [.8, 0], [.85, .8], [.95, 0]]))
   for (const s of sides) p.turn('ear_' + side(s), 0, s * 14 * poise)
-  tail.forEach((name, i) => p.turn(name, -[49.5, 7.5, 3][i] * up + 4 * crouch, [3, 5, 7][i] * (sway + .6 * wave(u, .1 * i, 2) * up)))
+  tail.forEach((name, i) => p.turn(name, -[54, 19, 13][i] * up + 4 * crouch - 2 * (catchIt + wind), [3, 5, 7][i] * (sway + .6 * wave(u, .1 * i, 2) * up)))
   stand(p, feet)
 
   // The hands wait below the pearl; the one that throws dips and follows through.
@@ -228,18 +293,21 @@ export const motion = {
   const nose = spot(p, 'head', [0, 14, -19.9])
   const legs = [
    [0, .09, () => cup], [.09, .17, k => mix(cup, both, ramp(k, 0, 1))], [.17, .22, k => mix(both, right, ramp(k, 0, 1))],
-   [.22, .24, () => right], [.24, .33, k => throwTo(right, away, k, 4.4)], [.33, .36, () => away],
+   [.22, .24, () => right], [.24, .33, k => throwTo(right, away, k, 4.4, 1.5)], [.33, .36, () => away],
    [.36, .43, k => throwTo(away, both, k, 3)], [.43, .47, () => both], [.47, .63, k => throwTo(both, nose, k, 9, 3)], [.63, .79, () => nose],
    [.79, .85, k => throwTo(nose, both, k, 1, 2)], [.85, .93, k => mix(both, cup, ramp(k, 0, 1))], [.93, 1.01, () => cup]
   ]
   const [from, to, path] = legs.find(([, end]) => u < end), pearl = path((u - from) / (to - from))
-  const held = u < .22 || u >= .43 && u < .5 || u >= .83
+  // How closely each hand follows the pearl: it lets go after a throw and comes back for the catch.
+  const grip = {
+   1: stops(u, [[.24, 1], [.28, 0], [.37, 0], [.43, 1], [.5, 1], [.55, 0], [.77, 0], [.84, 1]]),
+   '-1': stops(u, [[.13, 1], [.2, 0], [.29, 0], [.33, 1], [.36, 1], [.385, .3], [.43, 1], [.5, 1], [.55, 0], [.77, 0], [.84, 1]])
+  }
+  const seek = u > .6 && u < .85 ? both : pearl, cupped = 1 - stops(u, [[.16, 0], [.21, 1], [.38, 1], [.43, 0]])
   for (const {s, bones} of hands) {
    const lifted = stops(u, [[.06, 0], [.15, 1], [.87, 1], [.95, 0]]), foot = p.bones.find(b => b.name === bones[2]).pivot
-   const mine = palm(s), near = held || (s > 0 ? u < .24 : u >= .33 && u < .36)
-   const throwing = s > 0 ? accent(u, .24, .02, .05) : accent(u, .36, .02, .05)
-   const aim = near ? [pearl[0] + (held ? s * 1.6 : 0), pearl[1] - 2.2, pearl[2] + .6] : [mine[0], mine[1] - 2.6 + 1.6 * throwing + 2.5 * accent(u, .5, .03, .08), mine[2] + .4]
-   aim[1] -= 1.2 * poise
+   const dip = 1.6 * accent(u, s > 0 ? .24 : .36, .02, .05) + 2 * accent(u, .5, .03, .08) - 1.2 * poise, open = palm(s)
+   const aim = mix([open[0], open[1] - 2.6 + dip, open[2] + .4], [seek[0] + s * 1.8 * cupped, seek[1] - 2.6, seek[2] + .6], grip[s])
    plant(p, bones, {x: (aim[0] - foot[0]) * lifted, y: max(0, aim[1] - 1.2) * lifted, z: (aim[2] - foot[2]) * lifted, toe: 24 * lifted, knee: -1})
   }
   carry(p, pearl)
@@ -276,14 +344,15 @@ export const motion = {
   }
   for (const {s, bones: [hip, knee, ankle]} of feet) {
    const fall = drop(u, .56 + .05 * s, .72 + .05 * s)
-   p.turn(hip, -16 * sag + 10 * over, 0, s * (16 * over + 34 * fall))
+   p.move(hip, s * .8 * fall)
+   p.turn(hip, -16 * sag + 10 * over, 0, s * (14 * over + 26 * fall))
    p.turn(knee, 30 * sag - 20 * over - 16 * fall)
    p.turn(ankle, -14 * sag - 24 * over)
   }
   tail.forEach((name, i) => p.turn(name, -[13, 15, 12][i] * flop * over, [5, 8, 10][i] * wobble(u, .5, 2.4, 5)))
   p.land(1)
   const hop = min(1, max(0, (u - .47) / .16)), roll = .4 * wobble(u, .63, 4, 9)
-  const [, y, z] = throwTo(home, [0, 2.9, -3.4], hop, 0)
+  const [, y, z] = throwTo(home, [0, 2.7, -8.7], hop, 0, 3)
   p.move('pearl', roll, y - home[1] - 4 * 4 * hop * (1 - hop), z - home[2])
  }
 }

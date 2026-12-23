@@ -4,7 +4,7 @@ A skein of shed mammoth wool, tied with orange webbing. The crew knits it into s
 
 ![Three-quarter view of Mammoth Wool](previews/mammoth_wool-3d.png)
 
-**16 wide × 11 high × 9 deep** · 9 cubes · [Blockbench source](mammoth_wool.bbmodel) · [Standalone add-on](mammoth_wool.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/)
+**15 wide × 13 high × 9 deep** · 12 cubes · [Blockbench source](mammoth_wool.bbmodel) · [Standalone add-on](mammoth_wool.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/)
 
 ## Hand poses
 

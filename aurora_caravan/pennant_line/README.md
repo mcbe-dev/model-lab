@@ -6,7 +6,7 @@ Three orange pennants on a rope. A crew hangs one for every night spent on the i
 
 Download the [standalone add-on](pennant_line.mcaddon), open the [Blockbench project](pennant_line.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/give @s modelling:pennant_line`. The model has 9 cubes. The block emits no light and has no collision.
+Enable both packs and run `/give @s modelling:pennant_line`. The model has 14 cubes. The block emits no light and has no collision.
 
 ## Orthographic views
 

@@ -67,7 +67,7 @@ export const items = [
   components: {'minecraft:max_stack_size': 64},
   // Two fat loops of wool pinched by a webbing band, held by the band.
   hold: {third: [[0, 0, 0], [18, 0, 0]], first: [[0, 1, 0], [80, 0, 0]]},
-  model({bone, box, beam}) {
+  model({bone, box, curve}) {
    bone('skein', 0, 0, 0, 'grip_root')
    for (const s of sides) {
     box('wool:' + (s > 0 ? 0 : 1), s * 3.5, 0, 0, 6, 6, 6)
@@ -76,7 +76,8 @@ export const items = [
    }
    box('webbing', 0, 0, 0, 3, 8, 8)
    box('buckle', 0, 0, -4.5, 4, 4, 1)
-   beam('yarn', [5.5, -3, 1.5], [7.5, -7, 2.5], 1, 1)
+   // The loose end slips out of the loop and curls up again.
+   curve('yarn', [[5, -2.5, -1.5], [6.6, -5, -2.4], [5.8, -7.4, -2.8], [3.4, -8, -2.4], [2.2, -6.4, -2]], [1, 1, 1, 1], .4)
   },
   art: `
 ................

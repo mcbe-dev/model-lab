@@ -44,18 +44,21 @@ export function addBlocks(products) {
    box('brass', 0, y, 0, 7, 2, 7)
    box('brass', 0, y + 1, -3.8, 3, 2, 2)
   }
-  // A rope lashing between the rings and an iron hook for a lantern.
+  // A rope lashing between the rings and an iron hook for a lantern, bolted to a plate and turned up at the tip.
   for (const y of [6.5, 8.5]) box('rope', 0, y, 0, 7, 1, 7)
-  box('iron', 3.8, 9.5, 0, 2, 1, 1)
-  box('iron', 4.3, 8.5, 0, 1, 2, 1)
+  box('iron', 3.4, 7.5, 0, 2, 5, 3)
+  box('iron', 5.5, 7, 0, 4, 1, 1)
+  box('iron', 7, 8, 0, 1, 3, 1)
  }
  {
   const {box, beam} = block('pennant_line', {story: 'Three orange pennants on a rope. A crew hangs one for every night spent on the ice.', solid: false, pick: {origin: [-8, 2, -2], size: [16, 14, 4]}, cutout: true})
-  // The rope sags in three spans. Each pennant hangs a little off square so it never reads as a single line from the side.
-  for (const [a, b] of [[[-8, 14], [-3, 12]], [[-3, 12], [3, 11.6]], [[3, 11.6], [8, 14]]]) beam('rope', [...a, 0], [...b, 0], 1, 1)
-  for (const [x, y, roll, yaw] of [[-5.4, 12.8, 8, 10], [0, 11.6, -3, -8], [5.4, 12.6, -10, 6]]) {
+  // The rope sags in an even curve that meets the next block at its ends. The pennants hang straight down from it, each turned a little so they never read as a single line from the side.
+  const sag = x => 11.4 + 2.6 * (x / 8) ** 2, knots = [-8, -5, -2, 2, 5, 8]
+  knots.slice(1).forEach((x, i) => beam('rope', [knots[i], sag(knots[i]), 0], [x, sag(x), 0], 1, 1))
+  for (const [x, roll, yaw] of [[-5.5, -3, 14], [0, 2, -11], [5.5, 3, 9]]) {
+   const y = sag(x)
    box('pennant', x, y - 3.5, 0, 5, 7, 0, {roll, yaw, pivot: [x, y, 0]})
-   box('brass', x, y, 0, 2, 2, 2)
+   for (const s of sides) box('brass', x + s * 1.5, sag(x + s * 1.5), 0, 1, 2, 2, {yaw})
   }
  }
  {

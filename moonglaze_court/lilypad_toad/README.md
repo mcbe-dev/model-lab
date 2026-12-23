@@ -6,13 +6,13 @@ A toad wears a lily pad for a hat and calls it an umbrella. It croaks once befor
 
 [Standalone add-on](lilypad_toad.mcaddon) · [Blockbench project](lilypad_toad.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:lilypad_toad ~ ~ ~`. This creature rig has 8 bones and 72 cubes. The entity has 16 health. It plays `croak` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lilypad_toad ~ ~ ~`. This creature rig has 21 bones and 133 cubes. The entity has 16 health. It plays `croak` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 12.4 s
 
 ![lilypad_toad full animation reel](previews/lilypad_toad-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lilypad_toad-idle.gif) · 2.4 s · loop | [Hop](previews/lilypad_toad-hop.gif) · 1 s · loop |
+| [Idle](previews/lilypad_toad-idle.gif) · 3 s · loop | [Hop](previews/lilypad_toad-hop.gif) · 1 s · loop |
 |:---:|:---:|
 | ![lilypad_toad idle](previews/lilypad_toad-idle.gif) | ![lilypad_toad hop](previews/lilypad_toad-hop.gif) |
 
-| [Croak](previews/lilypad_toad-croak.gif) · 2 s · hold | [Hit](previews/lilypad_toad-hit.gif) · 0.4 s · hold |
+| [Croak](previews/lilypad_toad-croak.gif) · 2.4 s · hold | [Hit](previews/lilypad_toad-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![lilypad_toad croak](previews/lilypad_toad-croak.gif) | ![lilypad_toad hit](previews/lilypad_toad-hit.gif) |
 
-[Death](previews/lilypad_toad-death.gif) · 2 s · hold
+[Death](previews/lilypad_toad-death.gif) · 2.6 s · hold
 
 ![lilypad_toad death](previews/lilypad_toad-death.gif)
 

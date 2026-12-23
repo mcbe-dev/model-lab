@@ -38,8 +38,8 @@
         "controller.render.modelling.seraph_lens"
       ],
       "spawn_egg": {
-        "base_color": "#146564",
-        "overlay_color": "#ffde88"
+        "base_color": "#e8dcc0",
+        "overlay_color": "#1bbfa7"
       }
     }
   }

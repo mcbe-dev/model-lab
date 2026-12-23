@@ -1,22 +1,22 @@
 # Archive Scribe
 
-A masked scribe unfolds a brass-bound codex and writes the recovered minute with a floating quill. Every clip scales the quill to 70% around its nib.
+A stooped scribe reads the recovered minute through half-moon spectacles and enters it in the ledger with a long quill. The left hand carries the ledger and the right hand holds the quill, so the nib meets the page in every stroke. A leaf turns halfway through the inscribe gesture.
 
 ![Archive Scribe 3d](previews/archive_scribe-3d.png)
 
 [Standalone add-on](archive_scribe.mcaddon) · [Blockbench project](archive_scribe.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:archive_scribe ~ ~ ~`. This rig has 6 bones and 58 cubes.
+Enable both packs and run `/summon modelling:archive_scribe ~ ~ ~`. This rig has 29 bones and 61 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.5 s
+### All animations · 15.2 s
 
 ![archive_scribe full animation reel](previews/archive_scribe-all.gif)
 
-idle → walk ×3 → inscribe → hit → death
+idle → walk ×2 → inscribe → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/archive_scribe-idle.gif) · 2.4 s · loop | [Walk](previews/archive_scribe-walk.gif) · 1 s · loop |
+| [Idle](previews/archive_scribe-idle.gif) · 4.8 s · loop | [Walk](previews/archive_scribe-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![archive_scribe idle](previews/archive_scribe-idle.gif) | ![archive_scribe walk](previews/archive_scribe-walk.gif) |
 
-| [Inscribe](previews/archive_scribe-inscribe.gif) · 1.6 s · hold | [Hit](previews/archive_scribe-hit.gif) · 0.4 s · hold |
+| [Inscribe](previews/archive_scribe-inscribe.gif) · 3.4 s · hold | [Hit](previews/archive_scribe-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![archive_scribe inscribe](previews/archive_scribe-inscribe.gif) | ![archive_scribe hit](previews/archive_scribe-hit.gif) |
 
-[Death](previews/archive_scribe-death.gif) · 2.2 s · hold
+[Death](previews/archive_scribe-death.gif) · 2.4 s · hold
 
 ![archive_scribe death](previews/archive_scribe-death.gif)
 

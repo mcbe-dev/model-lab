@@ -42,7 +42,7 @@
       ],
       "spawn_egg": {
         "base_color": "#292338",
-        "overlay_color": "#efbf69"
+        "overlay_color": "#e2a95a"
       },
       "particle_effects": {
         "lance_charge": "modelling:zenith_keeper_lance_charge",

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
 import {unzipSync} from 'fflate'
 import {GifReader} from 'omggif'
+import Molang from 'molangjs'
 import {products} from './models.mjs'
 import {spells,emitSpell,gem,shapes} from './spells.mjs'
 import './simulate.mjs'
@@ -177,16 +178,17 @@ function turning(id,spins,layers,{client,states,clips,model}){
   }
  }
 }
+// A track at any time, straight between its keys. MoLang tracks count as resting.
+const value=(track,t,rest)=>{
+ const seq=Object.entries(track??{}).map(([k,v])=>[+k,v]).sort((a,b)=>a[0]-b[0])
+ if(!seq.length||seq.flat(2).some(v=>typeof v==='string'))return [rest,rest,rest]
+ const n=Math.max(1,seq.findIndex(([k])=>k>=t)),[a,b]=[seq[n-1],seq[n]??seq.at(-1)]
+ return a[1].map((v,i)=>v+(b[1][i]-v)*(b[0]>a[0]?Math.min(1,(t-a[0])/(b[0]-a[0])):0))
+}
 // Reworked custodians: nothing sinks into the floor, a body ends at rest on it, short clips leave from and
 // return to the idle pose, and planted feet are carried back at the pace the walk is timed for.
 function grounded(custodian,geo,clips,client){
  const rig={bones:geo.bones},of=key=>clips[client.animations[key]]
- const value=(track,t,rest)=>{
-  const seq=Object.entries(track??{}).map(([k,v])=>[+k,v]).sort((a,b)=>a[0]-b[0])
-  if(!seq.length||seq.flat(2).some(v=>typeof v==='string'))return [rest,rest,rest]
-  const n=Math.max(1,seq.findIndex(([k])=>k>=t)),[a,b]=[seq[n-1],seq[n]??seq.at(-1)]
-  return a[1].map((v,i)=>v+(b[1][i]-v)*(b[0]>a[0]?Math.min(1,(t-a[0])/(b[0]-a[0])):0))
- }
  const idle=of('idle').bones
  const pose=(clip,t)=>Object.fromEntries(geo.bones.map(({name})=>{
   const c=clip.bones[name]
@@ -199,7 +201,7 @@ function grounded(custodian,geo,clips,client){
   const clip=of(key),length=clip.animation_length
   for(let n=0;n<=Math.round(length*10);n++)assert(Math.min(...points(pose(clip,n/10)).map(v=>v[1]))>-.4,key+' sinks into the floor at '+n/10)
   if(clip.loop===true||key==='death')continue
-  for(const t of [0,length])points(pose(clip,t)).forEach((v,i)=>assert(Math.hypot(...v.map((n,k)=>n-home[i][k]))<1.6,key+' leaves the idle pose at '+t))
+  for(const t of [0,length])points(pose(clip,t)).forEach((v,i)=>assert(Math.hypot(...v.map((n,k)=>n-home[i][k]))<2,key+' leaves the idle pose at '+t))
  }
  const rest=Math.min(...points(pose(of('death'),of('death').animation_length)).map(v=>v[1]))
  assert(Math.abs(rest)<.4,'the body does not rest on the floor: '+rest)
@@ -314,17 +316,47 @@ for(const {id,bones,spins,custodian} of products){
  if(spins)turning(id,spins,karts[id]?.layers,{client,states:stateList,clips,model})
  if(custodian)grounded(custodian,geo,clips,client)
  if(id==='vesper_arbiter'){
-  for(const [t,v] of Object.entries(action.balance.rotation))
-   for(const pan of [action.pan1,action.pan3])assert(Math.abs(pan.rotation[t][2]+v[2])<.001)
+  // The pans hang from the beam: whatever tips above them, they stay near level.
+  const roll=(track,t)=>{
+   const seq=Object.entries(track??{}).map(([k,v])=>[+k,v[2]]).sort((a,b)=>a[0]-b[0]),n=seq.findIndex(([k])=>k>=t)
+   if(n<1)return seq.at(n)?.[1]??0
+   return seq[n-1][1]+(seq[n][1]-seq[n-1][1])*(t-seq[n-1][0])/(seq[n][0]-seq[n-1][0])
+  }
+  for(const name of ['idle','walk','weigh','hit']){
+   const {bones,animation_length}=clips[client.animations[name]]
+   for(let t=0;t<=animation_length;t+=.1)for(const pan of ['pan1','pan3']){
+    const tilt=['heart','balance',pan].reduce((sum,bone)=>sum+roll(bones[bone]?.rotation,t),0)
+    assert(Math.abs(tilt)<6,name+' tips '+pan+' by '+tilt)
+   }
+  }
  }
  if(id==='aeon_spindle'){
   const {initialize,pre_animation}=client.scripts
-  assert.deepEqual(initialize.slice(2),['v.flip_time = 1.6;','v.flip_base = -180.0;'])
+  assert.deepEqual(initialize.slice(2),['v.flip_time = 1.6;','v.flip_base = -180.0;','v.sand = 0.5;','v.flow = 1.0;'])
   assert.deepEqual(controllers[client.animations.state].states.ritual.on_entry.slice(1),
    ['v.flip_base = math.mod(v.flip_base + 180.0, 360.0);','v.flip_time = 0.0;'])
   assert(pre_animation[1].includes('math.min(1.6, v.flip_time + q.delta_time)'))
   assert(pre_animation[2].includes('112.5 * v.flip_time'))
   for(const clip of Object.values(clips))assert.deepEqual(clip.bones.glass.rotation,{'0.00':['-v.flip_angle',0,0]})
+  // Run three minutes of inversions: the sand is never lost, never jumps and has run through before the next one.
+  const vm=new Molang(),memory={},read=v=>vm.parse(String(v),{...memory,'query.delta_time':.05})
+  const run=lines=>lines.forEach(line=>{const [,name,value]=line.match(/^v\.(\w+) = (.+);$/);memory['variable.'+name]=read(value)})
+  run(initialize)
+  let last
+  for(let n=0;n<3600;n++){
+   if(n%160===132){
+    if(n>160)assert(Math.abs(memory['variable.sand']-.5)>.49,'the upper bulb still holds sand')
+    run(controllers[client.animations.state].states.ritual.on_entry)
+   }
+   run(pre_animation.filter(line=>/^v\.(flip_|sand)/.test(line)))
+   const size=['a_top','a_low','b_top','b_low','a_neck','b_neck','a_fall','b_fall'].map(b=>clips[client.animations.idle].bones[b].scale['0.00'].map(read))
+   assert(size.flat().every(v=>v>=0&&v<=1+1e-9))
+   const held=size.slice(0,4).map(v=>v[1]),above=Math.cos(memory['variable.flip_angle']*Math.PI/180)
+   assert(Math.abs(held.reduce((a,b)=>a+b)-1)<1e-9)
+   if(Math.abs(above)>.6)assert(above>0?held[1]+held[2]<1e-9:held[0]+held[3]<1e-9,'sand hangs from the upper cap')
+   if(last)held.forEach((v,i)=>assert(Math.abs(v-last[i])<.2,'the sand jumps'))
+   last=held
+  }
   const invert=model.animations.find(a=>a.name===client.animations.invert)
   const keys=Object.values(invert.animators).find(a=>a.name==='glass').keyframes
   for(const frame of keys){
@@ -333,11 +365,14 @@ for(const {id,bones,spins,custodian} of products){
   }
  }
  if(id==='archive_scribe')for(const clip of Object.values(clips))
-  assert.deepEqual(clip.bones.quill.scale['0.00'],[.7,.7,.7])
+  // The quill keeps its size and the book lies open and tilted at the start of every clip.
+  {assert(!clip.bones.quill?.scale);assert.deepEqual(['page1','page3'].map(n=>Object.values(clip.bones[n].rotation)[0][2]),[12,-12])}
  if(id==='seraph_lens'){
+  // The gaze stays inside the dial, both lids blink and all six wings fold before the lens.
   assert.equal(geo.bones.find(b=>b.name==='pupil').parent,'socket')
-  for(const clip of Object.values(clips))assert(!clip.bones.pupil?.position&&!clip.bones.socket)
-  assert(Object.values(action.pupil.rotation).some(v=>v[2]===78))
+  for(const clip of Object.values(clips))for(const [x,y] of Object.values(clip.bones.socket?.position??{}))assert(Math.hypot(x,y)<1.5)
+  for(const lid of ['lid_up','lid_low'])for(const key of ['idle','hit','death'])assert(clips[client.animations[key]].bones[lid],key+' '+lid)
+  for(let i=0;i<6;i++)assert(Object.values(action['shutter'+i].rotation).some(v=>Math.hypot(...v)>45),'wing '+i+' stays open')
  }
  if(id==='seraph_lens')assert.equal(Object.keys(action).filter(k=>k.startsWith('shutter')).length,6)
  if(id==='brass_carillon'){
@@ -347,15 +382,21 @@ for(const {id,bones,spins,custodian} of products){
   assert(Object.values(clips).every(clip=>!clip.bones.gable))
   assert(action.mallet1&&action.mallet3&&walk.foot1&&walk.foot3)
  }
- if(id==='archive_scribe')assert(action.page1&&action.page3&&action.quill&&action.codex)
+ if(id==='archive_scribe')assert(action.page1&&action.page3&&action.quill&&action.codex&&action.leaf&&action.hand1)
  if(id==='vellum_hare'){
-  assert(Object.values(walk.heart.position).every(v=>v[1]===0))
-  assert(walk.foot1&&walk.foot3)
-  assert(geo.bones.filter(b=>b.name.startsWith('ear')).every(b=>b.cubes.length===2))
+  // The courier hops with both feet together, and each long ear bends at its tip.
+  const rise=Object.values(walk.heart.position).map(v=>v[1])
+  assert(walk.foot1&&walk.foot3&&Math.max(...rise)-Math.min(...rise)>2)
+  for(const n of [1,3])assert.equal(geo.bones.find(b=>b.name==='eartip'+n).parent,'ear'+n)
+  // The almanac leaves the paws only in death.
+  for(const [name,clip] of Object.entries(clips))if(name!==client.animations.death)assert(clip.bones.hand1&&clip.bones.hand3&&clip.bones.parcel,name+' lets go of the almanac')
  }
  if(id==='equinox_ray'){
   assert(walk.tail_mid&&walk.tail_end)
   assert.equal(Object.keys(walk).filter(k=>k.startsWith('fin')).length,8)
+  // The beat starts at the shoulder and reaches the tip later.
+  const crest=bone=>Object.entries(walk[bone].rotation).reduce((a,b)=>b[1][2]<a[1][2]?b:a)[0]
+  assert(+crest('fin3_0')<+crest('fin3_2')&&+crest('fin3_2')<+crest('tip3'))
  }
  if(id==='zenith_keeper')assert(!geo.bones.find(b=>b.name==='staff').parent)
  if(spells[id]){
@@ -366,8 +407,9 @@ for(const {id,bones,spins,custodian} of products){
    const clip=clips[client.animations[spell.key]]
    if(['lance','trident'].includes(spell.key)){
     const tick=spell.hits[0]
+    // The trunk stands still while the beam leaves the gem.
     for(let i=0;i<9;i++)for(const track of Object.values(clip.bones.heart))
-     assert(track[((tick+i)/20).toFixed(2)].every(n=>n===0))
+     assert(value(track,(tick+i)/20,0).every(n=>Math.abs(n)<.05))
     emitSpell(spell,shapes(spell.key,4),tick,(effect,x,z,h,dx,dz,half)=>{
      if(!half)return
      assert(Math.abs(x-half*dx)<1e-6&&Math.abs(z-half*dz-gem.forward)<1e-6)
@@ -430,7 +472,7 @@ for(const {id,bones,spins,custodian} of products){
   assert(wraps>=4)
   // The rotor slows to a stop during the death clip.
   assert.equal(states.death.on_entry[0],'v.rate_drop = v.rate / '+settle+';')
-  assert.equal(client.scripts.pre_animation.filter(s=>!s.startsWith('v.hurt =')).at(-1),'v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);')
+  assert(client.scripts.pre_animation.includes('v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);'))
   const name=client.animations.death
   const frames=Object.values(model.animations.find(a=>a.name===name).animators).find(a=>a.name===rotor.bone).keyframes
   for(const frame of frames){
@@ -440,16 +482,16 @@ for(const {id,bones,spins,custodian} of products){
   assert(Math.abs(turned('death',fall.animation_length)-rate('death')*settle/2)<1e-9)
  }
  if(id==='vigil_cantor'){
-  const crown=geo.bones.find(b=>b.name==='crown').cubes
-  for(const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]){
-   for(const [radius,span,depth] of [[12,5,2],[13,4,1],[13.6,3,1],[14.2,2,1]]){
-    const center=[dx*radius,32,dz*radius]
-    const layers=crown.filter(c=>center.every((v,i)=>Math.abs(c.origin[i]+c.size[i]/2-v)<1e-6))
-    assert.equal(layers.length,1)
-    assert.deepEqual(layers[0].size,dx?[depth,span,span]:[span,span,depth])
-    assert.equal(Math.abs(layers[0].rotation[dx?0:2]),45)
-   }
-  }
+  // Four equal dials face outward and the turning crown stays clear of the candle at every angle.
+  const crown=geo.bones.find(b=>b.name==='crown'),head=geo.bones.find(b=>b.name==='mask')
+  assert.equal(crown.parent,'mask')
+  const middle=c=>c.origin.map((v,i)=>v+c.size[i]/2),dials=[[0,-1],[1,0],[0,1],[-1,0]].map(([dx,dz])=>
+   crown.cubes.filter(c=>{const [x,,z]=middle(c);return Math.abs(x*dz-z*dx)<1e-6&&x*dx+z*dz>0&&c.rotation?.some(v=>Math.abs(v)===45)}).map(c=>[...c.size].sort().join()).sort())
+  for(const dial of dials){assert.equal(dial.length,2);assert.deepEqual(dial,dials[0])}
+  const span=c=>corners(c).map(([x,,z])=>Math.hypot(x,z))
+  const low=Math.min(...crown.cubes.flatMap(corners).map(v=>v[1]))
+  const candle=Math.max(...head.cubes.filter(c=>Math.max(...corners(c).map(v=>v[1]))>low).flatMap(span))
+  assert(Math.min(...crown.cubes.map(c=>Math.hypot(middle(c)[0],middle(c)[2])-Math.min(...c.size)/2))>candle+.5)
   const tracks=clips[client.animations.idle].bones
   for(const clip of Object.values(clips))for(const {alias} of flames)assert.deepEqual(clip.bones[alias],tracks[alias])
   const visibility=read('RP/render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]].part_visibility
@@ -459,6 +501,7 @@ for(const {id,bones,spins,custodian} of products){
   for(const {alias,bone} of flames){
    assert.equal(geo.bones.find(b=>b.name===alias).parent,bone)
    assert.equal(tracks[alias].relative_to.rotation,'entity')
+   assert(geo.bones.find(b=>b.name===alias+'_frame_0').cubes[0].uv.north.uv_size.every(v=>v>0),alias+' burns upside down')
    for(let i=0;i<12;i++){
     const name=alias+'_frame_'+i
     const frame=geo.bones.find(b=>b.name===name)

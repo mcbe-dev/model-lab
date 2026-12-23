@@ -32,8 +32,8 @@
         "controller.render.modelling.archive_scribe"
       ],
       "spawn_egg": {
-        "base_color": "#352641",
-        "overlay_color": "#32dfd2"
+        "base_color": "#d5c8a0",
+        "overlay_color": "#243249"
       }
     }
   }

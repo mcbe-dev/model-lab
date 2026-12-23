@@ -32,8 +32,8 @@
         "controller.render.modelling.equinox_ray"
       ],
       "spawn_egg": {
-        "base_color": "#283e58",
-        "overlay_color": "#3de5bc"
+        "base_color": "#243249",
+        "overlay_color": "#f8d78c"
       }
     }
   }

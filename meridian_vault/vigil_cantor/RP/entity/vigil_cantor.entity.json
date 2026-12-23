@@ -41,8 +41,8 @@
         "controller.render.modelling.vigil_cantor"
       ],
       "spawn_egg": {
-        "base_color": "#142536",
-        "overlay_color": "#0cbfc7"
+        "base_color": "#f0d89c",
+        "overlay_color": "#243249"
       },
       "particle_effects": {
         "echo_charge": "modelling:vigil_cantor_echo_charge",

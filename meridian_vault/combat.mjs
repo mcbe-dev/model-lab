@@ -62,7 +62,7 @@ export function arm({id,bones,elements,groups,uuid,files,client,states,clips,ani
    }
   }
  }
- const sockets=keeper?[['staff','focus',[27,48,-6]]]:[['censer1','bell_l',[-10,5,0]],['censer3','bell_r',[10,5,0]]]
+ const sockets=keeper?[['staff','focus',[27,48,-6]]]:[['censer1','bell_l',[-12.3,10,-9.8]],['censer3','bell_r',[12.3,10,-9.8]]]
  for(const [name,locator,point] of sockets){
   const parent=bones.find(b=>b.name===name)
   ;(parent.locators??={})[locator]=point

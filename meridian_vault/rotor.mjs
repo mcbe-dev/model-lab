@@ -38,7 +38,7 @@ export function bake(id,clips){
   clip.animation_length=+(count*period).toFixed(2)
   const rotation={}
   for(let i=0;i<=8;i++){
-   const time=i*clip.animation_length/8
+   const time=+(i*clip.animation_length/8).toFixed(3)
    rotation[time.toFixed(3)]=angle(rotor,turned(name.split('.').at(-1),time))
   }
   clip.bones[rotor.bone]={...clip.bones[rotor.bone],rotation}

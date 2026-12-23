@@ -123,10 +123,10 @@ for(const {id,title,story,bones} of products){
  fs.writeFileSync(id+'/README.md',`# ${title}
 
 ${story}${({
- aeon_spindle:' The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward.',
+ aeon_spindle:' The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward. The sand reads that angle too: it runs out of whichever bulb is above and gathers in the one below until the next inversion.',
  brass_carillon:' The posts and the roof stay fixed to the case. Each mallet swings on a jointed arm and meets the lip of the bell on the beat. Every strike starts a chord that runs along the pipes.',
- seraph_lens:' The vertical pupil twists inside a stationary diamond socket.',
- archive_scribe:' Every clip scales the quill to 70% around its nib.'
+ seraph_lens:' The pupil shifts and widens inside a turning dial. Two lids blink over the lens, and the six wings fold in front of it before they burst open.',
+ archive_scribe:' The left hand carries the ledger and the right hand holds the quill, so the nib meets the page in every stroke. A leaf turns halfway through the inscribe gesture.'
 })[id]??''}
 
 ${img('3d')}
@@ -139,7 +139,7 @@ ${rotors[id]?`The **${rotors[id].bone}** turns continuously around the ${rotors[
 
 `:''}${spinNotes(products.find(q=>q.id===id))}${products.find(q=>q.id===id).kart?kartNotes(products.find(q=>q.id===id)):''}${spells[id]?`## Attacks
 
-${id==='zenith_keeper'?'The astrolabe floats independently of both arms. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.':'The rotating clock alternates three patterns. A cast locks on the initial target position.'}
+${id==='zenith_keeper'?'The astrolabe staff floats beside the keeper, which takes it in hand to aim the lance or to strike the floor for a pulse. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.':'The rotating clock alternates three patterns. A cast locks on the initial target position.'}
 
 | Skill | Impact times | Damage per hit | Pattern |
 | --- | --- | --- | --- |
@@ -161,11 +161,11 @@ ${[...new Set(Object.values(effects(id)).map(e=>e.art))].map(k=>'| ['+k+'](RP/te
 
 ${id==='vigil_cantor'?`## Spirit fire
 
-| Wick | Hanging embers |
+| Wick | Censer flames |
 | --- | --- |
 ${grid('wick','ember').replaceAll('.png','.gif')}
 
-Three double-sided planes follow the wick and censer bones. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
+Three double-sided planes stand on the wick and on the coals of both censers. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
 
 The hands share the keeper's golden cast flare. Only the target receives the blue fire pillar.
 

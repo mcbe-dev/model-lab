@@ -1,12 +1,12 @@
 # Vigil Cantor
 
-A choir of blue flames keeps time in the unlit stacks. The cantor swings two censers beneath a double brass crown.
+A choir of blue flames keeps time in the unlit stacks. The candle-headed cantor swings two censers beneath a turning crown of lights.
 
 ![Vigil Cantor 3d](previews/vigil_cantor-3d.png)
 
 [Standalone add-on](vigil_cantor.mcaddon) · [Blockbench project](vigil_cantor.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:vigil_cantor ~ ~ ~`. This rig has 6 bones and 49 cubes.
+Enable both packs and run `/summon modelling:vigil_cantor ~ ~ ~`. This rig has 22 bones and 74 cubes.
 
 The **crown** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
@@ -41,7 +41,7 @@ The previews below play at 20 fps. Each charge stretches to match its attack win
 
 ## Animation gallery · 8 clips
 
-### All animations · 28.65 s
+### All animations · 29.95 s
 
 ![vigil_cantor full animation reel](previews/vigil_cantor-all.gif)
 
@@ -57,7 +57,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vigil_cantor idle](previews/vigil_cantor-idle.gif) | ![vigil_cantor walk](previews/vigil_cantor-walk.gif) |
 
-| [Chime](previews/vigil_cantor-chime.gif) · 1.6 s · hold | [Echo](previews/vigil_cantor-echo.gif) · 2.3 s · hold |
+| [Chime](previews/vigil_cantor-chime.gif) · 2.8 s · hold | [Echo](previews/vigil_cantor-echo.gif) · 2.3 s · hold |
 |:---:|:---:|
 | ![vigil_cantor chime](previews/vigil_cantor-chime.gif) | ![vigil_cantor echo](previews/vigil_cantor-echo.gif) |
 
@@ -65,7 +65,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![vigil_cantor stasis](previews/vigil_cantor-stasis.gif) | ![vigil_cantor cross](previews/vigil_cantor-cross.gif) |
 
-| [Hit](previews/vigil_cantor-hit.gif) · 0.4 s · hold | [Death](previews/vigil_cantor-death.gif) · 2.4 s · hold |
+| [Hit](previews/vigil_cantor-hit.gif) · 0.5 s · hold | [Death](previews/vigil_cantor-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![vigil_cantor hit](previews/vigil_cantor-hit.gif) | ![vigil_cantor death](previews/vigil_cantor-death.gif) |
 
@@ -73,11 +73,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Spirit fire
 
-| Wick | Hanging embers |
+| Wick | Censer flames |
 | --- | --- |
 | ![Vigil Cantor wick](previews/vigil_cantor-wick.gif) | ![Vigil Cantor ember](previews/vigil_cantor-ember.gif) |
 
-Three double-sided planes follow the wick and censer bones. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
+Three double-sided planes stand on the wick and on the coals of both censers. The [camera animation](RP/animations/vigil_cantor.animation.json) adjusts pitch and yaw relative to the entity. The [render controller](RP/render_controllers/vigil_cantor.json) selects one of twelve atlas frames per flame at 10 fps. Blockbench shows the first frame. Offline previews approximate the camera-facing orientation. Test the sides, overhead view and third-person camera in Bedrock.
 
 The hands share the keeper's golden cast flare. Only the target receives the blue fire pillar.
 

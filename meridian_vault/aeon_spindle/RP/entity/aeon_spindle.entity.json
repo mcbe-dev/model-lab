@@ -28,13 +28,17 @@
           "v.phase = 0.0;",
           "v.rate = 37.5;",
           "v.flip_time = 1.6;",
-          "v.flip_base = -180.0;"
+          "v.flip_base = -180.0;",
+          "v.sand = 0.5;",
+          "v.flow = 1.0;"
         ],
         "pre_animation": [
           "v.phase = math.mod(v.phase + q.delta_time * v.rate, 360.0);",
           "v.flip_time = math.min(1.6, v.flip_time + q.delta_time);",
           "v.flip_angle = v.flip_base + 112.5 * v.flip_time - 28.64788976 * math.sin(225.0 * v.flip_time);",
           "v.rate = math.max(0.0, v.rate - q.delta_time * v.rate_drop);",
+          "v.sand_up = math.clamp(0.5 + 0.9 * math.cos(v.flip_angle), 0.0, 1.0);",
+          "v.sand = math.clamp(v.sand - v.flow * q.delta_time * 0.15 * math.cos(v.flip_angle), 0.0, 1.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },
@@ -42,8 +46,8 @@
         "controller.render.modelling.aeon_spindle"
       ],
       "spawn_egg": {
-        "base_color": "#e8d7ab",
-        "overlay_color": "#10cdb8"
+        "base_color": "#34455b",
+        "overlay_color": "#16c7aa"
       }
     }
   }

@@ -38,8 +38,8 @@
         "controller.render.modelling.escapement_crab"
       ],
       "spawn_egg": {
-        "base_color": "#8e5739",
-        "overlay_color": "#ffe494"
+        "base_color": "#b9853f",
+        "overlay_color": "#e8dcc0"
       }
     }
   }

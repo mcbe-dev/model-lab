@@ -2,10 +2,22 @@
 // clips and death. This file builds them, samples the clips at 20 fps and lets loose parts lag behind.
 import {spells} from './spells.mjs'
 import {poser,settle} from './joints.mjs'
+import zenith_keeper from './creatures/zenith_keeper.mjs'
 import solstice_hart from './creatures/solstice_hart.mjs'
+import escapement_crab from './creatures/escapement_crab.mjs'
+import equinox_ray from './creatures/equinox_ray.mjs'
+import vellum_hare from './creatures/vellum_hare.mjs'
+import vigil_cantor from './creatures/vigil_cantor.mjs'
+import vesper_arbiter from './creatures/vesper_arbiter.mjs'
+import aeon_spindle from './creatures/aeon_spindle.mjs'
 import brass_carillon from './creatures/brass_carillon.mjs'
+import seraph_lens from './creatures/seraph_lens.mjs'
+import archive_scribe from './creatures/archive_scribe.mjs'
 
-export const custodians=[solstice_hart,brass_carillon]
+export const custodians=[
+ zenith_keeper,solstice_hart,escapement_crab,equinox_ray,vellum_hare,vigil_cantor,
+ vesper_arbiter,aeon_spindle,brass_carillon,seraph_lens,archive_scribe
+]
 export const deaths=Object.fromEntries(custodians.map(c=>[c.id,c.death]))
 
 // Add a custodian to the collection in place of a rig written elsewhere.

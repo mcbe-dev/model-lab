@@ -32,8 +32,8 @@
         "controller.render.modelling.vellum_hare"
       ],
       "spawn_egg": {
-        "base_color": "#fff2cc",
-        "overlay_color": "#46617a"
+        "base_color": "#ece0bc",
+        "overlay_color": "#b0432f"
       }
     }
   }

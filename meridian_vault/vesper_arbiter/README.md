@@ -6,17 +6,17 @@ The arbiter weighs a stolen minute against a sunstone. Its suspended pans stay l
 
 [Standalone add-on](vesper_arbiter.mcaddon) · [Blockbench project](vesper_arbiter.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:vesper_arbiter ~ ~ ~`. This rig has 5 bones and 68 cubes.
+Enable both packs and run `/summon modelling:vesper_arbiter ~ ~ ~`. This rig has 22 bones and 89 cubes.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 10.7 s
+### All animations · 14.8 s
 
 ![vesper_arbiter full animation reel](previews/vesper_arbiter-all.gif)
 
-idle → walk ×3 → weigh → hit → death
+idle → walk ×2 → weigh → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/vesper_arbiter-idle.gif) · 2.4 s · loop | [Walk](previews/vesper_arbiter-walk.gif) · 1 s · loop |
+| [Idle](previews/vesper_arbiter-idle.gif) · 4.8 s · loop | [Walk](previews/vesper_arbiter-walk.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![vesper_arbiter idle](previews/vesper_arbiter-idle.gif) | ![vesper_arbiter walk](previews/vesper_arbiter-walk.gif) |
 
-| [Weigh](previews/vesper_arbiter-weigh.gif) · 1.6 s · hold | [Hit](previews/vesper_arbiter-hit.gif) · 0.4 s · hold |
+| [Weigh](previews/vesper_arbiter-weigh.gif) · 3 s · hold | [Hit](previews/vesper_arbiter-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![vesper_arbiter weigh](previews/vesper_arbiter-weigh.gif) | ![vesper_arbiter hit](previews/vesper_arbiter-hit.gif) |
 

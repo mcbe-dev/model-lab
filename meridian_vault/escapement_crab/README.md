@@ -1,12 +1,12 @@
 # Escapement Crab
 
-A six-legged mechanic tests worn gear teeth with two hinged pincers.
+A six-legged mechanic tests worn gear teeth with two hinged pincers. The movement on its back ticks with every step.
 
 ![Escapement Crab 3d](previews/escapement_crab-3d.png)
 
 [Standalone add-on](escapement_crab.mcaddon) · [Blockbench project](escapement_crab.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:escapement_crab ~ ~ ~`. This rig has 12 bones and 44 cubes.
+Enable both packs and run `/summon modelling:escapement_crab ~ ~ ~`. This rig has 37 bones and 95 cubes.
 
 The **gear** turns continuously around the Y axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
@@ -14,7 +14,7 @@ The **gear** turns continuously around the Y axis. The editor loops contain one 
 
 ## Animation gallery · 5 clips
 
-### All animations · 20.5 s
+### All animations · 21.8 s
 
 ![escapement_crab full animation reel](previews/escapement_crab-all.gif)
 
@@ -30,11 +30,11 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![escapement_crab idle](previews/escapement_crab-idle.gif) | ![escapement_crab walk](previews/escapement_crab-walk.gif) |
 
-| [Pinch](previews/escapement_crab-pinch.gif) · 1.6 s · hold | [Hit](previews/escapement_crab-hit.gif) · 0.4 s · hold |
+| [Pinch](previews/escapement_crab-pinch.gif) · 2.4 s · hold | [Hit](previews/escapement_crab-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![escapement_crab pinch](previews/escapement_crab-pinch.gif) | ![escapement_crab hit](previews/escapement_crab-hit.gif) |
 
-[Death](previews/escapement_crab-death.gif) · 2 s · hold
+[Death](previews/escapement_crab-death.gif) · 2.4 s · hold
 
 ![escapement_crab death](previews/escapement_crab-death.gif)
 

@@ -103,7 +103,8 @@
           "blend_transition": 0.15,
           "blend_via_shortest_path": true,
           "on_entry": [
-            "v.rate_drop = v.rate / 1.4;"
+            "v.rate_drop = v.rate / 1.4;",
+            "v.flow = 0.0;"
           ]
         }
       }

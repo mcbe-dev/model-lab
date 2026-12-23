@@ -136,17 +136,17 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 
 | Entity | Death | Length |
 | --- | --- | --- |
-| [Zenith Keeper](zenith_keeper/) | The halo winds down and the astrolabe loses its lift and clatters to the floor. The keeper sinks to the ground and bows. | 2.4 s |
+| [Zenith Keeper](zenith_keeper/) | The sky dial runs down and the staff loses its lift and clatters to the floor. The keeper sinks into its robe, braces both hands and bows until its eye goes dark. | 2.4 s |
 | [Solstice Hart](solstice_hart/) | The stag staggers, its forelegs fold, the haunches follow and it lies down on its brisket. The antlers sink until the muzzle rests on the floor. | 2.4 s |
-| [Escapement Crab](escapement_crab/) | The spring lets go with a shudder. The gear winds down, the legs splay flat and the pincers sag open. | 2 s |
+| [Escapement Crab](escapement_crab/) | The spring lets go with a shudder. The legs slide out from under the shell, it drops flat on its belly and the pincers sag open while the wheel winds down. | 2.4 s |
 | [Equinox Ray](equinox_ray/) | The ray stalls, flutters down and drapes its fins on the floor. | 2.4 s |
-| [Vellum Hare](vellum_hare/) | The courier startles, drops the almanac and topples onto its side with its ears flopped. | 2 s |
-| [Vigil Cantor](vigil_cantor/) | The censers swing loose and the three flames go out one by one. The crown winds down as the cantor sinks and slumps forward. | 2.4 s |
-| [Vesper Arbiter](vesper_arbiter/) | The beam tips, then crashes to one side as the pans swing free. The arbiter sinks and bows. | 2.4 s |
-| [Aeon Spindle](aeon_spindle/) | The gimbal winds down like a spinning top. The spindle wobbles wider, sinks and falls onto its side. | 2.4 s |
+| [Vellum Hare](vellum_hare/) | The courier startles, drops the almanac and topples onto its side with its ears flopped. | 2.3 s |
+| [Vigil Cantor](vigil_cantor/) | The censers sink to the floor and their flames go out one by one. The robe settles, the cantor folds forward and the last light leaves the wick as the crown winds down. | 2.4 s |
+| [Vesper Arbiter](vesper_arbiter/) | The beam tips and the arbiter sinks into its gown. One pan crashes to the floor, the hood bows and the eyes close. | 2.4 s |
+| [Aeon Spindle](aeon_spindle/) | The spindle wobbles wider like a dying top, sinks onto its ring and falls on its back. The ring rattles flat like a dropped coin and the eye closes. | 2.4 s |
 | [Brass Carillon](brass_carillon/) | The knees buckle and the organ drops onto its own feet. The pipes sink into the chest, then it tips onto its side, the limbs go slack and the bell falls silent. | 2.4 s |
-| [Seraph Lens](seraph_lens/) | The pupil spins, the six shutters close over the lens and the reticle winds down as it drops onto its side. | 2.2 s |
-| [Archive Scribe](archive_scribe/) | The quill falls, the codex snaps shut and the scribe sinks and slumps over the closed book. | 2.2 s |
+| [Seraph Lens](seraph_lens/) | The eye widens, the wings lose the air and the lens falls onto its back. The feathers slap down around it and the lids close for good. | 2.4 s |
+| [Archive Scribe](archive_scribe/) | The quill slips from the hand, the ledger snaps shut and falls. The robe folds up on the floor and the scribe slumps over the closed book. | 2.4 s |
 | [Orrery Hound](orrery_hound/) | The hound yelps, its knees give way and it rolls onto its flank. The tail planet winds down beside it. | 2.4 s |
 | [Sundial Tortoise](sundial_tortoise/) | Head and legs shoot into the shell and it drops onto the floor with a knock. The gnomon tips over, then the head slides out and comes to rest. | 2.4 s |
 | [Inkwell Owl](inkwell_owl/) | The owl ruffles up, its head droops and it topples sideways with one wing spread on the floor. The spectacles slip. | 2.4 s |

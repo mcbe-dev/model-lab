@@ -6,13 +6,13 @@ An independent astrolabe floats beside the keeper and channels its attacks.
 
 [Standalone add-on](zenith_keeper.mcaddon) · [Blockbench project](zenith_keeper.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:zenith_keeper ~ ~ ~`. This rig has 6 bones and 96 cubes.
+Enable both packs and run `/summon modelling:zenith_keeper ~ ~ ~`. This rig has 24 bones and 105 cubes.
 
 The **orrery** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
 ## Attacks
 
-The astrolabe floats independently of both arms. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.
+The astrolabe staff floats beside the keeper, which takes it in hand to aim the lance or to strike the floor for a pulse. The keeper alternates ranged casts and favors a pulse when threatened within three blocks.
 
 | Skill | Impact times | Damage per hit | Pattern |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ The previews below play at 20 fps. Each charge stretches to match its attack win
 
 ## Animation gallery · 8 clips
 
-### All animations · 26.95 s
+### All animations · 28.45 s
 
 ![zenith_keeper full animation reel](previews/zenith_keeper-all.gif)
 
@@ -57,7 +57,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![zenith_keeper idle](previews/zenith_keeper-idle.gif) | ![zenith_keeper walk](previews/zenith_keeper-walk.gif) |
 
-| [Calibrate](previews/zenith_keeper-calibrate.gif) · 1.6 s · hold | [Lance](previews/zenith_keeper-lance.gif) · 1.9 s · hold |
+| [Calibrate](previews/zenith_keeper-calibrate.gif) · 3 s · hold | [Lance](previews/zenith_keeper-lance.gif) · 1.9 s · hold |
 |:---:|:---:|
 | ![zenith_keeper calibrate](previews/zenith_keeper-calibrate.gif) | ![zenith_keeper lance](previews/zenith_keeper-lance.gif) |
 
@@ -65,7 +65,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![zenith_keeper pulse](previews/zenith_keeper-pulse.gif) | ![zenith_keeper trident](previews/zenith_keeper-trident.gif) |
 
-| [Hit](previews/zenith_keeper-hit.gif) · 0.4 s · hold | [Death](previews/zenith_keeper-death.gif) · 2.4 s · hold |
+| [Hit](previews/zenith_keeper-hit.gif) · 0.5 s · hold | [Death](previews/zenith_keeper-death.gif) · 2.4 s · hold |
 |:---:|:---:|
 | ![zenith_keeper hit](previews/zenith_keeper-hit.gif) | ![zenith_keeper death](previews/zenith_keeper-death.gif) |
 

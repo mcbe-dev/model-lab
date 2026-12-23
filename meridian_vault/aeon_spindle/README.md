@@ -1,12 +1,12 @@
 # Aeon Spindle
 
-The spindle inverts an ivory hourglass inside a revolving brass gimbal to reclaim the missing minute. The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward.
+The spindle inverts an ivory hourglass inside a revolving brass gimbal to reclaim the missing minute. The hourglass advances half a turn at each inversion. All four states read the same angle, so recovery never winds it backward. The sand reads that angle too: it runs out of whichever bulb is above and gathers in the one below until the next inversion.
 
 ![Aeon Spindle 3d](previews/aeon_spindle-3d.png)
 
 [Standalone add-on](aeon_spindle.mcaddon) · [Blockbench project](aeon_spindle.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:aeon_spindle ~ ~ ~`. This rig has 3 bones and 113 cubes.
+Enable both packs and run `/summon modelling:aeon_spindle ~ ~ ~`. This rig has 21 bones and 94 cubes.
 
 The **gimbal** turns continuously around the Z axis. The editor loops contain one full turn each. In Bedrock a persistent clock carries the angle through the gesture and hit response. Only the speed changes, from 37.5°/s at rest to 60°/s while moving and 75°/s during the gesture. During death it slows at a constant rate and stops after 1.4 s. The full reel uses the same clock across clip boundaries.
 
@@ -14,7 +14,7 @@ The **gimbal** turns continuously around the Z axis. The editor loops contain on
 
 ## Animation gallery · 5 clips
 
-### All animations · 20.9 s
+### All animations · 21 s
 
 ![aeon_spindle full animation reel](previews/aeon_spindle-all.gif)
 
@@ -30,7 +30,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![aeon_spindle idle](previews/aeon_spindle-idle.gif) | ![aeon_spindle walk](previews/aeon_spindle-walk.gif) |
 
-| [Invert](previews/aeon_spindle-invert.gif) · 1.6 s · hold | [Hit](previews/aeon_spindle-hit.gif) · 0.4 s · hold |
+| [Invert](previews/aeon_spindle-invert.gif) · 1.6 s · hold | [Hit](previews/aeon_spindle-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![aeon_spindle invert](previews/aeon_spindle-invert.gif) | ![aeon_spindle hit](previews/aeon_spindle-hit.gif) |
 

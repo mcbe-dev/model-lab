@@ -6,13 +6,13 @@ A walrus in a knitted hat carries the camp kettle on its back. Tea is ready when
 
 Download the [standalone add-on](kettle_walrus.mcaddon), open the [Blockbench project](kettle_walrus.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:kettle_walrus ~ ~ ~`. This creature rig has 12 bones and 32 cubes. The entity has 36 health. It plays `brew` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:kettle_walrus ~ ~ ~`. This creature rig has 38 bones and 72 cubes. The entity has 36 health. It plays `brew` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 13.3 s
+### All animations · 15.3 s
 
 ![kettle_walrus full animation reel](previews/kettle_walrus-all.gif)
 
@@ -24,11 +24,11 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kettle_walrus-idle.gif) · 3.6 s · loop | [Scoot](previews/kettle_walrus-scoot.gif) · 1.4 s · loop |
+| [Idle](previews/kettle_walrus-idle.gif) · 4.4 s · loop | [Scoot](previews/kettle_walrus-scoot.gif) · 1.3 s · loop |
 |:---:|:---:|
 | ![kettle_walrus idle](previews/kettle_walrus-idle.gif) | ![kettle_walrus scoot](previews/kettle_walrus-scoot.gif) |
 
-| [Brew](previews/kettle_walrus-brew.gif) · 3.2 s · hold | [Hit](previews/kettle_walrus-hit.gif) · 0.4 s · hold |
+| [Brew](previews/kettle_walrus-brew.gif) · 4.6 s · hold | [Hit](previews/kettle_walrus-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![kettle_walrus brew](previews/kettle_walrus-brew.gif) | ![kettle_walrus hit](previews/kettle_walrus-hit.gif) |
 

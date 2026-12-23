@@ -4,7 +4,7 @@ import {color} from '../paint.mjs'
 import {drawn, shade, hash} from '../coat.mjs'
 import {transforms} from '../rig.mjs'
 import {gait, whole} from '../limbs.mjs'
-import {wave, hold, hit, death, blink, plume, quiet} from '../moves.mjs'
+import {wave, ramp, hold, hit, death, blink, plume, quiet} from '../moves.mjs'
 import {puffs} from '../machines/parts.mjs'
 
 const {min, max, hypot, acos, atan2, sin, cos, exp, PI} = Math
@@ -96,7 +96,7 @@ const ram = f => shade('cloth', (f.side === 4 || f.side < 4 && f.y === 0 ? 4 : 3
 const toe = drawn(stock('plank'), {4: `
  yWxWy
  yxWxy
- BBnBB`, 1: 'dbnbd'}, {y: ['wood', 4], x: ['wood', 1], W: ['fur', 4], B: ['cloth', 4], b: ['cloth', 3], d: ['cloth', 2], n: ['brass', 3]})
+ BnBnB`, 1: 'bbbbd'}, {y: ['wood', 4], x: ['wood', 1], W: ['fur', 4], B: ['cloth', 4], b: ['cloth', 3], d: ['cloth', 2], n: ['brass', 3]})
 // Dark belts with a stitched rim and a brass buckle on both flanks of the crate.
 const belt = f => {
  const {side, x, y, W, H} = f
@@ -189,7 +189,7 @@ const body = [{name: 'root', pivot: [0, 0, 0]}, {name: 'heart', pivot: [0, 15, m
 // A ram on the thigh and its rod on the shin have to point at each other. The legs
 // are solved later, so this works out how far each knee is going to bend.
 function rams(p) {
- const place = transforms(body, {root: whole(p.pose).root, heart: whole(p.pose).heart}).heart
+ const {root, heart} = whole(p.pose), place = transforms(body, {root, heart}).heart
  for (const s of sides) for (const [end, e] of ends) {
   const limb = end + '_' + side(s), {at} = p.stance[limb] ?? {at: [0, 0, 0]}
   const top = place([s * wide, hip[0], middle + e * hip[1]])
@@ -271,7 +271,7 @@ export const motion = {
  death(p, u, t) {
   // One leg after another loses its pressure, and the body drops onto that corner.
   const fails = {front_right: .15, rear_left: .55, front_left: .9, rear_right: 1.15}, down = servo(t, .75, .5)
-  p.move('heart', 0, steps(t, [[.15, -2.4], [.55, -5.6], [.9, -9], [1.15, -11.9]]))
+  p.move('heart', 0, steps(t, [[.15, -2.4], [.55, -5.6], [.9, -9], [1.15, -12.2]]))
   p.turn('heart', steps(t, [[.15, -7], [.55, 5], [.9, -2], [1.15, -1]]), 0, steps(t, [[.15, 6], [.55, -6], [.9, -4], [1.15, 1.5]]))
   for (const s of sides) for (const [end, e] of ends) {
    const limb = end + '_' + side(s), k = .45 * servo(t, fails[limb]) + .55 * down
@@ -282,9 +282,9 @@ export const motion = {
   p.turn('crate', 0, steps(t, [[1.2, -9, .4]]))
   p.turn('mast', 0, 0, steps(t, [[1.25, 12, .45]]))
   // The window shuts to a line and then to a dot, and the beacon dies with it.
-  const line = hold(t, .9, 1.05, 1.2, 1.3) * .6 + hold(t, 1.5, 1.7, 9, 10), dot = hold(t, 1.75, 2, 9, 10)
+  const flicker = hold(t, .3, .4, .5, .6), line = .7 * flicker + ramp(t, .8, .95), dot = ramp(t, 1, 1.2)
   p.grow('eyes', 1 - .96 * dot, 1 - .9 * line - .06 * dot, 1 - .96 * dot)
-  p.grow('light', 1 - .75 * min(1, .6 * hold(t, .9, 1.05, 1.2, 1.3) + hold(t, 1.6, 1.8, 9, 10)))
+  p.grow('light', 1 - .4 * flicker - .75 * ramp(t, .95, 1.15))
   steam(p, u, 5, 1.2 * hold(t, .1, .3, .9, 1.2) + 1.1 * hold(t, 1.4, 1.5, 1.7, 2.3), [2, 8, 5])
   plume(p, 'spark', u, {cycles: 3, strength: hold(t, .1, .2, .5, .8), travel: [4, 5, -3]})
   rams(p)

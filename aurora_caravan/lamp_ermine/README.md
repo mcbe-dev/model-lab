@@ -6,13 +6,13 @@ An ermine carries a tiny aurora lantern in its teeth and squeezes through snow t
 
 Download the [standalone add-on](lamp_ermine.mcaddon), open the [Blockbench project](lamp_ermine.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:lamp_ermine ~ ~ ~`. This creature rig has 10 bones and 25 cubes. The entity has 10 health. It plays `periscope` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:lamp_ermine ~ ~ ~`. This creature rig has 30 bones and 54 cubes. The entity has 10 health. It plays `periscope` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.5 s
+### All animations · 14.5 s
 
 ![lamp_ermine full animation reel](previews/lamp_ermine-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/lamp_ermine-idle.gif) · 2.8 s · loop | [Bound](previews/lamp_ermine-bound.gif) · 0.6 s · loop |
+| [Idle](previews/lamp_ermine-idle.gif) · 4 s · loop | [Bound](previews/lamp_ermine-bound.gif) · 0.6 s · loop |
 |:---:|:---:|
 | ![lamp_ermine idle](previews/lamp_ermine-idle.gif) | ![lamp_ermine bound](previews/lamp_ermine-bound.gif) |
 
-| [Periscope](previews/lamp_ermine-periscope.gif) · 3.2 s · hold | [Hit](previews/lamp_ermine-hit.gif) · 0.4 s · hold |
+| [Periscope](previews/lamp_ermine-periscope.gif) · 4.4 s · hold | [Hit](previews/lamp_ermine-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![lamp_ermine periscope](previews/lamp_ermine-periscope.gif) | ![lamp_ermine hit](previews/lamp_ermine-hit.gif) |
 
-[Death](previews/lamp_ermine-death.gif) · 1.8 s · hold
+[Death](previews/lamp_ermine-death.gif) · 2.4 s · hold
 
 ![lamp_ermine death](previews/lamp_ermine-death.gif)
 

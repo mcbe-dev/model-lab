@@ -171,7 +171,7 @@ Every custodian accepts the `modelling:death` event. It plays the full death cli
 | [Ledger Lifter](ledger_lifter/) | The left rotor stalls and the winch brake slips. The crate drops first and spills a ledger, then the frame comes down on it and leans on a bent skid. | 2.4 s |
 | [Catalog Cart](catalog_cart/) | An axle nut snaps and the front wheel rolls away, then topples flat. The cabinet drops onto that corner, the drawers slide out downhill and the lamp goes dark and droops onto the roof. | 2 s |
 | [Clock Hopper](clock_hopper/) | The hands race and stop as the spring gives way. The clock leans, topples onto its side and lies still with its bells silent. | 2.2 s |
-| [Chart Skiff](chart_skiff/) | The fan winds down. The skiff loses its lift, drops onto its keel and lists to one side. | 2 s |
+| [Chart Skiff](chart_skiff/) | The fan stalls and the skirt loses its air on one flank first. The hull scrapes down, rocks once and settles with the theodolite hanging. | 2.4 s |
 | [Dome Walker](dome_walker/) | The front left knee gives way and the observatory crashes onto that corner. The other legs fold, the dome jumps off its teeth and the telescope slides out onto the floor. | 2.4 s |
 | [Orrery Racer](orrery_racer/) | The engine coughs twice and seizes. The left front wheel pops off and falls flat, the chassis drops onto that corner, and the great ring swings to and fro until its planet hangs at the bottom. | 2.2 s |
 | [Ledger Roadster](ledger_roadster/) | The engine coughs and dies. The booster sputters once, the springs give out and the chassis sinks onto the floor with its wheels splayed. | 2.2 s |

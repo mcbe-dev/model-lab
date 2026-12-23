@@ -24,7 +24,14 @@
         "animate": [
           "state"
         ],
+        "initialize": [
+          "v.spin_fan = 0.0;",
+          "v.rate_fan = 540;",
+          "v.goal_fan = 540;"
+        ],
         "pre_animation": [
+          "v.rate_fan = math.lerp(v.rate_fan, v.goal_fan, math.min(1.0, q.delta_time * 5));",
+          "v.spin_fan = math.mod(v.spin_fan + q.delta_time * v.rate_fan, 360.0);",
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;"
         ]
       },

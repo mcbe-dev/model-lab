@@ -1,22 +1,24 @@
 # Chart Skiff
 
-A hover raft with a stern fan and a chart table on deck. It drifts along the map galleries and turns slowly to take its bearings.
+A survey hovercraft with a bellows skirt, a ducted stern fan and a drafting board over its window. It sights the vault walls through a theodolite, and a plotter arm draws what it finds.
 
 ![Chart Skiff 3d](previews/chart_skiff-3d.png)
 
 [Standalone add-on](chart_skiff.mcaddon) · [Blockbench project](chart_skiff.bbmodel) · [Meridian Vault](../)
 
-Enable both packs and run `/summon modelling:chart_skiff ~ ~ ~`. This rig has 7 bones and 31 cubes.
+Enable both packs and run `/summon modelling:chart_skiff ~ ~ ~`. This rig has 30 bones and 123 cubes.
+
+Parts that turn without end keep one running angle in game: **fan** (360, 540, 720°/s). Every state only sets their speed, which eases to the new value, so no part jumps or winds back when the state changes. The editor clips hold the same turns as keyframes. The death clip winds each part down to a fixed rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 11.3 s
+### All animations · 12.7 s
 
 ![chart_skiff full animation reel](previews/chart_skiff-all.gif)
 
-idle → walk ×3 → survey → hit → death
+idle → walk → survey → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -24,7 +26,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/chart_skiff-idle.gif) · 2 s · loop | [Walk](previews/chart_skiff-walk.gif) · 1 s · loop |
+| [Idle](previews/chart_skiff-idle.gif) · 4 s · loop | [Walk](previews/chart_skiff-walk.gif) · 2 s · loop |
 |:---:|:---:|
 | ![chart_skiff idle](previews/chart_skiff-idle.gif) | ![chart_skiff walk](previews/chart_skiff-walk.gif) |
 
@@ -32,7 +34,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![chart_skiff survey](previews/chart_skiff-survey.gif) | ![chart_skiff hit](previews/chart_skiff-hit.gif) |
 
-[Death](previews/chart_skiff-death.gif) · 2 s · hold
+[Death](previews/chart_skiff-death.gif) · 2.4 s · hold
 
 ![chart_skiff death](previews/chart_skiff-death.gif)
 

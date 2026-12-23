@@ -8,14 +8,21 @@ const rim=(f,cut)=>{
  const x=min(f.x,f.w-1-f.x),y=min(f.y,f.h-1-f.y)
  return min(x,y,x+y-cut)
 }
-// A raised scute with one growth ring. `out` is the face that looks away from the shell.
-const scute=(cut,seed,out='front')=>f=>{
- const n=f.noise(seed,2)
- if(f.face!==out)return rock[(f.face==='top'?5:f.face==='bottom'?1:f.y===0?4:f.y===f.h-1?2:3)+(f.noise(seed+9)>.5?1:0)]
+// The bed of a scute: a dark plate with a lit upper bevel and a shaded foot.
+const bed=(seed,base)=>f=>{
+ const n=f.noise(seed)>.66?1:0
+ if(f.face==='bottom')return rock[1+n]
+ if(f.face==='front')return f.y===0?rock[base+2]:f.y===f.h-1?rock[base-1]:f.x===0||f.x===f.w-1?rock[base-1]:rock[base+n]
+ return rock[f.face==='top'?base+1+n:f.y===0?base+1:base-1+n]
+}
+// The raised boss on it: a six-sided field with one growth ring around a worn middle.
+const boss=(ramp,cut,seed,out='front')=>f=>{
+ if(f.face!==out)return ramp[f.face==='top'?4:f.face==='bottom'||f.face==='back'?f.noise(seed)>.5?1:0:f.y===0?3:1]
  const d=rim(f,cut),up=f.y<f.h/2
- if(d<0)return violet[1]
- if(d===0)return rock[up?6:f.y===f.h-1?3:5]
- return rock[f.y===1&&d===1?3:n>.35?5:4]
+ if(d<0)return ramp[0]
+ if(d===0)return ramp[f.y===0?4:up?3:f.y===f.h-1?1:2]
+ if(d===1&&min(f.w,f.h)>5)return ramp[up?1:2]
+ return ramp[f.noise(seed)>.6?3:2]
 }
 const skin=(seed,low=1)=>f=>{
  const n=f.noise(seed)
@@ -31,33 +38,50 @@ const stone=(seed,base=3)=>f=>{
  return rock[f.face==='top'&&f.y===f.h-1?6:n>.6?6:5]
 }
 const paints={
- shard_plate:scute(2,1),
- shard_small:scute(1,2),
- shard_crown:scute(2,3,'top'),
- shard_core:f=>violet[(f.noise(2,2)>.7?2:1)-(f.face==='top'?1:0)],
- // Marginal scutes, four texels each. The seam runs over the top edge.
+ shard_bed:bed(1,2),
+ shard_slope:bed(2,3),
+ // The flanks are a tone deeper than the scutes around the crown.
+ shard_boss:boss([violet[0],violet[1],violet[1],violet[2],violet[3]],1,1),
+ shard_tile:boss([violet[0],violet[1],violet[2],violet[3],violet[4]],1,2),
+ shard_crown:boss([rock[2],rock[4],rock[5],rock[5],rock[6]],2,3,'top'),
+ shard_seal:boss([violet[0],violet[1],violet[2],violet[3],violet[4]],1,4,'top'),
+ shard_core:f=>violet[f.face==='bottom'?f.noise(5)>.6?1:0:f.noise(5,2)>.6?3:2],
+ // One broad band of horn, notched where two marginal scutes meet.
  shard_rim:f=>{
   const n=f.noise(8)
   if(f.face==='bottom')return rock[n>.5?2:1]
-  if((f.face==='front'||f.face==='top')&&f.x%5===4)return violet[f.face==='top'?3:2]
-  if(f.face==='front')return rock[f.y===0?6:f.y===f.h-1?2:f.x%5===0?5:4]
-  return rock[f.face==='top'?n>.5?6:5:n>.5?4:3]
+  if(f.face==='top')return rock[n>.6?6:5]
+  if(f.face!=='front')return rock[f.y===0?5:n>.5?4:3]
+  const c=(f.x+(f.w&1?2:3))%5
+  return c===4?violet[f.y===0?3:f.y===f.h-1?1:2]:rock[f.y===0||c===0?6:f.y===f.h-1?3:n>.75?4:5]
  },
  shard_skin:skin(4),
  // Rings of loose skin run around the neck.
  shard_neck:f=>violet[f.side<4||f.face==='bottom'||f.face==='top'?(f.face==='bottom'?f.k%2:f.face==='front'||f.face==='back'?f.edge===0?1:f.noise(3)>.5?2:1:f.k%3===0?1:f.k%3===1?3:2):1],
- // Pillars with offset rows of horny scales.
+ // Pillars in loose folds, with a shield of horny scales down the front.
  shard_leg:f=>{
   if(f.side>3)return violet[f.noise(3)>.5?2:1]
-  const row=f.y>>1,c=(f.around+row)%3
-  return c===2?violet[1]:f.y%2===0?rock[c===0?6:5]:violet[c===0?3:2]
+  if(f.face==='front'&&f.w>3&&(f.x+(f.y>>1))%2===0&&f.X<2)return rock[f.y%2===0?6:4]
+  return violet[f.y%2===0?f.noise(5)>.7?3:2:1]
  },
  shard_foot:f=>f.face==='bottom'?rock[f.noise(3)>.5?2:1]:f.face==='top'?violet[f.noise(9)>.7?2:1]:f.y===0?violet[2]:violet[f.noise(9)>.5?1:0],
  shard_nail:f=>f.face==='bottom'?rock[2]:f.x%2===0?rock[6]:violet[0],
- shard_cheek:f=>f.face==='front'?violet[f.y===0?3:f.y>f.h-3?1:f.y%3===2?1:2]:skin(6)(f),
+ shard_cheek:f=>{
+  const n=f.noise(6)
+  if(f.face==='bottom')return violet[n>.6?1:0]
+  if(f.side<4&&f.y===f.h-1)return violet[1]
+  if(f.side<4&&f.y===0)return violet[4]
+  return violet[f.face==='front'?n>.66?3:2:n>.75?3:n>.2?2:1]
+ },
+ shard_jowl:f=>f.face==='bottom'?violet[f.noise(7)>.6?1:0]:f.side<4?violet[f.y===0?3:f.y===f.h-1?0:f.y%2===0?1:2]:violet[f.noise(7)>.5?3:2],
  shard_brow:stone(11,4),
- shard_skull:stone(12,3),
- shard_beak:f=>f.face==='front'&&f.y===f.h-1&&f.h>2?violet[0]:stone(13,4)(f),
+ shard_scale:boss([rock[2],rock[4],rock[5],rock[5],rock[6]],1,9,'top'),
+ // Pale horn with a dark cutting edge.
+ shard_beak:f=>{
+  if(f.face==='bottom')return rock[f.noise(13)>.6?2:1]
+  if(f.side<4&&f.y===f.h-1)return rock[3]
+  return rock[f.side<4?f.y===0?6:f.noise(13)>.6?5:4:f.noise(13)>.5?6:5]
+ },
  shard_under:f=>f.face==='bottom'?violet[f.x===f.w>>1||f.y%5===4?0:f.noise(6)>.6?2:1]:violet[f.noise(6)>.6?1:0]
 }
 const z0=4
@@ -74,36 +98,44 @@ export default {
  lengths:{walk:1.5,run:.8},
  build(part){
   const b=part('body',null,[0,8,z0])
-  // One plate of the dome. It looks away from the axis in direction a (0 front, 90 left, 180 back), its outer
-  // face stands at the distance r and its top leans inward. The front and back halves are pulled apart by one unit.
-  const plate=(a,r,y,w,h,lean,paint,{d=2,roll=0,along=0}={})=>{
-   const t=a*PI/180,m=r-d/2
-   b(sin(t)*m+cos(t)*along,y-h/2,z0-cos(t)*m-sign(Math.round(cos(t)*9))+sin(t)*along,w,h,d,paint,[-lean,-a,roll])
+  // One plate of the dome. It looks away from the axis in direction a (0 front, 90 left, 180 back). The middle of its
+  // outer face stands at the distance r and the height y, and its top leans inward. `up` slides it along that slope,
+  // `out` lifts it off. The front and back halves are pulled apart by one unit.
+  const plate=(a,r,y,w,h,lean,paint,{d=2,roll=0,along=0,up=0,out=0}={})=>{
+   const t=a*PI/180,l=lean*PI/180,o=out-d/2,m=r-up*sin(l)+o*cos(l)
+   b(sin(t)*m+cos(t)*along,y+up*cos(l)+o*sin(l)-h/2,z0-cos(t)*m-sign(Math.round(cos(t)*9))+sin(t)*along,w,h,d,paint,[-lean,-a,roll])
+  }
+  // A scute narrows toward the crown in two steps and carries one raised boss.
+  const tile=(a,r,y,low,high,lean,bed,boss,{h=3,w=high-1,along=[0]}={})=>{
+   plate(a,r,y,low,h,lean,bed,{up:-h/2})
+   plate(a,r,y,high,h,lean,bed,{up:h/2,out:-.3})
+   for(const x of along)plate(a,r,y,w,2*h-2,lean,boss,{d:1,out:.6,along:x})
   }
   // The violet body shows as a sunk seam between the plates.
-  b(0,7.5,z0+.5,14,5,16,'shard_core')
-  b(0,8,z0,13,4,13,'shard_core',[0,45,0])
-  b(0,12.25,z0,10,3,11,'shard_core')
-  b(0,12,z0,9,3,9,'shard_core',[0,45,0])
-  for(const s of sides){
-   for(const i of sides)plate(s*90,9.1,10.4,5,6,19,'shard_plate',{along:i*2.75})
-   plate(s*135,9.1,10.4,6,6,19,'shard_plate')
-   plate(s*45,9.1,10.6,6,6,19,'shard_plate')
-   plate(s*90,6.6,14.2,7,6,44,'shard_plate')
-   plate(s*135,6.6,14.2,4,6,44,'shard_small')
-   plate(s*45,6.6,14.2,4,6,44,'shard_small')
+  for(const [y,h,...sizes] of [[7.5,4,[15,9],[9,17],[12,12,45]],[11,3,[12,7],[6,14],[9,9,45]],[13.5,2,[8,6],[5,10]]]){
+   for(const [w,d,turn] of sizes)b(0,y,z0,w,h,d,'shard_core',turn&&[0,turn,0])
   }
-  plate(180,9.1,10.4,6,6,19,'shard_plate')
-  plate(180,6.6,14.2,5,6,44,'shard_plate')
-  plate(0,7.4,14,6,7,48,'shard_plate')
-  b(0,15.25,z0,8,2,9,'shard_crown')
+  for(const s of sides){
+   tile(s*90,9.4,10.3,10,9,20,'shard_bed','shard_boss',{w:4,along:[-2.3,2.3]})
+   tile(s*90,6.7,14.3,8,6,46,'shard_slope','shard_tile')
+   for(const a of [45,135]){
+    tile(s*a,9.4,10.3,8,7,20,'shard_bed','shard_boss',{w:5})
+    tile(s*a,6.7,14.3,6,4,46,'shard_slope','shard_tile')
+   }
+  }
+  tile(180,9.4,10.3,8,7,20,'shard_bed','shard_boss',{w:5})
+  tile(180,6.7,14.3,6,4,46,'shard_slope','shard_tile')
+  tile(0,7.1,14.1,6,5,48,'shard_slope','shard_tile')
+  b(0,15,z0,9,2,7,'shard_crown')
+  b(0,15.4,z0,7,2,11,'shard_crown')
+  b(0,16.6,z0,5,1,7,'shard_seal')
   // The rim flares over the legs and lifts at the shoulders.
   for(const s of sides){
-   plate(s*90,10.9,7.3,11,3,0,'shard_rim',{d:2})
-   plate(s*135,10.9,6.7,9,3,0,'shard_rim',{d:3})
-   plate(s*45,10.9,8,8,3,0,'shard_rim',{d:2,roll:s*12,along:s*.6})
+   plate(s*90,11,7.5,11,3,26,'shard_rim')
+   plate(s*135,11,7.5,9,3,26,'shard_rim')
+   plate(s*45,11,8.1,8,3,22,'shard_rim',{roll:s*10,along:s*.6})
   }
-  plate(180,10.9,7.3,9,3,0,'shard_rim',{d:3})
+  plate(180,11,7.5,9,3,26,'shard_rim')
   b(0,4,z0+.5,11,3,17,'shard_under')
   b(0,4.25,z0+.5,13,2,8,'shard_under')
   // Crystals taper in two steps along their own axis.
@@ -129,18 +161,23 @@ export default {
   h(0,6.5,-11.25,7,7,5,'shard_skin')
   h(0,5.75,-14.25,8,9,4,'shard_skin')
   h(0,6,-16.25,8,8,1,'iris')
-  h(0,13,-12.25,6,2,6,'shard_skull',[8,0,0])
-  h(0,3.5,-15.5,8,3,5,'shard_beak')
-  h(0,2.75,-18,4,3,1,'shard_beak')
+  // The skull slopes back from the brow. Ridges of horn grow out of it over each half of the eye.
+  h(0,13.25,-12.5,8,2,6,'shard_cheek',[9,0,0])
+  h(0,14.75,-13,4,1,6,'shard_scale',[9,0,0])
+  // The cheeks step in twice: jowl, eye socket, beak.
   for(const s of sides){
-   h(s*4.75,5,-15.25,2,9,5,'shard_cheek',[0,0,s*-3])
-   h(s*2.9,13.25,-15.75,6,2,5,'shard_brow',[4,0,s*-7])
-   h(s*3.75,9.5,-11.25,1,3,3,'shard_skull')
+   h(s*2.75,13.5,-15.75,5,2,4,'shard_brow',[5,0,s*7])
+   h(s*5,13,-15.5,2,2,4,'shard_brow',[5,0,s*-24])
+   h(s*4.6,6.25,-15,2,7,4,'shard_cheek',[0,s*7,s*-3])
+   h(s*3.9,4.5,-13.25,2,5,3,'shard_jowl')
   }
-  h(0,2.75,-14,6,1,5,'shard_skin')
+  h(0,4.25,-15.75,7,2,4,'shard_beak')
+  h(0,3.5,-17.75,5,3,2,'shard_beak')
+  h(0,2.75,-18.75,3,3,1,'shard_beak')
+  h(0,3,-14.5,6,2,5,'shard_jowl')
   const t=part('tail','body',[0,7,z0+9])
   t(0,4.75,z0+11,4,3,5,'shard_skin',[-16,0,0])
-  t(0,3.75,z0+14,2,2,3,'shard_brow',[-24,0,0])
+  t(0,3.75,z0+14,2,2,3,'shard_beak',[-24,0,0])
   for(const s of sides)for(const i of [0,1]){
    const n=side(s)+'_'+i,x=s*6.5,z=i?z0+6.25:z0-5.25
    const l=part('leg_'+n,'body',[x,8.5,z])

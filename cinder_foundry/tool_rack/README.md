@@ -6,7 +6,7 @@ A plank board on an iron frame holds the tongs, a hammer and a pouring ladle. Ea
 
 [Standalone add-on](tool_rack.mcaddon) · [Blockbench project](tool_rack.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:tool_rack`. The model has 20 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:tool_rack`. The model has 33 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

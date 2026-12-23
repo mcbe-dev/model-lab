@@ -4,7 +4,7 @@ A lump of coal that never quite went out. It still burns in a furnace for twice 
 
 ![Three-quarter view of Ember Coal](previews/ember_coal-3d.png)
 
-**10 wide × 8 high × 9 deep** · 4 cubes · [Blockbench source](ember_coal.bbmodel) · [Standalone add-on](ember_coal.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
+**11 wide × 8 high × 9 deep** · 9 cubes · [Blockbench source](ember_coal.bbmodel) · [Standalone add-on](ember_coal.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Cinder Foundry](../)
 
 ## Hand poses
 

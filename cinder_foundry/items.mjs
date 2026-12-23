@@ -34,15 +34,15 @@ const icons = {
 ................
 ................
 ......abba......
-....abccccdd....
-...abcddddddd...
-..abcddroodddd..
-..bcddroyorddd..
-.bcdddrooddddde.
-.cdrooodddddde..
-.cddroyoddroode.
-.cdddrooddoyode.
-..ddddddddrodde.
+....abcccrdd....
+...abcdddordd...
+..abcdddroddde..
+..bcddddoyrdde..
+.bcdddddoyrddde.
+.bcddddoyyordde.
+.cddddoyyodoore.
+.cddrooyordddde.
+..drrooddddddde.
 ...edddddddee...
 .....eeeeee.....
 ................`
@@ -132,10 +132,17 @@ const item = (id, options) => {
   components: {'minecraft:max_stack_size': 64, 'minecraft:fuel': {duration: 160}},
   hold: {third: {rotation: [0, 20, 0], position: [0, -1, -3]}, first: {rotation: [10, 20, 0], position: [-2, 1, -2]}}
  })
- box('ember', 0, -.5, -3, 7, 6, 7)
- box('ember', .5, 0, -3.5, 5, 7, 5, {yaw: 45, pitch: 15})
- box('ember', -2.5, 1.5, -2, 4, 3, 4, {roll: 25, yaw: 20})
- box('ember', 2.5, -2, -1, 4, 3, 5, {roll: -20})
+ // Four dark pieces of one lump around a burning heart. The gaps between them are the cracks.
+ box('heart', .2, -.4, -3, 7, 6, 7)
+ box('lump', -2.4, -.8, -3, 4, 7, 8, {roll: -5, yaw: 3})
+ box('lump', -3.8, -1.2, -3.2, 2, 5, 6, {roll: -5, yaw: 3})
+ box('lump', 2.6, -2.7, -3.1, 4, 3, 8, {roll: 6, yaw: -4})
+ box('lump', 2.6, 1.7, -4.8, 4, 4, 4, {roll: -8, yaw: 7})
+ box('lump', 2.6, 1.5, -.3, 4, 3, 3, {roll: -4, yaw: -8})
+ // Small chips cling to the outside.
+ box('lump', -2.4, 3, -4, 2, 1, 3, {roll: -8, yaw: 20})
+ box('lump', 4.4, -3, -5.5, 2, 2, 2, {yaw: 30, roll: 12})
+ box('lump', -3.4, -3.2, -7, 2, 2, 1, {yaw: -20, roll: 10})
 }
 {
  const {box} = item('foundry_tea', {

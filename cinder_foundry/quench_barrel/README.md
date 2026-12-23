@@ -6,7 +6,7 @@ Hot iron goes in and steam comes out. The water never settles between shifts.
 
 [Standalone add-on](quench_barrel.mcaddon) · [Blockbench project](quench_barrel.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:quench_barrel`. The model has 30 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:quench_barrel`. The model has 31 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

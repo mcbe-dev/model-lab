@@ -6,7 +6,7 @@ An iron beam with a red pulley block and a hand chain. The hook still swings a l
 
 [Standalone add-on](chain_hoist.mcaddon) · [Blockbench project](chain_hoist.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:chain_hoist`. The model has 15 cubes. The block emits no light and has a solid collision box.
+Enable both packs and run `/give @s modelling:chain_hoist`. The model has 34 cubes. The block emits no light and has a solid collision box.
 
 ## Orthographic views
 

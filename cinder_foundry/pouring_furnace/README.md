@@ -6,7 +6,7 @@ The mouth of the old smelter. Molten slag runs over its lip and feeds the channe
 
 [Standalone add-on](pouring_furnace.mcaddon) · [Blockbench project](pouring_furnace.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:pouring_furnace`. The model has 14 cubes. The block emits light level 15 and has a solid collision box.
+Enable both packs and run `/give @s modelling:pouring_furnace`. The model has 31 cubes. The block emits light level 15 and has a solid collision box.
 
 ## Orthographic views
 

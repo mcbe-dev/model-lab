@@ -6,7 +6,7 @@ A riveted iron bin heaped with coal. A few lumps still glow, and the stoking sho
 
 [Standalone add-on](coal_bunker.mcaddon) · [Blockbench project](coal_bunker.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/give @s modelling:coal_bunker`. The model has 14 cubes. The block emits light level 4 and has a solid collision box.
+Enable both packs and run `/give @s modelling:coal_bunker`. The model has 15 cubes. The block emits light level 4 and has a solid collision box.
 
 ## Orthographic views
 

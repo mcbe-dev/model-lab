@@ -277,7 +277,37 @@ const styles = {
   if (side === 4 && n > .95) return lava[m > .5 ? 3 : 2]
   if (side === 4 && n > .9) return lava[0]
   return iron[Math.round(m * 2.4 + (n > .7 ? 1 : 0))]
- }
+ },
+ // Soot-dark planks in level courses, quiet enough to carry the tools in front of them.
+ board(f) {
+  const {x, y, side} = f
+  if (side > 3) return pick(wood, noise(x, y, f, 3))
+  if (y % 4 === 3) return iron[0]
+  const course = y >> 2, n = noise(x + course * 5, course * 2, f, 19, 4)
+  return pick(wood, (n > .5 ? 1 : 0) + (y % 4 === 0 ? 1 : 0))
+ },
+ hook: f => metal(steel, 1, f),
+ // Rolled copper lip around a sooty bowl.
+ dipper: f => f.side === 4 && rim(f) > 0 ? iron[noise(f.x, f.y, f, 5, 1) > .5 ? 1 : 0] : metal(copper, 3, f),
+ // One chain link: the broad faces show the dark eye of the ring.
+ link: f => rim(f) > 0 ? iron[0] : metal(slate, 3, f),
+ // Broad facets of cold coal: a pale break along the upper edge and a few glints.
+ lump(f) {
+  const {x, y, side} = f
+  const facet = noise(x + y, y, f, side + 22, 3), glint = noise(x, y, f, side + 5, 1)
+  return pick(iron, (facet > .5 ? 2 : 1) - (side === 5 ? 1 : 0) + (side < 4 && y === 0 ? 2 : side === 4 ? 1 : 0) + (glint > .95 ? 1 : 0))
+ },
+ // The burning heart of a lump: white hot in the middle, red at the rim.
+ heart: f => pick(lava, 5.6 - Math.hypot(f.x + .5 - f.W / 2, f.y + .5 - f.H / 2) * 1.5 + noise(f.x, f.y, f, f.side, 1)),
+ // Furnace mouth: soot at the frame, then red, then a white heart just above the melt.
+ mouth(f) {
+  if (f.side !== 1) return molten(f, 2)
+  const reach = Math.hypot((f.x + .5 - f.W / 2) * .8, f.y + .5 - f.H * .7)
+  return pick(lava, 6.2 - reach * .95 + (noise(f.x, f.y, f, 3) - .5) * 1.4)
+ },
+ scorch: f => pick(iron, noise(f.x, f.y, f, f.side + 2) > .6 ? 1 : 0),
+ // A falling stream: bright down the middle and darker along both edges, so stacked pieces run on.
+ stream: f => pick(lava, 5.4 - Math.abs(f.x + .5 - f.W / 2) * .8 + (noise(f.x, f.y, f, f.side, 1) - .5) * 1.2)
 }
 
 // A creature, machine or kart module may export the styles that only it uses.

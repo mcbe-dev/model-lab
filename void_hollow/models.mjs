@@ -1,4 +1,3 @@
-import {side} from '../_build/sides.mjs'
 import {addYoung} from './young.mjs'
 import {addBosses} from './bosses.mjs'
 import {addFriends} from './friends.mjs'
@@ -9,6 +8,7 @@ import {addBlocks,spire} from './blocks.mjs'
 import {addRig} from './rigs/kit.mjs'
 import hollowSentinel from './rigs/hollow_sentinel.mjs'
 import riftSkitter from './rigs/rift_skitter.mjs'
+import gloomMoth from './rigs/gloom_moth.mjs'
 export const products=[]
 function product(id,description,center,span,attack,light=0){
  const bones=[]
@@ -26,37 +26,7 @@ function product(id,description,center,span,attack,light=0){
 }
 const sides=[-1,1]
 addRig(product,products,riftSkitter)
-{
- const bone=product('gloom_moth','A nocturnal pollinator drawn to the luminous gills of Duskcap. Four spotted wings fold around its violet face.',18,55,'The wings lift, fold into a narrow dive and flare on recovery.')
- const body=bone('body',0,18,0)
- body(0,13,2,6,11,6,'armor')
- body(0,11,3,4,4,4,'amethyst')
- body(0,9,3,2,3,2,'pink')
- body(0,17,-2,9,8,6,'eye')
- body(0,15,-1,8,2,6,'bone')
- for(const s of sides){
-  body(s*3,24,-2,2,3,2,'bone')
-  body(s*4.5,26,-2,2,2,2,'ivory')
-  body(s*6,27,-2,2,2,2,'pink')
-  const wing=bone('wing_'+side(s),3*s,20,1)
-  wing(s*7,18,1,8,8,2,'wing')
-  wing(s*11,21,1,4,8,2,'wing')
-  wing(s*16,18,1,10,12,2,'wingmark')
-  wing(s*17,30,1,10,2,2,'trim')
-  wing(s*21,31,1,4,3,2,'bone')
-  wing(s*23,33,1,2,3,2,'ivory')
-  wing(s*21,22,1,2,8,2,'rock')
-  wing(s*19,16,1,4,3,2,'trim')
-  for(let j=0;j<3;j++)wing(s*(6+j*2),25+j*2,1,2,3,2,'trim')
-  const tail=bone('tail_'+side(s),s*3,17,2)
-  tail(s*7,10,2.5,8,8,2,'wing')
-  tail(s*13,9,2.5,6,8,2,'wingmark')
-  tail(s*16,11,2.5,2,6,2,'trim')
-  tail(s*9,7,2.5,6,3,2,'trim')
-  tail(s*10,4,2.5,3,4,2,'amethyst')
-  tail(s*11,1,2.5,2,4,2,'pink')
- }
-}
+addRig(product,products,gloomMoth)
 addRig(product,products,hollowSentinel)
 {
  const b=product('rift_cluster','A vein of violet crystal opening through fractured basalt. Place clusters along cave edges to mark the skitter’s hunting grounds.',8,23,null,7)('base',0,0,0)

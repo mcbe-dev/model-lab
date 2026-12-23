@@ -8,7 +8,7 @@ Violet crystals trace the veins of its wings. With each visit to a Duskcap it br
 
 [Blockbench project](gloom_moth.bbmodel) · [Individual add-on](gloom_moth.mcaddon) · [Behavior pack](BP/) · [Resource pack](RP/) · [Void Hollow collection](../)
 
-82 cubes · 48 bones · 208×300 atlas · [32×32 gallery icon](gloom_moth.png)
+110 cubes · 64 bones · 256×256 atlas · [32×32 gallery icon](gloom_moth.png)
 
 The [PixelFX motion sheets](../GUIDE.md) animate the portal surface and the charge around the muzzle. Violet vanilla dust drifts away from the shell. Animated locators carry camera-facing spell particles along the firing path.
 
@@ -22,7 +22,7 @@ Offline preview of the [shared emission mask](../GUIDE.md). The resource pack pr
 
 ## Animation gallery · 7 clips
 
-### All animations · 16.2 s
+### All animations · 17 s
 
 ![gloom_moth full animation reel](previews/gloom_moth-all.gif)
 
@@ -34,7 +34,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · hold | [Idle](previews/gloom_moth-idle.gif) · 3.2 s · loop |
+| [Summon](previews/gloom_moth-summon.gif) · 1.2 s · hold | [Idle](previews/gloom_moth-idle.gif) · 4 s · loop |
 |:---:|:---:|
 | ![gloom_moth summon](previews/gloom_moth-summon.gif) | ![gloom_moth idle](previews/gloom_moth-idle.gif) |
 

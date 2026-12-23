@@ -6,7 +6,7 @@ A peacock painted in a single breath of cobalt. Its train carries the eyes of ev
 
 [Standalone add-on](glaze_peacock.mcaddon) · [Blockbench project](glaze_peacock.bbmodel) · [Moonglaze Court](../)
 
-Enable both packs and run `/summon modelling:glaze_peacock ~ ~ ~`. This creature rig has 12 bones and 38 cubes. The entity has 18 health. It plays `display` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:glaze_peacock ~ ~ ~`. This creature rig has 29 bones and 47 cubes. The entity has 18 health. It plays `display` every twelve seconds at rest.
 
 <!-- clips:start -->
 

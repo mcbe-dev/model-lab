@@ -17,18 +17,18 @@ export const shove=(u,at,attack,release)=>u<=at?0:u<at+attack?smooth((u-at)/atta
 // Springs ringing out between a and b.
 export const ring=(u,a,b,cycles)=>u<=a||u>=b?0:sin(TAU*cycles*(u-a)/(b-a))*(1-(u-a)/(b-a))**2
 
-// Turn the wheel about its own leaning column.
-function column(q,tilt,deg,bone='helm'){
+// Turn the wheel about its own leaning column. The hand of the yaw is +1 for a true turn about that axis.
+function column(q,tilt,deg,bone='helm',hand=-1){
  const t=tilt*PI/180,a=deg*PI/180,c=cos(a),s=sin(a),C=cos(t),S=sin(t)
  // Rotation about the axis (0,S,C) split into the X, Y and Z turns a bone applies in that order.
  const m=(i,k)=>[[c,-s*C,s*S],[s*C,C*C*c+S*S,C*S*(1-c)],[-s*S,C*S*(1-c),S*S*c+C*C]][i][k]
  const deg3=v=>v*180/PI
- q.turn(bone,deg3(atan2(m(2,1),m(2,2))),-deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
+ q.turn(bone,deg3(atan2(m(2,1),m(2,2))),hand*deg3(asin(-m(2,0))),deg3(atan2(m(1,0),m(0,0))))
 }
 // Positive input means rider-left. The front wheel and handlebar share the bike's fork.
 export function steer(q,K,a){
  // A raked fork turns about its own leaning axis.
- if(K.bike){K.rake?column(q,90-K.rake,.72*a,'fork'):q.turn('fork',0,-.72*a);return}
+ if(K.bike){K.rake?column(q,90-K.rake,-.72*a,'fork',1):q.turn('fork',0,-.72*a);return}
  for(const s of sides)q.turn('hub_f'+side(s),0,-a)
  if(K.tilt===undefined)q.turn('helm',0,0,1.8*a)
  else column(q,K.tilt,1.8*a)

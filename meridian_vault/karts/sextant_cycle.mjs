@@ -69,17 +69,17 @@ export default {
    b('bronze',...at(1.4),3,4,2,0,a)
    b('ink',...at(1.1),5,1,3,0,a)
    b('ink',...at(2.5),5,1,3,0,a)
-   b('gold',...at(3.6),4,1,3,0,a)
+   b('enamel',...at(3.6),4,1,3,0,a)
   }
   b('ink',0,12.8,-5,3,1,8)
-  b('bronze',0,14.7,-10,4,3,2)
-  b('bronze',0,8.8,-7,2,9,1,0,-15)
-  // The sextant frame: two legs, a brass rail and an ivory scale on each side, below one apex.
+  b('bronze',0,14.7,-10,3,3,2)
+  b('ink',0,8.8,-6.3,2,9,1,0,-15)
+  // The sextant frame: two legs and a graduated limb with a brass rim on each side, below one apex.
+  // It is the only bright metal between the wheels. The tubes and the engine behind it stay dark.
   for(const s of sides){
-   for(const a of [-36,36]){const [y,z]=ray(4.6,a);b('gold',s*3.6,y,z,1,9,1,0,-a)}
-   for(let i=-2;i<=2;i++){const [y,z]=ray(limb+.4,i*19);b('bronze',s*3.2,y,z,1,1,3,0,-i*19)}
-   for(let i=-2.5;i<3;i++){const [y,z]=ray(limb,i*14);b('ivory',s*4,y,z,1,2,2,0,-i*14)}
-   b('bronze',s*3.4,...apex,2,2,2)
+   for(const a of [-36,36]){const [y,z]=ray(4.4,a);b('brass',s*3.45,y,z,1,9,1,0,-a)}
+   for(let i=-3;i<=3;i++){const [y,z]=ray(limb,i*11.5);b(i%2?'scale':'scale@long',s*(i%2?3.75:4.1),y,z,1,3,2,0,-i*11.5)}
+   b('brass',s*3.3,...apex,2,2,3)
   }
   // Tank with a filler neck, knee panels and a tapered tail.
   b('enamel',0,15,-3.8,6,4,7)
@@ -98,7 +98,7 @@ export default {
   b('copper',0,15.6,8.2,3,2,1)
   for(const s of sides){
    // Rear subframe, upper shock and foot peg.
-   b('bronze',s*3.3,9.6,6.6,1,8,1,0,42)
+   b('ink',s*3.3,9.6,6.6,1,8,1,0,42)
    b('ivory',s*3.5,11.4,12,2,3,2)
    b('ink',s*4.8,6.9,5,3,1,1)
   }
@@ -119,24 +119,24 @@ export default {
    b('gold',s*3.8,14.4,13.2,1,1,4)
   }
   bay(j,b,K,{y:15.4,back:17.5,center:-4,bell:3,tankX:1.3,tankY:15.4,orbY:15})
-  j('gyro',0,6.8,-1,'body')
+  j('gyro',0,7.5,-1,'body')
   for(const s of sides){
-   b('bronze',s*2.7,6.8,-1,1,4,4,0,45)
-   b('gold',s*3.05,6.8,-1,1,4,4)
-   b('jade',s*3.6,6.8,-1,1,2,2)
-   b('ink',s*3.35,8,-1,1,1,1)
+   b('ink',s*2.8,7.5,-1,1,4,4,0,45)
+   b('bronze',s*3.2,7.5,-1,1,4,4)
+   b('ink',s*3.55,7.5,-1,1,2,2)
+   b('gold',s*3.55,9.25,-1,1,1,1)
   }
   j('index',0,...apex,'body')
-  {const [y,z]=ray(4.8,-zero);b('copper',5.1,y,z,1,10,1,0,zero)}
-  {const [y,z]=ray(9.4,-zero);b('jade',5.4,y,z,1,2,2,0,zero)}
-  b('gold',5.45,...apex,1,2,2)
+  {const [y,z]=ray(4.2,-zero);b('arm',5.35,y,z,1,8,1,0,zero)}
+  {const [y,z]=ray(limb-.4,-zero);b('jade',5.65,y,z,1,3,2,0,zero)}
+  b('gold',5.35,...apex,2,2,2)
   j('scope',4.8,15.2,0,'body')
-  b('gold',4.8,15.2,-3,2,2,6)
-  b('bronze',4.8,15.2,-2,3,3,1)
-  b('ink',4.8,15.2,-6.3,3,3,1)
-  b('ink',4.8,15.2,.8,1,1,2)
-  j('lens',4.8,15.2,-6.6,'scope')
-  b('jade',4.8,15.2,-6.6,2,2,1)
+  b('gold',4.8,15.2,-1.1,2,2,6)
+  b('bronze',4.8,15.2,-.3,3,3,1)
+  b('ink',4.8,15.2,-4.2,3,3,1)
+  b('ink',4.8,15.2,2.7,1,1,2)
+  j('lens',4.8,15.2,-4.5,'scope')
+  b('jade',4.8,15.2,-4.5,2,2,1)
   // Swingarm with the lower shocks and a hugger behind the tire.
   j('swing',0,...arm,'body')
   for(const s of sides){
@@ -170,6 +170,14 @@ export default {
   {const t=rad(45);b('enamel',0,R+7*cos(t),front+7*sin(t),5,1,3,0,45)}
   spoked(j,b,K,'wheel_f',front,'fork')
   effects(j,b,.5,15.4,rear,2)
+ },
+ paints:{
+  // Polished brass keeps its light on narrow bars. Only the ends are dark.
+  brass:['gold',({x,y,w,h,side,patch,ramps})=>ramps.gold[side==='bottom'?1:side==='top'?5:h>2&&y===h-1?1:(x+y*3+patch)%5<2?3:4]],
+  // A pale limb with a brass rim. Long and short graduations take turns.
+  scale:['ivory',({x,y,side,mark,ramps})=>side!=='left'&&side!=='right'?undefined:y===2?ramps.gold[x?4:3]:!x&&(y||mark)?ramps.ink[1]:ramps.ivory[y?4:5]],
+  // The index arm.
+  arm:['jade',({x,y,w,h,side,ramps})=>ramps.jade[y===0||y===h-1?1:x?3:4]]
  },
  moves:{
   // The index arm ticks three marks along the arc and glides home.
@@ -226,10 +234,11 @@ export default {
   (p,u,K)=>{
    const cough=max(shove(u,.02,.03,.11),shove(u,.17,.03,.11)),rock=ring(u,.14,.44,1.5),fall=drop((u-.36)/.22),knock=bounce(u,.65,.06)+.35*bounce(u,.76,.04)
    ride.body(p,K,{pitch:cough,dip:.8*cough})
-   bank(p,K,-7*rock-82*fall+6*knock)
+   bank(p,K,-7*rock-86*fall+6*knock)
    p.turn('heart',0,-8*smooth((u-.5)/.32))
    p.move('heart',smooth((u-.54)/.28),0,-6*smooth((u-.4)/.42))
-   steer(p,K,12*smooth((u-.34)/.22))
+   // The bars flop to their lock, so the edge of the front tire comes to rest near the floor.
+   steer(p,K,36*smooth((u-.38)/.24)-3*ring(u,.62,.84,1.5))
    gates(p,K,.8*max(shove(u,.02,.04,.13),shove(u,.17,.04,.14)))
    booster(p,K,.45*cough)
    index(p,14*cough+30*smooth((u-.4)/.2)+5*ring(u,.58,.84,2))

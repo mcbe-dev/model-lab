@@ -6,13 +6,13 @@ A bead of slag crawled under a discarded boiler lid and stayed. It leaves a warm
 
 [Standalone add-on](slag_snail.mcaddon) · [Blockbench project](slag_snail.bbmodel) · [Cinder Foundry](../)
 
-Enable both packs and run `/summon modelling:slag_snail ~ ~ ~`. This creature rig has 8 bones and 23 cubes. The entity has 18 health. It plays `simmer` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:slag_snail ~ ~ ~`. This creature rig has 20 bones and 68 cubes. The entity has 18 health. It plays `simmer` every twelve seconds at rest.
 
 <!-- clips:start -->
 
 ## Animation gallery · 5 clips
 
-### All animations · 12.1 s
+### All animations · 14.7 s
 
 ![slag_snail full animation reel](previews/slag_snail-all.gif)
 
@@ -24,15 +24,15 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/slag_snail-idle.gif) · 3.2 s · loop | [Crawl](previews/slag_snail-crawl.gif) · 1.6 s · loop |
+| [Idle](previews/slag_snail-idle.gif) · 4.8 s · loop | [Crawl](previews/slag_snail-crawl.gif) · 1.6 s · loop |
 |:---:|:---:|
 | ![slag_snail idle](previews/slag_snail-idle.gif) | ![slag_snail crawl](previews/slag_snail-crawl.gif) |
 
-| [Simmer](previews/slag_snail-simmer.gif) · 2.4 s · hold | [Hit](previews/slag_snail-hit.gif) · 0.4 s · hold |
+| [Simmer](previews/slag_snail-simmer.gif) · 3 s · hold | [Hit](previews/slag_snail-hit.gif) · 0.4 s · hold |
 |:---:|:---:|
 | ![slag_snail simmer](previews/slag_snail-simmer.gif) | ![slag_snail hit](previews/slag_snail-hit.gif) |
 
-[Death](previews/slag_snail-death.gif) · 2 s · hold
+[Death](previews/slag_snail-death.gif) · 2.4 s · hold
 
 ![slag_snail death](previews/slag_snail-death.gif)
 

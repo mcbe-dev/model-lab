@@ -58,7 +58,7 @@ Run `node _motion/catalog.mjs` from the repository root after rebuilding the pre
 
 After rebuilding products and before compressing PNGs, run `npm ci` once for the shared dependencies. Run `node optimize-models.mjs` at the repository root to preview changes to tracked files. Add `--write` to apply them. Run the product tests after optimization.
 
-The optimizer compacts generated JSON, updates matching add-on entries and removes redundant interior keys from matching linear Blockbench and Bedrock tracks. It checks the original key times and interval midpoints within 1e-9 per component. It retains endpoints, expression tracks and designated beam and projectile keys. The optimizer also stores inactive Void Hollow effect scales as constant vectors and tightens six Brinebound visibility boxes using conservative joint radii. The only geometry removal is a reviewed cube inside Lantern Maw's opaque body. Keeping its atlas slot during painting preserves texture coordinates and element IDs.
+The optimizer compacts generated JSON, updates matching add-on entries and removes redundant interior keys from matching linear Blockbench and Bedrock tracks. It checks the original key times and interval midpoints within 1e-9 per component. It retains endpoints, expression tracks and designated beam and projectile keys. The optimizer also stores inactive Void Hollow effect scales as constant vectors and tightens six Brinebound visibility boxes using conservative joint radii.
 
 ## Lossless GIF compression
 

@@ -80,8 +80,9 @@ export default {
   b('ink',0,22.7,-4.6,8,1,2)
   for(const a of sides)b('gold',0,22.9,-4.6+a*1.4,9,1,1)
   b('gold',0,23.2,A[1],5,1,4)
-  b('vermillion',-4.1,23.5,2.6,4,1,6)
-  b('enamel',-4.2,24.5,2.3,4,1,5,0,0,12)
+  b('ink',4.8,23.3,2.5,4,1,4)
+  b('vermillion',-4.2,23.5,2,4,1,6)
+  b('enamel',-4.3,24.5,1.8,4,1,5,0,0,12)
 
   for(const {s,row,col,name} of drawers){
    const y=13.5+5*row,z=(col-1)*4.6
@@ -96,7 +97,6 @@ export default {
   b('azure',0,16.1,-4.6,7,7,1)
   b('copper',1.6,19.8,-4.6,2,1,1)
   j('bell',4.8,22.9,2.5,'body')
-  b('ink',4.8,23.3,2.5,4,1,4)
   b('gold',4.8,24.2,2.5,3,1,3)
   b('gold',4.8,24.9,2.5,1,1,1)
 
@@ -169,11 +169,11 @@ export default {
    const read=hold(u,.33,.41,.55,.62),back=hump(u,.2,.36),ding=knock(u-.645,.03)
    const scan=sin(TAU*2*(u-.4)/.16)*hold(u,.39,.42,.53,.56)
    q.turn('body',-.8*ding*end,0,roll*end)
-   q.move('card',0,9.6*card)
+   q.move('card',0,9.1*card)
    q.turn('lamp',0,24*hump(u,.03,.17)-24*hump(u,.13,.28)+9*scan)
    q.turn('arm',7*back-13*read-3*ding*end,0,-1.6*trail*end)
-   q.turn('neck',4*back+22*read-4*ding*end)
-   q.turn('bulb',-20*read+6*back+5*ding*end,0,-2.5*trail*end)
+   q.turn('neck',4*back+25*read-4*ding*end)
+   q.turn('bulb',-19*read+6*back+5*ding*end,0,-2.5*trail*end)
    q.size('glow',1+.14*read,1,1+.14*read)
    q.move('bell',0,-.35*hump(u,.63,.68)+.25*hump(u,.67,.73))
   }],

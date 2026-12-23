@@ -6,7 +6,7 @@ A malamute hauls the marker stones and builds a cairn at every turn of the trail
 
 Download the [standalone add-on](cairn_malamute.mcaddon), open the [Blockbench project](cairn_malamute.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:cairn_malamute ~ ~ ~`. This creature rig has 39 bones and 64 cubes. The entity has 34 health. It plays `dig` every twelve seconds at rest.
+Enable both packs and run `/summon modelling:cairn_malamute ~ ~ ~`. This creature rig has 42 bones and 71 cubes. The entity has 34 health. It plays `dig` every twelve seconds at rest.
 
 <!-- clips:start -->
 

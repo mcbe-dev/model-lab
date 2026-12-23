@@ -12,7 +12,7 @@ Enable both packs and run `/summon modelling:musk_ox ~ ~ ~`. This creature rig h
 
 ## Animation gallery · 5 clips
 
-### All animations · 15.3 s
+### All animations · 15.7 s
 
 ![musk_ox full animation reel](previews/musk_ox-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/musk_ox-idle.gif) · 4.6 s · loop | [Walk](previews/musk_ox-walk.gif) · 1.2 s · loop |
+| [Idle](previews/musk_ox-idle.gif) · 4.6 s · loop | [Walk](previews/musk_ox-walk.gif) · 1.4 s · loop |
 |:---:|:---:|
 | ![musk_ox idle](previews/musk_ox-idle.gif) | ![musk_ox walk](previews/musk_ox-walk.gif) |
 

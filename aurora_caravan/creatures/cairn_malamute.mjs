@@ -2,9 +2,9 @@ import {sides} from '../kit.mjs'
 import {side} from '../../_build/sides.mjs'
 import {coat, drawn, toes, ramp, shade, hash} from '../coat.mjs'
 import {gait, gaits} from '../limbs.mjs'
-import {wave, breath, ramp as ease, hold, bump, settle, hit, death, blink, look, plume, quiet} from '../moves.mjs'
+import {wave, breath, ramp as ease, hold, bump, settle, hit, death, blink, look, arc, plume, quiet} from '../moves.mjs'
 
-const {max, min, abs, hypot} = Math
+const {max, min, abs, floor, hypot} = Math
 const coal = ramp('1b1d25 262933 343843 464b57 5b616d 747a87 9298a3 b4b9c1')
 const white = ramp('8b8791 a7a2a8 c2bcbe d9d3cf e9e4dd f5f1e9 fefdf7')
 const hide = ramp('26171a 3c2423 57342b 744a36 936343 b38357 cfa878')
@@ -14,6 +14,8 @@ const gum = ramp('2a1820 4a2832 7a3f4e b0616f d8878f f0adac')
 // A charcoal back, wolf-grey flanks and a white underside that runs from the chin to the tail.
 const back = coat((x, y, z) => {
  const tuck = z > 1 && z < 7 ? 1 : 0
+ // The front of the chest is white up to the ruff.
+ if (z < -10.2 && y < 20) return [white, y < 13.8 ? 3.4 : 4.4]
  if (y < 13.8 + tuck) return [white, 4]
  if (y < 16 + tuck) return [coal, 6]
  return [coal, y > 21.6 ? 1.2 : y > 19 ? 2.4 : 4.2]
@@ -39,16 +41,16 @@ const brush = coat((x, y, z) => {
 
 const skull = coat((x, y) => y < 29.4 ? [white, 4.6] : y < 31 ? [coal, 4] : [coal, 1.8], {length: 4})
 const face = drawn(skull, {1: `
- ddsdddddddsdd
- dddddsdsddddd
- sdwwdddddwwds
+ dsdddddddddsd
+ ddddwdddwdddd
+ ddvwdddddwvdd
  ddddddddddddd
  ddddddddddddd
- ddddddddddddd
- cdsswdddwssdc
+ cdddddddddddc
+ ccddwdddwddcc
  cccccdddccccc
  bccccccccccc.
- bbbbbbbbbbbbb`}, {s: [coal, 3], d: [coal, 1.4], w: [white, 5.6], c: [white, 4.4], b: [white, 3]})
+ bbbbbbbbbbbbb`}, {s: [coal, 3], d: [coal, 1.4], w: [white, 4.8], v: [white, 3], c: [white, 4.4], b: [white, 3]})
 const snout = drawn(coat((x, y) => [white, y > 28 ? 5 : 4.4], {length: 4, share: .3, edge: false}), {
  0: `
   ......
@@ -95,12 +97,12 @@ const chin = drawn(coat(() => [white, 4], {length: 3, share: .5}), {4: `
 const tongue = f => shade(gum, (f.side === 4 ? 4.4 : 3.4) - (f.x === f.W >> 1 && f.side === 4 ? 1 : 0) - (f.side === 5 ? 1 : 0) + (f.side === 4 && f.y === f.H - 1 ? .6 : 0))
 const cheek = coat((x, y, z) => y > 30.4 ? [coal, 3] : z > -14.4 ? [coal, y > 28 ? 4 : y > 25.4 ? 5.4 : 6.6] : [white, y > 25.4 ? 4.8 : 3.6], {length: 4, share: .8, jag: 1})
 const ear = drawn(coat((x, y) => [coal, y > 36 ? 1 : 2.4]), {1: `
- dssd
- swws
- sbbs`}, {s: [coal, 3], d: [coal, 1.4], w: [white, 3.4], b: [gum, 3.6]})
+ sswss
+ swbws`}, {s: [coal, 3], d: [coal, 1.4], w: [white, 3.4], b: [gum, 3.6]})
 const point = drawn(coat(() => [coal, 1.2]), {1: `
- dd
- sd`}, {d: [coal, 1.2], s: [coal, 3]})
+ dsd
+ sws`}, {d: [coal, 1.2], s: [coal, 3], w: [white, 3.4]})
+const lid = coat((x, y, z, f) => [coal, f.side === 4 ? 2.4 : 1.2], {length: 3})
 
 // Saddle leather with a worn rim, dark stitches and orange binding.
 const leather = f => {
@@ -132,7 +134,7 @@ const bag = drawn(leather, {0: panel, 2: panel, 1: `
  RooR`}, {S: ['cloth', 2.4], l: [hide, 4], m: [hide, 3], d: [hide, 1.6], o: ['cloth', 3], O: ['cloth', 4], R: ['brass', 3]})
 // The breast band: a lit edge over a dark one, a stud every four texels and a ring at the front.
 const band = f => {
- const {side: s, x, y, W} = f, along = s === 1 ? abs(x - (W - 1) / 2) : x
+ const {side: s, x, y, W} = f, along = s === 1 ? floor(abs(x - (W - 1) / 2)) : x
  if (s > 3) return shade('cloth', 3 - (s === 5 ? 2 : 0) + (x + y >> 1) % 2)
  if (s === 1 && along < 2) return along < 1 && y ? shade(hide, 1) : shade('brass', y ? 2 : 4)
  if (y) return along % 4 === 1 ? shade('brass', 3) : shade('cloth', 2)
@@ -161,7 +163,7 @@ export function model(creature) {
  const {bone, box, beam} = creature('cairn_malamute', {
   story: 'A malamute hauls the marker stones and builds a cairn at every turn of the trail. It digs each one a proper footing first.',
   role: 'Creature', health: 34, collision: {width: 1.2, height: 2}, yaw: .74, pitch: .2,
-  paints: {back, nape, ruff, bib, arm, thigh, leg, paw, brush, face, snout, bridge, nose, iris, chin, tongue, cheek, ear, point, leather, bag, band, clasp, flap, stone}
+  paints: {back, nape, ruff, bib, arm, thigh, leg, paw, brush, face, snout, bridge, nose, iris, chin, tongue, cheek, ear, point, lid, leather, bag, band, clasp, flap, stone}
  })
  bone('heart', 0, 16, 9.5, 'root')
  box('back', 0, 18.6, 4.8, 10, 10, 9)
@@ -174,7 +176,7 @@ export function model(creature) {
  // The keel hangs between the elbows, so the forelegs fold beside it.
  box('bib', 0, 11.2, -6.2, 4, 5, 10)
  box('webbing', 0, 18.4, 2.6, 15, 12, 2)
- box('band', 0, 18.4, -6.7, 15, 2, 13, {pitch: -10})
+ box('band', 0, 18.4, -6.7, 16, 2, 13, {pitch: -10})
  box('blanket', 0, 24.6, 2.6, 15, 1, 12)
  box('leather', 0, 26, -2.2, 10, 3, 2)
  box('leather', 0, 26, 7.5, 10, 3, 2)
@@ -211,6 +213,8 @@ export function model(creature) {
  box('bridge', 0, 29, -23.4, 5, 2, 6, {pitch: -14})
  box('nose', 0, 28.4, -27.2, 3, 2, 2)
  for (const s of sides) {
+  // Heavy lids that slope outward give it a calm look.
+  box('lid', s * 4.2, 31.2, -21.2, 4, 1, 2, {roll: -s * 6})
   box('cheek', s * 6.7, 27.2, -16.6, 3, 7, 6, {roll: s * 10})
   box('cheek', s * 7, 26.4, -12.8, 2, 7, 4, {roll: s * 16, yaw: -s * 14})
  }
@@ -218,8 +222,10 @@ export function model(creature) {
  for (const s of sides) box('iris', s * 4, 29.9, -21.1, 3, 2, 1)
  for (const s of sides) {
   bone('ear_' + side(s), s * 5.2, 34.4, -15.4, 'head')
-  box('ear', s * 5.4, 35.8, -15.4, 4, 3, 3, {roll: -s * 12, pivot: [s * 5.2, 34.4, -15.4]})
-  box('point', s * 5.6, 38.2, -15.2, 2, 2, 2, {roll: -s * 12, pivot: [s * 5.2, 34.4, -15.4]})
+  const lean = {roll: -s * 14, pivot: [s * 5.2, 34.4, -15.4]}
+  box('ear', s * 5, 35.4, -15.4, 5, 2, 3, lean)
+  box('point', s * 5.2, 37.3, -15.3, 3, 2, 2, lean)
+  box('point', s * 5.4, 38.8, -15.2, 1, 1, 1, lean)
  }
  bone('jaw', 0, 24.4, -20.8, 'head')
  box('chin', 0, 23.4, -23.6, 6, 2, 6)
@@ -256,6 +262,16 @@ export function model(creature) {
   bone('spray_' + i, 0, 2, -9, 'root')
   box('snow', [-3, 2, 0][i], 2, -9, 2, 2, 2)
  }
+ // And the snow it sneezes out of its nose.
+ for (let i = 0; i < 3; i++) {
+  bone('spray_nose_' + i, 0, 27.4, -30, 'head')
+  box('snow', [-1, 1, 0][i], 27.4, -30, 1, 1, 1)
+ }
+}
+
+const still = p => {
+ quiet(p, 'spray')
+ quiet(p, 'spray_nose')
 }
 
 export const motion = {
@@ -277,16 +293,18 @@ export const motion = {
   const check = look(u, .3, .42, .62, .76)
   p.move('heart', .35 * wave(u, .1), -.2 * breath(u))
   p.turn('heart', 0, 0, -.6 * wave(u, .1))
-  p.turn('chest', .8 * breath(u), 4 * check)
-  p.turn('neck', 2 * check, 22 * check)
-  p.turn('head', 4 * check - 1.2 * breath(u), 21 * check, 6 * check)
+  p.turn('chest', .8 * breath(u), -7 * check)
+  p.move('neck', 0, 0, -1.4 * check)
+  p.turn('neck', 3 * check, -27 * check)
+  p.move('head', 0, 0, -.8 * check)
+  p.turn('head', 5 * check - 1.2 * breath(u), -29 * check, -7 * check)
   p.turn('jaw', -9 - 3 * wave(u, 0, 8) + 8 * check)
   p.turn('ear_right', 0, 0, -9 * bump(u, .16, .025) - 7 * bump(u, .22, .025))
   p.turn('ear_left', -10 * check)
   p.turn('tail_0', 0, 0, 6 * wave(u, 0, 2))
   p.turn('tail_2', 0, 0, 5 * wave(u, .15, 2))
   blink(p, t, [.7, 1.45, 3.5])
-  quiet(p, 'spray')
+  still(p)
  },
  walk(p, u) {
   gait(p, u, {order: gaits.walk, stride: 10, rise: 2, duty: .66, front: {tuck: 26}})
@@ -297,7 +315,7 @@ export const motion = {
   p.turn('head', 12 - 1.4 * wave(u, .38, 2), 1.4 * wave(u, .3))
   p.turn('jaw', -8 - 2 * wave(u, 0, 2))
   p.turn('tail_0', 0, 0, 6 * wave(u, .3))
-  quiet(p, 'spray')
+  still(p)
  },
  dig(p, u, t) {
   // Sniff, tilt the head, dig, push the nose in, sneeze and look up.
@@ -307,19 +325,20 @@ export const motion = {
   const strokes = 14, sniff = hold(u, .08, .1, .13, .15) * wave(t, 0, 2.5)
   p.move('heart', 0, -1 * rump, -.6 * rump + 1.2 * gasp)
   p.turn('heart', -14 * rump)
-  p.turn('chest', -3 * rump + 3 * gasp - 4 * sneeze, 0, scrape * 1.2 * wave(u, 0, strokes))
+  p.turn('chest', -3 * rump + 3 * gasp - 4 * sneeze, 0, scrape * 2.2 * wave(u, 0, strokes))
   p.turn('neck', -39 * down + 7 * scrape - 1 * nose + 12 * gasp - 22 * sneeze + 8 * proud, 8 * tilt)
   p.turn('head', -12 * down + 26 * tilt + 12 * scrape - 1 * nose + 3 * sniff + 14 * gasp - 16 * sneeze + 12 * proud, 0, 20 * tilt - 6 * proud)
   p.move('tongue', 0, .3 * down, 2.6 * down)
   p.turn('jaw', -12 * gasp - 9 * proud * (1 + .3 * wave(u, 0, 14)))
   for (const s of sides) {
    const phase = s > 0 ? 0 : .5
-   p.step('front_' + side(s), 0, 2.4 * scrape * max(0, wave(u, phase + .25, strokes)), -3.4 * rump + 3 * scrape * wave(u, phase, strokes), 10 * scrape * wave(u, phase, strokes))
+   p.step('front_' + side(s), -.4 * s * scrape, 3.2 * scrape * max(0, wave(u, phase + .25, strokes)), -3.8 * rump + 3.6 * scrape * wave(u, phase, strokes), 14 * scrape * wave(u, phase, strokes))
    p.turn('ear_' + side(s), -10 * tilt + 24 * sneeze)
   }
   p.turn('tail_0', 0, 0, 7 * wave(u, 0, 6) * hold(u, .24, .3, .7, .76) + 11 * proud * wave(u, .1, 11))
   blink(p, t, [.4, 1.5], max(.9 * nose, sneeze, .5 * scrape))
-  plume(p, 'spray', u, {cycles: 14, strength: 1.2 * scrape + .5 * sneeze, travel: [0, 7, 16]})
+  plume(p, 'spray', u, {cycles: 14, strength: 1.2 * scrape, travel: [0, 7, 16]})
+  plume(p, 'spray_nose', u, {cycles: 14, strength: 1.4 * sneeze, travel: [0, -5, -9]})
  },
  hit(p, u) {
   const k = hold(u, 0, .22, .3, 1)
@@ -330,27 +349,36 @@ export const motion = {
   p.turn('jaw', -12 * k)
   for (const s of sides) p.turn('ear_' + side(s), 28 * k, 0, s * 12 * k)
   blink(p, 0, [], k)
-  quiet(p, 'spray')
+  still(p)
  },
  death(p, u) {
-  const kneel = ease(u, .06, .32), sink = ease(u, .2, .56), rest = ease(u, .5, .86)
+  // One forepaw after the other steps out, the chest drops, the rump follows and the head comes down last.
+  const kneel = ease(u, .08, .34), sink = ease(u, .22, .56), rest = ease(u, .5, .84), slide = ease(u, .36, .62)
   p.limp(ease(u, .2, .6))
   p.move('heart', 0, -7.8 * sink, 1.2 * sink)
   p.turn('heart', -13 * kneel * (1 - sink), 0, 1.4 * sink)
-  p.turn('neck', -8 * kneel - 27 * rest, 5 * rest)
-  p.turn('head', 12 * kneel * (1 - rest) + 10 * rest, 7 * rest, 5 * rest)
+  p.move('neck', 0, -rest, -2.9 * rest)
+  p.turn('neck', -8 * kneel * (1 - rest) - 48 * rest, rest)
+  p.turn('head', 12 * kneel * (1 - rest) + 15 * rest, 8 * rest, 7 * rest)
   p.turn('jaw', -10 * hold(u, .05, .2, .4, .7))
   for (const s of sides) {
-   p.step('front_' + side(s), s * (.8 * kneel + 2.8 * sink), 0, -5 * kneel - 6.2 * sink, 0, -s * 6 * sink)
+   const from = s > 0 ? .02 : .14, out = ease(u, from, from + .14)
+   p.step('front_' + side(s), s * (.8 * out + 3.8 * sink), 1.8 * arc(u, from, from + .14), -5.4 * out - 5.8 * sink, 0, -s * 10 * sink)
    p.step('rear_' + side(s), s * 5 * sink, 0, -5.8 * sink, 0, -s * 18 * sink)
    p.turn('pannier_' + side(s), 0, 0, s * 16 * sink)
-   p.turn('ear_' + side(s), 20 * rest, 0, s * 12 * rest)
+   p.turn('ear_' + side(s), 26 * rest, 0, s * 20 * rest)
   }
+  // The stones slip on each other and stay put.
+  p.move('stone_1', .7 * slide, 0, -.5 * slide)
+  p.move('stone_2', -1.1 * slide, 0, -.4 * slide)
+  p.turn('stone_2', 0, 14 * slide)
+  p.move('stone_3', .9 * slide, 0, -.3 * slide)
+  p.turn('stone_4', 0, -20 * slide, 3 * slide)
   p.turn('tail_0', 86 * sink, 16 * sink)
   p.turn('tail_1', 4 * sink, 12 * sink)
   p.turn('tail_2', 14 * sink, 12 * sink)
   p.turn('tail_3', 40 * sink, 10 * sink)
   blink(p, 0, [], ease(u, .4, .62))
-  quiet(p, 'spray')
+  still(p)
  }
 }

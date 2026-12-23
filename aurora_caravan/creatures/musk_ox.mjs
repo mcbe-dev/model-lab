@@ -69,8 +69,9 @@ const spike = f => {
 }
 const point = f => shade(horn, 1.4 + (f.side === 4 ? .9 : 0) - (f.side === 1 ? 1 : 0) + (f.side === 0 && f.x < 2 || f.side === 2 && f.x > f.W - 3 ? 1.6 : 0))
 const ear = drawn(f => shade(cocoa, 3 + (f.x >> 1) % 2), {1: `
- dccd
- dbbd`}, {d: [cocoa, 3], c: [cream, 3], b: [cream, 1]})
+ dddddd
+ dccccd
+ dbbbbd`}, {d: [cocoa, 3], c: [cream, 3], b: [cream, 1]})
 
 const thigh = f => shade(cocoa, 1.8 + (hash(f.x >> 1, f.side, 3) > .5 ? .9 : 0) + (f.y > f.H - 3 ? .8 : 0) - (f.side === 5 ? 1 : 0))
 const sock = f => {
@@ -132,7 +133,7 @@ export function model(creature) {
 
  bone('chest', 0, 17, 1)
  box('back', 0, 20.5, -5, 17, 16, 12)
- box('back', 0, 29, -4.6, 14, 4, 11, {pitch: 7})
+ box('back', 0, 29, -5.3, 14, 4, 11, {pitch: 7})
  box('back', 0, 32, -5, 9, 3, 8, {pitch: 7})
  for (const s of sides) {
   flank(s, 9.2, 25.2, -8.8, 14, 7, 6)
@@ -149,7 +150,7 @@ export function model(creature) {
   bone('skirt_rear_' + side(s), s * 8.8, 11.6, 15.4)
   flank(s, 7.8, 12, 15.4, 7, 5, 4)
  }
- bone('skirt_back', 0, 11.4, 18.8)
+ bone('skirt_back', 0, 11.8, 17.4)
  apron(-3.2, 12, 17.5, 7, 6, -5)
  apron(3.2, 11.4, 17.1, 7, 6, -4)
  bone('bib', 0, 17, -14, 'chest')
@@ -192,8 +193,8 @@ export function model(creature) {
  bone('eyes', ...low(0, 22.4, -22.6), 'head')
  for (const s of sides) tilted('eye', s * 4, 22.4, -22.6, 3, 2, 1)
  for (const s of sides) {
-  bone('ear_' + side(s), ...low(s * 6.4, 23, -14.6), 'head')
-  tilted('ear', s * 8.6, 22.6, -14.4, 5, 2, 2, {roll: s * 14})
+  bone('ear_' + side(s), ...low(s * 8.4, 22.4, -14.6), 'head')
+  tilted('ear', s * 11.6, 21.8, -14.5, 6, 3, 2, {roll: -s * 12})
  }
  bone('jaw', ...low(0, 15.4, -20.4), 'head')
  tilted('muzzle', 0, 14.6, -24.6, 6, 2, 7)
@@ -233,7 +234,7 @@ const panel = {freq: 1.5, damp: .3, hang: .5, limit: 26, thick: 1, slack: 0}
 
 export const motion = {
  clips: [
-  {key: 'idle', length: 4.6, loop: true}, {key: 'walk', length: 1.2, loop: true, rate: .87},
+  {key: 'idle', length: 4.6, loop: true}, {key: 'walk', length: 1.4, loop: true, rate: .78},
   {key: 'snort', length: 4.4, gesture: true}, hit(), death(2.6)
  ],
  limbs: {front: 1, rear: 1},
@@ -257,11 +258,11 @@ export const motion = {
  },
  walk(p, u) {
   calm(p)
-  gait(p, u, {order: gaits.walk, stride: 11, rise: 2.2, duty: .66, peel: 20, land: 8, front: {tuck: 26}, rear: {tuck: 10}})
+  gait(p, u, {order: gaits.walk, stride: 11.5, rise: 2.2, duty: .66, peel: 18, land: 8, front: {tuck: 26}, rear: {rise: 1.6, peel: 12, tuck: 0}})
   p.move('heart', .8 * wave(u, .05), -.9 + .4 * wave(u, .2, 2))
   p.turn('heart', .8 * wave(u, .1, 2), 2.2 * wave(u, .3), 2.4 * wave(u, .05))
   p.turn('chest', -1.2 * wave(u, .22, 2), -3.6 * wave(u, .3), -2.8 * wave(u, .12))
-  p.turn('neck', -2 - 2.6 * wave(u, .35, 2), 1.4 * wave(u, .3), .8 * wave(u, .1))
+  p.turn('neck', -2 - 3 * wave(u, .35, 2), 1.4 * wave(u, .3), .8 * wave(u, .1))
   p.turn('head', -1 - 2.4 * wave(u, .45, 2), 1.4 * wave(u, .3), -1.4 * wave(u, .15))
   p.turn('jaw', -1.5 + 1.5 * wave(u, .5, 2))
   p.turn('pack', 0, 0, -1.2 * wave(u, .15))
@@ -304,21 +305,21 @@ export const motion = {
   calm(p)
   const kneel = ease(u, .06, .3), part = ease(u, .2, .42), sink = ease(u, .28, .54), rest = ease(u, .56, .86), jolt = settle(u, .54, {swings: 5, fade: .07})
   p.limp(ease(u, .3, .7))
-  p.move('heart', .8 * rest, -3.4 * kneel - 3 * sink + .4 * jolt)
-  p.turn('heart', -8.4 * kneel * (1 - sink), 0, .8 * rest)
+  p.move('heart', .3 * rest, -3.2 * kneel - 3 * sink + .4 * jolt)
+  p.turn('heart', -8 * kneel * (1 - sink), 0, .8 * rest)
   p.turn('neck', 7 * kneel * (1 - rest) - rest, 4 * rest)
-  p.turn('head', 8 * kneel * (1 - rest) + 3 * rest, 8 * rest, 5 * rest)
+  p.turn('head', 8 * kneel * (1 - rest) + rest, 8 * rest, 5 * rest)
   p.turn('jaw', -9 * hold(u, .08, .2, .5, .8))
   for (const s of sides) {
-   p.step('front_' + side(s), s * 2.4 * kneel, 0, 1.4 * kneel)
-   p.step('rear_' + side(s), s * 3 * part, 0, -9.4 * sink, 12 * sink)
+   p.step('front_' + side(s), s * 2.4 * kneel, .6 * kneel, 1.4 * kneel)
+   p.step('rear_' + side(s), s * 3 * part, .1 * sink, -9.4 * sink, 12 * sink)
    // The guard hair spreads over the folded legs.
    p.turn('skirt_front_' + side(s), 0, 0, s * 42 * kneel)
-   p.turn('skirt_side_' + side(s), 0, 0, s * 64 * max(kneel * .7, sink))
-   p.turn('skirt_rear_' + side(s), 0, 0, s * 54 * sink)
+   p.turn('skirt_side_' + side(s), 0, 0, s * 56 * max(kneel * .7, sink))
+   p.turn('skirt_rear_' + side(s), 0, 0, s * 50 * sink)
    p.turn('ear_' + side(s), 0, 0, s * 18 * rest)
   }
-  p.turn('skirt_back', -48 * sink)
+  p.turn('skirt_back', -56 * ease(u, .12, .42))
   p.turn('bib', 14 * kneel * (1 - rest))
   blink(p, 0, [], ease(u, .5, .76))
  }

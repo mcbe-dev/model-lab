@@ -1,12 +1,12 @@
 # Lantern Buggy
 
-The scout buggy rolls ahead over the drifts on knobbly tires. A turning aurora beacon rides on top of its roll cage, and a booster sleeps in the cargo crate behind the seat.
+The scout buggy rolls ahead over the drifts on knobbly tires and long brass springs. An aurora beacon with a turning shade rides on top of its roll cage, and a booster sleeps in the cargo crate behind the seat.
 
 ![Lantern Buggy 3d](previews/lantern_buggy-3d.png)
 
 Download the [standalone add-on](lantern_buggy.mcaddon), open the [Blockbench project](lantern_buggy.bbmodel) or go back to [Aurora Caravan](../).
 
-Enable both packs and run `/summon modelling:lantern_buggy ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 50 bones and 134 cubes. The kart has 36 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
+Enable both packs and run `/summon modelling:lantern_buggy ~ ~ ~`. Right-click the kart to take its open seat and drive it with the movement keys. This vehicle rig has 69 bones and 260 cubes. The kart has 36 health. Without a rider it plays `show_off` every twelve seconds. Steering, drift, sparks and suspension pitch are weighted layers over the drive clips. See [Racing the karts](../#racing-the-karts) for the drift events.
 
 ## Commanded clips
 

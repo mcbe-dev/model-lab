@@ -232,8 +232,8 @@
         "max": 36
       },
       "minecraft:collision_box": {
-        "width": 1.7,
-        "height": 2.1
+        "width": 1.9,
+        "height": 2.4
       },
       "minecraft:damage_sensor": {
         "triggers": [
@@ -282,7 +282,7 @@
           {
             "position": [
               0,
-              0.4,
+              0.4625,
               -0.1875
             ]
           }

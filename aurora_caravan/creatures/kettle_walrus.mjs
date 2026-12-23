@@ -37,11 +37,19 @@ const body = hide((x, y, z) => {
  return share > .84 ? [rose, 2.9] : share > .3 ? [rose, share > .6 ? 4.2 : 4.8] : [pale, 1.6]
 })
 const breast = hide((x, y) => [pale, y > 15 ? 1.9 : y > 9 ? 2.8 : 2.2], {fold: 3.6, creases: .7})
-const nape = hide((x, y) => y > 22 ? [rose, 2.8] : y > 15 ? [rose, 4.2] : [pale, 1.7], {fold: 3, creases: .75, seed: 2})
+// Each roll of the neck has a lit front lip and falls into a dark crease behind.
+const nape = Object.assign(f => {
+ const {side, x: column, y: row, W, H, at: [x, y]} = f
+ const [tones, base] = y > 22 ? [rose, 3] : y > 14 ? [rose, 4] : [pale, 1.4]
+ const along = side % 2 ? column : side > 3 ? column : row, depth = side > 3 ? H - 1 - row : side ? column : W - 1 - column
+ if (side === 3) return shade(tones, base - 1)
+ if (side === 1) return shade(tones, base + (row === H - 1 ? -1.4 : column % (W - 1) ? 0 : .8) - (hash(column >> 2, row >> 2, 9) > .7 ? .8 : 0))
+ return shade(tones, base + (depth === 0 ? 1.2 : depth === 1 ? .6 : depth === 2 ? 0 : -1.2) - (hash(floor(along / 3), depth >> 1, 2) > .75 ? .7 : 0) - (side === 5 ? 1 : 0))
+}, {world: true})
 const skull = hide((x, y) => y > 26.4 ? [rose, 3.2] : [rose, y > 22 ? 4.6 : 5.2], {fold: 5, creases: .4, seed: 4})
-const cheek = hide((x, y) => [rose, y > 22 ? 4.6 : 5.4], {fold: 3.4, creases: .5, seed: 7})
+const cheek = hide((x, y) => [rose, y > 22 ? 5.4 : 5.8], {fold: 4, creases: .3, seed: 7})
 const brow = hide(() => [rose, 2.4], {creases: 0})
-const arm = hide((x, y) => [rose, y > 8 ? 3.6 : 2.6], {fold: 3, creases: .6, seed: 3})
+const arm = hide((x, y) => [rose, y > 8 ? 4.4 : y > 4.5 ? 3.4 : 2.5], {fold: 6, creases: .35, seed: 3})
 // Flippers: dark skin over long fingers with a pale nail at each tip.
 const fin = way => Object.assign(f => {
  const {side, x, y, W, H, at} = f, out = way === 'back'
@@ -73,10 +81,17 @@ const pad = drawn(hide((x, y) => [pale, y > 21.5 ? 4.5 : y > 19 ? 3.8 : 2.8], {c
   .d.d..
   ......`
 }, {d: [rose, 3]})
+// Small bright eyes without a lid of their own: the heavy brow is the lid.
+const gaze = f => {
+ if (f.side !== 1) return shade(rose, f.side === 4 ? 1 : 0)
+ const inner = f.at[0] > 0 ? f.x : f.W - 1 - f.x
+ return f.y ? shade('glow', inner === f.W - 1 ? 0 : 1) : shade('glow', f.x === 0 ? 4 : 2)
+}
+gaze.world = true
 // Stiff whiskers stand out sideways in rows of uneven length.
 const bristle = Object.assign(({x, y, W, at}) => {
- const out = at[0] > 0 ? x : W - 1 - x
- return y % 2 || out > 2 + hash(y, 4) * 3 ? undefined : shade(ivory, 4.6 - out * .5)
+ const out = at[0] > 0 ? x : W - 1 - x, row = y - (out > 3 ? 1 : 0)
+ return row < 0 || row % 2 || out > [4, 6, 5][row / 2] ? undefined : shade(ivory, 4.8 - out * .6)
 }, {world: true})
 const nose = drawn(hide(() => [rose, 1.4], {creases: 0}), {
  1: `
@@ -156,7 +171,7 @@ export function model(creature) {
   story: 'A walrus in a knitted hat carries the camp kettle on its back. Tea is ready whenever it stops, and it stops often.',
   role: 'Creature', health: 36, collision: {width: 1.6, height: 1.6}, yaw: .62, pitch: .24,
   paints: {
-   body, breast, nape, skull, cheek, brow, arm, hand: fin('side'), foot: fin('back'), pad, bristle, nose, jaw, tusk,
+   body, breast, nape, skull, cheek, brow, gaze, arm, hand: fin('side'), foot: fin('back'), pad, bristle, nose, jaw, tusk,
    knit, cuff, pom, cloth, drape, plate, oven, pot, belt, clasp, mug
   }
  })
@@ -166,11 +181,11 @@ export function model(creature) {
  box('body', 0, 6, 5.4, 21, 10, 10, {pitch: 4})
 
  bone('loin', 0, 7, 10)
- box('body', 0, 7.8, 12.4, 14, 12, 8, {pitch: 15})
+ box('body', 0, 9, 12.6, 14, 10, 9, {pitch: 26})
  box('body', 0, 4.8, 12.6, 17, 8, 7, {pitch: 5})
  bone('rump', 0, 5, 16, 'loin')
- box('body', 0, 5.2, 17.8, 11, 8, 7, {pitch: 17})
- box('arm', 0, 4, 21.6, 5, 4, 4, {pitch: 14})
+ box('body', 0, 5.8, 18, 11, 7, 8, {pitch: 24})
+ box('arm', 0, 3.8, 22, 6, 4, 5, {pitch: 20})
 
  bone('chest', 0, 8, 0)
  box('body', 0, 13.2, -4, 17, 17, 11, {pitch: 18})
@@ -187,20 +202,22 @@ export function model(creature) {
  box('nose', 0, 23.6, -21.4, 4, 2, 4)
  for (const s of sides) {
   box('cheek', s * 5.7, 21.8, -14.8, 3, 7, 7, {yaw: -s * 8})
-  box('brow', s * 3.7, 27.1, -19, 5, 2, 2, {roll: -s * 9})
+  box('brow', s * 3.9, 27.2, -19, 5, 2, 2, {roll: -s * 5})
+ }
+ for (const s of sides) {
+  box('tusk', s * 3.4, 15.8, -21.2, 3, 6, 3, {pitch: -4})
+  box('tusk', s * 3.3, 11, -20.8, 2, 6, 2, {pitch: -9, roll: -s * 3})
+  box('tusk', s * 3.1, 7.4, -20.2, 1, 3, 1, {pitch: -14, roll: -s * 3})
  }
  bone('eyes', 0, 25, -19, 'head')
- for (const s of sides) box('eye', s * 4, 25, -18.9, 3, 2, 1)
+ for (const s of sides) box('gaze', s * 4, 25.2, -18.9, 3, 2, 1)
  bone('jaw', 0, 18.6, -17, 'head')
  box('jaw', 0, 17.4, -19, 6, 2, 6)
  for (const s of sides) {
   bone('pad_' + side(s), s * 2.6, 21, -18, 'head')
-  box('pad', s * 3.2, 20.7, -20.4, 6, 5, 6, {yaw: -s * 7})
-  box('bristle', s * 8.2, 19.8, -21, 5, 5, 0, {roll: s * 10, yaw: -s * 12})
-  bone('tusk_' + side(s), s * 3.4, 18.5, -21.2, 'head')
-  box('tusk', s * 3.4, 15.8, -21.2, 3, 6, 3, {pitch: -4})
-  box('tusk', s * 3.3, 11, -20.8, 2, 6, 2, {pitch: -9, roll: -s * 3})
-  box('tusk', s * 3.1, 7.4, -20.2, 1, 3, 1, {pitch: -14, roll: -s * 3})
+  box('pad', s * 2.9, 20.7, -20.4, 6, 5, 6, {yaw: -s * 5})
+  bone('whisker_' + side(s), s * 5.6, 19.6, -20.6, 'pad_' + side(s))
+  box('bristle', s * 9, 19.6, -21, 7, 6, 0, {roll: s * 12, yaw: -s * 14})
  }
  bone('hat', 0, 28.4, -14, 'head')
  box('cuff', 0, 29.2, -14, 14, 3, 11, {pitch: 7, roll: -4})
@@ -248,7 +265,7 @@ export function model(creature) {
   bone('tip_' + front, x + s * 7, 1, -4.6, 'paw_' + front)
   box('hand', x + s * 8.4, .8, -3.6, 5, 1, 6, {yaw: -s * 22})
 
-  bone('leg_' + rear, s * 3.6, 3.6, 19, 'rump')
+  bone('leg_' + rear, s * 3.6, 4.6, 19, 'rump')
   box('arm', s * 4, 2.8, 20.6, 5, 4, 5)
   bone('paw_' + rear, s * 3.6, 1.6, 22, 'leg_' + rear)
   box('foot', s * 4.8, 1.2, 25.4, 5, 2, 7, {yaw: s * 14})
@@ -259,7 +276,7 @@ export function model(creature) {
 
 export const motion = {
  clips: [
-  {key: 'idle', length: 4.4, loop: true}, {key: 'scoot', length: 1.3, loop: true, travel: true, rate: .63},
+  {key: 'idle', length: 4.4, loop: true}, {key: 'scoot', length: 1.5, loop: true, travel: true, rate: .63},
   {key: 'brew', length: 4.6, gesture: true}, hit(), death(2.4)
  ],
  limbs: {front: -1, rear: -1},
@@ -286,24 +303,31 @@ export const motion = {
   blink(p, u * 4.4, [1.2, 3.1, 3.4])
  },
  scoot(p, u) {
-  // Fore flippers reach and plant, the chest heaves over them, the bulk follows.
+  // The flippers reach, the chest heaves up over them and drops, and the shock
+  // runs back through the bulk while the hind flippers push. Then it rests.
   gait(p, u, {
-   order: {front_left: .28, front_right: .32, rear_left: .92, rear_right: .96}, peel: 14, land: 8, tuck: 6,
-   front: {stride: 8.5, rise: 1.8, duty: .65}, rear: {stride: 5.2, rise: 1.2, duty: .4, peel: 6, land: 0, tuck: 0}
+   order: {front_left: .28, front_right: .31, rear_left: .6, rear_right: .63}, peel: 16, land: 8, tuck: 6,
+   front: {stride: 9.4, rise: 2, duty: .62}, rear: {stride: 4.6, rise: 1, duty: .3, peel: 5, land: 0, tuck: 0}
   })
-  const heave = breath(u - .08)
-  p.move('heart', 0, 1.1 * breath(u - .16), 2.1 * wave(u, .9))
-  p.turn('heart', 5 * wave(u, .4))
-  p.turn('chest', 9 * heave - 3)
-  p.move('chest', 0, 1.2 * heave, -1.2 * wave(u, .5))
-  p.turn('loin', -5 * wave(u, .5))
-  p.turn('rump', -7 * wave(u, .6))
-  p.turn('neck', -3 * wave(u, .3))
-  p.turn('head', -5 * wave(u, .36))
-  p.turn('lid', 0, 0, 5 * bump(u, .9, .1))
+  const late = (u + .5) % 1
+  const reach = hold(late, .38, .62, .68, .88), heave = hold(u, .24, .5, .55, .72), plop = hold(u, .64, .73, .75, .95), hunch = hold(u, .58, .76, .8, 1)
+  p.move('heart', 0, .6 * hunch, 1.6 * reach - 2.6 * heave + .4 * plop)
+  p.turn('heart', 2 * heave - 2.4 * hunch)
+  p.turn('chest', 11 * heave - 4 * plop - 2 * reach)
+  p.move('chest', 0, 1.1 * heave - .5 * plop, -1.2 * heave)
+  p.grow('bulk', 1 + .05 * plop - .02 * heave, 1 - .05 * plop + .03 * heave, 1)
+  p.turn('loin', -6 * hunch + heave)
+  p.turn('rump', -6 * hunch + 2 * heave)
+  p.turn('neck', 6 * reach - 4 * heave - 6 * plop)
+  p.turn('head', 5 * reach - 5 * heave + 5 * plop)
+  p.turn('jaw', -9 * hold(u, .66, .72, .76, .9))
+  p.move('kettle', 0, .8 * bump(u, .78, .08))
+  p.move('lid', 0, 1.1 * bump(u, .8, .09))
+  p.turn('lid', 0, 0, 7 * bump(u, .82, .1))
   for (const s of sides) {
-   p.step('front_' + side(s), s * 1.8 * breath(u - .6) ** 2)
-   p.turn('fan_' + side(s), 0, s * 14 * breath(u - .4))
+   p.step('front_' + side(s), s * (.9 + .9 * reach), 0, -.8)
+   p.turn('pad_' + side(s), 7 * bump(u, .77, .09), -s * 4 * bump(u, .79, .1))
+   p.turn('fan_' + side(s), 0, s * 18 * hold(u, .56, .68, .78, .95))
   }
   plume(p, 'steam', u, {cycles: 1, strength: .6, travel: [1, 6, 9]})
  },
@@ -314,10 +338,10 @@ export const motion = {
   p.move('lid', 0, 1.3 * hop)
   p.turn('lid', 9 * boil * sin(2 * Math.PI * 1.75 * t), 0, 9 * hop)
   p.turn('neck', -3 * hark + 9 * bliss - 5 * sigh, -12 * hark)
-  p.turn('head', 3 * hark + 17 * bliss - 8 * sigh, -20 * hark, -7 * hark + 6 * bliss * wave(u, .3, 3))
+  p.turn('head', 3 * hark + 17 * bliss - 8 * sigh, -20 * hark, -7 * hark + 9 * bliss * wave(u, .3, 3))
   p.turn('chest', 6 * bliss - 3 * sigh, 0, 2 * bliss * wave(u, .26, 3))
   p.grow('bulk', 1 + .035 * bliss - .01 * sigh)
-  p.move('heart', .9 * bliss * wave(u, .26, 3), .6 * bliss - .3 * sigh)
+  p.move('heart', 1.2 * bliss * wave(u, .26, 3), .6 * bliss - .3 * sigh)
   p.turn('jaw', -12 * hold(u, .74, .8, .86, .94))
   for (const s of sides) {
    p.turn('pad_' + side(s), 7 * bliss * breath(4 * u), -s * 6 * bliss)
@@ -345,22 +369,29 @@ export const motion = {
   blink(p, 0, [], k)
  },
  death(p, u) {
-  const slip = ease(u, .06, .4), sink = ease(u, .16, .5), drop = ease(u, .36, .66), rest = ease(u, .56, .88)
+  // The flippers slide apart, the chest sinks between them, and the head comes
+  // down last: it rolls over and comes to rest on its cheek beside the tusks.
+  const slip = ease(u, .08, .4), sink = ease(u, .16, .46), drop = ease(u, .38, .68), roll = ease(u, .36, .7), rest = ease(u, .56, .84)
+  const jolt = bump(u, .5, .06) + .5 * bump(u, .7, .05)
   p.limp(ease(u, .3, .7))
-  p.move('heart', 0, -.2 * sink, 0)
-  p.turn('chest', 5 * hold(u, 0, .08, .12, .3) - 9 * sink, 0, 2 * rest)
-  p.move('chest', 0, -.6 * sink, -1 * sink)
-  p.turn('neck', -17 * drop, 5 * rest)
-  p.turn('head', 8 * sink * (1 - drop) + 26 * drop, 10 * rest, 16 * rest)
-  p.turn('jaw', -8 * hold(u, .1, .2, .5, .8))
+  p.turn('chest', 6 * hold(u, 0, .08, .12, .3) - 14 * sink + 1.2 * jolt, 0, 4 * roll)
+  p.move('chest', 0, -1 * sink, -1 * sink)
+  p.grow('bulk', 1 + .05 * sink + .03 * jolt, 1 - .06 * sink - .03 * jolt, 1)
+  p.turn('neck', 6 * sink * (1 - drop) - 26 * drop, 0, 20 * roll)
+  p.move('neck', 0, -2.5 * drop, -1.5 * drop)
+  p.turn('head', 8 * sink * (1 - drop) + 14 * drop, -24 * roll, 50 * roll)
+  p.move('head', 0, 0, -1.8 * drop)
+  p.turn('whisker_right', 0, 72 * roll)
+  p.turn('jaw', -10 * hold(u, .1, .2, .5, .8))
   p.turn('rump', 3 * sink, -5 * rest)
   p.turn('kettle', 0, 0, -6 * rest)
+  p.move('lid', 0, 1.2 * bump(u, .5, .06))
   p.turn('lid', 0, 0, 7 * rest)
   for (const s of sides) {
-   p.step('front_' + side(s), s * 2.6 * slip, 0, -2 * slip, 0, -s * 14 * slip)
+   p.step('front_' + side(s), s * 3.4 * slip, 0, -2 * slip, 0, -s * 16 * slip)
    p.turn('fan_' + side(s), 0, s * 16 * rest)
   }
   plume(p, 'steam', u, {cycles: 2, strength: .6 * (1 - ease(u, .2, .5)), travel: [1.5, 9, 2]})
-  blink(p, 0, [], ease(u, .44, .68))
+  blink(p, 0, [], ease(u, .2, .42))
  }
 }

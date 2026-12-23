@@ -18,10 +18,16 @@ const rump = coat((x, y, z) => {
  return [gold, y > 11 ? 2.9 : 3.8]
 })
 const haunch = coat((x, y, z) => y < 6.4 + max(0, z - 9) * 1.1 ? [white, 4.7] : [gold, y > 10 ? 3.2 : 4], {rim: .8, share: .8, seed: 2})
-const pants = coat(() => [white, 4.7], {length: 5, share: .7})
+const pants = coat((x, y) => y > 10 ? [gold, 4.2] : [white, 4.8], {length: 4, share: .7})
 const leg = coat(() => [white, 4.4], {rim: .9, length: 4})
-const paw = toes(white, 5)
-const stub = coat((x, y, z) => z > 14.6 ? [white, 4.8] : [gold, y > 14 ? 3 : 4], {length: 4})
+// Pink pads under the paws, seen when it lies with its hind legs stretched out.
+const paw = drawn(toes(white, 5), {5: `
+ .pp.
+ p..p
+ .pp.
+ .pp.
+ ....`}, {p: [skin, 1.4]})
+const stub = coat((x, y, z) => y < 12.6 ? [white, 4.8] : z > 14.8 ? [gold, 4.6] : [gold, 3], {length: 3})
 const bib = coat((x, y) => [white, y < 11 ? 4 : 5], {length: 5, share: .7})
 const lining = coat(() => [fleece, 3.6], {length: 4, share: .75, jag: 1})
 
@@ -93,10 +99,10 @@ const ear = drawn(coat((x, y) => [gold, y > 23 ? 2.6 : 3.6]), {1: `
  gpppg
  gpspg
  gsssg`, 3: `
- ggdgg
- gdgdg
- lgggl
- llgll`}, {d: [gold, 2], g: [gold, 3], l: [gold, 4], p: [skin, 2.8], s: [skin, 1.6]})
+ ddddd
+ dgggd
+ gglgg
+ gllll`}, {d: [gold, 2], g: [gold, 3], l: [gold, 4], p: [skin, 2.8], s: [skin, 1.6]})
 const top = drawn(coat(() => [gold, 2.6]), {1: `
  dggd
  gppg`}, {d: [gold, 2], g: [gold, 3], p: [skin, 2.8]})
@@ -138,10 +144,10 @@ export function model(creature) {
  bone('head', 0, 16.6, -9.4, 'neck')
  box('face', 0, 18, -11.6, 10, 7, 7)
  box('skull', 0, 21.7, -11.2, 8, 1, 5)
- box('snout', 0, 15.5, -16.2, 6, 3, 3)
- box('muzzle', 0, 15.1, -18.3, 4, 3, 3)
- box('bridge', 0, 16.9, -17, 2, 1, 5, {pitch: -12})
- box('nose', 0, 16.4, -20.1, 3, 2, 1)
+ box('snout', 0, 15.6, -15.6, 6, 3, 3)
+ box('muzzle', 0, 15.2, -17.1, 4, 3, 3)
+ box('bridge', 0, 17.1, -16.2, 2, 1, 4, {pitch: -20})
+ box('nose', 0, 16.4, -18.9, 3, 2, 1)
  for (const s of sides) {
   box('cheek', s * 5.2, 17, -11.8, 2, 5, 5, {roll: s * 10})
   box('cheek', s * 5.4, 16.2, -9, 1, 4, 4, {roll: s * 14, yaw: -s * 12})
@@ -149,21 +155,21 @@ export function model(creature) {
  bone('eyes', 0, 18.5, -15, 'head')
  for (const s of sides) box('iris_' + side(s), s * 2.8, 18.5, -15, 3, 2, 1)
  for (const s of sides) {
-  const pivot = [s * 3.2, 21.2, -11], lean = {roll: -s * 10, pivot}
+  const pivot = [s * 3.2, 21.2, -11], lean = {pitch: 5, roll: -s * 10, pivot}
   bone('ear_' + side(s), ...pivot, 'head')
-  box('ear', s * 3.6, 23, -11, 5, 4, 2, lean)
-  box('top', s * 3.7, 25.8, -11, 4, 2, 1, lean)
-  box('point', s * 3.8, 27.1, -11, 2, 1, 1, lean)
+  box('ear', s * 3.6, 23, -11, 5, 4, 3, lean)
+  box('top', s * 3.6, 25.8, -10.9, 4, 2, 2, lean)
+  box('point', s * 3.6, 27.1, -10.8, 3, 1, 1, lean)
  }
  bone('jaw', 0, 14.8, -14.6, 'head')
- box('chin', 0, 13.9, -16.4, 3, 2, 4)
- box('blush', 0, 15.2, -17, 2, 1, 4)
+ box('chin', 0, 13.9, -15.6, 3, 2, 4)
+ box('blush', 0, 15.2, -16, 2, 1, 4)
 
  bone('tail', 0, 12.6, 12.6)
  box('stub', 0, 13.4, 14, 4, 3, 3, {pitch: -24})
  for (const s of sides) {
   bone('pants_' + side(s), s * 2.4, 10.4, 12.6)
-  box('pants', s * 2.5, 8.2, 13, 4, 6, 3, {pitch: 8, roll: -s * 6})
+  box('pants', s * 2.5, 8.6, 12.8, 5, 6, 4, {pitch: 6, roll: -s * 5})
  }
 
  for (const s of sides) {
@@ -189,7 +195,7 @@ export function model(creature) {
 
 export const motion = {
  clips: [
-  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: .6, loop: true, rate: 1.46},
+  {key: 'idle', length: 4, loop: true}, {key: 'walk', length: .6, loop: true, rate: 1.25},
   {key: 'wiggle', length: 5.4, gesture: true}, hit(), death(2.1)
  ],
  limbs: {front: -1, rear: 1},
@@ -215,7 +221,7 @@ export const motion = {
  },
  walk(p, u) {
   // A trot on short legs: up on every push, rump swinging from side to side.
-  gait(p, u, {order: gaits.trot, stride: 7, rise: 1.7, duty: .5, peel: 26, tuck: 20, rear: {rise: 1.5}})
+  gait(p, u, {order: gaits.trot, stride: 6, rise: 1.6, duty: .5, peel: 24, tuck: 16, rear: {rise: 1.5}})
   p.move('heart', .5 * wave(u, .1), .2 + .55 * wave(u, -.2, 2))
   p.turn('heart', 1.4 * wave(u, .05, 2), 6 * wave(u, .25), 4.5 * wave(u, .1))
   p.turn('chest', -1.8 * wave(u, .1, 2), -8 * wave(u, .25), -5.5 * wave(u, .1))
@@ -225,21 +231,21 @@ export const motion = {
  },
  wiggle(p, u, t) {
   const bow = hold(t, .3, .7, 2.3, 2.5), wind = hold(t, .75, 1.25, 2.05, 2.4), sway = wind * wave(t - .75, 0, 3)
-  const crouch = bump(t, 2.52, .16), air = arc(t, 2.6, 2.96), flop = hold(t, 2.8, 3.02, 4.2, 4.75), push = bump(t, 4.5, .3)
+  const crouch = bump(t, 2.52, .16), air = arc(t, 2.6, 2.96), flop = hold(t, 2.8, 3.02, 4.15, 4.65), push = bump(t, 4.45, .3)
   const thud = t < 2.98 ? 0 : Math.exp(-(t - 2.98) / .12), smile = hold(t, 3.15, 3.4, 4.2, 4.5)
   // Bow, wind up, wiggle.
-  p.move('heart', 1.3 * sway, .7 * bow - 1.6 * crouch + 4.2 * air - 4.2 * flop, 1.4 * bow)
-  p.turn('heart', -16.5 * bow + 7 * air * (1 - flop) + 6 * push, 9 * sway, 8 * sway)
-  p.turn('chest', 0, -10 * sway, -8 * sway)
+  p.move('heart', 1.3 * sway, .7 * bow - 1.6 * crouch + 4.2 * air - 4.2 * flop + .6 * push, 1.4 * bow)
+  p.turn('heart', -16.5 * bow + 7 * air * (1 - flop) + 3 * push, 9 * sway, 8 * sway)
+  p.turn('chest', .8 * smile * wave(t, .1, 2.5), -10 * sway, -8 * sway)
   p.turn('hood', 3 * wind)
   p.turn('neck', 7 * bow + 5 * flop, -1.5 * sway)
   p.turn('head', 9 * bow - 7 * bump(t, .22, .2) - 6 * crouch + 6 * flop - 8 * thud, 0, 5 * sway + 9 * smile)
-  p.turn('jaw', -15 * hold(t, .8, 1, 2.2, 2.45) - 17 * smile)
+  p.turn('jaw', -15 * hold(t, .8, 1, 2.2, 2.45) - (17 + 4 * wave(t, 0, 2.5)) * smile)
   p.turn('tail', -18 * bow, -20 * sway + 18 * smile * wave(t - 3.2, 0, 3))
   for (const s of sides) {
    p.turn('ear_' + side(s), 10 * bow + 12 * flop, 0, -s * 12 * smile)
    // The hop carries all four paws; the hind legs land stretched out behind and come back one by one.
-   const hind = hold(t, 2.72, 3.02, s > 0 ? 4.2 : 4.42, s > 0 ? 4.72 : 4.96)
+   const hind = hold(t, 2.72, 3.02, s > 0 ? 4.3 : 4.52, s > 0 ? 4.76 : 4.98)
    p.step('front_' + side(s), s * .8 * flop, 3.6 * air, -3.1 * bow - 4 * flop, -20 * air)
    p.turn('pants_' + side(s), -32 * Math.sqrt(hind))
    p.step('rear_' + side(s), s * (.8 * bow + 1.2 * hind), 3.4 * air + 1.7 * hind, 14.6 * hind, -160 * hind)
@@ -275,6 +281,6 @@ export const motion = {
    p.step('rear_' + side(s), s * 2.4 * sink, 0, -1 * sink, 0, -s * 24 * sink)
    p.turn('ear_' + side(s), 14 * ears, 0, -s * 34 * ears)
   }
-  blink(p, 0, [], ease(u, .46, .66))
+  blink(p, 0, [], ease(u, .2, .5))
  }
 }

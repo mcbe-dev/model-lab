@@ -12,7 +12,7 @@ Enable both packs and run `/summon modelling:kettle_walrus ~ ~ ~`. This creature
 
 ## Animation gallery · 5 clips
 
-### All animations · 15.3 s
+### All animations · 15.7 s
 
 ![kettle_walrus full animation reel](previews/kettle_walrus-all.gif)
 
@@ -24,7 +24,7 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/kettle_walrus-idle.gif) · 4.4 s · loop | [Scoot](previews/kettle_walrus-scoot.gif) · 1.3 s · loop |
+| [Idle](previews/kettle_walrus-idle.gif) · 4.4 s · loop | [Scoot](previews/kettle_walrus-scoot.gif) · 1.5 s · loop |
 |:---:|:---:|
 | ![kettle_walrus idle](previews/kettle_walrus-idle.gif) | ![kettle_walrus scoot](previews/kettle_walrus-scoot.gif) |
 

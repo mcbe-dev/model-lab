@@ -1,3 +1,4 @@
+import {portalPreview} from './portal-preview.mjs'
 import {wanted} from '../_build/select.mjs'
 import {particleRenderer} from './particle-preview.mjs'
 import {radians} from '../_build/sides.mjs'
@@ -35,6 +36,7 @@ for(const p of products){
  p.dir=dir
  p.bones=read(dir+'RP/models/'+k+'/'+id+'.geo.json')['minecraft:geometry'][0].bones
  p.tex=png(dir+'RP/textures/'+k+'/'+id+'.png')
+ if(mob)p.portal=portalPreview(dir,id,p.bones)
  if(mob)p.energy=levels.map((_,i)=>i?png(dir+"RP/textures/entity/"+id+(i>5?"_light":"_fade")+i+".png"):p.tex)
  p.clips=mob?Object.fromEntries(Object.entries(read(dir+'RP/animations/'+id+'.animation.json').animations).map(([name,v])=>[name.split('.').pop(),v])):{}
  if(mob)p.drawParticles=particleRenderer(dir,id,p.bones,p.clips,(a,t)=>pose(p,a,t),p.young,p.nested)
@@ -76,6 +78,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
   }
  }
  function place(p,clip,t,offset=[0,0,0],factor=1,turnY=0){
+  const mask=p.portal?.(clip,t)
   const {bones}=p,tex=p.energy?p.energy[lighting(p.id,clip,t,p.clips)]:p.tex,poses=p.reelPose??pose(p,clip,t)
   const world=([x,y,z])=>[(x*cos(turnY)+z*sin(turnY))*factor+offset[0],y*factor+offset[1],(z*cos(turnY)-x*sin(turnY))*factor+offset[2]]
   // Nested rigs follow the whole parent chain. The other rigs keep a single level.
@@ -124,6 +127,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
    const facing=m?linear(m,normal):local?orient(normal):normal
    const normalWorld=sub(world(m?facing.map(x=>x/Math.hypot(...facing)):turn(vane?twist(facing):facing)),offset).map(x=>x/factor)
    if(dot(view,normalWorld)<1e-6)continue
+   const visible=mask?.(cube,normal)
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
    if(Math.abs(det)<1e-8)continue
@@ -135,9 +139,7 @@ function camera(w,h,yaw,pitch,span,cy,mode='hero'){
     if(i<0||i>=1||j<0||j>=1)continue
     const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
     if(z<zbuf[idx])continue
-    // Reconstruct world height for an opaque floor at the summoning point.
-    if((clip==='death'||clip==='summon')&&name!=='portal'&&
-     ((h/2-y-.5)/scale+cy*cos(pitch))*cos(pitch)+z*sin(pitch)<0)continue
+    if(visible&&!visible(i,j))continue
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W,D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
@@ -246,12 +248,12 @@ if(!process.argv.includes('--still')){
   renderReel(gifenc,p.out+'all.gif',p.clips,(key,t)=>pose(p,key,t),
    (reelPose,key,t,index)=>{
     if(index!==undefined&&p.id==='eclipse_engine'){
-     spin(reelPose,phase%90)
+     if(!['summon','death'].includes(key))spin(reelPose,phase%90)
      phase+=speed[key]/20
     }
     if(index!==undefined&&p.machine){
      phases??=Object.fromEntries(Object.keys(p.machine.spin).map(k=>[k,0]))
-     spinPose(p,reelPose,key,phases)
+     if(!['summon','death'].includes(key))spinPose(p,reelPose,key,phases)
      // A part keeps the angle it has reached and only adds the turn of this frame.
      for(const part in phases)phases[part]+=key==='hit'?0:turnAt(p,part,key,t+.05)-turnAt(p,part,key,t)
     }

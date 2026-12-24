@@ -1,3 +1,4 @@
+import {portalPreview} from '../portal-preview.mjs'
 import {radians} from '../../_build/sides.mjs'
 import {wanted} from '../../_build/select.mjs'
 import {particleRenderer} from '../particle-preview.mjs'
@@ -32,7 +33,8 @@ const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2]
 const sub=(a,b)=>a.map((v,i)=>v-b[i])
 const drawCast=particleRenderer('./','void_watcher',bones,clips,single)
 const energy=levels.map((_,i)=>i?png('RP/textures/entity/void_watcher'+(i>5?'_light':'_fade')+i+'.png'):tex)
-function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=false,castTime=-1){
+const portal=portalPreview('./','void_watcher',bones)
+function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=false,castTime=-1,mask=null){
  const tex=energy[light]
  const im=new PNG({width:w,height:h}),buf=im.data,zbuf=new Float32Array(w*h).fill(-1e5)
  const view=[sin(yaw)*cos(pitch),sin(pitch),-cos(yaw)*cos(pitch)]
@@ -64,6 +66,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=fals
   for(const [normal,horiz,vert,col,row] of faces){
    const normalWorld=turn(normal)
    if(dot(view,normalWorld)<1e-6)continue
+   const visible=mask?.(cube,normal)
    const corners=[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>vertex(normal.map((z,k)=>z+i*horiz[k]+j*vert[k])))
    const [o,r,d]=corners,A=sub(r,o),B=sub(d,o),det=A[0]*B[1]-A[1]*B[0]
    if(Math.abs(det)<1e-8)continue
@@ -75,7 +78,7 @@ function render(w,h,pose,yaw,pitch,span,offset=0,particles=[],light=0,night=fals
     if(i<0||i>=1||j<0||j>=1)continue
     const z=o[2]+i*A[2]+j*B[2],idx=y*w+x
     if(z<zbuf[idx])continue
-    if(name!=='portal'&&(pose.portal.scale[0]>0||pose.core.position[1]<-18)&&18+(h/2-y-.5)*cos(pitch)/scale+z*sin(pitch)<0)continue
+    if(visible&&!visible(i,j))continue
     const k=4*((v+D*row+Math.floor(j*(row?H:D)))*tex.width+u+[0,D,D+W,2*D+W][col]+Math.floor(i*(row&&col%2===0?D:W)))
     if(!tex.data[k+3])continue
     zbuf[idx]=z
@@ -106,18 +109,19 @@ if(!reelsOnly&&wanted('closure')){
  gif.finish()
  saveChanged(out('closure')+'.gif',gif.bytes())
 }
-renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),lighting('void_watcher',key,t,clips)))
+renderReel(gifenc,out('all')+'.gif',clips,frame,(pose,key,t)=>render(480,384,pose,.60,.28,70,6,dustAt(key,t),lighting('void_watcher',key,t,clips),false,-1,portal(key,t)))
 if(!reelsOnly)for(const type of [...Object.keys(clips),'sequence']){
  if(!wanted(type))continue
  const gif=gifenc.GIFEncoder(),seconds=clips[type]?.animation_length??duration
  let palette
  for(let f=0;f<Math.round(seconds*20);f++){
+  const mask=type==='sequence'&&f>=112?portal('death',f/20-5.6):portal(type,f/20)
   const pose=frame(type,f/20),dust=dustAt(type,f/20)
   const t=f/20
   const at=(key,time)=>lighting('void_watcher',key,time,clips)
   const light=type==='sequence'?(at('hit',t-1.95)||at('hit',t-4.55)||
    (t>=5.6?at('death',t-5.6):t>=4?at('idle',t-4):t>=1.2?at('attack',t-1.2):at('idle',t))):at(type,t)
-  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?58:type==='glide'?56:52,0,dust,light)
+  let im=['attack','sequence'].includes(type)?render(672,448,pose,.74,.22,78,9,dust,light,false,type==='sequence'?t-1.2:t,mask):render(512,512,pose,.43,.28,type==='death'?68:type==='summon'?58:type==='glide'?56:52,0,dust,light,false,-1,mask)
   if(type==='sequence')im=header(im,schedule([[0,'idle'],[1.2,'attack'],[1.95,'attack + hit'],[2.55,'attack'],[4,'idle'],[4.55,'idle + hit'],[5.15,'idle'],[5.6,'death']]),f,Math.round(seconds*20))
   palette=gifenc.quantize(im.data,240)
   if(type==='sequence')palette=palette.concat(inks)

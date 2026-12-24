@@ -1,5 +1,5 @@
 import {wanted} from '../_build/select.mjs'
-import {inks,header} from './header.mjs'
+import {inks,reelHeader} from './header.mjs'
 import fs from 'node:fs'
 import {playlist,sampleReel} from './playlist.mjs'
 export {playlist,order} from './playlist.mjs'
@@ -20,7 +20,7 @@ export function renderReel(gifenc,file,clips,sample,draw){
   const {entry:{key},time:t,previous,blend}=sampleReel({entries,frames},i)
   let pose=sample(key,t)
   if(previous)pose=mix(sample(previous.key,previous.ticks/20),pose,blend)
-  const im=header(draw(pose,key,t,i),entries,i,frames)
+  const im=reelHeader(draw(pose,key,t,i),entries,i,frames)
   gif.writeFrame(gifenc.applyPalette(im.data,palette),im.width,im.height,{palette,delay:50,repeat:0})
  }
  gif.finish()

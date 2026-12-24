@@ -23,7 +23,12 @@ export function remaining(entry,tick){
  return Math.max(1,entry.repeats-Math.floor(elapsed/entry.ticks))
 }
 export const headerHeight=w=>49*(w>=720?3:2)
-export function header(im,entries,tick,total){
+// Published collection reels use a fixed clock scale. Browser exports fit
+// the clocks to the user-selected width, which can be much smaller.
+export function reelHeader(im,entries,tick,total){
+ return header(im,entries,tick,total,{fitClock:false})
+}
+export function header(im,entries,tick,total,{fitClock=true}={}){
  const index=entries.findLastIndex(e=>e.start<=tick)
  const current=entries[index],next=entries[index+1]
  const w=im.width,s=w>=720?3:2,pad=7*s,h=headerHeight(w)
@@ -58,7 +63,7 @@ export function header(im,entries,tick,total){
  const end=next?.start??total
  const elapsed=clock(tick-current.start+1)+'/'+clock(end-current.start)+'S'
  const full='TOTAL '+clock(tick+1)+'/'+clock(total)+'S'
- const font=Math.min(s,Math.floor((w-3*pad)/(6*(elapsed.length+full.length))))
+ const font=fitClock?Math.min(s,Math.floor((w-3*pad)/(6*(elapsed.length+full.length)))):s
  label(elapsed,23*s,font,3)
  label(full,23*s,font,2,true)
  const width=w-2*pad

@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {products} from '../products.mjs'
 import {playlist} from './reel.mjs'
-import {header,remaining} from './header.mjs'
+import {reelHeader,remaining} from './header.mjs'
 
 process.chdir(path.join(import.meta.dirname,'..'))
 const args=process.argv.slice(2),check=args.includes('--check')
@@ -59,7 +59,7 @@ for(const {id,dir,owner,model} of targets){
  const bodies=new Map()
  for(let i=0;i<frames;i++){
   if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i],pixels)
-  const expected=header({width:reader.width,height:0,data:Buffer.alloc(0)},entries,i,frames)
+  const expected=reelHeader({width:reader.width,height:0,data:Buffer.alloc(0)},entries,i,frames)
   const entry=entries.findLast(e=>e.start<=i)
   const local=i-entry.start-entry.lead
   if(entry.repeats>1&&local>=0&&local<entry.ticks*entry.repeats){

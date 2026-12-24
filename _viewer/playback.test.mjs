@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {GifReader} from 'omggif'
 import {playlist,sampleReel} from '../_motion/playlist.mjs'
-import {header,headerHeight,remaining} from '../_motion/header.mjs'
+import {header,headerHeight,reelHeader,remaining} from '../_motion/header.mjs'
 import {encodeGif} from './gif.mjs'
 
 const clips={walk:{loop:true,animation_length:.5},idle:{loop:true,animation_length:4}}
@@ -16,6 +16,16 @@ assert.equal(sampleReel(reel,138).time,.5)
 assert.equal(remaining(reel.entries[1],123),1)
 assert.equal(playlist(clips,{walk:2}).frames,109)
 assert.throws(()=>playlist(clips,{walk:6}),/Invalid pass count/)
+
+// A 352px collection reel uses 14px clocks even when the browser fits
+// the same timestamps into 7px glyphs. Check both independently of the GIF.
+const strip={width:352,height:0,data:Buffer.alloc(0)}
+const clockRows=draw=>{
+ const {data}=draw(strip,reel.entries,0,254)
+ return Array.from({length:14},(_,i)=>data.subarray((46+i)*352*4,(47+i)*352*4).includes(Buffer.from([119,238,217,255]))).filter(Boolean).length
+}
+assert.equal(clockRows(reelHeader),14)
+assert.equal(clockRows(header),7)
 
 const size=256,height=size+headerHeight(size)
 const square={width:size,height:size,data:new Uint8Array(size*size*4).fill(255)}

@@ -1,3 +1,4 @@
+import {createDepthMask,setPortalMask} from './occlusion.mjs'
 import {createFloor,fitFloor} from './floor.mjs'
 import {playlist,sampleReel} from '../_motion/playlist.mjs'
 import {header,headerHeight,remaining} from '../_motion/header.mjs'
@@ -36,7 +37,9 @@ sun.position.set(-5,10,-6)
 const riders=new T.Group()
 const ambient=new T.AmbientLight()
 const board=createFloor()
-scene.add(ambient,sun,riders,board)
+const portalMask=createDepthMask()
+scene.add(ambient,sun,riders,board,portalMask)
+$('mask').onchange=()=>$('maskSize').hidden=!$('mask').checked
 function updateLighting(){
  const value=+$('brightness').value
  const intensity=(value/100)**2
@@ -199,6 +202,15 @@ sheet.onkeydown=e=>{
 function range(input){
  input.style.setProperty('--at',100*input.value/input.max+'%')
 }
+function updateMaskSize(){
+ for(const id of ['maskWidth','maskDepth'])range($(id))
+ const width=$('maskWidth').value
+ $('maskSpan').textContent=width+' × '+width
+ $('maskDrop').textContent=$('maskDepth').value
+}
+$('maskWidth').oninput=$('maskDepth').oninput=updateMaskSize
+updateMaskSize()
+
 function dispose(group){
  const mats=new Set()
  group.traverse(o=>{
@@ -326,6 +338,8 @@ function draw(seconds,view=camera){
   g.quaternion.slerp(rot,1-blend)
   g.scale.lerp(scale,1-blend)
  }
+ setPortalMask(portalMask,!$('maskRow').hidden&&$('mask').checked,name,
+  +$('maskWidth').value,+$('maskDepth').value)
  renderer.setClearColor($('color').value)
  renderer.render(scene,view)
 }
@@ -429,6 +443,7 @@ async function open(resume){
  }else $('clip').add(new Option('Static pose',''))
  $('trackRow').hidden=!c.pack||!rig.clips.size
  $('glowRow').hidden=!c.energy
+ $('maskRow').hidden=c.theme!=='void_hollow'||![...rig.parts.values()].some(p=>p.group.name==='portal')
  if(resume&&resume.name!==undefined){
   $('clip').value=resume.name
   time=resume.t

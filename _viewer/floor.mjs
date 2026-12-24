@@ -11,7 +11,7 @@ export function createFloor(){
  // Draw behind the rig so parts crossing ground level stay visible.
  const board=new T.Mesh(new T.PlaneGeometry(),new T.MeshBasicMaterial({map:checks,depthWrite:false}))
  board.rotation.x=-Math.PI/2
- board.renderOrder=-1
+ board.renderOrder=-2
  return board
 }
 

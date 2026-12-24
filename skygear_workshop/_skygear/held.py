@@ -21,7 +21,7 @@ def parts(k):
     def gem(x,y,z,c='a',scale=1):
         for i,w in enumerate([1,3,3,1]):
             box(x,y+i*scale,z,w*scale,scale,(2 if w==1 else 3)*scale,c)
-        box(x-.4*scale,y+2*scale,z+1.625*scale,.75*scale,.75*scale,.25*scale,'3')
+        box(x-.4*scale,y+2*scale,z+1.5*scale+max(.125*scale,.125),.75*scale,.75*scale,max(.25*scale,.25),'3')
     def hoop(y,r,c,depth=2):
         a=r-2
         for i in (-1,1):
@@ -34,13 +34,13 @@ def parts(k):
         part='grip'
         band(0,3,1,2,'g')
         band(1.1,2,3.9,2,'w')
-        for y in (1,3):band(y,2.3,.5,2.3,'b')
+        for y in (1,3):band(y,2.5,.5,2.5,'b')
         part='swept_guard'
         band(5,8,1,2,'g')
         for i in (-1,1):
             box(i*4,6,0,2,2,1.5,'G')
             box(i*5,7,0,1,2,1,'S')
-        gem(0,4.75,1.5,'b',.7)
+        gem(0,4.6,1.8,'b',.7)
         part='edge'
         band(6,2,10,1.5,'a')
         for i in (-1,1):
@@ -48,7 +48,7 @@ def parts(k):
             box(i*1.5,13,0,1,2,1,'S')
         band(16,1.5,1,1,'S')
         band(17,.75,1,.75,'S')
-        box(0,9,.85,1,6,.2,'A')
+        box(0,9,.875,1,6,.25,'A')
     elif k=='crossbow':
         part='stock'
         box(0,0,-2,2,4,2,'w')
@@ -79,7 +79,7 @@ def parts(k):
             box(i*3,13,0,1,1,1,'A')
         band(11,2,4,3,'a')
         box(.5,15,0,1,1,1,'A')
-        gem(0,8.5,2.1,'b',.9)
+        gem(0,8.35,2.1,'b',.9)
     elif k=='lightning_staff':
         part='shaft'
         band(0,2.5,1,2.5,'g')
@@ -93,7 +93,7 @@ def parts(k):
             box(3.5*i,18,0,1,1,1,'G')
         gem(0,13,0,'a',1.5)
         for x,y in [(-1,15),(0,16),(-.5,17),(.5,18),(1.5,19),(2,20),(2.5,21)]:
-            box(x,y+.1,2.68,2,1,.4,'G')
+            box(x,y+.1,2.84,2,1,.4,'G')
     elif k=='frost_boomerang':
         part='arms'
         # The two blades meet on a solid wrapped elbow.
@@ -139,7 +139,7 @@ def parts(k):
         hoop(1,5,'s',3)
         for i,c in [(-1,'a'),(1,'b')]:
             box(4.25*i,4,0,2,4,3.5,c)
-            box(3*i,10,0,3.2,2,3.5,c)
+            box(3*i,10,0,3.5,2,3.5,c)
             box(2*i,12,0,2,2,3,'S')
         part='polarity'
         gem(0,0,1.5,'S',.75)
@@ -150,7 +150,7 @@ def parts(k):
         for i in (-1,1):
             for j in (-1,1):
                 box(4*i,3,j*2,1,10,1,'w')
-                box(4*i,7,j*2,1.4,1,1.4,'G')
+                box(4*i,7,j*2,1.5,1,1.5,'G')
         part='glass'
         for j,w in enumerate((6,6,5,4,2,2,4,5,6,6)):
             band(3+j,w,1,min(w,4),'B' if j<2 or j in (6,7) else 'a')
@@ -179,7 +179,7 @@ def parts(k):
             box(i*2,2,0,1,3,2,'G')
             box(i*3.5,4,0,2,1,1,'a')
             box(i*4.5,5,0,2,1,1,'A')
-        gem(0,.85,2,'b',1.35)
+        gem(0,.4,2,'b',1.35)
         band(0,1,1,1,'A')
     elif k=='fairy_board':
         part='slate'
@@ -187,13 +187,13 @@ def parts(k):
         box(0,2,1,8,11,.5,'a')
         for i in (-1,1):
             box(i*5.5,2,0,1,11,2,'g')
-            for y in (1,12):box(i*4.15,y+.25,1.15,1.5,1.5,1,'G')
+            for y in (1,12):box(i*4,y+.25,1.15,1.5,1.5,1,'G')
             box(i*3,6,1.5,1,5,.5,'g')
             for j in range(3):
                 box(i*(1+j),10+j,1.6,1,1,.7,'A')
                 box(i*(1+j),5-j,1.6,1,1,.7,'A')
         part='seal'
-        gem(0,5.1,2,'b',1.3)
+        gem(0,5.25,2,'b',1.3)
         box(0,14,0,4,1,2,'g')
         box(0,15,0,2,1,1,'A')
     elif k=='dimension_stone':

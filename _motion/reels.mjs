@@ -6,7 +6,7 @@ import {execFileSync} from 'node:child_process'
 import {createRequire} from 'node:module'
 import {products} from '../products.mjs'
 import {playlist} from './reel.mjs'
-import {reelHeader,remaining} from './header.mjs'
+import {header,reelHeader,remaining} from './header.mjs'
 
 process.chdir(path.join(import.meta.dirname,'..'))
 const args=process.argv.slice(2),check=args.includes('--check')
@@ -57,9 +57,20 @@ for(const {id,dir,owner,model} of targets){
  assert.equal(reader.loopCount(),0)
  const pixels=Buffer.alloc(reader.width*reader.height*4)
  const bodies=new Map()
+ // Some published reels were exported with fitted web clocks. Select one
+ // layout for the whole file at the first frame where the layouts differ.
+ let layout
  for(let i=0;i<frames;i++){
   if (readerTicks[i] !== readerTicks[i-1]) reader.decodeAndBlitFrameRGBA(readerTicks[i],pixels)
-  const expected=reelHeader({width:reader.width,height:0,data:Buffer.alloc(0)},entries,i,frames)
+  const strip={width:reader.width,height:0,data:Buffer.alloc(0)}
+  let expected=(layout??reelHeader)(strip,entries,i,frames)
+  if(!layout){
+   const fitted=header(strip,entries,i,frames)
+   if(!expected.data.equals(fitted.data)){
+    layout=pixels.subarray(0,expected.data.length).equals(expected.data)?reelHeader:header
+    if(layout===header)expected=fitted
+   }
+  }
   const entry=entries.findLast(e=>e.start<=i)
   const local=i-entry.start-entry.lead
   if(entry.repeats>1&&local>=0&&local<entry.ticks*entry.repeats){

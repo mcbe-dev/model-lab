@@ -8,7 +8,8 @@
         "ranged_orb_0": "modelling:duskmoss_mower_ranged_orb_0"
       },
       "geometry": {
-        "default": "geometry.modelling.duskmoss_mower"
+        "default": "geometry.modelling.duskmoss_mower",
+        "clip_event": "geometry.modelling.duskmoss_mower_event"
       },
       "textures": {
         "default": "textures/entity/duskmoss_mower",
@@ -23,10 +24,14 @@
         "light9": "textures/entity/duskmoss_mower_light9",
         "light10": "textures/entity/duskmoss_mower_light10",
         "light11": "textures/entity/duskmoss_mower_light11",
-        "light12": "textures/entity/duskmoss_mower_light12"
+        "light12": "textures/entity/duskmoss_mower_light12",
+        "summon_time": "textures/entity/duskmoss_mower_summon_time",
+        "death_time": "textures/entity/duskmoss_mower_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "duskmoss_mower_clip_mask",
+        "clip_body": "duskmoss_mower_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.duskmoss_mower.idle",
@@ -66,7 +71,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;",
           "v.pace_reel = v.pace_reel + (v.rate_reel - v.pace_reel) * math.min(1.0, q.delta_time * 5.0);",
           "v.spin_reel = math.mod(v.spin_reel + q.delta_time * v.pace_reel, 360.0);",
           "v.pace_roller = v.pace_roller + (v.rate_roller - v.pace_roller) * math.min(1.0, q.delta_time * 5.0);",
@@ -84,7 +89,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.duskmoss_mower"
+        {
+          "controller.render.modelling.duskmoss_mower": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.duskmoss_mower.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.duskmoss_mower.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.duskmoss_mower.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

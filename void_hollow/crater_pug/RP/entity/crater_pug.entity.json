@@ -10,7 +10,8 @@
         "ranged_orb_2": "modelling:crater_pug_ranged_orb_2"
       },
       "geometry": {
-        "default": "geometry.modelling.crater_pug"
+        "default": "geometry.modelling.crater_pug",
+        "clip_event": "geometry.modelling.crater_pug_event"
       },
       "textures": {
         "default": "textures/entity/crater_pug",
@@ -25,10 +26,14 @@
         "light9": "textures/entity/crater_pug_light9",
         "light10": "textures/entity/crater_pug_light10",
         "light11": "textures/entity/crater_pug_light11",
-        "light12": "textures/entity/crater_pug_light12"
+        "light12": "textures/entity/crater_pug_light12",
+        "summon_time": "textures/entity/crater_pug_summon_time",
+        "death_time": "textures/entity/crater_pug_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "crater_pug_clip_mask",
+        "clip_body": "crater_pug_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.crater_pug.idle",
@@ -53,7 +58,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -61,7 +66,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.crater_pug"
+        {
+          "controller.render.modelling.crater_pug": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.crater_pug.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.crater_pug.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.crater_pug.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

@@ -6,7 +6,7 @@
     "uuid": "3ee63aea-ed34-4160-82a1-83aee3e361e1",
     "version": [
       1,
-      5,
+      6,
       0
     ],
     "min_engine_version": [
@@ -21,7 +21,7 @@
       "uuid": "b87a1b79-046b-453c-8ab1-196ff5b2737e",
       "version": [
         1,
-        5,
+        6,
         0
       ]
     }

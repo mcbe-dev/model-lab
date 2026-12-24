@@ -45,14 +45,18 @@ for(const file of files.filter(f=>/\/RP\/models\/entity\/[^/]+\.geo\.json$/.test
  const skip=reason=>skipped.push([dir,reason])
  if(!available.has(bbFile)||clients.length!==1){skip('editor or client mapping');continue}
  const geo=json(file),shapes=geo['minecraft:geometry']
- if(shapes?.length!==1){skip('geometry variants');continue}
+ // Packed time maps have signed, fractional and shared face UVs. Only
+ // repack the base geometry and its 13 matching energy textures.
+ const folded=shapes?.length===2&&shapes[1].description.identifier===shapes[0].description.identifier+'_event'
+ if(!folded&&shapes?.length!==1){skip('geometry variants');continue}
  const {description:d,bones}=shapes[0]
  if(bones.some(b=>b.poly_mesh||b.texture_meshes)){skip('mesh UVs');continue}
  const cubes=bones.flatMap(b=>b.cubes??[])
  if(!cubes.length||!cubes.every(c=>Array.isArray(c.uv)&&c.uv.length===2)){skip('not entirely box UV');continue}
  const client=json(clients[0])['minecraft:client_entity']?.description
- if(Object.values(client?.geometry??{}).some(x=>x!==d.identifier)||!client?.textures?.default){skip('client geometry mapping');continue}
- const texFiles=[...new Set(Object.values(client.textures))].map(x=>dir+'/RP/'+x+'.png')
+ if(folded&&client?.geometry?.clip_event!==shapes[1].description.identifier){skip('unknown mask geometry');continue}
+ if(Object.entries(client?.geometry??{}).some(([k,x])=>!(folded&&k==='clip_event')&&x!==d.identifier)||!client?.textures?.default){skip('client geometry mapping');continue}
+ const texFiles=[...new Set(Object.entries(client.textures).filter(([k])=>!folded||!['death_time','summon_time'].includes(k)).map(([,path])=>path))].map(x=>dir+'/RP/'+x+'.png')
  if(!texFiles.every(f=>available.has(f)&&f.startsWith(dir+'/RP/textures/entity/'))){skip('external texture');continue}
  const rp=files.filter(f=>f.startsWith(dir+'/RP/')&&(/\/render_controllers\//.test(f)||/\/particles\//.test(f))&&f.endsWith('.json'))
  if(rp.some(f=>{

@@ -10,7 +10,8 @@
         "ranged_orb_2": "modelling:gloom_toad_ranged_orb_2"
       },
       "geometry": {
-        "default": "geometry.modelling.gloom_toad"
+        "default": "geometry.modelling.gloom_toad",
+        "clip_event": "geometry.modelling.gloom_toad_event"
       },
       "textures": {
         "default": "textures/entity/gloom_toad",
@@ -25,10 +26,14 @@
         "light9": "textures/entity/gloom_toad_light9",
         "light10": "textures/entity/gloom_toad_light10",
         "light11": "textures/entity/gloom_toad_light11",
-        "light12": "textures/entity/gloom_toad_light12"
+        "light12": "textures/entity/gloom_toad_light12",
+        "summon_time": "textures/entity/gloom_toad_summon_time",
+        "death_time": "textures/entity/gloom_toad_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "gloom_toad_clip_mask",
+        "clip_body": "gloom_toad_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.gloom_toad.idle",
@@ -53,7 +58,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -61,7 +66,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.gloom_toad"
+        {
+          "controller.render.modelling.gloom_toad": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.gloom_toad.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.gloom_toad.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.gloom_toad.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

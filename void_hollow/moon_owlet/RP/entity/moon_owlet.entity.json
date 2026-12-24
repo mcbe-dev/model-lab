@@ -8,7 +8,8 @@
         "ranged_orb_0": "modelling:moon_owlet_ranged_orb_0"
       },
       "geometry": {
-        "default": "geometry.modelling.moon_owlet"
+        "default": "geometry.modelling.moon_owlet",
+        "clip_event": "geometry.modelling.moon_owlet_event"
       },
       "textures": {
         "default": "textures/entity/moon_owlet",
@@ -23,10 +24,14 @@
         "light9": "textures/entity/moon_owlet_light9",
         "light10": "textures/entity/moon_owlet_light10",
         "light11": "textures/entity/moon_owlet_light11",
-        "light12": "textures/entity/moon_owlet_light12"
+        "light12": "textures/entity/moon_owlet_light12",
+        "summon_time": "textures/entity/moon_owlet_summon_time",
+        "death_time": "textures/entity/moon_owlet_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "moon_owlet_clip_mask",
+        "clip_body": "moon_owlet_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.moon_owlet.idle",
@@ -49,7 +54,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -57,7 +62,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.moon_owlet"
+        {
+          "controller.render.modelling.moon_owlet": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.moon_owlet.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.moon_owlet.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.moon_owlet.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

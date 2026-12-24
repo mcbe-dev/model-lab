@@ -1,0 +1,13 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "eclipse_seed_clip_mask:entity_dissolve_layer0": {
+      "+states": [
+        "DisableCulling"
+      ]
+    },
+    "eclipse_seed_clip_body:entity_emissive_alpha": {
+      "depthFunc": "Equal"
+    }
+  }
+}

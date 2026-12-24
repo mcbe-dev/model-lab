@@ -146,5 +146,5 @@ export function energy(im,bones,id,save){
  const index=steps.slice(1).reduce((expr,[t,n])=>'(v.void_fade >= '+t.toFixed(2)+' ? '+n+' : '+expr+')','0')
  return {textures,controller:{arrays:{textures:{'Array.energy':array}},textures:['Array.energy[(v.void_fade > 0 ? '+index+' : (v.void_wake < 3.0 ? '+awake+' : (v.void_hit > 0 ? v.void_hit : v.void_light)))]']}}
 }
-export const timerScripts=dead=>({initialize:['v.void_hit = 0.0;','v.void_light = 0.0;','v.void_fade = 0.0;','v.void_wake = 0.0;'],
- pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;','v.void_wake = math.min(3.0, v.void_wake + q.delta_time);','v.void_fade = ('+dead+') ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;']})
+export const timerScripts=(dead,deathLength)=>({initialize:['v.void_hit = 0.0;','v.void_light = 0.0;','v.void_fade = 0.0;','v.void_wake = 0.0;'],
+ pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;','v.void_wake = math.min(3.0, v.void_wake + q.delta_time);','v.void_fade = ('+dead+') ? math.min('+deathLength+', v.void_fade + q.delta_time) : 0.0;']})

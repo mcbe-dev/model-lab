@@ -21,7 +21,7 @@ const shared=initial.filter(f=>!f.includes('/')||f.startsWith('_build/')||f.star
 const fingerprint=x=>digest(JSON.stringify(x))
 const own=(file,owner)=>file.startsWith(owner+'/')
 const scenes=owner=>owner+'/previews/'+owner+'.png'
-const inputs=(list,owner)=>list.filter(f=>own(f,owner)&&(/\.(mjs|txt)$/.test(f)||/^(meridian_vault|void_hollow)\/[^/]+\.png$/.test(f)||f.includes('/textures/particle/')))
+const inputs=(list,owner)=>list.filter(f=>own(f,owner)&&(/\.(mjs|txt|py)$/.test(f)||/^(meridian_vault|void_hollow)\/[^/]+\.png$/.test(f)||f.includes('/textures/particle/')))
 const assets=list=>list.filter(f=>/\.(gif|png|bbmodel|mcaddon)$/.test(f))
 const allOutputs=(list,owner)=>list.filter(f=>own(f,owner)&&!f.endsWith('.md')&&!f.endsWith('.mjs'))
 const before=baseline?{}:snapshot(assets(initial))

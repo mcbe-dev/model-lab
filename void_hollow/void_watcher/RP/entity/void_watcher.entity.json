@@ -8,7 +8,9 @@
         "attack_orb_0": "modelling:void_watcher_attack_orb_0"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "void_watcher_clip_mask",
+        "clip_body": "void_watcher_clip_body"
       },
       "textures": {
         "default": "textures/entity/void_watcher",
@@ -23,10 +25,13 @@
         "light9": "textures/entity/void_watcher_light9",
         "light10": "textures/entity/void_watcher_light10",
         "light11": "textures/entity/void_watcher_light11",
-        "light12": "textures/entity/void_watcher_light12"
+        "light12": "textures/entity/void_watcher_light12",
+        "summon_time": "textures/entity/void_watcher_summon_time",
+        "death_time": "textures/entity/void_watcher_death_time"
       },
       "geometry": {
-        "default": "geometry.modelling.void_watcher"
+        "default": "geometry.modelling.void_watcher",
+        "clip_event": "geometry.modelling.void_watcher_event"
       },
       "animations": {
         "idle": "animation.modelling.void_watcher.idle",
@@ -48,7 +53,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -56,7 +61,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.void_watcher"
+        {
+          "controller.render.modelling.void_watcher": "!(v.void_wake < 2.4 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.void_watcher.clip_mask": "v.void_wake < 2.4 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.void_watcher.clip_body": "v.void_wake < 2.4 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.void_watcher.clip_fx": "v.void_wake < 2.4 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#20182e",

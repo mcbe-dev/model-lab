@@ -9,7 +9,8 @@
         "ranged_ray_1": "modelling:hollow_sentinel_ranged_ray_1"
       },
       "geometry": {
-        "default": "geometry.modelling.hollow_sentinel"
+        "default": "geometry.modelling.hollow_sentinel",
+        "clip_event": "geometry.modelling.hollow_sentinel_event"
       },
       "textures": {
         "default": "textures/entity/hollow_sentinel",
@@ -24,10 +25,14 @@
         "light9": "textures/entity/hollow_sentinel_light9",
         "light10": "textures/entity/hollow_sentinel_light10",
         "light11": "textures/entity/hollow_sentinel_light11",
-        "light12": "textures/entity/hollow_sentinel_light12"
+        "light12": "textures/entity/hollow_sentinel_light12",
+        "summon_time": "textures/entity/hollow_sentinel_summon_time",
+        "death_time": "textures/entity/hollow_sentinel_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "hollow_sentinel_clip_mask",
+        "clip_body": "hollow_sentinel_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.hollow_sentinel.idle",
@@ -51,7 +56,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -59,7 +64,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.hollow_sentinel"
+        {
+          "controller.render.modelling.hollow_sentinel": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.hollow_sentinel.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.hollow_sentinel.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.hollow_sentinel.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

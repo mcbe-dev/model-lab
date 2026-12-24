@@ -30,6 +30,117 @@
       "textures": [
         "Array.energy[(v.void_fade > 0 ? (v.void_fade >= 1.00 ? 5 : (v.void_fade >= 0.85 ? 4 : (v.void_fade >= 0.75 ? 3 : (v.void_fade >= 0.60 ? 4 : (v.void_fade >= 0.50 ? 2 : (v.void_fade >= 0.40 ? 3 : (v.void_fade >= 0.30 ? 1 : (v.void_fade >= 0.20 ? 2 : 0)))))))) : (v.void_wake < 3.0 ? (v.void_wake >= 1.14 ? 0 : (v.void_wake >= 1.00 ? 1 : (v.void_wake >= 0.86 ? 2 : (v.void_wake >= 0.73 ? 3 : (v.void_wake >= 0.60 ? 4 : 5))))) : (v.void_hit > 0 ? v.void_hit : v.void_light)))]"
       ]
+    },
+    "controller.render.modelling.starfin.clip_mask": {
+      "geometry": "Geometry.clip_event",
+      "materials": [
+        {
+          "*": "Material.clip_mask"
+        }
+      ],
+      "textures": [
+        "v.void_fade > 0.0 ? Texture.death_time : Texture.summon_time"
+      ],
+      "overlay_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1833) / 0.6333, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (0.7833 - v.void_wake) / 0.4333, 0.502, 0.998))"
+      },
+      "is_hurt_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1833) / 0.6333, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (0.7833 - v.void_wake) / 0.4333, 0.502, 0.998))"
+      },
+      "on_fire_color": {
+        "r": "0.0",
+        "g": "0.0",
+        "b": "0.0",
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1833) / 0.6333, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (0.7833 - v.void_wake) / 0.4333, 0.502, 0.998))"
+      }
+    },
+    "controller.render.modelling.starfin.clip_body": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.clip_body"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.energy": [
+            "Texture.default",
+            "Texture.fade1",
+            "Texture.fade2",
+            "Texture.fade3",
+            "Texture.fade4",
+            "Texture.fade5",
+            "Texture.light6",
+            "Texture.light7",
+            "Texture.light8",
+            "Texture.light9",
+            "Texture.light10",
+            "Texture.light11",
+            "Texture.light12"
+          ]
+        }
+      },
+      "textures": [
+        "Array.energy[(v.void_fade > 0 ? (v.void_fade >= 1.00 ? 5 : (v.void_fade >= 0.85 ? 4 : (v.void_fade >= 0.75 ? 3 : (v.void_fade >= 0.60 ? 4 : (v.void_fade >= 0.50 ? 2 : (v.void_fade >= 0.40 ? 3 : (v.void_fade >= 0.30 ? 1 : (v.void_fade >= 0.20 ? 2 : 0)))))))) : (v.void_wake < 3.0 ? (v.void_wake >= 1.14 ? 0 : (v.void_wake >= 1.00 ? 1 : (v.void_wake >= 0.86 ? 2 : (v.void_wake >= 0.73 ? 3 : (v.void_wake >= 0.60 ? 4 : 5))))) : (v.void_hit > 0 ? v.void_hit : v.void_light)))]"
+      ],
+      "part_visibility": [
+        {
+          "*": true
+        },
+        {
+          "fx_*": false
+        },
+        {
+          "portal*": false
+        }
+      ]
+    },
+    "controller.render.modelling.starfin.clip_fx": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.energy": [
+            "Texture.default",
+            "Texture.fade1",
+            "Texture.fade2",
+            "Texture.fade3",
+            "Texture.fade4",
+            "Texture.fade5",
+            "Texture.light6",
+            "Texture.light7",
+            "Texture.light8",
+            "Texture.light9",
+            "Texture.light10",
+            "Texture.light11",
+            "Texture.light12"
+          ]
+        }
+      },
+      "textures": [
+        "Array.energy[(v.void_fade > 0 ? (v.void_fade >= 1.00 ? 5 : (v.void_fade >= 0.85 ? 4 : (v.void_fade >= 0.75 ? 3 : (v.void_fade >= 0.60 ? 4 : (v.void_fade >= 0.50 ? 2 : (v.void_fade >= 0.40 ? 3 : (v.void_fade >= 0.30 ? 1 : (v.void_fade >= 0.20 ? 2 : 0)))))))) : (v.void_wake < 3.0 ? (v.void_wake >= 1.14 ? 0 : (v.void_wake >= 1.00 ? 1 : (v.void_wake >= 0.86 ? 2 : (v.void_wake >= 0.73 ? 3 : (v.void_wake >= 0.60 ? 4 : 5))))) : (v.void_hit > 0 ? v.void_hit : v.void_light)))]"
+      ],
+      "part_visibility": [
+        {
+          "*": false
+        },
+        {
+          "fx_*": true
+        },
+        {
+          "portal*": true
+        }
+      ]
     }
   }
 }

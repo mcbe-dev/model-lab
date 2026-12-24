@@ -124,7 +124,7 @@ export function driveMachine(p,clips,states,scripts){
   scripts.pre_animation.push(now+' = '+now+' + ('+rate+' - '+now+') * math.min(1.0, q.delta_time * 5.0);',v+' = math.mod('+v+' + q.delta_time * '+now+', 360.0);')
   for(const [action,state] of Object.entries(states))(state.on_entry??=[]).push(rate+' = '+(action==='death'?0:table[action]).toFixed(1)+';')
   for(const [name,clip] of Object.entries(clips)){
-   if(name.endsWith('.hit'))continue
+   if(/\.(hit|summon|death)$/.test(name))continue
    clip.bones[part].rotation={'0.00':[0,1,2].map(i=>i===axis?v:0)}
   }
  }

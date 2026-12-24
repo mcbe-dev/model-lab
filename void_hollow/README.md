@@ -95,7 +95,7 @@ The five items keep 16×16 inventory icons and vanilla components. In the hand e
 
 Only the central eye closes. The pupil contracts into a violet line as the lids close. On arrival the drawings play in reverse and energy returns in five steps. The eye stays open at rest. The iris and energy markings dim gently and recover, flare at the peak of an attack and darken briefly on impact. Violet markings on the shell, satellites, crystals and wings carry energy. Their three fading pulses use resource pack texture swaps. Blockbench shows the eyelid motion, while the GIFs also simulate those texture changes.
 
-Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately on a solid floor so the ground conceals the portal crossing.
+Enable both packs from the combined add-on in a Bedrock 1.21.90 or later test world. Use standalone add-ons in separate worlds to avoid duplicate identifiers. Enable commands and run each line separately with room for the portal crossing.
 
 ```mcfunction
 /summon modelling:void_watcher ~-4 ~ ~4

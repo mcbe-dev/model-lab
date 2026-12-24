@@ -9,7 +9,7 @@ export function drive(clips,states,scripts){
  }
  // Bake angles in the editor but use a persistent clock across Bedrock state changes.
  for(const [name,clip] of Object.entries(clips)){
-  if(name.endsWith('.hit'))continue
+  if(/\.(hit|summon|death)$/.test(name))continue
   for(const [bone,r] of Object.entries(ratio))(clip.bones[bone]??={}).rotation={'0.00':[0,0,r+' * v.phase']}
  }
 }

@@ -8,7 +8,8 @@
         "ranged_orb_0": "modelling:lens_copter_ranged_orb_0"
       },
       "geometry": {
-        "default": "geometry.modelling.lens_copter"
+        "default": "geometry.modelling.lens_copter",
+        "clip_event": "geometry.modelling.lens_copter_event"
       },
       "textures": {
         "default": "textures/entity/lens_copter",
@@ -23,10 +24,14 @@
         "light9": "textures/entity/lens_copter_light9",
         "light10": "textures/entity/lens_copter_light10",
         "light11": "textures/entity/lens_copter_light11",
-        "light12": "textures/entity/lens_copter_light12"
+        "light12": "textures/entity/lens_copter_light12",
+        "summon_time": "textures/entity/lens_copter_summon_time",
+        "death_time": "textures/entity/lens_copter_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "lens_copter_clip_mask",
+        "clip_body": "lens_copter_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.lens_copter.idle",
@@ -55,7 +60,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;",
           "v.pace_rotor = v.pace_rotor + (v.rate_rotor - v.pace_rotor) * math.min(1.0, q.delta_time * 5.0);",
           "v.spin_rotor = math.mod(v.spin_rotor + q.delta_time * v.pace_rotor, 360.0);",
           "v.pace_stern = v.pace_stern + (v.rate_stern - v.pace_stern) * math.min(1.0, q.delta_time * 5.0);",
@@ -67,7 +72,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.lens_copter"
+        {
+          "controller.render.modelling.lens_copter": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.lens_copter.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.lens_copter.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.lens_copter.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

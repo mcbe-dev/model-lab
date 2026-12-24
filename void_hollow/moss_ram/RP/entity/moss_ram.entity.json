@@ -10,7 +10,8 @@
         "ranged_orb_2": "modelling:moss_ram_ranged_orb_2"
       },
       "geometry": {
-        "default": "geometry.modelling.moss_ram"
+        "default": "geometry.modelling.moss_ram",
+        "clip_event": "geometry.modelling.moss_ram_event"
       },
       "textures": {
         "default": "textures/entity/moss_ram",
@@ -25,10 +26,14 @@
         "light9": "textures/entity/moss_ram_light9",
         "light10": "textures/entity/moss_ram_light10",
         "light11": "textures/entity/moss_ram_light11",
-        "light12": "textures/entity/moss_ram_light12"
+        "light12": "textures/entity/moss_ram_light12",
+        "summon_time": "textures/entity/moss_ram_summon_time",
+        "death_time": "textures/entity/moss_ram_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "moss_ram_clip_mask",
+        "clip_body": "moss_ram_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.moss_ram.idle",
@@ -53,7 +58,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -61,7 +66,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.moss_ram"
+        {
+          "controller.render.modelling.moss_ram": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.moss_ram.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.moss_ram.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.moss_ram.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

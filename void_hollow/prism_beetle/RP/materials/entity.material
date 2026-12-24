@@ -1,0 +1,13 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "prism_beetle_clip_mask:entity_dissolve_layer0": {
+      "+states": [
+        "DisableCulling"
+      ]
+    },
+    "prism_beetle_clip_body:entity_emissive_alpha": {
+      "depthFunc": "Equal"
+    }
+  }
+}

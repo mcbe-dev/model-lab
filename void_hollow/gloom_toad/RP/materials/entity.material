@@ -1,0 +1,13 @@
+{
+  "materials": {
+    "version": "1.0.0",
+    "gloom_toad_clip_mask:entity_dissolve_layer0": {
+      "+states": [
+        "DisableCulling"
+      ]
+    },
+    "gloom_toad_clip_body:entity_emissive_alpha": {
+      "depthFunc": "Equal"
+    }
+  }
+}

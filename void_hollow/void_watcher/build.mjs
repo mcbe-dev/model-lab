@@ -1,3 +1,4 @@
+import {installPortal} from '../portal.mjs'
 import {installParticles} from '../particles.mjs'
 import {sprites,paintFx,fxTracks,hideInEditor} from '../fx.mjs'
 import {material} from '../material.mjs'
@@ -128,7 +129,7 @@ json('RP/render_controllers/'+id+'.json',{format_version:'1.8.0',render_controll
 json('RP/entity/'+id+'.entity.json',{format_version:'1.10.0','minecraft:client_entity':{description:{
  identifier:ns,particle_effects,materials:{default:material},textures:fx.textures,geometry:{default:geo},
  animations:{...Object.fromEntries(clips.map(c=>[c.name.split('.').at(-1),c.name])),state:ctl,flinch},
- scripts:{...timerScripts(dead),animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
+ scripts:{...timerScripts(dead,durations.death),animate:['state','flinch']},render_controllers:[rc],spawn_egg:{base_color:'#20182e',overlay_color:'#d839ee'}
 }}})
 const timer=(time,event)=>({'minecraft:timer':{looping:false,time,time_down_event:{event,target:'self'}}})
 const sync={type:'bool',default:false,client_sync:true}
@@ -143,7 +144,14 @@ json('BP/entities/'+id+'.json',{format_version:'1.21.90','minecraft:entity':{
   'modelling:remove':{add:{component_groups:['modelling:gone']}}
  })
 }})
-const version=[1,9,0],pack={}
+const assets={}
+for(const file of ['entity/'+id+'.entity.json','models/entity/'+id+'.geo.json','animations/'+id+'.animation.json','render_controllers/'+id+'.json']){
+ assets['RP/'+file]=JSON.parse(fs.readFileSync('RP/'+file))
+}
+assets['RP/textures/entity/'+id+'.png']=fs.readFileSync('RP/textures/entity/'+id+'.png')
+installPortal(id,assets)
+for(const [file,value] of Object.entries(assets))Buffer.isBuffer(value)?save(file,value):json(file,value)
+const version=[1,10,0],pack={}
 for(const p of ['BP','RP']){
  json(p+'/manifest.json',{format_version:2,header:{name:'Void Watcher '+p,description:'Floating eye with a charged attack',uuid:uuid(p),version,min_engine_version:[1,21,90]},modules:[{type:p==='BP'?'data':'resources',uuid:uuid(p+'module'),version}],...(p==='BP'?{dependencies:[{uuid:uuid('RP'),version}]}:{})})
  fs.mkdirSync(p+'/texts',{recursive:true})

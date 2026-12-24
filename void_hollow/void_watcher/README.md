@@ -44,7 +44,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Summon · 2.4 seconds
 
-The spiral opens on the ground. Twelve PixelFX frames animate the surface. A second twelve-frame sequence gathers around the bolt and disperses at release. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair slides out through the flanks at 1.30 s, the lower pair follows at 1.45 s, and all four swing up or down to their posts and settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Summon on a solid floor for the occlusion shown here. In midair the portion below the rift can be visible.
+The spiral opens on the ground. Twelve PixelFX frames animate the surface. A second twelve-frame sequence gathers around the bolt and disperses at release. The eye opens from 0.65 to 1.55 seconds. Satellite markings brighten in five steps from 1.40 to 2.20 seconds. The horned core rises alone and settles by 1.20 s. The four satellites start inside its opaque shell. The upper pair slides out through the flanks at 1.30 s, the lower pair follows at 1.45 s, and all four swing up or down to their posts and settle into the first hover pose at 2.40 s. The portal has closed before the satellites emerge. Folded crossing-time maps clip the body at the rift, including in midair.
 
 ## Idle · 4 seconds
 

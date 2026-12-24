@@ -8,7 +8,8 @@
         "ranged_orb_0": "modelling:geode_auger_ranged_orb_0"
       },
       "geometry": {
-        "default": "geometry.modelling.geode_auger"
+        "default": "geometry.modelling.geode_auger",
+        "clip_event": "geometry.modelling.geode_auger_event"
       },
       "textures": {
         "default": "textures/entity/geode_auger",
@@ -23,10 +24,14 @@
         "light9": "textures/entity/geode_auger_light9",
         "light10": "textures/entity/geode_auger_light10",
         "light11": "textures/entity/geode_auger_light11",
-        "light12": "textures/entity/geode_auger_light12"
+        "light12": "textures/entity/geode_auger_light12",
+        "summon_time": "textures/entity/geode_auger_summon_time",
+        "death_time": "textures/entity/geode_auger_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "geode_auger_clip_mask",
+        "clip_body": "geode_auger_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.geode_auger.idle",
@@ -66,7 +71,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;",
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;",
           "v.pace_drill = v.pace_drill + (v.rate_drill - v.pace_drill) * math.min(1.0, q.delta_time * 5.0);",
           "v.spin_drill = math.mod(v.spin_drill + q.delta_time * v.pace_drill, 360.0);",
           "v.pace_wheel_right_front = v.pace_wheel_right_front + (v.rate_wheel_right_front - v.pace_wheel_right_front) * math.min(1.0, q.delta_time * 5.0);",
@@ -84,7 +89,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.geode_auger"
+        {
+          "controller.render.modelling.geode_auger": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.geode_auger.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.geode_auger.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.geode_auger.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

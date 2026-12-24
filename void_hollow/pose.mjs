@@ -39,7 +39,13 @@ export function poseMotion(p,clips,rig){
   for(const bone of frames[action].flatMap(Object.keys))if(!names.has(bone))throw Error(p.id+' '+action+' moves a missing bone '+bone)
  }
  // A new arrival starts exactly where a death ends, with the whole body below the floor.
- const last=frames.death.at(-1),depth=2+Math.max(top(rig,last),top(rig,frames.summon[0]))
+ const last=frames.death.at(-1)
+ // The first sample inherits the death positions but keeps the arrival
+ // rotations. Measure that combined pose, including extended claws.
+ const arrival=Object.fromEntries(rig.map(({name})=>[name,{
+  position:last[name]?.position??zero,rotation:frames.summon[0][name]?.rotation??zero
+ }]))
+ const depth=2+Math.max(top(rig,last),top(rig,frames.summon[0]),top(rig,arrival))
  for(const [action,poses] of Object.entries(frames)){
   const clip=clips[key(action)],travel=sunk[action],end=poses.length-1
   for(const {name,parent} of rig){

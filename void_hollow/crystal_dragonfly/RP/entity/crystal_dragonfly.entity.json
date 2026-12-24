@@ -11,7 +11,8 @@
         "ranged_orb_3": "modelling:crystal_dragonfly_ranged_orb_3"
       },
       "geometry": {
-        "default": "geometry.modelling.crystal_dragonfly"
+        "default": "geometry.modelling.crystal_dragonfly",
+        "clip_event": "geometry.modelling.crystal_dragonfly_event"
       },
       "textures": {
         "default": "textures/entity/crystal_dragonfly",
@@ -26,10 +27,14 @@
         "light9": "textures/entity/crystal_dragonfly_light9",
         "light10": "textures/entity/crystal_dragonfly_light10",
         "light11": "textures/entity/crystal_dragonfly_light11",
-        "light12": "textures/entity/crystal_dragonfly_light12"
+        "light12": "textures/entity/crystal_dragonfly_light12",
+        "summon_time": "textures/entity/crystal_dragonfly_summon_time",
+        "death_time": "textures/entity/crystal_dragonfly_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "crystal_dragonfly_clip_mask",
+        "clip_body": "crystal_dragonfly_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.crystal_dragonfly.idle",
@@ -52,7 +57,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -60,7 +65,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.crystal_dragonfly"
+        {
+          "controller.render.modelling.crystal_dragonfly": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.crystal_dragonfly.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.crystal_dragonfly.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.crystal_dragonfly.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

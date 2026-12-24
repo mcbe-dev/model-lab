@@ -26,7 +26,7 @@ Group values into intentional clusters. Use the direction of a plate, feather, c
 
 ## Selective emission
 
-Both builders call [eyes.mjs](eyes.mjs) and [material.mjs](material.mjs). Each entity uses one `entity_emissive_alpha` material. A pixel qualifies by its original palette and its UV region before tinting. Use the energy ramp on a lid for iris pixels or on a body part for energy inlays. Keep projectile and portal UVs separate. The build rejects conflicts between these regions.
+Both builders call [eyes.mjs](eyes.mjs) and [material.mjs](material.mjs). The ordinary body uses `entity_emissive_alpha`. The portal passes below reuse its energy textures. A pixel qualifies by its original palette and its UV region before tinting. Use the energy ramp on a lid for iris pixels or on a body part for energy inlays. Keep projectile and portal UVs separate. The build rejects conflicts between these regions.
 
 - Keep the editable Blockbench bitmap opaque wherever it contains paint. Copy RGB exactly to the base resource pack texture. Leave cutouts transparent black with alpha 0 and ordinary surfaces at 255.
 - Encode selected pixels with inverse alpha. For tone 0 through 7, use `round(255 * (1 - min(0.96, (0.72 + 0.035 * tone) * strength)))`. Strength 1 gives a luminous iris with room to brighten at attack release. A zero strength restores alpha 255. Keep the darkest ink, lid stone, closed seam, ivory, ordinary armor, portal and projectiles outside the mask.
@@ -96,3 +96,13 @@ Blocks and held props are building pieces of the garden, not creatures. Follow t
 3. Run `npm --prefix void_hollow test`, `node _motion/check.mjs`, `node _motion/reels.mjs --check`, `node check-textures.mjs` and `node check-docs.mjs`. Inspect each atlas, the low-light still and normal render, the iris at half closure, charge, hit recovery and the two portal crossings.
 4. Save directional views, a textured render, a low-light render, nearest-neighbor texture enlargement, separate icon, one GIF per clip and a complete reel. Keep current and next clip names above the reel, show elapsed time and use a contrasting countdown for repeated short loops. Reuse the child previews in the collection table. Keep the concept scene as the sole collection image.
 5. In a test world, compare the same pose in sunlight and an enclosed room on a solid floor. Check the shell and horns darken, the pupil stays black, the iris and inlays remain readable, and the closed seam loses emission. Trigger attack, hit during charge and the full timed death event. Inspect transparent edges and the portal at several distances. Record the client build and graphics mode with any in-game result.
+
+## Portal clipping
+
+Install Python 3.10 or later and run `python -m pip install -r void_hollow/requirements.txt` at the workspace root. The build calls [portal.mjs](portal.mjs) after the motion drivers. The baker adapts the [folded time map method](https://wiki.mcbe.dev/design/portal-clipping-compact) from mcbe-dev/wiki revision 8f696889. Its cache under `_build/.cache/portal` depends on the baker, geometry, skin, two clips and density.
+
+The 39 portal rigs keep the ordinary controller outside summon and death. During a crossing, the double-sided dissolve mask writes depth, the body tests equal depth and the effects draw last. Death takes priority. The mask and pose share the wake and fade clocks through the last frame. Rotating machines use numeric tracks during both crossings. Other motions retain their live drivers.
+
+Keep the folded UVs separate from the energy atlas. Shared cells, signed extents and fractional coordinates are intentional. The two time maps use two texels per model unit on each axis, or one on both generations of Eclipse Engine and Rift Wyrm. A single crossing time cannot exactly represent a point that crosses the plane repeatedly. Inspect rotating parts from above and below when editing motion.
+
+Run `node void_hollow/check.mjs`, `npm run build:web` and `node _viewer/occlusion.test.mjs gloom_toad gyre_top eclipse_engine` after a change. Set `PORTAL_CAPTURE` to a local directory to save silhouette frames. Compare AI-free poses through Bedrock MCP with the same animation clocks and camera positions. Use `send_chat` for commands.

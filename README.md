@@ -128,7 +128,7 @@ Define bone keyframes in the motion generator and export to `RP/animations/`. Ma
 
 ## Incremental builds
 
-Use Node.js 24 and run `npm ci` once at the root. The eleven npm workspaces share one lockfile. Install oxipng and Gifsicle on PATH or set `GIFSICLE` to the executable. Void Hollow also uses the [offline vanilla particle cache](void_hollow/void_watcher/README.md).
+Use Node.js 24 and run `npm ci` once at the root. The eleven npm workspaces share one lockfile. Install oxipng and Gifsicle on PATH or set `GIFSICLE` to the executable. Void Hollow portal baking requires Python 3.10 or later. Run `python -m pip install -r void_hollow/requirements.txt` and set `PYTHON` if the executable is not named `python`. Void Hollow also uses the [offline vanilla particle cache](void_hollow/void_watcher/README.md).
 
 | Root command | Purpose |
 | --- | --- |

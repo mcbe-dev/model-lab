@@ -28,11 +28,19 @@ function pack(a){
  for(const [k,b] of Object.entries(a))if(k.endsWith('.json'))JSON.parse(Buffer.from(b))
 }
 pack(bundle)
+const materialFile='RP/materials/entity.material'
+const combined=JSON.parse(Buffer.from(bundle[materialFile])).materials
+assert.equal(Object.keys(combined).length,1+39*2)
+function checkEntry(k,b){
+ if(k===materialFile){
+  for(const [key,value] of Object.entries(JSON.parse(Buffer.from(b)).materials))assert.deepEqual(combined[key],value,key)
+ }else assert.deepEqual(bundle[k],b,k)
+}
 const watcher=zip('void_watcher/void_watcher.mcaddon')
 pack(watcher)
 for(const [k,b] of Object.entries(watcher)){
  if(k.includes('manifest')||k.includes('texts/'))continue
- assert.deepEqual(bundle[k],b,k)
+ checkEntry(k,b)
  assert.deepEqual(fs.readFileSync('void_watcher/'+k),Buffer.from(b))
 }
 for(const side of ['BP','RP'])assert(Buffer.from(bundle[side+'/texts/en_US.lang']).toString().includes('entity.modelling:void_watcher.name=Void Watcher'))
@@ -116,11 +124,41 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
   }
  }
  const protectedUV=new Set(),lids=new Set(),effects=new Set()
- assert.deepEqual(client.materials,{default:'entity_emissive_alpha'})
- const controller=json(root+'render_controllers/'+id+'.json').render_controllers[client.render_controllers[0]]
+ assert.deepEqual(client.materials,{default:'entity_emissive_alpha',clip_mask:id+'_clip_mask',clip_body:id+'_clip_body'})
+ assert.deepEqual(combined[id+'_clip_mask:entity_dissolve_layer0'],{'+states':['DisableCulling']})
+ assert.deepEqual(combined[id+'_clip_body:entity_emissive_alpha'],{depthFunc:'Equal'})
+ const [base,mask,body,fx]=client.render_controllers.map(c=>Object.keys(c)[0])
+ assert.deepEqual([mask,body,fx],['mask','body','fx'].map(k=>base+'.clip_'+k))
+ const controls=json(root+'render_controllers/'+id+'.json').render_controllers
+ const controller=controls[base]
+ const event=json(root+'models/entity/'+id+'.geo.json')['minecraft:geometry'][1]
+ assert.equal(event.description.identifier,client.geometry.clip_event)
+ const strip=({uv,mirror,...cube})=>cube
+ const solids=bones.filter(b=>!/^(fx_|portal)/.test(b.name))
+ assert.equal(event.bones.length,solids.length)
+ for(const [i,{cubes=[],...bone}] of event.bones.entries()){
+  const {cubes:original=[],...source}=solids[i]
+  assert.deepEqual(bone,source)
+  assert.deepEqual(cubes.map(strip),original.map(strip))
+  for(const cube of cubes)for(const {uv,uv_size} of Object.values(cube.uv)){
+   for(const [axis,limit] of [event.description.texture_width,event.description.texture_height].entries())
+    for(const p of [uv[axis],uv[axis]+uv_size[axis]])assert(p>=0&&p<=limit)
+  }
+ }
+ for(const [key,clock] of [['death','v.void_fade'],['summon','v.void_wake']]){
+  assert.equal(actions[client.animations[key]].anim_time_update,clock)
+  const image=PNG.sync.read(fs.readFileSync(root+client.textures[key+'_time']+'.png'))
+  assert.deepEqual([image.width,image.height],[event.description.texture_width,event.description.texture_height])
+  for(let i=3;i<image.data.length;i+=4)assert(!image.data[i]||image.data[i]>=128)
+ }
+ assert(client.scripts.pre_animation.some(s=>s.includes('math.min('+actions[client.animations.death].animation_length+', v.void_fade')))
+ assert.deepEqual(controls[mask].overlay_color,controls[mask].is_hurt_color)
+ assert.deepEqual(controls[mask].overlay_color,controls[mask].on_fire_color)
+ for(const pass of [body,fx])assert.deepEqual(controls[pass].textures,controller.textures)
+ const {death_time,summon_time,...art}=client.textures
  assert.deepEqual(controller.materials,[{'*':'Material.default'}])
- assert.deepEqual(controller.arrays.textures['Array.energy'],Object.keys(client.textures).map(k=>'Texture.'+k))
- const exports=Object.values(client.textures).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
+ assert.deepEqual(controller.arrays.textures['Array.energy'],Object.keys(art).map(k=>'Texture.'+k))
+ const exports=Object.values(art).map(path=>PNG.sync.read(fs.readFileSync(root+path+'.png')))
  const images=exports.map(editorArt)
  assert.equal(images.length,13)
  PNG.sync.read(fs.readFileSync(id+'/previews/'+id+'-night.png'))
@@ -242,7 +280,7 @@ for(const {id,mob,friend,boss,young,adult,machine} of products){
  pack(a)
  for(const [k,b] of Object.entries(a)){
   assert.deepEqual(fs.readFileSync(r+k),Buffer.from(b))
-  if(!k.includes('manifest')&&!k.includes('texts/')&&!k.includes('terrain_texture'))assert.deepEqual(bundle[k],b)
+  if(!k.includes('manifest')&&!k.includes('texts/')&&!k.includes('terrain_texture'))checkEntry(k,b)
  }
  const kind=mob?'entity':'blocks',g=json(r+'RP/models/'+kind+'/'+id+'.geo.json')['minecraft:geometry'][0]
  const tex=fs.readFileSync(r+'RP/textures/'+kind+'/'+id+'.png'),{width,height}=PNG.sync.read(tex)
@@ -324,14 +362,14 @@ for(const {id,mob,friend,boss,young,adult,machine} of products){
     const group=tree.find(b=>b.name===name)
     const keys=edit.animators[group.uuid].keyframes
     for(const [channel,data] of Object.entries(track)){
-     if(id==='eclipse_engine'&&ratio[name]&&channel==='rotation'){
+     if(!['summon','death'].includes(type)&&id==='eclipse_engine'&&ratio[name]&&channel==='rotation'){
       assert.deepEqual(data,{'0.00':[0,0,ratio[name]+' * v.phase']})
       const angles=keys.filter(k=>k.channel==='rotation')
       for(const k of angles)assert(Math.abs(+k.data_points[0].z-ratio[name]*speed[type]*k.time)<.001)
       assert.equal(+angles.at(-1).data_points[0].z%90===0,true)
       continue
      }
-     if(machine?.spin[name]&&channel==='rotation'){
+     if(!['summon','death'].includes(type)&&machine?.spin[name]&&channel==='rotation'){
       const {axis}=machine.spin[name],angle=t=>turnAt({machine},name,type,t)
       assert.deepEqual(data,{'0.00':[0,1,2].map(i=>i===axis?'v.spin_'+name:0)})
       const angles=keys.filter(k=>k.channel==='rotation')

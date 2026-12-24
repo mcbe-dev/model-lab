@@ -1,4 +1,5 @@
 import {installParticles} from './particles.mjs'
+import {installPortal,mergeMaterials} from './portal.mjs'
 import {drive} from './rotor.mjs'
 import {driveMachine} from './machines.mjs'
 import {sprites,paintFx,fxTracks,hideInEditor} from './fx.mjs'
@@ -28,7 +29,7 @@ const write=(f,b)=>{fs.mkdirSync(path.dirname(f),{recursive:true});if(!fs.exists
 const uuid=seed=>createHash('sha256').update('modelling.hollow.'+seed).digest('hex').slice(0,32).replace(/(.{8})(.{4}).(.{3}).(.{3})(.{12})/,'$1-$2-4$3-8$4-$5')
 const encode=x=>Buffer.isBuffer(x)?x:Buffer.from((typeof x==='string'?x:JSON.stringify(x,null,2))+'\n')
 function bundle(id,title,files,entries){
- const version=id==='void_hollow'?[1,11,0]:entries[0].adult?[2,4,0]:entries[0].mob?[1,5,0]:[1,0,0]
+ const version=id==='void_hollow'?[1,12,0]:entries[0].adult?[2,5,0]:entries[0].mob?(files['RP/materials/entity.material']?[1,6,0]:[1,5,0]):[1,0,0]
  const atlas={},icons={},lang=[]
  for(const p of entries){
   const ns='modelling:'+p.id
@@ -148,11 +149,12 @@ for(const p of chosen(products)){
   files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],...fx.controller}}}
   files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
    identifier:ns,particle_effects,geometry:{default:geo},textures:fx.textures,materials:{default:material},
-   animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead),animate:['state','reaction']},render_controllers:[rc],
+   animations:{...aliases,state:ctl,reaction:ctl+'.reaction'},scripts:{...timerScripts(dead,duration('death')),animate:['state','reaction']},render_controllers:[rc],
    spawn_egg:{base_color:'#231833',overlay_color:'#dc48ee'}
   }}}
   if(id==='eclipse_engine')drive(clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
   if(p.machine)driveMachine(p,clips,files['RP/animation_controllers/'+id+'.json'].animation_controllers[ctl].states,files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description.scripts)
+  installPortal(id,files)
   files['BP/entities/'+id+'.json']={format_version:'1.21.90','minecraft:entity':{
    description:{identifier:ns,is_spawnable:true,is_summonable:true,is_experimental:false,properties:{'modelling:attacking':sync,'modelling:ranged':sync,'modelling:dying':sync}},
    components:sensor({...(p.young?{'minecraft:scale':{value:1/3}}:{}),'minecraft:physics':{has_gravity:!p.airborne&&id!=='gloom_moth',has_collision:true},'minecraft:health':{value:p.young?40:p.boss?400:20,max:p.young?40:p.boss?400:20},'minecraft:collision_box':p.collision??{width:id==='rift_skitter'?1.35:1.1,height:id==='rift_skitter'?.85:id==='gloom_moth'?1.65:2.45}}),
@@ -180,7 +182,9 @@ for(const p of chosen(products)){
   }}}
  }
  write(root(id)+'/'+id+'.bbmodel',encode({meta:{format_version:'4.10',model_format:mob?'bedrock':'bedrock_block',box_uv:true},name:id,model_identifier:'modelling.'+id,visible_box:p.boss?[36,18,1]:mob?[12,6,1]:[6,5,1],resolution:{width,height},elements,outliner,textures:[{name:id+'.png',id:'0',uuid:uuid(id+'texture'),mode:'bitmap',source:'data:image/png;base64,'+png.toString('base64')}],animations}))
- Object.assign(all,files)
+ const {'RP/materials/entity.material':materials,...assets}=files
+ mergeMaterials(all,materials)
+ Object.assign(all,assets)
  bundle(id,title,files,[p])
  console.log(id,width,height,elements.length)
 }
@@ -229,6 +233,7 @@ for(const k of chosen(karts)){
 if(!only)execFileSync(process.execPath,['void_watcher/build.mjs'],{stdio:'inherit'})
 const source=only?'void_hollow.mcaddon':'void_watcher/void_watcher.mcaddon'
 for(const [key,data] of Object.entries(unzipSync(fs.readFileSync(source)))){
+ if(key==='RP/materials/entity.material'){mergeMaterials(all,JSON.parse(Buffer.from(data)));continue}
  if(key.endsWith('/manifest.json')||key.includes('/texts/')||only&&key in all)continue
  if(key in all&&Buffer.isBuffer(all[key])&&all[key].equals(Buffer.from(data)))continue
  if(key in all)throw Error('Duplicate collection path '+key)

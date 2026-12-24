@@ -8,7 +8,8 @@
         "ranged_orb_0": "modelling:geode_corgi_ranged_orb_0"
       },
       "geometry": {
-        "default": "geometry.modelling.geode_corgi"
+        "default": "geometry.modelling.geode_corgi",
+        "clip_event": "geometry.modelling.geode_corgi_event"
       },
       "textures": {
         "default": "textures/entity/geode_corgi",
@@ -23,10 +24,14 @@
         "light9": "textures/entity/geode_corgi_light9",
         "light10": "textures/entity/geode_corgi_light10",
         "light11": "textures/entity/geode_corgi_light11",
-        "light12": "textures/entity/geode_corgi_light12"
+        "light12": "textures/entity/geode_corgi_light12",
+        "summon_time": "textures/entity/geode_corgi_summon_time",
+        "death_time": "textures/entity/geode_corgi_death_time"
       },
       "materials": {
-        "default": "entity_emissive_alpha"
+        "default": "entity_emissive_alpha",
+        "clip_mask": "geode_corgi_clip_mask",
+        "clip_body": "geode_corgi_clip_body"
       },
       "animations": {
         "idle": "animation.modelling.geode_corgi.idle",
@@ -51,7 +56,7 @@
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
-          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.0, v.void_fade + q.delta_time) : 0.0;"
+          "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;"
         ],
         "animate": [
           "state",
@@ -59,7 +64,18 @@
         ]
       },
       "render_controllers": [
-        "controller.render.modelling.geode_corgi"
+        {
+          "controller.render.modelling.geode_corgi": "!(v.void_wake < 1.2 || v.void_fade > 0.0)"
+        },
+        {
+          "controller.render.modelling.geode_corgi.clip_mask": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.geode_corgi.clip_body": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        },
+        {
+          "controller.render.modelling.geode_corgi.clip_fx": "v.void_wake < 1.2 || v.void_fade > 0.0"
+        }
       ],
       "spawn_egg": {
         "base_color": "#231833",

@@ -70,16 +70,6 @@
     <div id="view" role="tabpanel" aria-labelledby="tab-view" hidden>
         <label id="glowRow" hidden>Emissive material<input type="checkbox" id="glow" checked></label>
         <label>Checkerboard floor<input id="board" type="checkbox" checked></label>
-        <div id="maskRow" hidden>
-          <label>Portal depth mask<input id="mask" type="checkbox"></label>
-          <div id="maskSize" hidden>
-            <label for="maskWidth">Width × length <output id="maskSpan">42 × 42</output></label>
-            <input id="maskWidth" type="range" min="1" max="256" value="42">
-            <label for="maskDepth">Below portal <output id="maskDrop">40</output></label>
-            <input id="maskDepth" type="range" min="1" max="256" value="40">
-          </div>
-          <small>Experimental · Summon and Death only. The box starts at Y = 0. It can hide the whole model from below. 16 units = 1 block.</small>
-        </div>
         <label for="brightness">Ambient brightness <output id="level" for="brightness">100%</output></label>
         <input id="brightness" type="range" min="0" max="100" value="100">
         <small>Experimental · Dim the scene to inspect emissive parts.</small>

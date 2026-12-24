@@ -15,7 +15,7 @@ await p.goto(url+'#meridian_vault/orrery_hound/orrery_hound.bbmodel',{waitUntil:
 await p.waitForFunction(()=>window.ready)
 console.log(browser.version())
 assert.equal(await p.inputValue('#clip'),'all')
-assert(await p.isHidden('#maskRow'))
+assert.equal(await p.locator('#maskRow').count(),0)
 await p.selectOption('#clip',{label:'Howl'})
 await p.locator('#time').evaluate(e=>{e.value=.2;e.dispatchEvent(new Event('input'))})
 await p.click('#tab-files')
@@ -87,7 +87,7 @@ await p.uncheck('#particles')
 await p.locator('#time').evaluate(e=>{e.value=.6;e.dispatchEvent(new Event('input'))})
 await p.click('#tab-view')
 await p.uncheck('#board')
-assert(!await p.isChecked('#mask'))
+
 async function exportStill(){
  await p.click('#tab-files')
  const pending=p.waitForEvent('download')
@@ -96,22 +96,35 @@ async function exportStill(){
  await p.click('#tab-view')
  return frame.data
 }
-const unmasked=await exportStill()
-await p.check('#mask')
-await p.fill('#maskWidth','22')
-await p.fill('#maskDepth','20')
-const narrow=await exportStill()
-await p.fill('#maskWidth','42')
-await p.fill('#maskDepth','40')
-const wide=await exportStill()
-const coverage=data=>{
- let count=0
- for(let i=0;i<data.length;i+=4)if(data.readUInt32BE(i)!==data.readUInt32BE(0))count++
- return count
+const midway=await exportStill()
+const seek=async t=>{
+ await p.locator('#time').evaluate((e,t)=>{e.value=t;e.dispatchEvent(new Event('input'))},t)
+ return exportStill()
 }
-const areas=[unmasked,narrow,wide].map(coverage)
-assert(areas[0]>areas[1]&&areas[1]>areas[2]&&areas[2]>0)
-await p.uncheck('#mask')
-assert(unmasked.equals(await exportStill()))
-console.log('Reversible portal depth mask, visible pixels',areas)
+const start=await seek(0)
+assert(!start.equals(midway))
+assert(midway.equals(await seek(.6)))
+await p.click('#tab-motion')
+await p.selectOption('#clip',{label:'Death'})
+await p.click('#tab-view')
+const sinking=await seek(1.5)
+const closed=await seek(2.4)
+assert(!closed.equals(sinking))
+assert(closed.equals(await seek(2.4)))
+await p.click('#tab-files')
+await p.uncheck('#header')
+const download=p.waitForEvent('download',{timeout:100000})
+await p.click('#save')
+const gif=new GifReader(fs.readFileSync(await (await download).path()))
+const pixels=Buffer.alloc(gif.width*gif.height*4)
+const coverage=[]
+for(let i=0;i<gif.numFrames();i++){
+ gif.decodeAndBlitFrameRGBA(i,pixels)
+ let count=0
+ for(let j=4;j<pixels.length;j+=4)if(pixels.readUInt32LE(j)!==pixels.readUInt32LE(0))count++
+ coverage.push(count)
+}
+assert(coverage[0]>100&&coverage[Math.floor(coverage.length/2)]>100)
+assert.equal(coverage.at(-1),0)
+console.log('Portal playback, seek, PNG and GIF export passed')
 }finally{await browser?.close();server?.close()}

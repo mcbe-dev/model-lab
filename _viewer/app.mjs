@@ -1,4 +1,4 @@
-import {createDepthMask,setPortalMask} from './occlusion.mjs'
+import {attachPortal} from './occlusion.mjs'
 import {createFloor,fitFloor} from './floor.mjs'
 import {playlist,sampleReel} from '../_motion/playlist.mjs'
 import {header,headerHeight,remaining} from '../_motion/header.mjs'
@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id)
 const title=id=>id.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
 const canvas=$('screen'), scene=new T.Scene()
 let camera=new T.PerspectiveCamera(60,1,.01,10000)
-const renderer=new T.WebGLRenderer({canvas,antialias:true,stencil:true,preserveDrawingBuffer:true})
+const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 let controls=new OrbitControls(camera,canvas)
 for(const button of $('cameras').children)button.onclick=()=>{
  if(button.getAttribute('aria-pressed')==='true')return
@@ -37,9 +37,7 @@ sun.position.set(-5,10,-6)
 const riders=new T.Group()
 const ambient=new T.AmbientLight()
 const board=createFloor()
-const portalMask=createDepthMask()
-scene.add(ambient,sun,riders,board,portalMask)
-$('mask').onchange=()=>$('maskSize').hidden=!$('mask').checked
+scene.add(ambient,sun,riders,board)
 function updateLighting(){
  const value=+$('brightness').value
  const intensity=(value/100)**2
@@ -202,15 +200,6 @@ sheet.onkeydown=e=>{
 function range(input){
  input.style.setProperty('--at',100*input.value/input.max+'%')
 }
-function updateMaskSize(){
- for(const id of ['maskWidth','maskDepth'])range($(id))
- const width=$('maskWidth').value
- $('maskSpan').textContent=width+' × '+width
- $('maskDrop').textContent=$('maskDepth').value
-}
-$('maskWidth').oninput=$('maskDepth').oninput=updateMaskSize
-updateMaskSize()
-
 function dispose(group){
  const mats=new Set()
  group.traverse(o=>{
@@ -338,8 +327,7 @@ function draw(seconds,view=camera){
   g.quaternion.slerp(rot,1-blend)
   g.scale.lerp(scale,1-blend)
  }
- setPortalMask(portalMask,!$('maskRow').hidden&&$('mask').checked,name,
-  +$('maskWidth').value,+$('maskDepth').value)
+ rig.portal?.update(name,t)
  renderer.setClearColor($('color').value)
  renderer.render(scene,view)
 }
@@ -415,13 +403,14 @@ async function open(resume){
   }
  }
  const replacement=createRig(model,materials,animations)
+ if(c.portal)replacement.portal=await attachPortal(replacement,materials[0],c.portal)
  const system=definitions?await particles(replacement,definitions,pose):null
- if(token!==serial){energyMaps.forEach(m=>m.dispose());system?.dispose();dispose(replacement.root);return}
+ if(token!==serial){energyMaps.forEach(m=>m.dispose());system?.dispose();replacement.portal?.dispose();dispose(replacement.root);return}
  lightMaps.forEach(m=>m.dispose())
  lightMaps=energyMaps
  lightMaterial=materials[0]
  particleSystem?.dispose()
- if(rig)dispose(rig.root)
+ if(rig){rig.portal?.dispose();dispose(rig.root)}
  rig=replacement
  particleSystem=system
  $('particles').disabled=!system
@@ -443,7 +432,7 @@ async function open(resume){
  }else $('clip').add(new Option('Static pose',''))
  $('trackRow').hidden=!c.pack||!rig.clips.size
  $('glowRow').hidden=!c.energy
- $('maskRow').hidden=c.theme!=='void_hollow'||![...rig.parts.values()].some(p=>p.group.name==='portal')
+
  if(resume&&resume.name!==undefined){
   $('clip').value=resume.name
   time=resume.t
@@ -487,7 +476,7 @@ async function renderExport(format){
  // The live canvas is never resized or drawn into during export.
  const view=frameView(camera.clone(),size,size,span)
  // Match the multisampled silhouette on the preview canvas, including thin fins and spokes.
- const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace,stencilBuffer:true,samples:Math.min(4,renderer.capabilities.maxSamples)})
+ const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace,samples:Math.min(4,renderer.capabilities.maxSamples)})
  const pixels=new Uint8Array(size*size*4),upright=new Uint8Array(pixels.length)
  busy=true
  $('settings').disabled=true
@@ -526,7 +515,9 @@ async function renderExport(format){
    return await finish(await image.convertToBlob({type:'image/png'}))
   }
   const bytes=await encodeGif({size,height:size+(withHeader?headerHeight(size):0),duration:ticks/20,repeat:$('loop').checked?0:-1,draw(t){
-   const upright=readFrame(t*speed)
+   // Include the fully closed portal on the last death tick without extending the GIF.
+   const closed=rig.portal&&key==='death'&&Math.round(t*20)===ticks-1
+   const upright=readFrame(closed?duration():t*speed)
    return withHeader?header({width:size,height:size,data:upright},labels,Math.round(t*20),ticks).data:upright
   },async progress(i,n){
    $('bar').value=i

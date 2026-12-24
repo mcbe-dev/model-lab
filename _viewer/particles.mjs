@@ -1,6 +1,15 @@
 import * as T from 'three'
 import Engine from './particlefx/engine.cjs'
 
+export function orderParticle(sprite,material){
+ const m=sprite.material
+ const blended=material==='particles_add'||material==='particles_blend'
+ if(m.transparent!==blended){m.transparent=blended;m.needsUpdate=true}
+ sprite.renderOrder=blended?4:-1
+ m.depthWrite=!blended
+ m.blending=material==='particles_add'?T.AdditiveBlending:T.NormalBlending
+}
+
 // Procedural substitutes for Bedrock's built-in effects. Never ship game assets.
 // Each row defines count, half-size, lifetime, speed, vertical acceleration and RGB.
 const profiles={
@@ -119,7 +128,7 @@ export async function particles(rig,definitions,pose){
      frames.set(key,frame)
     }
     m.map=frames.get(key)
-    m.blending=fx.material==='particles_add'?T.AdditiveBlending:T.NormalBlending
+    orderParticle(sprite,fx.material)
     m.color.setRGB(...p.color.slice(0,3),T.SRGBColorSpace)
     m.opacity=fx.material==='particles_alpha'?1:p.color[3]
     m.alphaTest=fx.material==='particles_alpha'?.5:0

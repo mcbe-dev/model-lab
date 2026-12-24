@@ -67,7 +67,7 @@ export async function bundle() {
    return fs.existsSync(folder)?fs.readdirSync(folder).filter(n=>n.endsWith('.json')).map(n=>JSON.parse(fs.readFileSync(path.join(folder,n)))):[]
   }
   const effects={},custom=new Map()
-  let energy
+  let energy,portal
   for(const file of filesAt('particles')){
    const {identifier,basic_render_parameters:params}=file.particle_effect.description
    params.texture=copy(dir+'/RP/'+params.texture+'.png')
@@ -75,6 +75,14 @@ export async function bundle() {
   }
   for(const entity of filesAt('entity')){
    const description=entity['minecraft:client_entity']?.description
+   if(description?.geometry?.clip_event){
+    const controls=Object.assign({},...filesAt('render_controllers').map(f=>f.render_controllers))
+    const key=Object.keys(description.render_controllers[1])[0]
+    const motion=Object.assign({},...filesAt('animations').map(f=>f.animations))
+    const paths=Object.fromEntries(['summon','death'].map(k=>[k,copy(dir+'/RP/'+description.textures[k+'_time']+'.png')]))
+    portal={paths,geometry:copy(dir+'/RP/models/entity/'+stem+'.geo.json'),identifier:description.geometry.clip_event,
+     alpha:controls[key].overlay_color.a,wake:motion[description.animations.summon].animation_length}
+   }
    const aliases=description?.particle_effects??{}
    if(description?.materials?.default==='entity_emissive_alpha'&&description.textures?.default&&!description.textures.light12){
     const skin=dir+'/RP/'+description.textures.default+'.png'
@@ -110,7 +118,7 @@ export async function bundle() {
   const skin=dir+'/RP/textures/entity/'+stem+'.png'
   const pack=fs.existsSync(path.join(base,motion))&&fs.existsSync(path.join(base,skin))
    ? {motion:copy(motion),skin:copy(skin)} : undefined
-  catalog.push({pack,energy,fx,file:copy(file),id:stem,theme:file.split('/')[0],preview:preview&&thumbnail(preview),idle:fs.existsSync(path.join(base,idle))?copy(idle):undefined,seats})
+  catalog.push({pack,energy,portal,fx,file:copy(file),id:stem,theme:file.split('/')[0],preview:preview&&thumbnail(preview),idle:fs.existsSync(path.join(base,idle))?copy(idle):undefined,seats})
  }
  fs.writeFileSync(path.join(dist,'catalog.json'),JSON.stringify(catalog))
  console.log('Built',catalog.length,'projects in',dist)

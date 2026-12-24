@@ -99,6 +99,8 @@ Blocks and held props are building pieces of the garden, not creatures. Follow t
 
 ## Portal clipping
 
+See the [Windows capture results and remaining clipping errors](PORTAL-VALIDATION.md).
+
 Install Python 3.10 or later and run `python -m pip install -r void_hollow/requirements.txt` at the workspace root. The build calls [portal.mjs](portal.mjs) after the motion drivers. The baker adapts the [folded time map method](https://wiki.mcbe.dev/design/portal-clipping-compact) from mcbe-dev/wiki revision 8f696889. Its cache under `_build/.cache/portal` depends on the baker, geometry, skin, two clips and density.
 
 The 39 portal rigs keep the ordinary controller outside summon and death. During a crossing, the double-sided dissolve mask writes depth, the body tests equal depth and the effects draw last. Death takes priority. The mask and pose share the wake and fade clocks through the last frame. Rotating machines use numeric tracks during both crossings. Other motions retain their live drivers. During crossings the client records health every frame and suppresses the additive hit pose. Damage, physical displacement and hurt color still use the game rules.

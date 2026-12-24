@@ -2,7 +2,7 @@
 
 Run `npm ci` and `npm run playground` at the repository root. Open the local address printed by the server. The library uses idle previews or still images. Select a project, rotate with drag, pan with the secondary button, zoom with the wheel and scrub any animation. The project link downloads its editable source.
 
-Run `npm run build:web` for a static site in `_build/.cache/playground`. Serve that directory over HTTP. Pushes to main publish [Model Lab](https://mcbe-dev.github.io/modeling/) through GitHub Actions. Run `npm run test:web` for the viewer checks. No remote assets are required. The URL fragment is the project path, for example `#meridian_vault/orrery_hound/orrery_hound.bbmodel`.
+Run `npm run build:web` for a static site in `_build/.cache/playground`. Serve that directory over HTTP. Pushes to main publish [Model Lab](https://mcbe-dev.github.io/model-lab/) through GitHub Actions. Run `npm run test:web` for the viewer checks. No remote assets are required. The URL fragment is the project path, for example `#meridian_vault/orrery_hound/orrery_hound.bbmodel`.
 
 The library loads small PNG thumbnails first. Visible cards switch to their idle GIF after it loads.
 

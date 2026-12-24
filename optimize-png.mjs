@@ -29,11 +29,15 @@ function collect(bytes){
 function optimized(bytes){
  return unique.get(digest(bytes)).result
 }
+// A scoped build can replace the collection archive without rebuilding every
+// standalone member. Do not recompress an untouched member in the archive alone.
+const selectedPNGs=new Set()
 function repack(bytes){
  const entries=unzipSync(bytes)
  let changed=false
  for(const [name,data] of Object.entries(entries)){
   if(!name.endsWith('.png'))continue
+  if(process.env.MODEL_FILES&&!selectedPNGs.has(digest(data)))continue
   const result=optimized(data)
   if(result.length<data.length){
    entries[name]=result
@@ -52,7 +56,10 @@ try{
  for(const file of files){
   const bytes=fs.readFileSync(file)
   sources.set(file,digest(bytes))
-  if(file.endsWith('.png'))collect(bytes)
+  if(file.endsWith('.png')){
+   selectedPNGs.add(sources.get(file))
+   collect(bytes)
+  }
   else if(file.endsWith('.bbmodel')){
    for(const [,data] of bytes.toString().matchAll(embedded))collect(Buffer.from(data,'base64'))
   }else for(const [name,data] of Object.entries(unzipSync(bytes)))if(name.endsWith('.png'))collect(data)

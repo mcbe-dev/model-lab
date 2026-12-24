@@ -13,7 +13,7 @@ const $=id=>document.getElementById(id)
 const title=id=>id.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase())
 const canvas=$('screen'), scene=new T.Scene()
 let camera=new T.PerspectiveCamera(60,1,.01,10000)
-const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
+const renderer=new T.WebGLRenderer({canvas,antialias:true,stencil:true,preserveDrawingBuffer:true})
 let controls=new OrbitControls(camera,canvas)
 for(const button of $('cameras').children)button.onclick=()=>{
  if(button.getAttribute('aria-pressed')==='true')return
@@ -487,7 +487,7 @@ async function renderExport(format){
  // The live canvas is never resized or drawn into during export.
  const view=frameView(camera.clone(),size,size,span)
  // Match the multisampled silhouette on the preview canvas, including thin fins and spokes.
- const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace,samples:Math.min(4,renderer.capabilities.maxSamples)})
+ const target=new T.WebGLRenderTarget(size,size,{colorSpace:T.SRGBColorSpace,stencilBuffer:true,samples:Math.min(4,renderer.capabilities.maxSamples)})
  const pixels=new Uint8Array(size*size*4),upright=new Uint8Array(pixels.length)
  busy=true
  $('settings').disabled=true

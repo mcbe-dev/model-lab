@@ -26,7 +26,7 @@ The camera starts in **Perspective** with a 60-degree field of view across the s
 
 Select a Void Hollow model with a portal bone, choose **Summon** or **Death** and enable **view → Portal depth mask**. The switch also applies to these clips in **ALL**, PNG downloads and GIFs. It starts off because the original packs have no mask. The square footprint is centered on local X/Z zero. Its top stays at Y = 0 and its height extends downward. Try `npm run gif -- gloom_toad summon ../portal.gif 256 --portal-mask=42x40 --no-floor --no-particles`. The two integer parameters set width and downward reach in model units (1–256).
 
-The test material inherits from `entity` and adds `DisableColorWrite`. Model Lab draws scenery first, a depth-writing box with color writes disabled second, and the model last. A nearby surface outside the box can still show. From below, the mask can hide the entire portal and actor. A second entity behind the box also lost pixels in Bedrock. Keep this preview separate from shipped assets.
+The test material inherits from `entity` and adds `DisableColorWrite`. Model Lab draws scenery first, a depth-writing box with color writes disabled second, and the model last. A nearby surface outside the box can still show. From below, the mask can hide the entire portal and actor. A second entity behind the box also lost pixels in Bedrock. In the same view, vanilla `basic_flame_particle` and `heart_particle` sprites behind a solid test column became visible when the mask hid that column. Model Lab restores the depth of mask-only pixels before drawing sprites. This extrapolates the two tested effects to other particle materials. The actual Bedrock pass order was not measured. Keep this preview separate from shipped assets.
 
 #### Bedrock 1.26.71 check
 
@@ -42,7 +42,7 @@ These are masked silhouettes at 1920 × 1057 with a fixed camera projection. Emp
 
 ## PNG and GIF downloads
 
-With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Pass a deployed URL ending in a slash to test the published site.
+With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Run `node _viewer/occlusion.test.mjs` for the Chrome depth and particle probe on both the canvas and multisampled export target. Pass a deployed URL ending in a slash to test the published site.
 
 **Current frame PNG** captures the current pose at the selected resolution. **Lossless optimization** runs on the device in a dedicated worker for each download. The [ParticleFX optimizer](particlefx/optimizer.js) uses jSquash OxiPNG and gifsicle with the [bundled codecs](particlefx/codecs.txt). Only a smaller file with identical decoded pixels and playback timing replaces the original. If verification fails or the worker is unavailable the original is downloaded.
 

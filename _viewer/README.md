@@ -1,8 +1,10 @@
 # Model Lab
 
-Run `npm ci` and `npm run playground` at the repository root. Open the local address printed by the server. The library uses idle previews or still images. Select a project, rotate with drag, pan with the secondary button, zoom with the wheel and scrub any animation. The project link downloads its editable source.
+Run `npm ci` and `npm run playground` at the repository root. Open the local address printed by the server. The library uses idle previews or still images. Select a project, rotate with drag, pan with the secondary button, zoom with the wheel and scrub any animation. The **files** tab downloads the editable project, a GIF or a PNG. Use **motion** for clips and repeat counts, **inputs** for MoLang and seats, **view** for lighting and the floor, and **info** for project details.
 
-Run `npm run build:web` for a static site in `_build/.cache/playground`. Serve that directory over HTTP. Pushes to main publish [Model Lab](https://mcbe-dev.github.io/model-lab/) through GitHub Actions. Run `npm run test:web` for the viewer checks. No remote assets are required. The URL fragment is the project path, for example `#meridian_vault/orrery_hound/orrery_hound.bbmodel`.
+The gallery and viewer share the [ParticleFX](https://mcbe-dev.github.io/particlefx/) layout and controls. Filter by collection or search by name. Previous, next and random stay within your results. Press Escape to return to the gallery. The [ParticleFX license](particlefx/LICENSE) covers the shared interface.
+
+Run `npm run build:web` for a static site in `_build/.cache/playground`. Serve that directory over HTTP. Pushes to main publish [Model Lab](https://mcbe-dev.github.io/model-lab/) through GitHub Actions. Run `npm run test:web` for the viewer checks. The interface uses Google Fonts with local fallback fonts. Models and export tools are served locally. The URL fragment is the project path, for example `#meridian_vault/orrery_hound/orrery_hound.bbmodel`.
 
 The library loads small PNG thumbnails first. Visible cards switch to their idle GIF after it loads.
 
@@ -14,7 +16,7 @@ Animated models open on **ALL**. This uses the [shared reel order](../_motion/pl
 
 ## Scene
 
-**Projection** starts in perspective with a 60-degree field of view across the shorter dimension. Switch to **Orthographic** for the editor-style projection. Both preserve the centered square crop when exporting. **Emissive material** applies inverse-alpha emission on supported resource pack skins. Switch it off for a plain alpha-test comparison.
+The camera starts in **Perspective** with a 60-degree field of view across the shorter dimension. Switch to **Ortho** for the editor-style projection. Both preserve the centered square crop when exporting. **Emissive material** applies inverse-alpha emission on supported resource pack skins. Switch it off for a plain alpha-test comparison.
 
 **Checkerboard floor** starts enabled. Each square measures one Minecraft block (16 × 16 model units) on the XZ plane at Y = 0. The central square spans −8 to +8 on both axes, centered on (0, 0) like the Blockbench Bedrock grid. Larger views add squares symmetrically. It leaves parts below ground visible. The switch is independent of the MoLang **On ground** input.
 

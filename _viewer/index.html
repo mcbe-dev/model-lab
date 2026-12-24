@@ -1,42 +1,107 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model Lab · Bedrock</title><link rel="stylesheet" href="style.css"></head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Model Lab</title>
+<meta name="description" content="Minecraft Bedrock models and animations, live and adjustable.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z'/%3E%3Cpath fill='%233ee07a' d='M3 3h1v1H3z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@400;500&family=Pixelify+Sans:wght@500&family=Red+Hat+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
 <body>
-<header><b><span class="mark">◈</span> MODEL LAB</b><small>BEDROCK / MOTION</small><a id="source" download>↓ Project</a></header>
-<main><aside><div class="filters"><input id="search" type="search" placeholder="Find a model" aria-label="Find a model"><select id="theme" aria-label="Collection"><option value="">All collections</option></select></div>
-<div id="library"></div></aside>
-<section id="stage"><div class="title"><div><small id="collection"></small><h1 id="name">Loading…</h1></div><button id="reset">Reset view</button></div>
-<canvas id="screen" aria-label="3D view. Drag to orbit and scroll to zoom."></canvas>
-<footer><div id="now" hidden><span id="current"></span><b id="passes"></b><span id="next"></span></div><small id="status" role="status">Drag to orbit · Scroll to zoom</small>
-<div class="playback"><button id="play" aria-label="Play or pause">Ⅱ</button><input id="time" aria-label="Time" type="range" step=".05" min="0" value="0"><output id="clock"></output></div></footer></section>
-<article><fieldset id="settings">
-<h2>Animation</h2><label>Clip<select id="clip"></select></label>
-<details id="schedule" hidden><summary>ALL · Repeat counts</summary><div id="counts"></div><button id="defaults">Restore defaults</button></details>
-<label id="trackRow">Tracks<select id="tracks"><option value="game">Bedrock</option><option value="editor">Blockbench</option></select></label>
-<label>Playback speed<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
-<label>Particles <small id="fxcount"></small><input type="checkbox" id="particles" checked></label>
-<details><summary>MoLang inputs</summary>
-<label>Ground speed · m/s<input type="number" min="0" max="100" id="ground" value="0"></label>
-<label>Head yaw · degrees<input id="yaw" type="number" min="-180" max="180" value="0"></label>
-<label>On ground<input id="floor" type="checkbox" checked></label>
-<label>Riding<input id="ride" type="checkbox"></label>
-<small>Applies to expressions in the selected clip. Controllers are not simulated.</small></details>
-<details><summary>Rider positions</summary><p id="seats"></p><button id="add">+ Add seat</button><small>Local offsets in blocks. Changes stay in this browser.</small></details>
-<h2>Scene</h2>
-<label>Projection<select id="projection"><option value="perspective">Perspective</option><option value="ortho">Orthographic</option></select></label>
-<label id="glowRow" hidden>Emissive material<input type="checkbox" id="glow" checked></label>
-<label>Checkerboard floor<input id="board" type="checkbox" checked></label>
-<label for="brightness">Ambient brightness <output id="level" for="brightness">100%</output></label>
-<input id="brightness" type="range" min="0" max="100" value="100">
-<small>Experimental · Dim the scene to inspect emissive parts.</small>
-<h2>Export</h2><label>Resolution<select id="size"><option>256</option><option selected>384</option><option>512</option><option>768</option></select></label>
-<label>Background<input id="color" type="color" value="#18252c"></label>
-<label>Loop<input id="loop" type="checkbox" checked></label>
-<label>Progress header<input id="header" type="checkbox"></label>
-<label>Lossless optimization<input type="checkbox" id="optimize" checked></label>
-<button id="save" disabled>Export GIF ↓</button>
-<button id="png" disabled>Current frame PNG ↓</button>
-<small id="result" role="status"></small><small id="info"></small>
-</fieldset>
-<div id="encoding" hidden role="status"><output id="percent"></output><progress id="bar" value="0" max="100" aria-label="Export progress"></progress></div></article></main>
-<script type="module" src="app.js"></script></body></html>
+<header class="head">
+  <h1><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path fill="#fff" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#3ee07a" d="M3 3h1v1H3z"/></svg>model lab.</h1>
+  <nav><a href="https://mcbe-dev.github.io/particlefx/">particlefx</a> <a href="https://github.com/mcbe-dev/model-lab" target="_blank" rel="noopener">github</a></nav>
+</header>
+<div class="bar"><div>
+  <div class="chips" id="groups" role="toolbar" aria-label="Collections"></div>
+  <input id="search" type="search" placeholder=" " aria-label="Search models and collections" autocomplete="off" enterkeyhint="search">
+</div></div>
+<main id="library"></main>
+<p id="none" hidden>No matches</p>
+<dialog id="sheet" aria-labelledby="name">
+  <div class="preview">
+  <div id="stage" class="deep">
+    <canvas id="screen" tabindex="0" aria-label="3D model. Drag to orbit and scroll to zoom."></canvas>
+    <div id="cameras" role="group" aria-label="Camera mode">
+      <button data-mode="perspective" aria-pressed="true">Perspective</button>
+      <button data-mode="ortho" aria-pressed="false">Ortho</button>
+    </div>
+    <button id="close" type="button" aria-label="Close" title="Close">
+      <svg viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h2v1h1v1h1v1h1V2h1V1h1V0h2v2H8v1H7v1H6v1h1v1h1v1h1v2H7V8H6V7H5V6H4v1H3v1H2v1H0V7h1V6h1V5h1V4H2V3H1V2H0z"/></svg>
+    </button>
+  </div>
+  <footer>
+    <div id="now" hidden><span id="current"></span><b id="passes"></b><span id="next"></span></div>
+    <small id="status" role="status"></small>
+    <div class="playback"><input id="time" aria-label="Time" type="range" step=".05" min="0" value="0"><output id="clock"></output></div>
+  </footer>
+  </div>
+  <div class="side">
+    <div class="title"><h2 id="name"></h2><span id="place"></span></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Model settings">
+      <button role="tab" id="tab-motion" aria-controls="motion" aria-selected="true">motion</button>
+      <button role="tab" id="tab-inputs" aria-controls="inputs" aria-selected="false">inputs</button>
+      <button role="tab" id="tab-view" aria-controls="view" aria-selected="false">view</button>
+      <button role="tab" id="tab-info" aria-controls="info" aria-selected="false">info</button>
+      <button role="tab" id="tab-files" aria-controls="files" aria-selected="false">files</button>
+    </div>
+    <div class="panel" id="panel">
+    <fieldset id="settings">
+    <div id="motion" role="tabpanel" aria-labelledby="tab-motion">
+        <label>Clip<select id="clip"></select></label>
+        <details id="schedule" hidden><summary>ALL · Repeat counts</summary><div id="counts"></div><button id="defaults">Restore defaults</button></details>
+        <label id="trackRow">Tracks<select id="tracks"><option value="game">Bedrock</option><option value="editor">Blockbench</option></select></label>
+        <label>Playback speed<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+        <label>Particles <small id="fxcount"></small><input type="checkbox" id="particles" checked></label>
+    </div>
+    <div id="inputs" role="tabpanel" aria-labelledby="tab-inputs" hidden>
+        <label>Ground speed · m/s<input type="number" min="0" max="100" id="ground" value="0"></label>
+        <label>Head yaw · degrees<input id="yaw" type="number" min="-180" max="180" value="0"></label>
+        <label>On ground<input id="floor" type="checkbox" checked></label>
+        <label>Riding<input id="ride" type="checkbox"></label>
+        <small>Applies to expressions in the selected clip. Controllers are not simulated.</small>
+        <details><summary>Rider positions</summary><p id="seats"></p><button id="add">+ Add seat</button><small>Local offsets in blocks. Changes stay in this browser.</small></details>
+    </div>
+    <div id="view" role="tabpanel" aria-labelledby="tab-view" hidden>
+        <label id="glowRow" hidden>Emissive material<input type="checkbox" id="glow" checked></label>
+        <label>Checkerboard floor<input id="board" type="checkbox" checked></label>
+        <label for="brightness">Ambient brightness <output id="level" for="brightness">100%</output></label>
+        <input id="brightness" type="range" min="0" max="100" value="100">
+        <small>Experimental · Dim the scene to inspect emissive parts.</small>
+        <label>Background<input id="color" type="color" value="#3b3f52"></label>
+    </div>
+    <div id="info" role="tabpanel" aria-labelledby="tab-info" hidden>
+      <strong id="collection"></strong><p id="stats"></p>
+      <p>Drag to orbit, right-drag to pan and scroll to zoom. Reset restores the camera.</p>
+      <p>Use the arrow keys to browse, Space to pause and Esc to close.</p>
+    </div>
+    <div id="files" role="tabpanel" aria-labelledby="tab-files" hidden>
+        <label>Resolution<select id="size"><option>256</option><option selected>384</option><option>512</option><option>768</option></select></label>
+        <label>Loop<input id="loop" type="checkbox" checked></label>
+        <label>Progress header<input id="header" type="checkbox"></label>
+        <label>Lossless optimization<input type="checkbox" id="optimize" checked></label>
+        <button id="save" disabled>Export GIF ↓</button>
+        <button id="png" disabled>Current frame PNG ↓</button>
+        <small id="result" role="status"></small>
+        <a id="source" download>Download .bbmodel</a>
+    </div>
+    </fieldset>
+    </div>
+      <div id="encoding" hidden role="status"><output id="percent"></output><progress id="bar" value="0" max="100" aria-label="Export progress"></progress></div>
+    <div class="actions" id="actions">
+      <button id="previous" type="button" aria-label="Previous model"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h1v1H4zM3 1h1v1H3zM2 2h1v1H2zM1 3h1v1H1zM2 4h1v1H2zM3 5h1v1H3zM4 6h1v1H4z"/></svg></button>
+      <button id="play" type="button"></button>
+      <button id="shuffle" type="button">random</button>
+      <button id="reset" type="button">reset</button>
+      <button id="forward" type="button" aria-label="Next model"><svg viewBox="0 0 7 7" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h1v1H2zM3 1h1v1H3zM4 2h1v1H4zM5 3h1v1H5zM4 4h1v1H4zM3 5h1v1H3zM2 6h1v1H2z"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

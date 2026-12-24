@@ -14,7 +14,9 @@ const canvas=$('screen'), scene=new T.Scene()
 let camera=new T.PerspectiveCamera(60,1,.01,10000)
 const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
 let controls=new OrbitControls(camera,canvas)
-$('projection').onchange=()=>{
+for(const button of $('cameras').children)button.onclick=()=>{
+ if(button.getAttribute('aria-pressed')==='true')return
+ for(const b of $('cameras').children)b.setAttribute('aria-pressed',b===button)
  const old=camera,target=controls.target.clone()
  const direction=old.position.clone().sub(target)
  const tangent=Math.tan(Math.PI/6)
@@ -41,6 +43,7 @@ function updateLighting(){
  ambient.intensity=1.8*intensity
  sun.intensity=2*intensity
  board.material.color.setScalar(.08+.92*intensity)
+ range($('brightness'))
  $('level').textContent=value+'%'
 }
 $('brightness').oninput=updateLighting
@@ -85,35 +88,117 @@ const visible=new IntersectionObserver(changes=>{
   loop.src=target.dataset.idle
  }
 })
+const sheet=$('sheet')
+const themes=new Map()
+for(const c of catalog){
+ if(!themes.has(c.theme))themes.set(c.theme,[])
+ themes.get(c.theme).push(c)
+}
+const plain=s=>s.toLowerCase().replaceAll('_',' ')
+let theme='', results=catalog
+for(const [key,members] of [['',catalog],...themes]){
+ const chip=document.createElement('button'),count=document.createElement('span')
+ count.textContent=members.length
+ chip.append(plain(key)||'all',count)
+ chip.dataset.key=key
+ chip.onclick=()=>{
+  theme=key
+  library()
+  chip.scrollIntoView({block:'nearest',inline:'nearest'})
+ }
+ $('groups').append(chip)
+}
+function tags(c){
+ return [c.idle?'idle':plain(c.theme),c.fx&&'particles',c.energy&&'glow'].filter(Boolean)
+}
+function card(c){
+ const b=document.createElement('button'),img=new Image()
+ b.className='tile'
+ img.loading='lazy'
+ img.alt=''
+ if(c.idle){
+  img.dataset.idle=c.idle
+  img.onload=img.onerror=()=>{if(img.isConnected)visible.observe(img)}
+ }
+ img.src=c.preview
+ const label=document.createElement('span'),meta=document.createElement('small')
+ label.textContent=title(c.id)
+ meta.textContent=tags(c).join(' · ')
+ b.append(img,label,meta)
+ b.onclick=()=>{history.pushState({gallery:true},'','#'+c.file);route()}
+ return b
+}
 function library(){
  visible.disconnect()
- const list=catalog.filter(c=>(!$('theme').value||c.theme===$('theme').value)&&title(c.id).toLowerCase().includes($('search').value.toLowerCase().replaceAll('_',' ')))
- $('library').replaceChildren(...list.map(c=>{
-  const b=document.createElement('button')
-  if(c.preview){
-   const img=new Image()
-   img.loading='lazy'
-   img.alt=''
-   if(c.idle){
-    img.dataset.idle=c.idle
-    img.onload=img.onerror=()=>{if(img.isConnected)visible.observe(img)}
-   }
-   img.src=c.preview
-   b.append(img)
-  }
-  b.append(title(c.id))
-  b.dataset.file=c.file
-  b.classList.toggle('active',item===c)
-  b.onclick=()=>{if(!busy)location.hash=c.file}
-  return b
- }))
- if(!list.length)$('library').textContent='No matching models'
+ for(const b of $('groups').children)b.setAttribute('aria-pressed',b.dataset.key===theme)
+ const words=plain($('search').value).trim().split(/\s+/)
+ results=[]
+ $('library').replaceChildren()
+ for(const [key,members] of themes){
+  if(theme&&key!==theme)continue
+  const matches=members.filter(c=>words.every(w=>plain([c.id,key,...tags(c)].join(' ')).includes(w)))
+  if(!matches.length)continue
+  results.push(...matches)
+  const section=document.createElement('section'),heading=document.createElement('h2'),grid=document.createElement('div')
+  heading.textContent=plain(key)
+  grid.className='grid'
+  grid.append(...matches.map(card))
+  section.append(heading,grid)
+  $('library').append(section)
+ }
+ $('none').hidden=!!results.length
+ window.scrollTo(0,0)
 }
-for(const name of new Set(catalog.map(c=>c.theme)))$('theme').add(new Option(title(name),name))
-$('theme').onchange=$('search').oninput=library
+$('search').oninput=library
+if(!selected())library()
 
-library()
-
+const tabs=[...$('tabs').children]
+function selectTab(tab){
+ for(const b of tabs){
+  b.setAttribute('aria-selected',b===tab)
+  b.tabIndex=b===tab?0:-1
+  $(b.getAttribute('aria-controls')).hidden=b!==tab
+ }
+ $('panel').scrollTop=0
+}
+for(const tab of tabs)tab.onclick=()=>selectTab(tab)
+selectTab(tabs[0])
+const browseList=c=>results.includes(c)?results:catalog
+function browse(step){
+ const list=browseList(item)
+ if(!window.ready||busy||list.length<2)return
+ const index=(list.indexOf(item)+step+list.length)%list.length
+ history.replaceState(history.state,'','#'+list[index].file)
+ route()
+}
+$('previous').onclick=()=>browse(-1)
+$('forward').onclick=()=>browse(1)
+$('shuffle').onclick=()=>browse(1+Math.floor(Math.random()*(browseList(item).length-1)))
+$('close').onclick=()=>{
+ if(busy)return
+ if(history.state?.gallery){history.back();return}
+ history.replaceState(null,'',location.pathname+location.search)
+ route()
+}
+sheet.oncancel=e=>{e.preventDefault();$('close').click()}
+sheet.onkeydown=e=>{
+ if(busy||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return
+ const step=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
+ if(step){
+  e.preventDefault()
+  if(tabs.includes(e.target)){
+   const tab=tabs[(tabs.indexOf(e.target)+step+tabs.length)%tabs.length]
+   selectTab(tab)
+   tab.focus()
+  }else browse(step)
+ }else if(e.code==='Space'&&!e.target.matches('button,summary,a')){
+  e.preventDefault()
+  $('play').click()
+ }
+}
+function range(input){
+ input.style.setProperty('--at',100*input.value/input.max+'%')
+}
 function dispose(group){
  const mats=new Set()
  group.traverse(o=>{
@@ -191,7 +276,7 @@ $('reset').onclick=reset
 new ResizeObserver(()=>{if(!busy)resize()}).observe(canvas)
 function play(flag){
  playing=flag
- $('play').textContent=playing?'Ⅱ':'▶'
+ $('play').textContent=playing?'pause':'play'
 }
 $('clip').onchange=()=>{
  time=0
@@ -249,10 +334,11 @@ function animate(now){
  requestAnimationFrame(animate)
  const dt=Math.min(.1,(now-last)/1000)
  last=now
- if(!rig||busy)return
+ if(!sheet.open||!window.ready||busy)return
  if(playing)time=(time+dt*Number($('speed').value))%duration()
  $('clock').textContent=time.toFixed(2)+' / '+duration().toFixed(2)+' s'
  $('time').value=time
+ range($('time'))
  draw(time)
 }
 async function reloadTracks(){
@@ -262,7 +348,24 @@ async function reloadTracks(){
 $('tracks').onchange=$('glow').onchange=()=>reloadTracks().catch(e=>status(e.message))
 async function open(resume){
  if(busy)return
- const c=catalog.find(v=>v.file===decodeURIComponent(location.hash.slice(1)))??catalog.find(v=>v.id==='orrery_hound')??catalog[0]
+ const c=selected()
+ if(!c)return
+ window.ready=null
+ $('settings').disabled=true
+ $('play').disabled=$('time').disabled=true
+ $('name').textContent=title(c.id)
+ $('name').title=title(c.id)
+ $('now').hidden=true
+ canvas.style.opacity='0'
+ const list=browseList(c)
+ $('place').textContent=(list.indexOf(c)+1)+'/'+list.length
+ for(const id of ['previous','forward','shuffle'])$(id).disabled=list.length===1
+ $('source').href=c.file
+ if(!sheet.open){
+  selectTab(tabs[0])
+  sheet.showModal()
+  canvas.focus({preventScroll:true})
+ }
  const token=++serial
  $('result').textContent=''
  $('png').disabled=$('save').disabled=true
@@ -315,8 +418,6 @@ async function open(resume){
  seats=JSON.parse(localStorage.getItem(c.file)??'null')??structuredClone(c.seats)
  positions()
  $('collection').textContent=title(c.theme)
- $('name').textContent=title(c.id)
- $('source').href=c.file
  $('clip').replaceChildren(...[...rig.clips.keys()].map(k=>new Option(title(k.split('.').pop()),k)))
  if(rig.clips.size){
   sources=Object.fromEntries([...rig.clips].map(([name,{clip}])=>[name.split('.').pop(),{name,animation_length:clip.length,loop:clip.loop==='loop'}]))
@@ -334,10 +435,14 @@ async function open(resume){
   play(resume.wasPlaying)
   $('time').max=duration()
  }else $('clip').onchange()
- $('info').textContent=rig.parts.size+' bones · '+rig.clips.size+' clips · 20 fps'
+ $('stats').textContent=rig.parts.size+' bones · '+rig.clips.size+' clips · 20 fps'
  $('png').disabled=$('save').disabled=false
- for(const b of $('library').children)b.classList.toggle('active',b.dataset.file===item.file)
- status('Drag to orbit · Scroll to zoom')
+ $('settings').disabled=false
+ $('play').disabled=$('time').disabled=!rig.clips.size
+ status('')
+ $('now').hidden=!isAll()
+ draw(time)
+ canvas.style.opacity=''
  window.ready=c.file
 }
 function optimize(original){
@@ -372,7 +477,7 @@ async function renderExport(format){
  busy=true
  $('settings').disabled=true
  $('stage').inert=true
- $('library').inert=true
+ for(const id of ['tabs','actions','time'])$(id).inert=true
  controls.enabled=false
  $('encoding').hidden=false
  $('bar').max=ticks
@@ -422,10 +527,11 @@ async function renderExport(format){
   busy=false
   $('settings').disabled=false
   $('stage').inert=false
-  $('library').inert=false
+  for(const id of ['tabs','actions','time'])$(id).inert=false
   resize()
   draw(time)
-  status('Drag to orbit · Scroll to zoom')
+  status('')
+  if(selected()!==item)route()
  }
 }
 async function download(format){
@@ -440,6 +546,23 @@ async function download(format){
 }
 $('save').onclick=()=>download('gif')
 $('png').onclick=()=>download('png')
-window.addEventListener('hashchange',()=>open().catch(e=>status(e.message)))
+function selected(){
+ try{
+  const path=decodeURIComponent(location.hash.slice(1))
+  return catalog.find(c=>c.file===path)
+ }catch{return null}
+}
+function route(){
+ if(busy)return
+ if(!selected()){
+  serial++
+  window.ready=null
+  if(!$('library').childElementCount)library()
+  sheet.close()
+  return
+ }
+ open().catch(e=>status(e.message))
+}
+window.addEventListener('hashchange',route)
 requestAnimationFrame(animate)
-await open()
+route()

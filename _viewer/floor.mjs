@@ -3,7 +3,7 @@ import * as T from 'three'
 const block=16
 
 export function createFloor(){
- const dark=[40,55,63,255],light=[56,74,81,255]
+ const dark=[43,46,61,255],light=[50,53,70,255]
  const checks=new T.DataTexture(new Uint8Array([...dark,...light,...light,...dark]),2,2)
  checks.colorSpace=T.SRGBColorSpace
  checks.wrapS=checks.wrapT=T.RepeatWrapping

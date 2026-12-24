@@ -21,7 +21,7 @@ try{
  page.on('pageerror',e=>console.error(e))
  await page.goto(url+'#'+matches[0].file)
  await page.waitForFunction(file=>window.ready===file,matches[0].file)
- if(args.includes('--ortho'))await page.selectOption('#projection','ortho')
+ if(args.includes('--ortho'))await page.click('[data-mode=ortho]')
  if(args.includes('--no-particles'))await page.evaluate(()=>document.getElementById('particles').checked=false)
  if(args.includes('--editor')||args.includes('--no-glow')){
   await page.evaluate(args=>{
@@ -35,9 +35,11 @@ try{
  if(!name)throw Error('Unknown animation '+key)
  await page.selectOption('#clip',name)
  if(!['256','384','512','768'].includes(size))throw Error('Invalid size')
- await page.selectOption('#size',size)
+ await page.click('#tab-view')
  await page.fill('#brightness',brightness)
  if(args.includes('--no-floor'))await page.uncheck('#board')
+ await page.click('#tab-files')
+ await page.selectOption('#size',size)
  if(args.includes('--header'))await page.check('#header')
  const download=page.waitForEvent('download',{timeout:900000})
  await page.click('#save')

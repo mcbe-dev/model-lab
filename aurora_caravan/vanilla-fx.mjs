@@ -1,6 +1,4 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import {PNG} from 'pngjs'
+import {particleAtlas} from '../_build/particle-samples.mjs'
 import {transforms} from './rig.mjs'
 
 // Replace legacy floating effect meshes at export time. The keyframe curves still
@@ -97,18 +95,7 @@ export function replaceSolidFx(p, clips) {
  return aliases
 }
 
-// A deterministic offline preview of the stock billboard timelines, without
-// shipping Mojang's atlas. The shared development sample cache is optional;
-// a pixel-mask fallback keeps ordinary standalone builds functional.
-let atlas
-function atlasForStock() {
- if (atlas !== undefined) return atlas
- const dir = process.env.LOCALAPPDATA
- const f = dir && path.join(dir,'ModellingBlockbench','bedrock-samples','v1.21.90.3',
-  'd2c831e6028b60bb6bf19bc45de10b77df6eb8f0','resource_pack','textures','particle','particles.png')
- atlas = f && fs.existsSync(f) ? PNG.sync.read(fs.readFileSync(f)) : null
- return atlas
-}
+const atlas=particleAtlas()
 const cloud = ['00011000','00111100','01111110','11111111','11111111','01111110','00111000','00000000']
 const mote = ['00010000','00010000','00111000','11111110','00111000','00010000','00010000','00000000']
 const bounded = v => Math.max(0,Math.min(1,v))
@@ -142,11 +129,10 @@ export function stockSprites(bones, clip, t, sample) {
     } else for (let j=0;j<3;j++) xyz[j] += .8*a*a
     const progress = a/life, frame = Math.min(7,Math.floor(8*progress))
     const [tx,ty] = effect === 'stock_static'? [16,48] : spark?[frame*8,72] : [56-frame*8, snow?0:88]
-    const tex=atlasForStock()
     const alphaSample = (u,v) => {
      if (u<0||u>=1||v<0||v>=1) return 0
      const x=Math.floor(u*8),y=Math.floor(v*8)
-     if (tex?.width===128&&tex.height===128) return tex.data[4*((ty+y)*128+tx+x)+3]/255
+     if (atlas) return atlas.data[4*((ty+y)*128+tx+x)+3]/255
      return Number((spark?mote:cloud)[y][x])*(1-.34*bounded(progress))
     }
     const radius = snow ? 1.2+u*1.2 : spark ? 1.2+.45*u : 1.55+1.0*u

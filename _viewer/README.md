@@ -12,7 +12,7 @@ The library loads small PNG thumbnails first. Visible cards switch to their idle
 
 Animated models open on **ALL**. This uses the [shared reel order](../_motion/playlist.mjs), three transition ticks between clips and a six-tick hold at the end. Short loops under two seconds play two to five times by default. Expand **ALL · Repeat counts** to set one to five passes per clip. Changes apply to playback and export and persist per project in this browser. **Restore defaults** clears the overrides. The amber counter includes the current pass.
 
-**Tracks** defaults to **Bedrock** when the resource pack is present. This reads the original bone tracks and uses the editor hierarchy. Choose **Blockbench** for editor-specific motion such as baked wheel turns. Controller variables absent from an isolated clip default to zero. A stationary wheel in a speed-driven clip can be intentional.
+**Tracks** defaults to **Bedrock** when the resource pack is present. This reads the original bone tracks and uses the editor hierarchy. Choose **Project (.bbmodel)** for project tracks such as baked wheel turns. Controller variables absent from an isolated clip default to zero. A stationary wheel in a speed-driven clip can be intentional.
 
 ## Scene
 
@@ -60,7 +60,7 @@ For unattended rendering, install Chromium with `npx playwright-core install chr
 
 Use `--editor`, `--ortho`, `--no-floor`, `--no-glow` and `--no-particles` independently when exporting from the CLI.
 
-The viewer reads Blockbench projects and evaluates linear position, rotation and scale channels. Preview a hit or death by choosing the clip. Input sliders supply ground speed and head yaw to expressions. Ground contact and riding are independent booleans. Missing contact alone cannot distinguish falling, swimming or flying. See the [MoLang query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions).
+The viewer reads .bbmodel files directly and evaluates linear position, rotation and scale channels. Preview a hit or death by choosing the clip. Input sliders supply ground speed and head yaw to expressions. Ground contact and riding are independent booleans. Missing contact alone cannot distinguish falling, swimming or flying. See the [MoLang query reference](https://learn.microsoft.com/en-us/minecraft/creator/reference/content/molangreference/examples/molangconcepts/queryfunctions).
 
 Expand Rider positions for a seated reference figure. Coordinates are local offsets in blocks. The initial list comes from base rideable components where present. Edits persist per project in local browser storage. The mannequin approximates player dimensions. It does not simulate seat eligibility, mount controllers or rider animation.
 
@@ -72,7 +72,7 @@ For an isolated comparison use the same pack skin and alpha test on both sides. 
 
 ## Validation plan
 
-1. Measure each selected clip on a fixed, AI-free Bedrock actor via background MCP. Sample the same 20 Hz ticks in the editor and exported GIF. Compare world-space pivots and local axes independently from the silhouette. Use foreground intersection over union with a target of 0.97 per sampled pose. Record blank, clipped and occluded frames separately.
+1. Measure each selected clip on a fixed, AI-free Bedrock actor via background MCP. Sample the same 20 Hz ticks in Model Lab and its exported GIF. Compare world-space pivots and local axes independently from the silhouette. Use foreground intersection over union with a target of 0.97 per sampled pose. Record blank, clipped and occluded frames separately.
 2. Replay measured inputs for ground speed, body yaw, head yaw and strafe. Compare straight, left and right motion. Add water, falling and flight tests independently of riding.
 3. Test multiple seat offsets against real rider attachment points and add seat-specific orientation, steering and passenger pose controls.
 4. Add event sequences for interrupted attacks, hit followed by death, recovery, dismounts, particles and sound cues. Verify blend timing and controller transitions against the game before claiming parity.

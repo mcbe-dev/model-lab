@@ -59,7 +59,7 @@ Matching part profiles intentionally share UVs. Brass marks moving parts and fas
 
 ## Source and checks
 
-Open [the editable model](mechanical_press.bbmodel) in Blockbench. [The generator](build.py) overwrites the model and pack exports. Preserve hand edits before rebuilding. Run these commands from this directory with Python, Pillow and Node.js 24.
+Use [Model Lab](https://mcbe-dev.github.io/model-lab/#skygear_workshop/mechanical_press/mechanical_press.bbmodel) to inspect [the editable model](mechanical_press.bbmodel). [The generator](build.py) overwrites the model and pack exports. Preserve hand edits before rebuilding. Run these commands from this directory with Python, Pillow and Node.js 24.
 
 ```sh
 npm ci

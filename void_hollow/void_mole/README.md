@@ -70,7 +70,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 The spade paws swim over the ground in alternating strokes while the body rocks forward on each pull and the hind feet patter. At speed both paws row together and the body slides.
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Select a clip in the **motion** tab of [Model Lab](https://mcbe-dev.github.io/model-lab/). The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

@@ -101,15 +101,15 @@ The [client entity](RP/entity/void_watcher.entity.json) maps the local alias `pu
 
 Each dust event emits one particle. Twelve locators surround the core and four sit in front of the eye. Summon emits 12. Idle emits 24 particles over four seconds. Glide emits 12 per cycle. Attack emits 16 around the core plus a short trail from the moving orb, hit emits four and death emits ten. Particles fall from their spawn locations. The animated projectile and satellites keep their previous timing.
 
-The Blockbench project stores the keyframes, aliases, locators and scripts without a local particle file. Blockbench may show only the rig unless a local copy of the matching vanilla falling_dust.json is assigned to the Effects track for preview. No separate editor archive is needed.
+The .bbmodel contains the keyframes, aliases, locators and scripts. Preview the clips in [Model Lab](https://mcbe-dev.github.io/model-lab/#void_hollow/void_watcher/void_watcher.bbmodel).
 
-The gallery samples the original 128×128 vanilla sheet from the external MCP cache. The renderer selects one of eight 8×8 frames by normalized age, evaluates size and rotation with MolangJS, multiplies the sampled color by the event tint and depth-tests the sprite against the model. A fixed seed makes the preview repeatable. The six static views exclude animation effects. World lighting, collision and exact engine randomness are outside this offline preview.
+The offline renderer uses a procedural dust sheet or the optional verified 128×128 vanilla atlas. The renderer selects one of eight 8×8 frames by normalized age, evaluates size and rotation with MolangJS, multiplies the sampled color by the event tint and depth-tests the sprite against the model. A fixed seed makes the preview repeatable. The six static views exclude animation effects. World lighting, collision and exact engine randomness are outside this offline preview.
 
 The tint channels and motion are based on Mojang's [Bedrock 1.21.90 sample](https://github.com/Mojang/bedrock-samples/blob/v1.21.90.3/resource_pack/particles/falling_dust.json) and [later sample](https://github.com/Mojang/bedrock-samples/blob/8f675ac1018d3c170a8cc1027421275c7867ad2b/resource_pack/particles/falling_dust.json).
 
 ## Test in Bedrock
 
-Open the saved project in Blockbench and select **Animate**. Play the six clips individually or layer hit over idle or attack. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
+Use the **motion** tab in Model Lab for individual clips. Enable both packs and commands in a test world. The manifests target Bedrock 1.21.90 or later.
 
 Run each command separately. Use the damage command while the orb grows to test a hit during attack. The last command plays the death sequence and removes the nearest watcher after 2.65 seconds.
 
@@ -140,14 +140,8 @@ The [geometry](RP/models/entity/void_watcher.geo.json) has 41 bones, 59 solid cu
 
 ## Rebuild and check
 
-With Node.js 22 or later, run `npm ci` at the repository root. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Rendering uses the [Blockbench MCP particle resolver](https://github.com/mcbe-dev/blockbench-mcp/commit/e15402573474ed78601e3e27e689521eb8f6b375). Place the MCP checkout beside this repository or set BLOCKBENCH_MCP_DIR to its absolute directory. From the product directory, populate the external cache once and run the offline renderer.
+With Node.js 22 or later, run `npm ci` at the repository root. Run `npm test` to compare the exported geometry, embedded texture, keyframes, package contents and decoded GIF timings. Run `npm run samples` at the root to optionally cache the verified particle atlas. Then run `node void_hollow/void_watcher/render.mjs` from the root. With no cache the renderer uses a local eight-frame dust approximation. The game uses its own vanilla particles.
 
-```powershell
-node ../../../blockbench-mcp/vanilla-particle.mjs v1.21.90.3 minecraft:falling_dust
-node render.mjs
-```
+The [clearance test](horns.mjs) checks the oriented boxes of the four satellites against the shell, the horns and each other at 40 samples per second, and again through state changes and hits. During arrival it checks only the horns until all four satellites have left the shell. The renderer assumes axis-aligned rest geometry, parented eye drawings, uniform body scale and linear keyframes.
 
-When using a custom MCP directory, replace the CLI path above accordingly. The reader verifies the pinned sample revision and both file hashes. A missing cache stops the render. The original sheet and effect definition stay outside the add-on and repository.
- The [clearance test](horns.mjs) checks the oriented boxes of the four satellites against the shell, the horns and each other at 40 samples per second, and again through state changes and hits. During arrival it checks only the horns until all four satellites have left the shell. The renderer assumes axis-aligned rest geometry, parented eye drawings, uniform body scale and linear keyframes.
-
-`npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. The live Blockbench viewport and in-game rendering remain unverified.
+`npm run build` regenerates the model, packs, archive and previews from the scripts. Preserve manual edits before rebuilding. The previews use offline lighting and sample the clips at 20 fps with simulated transitions in the sequence preview. Offline renders do not verify in-game playback.

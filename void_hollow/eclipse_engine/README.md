@@ -68,7 +68,7 @@ The death clip runs for 3.2 seconds. The pupil contracts as the upper and lower 
 
 Two swept ivory horns sit in sockets on the fixed brow. The twelve metal vanes turn continuously, advancing three slots each quarter turn. The inner dial counter-rotates at twice the speed. The vanes spread away from the shell before discharge.
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Select a clip in the **motion** tab of [Model Lab](https://mcbe-dev.github.io/model-lab/). The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

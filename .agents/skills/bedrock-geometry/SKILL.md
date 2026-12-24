@@ -1,6 +1,6 @@
 ---
 name: bedrock-geometry
-description: Build or debug Blockbench Bedrock geometry, rigs, pivots, locators, Box UV, per-face UV and culling.
+description: Build or debug Bedrock geometry, rigs, pivots, locators, Box UV, per-face UV and culling.
 ---
 
 # Geometry and rigs
@@ -12,7 +12,7 @@ Establish the intended view, size in blocks, contact plane and moving joints bef
 1. Lay out a front and side silhouette at 16 units per block. Center a ground prop at X=Z=0 with its feet at Y=0. Check negative spaces at the intended viewing distance. A handle that closes visually at this size needs a wider opening.
 2. Start with one cube per major mass. Add volume where an edge changes the silhouette, casts a visible step or must move. Paint shallow seams. Inspect coplanar faces at a grazing angle and remove hidden overlaps only after testing every pose.
 3. Put rigid parts on a shared bone. Parent a hinge to its housing and its moving parts to the hinge. Place the pivot on the physical pin. Rotate through both limits and the midpoint, then return to rest. Put effect locators on the moving bone so their offsets follow it.
-4. Use distinct bone names made of letters, digits and underscores. Bedrock 1.26.71.1 does not draw a bone whose name contains a hyphen, such as `wing_-1`, while Blockbench and the offline renderers show it. Build mirrored names with `side(s)` from `_build/sides.mjs`, which returns `right` or `left`. Mirror the shape first, then check asymmetric pixels, joint signs and left/right names separately. Keep grip or carrier transforms on a parent so that animating a child cannot move the entire prop.
+4. Use distinct bone names made of letters, digits and underscores. Bedrock 1.26.71.1 does not draw a bone whose name contains a hyphen, such as `wing_-1`, even if offline previews show it. Build mirrored names with `side(s)` from `_build/sides.mjs`, which returns `right` or `left`. Mirror the shape first, then check asymmetric pixels, joint signs and left/right names separately. Keep grip or carrier transforms on a parent so that animating a child cannot move the entire prop.
 
 ## Keep faces apart
 
@@ -32,7 +32,7 @@ When comparing a boss with a juvenile, count the physical body separately from p
 
 ## Trace an export
 
-For an ordinary unrotated cube in the Blockbench Bedrock exporter, the editor X interval [2, 5] becomes an exported X origin of −5 with width 3. In general use minus the far X endpoint. A pivot is a point, so negate only its X coordinate. Preserve Y and Z. When using the exporter, let it do this conversion once. Reimport a textured asymmetric test piece before hand-editing rotated or mirrored cubes.
+For an ordinary unrotated cube in a .bbmodel file, the X interval [2, 5] becomes an exported X origin of −5 with width 3. In general use minus the far X endpoint. A pivot is a point, so negate only its X coordinate. Preserve Y and Z. Apply the conversion once in the exporter. Render a textured asymmetric test piece in Model Lab before hand-editing rotated or mirrored cubes.
 
 This geometry entry fits inside the `minecraft:geometry` array. The hinge rotates about the lower edge of the bar.
 

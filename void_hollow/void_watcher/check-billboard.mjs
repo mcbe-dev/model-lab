@@ -1,3 +1,5 @@
+import {vanillaDust} from './vanilla-source.mjs'
+import {particleAtlas} from '../../_build/particle-samples.mjs'
 import assert from 'node:assert/strict'
 import {PNG} from 'pngjs'
 import {billboardSampler} from './vanilla-billboard.mjs'
@@ -39,3 +41,19 @@ assert.deepEqual(sample(0,-1),[0x8000ff,0,0,0])
 assert.deepEqual(sample(1,-1),[0,0,0x404020,0])
 assert.deepEqual(sample(0,1),[0,0,0,0])
 console.log('PASS sprite order, rotation, tint, transparency, gravity and depth')
+
+// Exercise a clean checkout even when the optional sample has been installed.
+assert.equal(particleAtlas(new URL('./missing-atlas.png',import.meta.url)),null)
+assert.throws(()=>particleAtlas(new URL(import.meta.url)),/Unexpected particle atlas/)
+for(const dust of [vanillaDust(null),vanillaDust()]){
+ assert.deepEqual(dust.cells.map(cell=>cell.x),[56,48,40,32,24,16,8,0])
+ const particle=dust.emit([0,0,0],'variable.color.r = 1;variable.color.g = 0.5;variable.color.b = 0.25;',17)
+ for(let i=0;i<8;i++){
+  const sample=particle.at(particle.life*(i+.5)/8)
+  assert.equal(sample.cell,i)
+  const frame=new PNG({width:32,height:32})
+  dust.draw([sample],()=>[16,16,0],6,frame,new Float32Array(1024))
+  assert(frame.data.some(v=>v>0),'Missing dust cell '+i)
+ }
+}
+console.log('PASS offline dust and atlas integrity')

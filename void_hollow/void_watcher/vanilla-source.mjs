@@ -1,32 +1,44 @@
 import fs from 'node:fs'
-import path from 'node:path'
-import {pathToFileURL} from 'node:url'
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
 import {PNG} from 'pngjs'
+import {particleAtlas} from '../../_build/particle-samples.mjs'
 import {billboardSampler} from './vanilla-billboard.mjs'
 
-function verified(entry){
- const bytes=fs.readFileSync(entry.file)
- assert.equal(createHash('sha256').update(bytes).digest('hex'),entry.sha256)
- return bytes
+// Falling dust parameters from Mojang/bedrock-samples v1.21.90.3.
+// The standalone renderer needs only the normalized-age row of eight cells.
+const size='variable.particle_random_3 * 0.075 + 0.075'
+const components={
+ 'minecraft:emitter_rate_instant':{num_particles:1},
+ 'minecraft:emitter_shape_point':{},
+ 'minecraft:particle_lifetime_expression':{max_lifetime:'1.44 / math.random(0.2, 1.0)'},
+ 'minecraft:particle_initial_speed':[0,0,0],
+ 'minecraft:particle_motion_dynamic':{linear_acceleration:[0,-1,0]},
+ 'minecraft:particle_motion_parametric':{rotation:'variable.particle_random_1 * 360 + variable.particle_age * 100 * (variable.particle_random_2 - 0.5)'},
+ 'minecraft:particle_appearance_tinting':{color:['variable.color.r','variable.color.g','variable.color.b',1]},
+ 'minecraft:particle_appearance_billboard':{
+  facing_camera_mode:'lookat_xyz',size:[size,size],
+  uv:{texture_width:128,texture_height:128,flipbook:{
+   base_UV:[56,0],step_UV:[-8,0],size_UV:[8,8],max_frame:8,stretch_to_lifetime:true,loop:false
+  }}
+ }
 }
-export async function vanillaDust(){
- const bridge=process.env.BLOCKBENCH_MCP_DIR??path.resolve(import.meta.dirname,'../../../blockbench-mcp')
- const {vanillaParticle}=await import(pathToFileURL(path.join(bridge,'vanilla-particle.mjs')).href)
- const client=JSON.parse(fs.readFileSync(path.join(import.meta.dirname,'RP/entity/void_watcher.entity.json')))
+
+function dustSheet(){
+ const sheet=new PNG({width:128,height:128})
+ for(let frame=0;frame<8;frame++){
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){
+   const radius=(x-3.5)**2+(y-3.5)**2
+   if(radius<1+frame*1.7+(x+y*8)%3)sheet.data.writeUInt32BE(0xffffffff,4*(y*128+frame*8+x))
+  }
+ }
+ return sheet
+}
+
+export function vanillaDust(sheet=particleAtlas()){
+ sheet??=dustSheet()
+ const client=JSON.parse(fs.readFileSync(new URL('./RP/entity/void_watcher.entity.json',import.meta.url)))
  const identifier=client['minecraft:client_entity'].description.particle_effects.purple_dust
  assert.equal(identifier,'minecraft:falling_dust')
- const version='v1.21.90.3'
- const sample=await vanillaParticle({version,identifier,offline:true})
- assert.equal(sample.commit,'d2c831e6028b60bb6bf19bc45de10b77df6eb8f0')
- const def=JSON.parse(verified(sample.particles.find(p=>p.file===sample.json)).toString('utf8'))
- assert.equal(def.particle_effect.description.identifier,identifier)
- const target='resource_pack/'+def.particle_effect.description.basic_render_parameters.texture+'.png'
- const sheet=PNG.sync.read(verified(sample.textures.find(t=>t.path===target)))
- assert.deepEqual([sheet.width,sheet.height],[128,128])
- const sampler=billboardSampler(def,sheet)
- assert.deepEqual(sampler.cells.map(c=>c.x),[56,48,40,32,24,16,8,0])
- console.log(identifier,version,sampler.cells.length,'frames from verified external PNG')
- return {...sampler,sheet}
+ const description={identifier,basic_render_parameters:{material:'particles_alpha'}}
+ return {...billboardSampler({particle_effect:{description,components}},sheet),sheet}
 }

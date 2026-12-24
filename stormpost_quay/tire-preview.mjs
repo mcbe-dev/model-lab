@@ -1,19 +1,6 @@
-import fs from 'node:fs'
-import path from 'node:path'
-import {createHash} from 'node:crypto'
-import {PNG} from 'pngjs'
+import {particleAtlas} from '../_build/particle-samples.mjs'
 
-const commit='d2c831e6028b60bb6bf19bc45de10b77df6eb8f0'
-const source='resource_pack/textures/particle/particles.png'
-const sampleDir=path.join(process.env.LOCALAPPDATA??'', 'ModellingBlockbench','bedrock-samples','v1.21.90.3')
-let texture
-try {
- const listing=JSON.parse(fs.readFileSync(path.join(sampleDir,'catalog.json'),'utf8'))
- const bytes=fs.readFileSync(path.join(sampleDir,commit,source))
- if(listing.commit===commit&&listing.files.find(([name])=>name===source)?.[1]===createHash('sha1').update('blob '+bytes.length+'\0').update(bytes).digest('hex'))texture=PNG.sync.read(bytes)
-} catch(e) {
- if(e.code!=='ENOENT')throw e
-}
+const texture=particleAtlas()
 const profile={
  // Visual recipes from the pinned vanilla atlas; deterministic velocity estimates, not engine captures.
  tire_dust:{count:7,life:[.35,.70],size:[.165,.165],uv:i=>[56-8*i,0],color:[159,152,166]},

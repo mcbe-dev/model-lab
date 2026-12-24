@@ -81,7 +81,7 @@ The front shield and two rear shields face outward at 120° intervals. Resistanc
 
 ## Movement and reactions
 
-The movement layer adds diagonal steps or a quicker trot to the current spell. The mage tucks its paws when airborne. Hits rock the hat and orb slightly later than the coat. Death stops locomotion, hides the spell pieces and tips the caster onto its side at full size. The orb drops and bounces once. In Blockbench, play the movement or hit clip over idle to reproduce these previews.
+The movement layer adds diagonal steps or a quicker trot to the current spell. The mage tucks its paws when airborne. Hits rock the hat and orb slightly later than the coat. Death stops locomotion, hides the spell pieces and tips the caster onto its side at full size. The orb drops and bounces once. The previews layer movement or hit over idle. Model Lab can inspect each clip separately.
 
 ## Views
 

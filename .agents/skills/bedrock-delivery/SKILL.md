@@ -7,11 +7,11 @@ description: Validate Bedrock art exports and produce mobile-readable renders, g
 
 ## Establish the source
 
-Use bb_status to check the editor connection and bb_list to inventory saved projects. Inspect the selected source and verify its path before opening or editing. A saved file list cannot establish that all editor tabs are saved. Leave tabs open. If a requested edit depends on unsaved work, identify the correct tab before exporting. Keep MCP installation and service work separate.
+Locate the collection generator, resource pack and project file. Check the working tree before editing. Inspect the result in Model Lab and use the same camera and animation tick for exported frames. Follow the [in-game measurement rules](../../../AGENTS.md#in-game-measurements) for live checks.
 
 ## Verify the export
 
-- Reopen the saved project. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
+- Parse the saved .bbmodel directly and load the project in Model Lab. Check texture resolution, embedded images, cube dimensions, pivot hierarchy and animation names. If the PNG encoder changed, compare decoded RGBA pixels before diagnosing a mismatch.
 - Parse JSON and check manifest dependencies, namespace IDs, geometry identifiers, asset path case, atlas keys, controller aliases, bones and locators. Check the full motion envelope. Look for accidental UV overlaps, inverted lettering, unpainted underside faces and alpha fringes.
 - Run `node _build/game.mjs`. It checks bone names, the distance between parallel faces, the end of each one-shot clip and the blend setting of each controller state. Passing it does not replace the live test below.
 - For Tide Lantern run `node etc/tide_lantern/check.mjs` and `node etc/tide_lantern/preview.mjs` from the root. The renderer expects axis-aligned boxes and uses pngjs from etc/github_octocat. It cannot evaluate arbitrary rotations, custom materials, transparency sorting or MoLang. Use a renderer that supports the product's actual geometry and motion for other projects.

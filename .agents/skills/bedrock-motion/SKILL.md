@@ -29,7 +29,7 @@ Save this clip under RP/animations. The linear example makes timing easy to insp
 
 ### Rotation signs
 
-The offline renderers must turn bones the way the game does. Positive X and Z angles in an exported animation or cube rotation turn against the axes of the geometry file, and positive Y turns with them. Convert angles with `radians()` from `_build/sides.mjs` and apply X, then Y, then Z. Blockbench keyframes use the exported angle with X and Y negated, and the exported position with X negated. Test a new renderer with an asymmetric pose on each axis and compare it with a screenshot from the game. A renderer with the wrong signs can make a bad pose look right.
+The offline renderers must turn bones the way the game does. Positive X and Z angles in an exported animation or cube rotation turn against the axes of the geometry file, and positive Y turns with them. Convert angles with `radians()` from `_build/sides.mjs` and apply X, then Y, then Z. .bbmodel keyframes use the exported angle with X and Y negated, and the exported position with X negated. Test a new renderer with an asymmetric pose on each axis and compare it with a screenshot from the game. A renderer with the wrong signs can make a bad pose look right.
 
 First map swing to animation.studio.swing in the client description and run it directly with scripts.animate. Once motion is visible, put this controller under RP/animation_controllers.
 

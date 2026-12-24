@@ -26,7 +26,7 @@ Open a model for its movement previews and continuous reel.
 
 Ground movement starts above 0.08 m/s and stops below 0.04 m/s. Running begins at 3.8 m/s and returns to walking below 3.2 m/s. The separate thresholds keep small speed changes from repeatedly switching clips. A ground transition blends for 0.1 seconds. Airborne rigs hold their last tuck until landing or entering water. Physics supplies the height of a jump. The GIFs show the local poses on repeat.
 
-Flight also responds to absolute vertical speed above 0.12 m/s. It returns to hover when horizontal speed drops below 0.04 m/s and vertical speed below 0.06 m/s. Flight transitions blend for 0.18 seconds. The thirteen Void Hollow rigs remain animation studies. Their movement clips respond to displacement and can be played directly in Blockbench. No pathfinding or attack AI was added.
+Flight also responds to absolute vertical speed above 0.12 m/s. It returns to hover when horizontal speed drops below 0.04 m/s and vertical speed below 0.06 m/s. Flight transitions blend for 0.18 seconds. The thirteen Void Hollow rigs remain animation studies. Their movement clips respond to displacement and can be previewed in Model Lab. No pathfinding or attack AI was added.
 
 ## Death and summoning
 
@@ -52,7 +52,7 @@ For a new rig, put `render.mjs` in its product directory or collection. Call `re
 
 ## Product galleries
 
-Run `node _motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved Blockbench timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
+Run `node _motion/catalog.mjs` from the repository root after rebuilding the previews. It refreshes each marked gallery from the saved .bbmodel timeline, including clip lengths and playback modes. Run `node void_hollow/docs.mjs` to refresh the collection as well. The root `node check-docs.mjs` check compares the galleries with the saved and exported clips.
 
 ## Model and animation optimization
 

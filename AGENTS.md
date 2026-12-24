@@ -1,4 +1,4 @@
-# Blockbench modeling and texture delivery
+# Model Lab modeling and texture delivery
 
 ## Language and shared resources
 
@@ -11,11 +11,18 @@ Write all documentation and commit messages in English, including titles and bod
 - Group product links by theme in the root README. Embed each theme’s existing scene by relative path and reuse existing product previews for Etc. Introduce the product in its own README.md and use relative paths to embed the previews.
 - Include a textured 3D render, directional views, an enlarged texture and a separate icon when available. Include a playable GIF for each flipbook or moving animation. For every animated entity, also render a continuous full-motion GIF that plays every exported clip, including reactions and alternate states. Embed it above the individual clips in the product README with the playback order. Use the [reel tool](_motion/README.md) to reserve a header above the model with the current name on the left, muted next name on the right, elapsed times and progress bars. Repeat short looping clips for 2–5 passes in full reels. Show the remaining passes in amber beside the current name, including the active pass, down to `x1`. Omit the counter for single-pass clips. Keep focused transition studies separate. Static display entities show their fixed poses.
 
-## Editor access
+## Independent production workflow
 
-Prefer the modelling-blockbench MCP. Its source and guide live in `../blockbench-mcp`. Handle MCP development and service management in a separate repository and session.
+Use the collection scripts for geometry, textures, animation and pack exports. Inspect and capture the result in [Model Lab](https://mcbe-dev.github.io/model-lab/). Read and write .bbmodel files directly for interchange. Do not require a desktop editor, its plugins, a bridge, an editor session or an external checkout. Preserve user edits before regenerating files.
 
-If the tools are unavailable, run `node ../blockbench-mcp/bridge.mjs bb_status` or another documented command from the signed-in user session. Distinguish saved projects from unsaved tabs. Close Blockbench only on explicit request.
+Run `npm ci` at the repository root. Run `npm run samples` only to enable the pinned vanilla particle atlas in offline collection renders. Without it the renderers generate local particle shapes. See the [project guide](README.md) for build and verification commands.
+
+## In-game measurements
+
+- Use Bedrock MCP for all Minecraft navigation, input and captures. Check its state first. The game may already be in front. Never take the user's mouse or keyboard, move the desktop cursor or force focus. Use virtual gamepad input and pause if independent control is unavailable.
+- Send every game command through Bedrock MCP `send_chat` with a leading slash. Never open the chat screen, type into chat or use the `chat` tool.
+- Use dedicated AI-free entities in an isolated world. Fix position, facing and camera, disable automatic clip selection, and trigger one named clip at a time. Verify that the actor stays fixed without repeated teleports. Compare a stationary baseline and matched animation ticks with Model Lab and its exported GIF.
+- Keep production assets unchanged during measurements. Record simulated inputs and distinguish isolated playback from production controller and AI behavior.
 
 ## Chat previews
 

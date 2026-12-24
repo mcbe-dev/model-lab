@@ -70,7 +70,7 @@ The death clip runs for 2.4 seconds. The pupil contracts as the upper and lower 
 
 A bouncy rolling trot on short sturdy legs, with hips and chest swaying against each other and the jowls lagging behind. It runs in a heavy rocking canter with flying ears.
 
-Movement responds to actual velocity. These studies have no autonomous pathfinding. Open the project in Blockbench and select Animate to inspect each clip. The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
+Movement responds to actual velocity. These studies have no autonomous pathfinding. Select a clip in the **motion** tab of [Model Lab](https://mcbe-dev.github.io/model-lab/). The in-game idle loops. Hit adds a flinch over the base motion. Death ends below the closed portal. The GIFs repeat for inspection.
 
 ## Test in Bedrock
 

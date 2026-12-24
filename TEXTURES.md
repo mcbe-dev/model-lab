@@ -8,8 +8,8 @@
 | Model | 64×64 RGBA PNG, one pixel per model unit | Enlarge the canvas and rearrange UVs when space runs out. Increase pixel density consistently across parts. |
 | Optional maps | Same UV layout as the base color | Finalize the base colors before painting material masks at matching coordinates. |
 
-1. Separate rotating parts and finalize dimensions in Edit mode. Use Box UV for cuboids or per-face UV for independent face sizes and orientations. Check text and asymmetric motifs for mirroring.
-2. For a new model, choose **Textures → Create Texture** and arrange the template in the UV editor. Rearrange existing artwork on a copy. Overlap faces only when they share a pattern. Leave padding between islands and keep connected faces within a box together.
+1. Separate rotating parts and finalize dimensions in the geometry source. Use Box UV for cuboids or per-face UV for independent face sizes and orientations. Check text and asymmetric motifs for mirroring.
+2. For a new model, allocate the atlas and lay out UV regions in the texture generator. Rearrange existing artwork on a copy. Overlap faces only when they share a pattern. Leave padding between islands and keep connected faces within a box together.
 3. Paint temporary orientation marks and inspect the front, back, top and bottom. Use a small grid to spot inconsistent pixel density. If colors bleed across edges, increase island spacing and test extending nearby colors into the padding.
 
 ### Tide Lantern Box UV map
@@ -34,7 +34,7 @@ Run `node check-textures.mjs` after installing the dependencies in [GitHub Octoc
 
 ## Painting and export
 
-- Use a 1 px pencil in Paint mode. Start with large color shapes, then add contact shadows, edge highlights and scattered scratches. Bright centers make faces look rounded. Use short highlights for metal and reserve the bright core for the lens.
+- Paint at one-pixel precision. Start with large color shapes, then add contact shadows, edge highlights and scattered scratches. Bright centers make faces look rounded. Use short highlights for metal and reserve the bright core for the lens.
 - Draw the icon silhouette first. Check the main light and dark shapes at native size. Inspect thin lines and translucent edges against light and dark backgrounds. Use nearest-neighbor scaling.
 - Preserve working layers and export PNGs with alpha. Use lowercase filenames and omit extensions in resource pack texture references. The geometry’s `texture_width` and `texture_height` define the UV coordinate space. They match the PNG dimensions in this example.
 - Reference icons in `item_texture.json` and model textures in the client entity and attachable. Blocks use `terrain_texture.json`. Terrain mipmap changes can affect other blocks. For a moving lens, consider animating a bone or swapping textures through a render controller. Verify support before using a block flipbook on an icon.

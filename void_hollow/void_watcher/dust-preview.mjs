@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import {clips,route,hits,frame} from './playback.mjs'
 
 import {vanillaDust} from './vanilla-source.mjs'
-const {emit,draw}=await vanillaDust()
+const {emit,draw}=vanillaDust()
 export const drawDust=draw
 const model=JSON.parse(fs.readFileSync('RP/models/entity/void_watcher.geo.json'))['minecraft:geometry'][0]
 const locators=model.bones.find(b=>b.name==='core').locators

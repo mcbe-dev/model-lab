@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
+import {atlasPath} from './particle-samples.mjs'
 import {owners,parallel,run,json,hash,digest} from './common.mjs'
 import {product,changes,snapshot} from './plan.mjs'
 import {products} from '../products.mjs'
@@ -24,7 +25,8 @@ const inputs=(list,owner)=>list.filter(f=>own(f,owner)&&(/\.(mjs|txt)$/.test(f)|
 const assets=list=>list.filter(f=>/\.(gif|png|bbmodel|mcaddon)$/.test(f))
 const allOutputs=(list,owner)=>list.filter(f=>own(f,owner)&&!f.endsWith('.md')&&!f.endsWith('.mjs'))
 const before=baseline?{}:snapshot(assets(initial))
-const common=snapshot(shared.filter(f=>!f.endsWith('.md')))
+const sharedFiles=snapshot(shared.filter(f=>!f.endsWith('.md')))
+const sampleUsers=new Set(['aurora_caravan','cinder_foundry','meridian_vault','stormpost_quay','void_hollow'])
 const tasks=[]
 async function optimize(kind,paths){
  if(!paths.length)return
@@ -35,6 +37,7 @@ async function optimize(kind,paths){
  finally{fs.unlinkSync(manifest)}
 }
 for(const owner of targets){
+ const common=sampleUsers.has(owner)?{...sharedFiles,particleAtlas:hash(atlasPath)}:sharedFiles
  const state=cache+'/'+owner.replaceAll('/','-')+'.json'
  const prev=!force&&fs.existsSync(state)?json(state):{}
  const source=inputs(initial,owner)

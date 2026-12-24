@@ -18,6 +18,7 @@
   ],
   "scripts": {
     "build": "node _build/pipeline.mjs",
+    "samples": "node _build/particle-samples.mjs",
     "test": "node _build/test.mjs",
     "auditModels": "node _build/audit.mjs",
     "playground": "node _viewer/serve.mjs",

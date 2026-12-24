@@ -100,17 +100,21 @@ Run `node check-docs.mjs` from the repository root to parse JSON examples and ch
 
 ## Modeling workflow
 
+Use the collection scripts to author geometry, textures and motion. [Model Lab](https://mcbe-dev.github.io/model-lab/) reads the project files directly for previews and capture. No desktop editor or editor service is required. The .bbmodel export remains available for interchange.
+
+Run `npm ci` at the root. Collection renderers work offline with generated particle shapes. To use the original particle atlas instead, run `npm run samples` once. It verifies the SHA-256 digest of [Mojang's pinned Bedrock sample](https://github.com/Mojang/bedrock-samples/tree/d2c831e6028b60bb6bf19bc45de10b77df6eb8f0) and stores it under `_build/.cache/particles/`. The atlas stays outside the add-ons and website.
+
 1. **Choose the use case and scale.** For an inventory icon, connect the item to the icon atlas. A held model does not guarantee 3D rendering in inventory, on the ground or in an item frame. For a block-shaped inventory item, use a matching block and item ID, enable `replace_block_item` in `minecraft:block_placer`, omit the sprite icon and put `item_display_transforms` beside the geometry’s bones. Test placement and each display context separately.
-2. **Start a Bedrock Model in Blockbench.** Use 16 units per block and center the origin on the floor. Block out the silhouette from the front and side. Reserve cubes for details that need depth. Adjust overlapping faces to prevent flicker. Paint rivets and grooves onto the texture.
-3. **Group moving parts in the Outliner.** Tide Lantern groups `lens` and `handle` under `base`. Test the handle around its hinge at [0, 12, 0] and check for collisions. Use unique bone names and update animation and render controller references after renaming bones.
-4. **Lay out UVs before painting.** Follow the [texture guide](TEXTURES.md). After resizing parts in Edit mode, inspect the back and underside in Paint mode.
-5. **Save and export.** Save the editable project as a `.bbmodel`. Export Bedrock geometry and PNGs separately to the resource pack. The embedded PNG and exported PNG are independent copies. Keep bones and UVs in sync across both models while preserving the held model’s root. Draw the icon separately.
+2. **Define the model in its collection generator.** Use 16 units per block and center the origin on the floor. Block out the silhouette from the front and side. Reserve cubes for details that need depth. Adjust overlapping faces to prevent flicker. Paint rivets and grooves onto the texture.
+3. **Group moving parts by bone.** Tide Lantern groups `lens` and `handle` under `base`. Test the handle around its hinge at [0, 12, 0] and check for collisions. Use unique bone names and update animation and render controller references after renaming bones.
+4. **Lay out UVs before painting.** Follow the [texture guide](TEXTURES.md). After resizing parts, inspect the back and underside in Model Lab.
+5. **Save and export.** Generate the editable .bbmodel from the same sources. Export Bedrock geometry and PNGs separately to the resource pack. The embedded PNG and exported PNG are independent copies. Keep bones and UVs in sync across both models while preserving the held model’s root. Draw the icon separately.
 
 ## How Tide Lantern connects to Bedrock
 
 ### Held item
 
-The behavior pack item and resource pack attachable share the ID `modelling:tide`. The held geometry uses `geometry.modelling.tide_held`. For format 1.16.0 or later, select **Edit Binding → Item Slot** on a single top-level group. Verify that `binding` is `q.item_slot_to_bone_name(c.item_slot)`. In this example, `grip_root` contains `base`. For armor, check the head, body and limb bones for each slot.
+The behavior pack item and resource pack attachable share the ID `modelling:tide`. The held geometry uses `geometry.modelling.tide_held`. For format 1.16.0 or later, set the item slot binding on a single top-level group. Verify that `binding` is `q.item_slot_to_bone_name(c.item_slot)`. In this example, `grip_root` contains `base`. For armor, check the head, body and limb bones for each slot.
 
 The default `controller.render.item_default` uses both default and enchanted materials and textures. The `scripts.animate` list runs `hold`, which selects the pose with `c.is_first_person`. The initial values came from the wiki’s bow pose. Align the handle with the palm one axis at a time, then adjust rotation and scale. If the model appears at the feet, check the format and binding. If it disappears, check hand visibility, camera framing and culling bounds.
 
@@ -120,7 +124,7 @@ Use `modelling:tide_display` in both the behavior pack’s `entities/` and the r
 
 The default render controller uses Geometry.default, Texture.default and Material.default from the client definition. For variants, define geometry as a string, textures as an array and materials as bone mappings in `RP/render_controllers/`. Register the controller on the client entity.
 
-Create bone keyframes in Animate and export to `RP/animations/`. Map each full ID to an alias in `animations` and call it from `scripts.animate`. Use `animation_controllers` for transitions between states such as idle and walking.
+Define bone keyframes in the motion generator and export to `RP/animations/`. Map each full ID to an alias in `animations` and call it from `scripts.animate`. Use `animation_controllers` for transitions between states such as idle and walking.
 
 ## Incremental builds
 

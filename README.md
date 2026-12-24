@@ -1,5 +1,7 @@
 # Minecraft Bedrock modeling and textures
 
+[Open Model Lab](https://mcbe-dev.github.io/modeling/) to rotate models, play animation clips and export GIFs. See the [viewer guide](_viewer/README.md) for local and command-line use.
+
 Browse eleven themed collections and three [individual projects](etc/). Open a collection for its models, animation reels and setup instructions.
 
 ## [SkyGear Workshop](skygear_workshop/)

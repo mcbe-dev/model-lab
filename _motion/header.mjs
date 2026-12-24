@@ -22,15 +22,17 @@ export function remaining(entry,tick){
  const elapsed=Math.max(0,tick-entry.start-entry.lead)
  return Math.max(1,entry.repeats-Math.floor(elapsed/entry.ticks))
 }
+export const headerHeight=w=>49*(w>=720?3:2)
 export function header(im,entries,tick,total){
  const index=entries.findLastIndex(e=>e.start<=tick)
  const current=entries[index],next=entries[index+1]
- const w=im.width,s=w>=720?3:2,pad=7*s,h=49*s
- const data=Buffer.alloc(w*h*4+im.data.length)
+ const w=im.width,s=w>=720?3:2,pad=7*s,h=headerHeight(w)
+ const data=typeof Buffer==='undefined'?new Uint8Array(w*h*4+im.data.length):Buffer.alloc(w*h*4+im.data.length)
+ const pixels=new DataView(data.buffer,data.byteOffset,data.byteLength)
  data.set(im.data,w*h*4)
  function rect(x,y,width,height,color){
   const pixel=colors[color]*256+255
-  for(let j=y;j<y+height;j++)for(let i=x;i<x+width;i++)data.writeUInt32BE(pixel,(j*w+i)*4)
+  for(let j=y;j<y+height;j++)for(let i=x;i<x+width;i++)pixels.setUint32((j*w+i)*4,pixel)
  }
  function label(value,y,size,color,right=false,offset=0){
   const text=(color===6?value:value.toUpperCase()).replaceAll('_',' ')
@@ -48,14 +50,17 @@ export function header(im,entries,tick,total){
  label('NEXT',4*s,s-1,2,true)
  const count=remaining(current,tick)
  const extra=count?3:0
- const size=Math.min(s,Math.floor((w-3*pad)/(6*(current.key.length+extra+(next??entries[0]).key.length))))
+ const size=Math.max(1,Math.min(s,Math.floor((w-3*pad)/(6*(current.key.length+extra+(next??entries[0]).key.length)))))
  label(current.key,11*s,size,1)
  if(count)label('x'+count,11*s,size,6,false,(current.key.length+1)*6*size)
  label((next??entries[0]).key,11*s,size,2,true)
  const clock=t=>(t/20).toFixed(2)
  const end=next?.start??total
- label(clock(tick-current.start+1)+'/'+clock(end-current.start)+'S',23*s,s,3)
- label('TOTAL '+clock(tick+1)+'/'+clock(total)+'S',23*s,s,2,true)
+ const elapsed=clock(tick-current.start+1)+'/'+clock(end-current.start)+'S'
+ const full='TOTAL '+clock(tick+1)+'/'+clock(total)+'S'
+ const font=Math.min(s,Math.floor((w-3*pad)/(6*(elapsed.length+full.length))))
+ label(elapsed,23*s,font,3)
+ label(full,23*s,font,2,true)
  const width=w-2*pad
  rect(pad,36*s,width,3*s,4)
  rect(pad,36*s,Math.round(width*(tick-current.start+1)/(end-current.start)),3*s,3)

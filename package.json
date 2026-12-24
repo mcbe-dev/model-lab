@@ -19,13 +19,24 @@
   "scripts": {
     "build": "node _build/pipeline.mjs",
     "test": "node _build/test.mjs",
-    "auditModels": "node _build/audit.mjs"
+    "auditModels": "node _build/audit.mjs",
+    "playground": "node _viewer/serve.mjs",
+    "build:web": "node _viewer/build.mjs",
+    "test:web": "node --test _viewer/particlefx/optimizer.test.js && node _viewer/playback.test.mjs && node _viewer/parity.test.mjs && node _viewer/particles.test.mjs",
+    "gif": "node _viewer/export.mjs"
   },
   "dependencies": {
+    "@jsquash/oxipng": "2.3.0",
     "fflate": "0.8.4",
     "gifenc": "1.0.3",
+    "gifsicle-wasm-browser": "1.5.19",
+    "molangjs": "1.6.6",
     "omggif": "1.0.10",
     "pngjs": "7.0.0",
-    "molangjs": "1.6.6"
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1"
   }
 }

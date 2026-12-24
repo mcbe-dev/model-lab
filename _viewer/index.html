@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Lab · Bedrock</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><b><span class="mark">◈</span> MODEL LAB</b><small>BEDROCK / MOTION</small><a id="source" download>↓ Project</a></header>
+<main><aside><div class="filters"><input id="search" type="search" placeholder="Find a model" aria-label="Find a model"><select id="theme" aria-label="Collection"><option value="">All collections</option></select></div>
+<div id="library"></div></aside>
+<section id="stage"><div class="title"><div><small id="collection"></small><h1 id="name">Loading…</h1></div><button id="reset">Reset view</button></div>
+<canvas id="screen" aria-label="3D view. Drag to orbit and scroll to zoom."></canvas>
+<footer><div id="now" hidden><span id="current"></span><b id="passes"></b><span id="next"></span></div><small id="status" role="status">Drag to orbit · Scroll to zoom</small>
+<div class="playback"><button id="play" aria-label="Play or pause">Ⅱ</button><input id="time" aria-label="Time" type="range" step=".05" min="0" value="0"><output id="clock"></output></div></footer></section>
+<article><fieldset id="settings">
+<h2>Animation</h2><label>Clip<select id="clip"></select></label>
+<details id="schedule" hidden><summary>ALL · Repeat counts</summary><div id="counts"></div><button id="defaults">Restore defaults</button></details>
+<label id="trackRow">Tracks<select id="tracks"><option value="game">Bedrock</option><option value="editor">Blockbench</option></select></label>
+<label>Playback speed<select id="speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+<label>Particles <small id="fxcount"></small><input type="checkbox" id="particles" checked></label>
+<details><summary>MoLang inputs</summary>
+<label>Ground speed · m/s<input type="number" min="0" max="100" id="ground" value="0"></label>
+<label>Head yaw · degrees<input id="yaw" type="number" min="-180" max="180" value="0"></label>
+<label>On ground<input id="floor" type="checkbox" checked></label>
+<label>Riding<input id="ride" type="checkbox"></label>
+<small>Applies to expressions in the selected clip. Controllers are not simulated.</small></details>
+<details><summary>Rider positions</summary><p id="seats"></p><button id="add">+ Add seat</button><small>Local offsets in blocks. Changes stay in this browser.</small></details>
+<h2>Scene</h2>
+<label>Projection<select id="projection"><option value="perspective">Perspective</option><option value="ortho">Orthographic</option></select></label>
+<label id="glowRow" hidden>Emissive material<input type="checkbox" id="glow" checked></label>
+<label>Checkerboard floor<input id="board" type="checkbox" checked></label>
+<label for="brightness">Ambient brightness <output id="level" for="brightness">100%</output></label>
+<input id="brightness" type="range" min="0" max="100" value="100">
+<small>Experimental · Dim the scene to inspect emissive parts.</small>
+<h2>Export</h2><label>Resolution<select id="size"><option>256</option><option selected>384</option><option>512</option><option>768</option></select></label>
+<label>Background<input id="color" type="color" value="#18252c"></label>
+<label>Loop<input id="loop" type="checkbox" checked></label>
+<label>Progress header<input id="header" type="checkbox"></label>
+<label>Lossless optimization<input type="checkbox" id="optimize" checked></label>
+<button id="save" disabled>Export GIF ↓</button>
+<button id="png" disabled>Current frame PNG ↓</button>
+<small id="result" role="status"></small><small id="info"></small>
+</fieldset>
+<div id="encoding" hidden role="status"><output id="percent"></output><progress id="bar" value="0" max="100" aria-label="Export progress"></progress></div></article></main>
+<script type="module" src="app.js"></script></body></html>

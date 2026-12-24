@@ -161,6 +161,7 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
   assert.deepEqual([image.width,image.height],[event.description.texture_width,event.description.texture_height])
   for(let i=3;i<image.data.length;i+=4)assert(!image.data[i]||image.data[i]>=128)
  }
+ assert(client.scripts.pre_animation.some(s=>s.startsWith('v.hurt = v.void_wake >= 3.0 && !(')&&s.endsWith('v.hp = q.health;')),id+' crossing hit guard')
  assert(client.scripts.pre_animation.some(s=>s.includes('math.min('+actions[client.animations.death].animation_length+', v.void_fade')))
  assert.deepEqual(controls[mask].overlay_color,controls[mask].is_hurt_color)
  assert.deepEqual(controls[mask].overlay_color,controls[mask].on_fire_color)

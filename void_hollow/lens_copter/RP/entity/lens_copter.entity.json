@@ -58,7 +58,7 @@
           "v.rate_stern = 900;"
         ],
         "pre_animation": [
-          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.hurt = v.void_wake >= 3.0 && !(!q.is_alive || q.property('modelling:dying')) && (v.hp ?? q.health) > q.health; v.hp = q.health;",
           "v.void_wake = math.min(3.0, v.void_wake + q.delta_time);",
           "v.void_fade = (!q.is_alive || q.property('modelling:dying')) ? math.min(2.4, v.void_fade + q.delta_time) : 0.0;",
           "v.pace_rotor = v.pace_rotor + (v.rate_rotor - v.pace_rotor) * math.min(1.0, q.delta_time * 5.0);",

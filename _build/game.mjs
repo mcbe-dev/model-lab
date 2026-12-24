@@ -40,8 +40,14 @@ for(const dir of products){
   }
   // Void Hollow checks its scaled juveniles and eyelid drawings itself.
   if(dir.startsWith('void_hollow/'))continue
-  const solid=geo.bones.filter(b=>!hidden.has(b.name)&&!b.name.includes('_frame_')).flatMap(b=>b.cubes??[])
-  assert.deepEqual(conflicts(solid,clearance-.01).map(pair=>pair.map(c=>c.origin.join())),[],path.basename(file)+' has faces that flicker at a distance')
+  // SkyGear exposes one fill stage at a time over the fixed mesh.
+  const sieve=dir==='skygear_workshop/skygear_sieve'
+  if(sieve)assert.deepEqual(geo.bones.map(b=>b.name),['root',...Array.from({length:8},(_,i)=>'content_'+(i+1))])
+  const poses=sieve?geo.bones.slice(1).map(fill=>[geo.bones[0],fill]):[geo.bones]
+  for(const pose of poses){
+   const solid=pose.filter(b=>!hidden.has(b.name)&&!b.name.includes('_frame_')).flatMap(b=>b.cubes??[])
+   assert.deepEqual(conflicts(solid,clearance-.01).map(pair=>pair.map(c=>c.origin.join())),[],path.basename(file)+' has faces that flicker at a distance')
+  }
  }
 }
 console.log('PASS in-game rules',bones,'bones',clips,'clips',states,'states')

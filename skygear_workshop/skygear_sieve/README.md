@@ -12,7 +12,7 @@ The mesh previews begin with the bare frame and then show string, flint, iron, g
 
 ## Mesh materials
 
-All six samples use the same hand sieve, camera and lighting. All six inventory icons use the stepped corners and notched edges of the diamond mesh in their own material colors. The installed mesh uses one 14 × 14 plane at Y = 9.98. Its two faces share the same 96 opaque texels, with the underside aligned to the top. The openings stay transparent.
+All six samples use the same hand sieve, camera and lighting. All six inventory icons use the stepped corners and notched edges of the diamond mesh in their own material colors. The installed mesh uses one 14 × 14 plane at Y = 9.75, a quarter unit below the active fill. Its two faces share the same 96 opaque texels, with the underside aligned to the top. The openings stay transparent.
 
 | Material | Item | Installed texture | Fitted to the hand sieve |
 | --- | :---: | :---: | :---: |

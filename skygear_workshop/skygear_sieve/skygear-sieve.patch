@@ -2244,7 +2244,7 @@ index 69931a12..0a5d40fc 100644
 +            {
 +              "origin": [
 +                -7,
-+                9.98,
++                9.75,
 +                -7
 +              ],
 +              "size": [
@@ -3001,7 +3001,7 @@ index 10879b3a..4105ea62 100644
 +// underneath so the two faces show the same knots at the same positions.
 +func meshPlane() cubeJSON {
 +	return cubeJSON{
-+		Origin: [3]float64{-7, 9.98, -7},
++		Origin: [3]float64{-7, 9.75, -7},
 +		Size:   [3]float64{14, 0, 14},
 +		UV: map[string]face{
 +			"up":   {UV: [2]float64{1, 1}, Size: [2]float64{14, 14}, Material: "mesh"},
@@ -3298,7 +3298,7 @@ index 00000000..0d76414d
 +
 +func TestFlatSieveMesh(t *testing.T) {
 +	m := meshPlane()
-+	if m.Size != [3]float64{14, 0, 14} || m.Origin != [3]float64{-7, 9.98, -7} || len(m.UV) != 2 {
++	if m.Size != [3]float64{14, 0, 14} || m.Origin != [3]float64{-7, 9.75, -7} || len(m.UV) != 2 {
 +		t.Fatal(m)
 +	}
 +	top, bottom := m.UV["up"], m.UV["down"]

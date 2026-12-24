@@ -112,7 +112,7 @@ def gif(stem,frames,duration):
             im.seek(i)
             assert im.info['duration']==duration[i]
 planes=[c for c in bones[0]['cubes'] if any(f.get('material_instance')=='mesh' for f in c['uv'].values())]
-assert len(planes)==1 and planes[0]['size']==[14,0,14] and set(planes[0]['uv'])=={'up','down'}
+assert len(planes)==1 and planes[0]['size']==[14,0,14] and planes[0]['origin'][1]==9.75 and set(planes[0]['uv'])=={'up','down'}
 icons=[]
 for tier in tiers:
     icon=Image.open(rp/'textures/items'/('mesh_'+tier+'.png')).convert('RGBA')

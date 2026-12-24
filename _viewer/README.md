@@ -30,7 +30,7 @@ Opaque cutout particles draw before the actor. Blended and additive sprites draw
 
 ## PNG and GIF downloads
 
-With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Run `node _viewer/occlusion.test.mjs` for the Chrome depth and particle probe on both the canvas and multisampled export target. Pass a deployed URL ending in a slash to test the published site.
+With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Run `node _viewer/occlusion.test.mjs` for the Chrome depth and particle probe on both the canvas and multisampled export target. Set `PORTAL_CAPTURE` to an output directory to save the two middle poses at eight camera positions per model. Set `PORTAL_REFERENCE=1` as well to draw a separate diagnostic image with exact ground-plane clipping on the body. Both images use the same energy texture stage. This plane is only used in the test, never in the viewer or export path. Pass a deployed URL ending in a slash to the Chrome download test to check the published site.
 
 **Current frame PNG** captures the current pose at the selected resolution. **Lossless optimization** runs on the device in a dedicated worker for each download. The [ParticleFX optimizer](particlefx/optimizer.js) uses jSquash OxiPNG and gifsicle with the [bundled codecs](particlefx/codecs.txt). Only a smaller file with identical decoded pixels and playback timing replaces the original. If verification fails or the worker is unavailable the original is downloaded.
 

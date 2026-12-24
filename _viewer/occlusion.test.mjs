@@ -41,11 +41,12 @@ try{
    renderer.setRenderTarget(null)
    const read=async url=>(await fetch(url)).json()
    const catalog=read('catalog.json')
-   window.check=async id=>{
+   window.check=async ({id,reference})=>{
     const item=(await catalog).find(c=>c.id===id)
     const scene=new T.Scene()
-    const art=await new T.TextureLoader().loadAsync(item.pack.skin)
-    art.magFilter=art.minFilter=T.NearestFilter
+    const maps=await Promise.all(item.energy.maps.map(url=>new T.TextureLoader().loadAsync(url)))
+    for(const map of maps)map.minFilter=map.magFilter=T.NearestFilter
+    const art=maps[0]
     const body=new T.MeshLambertMaterial({map:art,side:T.DoubleSide,alphaTest:.001})
     const clips=(await read(item.pack.motion)).animations
     const r=createRig(await read(item.file),[body],clips)
@@ -59,6 +60,8 @@ try{
      const camera=fieldCamera({eye:pos,target:[0,0,0],origin:[0,-.01,0],yaw:0,scale,width,height,fx:height*.8660254,fy:height*.8660254})
      const clip=Object.keys(clips).find(n=>n.endsWith('.'+name))
      r.pose(clip,t,{},camera)
+     const level=item.energy.levels[name]?.findLast(([at])=>at<=t+1e-6)?.[1]??0
+     body.map=maps[level]
      portal.update(enabled?clip:'idle',t)
      renderer.setRenderTarget(offscreen?target:null)
      renderer.render(scene,camera)
@@ -82,6 +85,15 @@ try{
       const ref=draw(clip,t,az,el,true,false)
       let mismatch=0
       for(let i=0;i<live.length;i+=4)if(!!(live[i]||live[i+1]||live[i+2])!==!!(exported[i]||exported[i+1]||exported[i+2]))mismatch++
+      if(reference){
+       // An independent test oracle only. The live renderer always samples the pack.
+       renderer.localClippingEnabled=true
+       body.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),0)]
+       draw(clip,t,az,el,false,false)
+       frames[(clip==='summon'?'s1':'d1')+'-'+key+'-ideal']=renderer.domElement.toDataURL().split(',')[1]
+       body.clippingPlanes=null
+       renderer.localClippingEnabled=false
+      }
       result.push([clip,key,area(live),area(exported),area(ref),mismatch])
      }
     }
@@ -90,7 +102,7 @@ try{
     }
     portal.dispose()
     r.root.traverse(o=>{o.geometry?.dispose();for(const m of [o.material].flat())m?.dispose()})
-    art.dispose()
+    for(const map of maps)map.dispose()
     return {result,frames}
    }
   `
@@ -99,7 +111,7 @@ try{
  const out=process.env.PORTAL_CAPTURE
  if(out)fs.mkdirSync(out,{recursive:true})
  for(const id of process.argv.length>2?process.argv.slice(2):['gloom_toad']){
-  const {result,frames}=await page.evaluate(id=>window.check(id),id)
+  const {result,frames}=await page.evaluate(input=>window.check(input),{id,reference:!!process.env.PORTAL_REFERENCE})
   if(out)for(const [key,data] of Object.entries(frames))fs.writeFileSync(path.join(out,id+'-'+key+'.png'),Buffer.from(data,'base64'))
   console.log(id,JSON.stringify(result))
   for(const [clip,view,live,exported,ref,diff] of result){

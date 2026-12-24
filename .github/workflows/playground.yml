@@ -33,6 +33,7 @@ jobs:
       - run: npm ci
       - run: npm run test:web
       - run: npm run build:web
+      - run: node _viewer/client-motion.test.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _build/.cache/playground

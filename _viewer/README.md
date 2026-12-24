@@ -12,7 +12,7 @@ The library loads small PNG thumbnails first. Visible cards switch to their idle
 
 Animated models open on **ALL**. This uses the [shared reel order](../_motion/playlist.mjs), three transition ticks between clips and a six-tick hold at the end. Short loops under two seconds play two to five times by default. Expand **ALL · Repeat counts** to set one to five passes per clip. Changes apply to playback and export and persist per project in this browser. **Restore defaults** clears the overrides. The amber counter includes the current pass.
 
-**Tracks** defaults to **Bedrock** when the resource pack is present. This reads the original bone tracks and uses the editor hierarchy. Choose **Project (.bbmodel)** for project tracks such as baked wheel turns. Controller variables absent from an isolated clip default to zero. A stationary wheel in a speed-driven clip can be intentional.
+**Tracks** defaults to **Bedrock** when the resource pack is present. This reads the original bone tracks and uses the editor hierarchy. Choose **Project (.bbmodel)** for project tracks such as baked wheel turns. Bedrock tracks read the client variables calculated for the current frame. A missing variable defaults to zero. To preview speed-driven wheels, set **Ground speed** to 4 m/s and select the wheel clip if the pack supplies one separately.
 
 ## Scene
 
@@ -32,7 +32,9 @@ Entity projects are drawn the way RenderDragon draws them in Bedrock 1.26.71.1 (
 - `backFace` applies to faces turned to the camera and `frontFace` to the others.
 - A plain alpha test drops texels below 0.5. Emissive and color-change materials drop only transparent texels. `entity_dissolve_layer0` multiplies texture alpha by overlay alpha before the test.
 
-The [script state](entity-state.mjs) of an isolated clip is replayed from its start: `initialize`, `pre_animation`, the controller's `on_entry` and `on_exit` events and the clip's `timeline`. Clips outside the initial controller state start after five seconds of idle time. These variables drive the render controllers and an `anim_time_update` that names a single running variable. Bone tracks still use the inputs described under **Playback**.
+The [script state](entity-state.mjs) of an isolated clip is replayed from its start: `initialize`, `pre_animation`, the controller's `on_entry` and `on_exit` events and the clip's `timeline`. Clips outside the initial controller state start after five seconds of idle time. The render controllers and bone tracks read the same client state. A single running variable can also drive `anim_time_update`.
+
+After `npm run build:web`, run `node _viewer/client-motion.test.mjs` to check variable-driven tracks across the built catalog at rest and at 4 m/s.
 
 Hurt and fire tints, entity shadows and Vibrant Visuals are not drawn. Projects without a client entity, such as blocks and held items, use a plain two-sided alpha test.
 

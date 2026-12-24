@@ -1,6 +1,6 @@
 from pathlib import Path
 from PIL import Image,ImageDraw
-from math import cos,pi
+from math import cos,sin,pi,radians
 import json,uuid,base64,zipfile,os,sys
 sys.dont_write_bytecode=True
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -22,11 +22,18 @@ slots={}
 bones=[]
 def group(n,x=0,y=0,z=0):
     bones.append(dict(name=n,pivot=[x,y,z],cubes=[]))
-def cube(m,x,y,z,w,h,d,a=0):
+def cube(m,x,y,z,w,h,d,a=0,*,inflate=0):
     key=m,w,h,d
     slots[key]=None
     c=dict(origin=[x-w/2,y-h/2,z-d/2],size=[w,h,d],uv=key)
-    if a: c.update(pivot=bones[-1]['pivot'],rotation=[0,0,a])
+    if inflate: c['inflate']=inflate
+    if a:
+        # Rotate the center once. A cube-local pivot keeps the oriented
+        # box used for depth checks identical to the rendered tooth.
+        px,py,_=bones[-1]['pivot']
+        co,si=cos(radians(-a)),sin(radians(-a))
+        x,y=round(px+(x-px)*co-(y-py)*si,7),round(py+(x-px)*si+(y-py)*co,7)
+        c.update(origin=[x-w/2,y-h/2,z-d/2],pivot=[x,y,z],rotation=[0,0,a])
     bones[-1]['cubes'].append(c)
 group('frame')
 cube(5,0,1.5,0,24,3,16)
@@ -37,18 +44,18 @@ for s in [-1,1]:
     cube(2,x,10,0,4,16,8)
     cube(3,x,20,4,3,22,3)
     for y in [4,15,29]:
-        cube(0,x,y,2 if y==29 else 0,5,3,8 if y==29 else 11)
+        cube(0,x,y,2 if y==29 else 0,5,3,8 if y==29 else 11,inflate=.24 if y==15 else 0)
         if y==15: cube(4,x,y,-6,2,2,1)
     cube(0,x,9,-4.5,4,1,1)
-    cube(0,x,2,0,5,3,17)
-cube(3,0,24,1,21,12,6)
+    cube(0,x,2,0,5,3,17,inflate=.24)
+cube(3,0,24,1,21,12,6,inflate=-.24)
 cube(0,0,24,-1.95,19,11,1)
-cube(2,-9,23,-2,3,10,1)
+cube(2,-9,23,-2,3,10,1,inflate=.24)
 cube(0,-9,23,-3,3,2,1)
 cube(2,0,25,4,15,10,2)
-cube(0,0,30.5,2,24,3,9)
+cube(0,0,30.5,2,24,3,9,inflate=.24)
 cube(2,0,32.5,2,20,1,7)
-cube(0,0,17,1,19,2,6)
+cube(0,0,17,1,19,2,6,inflate=.24)
 for side in [-1,1]:
     cube(4,side*7,17,-2.5,3,1,1)
     cube(0,side*11.5,9,0,1,7,4)
@@ -58,8 +65,8 @@ cube(0,0,16,-4.5,6,1,5)
 for side in [-1,1]:
     cube(0,side*3,16,-9,2,2,4)
 cube(1,0,16,-7.5,5,1,1)
-for x in [0,9]: cube(4,x,24,-2,2,2,2)
-cube(0,0,24,5.25,8,8,2)
+for x in [0,9]: cube(4,x,24,-1.75 if x else -2,2,2,2)
+cube(0,0,24,5.25,8,8,2,inflate=.24)
 cube(1,0,24,6.5,5,5,1)
 cube(4,0,24,7.5,3,3,1)
 for x in [-6,6]:
@@ -71,7 +78,7 @@ for x,n,r in [(0,12,6),(9,6,3)]:
         a=i*360/n
         cube(1 if not x else 4,x,24+r-.5,-4,1,2,3,a)
     for i in range(3):
-        cube(1 if not x else 0,x,24,-4.07-i*.045,6 if not x else 2,9 if not x else 4,3,i*60)
+        cube(1 if not x else 0,x,24,-3.75-i*.25,6 if not x else 2,9 if not x else 4,2,i*60)
     cube(0,x,24,-6.16,4 if not x else 3,4 if not x else 3,1)
     cube(4,x,24,-7.16,2,2,1)
     if not x:
@@ -121,7 +128,7 @@ for b in bones:
         label=n+'_'+str(i)
         x,y,z=c['origin']
         w,h,d=c['size']
-        elements.append(dict(name=label,type='cube',uuid=uid(label),to=[-x,y+h,z+d],origin=g['origin'],rotation=c.get('rotation',[0]*3),box_uv=True,uv_offset=c['uv'],faces={f:dict(texture=0,uv=[0,0,1,1]) for f in 'north south east west up down'.split()},**{'from':[-x-w,y,z]}))
+        elements.append(dict(name=label,type='cube',uuid=uid(label),to=[-x,y+h,z+d],origin=mirror(c.get('pivot',b['pivot'])),inflate=c.get('inflate',0),rotation=c.get('rotation',[0]*3),box_uv=True,uv_offset=c['uv'],faces={f:dict(texture=0,uv=[0,0,1,1]) for f in 'north south east west up down'.split()},**{'from':[-x-w,y,z]}))
         g['children'].append(uid(label))
     if n=='frame': continue
     ch='position' if n=='ram' else 'rotation'
@@ -156,7 +163,7 @@ save('BP/entities/press.json',{'format_version':'1.21.90','minecraft:entity':dic
     components={'minecraft:collision_box':dict(width=1.45,height=2),'minecraft:physics':dict(has_gravity=False,has_collision=True),'minecraft:persistent':{},'minecraft:pushable':dict(is_pushable=False,is_pushable_by_piston=False),'minecraft:interact':dict(interactions=[interaction])},
     component_groups={busy:{'minecraft:variant':dict(value=1),'minecraft:timer':dict(time=1.8,looping=False,time_down_event=dict(event=stop,target='self'))}},
     events={start:{'add':dict(component_groups=[busy])},stop:{'remove':dict(component_groups=[busy])}})})
-version=[1,0,0]
+version=[1,0,1]
 for p in ['BP','RP']:
     manifest=dict(format_version=2,header=dict(name='Workshop Press '+p,description='Hand-fed iron sheet press',uuid=uid(p),version=version,min_engine_version=[1,21,90]),modules=[dict(type='data' if p=='BP' else 'resources',uuid=uid(p+'module'),version=version)])
     if p=='BP': manifest['dependencies']=[dict(uuid=uid('RP'),version=version)]

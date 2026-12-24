@@ -47,12 +47,13 @@ for b in bones.values():
 def boxes(n,angle):
     x,y,z=bones[n]['pivot']
     for c in bones[n]['cubes']:
-        a=math.radians(angle+c.get('rotation',[0]*3)[2])
+        a=math.radians(-angle-c.get('rotation',[0]*3)[2])
         co,si=math.cos(a),math.sin(a)
         w,h,d=c['size']
         X,Y,Z=c['origin']
         dx,dy=X+w/2-x,Y+h/2-y
-        yield (x+co*dx-si*dy,y+si*dx+co*dy,[(co,si,w/2),(-si,co,h/2)],Z,Z+d)
+        C,S=math.cos(math.radians(-angle)),math.sin(math.radians(-angle))
+        yield (x+C*dx-S*dy,y+S*dx+C*dy,[(co,si,w/2),(-si,co,h/2)],Z,Z+d)
 def separate(A,B):
     x,y,axes,z,end=A
     X,Y,other,Z,E=B

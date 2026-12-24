@@ -42,10 +42,12 @@ function draw(pose,yaw=26,pitch=16,size=480,scene=false){
  for(const bone of bones)for(const cube of bone.cubes){
   const [ox,oy,oz]=cube.origin,[w,h,d]=cube.size,[u,v]=cube.uv
   const [px,py]=bone.pivot,p=pose[bone.name]
-  const angle=rad((cube.rotation?.[2]||0)+(p?.rotation[2]||0)),c=Math.cos(angle),s=Math.sin(angle)
+  const spin=rad(-(p?.rotation[2]||0)),angle=spin-rad(cube.rotation?.[2]||0),c=Math.cos(angle),s=Math.sin(angle)
+  const dx=ox+w/2-px,dy=oy+h/2-py,pad=cube.inflate??0
+  const cx=px+Math.cos(spin)*dx-Math.sin(spin)*dy,cy0=py+Math.sin(spin)*dx+Math.cos(spin)*dy
   const project=(i,j,k)=>{
-   const X=ox+w*i-px,Y=oy+h*j-py,z=oz+d*k
-   const x=px+c*X-s*Y,y=py+s*X+c*Y+(p?.position[1]||0)-16
+   const X=(w+2*pad)*(i-.5),Y=(h+2*pad)*(j-.5),z=oz+d*k+pad*(2*k-1)
+   const x=cx+c*X-s*Y,y=cy0+s*X+c*Y+(p?.position[1]||0)-16
    const front=x*sy-z*cy
    return [width/2+scale*(x*cy+z*sy),height/2-scale*(y*cp-front*sp),front*cp+y*sp]
   }

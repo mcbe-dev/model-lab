@@ -3,6 +3,9 @@ import assert from 'node:assert/strict'
 import * as T from 'three'
 import {actorYaw,fieldCamera,frameView} from './camera.mjs'
 import {createRig} from './rig.mjs'
+import fs from 'node:fs'
+import {tracked} from '../_build/files.mjs'
+import {playlist,sampleReel} from '../_motion/playlist.mjs'
 
 const near=(actual,expected)=>assert(Math.abs(actual-expected)<1e-6,actual+' vs '+expected)
 near(T.MathUtils.radToDeg(actorYaw(36)),35.15625)
@@ -60,3 +63,53 @@ near(uv.getY(8),1-6/16)
 near(uv.getY(12),1-2/16)
 near(uv.getY(14),1-6/16)
 console.log('PASS camera projection, captured yaw, source selection and isolated clips')
+
+// Explicit hit keys take precedence and a transient zero is not a hidden effect.
+for(const [idle,hit,expected] of [
+ [[0,0,0],{},.00001],
+ [[0,0,0],{scale:[2,2,2]},2],
+ [{'0':[0,0,0],'1':[1,1,1]}, {},1]
+]){
+ const r=createRig({...model,animations:[{name:'idle'},{name:'hit'}]},[],{
+  idle:{bones:{wheel:{scale:idle}}},hit:{bones:{wheel:hit}}
+ })
+ r.pose('hit',.25)
+ near(r.parts.get('a').group.scale.x,expected)
+}
+
+// A hit is an overlay in Bedrock. Test both track sources and seek into it
+// from a visible portal so stale state cannot mask a missing channel.
+let portals=0
+for(const file of tracked('*.bbmodel').filter(f=>f.startsWith('void_hollow/'))){
+ const m=JSON.parse(fs.readFileSync(file))
+ const hit=m.animations?.find(c=>c.name.endsWith('.hit'))?.name
+ if(!hit)continue
+ const prefix=hit.slice(0,-3)
+ const folder=file.slice(0,file.lastIndexOf('/'))+'/RP/animations/'
+ const pack=Object.assign({},...fs.readdirSync(folder).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(folder+f)).animations))
+ for(const source of [pack,null]){
+  const rig=createRig(m,[],source)
+  const bones=[...rig.parts.values()].map(p=>p.group)
+  const portal=bones.find(g=>g.name==='portal')
+  if(!portal)continue
+  portals++
+  const effects=bones.filter(g=>/^(portal$|bolt_|fx_)/.test(g.name))
+  rig.pose(prefix+'summon',.5)
+  assert(portal.scale.x>.001,file+' summon')
+  for(let tick=0;tick<=Math.round(pack[hit].animation_length*20);tick++){
+   rig.pose(hit,tick/20)
+   for(const g of effects)assert(g.scale.length()<.001,file+' '+g.name+' hit tick '+tick)
+  }
+  rig.pose(prefix+'death',pack[prefix+'death'].animation_length*.6)
+  assert(portal.scale.x>.001,file+' death')
+  if(file.endsWith('/eclipse_engine.bbmodel')){
+   const clips=Object.fromEntries(Object.entries(pack).map(([n,v])=>[n.split('.').pop(),v]))
+   const frame=sampleReel(playlist(clips),356)
+   assert.equal(frame.entry.key,'hit')
+   rig.pose(prefix+frame.entry.key,frame.time)
+   assert(portal.scale.length()<.001,'ALL at 17.80s')
+  }
+ }
+}
+assert(portals>0)
+console.log('PASS hit overlay visibility for',portals,'portal rigs across both track sources')

@@ -90,6 +90,18 @@ export function createRig(model, materials=[], animations=null) {
   }
   clips.set(clip.name,{tracks,clip})
  }
+ // Standalone hit previews lack Bedrock's underlying controller layer.
+ // Carry over only effects hidden for the entire idle clip, never its motion
+ // or a scale the hit explicitly animates. Resolve once for playback and export.
+ for(const [name,{tracks}] of clips){
+  if(name.split('.').pop()!=='hit')continue
+  const idle=clips.get(name.slice(0,-3)+'idle')
+  const scaled=new Set(tracks.filter(t=>t.channel==='scale').map(t=>t.part))
+  for(const track of idle?.tracks??[]){
+   if(track.channel!=='scale'||scaled.has(track.part))continue
+   if(track.keys.every(k=>['x','y','z'].every(axis=>Number(k.data_points[0][axis])===0)))tracks.push(track)
+  }
+ }
  function pose(name,time,queries={},camera=null) {
   const env={'query.anim_time':time,'query.life_time':time,...queries}
   for(const {group,base,rest} of parts.values()) {

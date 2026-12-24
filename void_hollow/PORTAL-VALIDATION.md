@@ -2,6 +2,8 @@
 
 Measured on Minecraft for Windows 1.26.71.1 with Bedrock MCP and local Chrome. The [build guide](GUIDE.md) explains the two folded time maps and the three drawing passes.
 
+The silhouette scores below predate integration with the general RenderDragon controller runner. The integration reran screen and export checks for all 39 rigs using the new runner.
+
 ## Protocol
 
 - Use an AI-free actor with a held animation and a matching mask clock. Keep the energy level and turn off particle events for silhouette comparison. Use one third scale on Eclipse Seed and Rift Wyrmling. Keep the original controller as a control.

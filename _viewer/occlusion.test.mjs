@@ -16,13 +16,12 @@ try{
   contents:`
    import * as T from 'three'
    import {orderParticle} from './particles.mjs'
-   import {attachPortal} from './occlusion.mjs'
-   import {createRig} from './rig.mjs'
+   import {createActor} from './renderdragon.mjs'
    import {fieldCamera} from './camera.mjs'
-   const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+   const renderer=new T.WebGLRenderer({antialias:true,stencil:true,preserveDrawingBuffer:true})
    const width=640,height=352
    renderer.setSize(width,height)
-   const target=new T.WebGLRenderTarget(width,height,{samples:4})
+   const target=new T.WebGLRenderTarget(width,height,{samples:4,stencilBuffer:true,colorSpace:T.SRGBColorSpace})
    // A colorless foreground depth writer must leave only the earlier cutout visible.
    const probe=new T.Scene(),eye=new T.OrthographicCamera(-1,1,1,-1,.1,10)
    eye.position.z=3
@@ -44,14 +43,17 @@ try{
    window.check=async ({id,reference})=>{
     const item=(await catalog).find(c=>c.id===id)
     const scene=new T.Scene()
-    const maps=await Promise.all(item.energy.maps.map(url=>new T.TextureLoader().loadAsync(url)))
-    for(const map of maps)map.minFilter=map.magFilter=T.NearestFilter
-    const art=maps[0]
-    const body=new T.MeshLambertMaterial({map:art,side:T.DoubleSide,alphaTest:.001})
+    const pack=await read(item.render)
+    const textures=Object.fromEntries(await Promise.all(Object.entries(pack.textures).map(async ([key,url])=>{
+     const map=await new T.TextureLoader().loadAsync(url)
+     map.magFilter=map.minFilter=T.NearestFilter
+     map.colorSpace=T.SRGBColorSpace
+     return [key,map]
+    })))
     const clips=(await read(item.pack.motion)).animations
-    const r=createRig(await read(item.file),[body],clips)
-    const portal=await attachPortal(r,body,item.portal)
-    scene.add(r.root,new T.AmbientLight(0xffffff,3))
+    const actor=createActor(await read(item.file),pack,textures,{tracks:clips,clips})
+    scene.add(actor.root,...actor.rigs.map(r=>r.root),new T.AmbientLight(0xffffff,3))
+    const plane=[new T.Plane(new T.Vector3(0,1,0),0)]
     const frames={}
     const scale=['eclipse_seed','rift_wyrmling'].includes(id)?1/3:1
     function draw(name,t,az,el,offscreen,enabled=true){
@@ -59,10 +61,20 @@ try{
      const pos=el===-99?[0,-.71,2.19]:[d*Math.sin(az*rad)*Math.cos(el*rad),d*Math.sin(el*rad),d*Math.cos(az*rad)*Math.cos(el*rad)]
      const camera=fieldCamera({eye:pos,target:[0,0,0],origin:[0,-.01,0],yaw:0,scale,width,height,fx:height*.8660254,fy:height*.8660254})
      const clip=Object.keys(clips).find(n=>n.endsWith('.'+name))
-     r.pose(clip,t,{},camera)
-     const level=item.energy.levels[name]?.findLast(([at])=>at<=t+1e-6)?.[1]??0
-     body.map=maps[level]
-     portal.update(enabled?clip:'idle',t)
+     const clock=actor.clock(clip,t,{})
+     for(const rig of actor.rigs)rig.pose(clip,clock,{},camera)
+     actor.update(clip,t,{})
+     const restore=new Set()
+     if(!enabled)for(const mesh of actor.root.children){
+      if(!mesh.visible)continue
+      const material=[mesh.material].flat()[0]
+      if(!material.colorWrite)mesh.visible=false
+      if(material.depthFunc===T.EqualDepth)restore.add(material)
+     }
+     for(const m of restore){
+      m.depthFunc=T.LessDepth
+      m.clippingPlanes=renderer.localClippingEnabled?plane:null
+     }
      renderer.setRenderTarget(offscreen?target:null)
      renderer.render(scene,camera)
      const pixels=new Uint8Array(width*height*4)
@@ -71,6 +83,7 @@ try{
       const gl=renderer.getContext()
       gl.readPixels(0,0,width,height,gl.RGBA,gl.UNSIGNED_BYTE,pixels)
      }
+     for(const m of restore){m.depthFunc=T.EqualDepth;m.clippingPlanes=null}
      return pixels
     }
     const area=p=>{let n=0;for(let i=0;i<p.length;i+=4)if(p[i]||p[i+1]||p[i+2])n++;return n}
@@ -88,10 +101,8 @@ try{
       if(reference){
        // An independent test oracle only. The live renderer always samples the pack.
        renderer.localClippingEnabled=true
-       body.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),0)]
        draw(clip,t,az,el,false,false)
        frames[(clip==='summon'?'s1':'d1')+'-'+key+'-ideal']=renderer.domElement.toDataURL().split(',')[1]
-       body.clippingPlanes=null
        renderer.localClippingEnabled=false
       }
       result.push([clip,key,area(live),area(exported),area(ref),mismatch])
@@ -100,9 +111,7 @@ try{
     for(const [name,t] of [['summon',0],['death',Object.entries(clips).find(([n])=>n.endsWith('.death'))[1].animation_length]]){
      result.push([name,'closed',area(draw(name,t,0,0,false)),area(draw(name,t,0,0,true))])
     }
-    portal.dispose()
-    r.root.traverse(o=>{o.geometry?.dispose();for(const m of [o.material].flat())m?.dispose()})
-    for(const map of maps)map.dispose()
+    actor.dispose()
     return {result,frames}
    }
   `

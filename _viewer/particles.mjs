@@ -5,7 +5,7 @@ export function orderParticle(sprite,material){
  const m=sprite.material
  const blended=material==='particles_add'||material==='particles_blend'
  if(m.transparent!==blended){m.transparent=blended;m.needsUpdate=true}
- sprite.renderOrder=blended?4:-1
+ sprite.renderOrder=blended?0:-1
  m.depthWrite=!blended
  m.blending=material==='particles_add'?T.AdditiveBlending:T.NormalBlending
 }

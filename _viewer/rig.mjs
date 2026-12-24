@@ -7,7 +7,7 @@ const radians = Math.PI / 180
 const rotation = a => new T.Euler(...a.map(v=>v*radians),'ZYX')
 
 // BoxGeometry orders faces +X, -X, +Y, -Y, +Z, -Z. Editor X is mirrored.
-function boxUV([u,v], [x,y,z]) {
+export function boxUV([u,v], [x,y,z]) {
  return [
   [u,v+z,u+z,v+z+y], [u+z+x,v+z,u+2*z+x,v+z+y],
   [u+z+x,v+z,u+z,v],
@@ -16,7 +16,7 @@ function boxUV([u,v], [x,y,z]) {
   [u+2*z+x,v+z,u+2*z+2*x,v+z+y], [u+z,v+z,u+z+x,v+z+y]
  ]
 }
-const faces = ['east','west','up','down','south','north']
+export const faces = ['east','west','up','down','south','north']
 export function createRig(model, materials=[], animations=null) {
  const root = new T.Group(), locators = new Map(), parts = new Map(), elements = new Map(model.elements.map(e=>[e.uuid,e]))
  const {width,height}=model.resolution
@@ -33,6 +33,10 @@ export function createRig(model, materials=[], animations=null) {
    if (!materials.length || e.type!=='cube') return
    const size=vector(e.to).sub(vector(e.from))
    const geom=new T.BoxGeometry(...size.clone().addScalar(2*(e.inflate||0)).toArray())
+   // three.js BoxGeometry reverses the +X, +Y and +Z normals of a box without thickness.
+   size.toArray().forEach((length,axis)=>{
+    if(length+2*(e.inflate||0)===0)for(let k=0;k<4;k++)geom.attributes.normal.setComponent(axis*8+k,axis,1)
+   })
    const uv=geom.attributes.uv, bounds=e.box_uv?boxUV(e.uv_offset,size.toArray()):null
    const mats=faces.map((name,i)=>{
     const face=e.faces[name]

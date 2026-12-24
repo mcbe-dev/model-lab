@@ -1,5 +1,4 @@
 import {PNG} from 'pngjs'
-import {lighting} from '../void_hollow/eyes.mjs'
 import {build} from 'esbuild'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -24,6 +23,17 @@ function thumbnail(file){
  fs.mkdirSync(path.dirname(dest),{recursive:true})
  fs.writeFileSync(dest,PNG.sync.write(image))
  return thumb
+}
+// A folder can also hold projects for keys and items. Their bones match no client entity.
+function renderedEntity(file,filesAt){
+ const {outliner}=JSON.parse(fs.readFileSync(path.join(base,file)))
+ const bones=list=>list.flatMap(n=>typeof n==='object'?[n.name,...bones(n.children)]:[])
+ const key=names=>names.sort().join()
+ const project=key(bones(outliner)),geometries=filesAt('models/entity').flatMap(d=>d['minecraft:geometry'])
+ return filesAt('entity').map(d=>d['minecraft:client_entity'].description).find(({geometry})=>{
+  const body=geometries.find(g=>g.description.identifier===geometry?.default)
+  return body&&key(body.bones.map(b=>b.name))===project
+ })
 }
 export async function bundle() {
  fs.mkdirSync(dist,{recursive:true})
@@ -62,12 +72,12 @@ export async function bundle() {
    const ride=entity?.components?.['minecraft:rideable']
    if(ride?.seats) seats=[ride.seats].flat().map(s=>s.position)
   }
-  const filesAt=sub=>{
+  const filesAt=(sub,extension='.json')=>{
    const folder=path.join(base,dir,'RP',sub)
-   return fs.existsSync(folder)?fs.readdirSync(folder).filter(n=>n.endsWith('.json')).map(n=>JSON.parse(fs.readFileSync(path.join(folder,n)))):[]
+   return fs.existsSync(folder)?fs.readdirSync(folder).filter(n=>n.endsWith(extension)).map(n=>JSON.parse(fs.readFileSync(path.join(folder,n)))):[]
   }
   const effects={},custom=new Map()
-  let energy
+  let energy,render
   for(const file of filesAt('particles')){
    const {identifier,basic_render_parameters:params}=file.particle_effect.description
    params.texture=copy(dir+'/RP/'+params.texture+'.png')
@@ -76,28 +86,24 @@ export async function bundle() {
   for(const entity of filesAt('entity')){
    const description=entity['minecraft:client_entity']?.description
    const aliases=description?.particle_effects??{}
-   if(description?.materials?.default==='entity_emissive_alpha'&&description.textures?.default&&!description.textures.light12){
-    const skin=dir+'/RP/'+description.textures.default+'.png'
-    if(fs.existsSync(path.join(base,skin)))energy={maps:[copy(skin)],levels:{}}
-   }
-   if(description?.textures?.light12 && description.materials.default==='entity_emissive_alpha'){
-    const maps=Array.from({length:13},(_,n)=>copy(dir+'/RP/'+description.textures[n>5?'light'+n:n?'fade'+n:'default']+'.png'))
-    const clips=Object.fromEntries(filesAt('animations').flatMap(d=>Object.entries(d.animations).map(([name,a])=>[name.split('.').pop(),a])))
-    const levels={}
-    for(const [name,clip] of Object.entries(clips)){
-     levels[name]=[]
-     for(let i=0;i<=Math.round(clip.animation_length*100);i++){
-      const value=lighting(id,name,i/100,clips)
-      if(value!==levels[name].at(-1)?.[1])levels[name].push([i/100,value])
-     }
-    }
-    energy={maps,levels}
-   }
    for(const [alias,key] of Object.entries(aliases)){
     const fx=custom.get(key)??(key.startsWith('minecraft:')?key:null)
     if(!fx)throw Error('Missing effect '+key+' in '+dir)
     effects[alias]=fx
    }
+  }
+  const description=renderedEntity(file,filesAt)
+  if(description){
+   render=file+'.render.json'
+   energy=Object.values(description.materials).some(name=>name.startsWith('entity_emissive'))
+   const merged=(sub,key)=>Object.assign({},...filesAt(sub).map(d=>d[key]))
+   const identifiers=Object.values(description.geometry)
+   fs.mkdirSync(path.dirname(path.join(dist,render)),{recursive:true})
+   fs.writeFileSync(path.join(dist,render),JSON.stringify({description,
+    controllers:merged('render_controllers','render_controllers'),materials:filesAt('materials','.material').reduce((all,d)=>({...all,...d.materials}),{}),
+    animationControllers:merged('animation_controllers','animation_controllers'),
+    geometries:filesAt('models/entity').flatMap(d=>d['minecraft:geometry']).filter(g=>identifiers.includes(g.description.identifier)),
+    textures:Object.fromEntries(Object.entries(description.textures).map(([key,name])=>[key,copy(dir+'/RP/'+name+'.png')]))}))
   }
   const fx=Object.keys(effects).length?file+'.effects.json':undefined
   if(fx){
@@ -110,7 +116,7 @@ export async function bundle() {
   const skin=dir+'/RP/textures/entity/'+stem+'.png'
   const pack=fs.existsSync(path.join(base,motion))&&fs.existsSync(path.join(base,skin))
    ? {motion:copy(motion),skin:copy(skin)} : undefined
-  catalog.push({pack,energy,fx,file:copy(file),id:stem,theme:file.split('/')[0],preview:preview&&thumbnail(preview),idle:fs.existsSync(path.join(base,idle))?copy(idle):undefined,seats})
+  catalog.push({pack,energy,render,fx,file:copy(file),id:stem,theme:file.split('/')[0],preview:preview&&thumbnail(preview),idle:fs.existsSync(path.join(base,idle))?copy(idle):undefined,seats})
  }
  fs.writeFileSync(path.join(dist,'catalog.json'),JSON.stringify(catalog))
  console.log('Built',catalog.length,'projects in',dist)

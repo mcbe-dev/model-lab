@@ -5,13 +5,10 @@ import {bundle,dist} from './build.mjs'
 import {serve} from './serve.mjs'
 
 const args=process.argv.slice(2)
-const mask=args.find(arg=>arg.startsWith('--portal-mask='))
-const dims=mask?.slice('--portal-mask='.length).split('x')
-if(dims&&(dims.length!==2||dims.some(n=>!/^\d+$/.test(n)||+n<1||+n>256)))throw Error('Expected --portal-mask=WIDTHxDEPTH in model units (1..256)')
 const brightness=args.find(arg=>arg.startsWith('--brightness='))?.split('=')[1]??'100'
 if(!/^([0-9]{1,2}|100)$/.test(brightness))throw Error('Brightness must be an integer from 0 to 100')
-const [id,key,output,size='384']=args.filter(arg=>arg!==mask&&!['--editor','--ortho','--no-glow','--no-particles'].includes(arg)&&arg!=='--header'&&arg!=='--no-floor'&&!arg.startsWith('--brightness='))
-if(!output)throw Error('Usage: npm run gif -- MODEL CLIP OUTPUT.gif [256|384|512|768] [--header] [--editor] [--ortho] [--no-glow] [--no-particles] [--no-floor] [--brightness=0..100] [--portal-mask=42x40]')
+const [id,key,output,size='384']=args.filter(arg=>!['--editor','--ortho','--no-glow','--no-particles'].includes(arg)&&arg!=='--header'&&arg!=='--no-floor'&&!arg.startsWith('--brightness='))
+if(!output)throw Error('Usage: npm run gif -- MODEL CLIP OUTPUT.gif [256|384|512|768] [--header] [--editor] [--ortho] [--no-glow] [--no-particles] [--no-floor] [--brightness=0..100]')
 await bundle()
 const catalog=JSON.parse(fs.readFileSync(path.join(dist,'catalog.json')))
 const matches=catalog.filter(c=>c.id===id||c.file===id)
@@ -39,12 +36,6 @@ try{
  await page.selectOption('#clip',name)
  if(!['256','384','512','768'].includes(size))throw Error('Invalid size')
  await page.click('#tab-view')
- if(dims){
-  if(!await page.isVisible('#mask')||!['summon','death','all'].includes(name.split('.').pop()))throw Error('Portal mask requires a Void Hollow portal model and summon, death or all')
-  await page.check('#mask')
-  await page.fill('#maskWidth',dims[0])
-  await page.fill('#maskDepth',dims[1])
- }
  await page.fill('#brightness',brightness)
  if(args.includes('--no-floor'))await page.uncheck('#board')
  await page.click('#tab-files')

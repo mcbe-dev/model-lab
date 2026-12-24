@@ -22,27 +22,23 @@ The camera starts in **Perspective** with a 60-degree field of view across the s
 
 **Ambient brightness** is an experimental preview control. At 100% the original lighting is unchanged. Lower values reduce ambient and directional light together, leaving the emissive contribution and background color unchanged. This is a visual aid, not a Bedrock light-level simulation. Both scene controls affect GIF export. For a dark preview without the board, run `npm run gif -- quill_hedgehog idle ../glow.gif 384 --brightness=15 --no-floor`.
 
-### Experimental portal depth mask
+## Materials and render controllers
 
-Select a Void Hollow model with a portal bone, choose **Summon** or **Death** and enable **view → Portal depth mask**. The switch also applies to these clips in **ALL**, PNG downloads and GIFs. It starts off because the original packs have no mask. The square footprint is centered on local X/Z zero. Its top stays at Y = 0 and its height extends downward. Try `npm run gif -- gloom_toad summon ../portal.gif 256 --portal-mask=42x40 --no-floor --no-particles`. The two integer parameters set width and downward reach in model units (1–256).
+Entity projects are drawn the way RenderDragon draws them in Bedrock 1.26.71.1 (Windows, standard graphics). The [renderer](renderdragon.mjs) builds its meshes from the resource pack geometry and runs the client entity as shipped: render controller conditions, geometry, material and texture expressions, arrays, part visibility, `overlay_color` and the pack's `.material` files. There is no switch. A pack that hides its body behind a portal looks clipped here, and a pack that does not looks unclipped.
 
-The test material inherits from `entity` and adds `DisableColorWrite`. Model Lab draws scenery first, a depth-writing box with color writes disabled second, and the model last. A nearby surface outside the box can still show. From below, the mask can hide the entire portal and actor. A second entity behind the box also lost pixels in Bedrock. In the same view, vanilla `basic_flame_particle` and `heart_particle` sprites behind a solid test column became visible when the mask hid that column. Model Lab restores the depth of mask-only pixels before drawing sprites. This extrapolates the two tested effects to other particle materials. The actual Bedrock pass order was not measured. Keep this preview separate from shipped assets.
+- Materials inherit from the vanilla `entity_*` family. A material that needs inputs the viewer lacks, such as glint or a second texture, stops with an error that names the define.
+- Opaque layers draw first, then alpha-tested and emissive layers, then blended layers. Within the first two groups the order is the render controller index. Particles without blending draw before the entity. Blended particles draw after it; their order against blended entities is not known.
+- The default `depthFunc` is `Less`. Color, depth and stencil states, culling and the eight accepted blend pairs follow the [measured states](https://wiki.mcbe.dev/rendering/render-masks). `stencilWriteMask`, `StencilWrite`, `depthBias` and `alphaSrc` have no effect, as in the game.
+- `backFace` applies to faces turned to the camera and `frontFace` to the others.
+- A plain alpha test drops texels below 0.5. Emissive and color-change materials drop only transparent texels. `entity_dissolve_layer0` multiplies texture alpha by overlay alpha before the test.
 
-#### Bedrock 1.26.71 check
+The [script state](entity-state.mjs) of an isolated clip is replayed from its start: `initialize`, `pre_animation`, the controller's `on_entry` and `on_exit` events and the clip's `timeline`. Clips outside the initial controller state start after five seconds of idle time. These variables drive the render controllers and an `anim_time_update` that names a single running variable. Bone tracks still use the inputs described under **Playback**.
 
-A stationary AI-free Gloom Toad used the pack skin and isolated tracks at 0.60 s for summon and 1.50 s for death. No particles or light animation were included. The actor was at (0.5, 98, 0.5) with yaw zero. Free cameras faced that origin from four blocks along +Z, at heights 0, +2 and −2 relative to it. A 22 × 20 × 22 mask left part of the mouth visible. Overlapping depth boxes covered a 42 × 40 × 42 volume for comparison against one WebGL box. The repeated front frame had identical foreground coverage.
-
-| View | Summon silhouette IoU | Death silhouette IoU |
-| --- | ---: | ---: |
-| Front | 95.19% | 95.08% |
-| Above | 98.86% | 98.73% |
-| Below | Both empty | Both empty |
-
-These are masked silhouettes at 1920 × 1057 with a fixed camera projection. Empty pairs have no IoU. Color, particles and other models were outside this comparison.
+Hurt and fire tints, entity shadows and Vibrant Visuals are not drawn. Projects without a client entity, such as blocks and held items, use a plain two-sided alpha test.
 
 ## PNG and GIF downloads
 
-With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Run `node _viewer/occlusion.test.mjs` for the Chrome depth and particle probe on both the canvas and multisampled export target. Pass a deployed URL ending in a slash to test the published site.
+With Chrome installed, run `npm run build:web` and then `node _viewer/chrome.test.mjs` to compare optimized downloads against the original PNG and GIF. Run `node --test _viewer/renderdragon.test.mjs` to check materials, draw order, stencil and depth masks in Chrome on both the canvas and the multisampled export target. Pass a deployed URL ending in a slash to test the published site.
 
 **Current frame PNG** captures the current pose at the selected resolution. **Lossless optimization** runs on the device in a dedicated worker for each download. The [ParticleFX optimizer](particlefx/optimizer.js) uses jSquash OxiPNG and gifsicle with the [bundled codecs](particlefx/codecs.txt). Only a smaller file with identical decoded pixels and playback timing replaces the original. If verification fails or the worker is unavailable the original is downloaded.
 
@@ -83,4 +79,4 @@ The web preview and GIF exporter share a deterministic particle clock. [Particle
 
 Switch **Particles** off to compare geometry alone. Controller-driven effects outside the selected animation, runtime collision and game lighting require separate validation.
 
-For Void Hollow entities using the energy texture array, the viewer samples the shared lighting cues and loads all 13 atlas levels. Nonzero alpha controls emissive strength. Transparent pixels remain cutouts. The web light model is approximate. The controlled game test covered Quill Hedgehog only.
+Nonzero alpha controls emissive strength. Transparent pixels remain cutouts. The web light model is approximate. The controlled game test covered Quill Hedgehog only.

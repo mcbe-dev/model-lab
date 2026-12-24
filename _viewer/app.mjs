@@ -1,4 +1,4 @@
-import {createDepthMask,setPortalMask} from './occlusion.mjs'
+import {createActor} from './renderdragon.mjs'
 import {createFloor,fitFloor} from './floor.mjs'
 import {playlist,sampleReel} from '../_motion/playlist.mjs'
 import {header,headerHeight,remaining} from '../_motion/header.mjs'
@@ -37,9 +37,7 @@ sun.position.set(-5,10,-6)
 const riders=new T.Group()
 const ambient=new T.AmbientLight()
 const board=createFloor()
-const portalMask=createDepthMask()
-scene.add(ambient,sun,riders,board,portalMask)
-$('mask').onchange=()=>$('maskSize').hidden=!$('mask').checked
+scene.add(ambient,sun,riders,board)
 function updateLighting(){
  const value=+$('brightness').value
  const intensity=(value/100)**2
@@ -53,7 +51,7 @@ $('brightness').oninput=updateLighting
 $('board').onchange=()=>{board.visible=$('board').checked}
 updateLighting()
 const catalog=await (await fetch('catalog.json')).json()
-let rig, lightMaps=[], lightMaterial, particleSystem, item, serial=0, playing=true, busy=false, time=0, span=32, seats=[]
+let rig, actor, particleSystem, item, serial=0, playing=true, busy=false, time=0, span=32, seats=[]
 const isAll=()=>$('clip').value==='all'
 let reel, sources, passCounts, activeClip
 const duration=()=>isAll()?reel.frames/20:rig?.clips.get($('clip').value)?.clip.length||1
@@ -202,14 +200,6 @@ sheet.onkeydown=e=>{
 function range(input){
  input.style.setProperty('--at',100*input.value/input.max+'%')
 }
-function updateMaskSize(){
- for(const id of ['maskWidth','maskDepth'])range($(id))
- const width=$('maskWidth').value
- $('maskSpan').textContent=width+' × '+width
- $('maskDrop').textContent=$('maskDepth').value
-}
-$('maskWidth').oninput=$('maskDepth').oninput=updateMaskSize
-updateMaskSize()
 
 function dispose(group){
  const mats=new Set()
@@ -255,8 +245,13 @@ function storeSeats(){
 $('add').onclick=()=>{seats.push([0,1,0]);storeSeats()}
 riders.visible=false
 $('seats').parentNode.ontoggle=e=>riders.visible=e.target.open
+function inputs(){
+ return {'query.ground_speed':+$('ground').value,'query.head_y_rotation':+$('yaw').value,'query.is_on_ground':+$('floor').checked,'query.is_riding':+$('ride').checked,'query.has_rider':+(riders.visible&&seats.length>0)}
+}
 function pose(t){
- rig.pose(activeClip,t,{'query.ground_speed':+$('ground').value,'query.head_y_rotation':+$('yaw').value,'query.is_on_ground':+$('floor').checked,'query.is_riding':+$('ride').checked,'query.has_rider':+(riders.visible&&seats.length>0)},camera)
+ const queries=inputs()
+ const at=actor?actor.clock(activeClip,t,queries):t
+ for(const r of [rig,...actor?.rigs??[]])r.pose(activeClip,at,queries,camera)
 }
 function resize(size){
  const w=size||canvas.clientWidth,h=size||canvas.clientHeight
@@ -272,7 +267,7 @@ function reset(){
   activeClip=name
   for(let i=0;i<=8;i++){
    pose((rig.clips.get(name)?.clip.length||1)*i/8)
-   bounds.expandByObject(rig.root,true)
+   bounds.expandByObject((actor?.body??rig).root,true)
   }
  }
  const target=bounds.getCenter(new T.Vector3())
@@ -315,14 +310,10 @@ function draw(seconds,view=camera){
  if(previous){
   activeClip=sources[previous.key].name
   pose(previous.ticks/20)
-  prior=[...rig.parts.values()].map(({group:g})=>[g,g.position.clone(),g.quaternion.clone(),g.scale.clone()])
+  prior=[rig,...actor?.rigs??[]].flatMap(r=>[...r.parts.values()]).map(({group:g})=>[g,g.position.clone(),g.quaternion.clone(),g.scale.clone()])
   activeClip=name
  }
- if(lightMaps.length){
-  const key=name.split('.').pop()
-  const level=item.energy.levels[key]?.findLast(([at])=>t+1e-6>=at)?.[1]??0
-  lightMaterial.map=lightMaps[level]
- }
+ actor?.update(name,t,inputs())
  if(particleSystem){
   particleSystem.group.visible=$('particles').checked
   if(particleSystem.group.visible){
@@ -338,8 +329,6 @@ function draw(seconds,view=camera){
   g.quaternion.slerp(rot,1-blend)
   g.scale.lerp(scale,1-blend)
  }
- setPortalMask(portalMask,!$('maskRow').hidden&&$('mask').checked,name,
-  +$('maskWidth').value,+$('maskDepth').value)
  renderer.setClearColor($('color').value)
  renderer.render(scene,view)
 }
@@ -386,49 +375,36 @@ async function open(resume){
  status('Loading '+title(c.id))
  const model=await (await fetch(c.file)).json()
  const pack=c.pack&&model.animations?.length&&$('tracks').value==='game'
- const animations=pack?(await (await fetch(c.pack.motion)).json()).animations:null
- const glow=c.energy&&$('glow').checked
- if(c.pack&&(pack||c.energy)&&!glow)model.textures[0].source=c.pack.skin
+ const clips=c.pack?(await (await fetch(c.pack.motion)).json()).animations:{}
+ const animations=pack?clips:null
+ const render=c.render?await (await fetch(c.render)).json():null
+ if(pack)model.textures[0].source=c.pack.skin
  const definitions=c.fx?await (await fetch(c.fx)).json():null
- const materials=await Promise.all(model.textures.map(async t=>{
-  const map=await new T.TextureLoader().loadAsync(t.source)
-  map.colorSpace=T.SRGBColorSpace
-  map.magFilter=map.minFilter=T.NearestFilter
-  return new T.MeshLambertMaterial({map,alphaTest:.5,side:T.DoubleSide})
- }))
- if(token!==serial){materials.forEach(m=>{m.map.dispose();m.dispose()});return}
- const energyMaps=glow?await Promise.all(c.energy.maps.map(async file=>{
-  const map=await new T.TextureLoader().loadAsync(file)
+ const texture=async source=>{
+  const map=await new T.TextureLoader().loadAsync(source)
   map.colorSpace=T.SRGBColorSpace
   map.magFilter=map.minFilter=T.NearestFilter
   return map
- })):[]
- if(glow){
-  const material=materials[0]
-  material.map.dispose()
-  material.map=energyMaps[0]
-  // Bedrock stores emission as inverse alpha. Zero still denotes a cutout.
-  material.onBeforeCompile=shader=>{
-   shader.fragmentShader=shader.fragmentShader
-    .replace('#include <alphatest_fragment>', 'if (diffuseColor.a == 0.0) discard; float glow = 1.0 - diffuseColor.a; diffuseColor.a = 1.0;')
-    .replace('#include <opaque_fragment>', 'outgoingLight = mix(outgoingLight, diffuseColor.rgb, glow);\n#include <opaque_fragment>')
-  }
  }
+ const materials=await Promise.all(render?[]:model.textures.map(async t=>new T.MeshLambertMaterial({map:await texture(t.source),alphaTest:.5,side:T.DoubleSide})))
+ const textures=render&&Object.fromEntries(await Promise.all(Object.entries(render.textures).map(async([key,file])=>[key,await texture(file)])))
+ if(token!==serial){materials.forEach(m=>{m.map.dispose();m.dispose()});Object.values(textures??{}).forEach(m=>m.dispose());return}
  const replacement=createRig(model,materials,animations)
+ const performer=render?createActor(model,render,textures,{tracks:animations,clips,emissive:$('glow').checked}):null
  const system=definitions?await particles(replacement,definitions,pose):null
- if(token!==serial){energyMaps.forEach(m=>m.dispose());system?.dispose();dispose(replacement.root);return}
- lightMaps.forEach(m=>m.dispose())
- lightMaps=energyMaps
- lightMaterial=materials[0]
+ if(token!==serial){system?.dispose();performer?.dispose();dispose(replacement.root);return}
  particleSystem?.dispose()
+ actor?.dispose()
  if(rig)dispose(rig.root)
  rig=replacement
+ actor=performer
  particleSystem=system
  $('particles').disabled=!system
  $('fxcount').textContent=system?'0 live':'None'
  if(system)scene.add(system.group)
  item=c
  scene.add(rig.root)
+ if(actor)scene.add(actor.root,...actor.rigs.map(r=>r.root))
  seats=JSON.parse(localStorage.getItem(c.file)??'null')??structuredClone(c.seats)
  positions()
  $('collection').textContent=title(c.theme)
@@ -443,7 +419,6 @@ async function open(resume){
  }else $('clip').add(new Option('Static pose',''))
  $('trackRow').hidden=!c.pack||!rig.clips.size
  $('glowRow').hidden=!c.energy
- $('maskRow').hidden=c.theme!=='void_hollow'||![...rig.parts.values()].some(p=>p.group.name==='portal')
  if(resume&&resume.name!==undefined){
   $('clip').value=resume.name
   time=resume.t

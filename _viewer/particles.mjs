@@ -119,6 +119,14 @@ export async function particles(rig,definitions,pose){
      frames.set(key,frame)
     }
     m.map=frames.get(key)
+    // Bedrock draws particles without Blending before actors, with depth writes.
+    const blended=['particles_blend','particles_add'].includes(fx.material)
+    if(m.transparent!==blended){
+     m.transparent=blended
+     m.depthWrite=!blended
+     m.needsUpdate=true
+    }
+    sprite.renderOrder=blended?0:-1
     m.blending=fx.material==='particles_add'?T.AdditiveBlending:T.NormalBlending
     m.color.setRGB(...p.color.slice(0,3),T.SRGBColorSpace)
     m.opacity=fx.material==='particles_alpha'?1:p.color[3]

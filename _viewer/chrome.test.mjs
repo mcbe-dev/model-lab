@@ -15,7 +15,6 @@ await p.goto(url+'#meridian_vault/orrery_hound/orrery_hound.bbmodel',{waitUntil:
 await p.waitForFunction(()=>window.ready)
 console.log(browser.version())
 assert.equal(await p.inputValue('#clip'),'all')
-assert(await p.isHidden('#maskRow'))
 await p.selectOption('#clip',{label:'Howl'})
 await p.locator('#time').evaluate(e=>{e.value=.2;e.dispatchEvent(new Event('input'))})
 await p.click('#tab-files')
@@ -78,40 +77,4 @@ await p.waitForSelector('#sheet',{state:'hidden'})
 assert.equal(await p.inputValue('#search'),'aurora')
 assert.equal(await p.locator('.tile').count(),matches)
 console.log('Gallery, camera, keyboard, responsive layout and history passed',total)
-await p.setViewportSize({width:1100,height:720})
-const toad='void_hollow/gloom_toad/gloom_toad.bbmodel'
-await p.goto(url+'#'+toad,{waitUntil:'domcontentloaded'})
-await p.waitForFunction(file=>window.ready===file,toad)
-await p.selectOption('#clip',{label:'Summon'})
-await p.uncheck('#particles')
-await p.locator('#time').evaluate(e=>{e.value=.6;e.dispatchEvent(new Event('input'))})
-await p.click('#tab-view')
-await p.uncheck('#board')
-assert(!await p.isChecked('#mask'))
-async function exportStill(){
- await p.click('#tab-files')
- const pending=p.waitForEvent('download')
- await p.click('#png')
- const frame=PNG.sync.read(fs.readFileSync(await (await pending).path()))
- await p.click('#tab-view')
- return frame.data
-}
-const unmasked=await exportStill()
-await p.check('#mask')
-await p.fill('#maskWidth','22')
-await p.fill('#maskDepth','20')
-const narrow=await exportStill()
-await p.fill('#maskWidth','42')
-await p.fill('#maskDepth','40')
-const wide=await exportStill()
-const coverage=data=>{
- let count=0
- for(let i=0;i<data.length;i+=4)if(data.readUInt32BE(i)!==data.readUInt32BE(0))count++
- return count
-}
-const areas=[unmasked,narrow,wide].map(coverage)
-assert(areas[0]>areas[1]&&areas[1]>areas[2]&&areas[2]>0)
-await p.uncheck('#mask')
-assert(unmasked.equals(await exportStill()))
-console.log('Reversible portal depth mask, visible pixels',areas)
 }finally{await browser?.close();server?.close()}

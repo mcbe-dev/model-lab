@@ -31,7 +31,7 @@ export function steer(q,K,a){
  if(K.bike){K.rake?column(q,90-K.rake,-.72*a,'fork'):q.turn('fork',0,-.72*a);return}
  for(const s of sides)q.turn('hub_f'+side(s),0,-a)
  if(K.tilt===undefined)q.turn('helm',0,0,1.8*a)
- else column(q,K.tilt,1.8*a)
+ else column(q,K.tilt,-1.8*a)
 }
 // The gates swing first, then the booster slides out on its rail.
 export function gates(q,K,open){

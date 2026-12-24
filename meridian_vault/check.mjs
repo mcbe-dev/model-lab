@@ -59,8 +59,11 @@ function checkTires(id,bones,project,clips,client){
    const fork=bones.find(b=>b.name==='fork')
    assert(fork.cubes.some(c=>c.size[0]>=7&&c.origin[1]>fork.pivot[1]),id+' fork does not carry the full handlebar')
   }else{
-   assert.equal(Math.sign(angle(steering.clip.bones['helm'].rotation,steering.time,2)),sign)
-   assert.equal(Math.sign(angle(drift.bones['helm'].rotation,1.5,2)),sign)
+   // The rim turns about its leaning column, the same way as the front wheels: its top moves to the inside of the turn.
+   for(const [clip,time] of [[steering.clip,steering.time],[drift,1.5]]){
+    assert.equal(Math.sign(angle(clip.bones.helm.rotation,time,1)),sign,id+' steering wheel wobbles off its column on '+dir)
+    assert.equal(Math.sign(angle(clip.bones.helm.rotation,time,2)),-sign,id+' steering wheel turns against the front wheels on '+dir)
+   }
   }
  }
 

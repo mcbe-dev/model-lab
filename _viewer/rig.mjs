@@ -106,7 +106,8 @@ export function createRig(model, materials=[], animations=null) {
    if(track.keys.every(k=>['x','y','z'].every(axis=>Number(k.data_points[0][axis])===0)))tracks.push(track)
   }
  }
- function pose(name,time,queries={},camera=null) {
+ function pose(name,time,queries={},camera=null,variables={}) {
+  parser.variables={...variables}
   const env={'query.anim_time':time,'query.life_time':time,...queries}
   for(const {group,base,rest} of parts.values()) {
    group.position.copy(base)

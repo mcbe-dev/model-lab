@@ -2,6 +2,7 @@ import {createFloor,fitFloor} from './floor.mjs'
 import assert from 'node:assert/strict'
 import * as T from 'three'
 import {actorYaw,fieldCamera,frameView} from './camera.mjs'
+import {createActor} from './renderdragon.mjs'
 import {createRig} from './rig.mjs'
 import fs from 'node:fs'
 import {tracked} from '../_build/files.mjs'
@@ -75,6 +76,39 @@ for(const [idle,hit,expected] of [
  })
  r.pose('hit',.25)
  near(r.parts.get('a').group.scale.x,expected)
+}
+
+// The RP drives both rotors with client variables. Scrubbing must restore the same angles.
+{
+ const read=file=>JSON.parse(fs.readFileSync('void_hollow/lens_copter/'+file))
+ const source=read('lens_copter.bbmodel')
+ const clips=read('RP/animations/lens_copter.animation.json').animations
+ const description=read('RP/entity/lens_copter.entity.json')['minecraft:client_entity'].description
+ const actor=createActor(source,{
+  description,controllers:read('RP/render_controllers/lens_copter.json').render_controllers,
+  animationControllers:read('RP/animation_controllers/lens_copter.json').animation_controllers,
+  materials:read('RP/materials/entity.material').materials,
+  geometries:read('RP/models/entity/lens_copter.geo.json')['minecraft:geometry']
+ },{},{tracks:clips,clips})
+ const driver=createRig(source,[],clips)
+ for(const action of ['idle','fly','attack','ranged']){
+  const name=description.animations[action]
+  const sample=time=>{
+   actor.pose(name,time,{},null,driver)
+   return [driver,...actor.rigs].flatMap(rig=>{
+    const bone=id=>[...rig.parts.values()].find(p=>p.group.name===id).group
+    return [bone('rotor').rotation.y,bone('stern').rotation.x]
+   })
+  }
+  const start=sample(.1),later=sample(.2)
+  for(const [i,angle] of later.entries()){
+   assert(Math.abs(angle-start[i])>.01,action+' stationary '+(i%2?'stern':'rotor'))
+   near(angle,later[i%2])
+  }
+  assert.deepEqual(sample(.1),start)
+ }
+ actor.dispose()
+ console.log('PASS Lens Copter client-driven rotors and seeking')
 }
 
 // A hit is an overlay in Bedrock. Test both track sources and seek into it

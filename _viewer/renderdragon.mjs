@@ -256,6 +256,12 @@ export function createActor(source,pack,textures,{tracks=null,clips={},emissive=
  }
  return {
   root,portal:!!description.geometry.clip_event,rigs:[...rigs.values()].map(r=>r.rig),body:rigs.get('default')?.rig??[...rigs.values()][0].rig,
+  pose(name,time,queries,camera,driver){
+   const at=this.clock(name,time,queries)
+   const {variables}=state.at(name,time,queries)
+   driver?.pose(name,at,queries,camera,variables)
+   for(const rig of this.rigs)rig.pose(name,at,queries,camera,variables)
+  },
   update(name,time,queries){
    for(const mesh of root.children)mesh.visible=false
    const at=state.at(name,time,queries)

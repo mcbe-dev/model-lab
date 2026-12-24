@@ -61,8 +61,7 @@ try{
      const pos=el===-99?[0,-.71,2.19]:[d*Math.sin(az*rad)*Math.cos(el*rad),d*Math.sin(el*rad),d*Math.cos(az*rad)*Math.cos(el*rad)]
      const camera=fieldCamera({eye:pos,target:[0,0,0],origin:[0,-.01,0],yaw:0,scale,width,height,fx:height*.8660254,fy:height*.8660254})
      const clip=Object.keys(clips).find(n=>n.endsWith('.'+name))
-     const clock=actor.clock(clip,t,{})
-     for(const rig of actor.rigs)rig.pose(clip,clock,{},camera)
+     actor.pose(clip,t,{},camera)
      actor.update(clip,t,{})
      const restore=new Set()
      if(!enabled)for(const mesh of actor.root.children){

@@ -250,8 +250,8 @@ function inputs(){
 }
 function pose(t){
  const queries=inputs()
- const at=actor?actor.clock(activeClip,t,queries):t
- for(const r of [rig,...actor?.rigs??[]])r.pose(activeClip,at,queries,camera)
+ if(actor)actor.pose(activeClip,t,queries,camera,rig)
+ else rig.pose(activeClip,t,queries,camera)
 }
 function resize(size){
  const w=size||canvas.clientWidth,h=size||canvas.clientHeight

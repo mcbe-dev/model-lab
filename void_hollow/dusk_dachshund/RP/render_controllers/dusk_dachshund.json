@@ -45,19 +45,19 @@
         "r": "0.0",
         "g": "0.0",
         "b": "0.0",
-        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.6167, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7833, 0.502, 0.998))"
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.5833, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7500, 0.502, 0.998))"
       },
       "is_hurt_color": {
         "r": "0.0",
         "g": "0.0",
         "b": "0.0",
-        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.6167, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7833, 0.502, 0.998))"
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.5833, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7500, 0.502, 0.998))"
       },
       "on_fire_color": {
         "r": "0.0",
         "g": "0.0",
         "b": "0.0",
-        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.6167, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7833, 0.502, 0.998))"
+        "a": "0.5 / (v.void_fade > 0.0 ? math.clamp(0.502 + 0.494 * (v.void_fade - 1.1500) / 0.5833, 0.502, 0.998) : math.clamp(0.502 + 0.494 * (1.1667 - v.void_wake) / 0.7500, 0.502, 0.998))"
       }
     },
     "controller.render.modelling.dusk_dachshund.clip_body": {

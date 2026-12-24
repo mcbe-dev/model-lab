@@ -54,7 +54,8 @@ export function fxTracks(p,action,clip){
    const t=f/20
    if(portal&&n<12&&Math.floor(f/2)%12===n){
     const scale=at(path.scale,t)[0]
-    if(scale>0)visible.push([f,scale*(watch ? .565 : .86),[0,at(path.position,t)[1]+1.03*scale,0],[90,at(path.rotation,t)[1],0]])
+    // Keep the sprite just above the floor, independent of its radius and the sinking body.
+    if(scale>0)visible.push([f,scale*(watch ? .565 : .86),[0,.08,0],[90,at(path.rotation,t)[1],0]])
    }
    if(charge&&n>=12){
     const start=watch ? .45 : .25,age=t-release

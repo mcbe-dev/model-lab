@@ -103,6 +103,8 @@ Install Python 3.10 or later and run `python -m pip install -r void_hollow/requi
 
 The 39 portal rigs keep the ordinary controller outside summon and death. During a crossing, the double-sided dissolve mask writes depth, the body tests equal depth and the effects draw last. Death takes priority. The mask and pose share the wake and fade clocks through the last frame. Rotating machines use numeric tracks during both crossings. Other motions retain their live drivers.
 
+Keep the horizontal portal sheets at Y = 0.08 model units, just above the Y = 0 cut. Scaling the height with the radius exposes a strip of the body above the floor.
+
 Keep the folded UVs separate from the energy atlas. Shared cells, signed extents and fractional coordinates are intentional. The two time maps use two texels per model unit on each axis, or one on both generations of Eclipse Engine and Rift Wyrm. A single crossing time cannot exactly represent a point that crosses the plane repeatedly. Inspect rotating parts from above and below when editing motion.
 
 Run `node void_hollow/check.mjs`, `npm run build:web` and `node _viewer/occlusion.test.mjs gloom_toad gyre_top eclipse_engine` after a change. Set `PORTAL_CAPTURE` to a local directory to save silhouette frames. Compare AI-free poses through Bedrock MCP with the same animation clocks and camera positions. Use `send_chat` for commands.

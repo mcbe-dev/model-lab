@@ -146,7 +146,17 @@ for(const id of ['void_watcher',...products.filter(p=>p.mob).map(p=>p.id)]){
   }
  }
  for(const [key,clock] of [['death','v.void_fade'],['summon','v.void_wake']]){
-  assert.equal(actions[client.animations[key]].anim_time_update,clock)
+  const crossing=actions[client.animations[key]]
+  assert.equal(crossing.anim_time_update,clock)
+  const planes=Object.entries(crossing.bones).filter(([name,b])=>name.startsWith('fx_')&&b.position)
+  assert(planes.length>0)
+  for(const [,sheet] of planes){
+   const track=sheet.position
+   for(const [at,pos] of Object.entries(track)){
+    if(+at===0||+at===crossing.animation_length)continue
+    assert.deepEqual(pos,[0,.08,0],id+' portal height')
+   }
+  }
   const image=PNG.sync.read(fs.readFileSync(root+client.textures[key+'_time']+'.png'))
   assert.deepEqual([image.width,image.height],[event.description.texture_width,event.description.texture_height])
   for(let i=3;i<image.data.length;i+=4)assert(!image.data[i]||image.data[i]>=128)

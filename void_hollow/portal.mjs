@@ -24,8 +24,10 @@ export function installPortal(id,files){
  const [base]=desc.render_controllers, body=rc[base]
  const clips={}
  for(const [key,clock] of Object.entries(clocks)){
-  clips[key]=anim[desc.animations[key]]
-  clips[key].anim_time_update=clock
+  const clip=anim[desc.animations[key]]
+  clip.anim_time_update=clock
+  // The depth pass excludes the portal sheets. Editing them never changes a crossing.
+  clips[key]={...clip,bones:Object.fromEntries(Object.entries(clip.bones).filter(([name])=>!/^(fx_|portal)/.test(name)))}
  }
  const density=['eclipse_engine','eclipse_seed','rift_wyrm','rift_wyrmling'].includes(id)?1:2
  const inputs={'art.png':files['RP/'+desc.textures.default+'.png'],'body.json':JSON.stringify(model),'clips.json':JSON.stringify(clips)}

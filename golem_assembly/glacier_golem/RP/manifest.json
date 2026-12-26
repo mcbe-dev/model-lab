@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Golem RP",
+    "description": "Golem Assembly • Glacier Golem",
+    "uuid": "01b9d5c9-7ee2-4768-87ab-478dccd67941",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b988c9b6-4329-47fe-8e94-aa55cbe7b1a1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

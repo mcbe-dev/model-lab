@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Riftstone Golem BP",
+    "description": "Golem Assembly • Riftstone Golem",
+    "uuid": "ada6a173-c155-4b7e-8927-5689db8b728f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "731f7666-1883-4985-88a4-6d4a12651dd5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d12734c8-ab76-4b57-81d1-88409a4a2a71",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

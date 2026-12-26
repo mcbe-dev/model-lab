@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Porcelain Golem BP",
+    "description": "Golem Assembly • Porcelain Golem",
+    "uuid": "f87bfd8f-bd97-46a0-885d-57e418576492",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "db15fd08-ab2c-4450-89d7-c0fc8cb5a1a7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "50a4463c-0067-4213-83ad-575700595c53",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

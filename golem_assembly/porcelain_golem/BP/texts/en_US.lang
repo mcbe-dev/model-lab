@@ -1,0 +1,4 @@
+entity.modelling:porcelain_golem.name=Porcelain Golem
+item.spawn_egg.entity.modelling:porcelain_golem.name=Spawn Porcelain Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

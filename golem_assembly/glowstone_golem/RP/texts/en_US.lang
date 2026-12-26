@@ -1,0 +1,4 @@
+entity.modelling:glowstone_golem.name=Glowstone Golem
+item.spawn_egg.entity.modelling:glowstone_golem.name=Spawn Glowstone Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

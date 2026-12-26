@@ -1,0 +1,4 @@
+entity.modelling:sandstone_golem.name=Sandstone Golem
+item.spawn_egg.entity.modelling:sandstone_golem.name=Spawn Sandstone Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

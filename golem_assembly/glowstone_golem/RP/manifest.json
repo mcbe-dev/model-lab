@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowstone Golem RP",
+    "description": "Golem Assembly • Glowstone Golem",
+    "uuid": "4fb40328-0d5d-4aa9-8d7b-a3f5b503f8d0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "21ee1ce5-00f0-4c94-835e-abd3991669ea",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

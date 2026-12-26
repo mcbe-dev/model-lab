@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Orrery Golem BP",
+    "description": "Golem Assembly • Orrery Golem",
+    "uuid": "c4c9de9d-fd7b-4621-8d7d-76939a04e8c6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "bbd8d9eb-ca62-40dc-8913-57e411b68f8e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dadbadc2-2cb0-4b60-8f33-b98ab26693fd",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

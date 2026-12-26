@@ -1,0 +1,4 @@
+entity.modelling:furnace_golem.name=Furnace Golem
+item.spawn_egg.entity.modelling:furnace_golem.name=Spawn Furnace Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

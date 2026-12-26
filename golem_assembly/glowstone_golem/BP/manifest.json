@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowstone Golem BP",
+    "description": "Golem Assembly • Glowstone Golem",
+    "uuid": "49e25558-c53a-408a-80d3-01012b2fdddf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "919288b7-4554-491d-8380-b1229b3f5aa9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "4fb40328-0d5d-4aa9-8d7b-a3f5b503f8d0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

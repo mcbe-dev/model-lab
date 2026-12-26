@@ -1,0 +1,170 @@
+{
+  "format_version": "1.10.0",
+  "animation_controllers": {
+    "controller.animation.modelling.steamer_golem": {
+      "initial_state": "idle",
+      "states": {
+        "idle": {
+          "animations": [
+            "idle"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.is_delayed_attacking"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "settle": "q.property('modelling:resting') && q.ground_speed < 0.08"
+            },
+            {
+              "run": "q.ground_speed >= 3.8"
+            },
+            {
+              "walk": "q.ground_speed > 0.08"
+            }
+          ]
+        },
+        "walk": {
+          "animations": [
+            "walk"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.is_delayed_attacking"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "run": "q.ground_speed >= 3.8"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            }
+          ]
+        },
+        "run": {
+          "animations": [
+            "run"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.is_delayed_attacking"
+            },
+            {
+              "hit": "v.hurt"
+            },
+            {
+              "idle": "q.ground_speed < 0.03"
+            },
+            {
+              "walk": "q.ground_speed < 3.2"
+            }
+          ]
+        },
+        "attack": {
+          "animations": [
+            "attack"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "settle": {
+          "animations": [
+            "settle"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "sleep": "q.all_animations_finished"
+            }
+          ]
+        },
+        "sleep": {
+          "animations": [
+            "sleep"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "wake": "!q.property('modelling:resting')"
+            }
+          ]
+        },
+        "wake": {
+          "animations": [
+            "wake"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "hit": {
+          "animations": [
+            "hit"
+          ],
+          "blend_transition": 0.1,
+          "blend_via_shortest_path": true,
+          "transitions": [
+            {
+              "death": "!q.is_alive || q.property('modelling:dying')"
+            },
+            {
+              "attack": "q.is_delayed_attacking"
+            },
+            {
+              "idle": "q.all_animations_finished"
+            }
+          ]
+        },
+        "death": {
+          "animations": [
+            "death"
+          ],
+          "blend_transition": 0.15,
+          "blend_via_shortest_path": true
+        }
+      }
+    }
+  }
+}

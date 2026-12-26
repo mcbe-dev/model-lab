@@ -1,0 +1,4 @@
+entity.modelling:riftstone_golem.name=Riftstone Golem
+item.spawn_egg.entity.modelling:riftstone_golem.name=Spawn Riftstone Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

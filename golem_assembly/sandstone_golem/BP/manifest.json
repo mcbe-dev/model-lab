@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Sandstone Golem BP",
+    "description": "Golem Assembly • Sandstone Golem",
+    "uuid": "76a6db3a-d1f2-46df-8beb-2e150991337a",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "39b3fce6-c483-4a94-866d-e54d4fb68587",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6a4e6423-4bf6-4d17-8722-edda41a566b8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.modelling.riftstone_golem": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.light": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2"
+          ]
+        }
+      },
+      "textures": [
+        "Array.light[math.round(math.clamp(v.dim ?? 0, 0, 1) * 2)]"
+      ]
+    }
+  }
+}

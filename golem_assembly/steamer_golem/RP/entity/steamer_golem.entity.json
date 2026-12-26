@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:steamer_golem",
+      "geometry": {
+        "default": "geometry.modelling.steamer_golem"
+      },
+      "textures": {
+        "default": "textures/entity/steamer_golem",
+        "dim1": "textures/entity/steamer_golem_dim1",
+        "dim2": "textures/entity/steamer_golem_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.steamer_golem.idle",
+        "walk": "animation.modelling.steamer_golem.walk",
+        "run": "animation.modelling.steamer_golem.run",
+        "attack": "animation.modelling.steamer_golem.attack",
+        "settle": "animation.modelling.steamer_golem.settle",
+        "sleep": "animation.modelling.steamer_golem.sleep",
+        "wake": "animation.modelling.steamer_golem.wake",
+        "hit": "animation.modelling.steamer_golem.hit",
+        "death": "animation.modelling.steamer_golem.death",
+        "state": "controller.animation.modelling.steamer_golem"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.steamer_golem"
+      ],
+      "spawn_egg": {
+        "base_color": "#daa860",
+        "overlay_color": "#b4282c"
+      }
+    }
+  }
+}

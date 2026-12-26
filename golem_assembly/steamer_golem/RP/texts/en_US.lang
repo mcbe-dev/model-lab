@@ -1,0 +1,4 @@
+entity.modelling:steamer_golem.name=Steamer Golem
+item.spawn_egg.entity.modelling:steamer_golem.name=Spawn Steamer Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Furnace Golem BP",
+    "description": "Golem Assembly • Furnace Golem",
+    "uuid": "70457391-bfa0-447e-8e11-d3f1f38f025c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4087140f-b04e-4e6d-8982-9bdb76750c4f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "dd5674df-c15f-4e93-81b8-627d191b6abe",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

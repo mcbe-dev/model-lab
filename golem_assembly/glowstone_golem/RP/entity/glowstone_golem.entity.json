@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glowstone_golem",
+      "geometry": {
+        "default": "geometry.modelling.glowstone_golem"
+      },
+      "textures": {
+        "default": "textures/entity/glowstone_golem",
+        "dim1": "textures/entity/glowstone_golem_dim1",
+        "dim2": "textures/entity/glowstone_golem_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glowstone_golem.idle",
+        "walk": "animation.modelling.glowstone_golem.walk",
+        "run": "animation.modelling.glowstone_golem.run",
+        "attack": "animation.modelling.glowstone_golem.attack",
+        "settle": "animation.modelling.glowstone_golem.settle",
+        "sleep": "animation.modelling.glowstone_golem.sleep",
+        "wake": "animation.modelling.glowstone_golem.wake",
+        "hit": "animation.modelling.glowstone_golem.hit",
+        "death": "animation.modelling.glowstone_golem.death",
+        "state": "controller.animation.modelling.glowstone_golem"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glowstone_golem"
+      ],
+      "spawn_egg": {
+        "base_color": "#9c1524",
+        "overlay_color": "#ffff9a"
+      }
+    }
+  }
+}

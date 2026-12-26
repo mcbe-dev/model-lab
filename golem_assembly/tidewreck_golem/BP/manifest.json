@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Tidewreck Golem BP",
+    "description": "Golem Assembly • Tidewreck Golem",
+    "uuid": "7da9904d-bda0-49a1-890a-a75c4dcaf3a6",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "871b450c-7452-428c-8f64-86c8f8f288ad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "442e61e6-44f0-4556-8586-4785bc80e902",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

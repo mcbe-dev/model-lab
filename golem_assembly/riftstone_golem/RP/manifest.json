@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Riftstone Golem RP",
+    "description": "Golem Assembly • Riftstone Golem",
+    "uuid": "d12734c8-ab76-4b57-81d1-88409a4a2a71",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1f3ab30a-be8d-4452-8dd7-88f43544be21",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

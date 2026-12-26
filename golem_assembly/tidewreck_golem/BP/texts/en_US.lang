@@ -1,0 +1,4 @@
+entity.modelling:tidewreck_golem.name=Tidewreck Golem
+item.spawn_egg.entity.modelling:tidewreck_golem.name=Spawn Tidewreck Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

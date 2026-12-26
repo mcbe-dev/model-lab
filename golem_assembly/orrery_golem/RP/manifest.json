@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Orrery Golem RP",
+    "description": "Golem Assembly • Orrery Golem",
+    "uuid": "dadbadc2-2cb0-4b60-8f33-b98ab26693fd",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b60a839d-a7e8-4fea-83ad-44f089070aa2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

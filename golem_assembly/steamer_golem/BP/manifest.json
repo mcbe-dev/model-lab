@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Steamer Golem BP",
+    "description": "Golem Assembly • Steamer Golem",
+    "uuid": "65008e28-e658-49ee-895c-cf6d4b268088",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c7ba2ccd-84f8-44ca-8d22-a24f971166e7",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d536e88e-1333-4b5c-8746-f5574c9a2c66",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

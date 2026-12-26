@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glacier Golem BP",
+    "description": "Golem Assembly • Glacier Golem",
+    "uuid": "7d2632b4-b645-444e-8912-decb30039db2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "af2c568f-b428-45dd-844d-2571b77b0791",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "01b9d5c9-7ee2-4768-87ab-478dccd67941",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

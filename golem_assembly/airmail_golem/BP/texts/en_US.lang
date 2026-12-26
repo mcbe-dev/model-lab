@@ -1,0 +1,4 @@
+entity.modelling:airmail_golem.name=Airmail Golem
+item.spawn_egg.entity.modelling:airmail_golem.name=Spawn Airmail Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

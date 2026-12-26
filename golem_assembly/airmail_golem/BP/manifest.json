@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Golem BP",
+    "description": "Golem Assembly • Airmail Golem",
+    "uuid": "f6b9df7e-52f6-4e5a-8c55-9c0d30c6713c",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1bbf62eb-a239-42ca-889a-5cc0d416bb18",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "604c489a-5a21-4574-89e4-5ac52a65a44d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

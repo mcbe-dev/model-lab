@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Airmail Golem RP",
+    "description": "Golem Assembly • Airmail Golem",
+    "uuid": "604c489a-5a21-4574-89e4-5ac52a65a44d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "42469674-e232-4e7c-8af9-53d5724aa303",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

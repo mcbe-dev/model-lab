@@ -2,7 +2,7 @@
 
 [Open Model Lab](https://mcbe-dev.github.io/model-lab/) to rotate models, play animation clips and export GIFs. See the [viewer guide](_viewer/README.md) for local and command-line use.
 
-Browse eleven themed collections and three [individual projects](etc/). Open a collection for its models, animation reels and setup instructions.
+Browse twelve themed collections and three [individual projects](etc/). Open a collection for its models, animation reels and setup instructions.
 
 ## [SkyGear Workshop](skygear_workshop/)
 
@@ -49,10 +49,10 @@ The following projects use the SkyGear server and its resource pack.
 | ![Treasure Trove](treasure_trove/previews/treasure_trove.png) | ![Gilded Pyramid](gilded_pyramid/previews/gilded_pyramid.png) |
 | Twelve animated reward chests that open on interaction, one in the style of each collection and four originals. | A sandstone pharaoh colossus boss, six summoned gods of chaos, five blocks and five items from a sealed tomb. |
 
-| [Netherglow Wilds](netherglow_wilds/) · [Download](netherglow_wilds/netherglow_wilds.mcaddon) |
-|:---:|
-| ![Netherglow Wilds](netherglow_wilds/previews/netherglow_wilds.png) |
-| Creatures of netherrack, blackstone and glowstone whose fire burns down when they sleep. |
+| [Netherglow Wilds](netherglow_wilds/) · [Download](netherglow_wilds/netherglow_wilds.mcaddon) | [Golem Assembly](golem_assembly/) · [Download](golem_assembly/golem_assembly.mcaddon) |
+|:---:|:---:|
+| ![Netherglow Wilds](netherglow_wilds/previews/netherglow_wilds.png) | ![Golem Assembly](golem_assembly/previews/golem_assembly.png) |
+| Creatures of netherrack, blackstone and glowstone whose fire burns down when they sleep. | Ten simple block golems with loose arms, one in the style of each themed collection. |
 
 <details>
 <summary>Browse all models by theme</summary>
@@ -78,6 +78,8 @@ The following projects use the SkyGear server and its resource pack.
 **Gilded Pyramid** · [Pharaoh Colossus](gilded_pyramid/pharaoh_colossus/) · [Apep Serpent](gilded_pyramid/apep_serpent/) · [Sha Stalker](gilded_pyramid/sha_stalker/) · [Ammit Devourer](gilded_pyramid/ammit_devourer/) · [Sekhmet Lioness](gilded_pyramid/sekhmet_lioness/) · [Serket Scorpion](gilded_pyramid/serket_scorpion/) · [Babi Baboon](gilded_pyramid/babi_baboon/) · [Pyramid Sandstone](gilded_pyramid/pyramid_sandstone/) · [Hieroglyph Wall](gilded_pyramid/hieroglyph_wall/) · [Faience Tile](gilded_pyramid/faience_tile/) · [Lotus Column](gilded_pyramid/lotus_column/) · [Sun Brazier](gilded_pyramid/sun_brazier/) · [Golden Ankh](gilded_pyramid/golden_ankh/) · [Scarab Amulet](gilded_pyramid/scarab_amulet/) · [Canopic Jar](gilded_pyramid/canopic_jar/) · [Date Flatbread](gilded_pyramid/date_flatbread/) · [Bronze Khopesh](gilded_pyramid/bronze_khopesh/)
 
 **Netherglow Wilds** · [Foxhound](netherglow_wilds/foxhound/) · [Glowcore Golem](netherglow_wilds/glowcore_golem/) · [Coil Hermit](netherglow_wilds/coil_hermit/) · [Ember Gnasher](netherglow_wilds/ember_gnasher/) · [Cinder Wraith](netherglow_wilds/cinder_wraith/)
+
+**Golem Assembly** · [Tidewreck Golem](golem_assembly/tidewreck_golem/) · [Orrery Golem](golem_assembly/orrery_golem/) · [Riftstone Golem](golem_assembly/riftstone_golem/) · [Porcelain Golem](golem_assembly/porcelain_golem/) · [Furnace Golem](golem_assembly/furnace_golem/) · [Glacier Golem](golem_assembly/glacier_golem/) · [Steamer Golem](golem_assembly/steamer_golem/) · [Airmail Golem](golem_assembly/airmail_golem/) · [Sandstone Golem](golem_assembly/sandstone_golem/) · [Glowstone Golem](golem_assembly/glowstone_golem/)
 
 </details>
 
@@ -135,7 +137,7 @@ Define bone keyframes in the motion generator and export to `RP/animations/`. Ma
 
 ## Incremental builds
 
-Use Node.js 24 and run `npm ci` once at the root. The eleven npm workspaces share one lockfile. Install oxipng and Gifsicle on PATH or set `GIFSICLE` to the executable. Void Hollow portal baking requires Python 3.10 or later. Run `python -m pip install -r void_hollow/requirements.txt` and set `PYTHON` if the executable is not named `python`. Void Hollow also uses the [offline vanilla particle cache](void_hollow/void_watcher/README.md).
+Use Node.js 24 and run `npm ci` once at the root. The twelve npm workspaces share one lockfile. Install oxipng and Gifsicle on PATH or set `GIFSICLE` to the executable. Void Hollow portal baking requires Python 3.10 or later. Run `python -m pip install -r void_hollow/requirements.txt` and set `PYTHON` if the executable is not named `python`. Void Hollow also uses the [offline vanilla particle cache](void_hollow/void_watcher/README.md).
 
 | Root command | Purpose |
 | --- | --- |

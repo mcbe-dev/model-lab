@@ -1,0 +1,335 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:porcelain_golem",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:resting": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:roaming": {
+        "minecraft:movement": {
+          "value": 0.2
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.8
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 8
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "golem_assembly"
+            }
+          }
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 12,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "monster"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "!=",
+                    "value": "golem_assembly"
+                  }
+                ]
+              },
+              "max_dist": 12
+            }
+          ]
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_once": false,
+          "track_target": true,
+          "require_complete_path": false,
+          "random_stop_interval": 0,
+          "reach_multiplier": 1.6,
+          "speed_multiplier": 1.5,
+          "attack_duration": 1.3,
+          "hit_delay_pct": 0.46
+        }
+      },
+      "modelling:resting": {
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:body_rotation_blocked": {}
+      },
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 2.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:body_rotation_blocked": {}
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "golem_assembly",
+          "golem",
+          "mob"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "total_supply": 15
+      },
+      "minecraft:health": {
+        "value": 45,
+        "max": 45
+      },
+      "minecraft:collision_box": {
+        "width": 1.1,
+        "height": 1.3
+      },
+      "minecraft:knockback_resistance": {
+        "value": 0.8
+      },
+      "minecraft:attack": {
+        "damage": 9
+      },
+      "minecraft:follow_range": {
+        "value": 16,
+        "max": 16
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "avoid_damage_blocks": true
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:persistent": {},
+      "minecraft:interact": {
+        "interactions": [
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:resting",
+                    "value": false
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "value": false
+                  }
+                ]
+              },
+              "event": "modelling:rest",
+              "target": "self"
+            },
+            "interact_text": "action.interact.modelling.golem_rest",
+            "cooldown": 1.5,
+            "swing": true
+          },
+          {
+            "on_interact": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "player"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:resting",
+                    "value": true
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "value": false
+                  }
+                ]
+              },
+              "event": "modelling:wake",
+              "target": "self"
+            },
+            "interact_text": "action.interact.modelling.golem_wake",
+            "cooldown": 1.5,
+            "swing": true
+          }
+        ]
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/porcelain_golem.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:resting",
+                "value": true
+              },
+              "event": "modelling:wake"
+            },
+            "deals_damage": "yes"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        }
+      },
+      "modelling:rest": {
+        "remove": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:resting"
+          ]
+        },
+        "set_property": {
+          "modelling:resting": true
+        }
+      },
+      "modelling:wake": {
+        "remove": {
+          "component_groups": [
+            "modelling:resting"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        },
+        "set_property": {
+          "modelling:resting": false
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:roaming",
+            "modelling:resting"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true,
+          "modelling:resting": false
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "loot spawn ~ ~0.5 ~ loot \"entities/porcelain_golem\""
+          ]
+        }
+      }
+    }
+  }
+}

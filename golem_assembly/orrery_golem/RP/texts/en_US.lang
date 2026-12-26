@@ -1,0 +1,4 @@
+entity.modelling:orrery_golem.name=Orrery Golem
+item.spawn_egg.entity.modelling:orrery_golem.name=Spawn Orrery Golem
+action.interact.modelling.golem_rest=Power Down
+action.interact.modelling.golem_wake=Wake Up

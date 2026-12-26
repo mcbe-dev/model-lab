@@ -15,7 +15,7 @@ function surface(kind,x,y,seed){
 }
 // The exported rigs on the shore of a lava lake, with one hound asleep on magma.
 export function renderScene(camera,products){
- const w=1720,h=1100,{im,place,shade,project,scale}=camera(w,h,-.5,.46,134,15,'scene')
+ const w=1720,h=1100,{im,place,shade,project,scale}=camera(w,h,-.5,.46,158,17,'scene')
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const t=y/h,k=4*(y*w+x),g=Math.max(0,1-Math.hypot((x-w*.7)/w,(y-h*.25)/h)*1.5)
   im.data.set([96+90*g+40*t,24+40*g+8*t,34+26*g+6*t,255],k)
@@ -47,12 +47,15 @@ export function renderScene(camera,products){
   place(p,clip,t,[x,0,z],factor,turn)
  }
  // From back to front, so that no shadow falls on a creature already drawn.
- put('cinder_wraith',24,32,-.3,1.05,'idle',1.2)
- put('glowcore_golem',-22,22,-.3,1.1,'idle',.4)
+ put('slagfin_shark',77,37,-.75,1.05,'walk',.5)
+ put('cinder_wraith',30,46,-.3,1.05,'idle',1.2)
+ put('glowfuse_creeper',2,45,-.3,1.05,'idle',.4)
  put('foxhound',35,2,-.35,1.05,'sleep',1)
+ put('glowcore_golem',-40,26,-.3,1.1,'idle',.4)
+ put('caldera_tortoise',45,-32,-.2,1.05,'idle',.4)
  put('foxhound',-3,-19,-.2,1.15,'idle',0)
- put('ember_gnasher',-46,-10,-.7,1.05,'run',.3)
- put('coil_hermit',25,-36,-.55,1.05,'idle',.9)
+ put('ember_gnasher',-52,-14,-.7,1.05,'run',.3)
+ put('coil_hermit',-3,-60,-.55,1.05,'idle',.9)
  if(seen.size!==crew.size)throw Error('Incomplete Netherglow Wilds scene')
  bloom(im,w,h)
  return im

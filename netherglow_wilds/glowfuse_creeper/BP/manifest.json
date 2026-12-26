@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowfuse Creeper BP",
+    "description": "Netherglow Wilds • Glowfuse Creeper",
+    "uuid": "7df3877a-62f3-4085-8ebf-e703e41e14c4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b7d630f5-aa24-4d1e-8248-36ad879ee217",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "c3760810-4326-4818-8ce3-2b0ccc4b68d1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

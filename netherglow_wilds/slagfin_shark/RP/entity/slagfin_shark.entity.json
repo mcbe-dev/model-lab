@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:slagfin_shark",
+      "geometry": {
+        "default": "geometry.modelling.slagfin_shark"
+      },
+      "textures": {
+        "default": "textures/entity/slagfin_shark",
+        "dim1": "textures/entity/slagfin_shark_dim1",
+        "dim2": "textures/entity/slagfin_shark_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.slagfin_shark.idle",
+        "walk": "animation.modelling.slagfin_shark.walk",
+        "run": "animation.modelling.slagfin_shark.run",
+        "attack": "animation.modelling.slagfin_shark.attack",
+        "settle": "animation.modelling.slagfin_shark.settle",
+        "sleep": "animation.modelling.slagfin_shark.sleep",
+        "wake": "animation.modelling.slagfin_shark.wake",
+        "hit": "animation.modelling.slagfin_shark.hit",
+        "death": "animation.modelling.slagfin_shark.death",
+        "state": "controller.animation.modelling.slagfin_shark"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.slagfin_shark"
+      ],
+      "spawn_egg": {
+        "base_color": "#1d161f",
+        "overlay_color": "#ff8f3c"
+      }
+    }
+  }
+}

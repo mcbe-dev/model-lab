@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glowfuse_creeper",
+      "geometry": {
+        "default": "geometry.modelling.glowfuse_creeper"
+      },
+      "textures": {
+        "default": "textures/entity/glowfuse_creeper",
+        "dim1": "textures/entity/glowfuse_creeper_dim1",
+        "dim2": "textures/entity/glowfuse_creeper_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glowfuse_creeper.idle",
+        "walk": "animation.modelling.glowfuse_creeper.walk",
+        "run": "animation.modelling.glowfuse_creeper.run",
+        "attack": "animation.modelling.glowfuse_creeper.attack",
+        "settle": "animation.modelling.glowfuse_creeper.settle",
+        "sleep": "animation.modelling.glowfuse_creeper.sleep",
+        "wake": "animation.modelling.glowfuse_creeper.wake",
+        "hit": "animation.modelling.glowfuse_creeper.hit",
+        "death": "animation.modelling.glowfuse_creeper.death",
+        "state": "controller.animation.modelling.glowfuse_creeper"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glowfuse_creeper"
+      ],
+      "spawn_egg": {
+        "base_color": "#9c1524",
+        "overlay_color": "#fff07a"
+      }
+    }
+  }
+}

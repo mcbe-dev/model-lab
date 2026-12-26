@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slagfin Shark BP",
+    "description": "Netherglow Wilds • Slagfin Shark",
+    "uuid": "26e4bbc2-0853-4e1a-8a25-ca2a438d53e5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "41b511b2-ebe6-4eb8-8381-899c8131bf0a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "612d2cb9-c54f-4d70-817a-d8e39029e505",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

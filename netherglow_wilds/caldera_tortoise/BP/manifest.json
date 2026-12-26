@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Caldera Tortoise BP",
+    "description": "Netherglow Wilds • Caldera Tortoise",
+    "uuid": "0e2a9fcb-285e-4d81-81d5-706b00239acf",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a932da9a-4729-4adc-883d-86647c9ebeb4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "28d9dd5e-2cf2-4309-8ab8-661a1cb44301",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:caldera_tortoise",
+      "geometry": {
+        "default": "geometry.modelling.caldera_tortoise"
+      },
+      "textures": {
+        "default": "textures/entity/caldera_tortoise",
+        "dim1": "textures/entity/caldera_tortoise_dim1",
+        "dim2": "textures/entity/caldera_tortoise_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.caldera_tortoise.idle",
+        "walk": "animation.modelling.caldera_tortoise.walk",
+        "run": "animation.modelling.caldera_tortoise.run",
+        "attack": "animation.modelling.caldera_tortoise.attack",
+        "settle": "animation.modelling.caldera_tortoise.settle",
+        "sleep": "animation.modelling.caldera_tortoise.sleep",
+        "wake": "animation.modelling.caldera_tortoise.wake",
+        "hit": "animation.modelling.caldera_tortoise.hit",
+        "death": "animation.modelling.caldera_tortoise.death",
+        "state": "controller.animation.modelling.caldera_tortoise"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.caldera_tortoise"
+      ],
+      "spawn_egg": {
+        "base_color": "#292129",
+        "overlay_color": "#ff6a24"
+      }
+    }
+  }
+}

@@ -9,6 +9,9 @@
 | [Coil Hermit](coil_hermit/) | ![Coil Hermit](coil_hermit/previews/coil_hermit-3d.png) | ![Coil Hermit full animation](coil_hermit/previews/coil_hermit-all.gif) |
 | [Ember Gnasher](ember_gnasher/) | ![Ember Gnasher](ember_gnasher/previews/ember_gnasher-3d.png) | ![Ember Gnasher full animation](ember_gnasher/previews/ember_gnasher-all.gif) |
 | [Cinder Wraith](cinder_wraith/) | ![Cinder Wraith](cinder_wraith/previews/cinder_wraith-3d.png) | ![Cinder Wraith full animation](cinder_wraith/previews/cinder_wraith-all.gif) |
+| [Caldera Tortoise](caldera_tortoise/) | ![Caldera Tortoise](caldera_tortoise/previews/caldera_tortoise-3d.png) | ![Caldera Tortoise full animation](caldera_tortoise/previews/caldera_tortoise-all.gif) |
+| [Glowfuse Creeper](glowfuse_creeper/) | ![Glowfuse Creeper](glowfuse_creeper/previews/glowfuse_creeper-3d.png) | ![Glowfuse Creeper full animation](glowfuse_creeper/previews/glowfuse_creeper-all.gif) |
+| [Slagfin Shark](slagfin_shark/) | ![Slagfin Shark](slagfin_shark/previews/slagfin_shark-3d.png) | ![Slagfin Shark full animation](slagfin_shark/previews/slagfin_shark-all.gif) |
 
 [Download Netherglow Wilds](netherglow_wilds.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -26,6 +29,9 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:coil_hermit ~ ~ ~
 /summon modelling:ember_gnasher ~ ~ ~
 /summon modelling:cinder_wraith ~ ~ ~
+/summon modelling:caldera_tortoise ~ ~ ~
+/summon modelling:glowfuse_creeper ~ ~ ~
+/summon modelling:slagfin_shark ~ ~ ~
 /event entity @e[type=modelling:foxhound,c=1] modelling:rest
 /event entity @e[type=modelling:foxhound,c=1] modelling:wake
 /event entity @e[type=modelling:foxhound,c=1] modelling:death
@@ -38,6 +44,9 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 | [Coil Hermit](coil_hermit/) | 20 | 5 | 1 | `minecraft:magma` |
 | [Ember Gnasher](ember_gnasher/) | 18 | 5 | 3 | `minecraft:magma` |
 | [Cinder Wraith](cinder_wraith/) | 26 | 6 | 3 | `minecraft:magma` |
+| [Caldera Tortoise](caldera_tortoise/) | 50 | 7 | 3 | `minecraft:magma` |
+| [Glowfuse Creeper](glowfuse_creeper/) | 22 | 6 | 1 | `minecraft:magma` |
+| [Slagfin Shark](slagfin_shark/) | 28 | 7 | 1 | `minecraft:magma` |
 
 ## Rebuild and review
 

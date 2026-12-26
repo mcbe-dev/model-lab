@@ -59,7 +59,7 @@ async function jointed(p,{clips,client,bb,bp,roam}){
    // A clip that keeps the eyes shut all the way needs no key.
    assert(track||key==='sleep',id+' '+key+' shows '+name+' at full size')
    const gone=t=>at(track,t,1).every(v=>Math.abs(v)<1e-6)
-   const shut={settle:[false,true],sleep:[true,true],wake:[true,false],death:[false,true]}[key]??[false,false]
+   const shut=!name.startsWith('fx_lid_')?[false,false]:{settle:[false,true],sleep:[true,true],wake:[true,false],death:[false,true]}[key]??[false,false]
    assert.deepEqual([!gone(0),!gone(clip.animation_length)],shut,id+' '+key+' '+name)
   }
  }

@@ -60,6 +60,21 @@ export async function bundle() {
   fs.copyFileSync(path.join(base,file),target)
   return file
  }
+ // A pack may turn some bones in a second clip that plays over every other one.
+ // The viewer plays one clip at a time, so add those turns to each clip.
+ function layered(file,over) {
+  const data=JSON.parse(fs.readFileSync(path.join(base,file)))
+  const [spin]=Object.values(JSON.parse(fs.readFileSync(path.join(base,over))).animations)
+  const add=(a,b)=>a.map((v,i)=>b[i]===0?v:v===0?b[i]:`${v} + ${b[i]}`)
+  for(const clip of Object.values(data.animations))for(const [bone,{rotation}] of Object.entries(spin.bones)){
+   const channels=(clip.bones??={})[bone]??={},own=channels.rotation??[0,0,0]
+   channels.rotation=Array.isArray(own)?add(own,rotation):Object.fromEntries(Object.entries(own).map(([t,v])=>[t,add(v,rotation)]))
+  }
+  const target=path.join(dist,file)
+  fs.mkdirSync(path.dirname(target),{recursive:true})
+  fs.writeFileSync(target,JSON.stringify(data))
+  return file
+ }
  for(const file of files){
   if(!fs.existsSync(path.join(base,file)))continue
   const dir=path.posix.dirname(file),id=path.posix.basename(dir),stem=path.posix.basename(file,'.bbmodel')
@@ -113,9 +128,10 @@ export async function bundle() {
   const folder=dir+'/RP/animations/'
   const keys=fs.existsSync(path.join(base,folder))?fs.readdirSync(path.join(base,folder)).filter(n=>n.endsWith('.json')):[]
   const motion=folder+(keys.length===1?keys[0]:stem+'.animation.json')
+  const over=folder+stem+'.spin.animation.json'
   const skin=dir+'/RP/textures/entity/'+stem+'.png'
   const pack=fs.existsSync(path.join(base,motion))&&fs.existsSync(path.join(base,skin))
-   ? {motion:copy(motion),skin:copy(skin)} : undefined
+   ? {motion:fs.existsSync(path.join(base,over))?layered(motion,over):copy(motion),skin:copy(skin)} : undefined
   catalog.push({pack,energy,render,fx,file:copy(file),id:stem,theme:file.split('/')[0],preview:preview&&thumbnail(preview),idle:fs.existsSync(path.join(base,idle))?copy(idle):undefined,seats})
  }
  fs.writeFileSync(path.join(dist,'catalog.json'),JSON.stringify(catalog))

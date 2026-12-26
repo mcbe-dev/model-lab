@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Caldera Tortoise RP",
+    "description": "Netherglow Wilds • Caldera Tortoise",
+    "uuid": "28d9dd5e-2cf2-4309-8ab8-661a1cb44301",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "005ed87c-d334-4456-88e9-51f6cc37c178",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -53,6 +53,6 @@ Keep about two thirds of the body dark. The glow loses its effect when it covers
 3. Add it to [scene.mjs](scene.mjs), then run `npm run build` and `npm test`. The checks demand a clean `rig-motion.mjs` report.
 4. Link it in the root README.
 
-Every creature has nine clips: `idle`, `walk`, `run`, `attack`, `settle`, `sleep`, `wake`, `hit` and `death`. `settle` ends where `sleep` starts, `wake` starts there and ends in the standing pose. Eyelids are boxes named `fx_lid_left` and `fx_lid_right` that stay at scale 0 while the eyes are open. Creatures without eyes leave them out.
+Every creature has nine clips: `idle`, `walk`, `run`, `attack`, `settle`, `sleep`, `wake`, `hit` and `death`. `settle` ends where `sleep` starts, `wake` starts there and ends in the standing pose. Eyelids are boxes named `fx_lid_left` and `fx_lid_right` that stay at scale 0 while the eyes are open. Creatures without eyes leave them out. Any other `fx_` bone, such as the lava lumps of the [Caldera Tortoise](caldera_tortoise/), appears within a clip and is gone again at both ends.
 
 The sign rule and the pose functions are those of the [jointed guardians](../gilded_pyramid/GUIDE.md): the face looks toward −z, +x is the creature's own left, +x degrees lean the top forward and raise a tail.

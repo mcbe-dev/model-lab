@@ -20,11 +20,13 @@ const profiles={
  electric_spark_particle:[4,.036,.33,1.2,-1,0x81eaff],
  basic_crit_particle:[5,.045,.48,1.4,-2.4,0xfeca70],
  water_splash_particle:[5,.04,.53,.86,-2.8,0x71b4ff],
+ basic_flame_particle:[1,.085,.85,.16,.22,0xffa63d],
  basic_bubble_particle:[3,.048,.72,.38,.26,0xbeeaff],
  dust_plume:[7,.12,.58,.6,.4,0xaba2a4]
 }
 export function vanilla(id){
  const name=id.split(':')[1]
+ if(!profiles[name])throw Error('Add a viewer profile for '+id)
  const [count,size,life,speed,gravity,tint]=profiles[name]
  const spark=/spark|crit/.test(name)
  const axis=(k,i)=>'v.direction.'+k+' + (v.particle_random_'+i+' - 0.5) * 1.1'

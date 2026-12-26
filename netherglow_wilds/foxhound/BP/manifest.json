@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foxhound BP",
+    "description": "Netherglow Wilds • Foxhound",
+    "uuid": "994d8d82-07af-4130-8525-e062c5a188f9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "82713469-0d8a-4769-8001-4b82c2946105",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "b211d21c-fd16-4772-8fa6-92bd05275a0d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

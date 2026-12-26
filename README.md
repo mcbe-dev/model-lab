@@ -49,6 +49,11 @@ The following projects use the SkyGear server and its resource pack.
 | ![Treasure Trove](treasure_trove/previews/treasure_trove.png) | ![Gilded Pyramid](gilded_pyramid/previews/gilded_pyramid.png) |
 | Twelve animated reward chests that open on interaction, one in the style of each collection and four originals. | A sandstone pharaoh colossus boss, six summoned gods of chaos, five blocks and five items from a sealed tomb. |
 
+| [Netherglow Wilds](netherglow_wilds/) · [Download](netherglow_wilds/netherglow_wilds.mcaddon) |
+|:---:|
+| ![Netherglow Wilds](netherglow_wilds/previews/netherglow_wilds.png) |
+| Beasts of netherrack and glowstone with a burning mane. The Foxhound opens the collection. |
+
 <details>
 <summary>Browse all models by theme</summary>
 
@@ -71,6 +76,8 @@ The following projects use the SkyGear server and its resource pack.
 **Treasure Trove** · [Tidelock Coffer](treasure_trove/tidelock_coffer/) · [Astral Reliquary](treasure_trove/astral_reliquary/) · [Rift Casket](treasure_trove/rift_casket/) · [Lotus Jewel Box](treasure_trove/lotus_jewel_box/) · [Forge Strongbox](treasure_trove/forge_strongbox/) · [Glacier Chest](treasure_trove/glacier_chest/) · [Lacquer Treasure Box](treasure_trove/lacquer_treasure_box/) · [Airmail Strongbox](treasure_trove/airmail_strongbox/) · [Geode Chest](treasure_trove/geode_chest/) · [Royal Regalia Chest](treasure_trove/royal_regalia_chest/) · [Heartwing Chest](treasure_trove/heartwing_chest/) · [Emerald Jackpot](treasure_trove/emerald_jackpot/)
 
 **Gilded Pyramid** · [Pharaoh Colossus](gilded_pyramid/pharaoh_colossus/) · [Apep Serpent](gilded_pyramid/apep_serpent/) · [Sha Stalker](gilded_pyramid/sha_stalker/) · [Ammit Devourer](gilded_pyramid/ammit_devourer/) · [Sekhmet Lioness](gilded_pyramid/sekhmet_lioness/) · [Serket Scorpion](gilded_pyramid/serket_scorpion/) · [Babi Baboon](gilded_pyramid/babi_baboon/) · [Pyramid Sandstone](gilded_pyramid/pyramid_sandstone/) · [Hieroglyph Wall](gilded_pyramid/hieroglyph_wall/) · [Faience Tile](gilded_pyramid/faience_tile/) · [Lotus Column](gilded_pyramid/lotus_column/) · [Sun Brazier](gilded_pyramid/sun_brazier/) · [Golden Ankh](gilded_pyramid/golden_ankh/) · [Scarab Amulet](gilded_pyramid/scarab_amulet/) · [Canopic Jar](gilded_pyramid/canopic_jar/) · [Date Flatbread](gilded_pyramid/date_flatbread/) · [Bronze Khopesh](gilded_pyramid/bronze_khopesh/)
+
+**Netherglow Wilds** · [Foxhound](netherglow_wilds/foxhound/)
 
 </details>
 

@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Foxhound RP",
+    "description": "Netherglow Wilds • Foxhound",
+    "uuid": "b211d21c-fd16-4772-8fa6-92bd05275a0d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "24c0d14a-ffaf-4f17-89ad-e74d99390f66",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

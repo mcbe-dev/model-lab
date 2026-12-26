@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:foxhound",
+      "geometry": {
+        "default": "geometry.modelling.foxhound"
+      },
+      "textures": {
+        "default": "textures/entity/foxhound",
+        "dim1": "textures/entity/foxhound_dim1",
+        "dim2": "textures/entity/foxhound_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.foxhound.idle",
+        "walk": "animation.modelling.foxhound.walk",
+        "run": "animation.modelling.foxhound.run",
+        "attack": "animation.modelling.foxhound.attack",
+        "settle": "animation.modelling.foxhound.settle",
+        "sleep": "animation.modelling.foxhound.sleep",
+        "wake": "animation.modelling.foxhound.wake",
+        "hit": "animation.modelling.foxhound.hit",
+        "death": "animation.modelling.foxhound.death",
+        "state": "controller.animation.modelling.foxhound"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.foxhound"
+      ],
+      "spawn_egg": {
+        "base_color": "#9c1524",
+        "overlay_color": "#ffff9a"
+      }
+    }
+  }
+}

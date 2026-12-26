@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cinder_wraith",
+      "geometry": {
+        "default": "geometry.modelling.cinder_wraith"
+      },
+      "textures": {
+        "default": "textures/entity/cinder_wraith",
+        "dim1": "textures/entity/cinder_wraith_dim1",
+        "dim2": "textures/entity/cinder_wraith_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cinder_wraith.idle",
+        "walk": "animation.modelling.cinder_wraith.walk",
+        "run": "animation.modelling.cinder_wraith.run",
+        "attack": "animation.modelling.cinder_wraith.attack",
+        "settle": "animation.modelling.cinder_wraith.settle",
+        "sleep": "animation.modelling.cinder_wraith.sleep",
+        "wake": "animation.modelling.cinder_wraith.wake",
+        "hit": "animation.modelling.cinder_wraith.hit",
+        "death": "animation.modelling.cinder_wraith.death",
+        "state": "controller.animation.modelling.cinder_wraith"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cinder_wraith"
+      ],
+      "spawn_egg": {
+        "base_color": "#5a0a1f",
+        "overlay_color": "#ff8f3c"
+      }
+    }
+  }
+}

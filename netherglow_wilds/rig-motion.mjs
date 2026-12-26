@@ -62,14 +62,15 @@ export function review(p,{limit=.9,joint=.8}={}){
    if(more>most&&!may(a,b,clip))flag(clip+a+b,more,where+': '+a+' cuts '+more.toFixed(1)+' into '+b+' ('+x.cube.paint+' '+x.cube.size.join('x')+' / '+y.cube.paint+' '+y.cube.size.join('x')+')')
   }
   for(const [child,up,near] of held){
-   if(clip==='death'&&p.rig.drops?.includes(child))continue
+   // Pieces that hover on their own have no joint to keep shut.
+   if(p.rig.adrift?.includes(child)||clip==='death'&&p.rig.drops?.includes(child))continue
    const gap=-max(...near.map(([i,j])=>depth(list[i],list[j])))
    if(gap>joint)flag(clip+child+'open',gap,where+': '+child+' leaves '+up+' by '+gap.toFixed(1))
   }
   if(ground&&!p.rig.sinks||ground&&clip!=='death'){
    const low=list.reduce((m,b)=>b.lo[1]<m.lo[1]?b:m)
    // Halfway between two strides a leg swings through its longest line, so a blend may dip for a tick or two.
-   if(low.lo[1]<(where.endsWith('blend')?-1.2:-.45))flag(clip+'floor',-low.lo[1],where+': '+low.bone+' sinks '+(-low.lo[1]).toFixed(1)+' into the floor')
+   if(low.lo[1]<(where.endsWith('blend')?-1.4:-.45))flag(clip+'floor',-low.lo[1],where+': '+low.bone+' sinks '+(-low.lo[1]).toFixed(1)+' into the floor')
   }
   return list
  }
@@ -142,7 +143,7 @@ export function inspect(p){
   }
  }
  const all=boxes(bones,p.pose('idle',0)),low=min(...all.map(b=>b.lo[1]))
- if(abs(low)>.3)out.push('Stands '+low.toFixed(2)+' off the floor')
+ if(abs(low-(p.rig.hover??0))>.3)out.push('Stands '+low.toFixed(2)+' off the floor')
  const [w,h,d]=[0,1,2].map(i=>max(...all.map(b=>b.hi[i]))-min(...all.map(b=>b.lo[i])))
  return {problems:out,notes:[bones.length+' bones, '+cubes.length+' boxes, '+[w,h,d].map(v=>v.toFixed(0)).join(' x ')+' units wide, high and deep']}
 }

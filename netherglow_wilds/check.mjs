@@ -7,7 +7,7 @@ import {PNG} from 'pngjs'
 import omggif from 'omggif'
 import {products} from './models.mjs'
 import {emissive,levels} from './paint.mjs'
-import {boneMatrices,corners,cubeMatrix,effect,isLoop,lying} from './rigs/kit.mjs'
+import {boneMatrices,corners,cubeMatrix,effect,isLoop} from './rigs/kit.mjs'
 import {apply,mul} from './rigs/matrix.mjs'
 import {load} from './rig-look.mjs'
 import {inspect,review} from './rig-motion.mjs'
@@ -65,9 +65,9 @@ async function jointed(p,{clips,client,bb,bp,roam}){
  }
  // A standing creature breathes and shifts its weight. It never bounces and never slides a foot.
  const trunk=key=>frames[key].map(pose=>pose.body)
- assert(span(trunk('idle').map(b=>b.position),1)<1&&[0,2].every(i=>span(trunk('idle').map(b=>b.position),i)<2.4),id+' idle body must stay in place')
+ assert(span(trunk('idle').map(b=>b.position),1)<(p.rig.hover?1.2:1)&&[0,2].every(i=>span(trunk('idle').map(b=>b.position),i)<2.4),id+' idle body must stay in place')
  assert([0,1,2].every(i=>span(trunk('idle').map(b=>b.rotation),i)<3),id+' idle body must stay level')
- const legs=Object.entries(p.rig.legs??{}).map(([name,{knee,foot,tip}])=>{const bone=foot??knee;return {name,bone,point:tip??bones.find(b=>b.name===bone).pivot}})
+ const legs=Object.entries(p.rig.legs??{}).map(([name,{knee,foot,tip}])=>{const bone=foot??knee??p.rig.legs[name].hip;return {name,bone,point:tip??bones.find(b=>b.name===bone).pivot}})
  const track=(key,{bone,point})=>frames[key].map(pose=>apply(boneMatrices(bones,pose)[bone],point))
  for(const leg of legs)for(const key of ['idle','sleep'])
   assert([0,1,2].every(i=>span(track(key,leg),i)<.5),id+' '+key+' must keep '+leg.name+' planted')
@@ -86,9 +86,8 @@ async function jointed(p,{clips,client,bb,bp,roam}){
  }
  assert.equal(roam['minecraft:behavior.delayed_attack'].hit_delay_pct,p.strike)
  assert.equal(bp.component_groups['modelling:fading']['minecraft:timer'].time,clips.death.animation_length+.5)
- // The nap: lying clips are low, the mane fades through every sheet and the tail flame never stops.
- for(const key of lying)assert(clips[key].particle_effects)
- for(const clip of Object.values(clips))assert(Object.keys(clip.particle_effects).length>0)
+ // The mane fades through every sheet and a flame that never goes out burns in every clip.
+ if(p.rig.fires?.length)for(const clip of Object.values(clips))assert(Object.keys(clip.particle_effects).length>0)
  assert.equal(Object.keys(client.textures).length,levels.length)
  // Overlaps, open joints, sliding or sinking parts, loop seams and blends between the clips.
  assert.deepEqual([...inspect(ready).problems,...review(ready).problems],[],id+' motion review')
@@ -138,6 +137,7 @@ for(const {id} of products){
  }
  assert.equal(atlas.width,geo.description.texture_width)
  assert.equal(atlas.height,geo.description.texture_height)
+ const ragged=products.find(p=>p.id===id).rig.ragged??[]
  const used=new Map(),names=new Set(),groups=new Map(),locators=new Map()
  const cubesInEditor=bb.elements.filter(e=>e.type==='cube')
  function visit(list){
@@ -168,7 +168,8 @@ for(const {id} of products){
     const island=[u,v,w,h,d].join(',')
     if(used.has(k))assert.equal(used.get(k),island)
     used.set(k,island)
-    if(y>=v+d||x>=u+d&&x<u+d+2*w)assert.equal(atlas.data[4*k+3],255)
+    // Only paints that fray into fire have holes.
+    if((y>=v+d||x>=u+d&&x<u+d+2*w)&&atlas.data[4*k+3]!==255)assert(atlas.data[4*k+3]===0&&ragged.includes(e.name.replace(/_\d+$/,'')),e.name+' has a hole')
    }
   }
  }
@@ -205,7 +206,7 @@ for(const {id} of products){
   assert.equal(clip.animation_length,anim.length)
   if(clip.particle_effects){
    const keys=anim.animators.effects.keyframes
-   assert.equal(keys.length,Object.keys(clip.particle_effects).length)
+   assert.equal(keys.length,Object.values(clip.particle_effects).flat().length)
    for(const [t,events] of Object.entries(clip.particle_effects))for(const event of events){
     assert(client.particle_effects[event.effect]&&locators.has(event.locator))
     assert(keys.some(k=>k.channel==='particle'&&k.time===+t&&k.data_points[0].effect===event.effect&&k.data_points[0].locator===event.locator))
@@ -216,10 +217,10 @@ for(const {id} of products){
    const keys=anim.animators[groups.get(bone).uuid].keyframes
    for(const [channel,track] of Object.entries(tracks)){
     assert.equal(keys.filter(k=>k.channel===channel).length,Object.keys(track).length)
-    // A loop closes on the same pose. A wheel may finish whole turns away from where it started.
+    // A loop closes on the same pose. An orbit may finish whole turns away from where it started.
     if(clip.loop===true)Object.values(track)[0].forEach((v,j)=>{
      const d=Object.values(track).at(-1)[j]-v
-     assert(channel==='rotation'&&bone.startsWith('wheel')?d%360===0:d===0)
+     assert(channel==='rotation'&&bone==='orbit'?d%360===0:d===0)
     })
    }
   }

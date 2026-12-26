@@ -3,9 +3,17 @@
 import {rig} from './rigs/kit.mjs'
 const pool=(item,min,max,chance=1)=>({rolls:1,entries:[{type:'item',name:item,weight:1,functions:[{function:'set_count',count:{min,max}}]}],...chance<1?{conditions:[{condition:'random_chance',chance}]}:{}})
 const stats={
- // burn is the fire damage that follows a bite, rest the blocks it naps on.
+ // burn is the fire damage that follows a hit, rest the blocks it naps on.
  foxhound:{combat:{health:24,damage:4,burn:2,speed:.3,reach:1.5},rest:['minecraft:magma'],
-  loot:[pool('minecraft:glowstone_dust',0,2),pool('minecraft:leather',0,1),pool('minecraft:coal',1,1,.25)]}
+  loot:[pool('minecraft:glowstone_dust',0,2),pool('minecraft:leather',0,1),pool('minecraft:coal',1,1,.25)]},
+ glowcore_golem:{combat:{health:60,damage:9,burn:2,speed:.2,reach:1.8},rest:['minecraft:magma'],
+  loot:[pool('minecraft:glowstone_dust',2,4),pool('minecraft:blackstone',1,3)]},
+ coil_hermit:{combat:{health:20,damage:5,burn:1,speed:.22,reach:1.6},rest:['minecraft:magma'],
+  loot:[pool('minecraft:magma_cream',0,1),pool('minecraft:blackstone',1,1)]},
+ ember_gnasher:{combat:{health:18,damage:5,burn:3,speed:.32,reach:1.6},rest:['minecraft:magma'],
+  loot:[pool('minecraft:bone',0,2),pool('minecraft:coal',0,1)]},
+ cinder_wraith:{combat:{health:26,damage:6,burn:3,speed:.27,reach:1.8},rest:['minecraft:magma'],
+  loot:[pool('minecraft:blaze_powder',0,1),pool('minecraft:netherrack',1,2)]}
 }
 export const products=[]
 for(const [id,numbers] of Object.entries(stats)){

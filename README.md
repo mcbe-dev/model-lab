@@ -52,7 +52,7 @@ The following projects use the SkyGear server and its resource pack.
 | [Netherglow Wilds](netherglow_wilds/) · [Download](netherglow_wilds/netherglow_wilds.mcaddon) |
 |:---:|
 | ![Netherglow Wilds](netherglow_wilds/previews/netherglow_wilds.png) |
-| Beasts of netherrack and glowstone with a burning mane. The Foxhound opens the collection. |
+| Creatures of netherrack, blackstone and glowstone whose fire burns down when they sleep. |
 
 <details>
 <summary>Browse all models by theme</summary>
@@ -77,7 +77,7 @@ The following projects use the SkyGear server and its resource pack.
 
 **Gilded Pyramid** · [Pharaoh Colossus](gilded_pyramid/pharaoh_colossus/) · [Apep Serpent](gilded_pyramid/apep_serpent/) · [Sha Stalker](gilded_pyramid/sha_stalker/) · [Ammit Devourer](gilded_pyramid/ammit_devourer/) · [Sekhmet Lioness](gilded_pyramid/sekhmet_lioness/) · [Serket Scorpion](gilded_pyramid/serket_scorpion/) · [Babi Baboon](gilded_pyramid/babi_baboon/) · [Pyramid Sandstone](gilded_pyramid/pyramid_sandstone/) · [Hieroglyph Wall](gilded_pyramid/hieroglyph_wall/) · [Faience Tile](gilded_pyramid/faience_tile/) · [Lotus Column](gilded_pyramid/lotus_column/) · [Sun Brazier](gilded_pyramid/sun_brazier/) · [Golden Ankh](gilded_pyramid/golden_ankh/) · [Scarab Amulet](gilded_pyramid/scarab_amulet/) · [Canopic Jar](gilded_pyramid/canopic_jar/) · [Date Flatbread](gilded_pyramid/date_flatbread/) · [Bronze Khopesh](gilded_pyramid/bronze_khopesh/)
 
-**Netherglow Wilds** · [Foxhound](netherglow_wilds/foxhound/)
+**Netherglow Wilds** · [Foxhound](netherglow_wilds/foxhound/) · [Glowcore Golem](netherglow_wilds/glowcore_golem/) · [Coil Hermit](netherglow_wilds/coil_hermit/) · [Ember Gnasher](netherglow_wilds/ember_gnasher/) · [Cinder Wraith](netherglow_wilds/cinder_wraith/)
 
 </details>
 

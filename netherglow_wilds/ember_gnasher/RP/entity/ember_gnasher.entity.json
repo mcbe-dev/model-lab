@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ember_gnasher",
+      "geometry": {
+        "default": "geometry.modelling.ember_gnasher"
+      },
+      "textures": {
+        "default": "textures/entity/ember_gnasher",
+        "dim1": "textures/entity/ember_gnasher_dim1",
+        "dim2": "textures/entity/ember_gnasher_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ember_gnasher.idle",
+        "walk": "animation.modelling.ember_gnasher.walk",
+        "run": "animation.modelling.ember_gnasher.run",
+        "attack": "animation.modelling.ember_gnasher.attack",
+        "settle": "animation.modelling.ember_gnasher.settle",
+        "sleep": "animation.modelling.ember_gnasher.sleep",
+        "wake": "animation.modelling.ember_gnasher.wake",
+        "hit": "animation.modelling.ember_gnasher.hit",
+        "death": "animation.modelling.ember_gnasher.death",
+        "state": "controller.animation.modelling.ember_gnasher"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ember_gnasher"
+      ],
+      "spawn_egg": {
+        "base_color": "#7d0e1c",
+        "overlay_color": "#eedcb8"
+      }
+    }
+  }
+}

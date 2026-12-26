@@ -1,0 +1,294 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:entity": {
+    "description": {
+      "identifier": "modelling:cinder_wraith",
+      "is_spawnable": true,
+      "is_summonable": true,
+      "is_experimental": false,
+      "properties": {
+        "modelling:dying": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        },
+        "modelling:resting": {
+          "type": "bool",
+          "default": false,
+          "client_sync": true
+        }
+      }
+    },
+    "component_groups": {
+      "modelling:roaming": {
+        "minecraft:movement": {
+          "value": 0.27
+        },
+        "minecraft:behavior.random_stroll": {
+          "priority": 7,
+          "speed_multiplier": 0.7
+        },
+        "minecraft:behavior.random_look_around": {
+          "priority": 9
+        },
+        "minecraft:behavior.look_at_player": {
+          "priority": 8,
+          "look_distance": 10
+        },
+        "minecraft:behavior.hurt_by_target": {
+          "priority": 1,
+          "entity_types": {
+            "filters": {
+              "test": "is_family",
+              "subject": "other",
+              "operator": "!=",
+              "value": "netherglow_wilds"
+            }
+          }
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 2,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 16,
+          "entity_types": [
+            {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "player"
+              },
+              "max_dist": 16
+            }
+          ]
+        },
+        "minecraft:behavior.delayed_attack": {
+          "priority": 3,
+          "attack_once": false,
+          "track_target": true,
+          "require_complete_path": false,
+          "random_stop_interval": 0,
+          "reach_multiplier": 1.8,
+          "speed_multiplier": 1.35,
+          "attack_duration": 1.4,
+          "hit_delay_pct": 0.5,
+          "on_attack": {
+            "event": "modelling:bite",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.move_to_block": {
+          "priority": 6,
+          "tick_interval": 200,
+          "search_range": 10,
+          "search_height": 3,
+          "goal_radius": 1,
+          "stay_duration": 24,
+          "target_selection_method": "nearest",
+          "target_offset": [
+            0,
+            1,
+            0
+          ],
+          "target_blocks": [
+            "minecraft:magma"
+          ],
+          "on_reach": [
+            {
+              "event": "modelling:rest",
+              "target": "self"
+            }
+          ],
+          "on_stay_completed": [
+            {
+              "event": "modelling:wake",
+              "target": "self"
+            }
+          ]
+        },
+        "minecraft:on_target_acquired": {
+          "event": "modelling:wake",
+          "target": "self"
+        }
+      },
+      "modelling:searing": {
+        "minecraft:timer": {
+          "time": 0.6,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:burn",
+            "target": "self"
+          }
+        }
+      },
+      "modelling:fading": {
+        "minecraft:timer": {
+          "time": 2.9,
+          "looping": false,
+          "time_down_event": {
+            "event": "modelling:remove",
+            "target": "self"
+          }
+        },
+        "minecraft:movement": {
+          "value": 0
+        },
+        "minecraft:body_rotation_blocked": {}
+      },
+      "modelling:gone": {
+        "minecraft:instant_despawn": {}
+      }
+    },
+    "components": {
+      "minecraft:type_family": {
+        "family": [
+          "monster",
+          "mob",
+          "netherglow_wilds"
+        ]
+      },
+      "minecraft:physics": {},
+      "minecraft:breathable": {
+        "breathes_air": true,
+        "breathes_water": true,
+        "breathes_lava": true,
+        "total_supply": 15
+      },
+      "minecraft:health": {
+        "value": 26,
+        "max": 26
+      },
+      "minecraft:collision_box": {
+        "width": 0.95,
+        "height": 1.5
+      },
+      "minecraft:fire_immune": true,
+      "minecraft:attack": {
+        "damage": 6
+      },
+      "minecraft:follow_range": {
+        "value": 20,
+        "max": 20
+      },
+      "minecraft:movement.basic": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_path_over_lava": true,
+        "can_walk_in_lava": true,
+        "avoid_damage_blocks": false
+      },
+      "minecraft:jump.static": {},
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:pushable": {
+        "is_pushable": true,
+        "is_pushable_by_piston": true
+      },
+      "minecraft:loot": {
+        "table": "loot_tables/entities/cinder_wraith.json"
+      },
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "on_damage": {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_damage",
+                    "value": "fatal"
+                  },
+                  {
+                    "test": "bool_property",
+                    "domain": "modelling:dying",
+                    "operator": "!=",
+                    "value": true
+                  }
+                ]
+              },
+              "event": "modelling:death"
+            },
+            "deals_damage": "no"
+          },
+          {
+            "on_damage": {
+              "filters": {
+                "test": "bool_property",
+                "domain": "modelling:dying",
+                "value": true
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "add": {
+          "component_groups": [
+            "modelling:roaming"
+          ]
+        }
+      },
+      "modelling:rest": {
+        "set_property": {
+          "modelling:resting": true
+        }
+      },
+      "modelling:wake": {
+        "set_property": {
+          "modelling:resting": false
+        }
+      },
+      "modelling:bite": {
+        "add": {
+          "component_groups": [
+            "modelling:searing"
+          ]
+        }
+      },
+      "modelling:burn": {
+        "remove": {
+          "component_groups": [
+            "modelling:searing"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "damage @p[r=4] 3 fire entity @s"
+          ]
+        }
+      },
+      "modelling:death": {
+        "remove": {
+          "component_groups": [
+            "modelling:roaming",
+            "modelling:searing"
+          ]
+        },
+        "add": {
+          "component_groups": [
+            "modelling:fading"
+          ]
+        },
+        "set_property": {
+          "modelling:dying": true,
+          "modelling:resting": false
+        }
+      },
+      "modelling:remove": {
+        "add": {
+          "component_groups": [
+            "modelling:gone"
+          ]
+        },
+        "queue_command": {
+          "command": [
+            "loot spawn ~ ~0.5 ~ loot \"entities/cinder_wraith\""
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format_version": "1.8.0",
+  "render_controllers": {
+    "controller.render.modelling.coil_hermit": {
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "arrays": {
+        "textures": {
+          "Array.mane": [
+            "Texture.default",
+            "Texture.dim1",
+            "Texture.dim2"
+          ]
+        }
+      },
+      "textures": [
+        "Array.mane[math.round(math.clamp(v.dim ?? 0, 0, 1) * 2)]"
+      ]
+    }
+  }
+}

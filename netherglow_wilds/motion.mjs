@@ -1,13 +1,15 @@
 import {clips} from './rigs/kit.mjs'
 import {levels} from './paint.mjs'
 export const flame='minecraft:basic_flame_particle'
-// The tail never goes out. Each clip drops a small flame at the tip on its own beat.
+// Some fires never go out, such as the Foxhound's tail. Each clip drops a small flame at the locators the
+// creature lists as fires, on its own beat.
 const beat={idle:.6,walk:.4,run:.3,attack:.3,settle:.5,sleep:1,wake:.5,hit:.4,death:.6}
 export function animate(p){
- const own=clips(p)
+ const own=clips(p),fires=p.rig.fires??[]
+ if(!fires.length)return own
  for(const action of p.actions){
   const clip=own['animation.modelling.'+p.id+'.'+action],events={}
-  for(let t=.05;t<clip.animation_length-.02;t+=beat[action])events[t.toFixed(2)]=[{effect:'tail_flame',locator:'tail_fire'}]
+  for(let t=.05;t<clip.animation_length-.02;t+=beat[action])events[t.toFixed(2)]=fires.map(locator=>({effect:'tail_flame',locator}))
   clip.particle_effects=events
  }
  return own

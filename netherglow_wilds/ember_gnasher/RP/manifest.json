@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Gnasher RP",
+    "description": "Netherglow Wilds • Ember Gnasher",
+    "uuid": "5b2c3c2b-a025-49f7-874f-26aca604e4f2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "14a60fc5-7b45-4a26-889e-bd920e8e8f4a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

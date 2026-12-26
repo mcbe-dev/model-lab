@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Coil Hermit BP",
+    "description": "Netherglow Wilds • Coil Hermit",
+    "uuid": "f2bc3e47-f1e4-4ea2-8082-d5668a0ac830",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "6cc6eb9d-1fef-47c3-8814-571794b4bbd9",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a08f0bda-1139-426e-87c2-9498bc61b426",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

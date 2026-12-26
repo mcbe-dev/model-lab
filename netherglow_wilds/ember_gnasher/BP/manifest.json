@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ember Gnasher BP",
+    "description": "Netherglow Wilds • Ember Gnasher",
+    "uuid": "bcece3e5-fe0c-475c-810f-5fcb17b370b5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "eda94e6a-ed60-4781-88af-d0d10f8e8269",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "5b2c3c2b-a025-49f7-874f-26aca604e4f2",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

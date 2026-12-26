@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:coil_hermit",
+      "geometry": {
+        "default": "geometry.modelling.coil_hermit"
+      },
+      "textures": {
+        "default": "textures/entity/coil_hermit",
+        "dim1": "textures/entity/coil_hermit_dim1",
+        "dim2": "textures/entity/coil_hermit_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.coil_hermit.idle",
+        "walk": "animation.modelling.coil_hermit.walk",
+        "run": "animation.modelling.coil_hermit.run",
+        "attack": "animation.modelling.coil_hermit.attack",
+        "settle": "animation.modelling.coil_hermit.settle",
+        "sleep": "animation.modelling.coil_hermit.sleep",
+        "wake": "animation.modelling.coil_hermit.wake",
+        "hit": "animation.modelling.coil_hermit.hit",
+        "death": "animation.modelling.coil_hermit.death",
+        "state": "controller.animation.modelling.coil_hermit"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.coil_hermit"
+      ],
+      "spawn_egg": {
+        "base_color": "#3a303a",
+        "overlay_color": "#e5ae48"
+      }
+    }
+  }
+}

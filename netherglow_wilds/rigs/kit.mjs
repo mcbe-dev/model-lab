@@ -75,6 +75,9 @@ export const isLoop=action=>loops.includes(action)
 // Eyelids and other passing parts live in bones named fx_. They stay at scale 0 until a clip grows them.
 export const effect=name=>name.startsWith('fx_')
 export const solid=bones=>bones.filter(b=>!effect(b.name))
+// 0 leaves the eyes open, 1 shuts them.
+export const lids=(q,k)=>{for(const s of sides)q.grow('fx_lid_'+side(s),k>.01?1:0,k>.01?max(.05,k):0,k>.01?1:0)}
+export const blink=(q,...times)=>lids(q,max(...times.map(t=>hold(q.t,t-.1,t-.02,t+.04,t+.12))))
 const tidy=(v,n=3)=>v.map(x=>+x.toFixed(n)+0)
 const lookup=new WeakMap()
 export function bone(p,name){
@@ -215,6 +218,11 @@ function sheet(p,action,t){
   },
   // Same as ground, but only the boxes of the listed bones count.
   rest(names,w=1,y=0){q.move('body',0,(y-lowest(p,bones,[].concat(names).map(name=>bone(p,name))))*w,0)},
+  // Lift the body only as far as the listed parts would otherwise sink below y.
+  clear(names,y=0){
+   const low=lowest(p,bones,[...new Set([].concat(names).flatMap(name=>branch(p,name)))])
+   if(low<y)q.move('body',0,y-low,0)
+  },
   // Let a part drop around one axis until it touches the floor. The turn starts at its present angle and goes up
   // to `most` degrees. Returns the angle.
   lay(name,axis,most,w=1,y=0){

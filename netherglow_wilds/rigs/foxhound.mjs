@@ -1,7 +1,7 @@
 // The Foxhound: a fireproof hound of the Nether after a concept sheet by MCVinnyq. A broad square head with
 // round ears, a mane of flat fire tongues over the shoulders, glowstone set into the back and a heavy tail
 // that burns at the end.
-import {sides,side,wave,smooth,hold,beat,ring,step,gaits} from './kit.mjs'
+import {sides,side,wave,smooth,hold,beat,ring,step,gaits,lids,blink} from './kit.mjs'
 import {colors,tone,hide,char,map,torch} from './paints.mjs'
 import {mane} from '../paint.mjs'
 const {sin,cos,PI}=Math
@@ -50,6 +50,7 @@ const at=(name,s)=>name+'_'+side(s),legs=['front_left','front_right','rear_left'
 export default {
  id:'foxhound',color:'#9c1524',overlay:'#ffff9a',size:{width:.9,height:1.2},view:{span:46,center:11,yaw:.62,pitch:.34},
  story:'A hound of the Nether with fireproof skin, flaming teeth and stones of glowstone grown into its back. Its mane flares to scare off careless adventurers and burns low when it naps on magma. The tail never goes out, not even in its sleep.',
+ words:{hit:'bite',fade:'The mane fades'},
  strike:.42,lengths:{idle:3.6,walk:.8,run:.5,attack:1.1,settle:1.4,sleep:4,wake:1.2,hit:.4,death:2.2},
  notes:{
   attack:'It drops its chest, bares the flaming teeth and lunges with a snap and a shake of the head.',
@@ -115,6 +116,7 @@ export default {
   {bone:['ear_left','ear_right'],hz:4.5,damp:.35,limit:14},
   {bone:'tail',hz:2.6,damp:.4,limit:12},
   {bone:'tail_tip',hz:3.2,damp:.35,limit:12}],
+ fires:['tail_fire'],
  pace:{walk:{distance:7/.6,most:3},run:{distance:8.4/.42,most:9}},
  // Curled up on the floor the chin rests on the forelegs and the tail settles between the thighs.
  touch:['settle','sleep','wake'].flatMap(c=>[['head','arm',c],['head','fore',c],['tail','thigh',c],['tail','shin',c]]),
@@ -134,9 +136,6 @@ function stance(q,wide=1){
  }
 }
 const ears=(q,x,z=0)=>{for(const s of sides)q.turn(at('ear',s),x,0,s*z)}
-// 0 leaves the eyes open, 1 shuts them.
-const lids=(q,k)=>{for(const s of sides)q.grow('fx_lid_'+side(s),k>.01?1:0,k>.01?Math.max(.05,k):0,k>.01?1:0)}
-const blink=(q,...times)=>lids(q,Math.max(...times.map(t=>hold(q.t,t-.1,t-.02,t+.04,t+.12))))
 // Flat on the belly: front legs stretched ahead, hind legs back, chin on the floor and the tail curled round.
 function lie(q,k){
  const e=smooth(k)

@@ -101,12 +101,14 @@ for(const p of products){
  // the delayed attack behavior, and the resting property leads through lying down, sleep and waking up.
  const dead={death:"!q.is_alive || q.property('modelling:dying')"},done='q.all_animations_finished'
  const calm="!q.property('modelling:resting')",fight={attack:'q.is_delayed_attacking'},hurt={hit:'v.hurt'}
+ // The run starts between the speed of a stroll and that of a hunt.
+ const [trot,ease]=[3.8,3.2].map(v=>+(v*p.combat.speed/.3).toFixed(2))
  const blend={blend_transition:.15,blend_via_shortest_path:true}
  const nap={settle:"q.property('modelling:resting') && q.ground_speed < 0.08"}
  files['RP/animation_controllers/'+id+'.json']={format_version:'1.10.0',animation_controllers:{[ctl]:{initial_state:'idle',states:{
-  idle:{animations:['idle'],...blend,transitions:[dead,fight,hurt,nap,{run:'q.ground_speed >= 3.8'},{walk:'q.ground_speed > 0.08'}]},
-  walk:{animations:['walk'],...blend,transitions:[dead,fight,hurt,{run:'q.ground_speed >= 3.8'},{idle:'q.ground_speed < 0.03'}]},
-  run:{animations:['run'],...blend,transitions:[dead,fight,hurt,{idle:'q.ground_speed < 0.03'},{walk:'q.ground_speed < 3.2'}]},
+  idle:{animations:['idle'],...blend,transitions:[dead,fight,hurt,nap,{run:'q.ground_speed >= '+trot},{walk:'q.ground_speed > 0.08'}]},
+  walk:{animations:['walk'],...blend,transitions:[dead,fight,hurt,{run:'q.ground_speed >= '+trot},{idle:'q.ground_speed < 0.03'}]},
+  run:{animations:['run'],...blend,transitions:[dead,fight,hurt,{idle:'q.ground_speed < 0.03'},{walk:'q.ground_speed < '+ease}]},
   attack:{animations:['attack'],blend_transition:.1,blend_via_shortest_path:true,transitions:[dead,{idle:done}]},
   settle:{animations:['settle'],...blend,transitions:[dead,{sleep:done}]},
   sleep:{animations:['sleep'],...blend,transitions:[dead,{wake:calm}]},
@@ -117,7 +119,7 @@ for(const p of products){
  files['RP/render_controllers/'+id+'.json']={format_version:'1.8.0',render_controllers:{[rc]:{geometry:'Geometry.default',materials:[{'*':'Material.default'}],arrays:{textures:{'Array.mane':sheets.map(key=>'Texture.'+key)}},textures:['Array.mane[math.round(math.clamp(v.dim ?? 0, 0, 1) * '+(sheets.length-1)+')]']}}}
  files['RP/entity/'+id+'.entity.json']={format_version:'1.10.0','minecraft:client_entity':{description:{
   identifier:ns,geometry:{default:geo},textures:Object.fromEntries(sheets.map(key=>[key,file(key)])),materials:{default:'entity_emissive_alpha'},
-  animations:{...aliases,state:ctl},particle_effects:{tail_flame:flame},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
+  animations:{...aliases,state:ctl},...p.rig.fires?.length?{particle_effects:{tail_flame:flame}}:{},scripts:{pre_animation:['v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;',
    // The mane burns down while the creature rests or dies and flares up again afterwards.
    "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / "+fade+", 0, 1);"],animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:p.rig.overlay}

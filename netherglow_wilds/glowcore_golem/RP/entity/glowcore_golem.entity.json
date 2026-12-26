@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glowcore_golem",
+      "geometry": {
+        "default": "geometry.modelling.glowcore_golem"
+      },
+      "textures": {
+        "default": "textures/entity/glowcore_golem",
+        "dim1": "textures/entity/glowcore_golem_dim1",
+        "dim2": "textures/entity/glowcore_golem_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glowcore_golem.idle",
+        "walk": "animation.modelling.glowcore_golem.walk",
+        "run": "animation.modelling.glowcore_golem.run",
+        "attack": "animation.modelling.glowcore_golem.attack",
+        "settle": "animation.modelling.glowcore_golem.settle",
+        "sleep": "animation.modelling.glowcore_golem.sleep",
+        "wake": "animation.modelling.glowcore_golem.wake",
+        "hit": "animation.modelling.glowcore_golem.hit",
+        "death": "animation.modelling.glowcore_golem.death",
+        "state": "controller.animation.modelling.glowcore_golem"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glowcore_golem"
+      ],
+      "spawn_egg": {
+        "base_color": "#5c0a16",
+        "overlay_color": "#ffc06a"
+      }
+    }
+  }
+}

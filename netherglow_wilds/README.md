@@ -1,16 +1,20 @@
 # Netherglow Wilds
 
-![Foxhounds on the shore of a lava lake, one asleep on magma](previews/netherglow_wilds.png)
+![The Netherglow creatures on the shore of a lava lake, one Foxhound asleep on magma](previews/netherglow_wilds.png)
 
 | Name | Static image | Full animation GIF |
 | --- | :---: | :---: |
 | [Foxhound](foxhound/) | ![Foxhound](foxhound/previews/foxhound-3d.png) | ![Foxhound full animation](foxhound/previews/foxhound-all.gif) |
+| [Glowcore Golem](glowcore_golem/) | ![Glowcore Golem](glowcore_golem/previews/glowcore_golem-3d.png) | ![Glowcore Golem full animation](glowcore_golem/previews/glowcore_golem-all.gif) |
+| [Coil Hermit](coil_hermit/) | ![Coil Hermit](coil_hermit/previews/coil_hermit-3d.png) | ![Coil Hermit full animation](coil_hermit/previews/coil_hermit-all.gif) |
+| [Ember Gnasher](ember_gnasher/) | ![Ember Gnasher](ember_gnasher/previews/ember_gnasher-3d.png) | ![Ember Gnasher full animation](ember_gnasher/previews/ember_gnasher-all.gif) |
+| [Cinder Wraith](cinder_wraith/) | ![Cinder Wraith](cinder_wraith/previews/cinder_wraith-3d.png) | ![Cinder Wraith full animation](cinder_wraith/previews/cinder_wraith-all.gif) |
 
 [Download Netherglow Wilds](netherglow_wilds.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
-Beasts that grew up between lava and glowstone. Their hide is the color of netherrack, glowstone is set into their backs and a fire burns in the mane. The collection starts with one creature, the [Foxhound](foxhound/), and the [guide](GUIDE.md) sets the palette, the materials and the rules for the ones that follow.
+Beasts that grew up between lava and glowstone. Netherrack hide, blackstone plates, glowstone and living fire tie them together. The fire burns down when they rest and flares up when they wake. The [guide](GUIDE.md) sets the palette, the materials and the rules for new members.
 
-The Foxhound follows a concept sheet by MCVinnyq. The geometry, texture and animation here are original work after that sheet. Ask the artist before publishing the pack outside this repository.
+The Foxhound follows a concept sheet by MCVinnyq, used as a reference for the theme. The geometry, texture and animation here are original work.
 
 ## In the world
 
@@ -18,14 +22,22 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 
 ```text
 /summon modelling:foxhound ~ ~ ~
+/summon modelling:glowcore_golem ~ ~ ~
+/summon modelling:coil_hermit ~ ~ ~
+/summon modelling:ember_gnasher ~ ~ ~
+/summon modelling:cinder_wraith ~ ~ ~
 /event entity @e[type=modelling:foxhound,c=1] modelling:rest
 /event entity @e[type=modelling:foxhound,c=1] modelling:wake
 /event entity @e[type=modelling:foxhound,c=1] modelling:death
 ```
 
-| Creature | Health | Bite | Burn | Naps on |
+| Creature | Health | Hit | Burn | Naps on |
 | --- | ---: | ---: | ---: | --- |
 | [Foxhound](foxhound/) | 24 | 4 | 2 | `minecraft:magma` |
+| [Glowcore Golem](glowcore_golem/) | 60 | 9 | 2 | `minecraft:magma` |
+| [Coil Hermit](coil_hermit/) | 20 | 5 | 1 | `minecraft:magma` |
+| [Ember Gnasher](ember_gnasher/) | 18 | 5 | 3 | `minecraft:magma` |
+| [Cinder Wraith](cinder_wraith/) | 26 | 6 | 3 | `minecraft:magma` |
 
 ## Rebuild and review
 
@@ -37,6 +49,6 @@ npm run build
 npm test
 ```
 
-[Models](models.mjs) lists the creatures with their combat numbers, resting blocks and loot. Each creature has its own file in [rigs](rigs/). [Paint](paint.mjs) holds the palette and packs the box UV islands. [Motion](motion.mjs) times the tail flame and the fading mane. The rig kit, [exporter](build.mjs), [renderer](render.mjs) and [checks](check.mjs) are adapted from the [Gilded Pyramid](../gilded_pyramid/). The [scene](scene.mjs) stages the exported rigs. Its blocks are preview scenery.
+[Models](models.mjs) lists the creatures with their combat numbers, resting blocks and loot. Each creature has its own file in [rigs](rigs/). [Paint](paint.mjs) holds the palette and packs the box UV islands. [Motion](motion.mjs) times the small flames and the fading mane. The rig kit, [exporter](build.mjs), [renderer](render.mjs) and [checks](check.mjs) are adapted from the [Gilded Pyramid](../gilded_pyramid/). The [scene](scene.mjs) stages the exported rigs. Its blocks are preview scenery.
 
-Offline previews use the exported rig and textures. Glowstone, eyes, teeth, claws, tail and mane use emissive alpha. They do not illuminate nearby blocks. The tail flame in the GIFs is a drawn stand-in for the vanilla particle. Minecraft import, targeting, the nap on magma, the burn and lava movement still need a live world test.
+Offline previews use the exported rig and textures. Glowstone, eyes, claws, embers and flames use emissive alpha. They do not illuminate nearby blocks. The small flames in the GIFs are drawn stand-ins for the vanilla particle. Minecraft import, targeting, the nap on magma, the burn and lava movement still need a live world test.

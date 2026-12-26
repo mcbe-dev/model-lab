@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cinder Wraith RP",
+    "description": "Netherglow Wilds • Cinder Wraith",
+    "uuid": "4df520bd-0072-4785-89d0-d6dec15352a0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "1670c75b-faee-431a-8524-f1f3841ed500",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

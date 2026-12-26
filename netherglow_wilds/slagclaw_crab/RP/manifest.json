@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slagclaw Crab RP",
+    "description": "Netherglow Wilds • Slagclaw Crab",
+    "uuid": "02e2ad98-bf03-457c-8335-88e2944161a1",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "74d1814d-0bc9-47b8-856e-7ac97e8181af",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

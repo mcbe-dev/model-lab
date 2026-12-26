@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emberhorn Ram RP",
+    "description": "Netherglow Wilds • Emberhorn Ram",
+    "uuid": "6d21e4b9-6210-4590-8bd2-598e9620ed01",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f311aa09-db24-4119-8770-bafc2c41520e",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

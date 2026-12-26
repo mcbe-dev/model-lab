@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:cinderbell_jelly",
+      "geometry": {
+        "default": "geometry.modelling.cinderbell_jelly"
+      },
+      "textures": {
+        "default": "textures/entity/cinderbell_jelly",
+        "dim1": "textures/entity/cinderbell_jelly_dim1",
+        "dim2": "textures/entity/cinderbell_jelly_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.cinderbell_jelly.idle",
+        "walk": "animation.modelling.cinderbell_jelly.walk",
+        "run": "animation.modelling.cinderbell_jelly.run",
+        "attack": "animation.modelling.cinderbell_jelly.attack",
+        "settle": "animation.modelling.cinderbell_jelly.settle",
+        "sleep": "animation.modelling.cinderbell_jelly.sleep",
+        "wake": "animation.modelling.cinderbell_jelly.wake",
+        "hit": "animation.modelling.cinderbell_jelly.hit",
+        "death": "animation.modelling.cinderbell_jelly.death",
+        "state": "controller.animation.modelling.cinderbell_jelly"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.cinderbell_jelly"
+      ],
+      "spawn_egg": {
+        "base_color": "#8f1236",
+        "overlay_color": "#fff07a"
+      }
+    }
+  }
+}

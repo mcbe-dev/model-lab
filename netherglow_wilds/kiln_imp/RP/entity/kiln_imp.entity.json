@@ -1,0 +1,50 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:kiln_imp",
+      "geometry": {
+        "default": "geometry.modelling.kiln_imp"
+      },
+      "textures": {
+        "default": "textures/entity/kiln_imp",
+        "dim1": "textures/entity/kiln_imp_dim1",
+        "dim2": "textures/entity/kiln_imp_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.kiln_imp.idle",
+        "walk": "animation.modelling.kiln_imp.walk",
+        "run": "animation.modelling.kiln_imp.run",
+        "attack": "animation.modelling.kiln_imp.attack",
+        "settle": "animation.modelling.kiln_imp.settle",
+        "sleep": "animation.modelling.kiln_imp.sleep",
+        "wake": "animation.modelling.kiln_imp.wake",
+        "hit": "animation.modelling.kiln_imp.hit",
+        "death": "animation.modelling.kiln_imp.death",
+        "state": "controller.animation.modelling.kiln_imp"
+      },
+      "particle_effects": {
+        "tail_flame": "minecraft:basic_flame_particle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.kiln_imp"
+      ],
+      "spawn_egg": {
+        "base_color": "#9c1524",
+        "overlay_color": "#ffc06a"
+      }
+    }
+  }
+}

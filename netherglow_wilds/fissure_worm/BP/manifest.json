@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fissure Worm BP",
+    "description": "Netherglow Wilds • Fissure Worm",
+    "uuid": "cc599a11-66ea-451d-8762-d1ffe3d077da",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3fcfa4a0-205d-4a9b-8eb3-225e9a8c7182",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "798ef441-2528-4f09-8ce4-a671d85d336d",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glowdust_moth",
+      "geometry": {
+        "default": "geometry.modelling.glowdust_moth"
+      },
+      "textures": {
+        "default": "textures/entity/glowdust_moth",
+        "dim1": "textures/entity/glowdust_moth_dim1",
+        "dim2": "textures/entity/glowdust_moth_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glowdust_moth.idle",
+        "walk": "animation.modelling.glowdust_moth.walk",
+        "run": "animation.modelling.glowdust_moth.run",
+        "attack": "animation.modelling.glowdust_moth.attack",
+        "settle": "animation.modelling.glowdust_moth.settle",
+        "sleep": "animation.modelling.glowdust_moth.sleep",
+        "wake": "animation.modelling.glowdust_moth.wake",
+        "hit": "animation.modelling.glowdust_moth.hit",
+        "death": "animation.modelling.glowdust_moth.death",
+        "state": "controller.animation.modelling.glowdust_moth"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glowdust_moth"
+      ],
+      "spawn_egg": {
+        "base_color": "#32141a",
+        "overlay_color": "#fff07a"
+      }
+    }
+  }
+}

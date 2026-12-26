@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:kiln_beetle",
+      "geometry": {
+        "default": "geometry.modelling.kiln_beetle"
+      },
+      "textures": {
+        "default": "textures/entity/kiln_beetle",
+        "dim1": "textures/entity/kiln_beetle_dim1",
+        "dim2": "textures/entity/kiln_beetle_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.kiln_beetle.idle",
+        "walk": "animation.modelling.kiln_beetle.walk",
+        "run": "animation.modelling.kiln_beetle.run",
+        "attack": "animation.modelling.kiln_beetle.attack",
+        "settle": "animation.modelling.kiln_beetle.settle",
+        "sleep": "animation.modelling.kiln_beetle.sleep",
+        "wake": "animation.modelling.kiln_beetle.wake",
+        "hit": "animation.modelling.kiln_beetle.hit",
+        "death": "animation.modelling.kiln_beetle.death",
+        "state": "controller.animation.modelling.kiln_beetle"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.kiln_beetle"
+      ],
+      "spawn_egg": {
+        "base_color": "#1a141b",
+        "overlay_color": "#e24716"
+      }
+    }
+  }
+}

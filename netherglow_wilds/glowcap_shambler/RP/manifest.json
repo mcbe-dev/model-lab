@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowcap Shambler RP",
+    "description": "Netherglow Wilds • Glowcap Shambler",
+    "uuid": "5c6252c2-6972-4d55-83df-9f2f9aa42227",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "d079d8e7-ad4c-4302-8208-7dc8a1bc69e6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

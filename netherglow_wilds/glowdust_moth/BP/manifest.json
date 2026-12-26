@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowdust Moth BP",
+    "description": "Netherglow Wilds • Glowdust Moth",
+    "uuid": "94f996af-79ac-4cfa-8318-574a15021f4d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "1baf3a65-5179-4558-8228-9fb1213675d6",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7b6559f1-7237-46c8-8e8d-97ee8bac4167",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

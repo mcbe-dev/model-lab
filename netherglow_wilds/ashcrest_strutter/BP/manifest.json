@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Ashcrest Strutter BP",
+    "description": "Netherglow Wilds • Ashcrest Strutter",
+    "uuid": "48932a7b-3dd1-4a1f-85fc-4d54fc2c98bc",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "05c2258f-1936-4cbe-8442-3e4f3b8b9bad",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "09e9ed27-e86d-4288-81c6-dafb2ac61315",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

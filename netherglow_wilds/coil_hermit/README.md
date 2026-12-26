@@ -1,6 +1,6 @@
 # Coil Hermit
 
-It hollows out a block of chiseled blackstone, moves in and never leaves again. It creeps along like a snail, until something is worth running for and four stubby legs come out. An ember coil in the walls keeps the shell warm. Poke it and all that remains is a dark hole in a stone.
+It hollows out a block of chiseled blackstone, moves in and never leaves again. It creeps along like a snail, until something is worth hurrying for. Then it ducks inside and the whole block comes rolling. An ember coil in the walls keeps the shell warm. Poke it and all that remains is a dark hole in a stone.
 
 ![Coil Hermit 3d](previews/coil_hermit-3d.png)
 
@@ -33,7 +33,7 @@ The shell drops with a thud, the body slumps out across the ground and the eyes 
 
 ![coil_hermit full animation reel](previews/coil_hermit-all.gif)
 
-idle → walk → run ×4 → attack → settle → sleep → wake → hit → death
+idle → walk → run ×2 → attack → settle → sleep → wake → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -45,7 +45,7 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![coil_hermit idle](previews/coil_hermit-idle.gif) | ![coil_hermit walk](previews/coil_hermit-walk.gif) |
 
-| [Run](previews/coil_hermit-run.gif) · 0.6 s · loop | [Attack](previews/coil_hermit-attack.gif) · 1.3 s · hold |
+| [Run](previews/coil_hermit-run.gif) · 1.2 s · loop | [Attack](previews/coil_hermit-attack.gif) · 1.3 s · hold |
 |:---:|:---:|
 | ![coil_hermit run](previews/coil_hermit-run.gif) | ![coil_hermit attack](previews/coil_hermit-attack.gif) |
 
@@ -77,6 +77,6 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 |:---:|:---:|
 | ![Coil Hermit texture](previews/coil_hermit-texture.png) | ![Coil Hermit icon](previews/coil_hermit-icon.png) |
 
-The editable project contains 22 cubes. Inspect the [geometry](RP/models/entity/coil_hermit.geo.json), [burning texture](RP/textures/entity/coil_hermit.png), [glowing texture](RP/textures/entity/coil_hermit_dim1.png), [ash texture](RP/textures/entity/coil_hermit_dim2.png), [clips](RP/animations/coil_hermit.animation.json), [controller](RP/animation_controllers/coil_hermit.json), [behavior](BP/entities/coil_hermit.json) and [loot](BP/loot_tables/entities/coil_hermit.json). The separate icon is for the gallery. The spawn egg uses two colors.
+The editable project contains 18 cubes. Inspect the [geometry](RP/models/entity/coil_hermit.geo.json), [burning texture](RP/textures/entity/coil_hermit.png), [glowing texture](RP/textures/entity/coil_hermit_dim1.png), [ash texture](RP/textures/entity/coil_hermit_dim2.png), [clips](RP/animations/coil_hermit.animation.json), [controller](RP/animation_controllers/coil_hermit.json), [behavior](BP/entities/coil_hermit.json) and [loot](BP/loot_tables/entities/coil_hermit.json). The separate icon is for the gallery. The spawn egg uses two colors.
 
 Offline previews use the exported rig and textures. Glowstone, eyes, claws, embers and flames use emissive alpha. They do not illuminate nearby blocks. The small flames in the GIFs are drawn stand-ins for the vanilla particle. Minecraft import, targeting, the nap on magma, the burn and lava movement still need a live world test.

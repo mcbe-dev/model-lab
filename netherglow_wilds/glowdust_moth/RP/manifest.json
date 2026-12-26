@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Glowdust Moth RP",
+    "description": "Netherglow Wilds • Glowdust Moth",
+    "uuid": "7b6559f1-7237-46c8-8e8d-97ee8bac4167",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aac3836f-81b7-4fac-86a5-435e32b56f0f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

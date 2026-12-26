@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:ashcrest_strutter",
+      "geometry": {
+        "default": "geometry.modelling.ashcrest_strutter"
+      },
+      "textures": {
+        "default": "textures/entity/ashcrest_strutter",
+        "dim1": "textures/entity/ashcrest_strutter_dim1",
+        "dim2": "textures/entity/ashcrest_strutter_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.ashcrest_strutter.idle",
+        "walk": "animation.modelling.ashcrest_strutter.walk",
+        "run": "animation.modelling.ashcrest_strutter.run",
+        "attack": "animation.modelling.ashcrest_strutter.attack",
+        "settle": "animation.modelling.ashcrest_strutter.settle",
+        "sleep": "animation.modelling.ashcrest_strutter.sleep",
+        "wake": "animation.modelling.ashcrest_strutter.wake",
+        "hit": "animation.modelling.ashcrest_strutter.hit",
+        "death": "animation.modelling.ashcrest_strutter.death",
+        "state": "controller.animation.modelling.ashcrest_strutter"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.ashcrest_strutter"
+      ],
+      "spawn_egg": {
+        "base_color": "#8f1236",
+        "overlay_color": "#ff8f3c"
+      }
+    }
+  }
+}

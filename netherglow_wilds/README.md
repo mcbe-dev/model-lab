@@ -12,6 +12,16 @@
 | [Caldera Tortoise](caldera_tortoise/) | ![Caldera Tortoise](caldera_tortoise/previews/caldera_tortoise-3d.png) | ![Caldera Tortoise full animation](caldera_tortoise/previews/caldera_tortoise-all.gif) |
 | [Glowfuse Creeper](glowfuse_creeper/) | ![Glowfuse Creeper](glowfuse_creeper/previews/glowfuse_creeper-3d.png) | ![Glowfuse Creeper full animation](glowfuse_creeper/previews/glowfuse_creeper-all.gif) |
 | [Slagfin Shark](slagfin_shark/) | ![Slagfin Shark](slagfin_shark/previews/slagfin_shark-3d.png) | ![Slagfin Shark full animation](slagfin_shark/previews/slagfin_shark-all.gif) |
+| [Emberhorn Ram](emberhorn_ram/) | ![Emberhorn Ram](emberhorn_ram/previews/emberhorn_ram-3d.png) | ![Emberhorn Ram full animation](emberhorn_ram/previews/emberhorn_ram-all.gif) |
+| [Blister Toad](blister_toad/) | ![Blister Toad](blister_toad/previews/blister_toad-3d.png) | ![Blister Toad full animation](blister_toad/previews/blister_toad-all.gif) |
+| [Slagclaw Crab](slagclaw_crab/) | ![Slagclaw Crab](slagclaw_crab/previews/slagclaw_crab-3d.png) | ![Slagclaw Crab full animation](slagclaw_crab/previews/slagclaw_crab-all.gif) |
+| [Ashcrest Strutter](ashcrest_strutter/) | ![Ashcrest Strutter](ashcrest_strutter/previews/ashcrest_strutter-3d.png) | ![Ashcrest Strutter full animation](ashcrest_strutter/previews/ashcrest_strutter-all.gif) |
+| [Kiln Imp](kiln_imp/) | ![Kiln Imp](kiln_imp/previews/kiln_imp-3d.png) | ![Kiln Imp full animation](kiln_imp/previews/kiln_imp-all.gif) |
+| [Fissure Worm](fissure_worm/) | ![Fissure Worm](fissure_worm/previews/fissure_worm-3d.png) | ![Fissure Worm full animation](fissure_worm/previews/fissure_worm-all.gif) |
+| [Glowcap Shambler](glowcap_shambler/) | ![Glowcap Shambler](glowcap_shambler/previews/glowcap_shambler-3d.png) | ![Glowcap Shambler full animation](glowcap_shambler/previews/glowcap_shambler-all.gif) |
+| [Kiln Beetle](kiln_beetle/) | ![Kiln Beetle](kiln_beetle/previews/kiln_beetle-3d.png) | ![Kiln Beetle full animation](kiln_beetle/previews/kiln_beetle-all.gif) |
+| [Cinderbell Jelly](cinderbell_jelly/) | ![Cinderbell Jelly](cinderbell_jelly/previews/cinderbell_jelly-3d.png) | ![Cinderbell Jelly full animation](cinderbell_jelly/previews/cinderbell_jelly-all.gif) |
+| [Glowdust Moth](glowdust_moth/) | ![Glowdust Moth](glowdust_moth/previews/glowdust_moth-3d.png) | ![Glowdust Moth full animation](glowdust_moth/previews/glowdust_moth-all.gif) |
 
 [Download Netherglow Wilds](netherglow_wilds.mcaddon) · [Art guide](GUIDE.md) · [All collections](../README.md)
 
@@ -32,6 +42,16 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 /summon modelling:caldera_tortoise ~ ~ ~
 /summon modelling:glowfuse_creeper ~ ~ ~
 /summon modelling:slagfin_shark ~ ~ ~
+/summon modelling:emberhorn_ram ~ ~ ~
+/summon modelling:blister_toad ~ ~ ~
+/summon modelling:slagclaw_crab ~ ~ ~
+/summon modelling:ashcrest_strutter ~ ~ ~
+/summon modelling:kiln_imp ~ ~ ~
+/summon modelling:fissure_worm ~ ~ ~
+/summon modelling:glowcap_shambler ~ ~ ~
+/summon modelling:kiln_beetle ~ ~ ~
+/summon modelling:cinderbell_jelly ~ ~ ~
+/summon modelling:glowdust_moth ~ ~ ~
 /event entity @e[type=modelling:foxhound,c=1] modelling:rest
 /event entity @e[type=modelling:foxhound,c=1] modelling:wake
 /event entity @e[type=modelling:foxhound,c=1] modelling:death
@@ -47,6 +67,16 @@ Target Bedrock 1.21.90 or later with standard graphics. Import the add-on and en
 | [Caldera Tortoise](caldera_tortoise/) | 50 | 7 | 3 | `minecraft:magma` |
 | [Glowfuse Creeper](glowfuse_creeper/) | 22 | 6 | 1 | `minecraft:magma` |
 | [Slagfin Shark](slagfin_shark/) | 28 | 7 | 1 | `minecraft:magma` |
+| [Emberhorn Ram](emberhorn_ram/) | 30 | 7 | 1 | `minecraft:magma` |
+| [Blister Toad](blister_toad/) | 24 | 5 | 3 | `minecraft:magma` |
+| [Slagclaw Crab](slagclaw_crab/) | 40 | 8 | 2 | `minecraft:magma` |
+| [Ashcrest Strutter](ashcrest_strutter/) | 18 | 4 | 1 | `minecraft:magma` |
+| [Kiln Imp](kiln_imp/) | 26 | 6 | 3 | `minecraft:magma` |
+| [Fissure Worm](fissure_worm/) | 44 | 8 | 2 | `minecraft:magma` |
+| [Glowcap Shambler](glowcap_shambler/) | 32 | 6 | 1 | `minecraft:magma` |
+| [Kiln Beetle](kiln_beetle/) | 28 | 6 | 2 | `minecraft:magma` |
+| [Cinderbell Jelly](cinderbell_jelly/) | 20 | 5 | 2 | `minecraft:magma` |
+| [Glowdust Moth](glowdust_moth/) | 16 | 4 | 2 | `minecraft:magma` |
 
 ## Rebuild and review
 

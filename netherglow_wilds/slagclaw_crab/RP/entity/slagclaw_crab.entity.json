@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:slagclaw_crab",
+      "geometry": {
+        "default": "geometry.modelling.slagclaw_crab"
+      },
+      "textures": {
+        "default": "textures/entity/slagclaw_crab",
+        "dim1": "textures/entity/slagclaw_crab_dim1",
+        "dim2": "textures/entity/slagclaw_crab_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.slagclaw_crab.idle",
+        "walk": "animation.modelling.slagclaw_crab.walk",
+        "run": "animation.modelling.slagclaw_crab.run",
+        "attack": "animation.modelling.slagclaw_crab.attack",
+        "settle": "animation.modelling.slagclaw_crab.settle",
+        "sleep": "animation.modelling.slagclaw_crab.sleep",
+        "wake": "animation.modelling.slagclaw_crab.wake",
+        "hit": "animation.modelling.slagclaw_crab.hit",
+        "death": "animation.modelling.slagclaw_crab.death",
+        "state": "controller.animation.modelling.slagclaw_crab"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.slagclaw_crab"
+      ],
+      "spawn_egg": {
+        "base_color": "#292129",
+        "overlay_color": "#ff8f3c"
+      }
+    }
+  }
+}

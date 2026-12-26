@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cinderbell Jelly RP",
+    "description": "Netherglow Wilds • Cinderbell Jelly",
+    "uuid": "71ea76d0-1b17-4211-885f-796ca50c54be",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "f4794428-2129-43e1-8ace-1c5105882aeb",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

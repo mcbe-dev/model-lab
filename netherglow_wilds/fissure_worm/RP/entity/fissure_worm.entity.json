@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:fissure_worm",
+      "geometry": {
+        "default": "geometry.modelling.fissure_worm"
+      },
+      "textures": {
+        "default": "textures/entity/fissure_worm",
+        "dim1": "textures/entity/fissure_worm_dim1",
+        "dim2": "textures/entity/fissure_worm_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.fissure_worm.idle",
+        "walk": "animation.modelling.fissure_worm.walk",
+        "run": "animation.modelling.fissure_worm.run",
+        "attack": "animation.modelling.fissure_worm.attack",
+        "settle": "animation.modelling.fissure_worm.settle",
+        "sleep": "animation.modelling.fissure_worm.sleep",
+        "wake": "animation.modelling.fissure_worm.wake",
+        "hit": "animation.modelling.fissure_worm.hit",
+        "death": "animation.modelling.fissure_worm.death",
+        "state": "controller.animation.modelling.fissure_worm"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.fissure_worm"
+      ],
+      "spawn_egg": {
+        "base_color": "#292129",
+        "overlay_color": "#e24716"
+      }
+    }
+  }
+}

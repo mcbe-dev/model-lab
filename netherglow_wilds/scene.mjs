@@ -15,7 +15,7 @@ function surface(kind,x,y,seed){
 }
 // The exported rigs on the shore of a lava lake, with one hound asleep on magma.
 export function renderScene(camera,products){
- const w=1720,h=1100,{im,place,shade,project,scale}=camera(w,h,-.5,.46,158,17,'scene')
+ const w=1720,h=1100,{im,place,shade,project,scale}=camera(w,h,-.5,.46,215,20,'scene')
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
   const t=y/h,k=4*(y*w+x),g=Math.max(0,1-Math.hypot((x-w*.7)/w,(y-h*.25)/h)*1.5)
   im.data.set([96+90*g+40*t,24+40*g+8*t,34+26*g+6*t,255],k)
@@ -26,12 +26,12 @@ export function renderScene(camera,products){
   for(let v=0;v<n;v++)for(let y=0;y<32;y++)for(let x=0;x<64;x++)tex.data.writeUInt32BE(surface(kind,x,y,v*13+3),4*(y*tex.width+v*64+x))
   // Lava and the cracks of magma shine by themselves.
   if(kind==='lava'||kind==='magma')for(let i=0;i<tex.data.length;i+=4)if(kind==='lava'||tex.data[i]>200)tex.data[i+3]=32
-  for(let i=-7;i<=7;i++)for(let j=-6;j<=9;j++){
+  for(let i=-12;i<=13;i++)for(let j=-11;j<=16;j++){
    const lake=i>=1+Math.round(Math.sin(j*1.3))&&j>=2,rock=i<=-3&&j<=2-(i&1)
    const nap=i>=1&&i<=3&&j>=-1&&j<=1,own=lake?'lava':nap?'magma':rock?'blackstone':'netherrack'
    if(own!==kind)continue
    let y=lake?-3:0
-   if(!lake&&!nap&&j>=5)y=16*Math.round((j-4)*.6*patch(i,j,3,2)+.3)
+   if(!lake&&!nap&&j>=10)y=16*Math.round((j-9)*.6*patch(i,j,3,2)+.3)
    for(let level=y;level>=0||level===y;level-=16)cubes.push({origin:[i*16-8,level-16,j*16-8],size:[16,16,16],uv:[64*Math.abs((i*5+j*3)%n),0]})
   }
   const set={id:'scenery',bones:[{name:'set',pivot:[0,0,0],cubes}],clips:{},sheets:[tex]}
@@ -47,15 +47,25 @@ export function renderScene(camera,products){
   place(p,clip,t,[x,0,z],factor,turn)
  }
  // From back to front, so that no shadow falls on a creature already drawn.
- put('slagfin_shark',77,37,-.75,1.05,'walk',.5)
- put('cinder_wraith',30,46,-.3,1.05,'idle',1.2)
- put('glowfuse_creeper',2,45,-.3,1.05,'idle',.4)
- put('foxhound',35,2,-.35,1.05,'sleep',1)
- put('glowcore_golem',-40,26,-.3,1.1,'idle',.4)
- put('caldera_tortoise',45,-32,-.2,1.05,'idle',.4)
- put('foxhound',-3,-19,-.2,1.15,'idle',0)
- put('ember_gnasher',-52,-14,-.7,1.05,'run',.3)
- put('coil_hermit',-3,-60,-.55,1.05,'idle',.9)
+ put('cinderbell_jelly',42,103,-.4,1.1,'idle',1)
+ put('cinder_wraith',72,83,-.3,1.1,'idle',1.2)
+ put('glowdust_moth',1,116,-.35,1.1,'walk',.9)
+ put('slagfin_shark',110,56,-.75,1.1,'walk',.5)
+ put('glowcap_shambler',-11,74,-.4,1.1,'idle',.4)
+ put('glowfuse_creeper',19,51,-.3,1.1,'idle',.4)
+ put('ashcrest_strutter',70,17,-.7,1.1,'idle',.3)
+ put('kiln_imp',97,-4,-.2,1.1,'idle',.3)
+ put('glowcore_golem',-51,77,-.3,1.1,'idle',.4)
+ put('foxhound',35,2,-.35,1.1,'sleep',1)
+ put('blister_toad',-6,4,-.4,1.1,'idle',.6)
+ put('emberhorn_ram',-41,23,-.8,1.1,'walk',.3)
+ put('caldera_tortoise',70,-53,-.2,1.1,'idle',.4)
+ put('ember_gnasher',-86,22,-.7,1.1,'run',.3)
+ put('foxhound',-45,-26,-.2,1.1,'idle',0)
+ put('kiln_beetle',20,-62,-.5,1.1,'idle',.4)
+ put('slagclaw_crab',35,-98,-.35,1.1,'idle',.3)
+ put('coil_hermit',-32,-78,-.55,1.1,'idle',.9)
+ put('fissure_worm',-93,-51,-.75,1.1,'idle',.4)
  if(seen.size!==crew.size)throw Error('Incomplete Netherglow Wilds scene')
  bloom(im,w,h)
  return im

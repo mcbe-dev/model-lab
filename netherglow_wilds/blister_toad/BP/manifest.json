@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Blister Toad BP",
+    "description": "Netherglow Wilds • Blister Toad",
+    "uuid": "3a32e7e9-5618-4858-8d56-29e6c9906e80",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "cf6fee14-ed57-4adc-87ca-13c35ddc6032",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "77779606-b329-4b74-88b8-409cee5eb1e1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

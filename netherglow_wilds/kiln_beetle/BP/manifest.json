@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kiln Beetle BP",
+    "description": "Netherglow Wilds • Kiln Beetle",
+    "uuid": "38347cf6-3edc-420c-8e97-e3d041b4c9f9",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "44257d22-559a-41fe-80d2-ec6d974b654a",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "a6ab1cf4-30c1-4f2f-854c-51df31eda799",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

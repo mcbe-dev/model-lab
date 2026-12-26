@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:glowcap_shambler",
+      "geometry": {
+        "default": "geometry.modelling.glowcap_shambler"
+      },
+      "textures": {
+        "default": "textures/entity/glowcap_shambler",
+        "dim1": "textures/entity/glowcap_shambler_dim1",
+        "dim2": "textures/entity/glowcap_shambler_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.glowcap_shambler.idle",
+        "walk": "animation.modelling.glowcap_shambler.walk",
+        "run": "animation.modelling.glowcap_shambler.run",
+        "attack": "animation.modelling.glowcap_shambler.attack",
+        "settle": "animation.modelling.glowcap_shambler.settle",
+        "sleep": "animation.modelling.glowcap_shambler.sleep",
+        "wake": "animation.modelling.glowcap_shambler.wake",
+        "hit": "animation.modelling.glowcap_shambler.hit",
+        "death": "animation.modelling.glowcap_shambler.death",
+        "state": "controller.animation.modelling.glowcap_shambler"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.glowcap_shambler"
+      ],
+      "spawn_egg": {
+        "base_color": "#9c1524",
+        "overlay_color": "#eedcb8"
+      }
+    }
+  }
+}

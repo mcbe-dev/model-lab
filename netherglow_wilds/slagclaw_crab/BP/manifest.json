@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Slagclaw Crab BP",
+    "description": "Netherglow Wilds • Slagclaw Crab",
+    "uuid": "ce5b6593-d8e3-4f9d-8013-407172d69af4",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "c310c439-5059-4250-8c6d-fc50aa2f1bbc",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "02e2ad98-bf03-457c-8335-88e2944161a1",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

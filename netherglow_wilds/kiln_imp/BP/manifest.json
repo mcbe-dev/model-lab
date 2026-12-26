@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kiln Imp BP",
+    "description": "Netherglow Wilds • Kiln Imp",
+    "uuid": "3484f614-aa86-409b-8ac3-c14c33de10d5",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "b929a960-85f9-405f-8e10-1f9c45a0501b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "7edef2a3-254d-4546-8f2e-ea1361d50c33",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

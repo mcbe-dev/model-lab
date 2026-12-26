@@ -22,7 +22,7 @@
     "component_groups": {
       "modelling:roaming": {
         "minecraft:movement": {
-          "value": 0.22
+          "value": 0.26
         },
         "minecraft:behavior.random_stroll": {
           "priority": 7,

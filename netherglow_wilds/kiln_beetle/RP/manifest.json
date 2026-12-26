@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Kiln Beetle RP",
+    "description": "Netherglow Wilds • Kiln Beetle",
+    "uuid": "a6ab1cf4-30c1-4f2f-854c-51df31eda799",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "aa272b1b-9ab4-4179-8ed6-42d84862aec4",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

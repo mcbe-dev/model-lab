@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Emberhorn Ram BP",
+    "description": "Netherglow Wilds • Emberhorn Ram",
+    "uuid": "67f03a08-6cb0-4c3b-8127-f756970a3ca2",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "4b4a965f-e079-4ef2-8b06-83ea6bf45143",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "6d21e4b9-6210-4590-8bd2-598e9620ed01",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

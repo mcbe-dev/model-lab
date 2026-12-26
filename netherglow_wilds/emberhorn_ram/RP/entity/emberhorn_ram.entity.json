@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:emberhorn_ram",
+      "geometry": {
+        "default": "geometry.modelling.emberhorn_ram"
+      },
+      "textures": {
+        "default": "textures/entity/emberhorn_ram",
+        "dim1": "textures/entity/emberhorn_ram_dim1",
+        "dim2": "textures/entity/emberhorn_ram_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.emberhorn_ram.idle",
+        "walk": "animation.modelling.emberhorn_ram.walk",
+        "run": "animation.modelling.emberhorn_ram.run",
+        "attack": "animation.modelling.emberhorn_ram.attack",
+        "settle": "animation.modelling.emberhorn_ram.settle",
+        "sleep": "animation.modelling.emberhorn_ram.sleep",
+        "wake": "animation.modelling.emberhorn_ram.wake",
+        "hit": "animation.modelling.emberhorn_ram.hit",
+        "death": "animation.modelling.emberhorn_ram.death",
+        "state": "controller.animation.modelling.emberhorn_ram"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.emberhorn_ram"
+      ],
+      "spawn_egg": {
+        "base_color": "#7d0e1c",
+        "overlay_color": "#ff6a24"
+      }
+    }
+  }
+}

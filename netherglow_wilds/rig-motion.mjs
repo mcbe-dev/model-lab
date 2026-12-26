@@ -70,7 +70,8 @@ export function review(p,{limit=.9,joint=.8}={}){
   if(ground&&!p.rig.sinks||ground&&clip!=='death'){
    const low=list.reduce((m,b)=>b.lo[1]<m.lo[1]?b:m)
    // Halfway between two strides a leg swings through its longest line, so a blend may dip for a tick or two.
-   if(low.lo[1]<(where.endsWith('blend')?-1.4:-.45))flag(clip+'floor',-low.lo[1],where+': '+low.bone+' sinks '+(-low.lo[1]).toFixed(1)+' into the floor')
+   // A block that rolls dips deeper when it is stopped on an edge. Such a rig sets its own sag.
+   if(low.lo[1]<(where.endsWith('blend')?-(p.rig.sag??1.4):-.45))flag(clip+'floor',-low.lo[1],where+': '+low.bone+' sinks '+(-low.lo[1]).toFixed(1)+' into the floor')
   }
   return list
  }
@@ -92,7 +93,7 @@ export function review(p,{limit=.9,joint=.8}={}){
    if(off>4)flag(action+b.name+i,off,action+(i?' ends':' starts')+' with '+b.name+' '+off.toFixed(2)+' off the standing pose')
   }
   // A planted foot moves back at one speed and never strays. Its lowest corners are the contact.
-  for(const [name,{foot,knee,hip,toe}] of Object.entries(p.rig.legs??{})){
+  for(const [name,{foot,knee,hip,toe,tip}] of Object.entries(p.rig.legs??{})){
    const parts=[foot??knee??hip,...toe?[toe]:[]],down=i=>{const g=frames[i].goals?.[name];return g&&g.y<.05&&g.hang<.01&&g.free<.01},moves=[]
    for(let i=0;i<ticks;i++)if(down(i)&&down(i+1)){
     const best=lists[i].flatMap((b,k)=>parts.includes(b.bone)?b.corners.flatMap((c,n)=>c[1]<.35&&lists[i+1][k].corners[n][1]<.35?[sub(lists[i+1][k].corners[n],c)]:[]):[])
@@ -103,7 +104,8 @@ export function review(p,{limit=.9,joint=.8}={}){
    const worst=moves.reduce((m,d)=>hypot(d[1],d[3]-mid)>hypot(m[1],m[3]-mid)?d:m),off=hypot(worst[1],worst[3]-mid)
    if(loop&&off>.45)flag(action+name+'slide',off,action+' at '+(worst[0]/20).toFixed(2)+': planted '+name+' slides '+off.toFixed(2)+' per tick')
    const pace=p.rig.pace?.[action]
-   if(pace&&abs(mid*ticks-pace.distance)>pace.distance*.06)flag(action+'pace',1,action+': feet cover '+(mid*ticks).toFixed(1)+' units per cycle but its distance is '+pace.distance)
+   // A pointed leg tilts over its tip, so its corners fall behind the pace. check.mjs measures the tip itself.
+   if(pace&&!tip&&abs(mid*ticks-pace.distance)>pace.distance*.06)flag(action+'pace',1,action+': feet cover '+(mid*ticks).toFixed(1)+' units per cycle but its distance is '+pace.distance)
   }
   const short=max(...frames.map(f=>f.short??0))
   if(short>.35)flag(action+'reach',short,action+' at '+(frames.findIndex(f=>f.short===short)/20).toFixed(2)+': a limb is '+short.toFixed(1)+' too short for its mark')

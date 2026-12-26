@@ -24,7 +24,7 @@
               "settle": "q.property('modelling:resting') && q.ground_speed < 0.08"
             },
             {
-              "run": "q.ground_speed >= 2.79"
+              "run": "q.ground_speed >= 3.29"
             },
             {
               "walk": "q.ground_speed > 0.08"
@@ -48,7 +48,7 @@
               "hit": "v.hurt"
             },
             {
-              "run": "q.ground_speed >= 2.79"
+              "run": "q.ground_speed >= 3.29"
             },
             {
               "idle": "q.ground_speed < 0.03"
@@ -75,7 +75,7 @@
               "idle": "q.ground_speed < 0.03"
             },
             {
-              "walk": "q.ground_speed < 2.35"
+              "walk": "q.ground_speed < 2.77"
             }
           ]
         },

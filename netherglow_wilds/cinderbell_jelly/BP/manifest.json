@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Cinderbell Jelly BP",
+    "description": "Netherglow Wilds • Cinderbell Jelly",
+    "uuid": "697fedc0-7847-4630-8f7e-76681cd671b0",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "8d22761a-e6bf-482c-8322-9dbf5d425f47",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "71ea76d0-1b17-4211-885f-796ca50c54be",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

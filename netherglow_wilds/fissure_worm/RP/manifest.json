@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Fissure Worm RP",
+    "description": "Netherglow Wilds • Fissure Worm",
+    "uuid": "798ef441-2528-4f09-8ce4-a671d85d336d",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "b11b359f-345b-42eb-8a10-dfdbf37df6a5",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

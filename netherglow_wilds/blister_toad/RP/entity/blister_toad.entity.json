@@ -1,0 +1,47 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "modelling:blister_toad",
+      "geometry": {
+        "default": "geometry.modelling.blister_toad"
+      },
+      "textures": {
+        "default": "textures/entity/blister_toad",
+        "dim1": "textures/entity/blister_toad_dim1",
+        "dim2": "textures/entity/blister_toad_dim2"
+      },
+      "materials": {
+        "default": "entity_emissive_alpha"
+      },
+      "animations": {
+        "idle": "animation.modelling.blister_toad.idle",
+        "walk": "animation.modelling.blister_toad.walk",
+        "run": "animation.modelling.blister_toad.run",
+        "attack": "animation.modelling.blister_toad.attack",
+        "settle": "animation.modelling.blister_toad.settle",
+        "sleep": "animation.modelling.blister_toad.sleep",
+        "wake": "animation.modelling.blister_toad.wake",
+        "hit": "animation.modelling.blister_toad.hit",
+        "death": "animation.modelling.blister_toad.death",
+        "state": "controller.animation.modelling.blister_toad"
+      },
+      "scripts": {
+        "pre_animation": [
+          "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+        ],
+        "animate": [
+          "state"
+        ]
+      },
+      "render_controllers": [
+        "controller.render.modelling.blister_toad"
+      ],
+      "spawn_egg": {
+        "base_color": "#8f1236",
+        "overlay_color": "#ffb760"
+      }
+    }
+  }
+}

@@ -29,11 +29,11 @@ It bucks, the fire goes out and the box drops, rolls onto a flank and lies with 
 
 ## Animation gallery · 9 clips
 
-### All animations · 20.55 s
+### All animations · 24 s
 
 ![ember_gnasher full animation reel](previews/ember_gnasher-all.gif)
 
-idle → walk ×2 → run ×4 → attack → settle → sleep → wake → hit → death
+idle → walk → run ×2 → attack → settle → sleep → wake → hit → death
 
 The amber count includes the current pass and drops after each loop. The left timer and mint bar cover the whole segment. The right timer and violet bar track the full reel, including short blends and a final hold.
 
@@ -41,23 +41,23 @@ The amber count includes the current pass and drops after each loop. The left ti
 
 Select a clip name for the full-size GIF. Previews repeat. The labels show in-game playback. A held clip keeps its last pose until the state changes.
 
-| [Idle](previews/ember_gnasher-idle.gif) · 3.2 s · loop | [Walk](previews/ember_gnasher-walk.gif) · 1.2 s · loop |
+| [Idle](previews/ember_gnasher-idle.gif) · 5 s · loop | [Walk](previews/ember_gnasher-walk.gif) · 2.8 s · loop |
 |:---:|:---:|
 | ![ember_gnasher idle](previews/ember_gnasher-idle.gif) | ![ember_gnasher walk](previews/ember_gnasher-walk.gif) |
 
-| [Run](previews/ember_gnasher-run.gif) · 0.7 s · loop | [Attack](previews/ember_gnasher-attack.gif) · 1.2 s · hold |
+| [Run](previews/ember_gnasher-run.gif) · 1.6 s · loop | [Attack](previews/ember_gnasher-attack.gif) · 1.3 s · hold |
 |:---:|:---:|
 | ![ember_gnasher run](previews/ember_gnasher-run.gif) | ![ember_gnasher attack](previews/ember_gnasher-attack.gif) |
 
-| [Settle](previews/ember_gnasher-settle.gif) · 1.5 s · hold | [Sleep](previews/ember_gnasher-sleep.gif) · 4 s · loop |
+| [Settle](previews/ember_gnasher-settle.gif) · 1.8 s · hold | [Sleep](previews/ember_gnasher-sleep.gif) · 4 s · loop |
 |:---:|:---:|
 | ![ember_gnasher settle](previews/ember_gnasher-settle.gif) | ![ember_gnasher sleep](previews/ember_gnasher-sleep.gif) |
 
-| [Wake](previews/ember_gnasher-wake.gif) · 1.3 s · hold | [Hit](previews/ember_gnasher-hit.gif) · 0.45 s · hold |
+| [Wake](previews/ember_gnasher-wake.gif) · 1.6 s · hold | [Hit](previews/ember_gnasher-hit.gif) · 0.5 s · hold |
 |:---:|:---:|
 | ![ember_gnasher wake](previews/ember_gnasher-wake.gif) | ![ember_gnasher hit](previews/ember_gnasher-hit.gif) |
 
-[Death](previews/ember_gnasher-death.gif) · 2.2 s · hold
+[Death](previews/ember_gnasher-death.gif) · 2.3 s · hold
 
 ![ember_gnasher death](previews/ember_gnasher-death.gif)
 
@@ -73,10 +73,10 @@ Select a clip name for the full-size GIF. Previews repeat. The labels show in-ga
 
 ## Surface and silhouette
 
-| Box UV · 80 × 64 | Preview icon · 32 × 32 |
+| Box UV · 80 × 72 | Preview icon · 32 × 32 |
 |:---:|:---:|
 | ![Ember Gnasher texture](previews/ember_gnasher-texture.png) | ![Ember Gnasher icon](previews/ember_gnasher-icon.png) |
 
-The editable project contains 14 cubes. Inspect the [geometry](RP/models/entity/ember_gnasher.geo.json), [burning texture](RP/textures/entity/ember_gnasher.png), [glowing texture](RP/textures/entity/ember_gnasher_dim1.png), [ash texture](RP/textures/entity/ember_gnasher_dim2.png), [clips](RP/animations/ember_gnasher.animation.json), [controller](RP/animation_controllers/ember_gnasher.json), [behavior](BP/entities/ember_gnasher.json) and [loot](BP/loot_tables/entities/ember_gnasher.json). The separate icon is for the gallery. The spawn egg uses two colors.
+The editable project contains 16 cubes. Inspect the [geometry](RP/models/entity/ember_gnasher.geo.json), [burning texture](RP/textures/entity/ember_gnasher.png), [glowing texture](RP/textures/entity/ember_gnasher_dim1.png), [ash texture](RP/textures/entity/ember_gnasher_dim2.png), [clips](RP/animations/ember_gnasher.animation.json), [controller](RP/animation_controllers/ember_gnasher.json), [behavior](BP/entities/ember_gnasher.json) and [loot](BP/loot_tables/entities/ember_gnasher.json). The separate icon is for the gallery. The spawn egg uses two colors.
 
 Offline previews use the exported rig and textures. Glowstone, eyes, claws, embers and flames use emissive alpha. They do not illuminate nearby blocks. The small flames in the GIFs are drawn stand-ins for the vanilla particle. Minecraft import, targeting, the nap on magma, the burn and lava movement still need a live world test.

@@ -5,6 +5,7 @@ import {PNG} from 'pngjs'
 import gifenc from 'gifenc'
 import {products} from './models.mjs'
 import {levelAt} from './motion.mjs'
+import {twirl} from './rigs/kit.mjs'
 import {renderScene} from './scene.mjs'
 process.chdir(import.meta.dirname)
 const audit=process.argv.includes("--audit")
@@ -43,7 +44,7 @@ function pose(p,clip,t){
   const track=p.clips[clip]?.bones[b.name]
   return [b.name,{position:sample(track?.position,t),rotation:sample(track?.rotation,t),scale:sample(track?.scale,t,1)}]
  }))
- return result
+ return twirl(p,clip,t,result)
 }
 function enlarge(src,n){
  const im=new PNG({width:src.width*n,height:src.height*n})

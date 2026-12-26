@@ -24,7 +24,8 @@
         "wake": "animation.modelling.glowcore_golem.wake",
         "hit": "animation.modelling.glowcore_golem.hit",
         "death": "animation.modelling.glowcore_golem.death",
-        "state": "controller.animation.modelling.glowcore_golem"
+        "state": "controller.animation.modelling.glowcore_golem",
+        "spin": "animation.modelling.glowcore_golem.spin"
       },
       "particle_effects": {
         "tail_flame": "minecraft:basic_flame_particle"
@@ -32,10 +33,13 @@
       "scripts": {
         "pre_animation": [
           "v.hurt = (v.hp ?? q.health) > q.health; v.hp = q.health;",
-          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);"
+          "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / 1.2, 0, 1);",
+          "v.rate = math.lerp(v.rate ?? 0, q.property('modelling:resting') || q.property('modelling:dying') ? 0 : (q.ground_speed >= 2.53 ? 240 : (q.ground_speed > 0.08 ? 120 : 60)), math.min(1, q.delta_time * 4));",
+          "v.spin = math.mod((v.spin ?? 0) + v.rate * q.delta_time, 360);"
         ],
         "animate": [
-          "state"
+          "state",
+          "spin"
         ]
       },
       "render_controllers": [

@@ -47,8 +47,8 @@ export function renderScene(camera,products){
   place(p,clip,t,[x,0,z],factor,turn)
  }
  // From back to front, so that no shadow falls on a creature already drawn.
- put('cinder_wraith',24,40,-.3,1.1,'idle',1.2)
- put('glowcore_golem',-22,22,-.3,1.15,'idle',0)
+ put('cinder_wraith',24,32,-.3,1.05,'idle',1.2)
+ put('glowcore_golem',-22,22,-.3,1.1,'idle',.4)
  put('foxhound',35,2,-.35,1.05,'sleep',1)
  put('foxhound',-3,-19,-.2,1.15,'idle',0)
  put('ember_gnasher',-46,-10,-.7,1.05,'run',.3)

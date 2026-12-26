@@ -38,7 +38,7 @@ function culling(p){
  for(const action of p.actions)for(const pose of bake(p,action)){
   const mats=boneMatrices(p.bones,pose)
   for(const {name,cubes} of p.bones)for(const cube of cubes)for(const [x,y,z] of corners(cube,mul(mats[name],cubeMatrix(cube)))){
-   side=Math.max(side,Math.abs(x),Math.abs(z));low=Math.min(low,y);high=Math.max(high,y)
+   side=Math.max(side,...p.rig.spin?[Math.hypot(x,z)]:[Math.abs(x),Math.abs(z)]);low=Math.min(low,y);high=Math.max(high,y)
   }
  }
  return {width:2*Math.ceil(side/16+.5),height:Math.ceil((high-low)/16+1),middle:Math.round((high+low)/16)/2}
@@ -124,6 +124,16 @@ for(const p of products){
    "v.dim = math.clamp((v.dim ?? 0) + (q.property('modelling:resting') || q.property('modelling:dying') ? 1 : -1) * q.delta_time / "+fade+", 0, 1);"],animate:['state']},render_controllers:[rc],
   spawn_egg:{base_color:p.color,overlay_color:p.rig.overlay}
  }}}
+ if(p.rig.spin){
+  // Parts on an endless turn run beside the clips. Their speed eases between resting, idling and hunting.
+  const {bones:turning,rate}=p.rig.spin,client=files['RP/entity/'+id+'.entity.json']['minecraft:client_entity'].description,name='animation.modelling.'+id+'.spin'
+  files['RP/animations/'+id+'.spin.animation.json']={format_version:'1.8.0',animations:{[name]:{loop:true,bones:Object.fromEntries(Object.entries(turning).map(([bone,k])=>[bone,{rotation:[0,'v.spin * '+k+'.0',0]}]))}}}
+  client.animations.spin=name
+  client.scripts.animate.push('spin')
+  client.scripts.pre_animation.push(
+   "v.rate = math.lerp(v.rate ?? 0, q.property('modelling:resting') || q.property('modelling:dying') ? 0 : (q.ground_speed >= "+trot+' ? '+rate.run+' : (q.ground_speed > 0.08 ? '+rate.walk+' : '+rate.idle+')), math.min(1, q.delta_time * 4));',
+   'v.spin = math.mod((v.spin ?? 0) + v.rate * q.delta_time, 360);')
+ }
  const strike=clips['animation.modelling.'+id+'.attack'].animation_length
  const {health,damage,burn,speed,reach}=p.combat
  // The pack hunts together. Members never turn on each other.

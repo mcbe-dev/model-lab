@@ -37,6 +37,7 @@ Keep about two thirds of the body dark. The glow loses its effect when it covers
 - Eyes are two or three texels, white inside and amber outside, under a charcoal mask that runs around the corner.
 - Exaggerate one burning feature. The Foxhound has its tail, as thick as a leg and a half.
 - Animals stand wide and low, with the head forward. Pieces may hover, but each keeps its own beat. Name them in `adrift`, and give a floating creature its `hover` height and an empty `pace`.
+- Floating creatures never step. A ghost moves in one slow, shallow wave that runs from joint to joint. Parts that circle forever go into `spin`, which runs beside the clips on `v.spin`, so a change of clip never winds them back.
 
 ## Add a creature
 

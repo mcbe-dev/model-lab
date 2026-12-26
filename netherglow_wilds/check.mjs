@@ -47,7 +47,7 @@ async function jointed(p,{clips,client,bb,bp,roam}){
   assert(!clip.bones.root,id+' '+key+' must not move the simulation root')
   // The review below reads the posed rig, so the saved keys have to show the same motion.
   frames[key].forEach((pose,i)=>{
-   const [saved,meant]=[pose,ready.pose(key,i/20)].map(q=>boneMatrices(bones,q))
+   const [saved,meant]=[pose,ready.still(key,i/20)].map(q=>boneMatrices(bones,q))
    for(const {name,cubes} of bones)for(const cube of cubes){
     const [a,b]=[saved,meant].map(m=>corners(cube,mul(m[name],cubeMatrix(cube))))
     a.forEach((v,k)=>assert(Math.hypot(...v.map((x,j)=>x-b[k][j]))<.3,id+' '+key+' @ '+i/20+' '+name+' drifts from the reviewed pose'))
@@ -86,6 +86,13 @@ async function jointed(p,{clips,client,bb,bp,roam}){
  }
  assert.equal(roam['minecraft:behavior.delayed_attack'].hit_delay_pct,p.strike)
  assert.equal(bp.component_groups['modelling:fading']['minecraft:timer'].time,clips.death.animation_length+.5)
+ // Endless turns live in a clip of their own, and every loop of the preview covers a quarter turn or a multiple.
+ if(p.rig.spin){
+  const [turn]=Object.values(read(id+'/RP/animations/'+id+'.spin.animation.json').animations)
+  assert.deepEqual(Object.keys(turn.bones),Object.keys(p.rig.spin.bones))
+  assert(client.scripts.animate.includes('spin'))
+  for(const [key,rate] of Object.entries(p.rig.spin.rate))assert.equal(rate*p.lengths[key]%90,0)
+ }
  // The mane fades through every sheet and a flame that never goes out burns in every clip.
  if(p.rig.fires?.length)for(const clip of Object.values(clips))assert(Object.keys(clip.particle_effects).length>0)
  assert.equal(Object.keys(client.textures).length,levels.length)
@@ -178,7 +185,7 @@ for(const {id} of products){
  const clips=read(id+'/RP/animations/'+id+'.animation.json').animations
  // Hostile behavior: the delayed attack lasts exactly as long as the attack clip and targets players only.
  const p=products.find(q=>q.id===id),roam=bp.component_groups['modelling:roaming']
- await jointed(p,{clips:Object.fromEntries(Object.entries(client.animations).filter(([k])=>k!=='state').map(([k,name])=>[k,clips[name]])),client,bb,bp,roam})
+ await jointed(p,{clips:Object.fromEntries(Object.entries(client.animations).filter(([k])=>k!=='state'&&k!=='spin').map(([k,name])=>[k,clips[name]])),client,bb,bp,roam})
  const strike=roam['minecraft:behavior.delayed_attack']
  assert.equal(strike.attack_duration,clips[client.animations.attack].animation_length)
  assert(strike.hit_delay_pct>.3&&strike.hit_delay_pct<.6)

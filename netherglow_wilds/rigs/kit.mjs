@@ -128,7 +128,9 @@ export function rig(def){
   rig:def,paints:def.paints,notes:def.notes,strike:def.strike,
   actions:Object.keys(lengths)}
  p.lengths=Object.fromEntries(p.actions.map(a=>[a,def.lengths?.[a]??lengths[a]]))
- p.pose=(action,t)=>{const list=bake(p,action);return list[clamp(round(t*20),0,list.length-1)]}
+ p.pose=(action,t)=>{const list=bake(p,action),i=clamp(round(t*20),0,list.length-1);return twirl(p,action,i/20,list[i])}
+ // The same without the endless turns, as the exported clips hold it.
+ p.still=(action,t)=>{const list=bake(p,action);return list[clamp(round(t*20),0,list.length-1)]}
  return p
 }
 // World matrix of a bone in one pose, without the rest of the rig.
@@ -370,6 +372,19 @@ function guard(p,frames){
   const low=lowest(p,f.bones)
   if(low<0){const b=f.bones.body??={position:[0,0,0],rotation:[0,0,0]};b.position=add(b.position,[0,-low,0])}
  }
+}
+// Degrees that a part on its own endless turn has covered at time t of a looping clip. In game v.spin drives
+// these parts, so the clips leave the turn out and a change of clip never winds it back.
+export const spun=(p,action,t)=>(p.rig?.spin?.rate[action]??0)*t
+export function twirl(p,action,t,pose){
+ const turn=spun(p,action,t)
+ if(!turn)return pose
+ const out=Object.defineProperties({...pose},Object.getOwnPropertyDescriptors(pose))
+ for(const [name,k] of Object.entries(p.rig.spin.bones)){
+  const own=pose[name]??{position:[0,0,0],rotation:[0,0,0]},[x,y,z]=own.rotation
+  out[name]={...own,rotation:[x,y+turn*k,z]}
+ }
+ return out
 }
 const cache=new WeakMap()
 // Every pose of a clip, one per tick. Loose parts are solved at a finer step.

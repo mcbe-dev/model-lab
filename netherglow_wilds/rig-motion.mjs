@@ -115,7 +115,7 @@ export function review(p,{limit=.9,joint=.8}={}){
  }
  // Halfway poses of every transition the controller can take.
  for(const a of ['idle','walk','run'])for(const b of p.actions.filter(x=>x!==a&&!(lying.includes(x)&&(x!=='settle'||a!=='idle'))))for(const f of [0,.25,.5,.75])for(const g of isLoop(b)?[0,.5]:[0]){
-  const from=full(bones,p.pose(a,p.lengths[a]*f)),to=full(bones,p.pose(b,p.lengths[b]*g+(g?0:.05)))
+  const from=full(bones,p.still(a,p.lengths[a]*f)),to=full(bones,p.still(b,p.lengths[b]*g+(g?0:.05)))
   for(const u of [.35,.7])look(blend(from,to,u),a+'>'+b+' blend')
  }
  // The three resting clips have to meet in one lying pose.

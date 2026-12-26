@@ -1,6 +1,6 @@
-// The Cinder Wraith: a hollow cube of netherrack with a face of dark pits, drifting on two thick limbs that turn
-// into fire and fray before they reach the ground. The cracks on top glow with what is left inside.
-import {sides,side,wave,smooth,hold,beat,ring} from './kit.mjs'
+// The Cinder Wraith: a ghost with a netherrack cube for a head. A narrow trunk hangs below it, turns into fire and
+// frays to nothing above the ground, with a burning arm on each side. The cracks on top glow with what is left inside.
+import {sides,side,key,wave,smooth,hold,beat,ring} from './kit.mjs'
 import {colors,tone,hide,char,crust,map,blaze} from './paints.mjs'
 import {mane} from '../paint.mjs'
 const {sin,cos,PI}=Math
@@ -41,133 +41,146 @@ const crown=[
  '...a.oe....',
  '...e..o....',
  '...........']
-// Loose sparks around the ragged ends.
-const sparks=[[6.8,3.6,-3.4],[2.4,2.6,-6],[4.6,3,.8],[-6.8,4.4,-1.6],[-2.4,3.2,-6],[-4.8,2.4,.8]],loose=sparks.map((_,i)=>'spark_'+i)
+// Loose sparks below the ragged hem.
+const sparks=[[3.4,1.6,-1.6],[-2.6,.6,1.4],[.6,-.4,-2.4],[-4.4,3,-.6],[2,.2,2.2]],loose=sparks.map((_,i)=>'spark_'+i)
 const skin=crust(hide({base:2.5,seed:6}),char({base:3.4,seed:3}),()=>.2,7)
 export default {
- id:'cinder_wraith',color:'#5a0a1f',overlay:'#ff8f3c',size:{width:.95,height:1.5},view:{span:48,center:12,yaw:.6,pitch:.32},
- story:'When a netherrack ridge burns through, the last block sometimes gets up and leaves. Its limbs are nothing but fire below the elbow. It pats the ground as it drifts, looking for something solid to stand on.',
- words:{hit:'slap',fade:'The limbs and the cracks on its crown fade'},
- strike:.5,lengths:{idle:3.6,walk:1.4,run:.8,attack:1.4,settle:1.6,sleep:4,wake:1.5,hit:.5,death:2.4},
+ id:'cinder_wraith',color:'#5a0a1f',overlay:'#ff8f3c',size:{width:.95,height:2},view:{span:60,center:16,yaw:.6,pitch:.32},
+ story:'When a netherrack ridge burns through, what lived inside it sometimes gets up and leaves. A scorched head and two arms are all that is solid. The rest is a trail of fire that never touches the ground.',
+ words:{hit:'claw swipe',fade:'The trunk, the arms and the cracks on its crown fade'},
+ strike:.5,lengths:{idle:5,walk:2.6,run:1.4,attack:1.5,settle:1.9,sleep:4,wake:1.8,hit:.55,death:2.6},
  notes:{
-  attack:'It leans back, throws both limbs over its head and slaps them together on the ground in front.',
-  settle:'It sinks until the cube sits on the ground, spreads the limbs to both sides and lets them burn down.',
-  sleep:'It could be any block of netherrack with two scorched marks beside it. It swells a little with each breath.',
-  wake:'The cracks light up, the limbs push the cube off the ground and it shakes off the ash.',
-  death:'The fire runs out of the limbs, the cube falls, rocks on an edge and comes to rest on its face.'},
+  attack:'It rears back with both arms over its head, then swoops forward and rakes them down.',
+  settle:'It glides down until the head rests on the ground, the trunk trails out behind it and the fire burns down.',
+  sleep:'The head lies on the ground like a scorched block. It swells a little with each breath.',
+  wake:'The cracks light up, the head lifts and the trunk gathers below it again.',
+  death:'It arches back, the fire runs out and the head drops, rolls onto its cheek and drags the rest down with it.'},
  paints:{
   head:map(f=>f.side===5&&f.edge>1?tone(mane(),1+f.noise(3,2)*3):skin(f),{front:face,side:cheek,top:crown}),
-  upper:blaze(skin,{axis:'y',root:18,from:5,to:22,seed:3}),
-  lower:blaze(skin,{axis:'y',root:18,from:2,to:18.4,seed:3,fray:5}),
+  trunk:blaze(skin,{axis:'y',root:22,from:3,to:22,seed:3,fray:6}),
+  // The arms burn as well, but keep a solid end with patches of hide left in the fire.
+  arm:f=>{const n=f.wall?f.j:f.side===4?0:12,hole=f.noise(12,2);return n>4&&hole>.83?tone(colors.flank,1.5+f.noise(3,1)*1.5):blaze(skin,{axis:'y',root:21,from:4,to:19.5,seed:9,fray:0})(f)},
   core:f=>tone(mane(),4.3+f.noise(6,1)*1.5-(f.wall?0:.6)),
   spark:f=>mane()[4]
  },
- ragged:['upper','lower'],
+ ragged:['trunk'],
  build(part){
-  const body=part('body','root',[0,19.5,0])
-  part('head','body',[0,18,0])(0,14,0,11,11,11,'head')
-  for(const s of sides){
-   const n=side(s),x=s*3.6
-   const arm=part('arm_'+n,'body',[x,16,-2.6])
-   arm(x,8.75,-2.6,5,9,5,'upper')
-   arm(x,7.5,-2.6,3,8,3,'core')
-   const hand=part('hand_'+n,'arm_'+n,[x,9.5,-2.6])
-   hand(x,.5,-2.6,5,9,5,'lower',{inflate:-.25})
-   hand(x,4,-2.6,3,5,3,'core')
-   hand.locator('fire_'+n,[x,1.5,-2.6])
-  }
-  sparks.forEach(([x,y,z],i)=>part('spark_'+i,'hand_'+side(Math.sign(x)),[x,y,z])(x,y-.5,z,1,i%2?2:1,1,'spark'))
+  const body=part('body','root',[0,20,0])
+  part('head','body',[0,21,0])(0,21,0,11,11,11,'head')
+  const chest=part('chest','body',[0,21,0])
+  chest(0,14.5,0,8,8,5,'trunk')
+  const waist=part('waist','chest',[0,15,0])
+  waist(0,8,0,8,7,5,'trunk',{inflate:-.2})
+  waist(0,7,0,5,9,2,'core')
+  const hem=part('hem','waist',[0,8.5,0])
+  hem(0,1.5,0,8,7,5,'trunk',{inflate:-.4})
+  hem(0,4,0,4,4,1,'core')
+  hem.locator('tail_fire',[0,3,0])
+  sparks.forEach(([x,y,z],i)=>part('spark_'+i,'hem',[x,y+2.5,z])(x,y+2,z,1,i%2?1:2,1,'spark'))
+  for(const s of sides)part('arm_'+side(s),'body',[s*5.6,19.6,0])(s*6.8,9,0,5,12,5,'arm')
  },
- hover:.6,fires:['fire_left','fire_right'],adrift:loose,drops:loose,
- follow:[{bone:['hand_left','hand_right'],hz:2.6,damp:.4,limit:20}],
- pace:{},touch:[['spark','hand'],['spark','arm'],['head','arm'],['arm','hand']].concat([['arm','arm'],['hand','hand'],['hand','head'],['arm','hand'],['spark','head']].flatMap(([a,b])=>['attack','death','hit'].map(c=>[a,b,c]))),
+ hover:.6,fires:['tail_fire'],adrift:loose,drops:loose,
+ follow:[{bone:['arm_left','arm_right'],hz:1.5,damp:.6,limit:16,gain:.6}],
+ pace:{},touch:[['spark','hem'],['spark','waist'],['head','arm'],['head','chest'],['arm','chest'],['chest','waist'],['waist','hem']].concat([['arm','waist'],['arm','hem'],['arm','arm'],['head','waist'],['spark','head'],['spark','arm']].flatMap(([a,b])=>['attack','settle','sleep','wake','hit','death'].map(c=>[a,b,c]))),
  pose(q){motion[q.action](q)}
 }
-const limbs=['arm_left','arm_right']
-const arms=(q,f)=>{for(const s of sides)f(s,'arm_'+side(s),'hand_'+side(s))}
-// The limbs stand out to the sides and forward, as in the concept.
-function stance(q,k=1){arms(q,(s,a,h)=>{q.turn(a,-14*k,s*10*k,-s*19*k);q.turn(h,-3*k,0,s*7*k)})}
-function drift(q,k=1){sparks.forEach((_,i)=>{const c=1+i%2,p=i*.31;q.move('spark_'+i,.5*wave(q.u,p+.2,c)*k,.8*wave(q.u,p,c)*k,.5*wave(q.u,p+.4,c)*k)})}
-// The cube sits on the ground with the limbs laid out to both sides.
-// open spreads the limbs ahead of the drop.
-function lie(q,k,open=k){
- q.move('body',0,-14*k,0)
- k=open
- arms(q,(s,a,h)=>{q.move(a,s*1.2*k,.4*k,0);q.turn(a,0,0,-s*88*k);q.turn(h,0,0,-s*2*k)})
- sparks.forEach(([x,y,z],i)=>{q.move('spark_'+i,-(x-Math.sign(x)*3.6)*.8*k,(5-y)*.8*k,(-2.6-z)*.8*k)})
+const trunk=['chest','waist','hem']
+const arms=(q,f)=>{for(const s of sides)f(s,'arm_'+side(s))}
+// The arms stand off the trunk. The trunk trails back a little, more toward the hem.
+function stance(q,k=1){
+ arms(q,(s,a)=>q.turn(a,-10*k,0,-s*20*k))
+ trunk.forEach((b,i)=>q.turn(b,[4,5,7][i]*k))
+}
+// A slow wave runs down the trunk, one joint after the other. It starts from rest at time 0.
+const flow=(q,pitch,sway=pitch*.6,cycles=1)=>trunk.forEach((b,i)=>{
+ const w=p=>wave(q.u,p-.13*i,cycles)-(q.action==='idle'?wave(0,p-.13*i):0)
+ q.turn(b,pitch*(1+.35*i)*w(0),0,sway*(1+.35*i)*w(.25))
+})
+function drift(q,k=1){sparks.forEach((_,i)=>{const p=i*.31;q.move('spark_'+i,.6*wave(q.u,p+.2)*k,.9*wave(q.u,p)*k,.6*wave(q.u,p+.4)*k)})}
+// The head on the ground, the trunk laid out behind it, the arms to both sides.
+function lie(q,k,trail=k){
+ q.move('body',0,-21*k,0)
+ trunk.forEach((b,i)=>q.turn(b,[89,0,0][i]*trail))
+ q.move('chest',0,2.5*trail,1.5*trail)
+ arms(q,(s,a)=>{q.turn(a,0,s*18*trail,-s*88*trail);q.move(a,-s*.6*trail,3.7*trail,-2*trail)})
+ sparks.forEach(([x,y,z],i)=>q.move('spark_'+i,-x*.5*k,(5-y)*k,-z*.6*k))
 }
 const motion={
  idle(q){
-  const u=q.u,c=1-cos(2*PI*u)
-  stance(q);drift(q)
-  q.move('body',0,.45*c,0)
-  q.turn('head',1.5*wave(u),-9*hold(q.t,.9,1.3,1.9,2.4)+9*hold(q.t,2.1,2.6,3,3.5),2.5*wave(u))
-  arms(q,(s,a,h)=>{q.turn(a,3*wave(u),0,-s*2.5*c);q.turn(h,4*wave(u,0),0,s*2*c)})
+  const u=q.u
+  stance(q);drift(q);flow(q,4,2.5)
+  q.move('body',0,.55*(1-cos(4*PI*u)),0)
+  q.turn('head',1.5*wave(u,0,2),-10*hold(q.t,1,1.7,2.3,3)+8*hold(q.t,2.7,3.4,3.9,4.6),2.5*wave(u))
+  arms(q,(s,a)=>q.turn(a,4*wave(u,0,2),0,-s*2*(1-cos(4*PI*u))))
  },
  walk(q){
   const u=q.u
-  stance(q);drift(q)
-  // Limb after limb reaches out and paddles back.
-  q.move('body',.9*wave(u,.05),1.1+.7*wave(u,.1,2),0)
-  q.turn('body',4,3*wave(u),4*wave(u,.05))
-  q.turn('head',-2+1.5*wave(u,.2,2),-3*wave(u),-3*wave(u,.05))
-  arms(q,(s,a,h)=>{const p=s>0?0:.5;q.turn(a,-24*wave(u,p));q.turn(h,-8+16*wave(u,p-.22),0,0)})
+  stance(q);drift(q);flow(q,5,3.5)
+  // It glides: the head leads, the trunk and arms are drawn along.
+  q.move('body',1*wave(u),1+.7*wave(u,.1,2),0)
+  q.turn('body',9,2.5*wave(u,.1),3*wave(u,-.05))
+  q.turn('head',-7+1.5*wave(u,.2,2),-2*wave(u),-3*wave(u,-.1))
+  trunk.forEach(b=>q.turn(b,5))
+  arms(q,(s,a)=>q.turn(a,14+5*wave(u,s>0?0:.2),0,-s*3*wave(u,.3,2)))
  },
  run(q){
-  const u=q.u,p=wave(u)
-  stance(q);drift(q,1.3)
-  // Both limbs push together like the stroke of a squid.
-  q.move('body',0,2.3+1.1*wave(u,-.18),0)
-  q.turn('body',12+3*wave(u,.1))
-  q.turn('head',-7-2*wave(u,.1))
-  arms(q,(s,a,h)=>{q.turn(a,14+17*p,0,-s*(4+9*wave(u,.25)));q.turn(h,12+14*wave(u,-.2))})
+  const u=q.u
+  stance(q);drift(q,1.2);flow(q,5,2)
+  // Stretched out in the wind of its own flight, arms reaching ahead.
+  q.move('body',0,3+.7*wave(u),0)
+  q.turn('body',24+1.5*wave(u,.2),0,2.5*wave(u,.1))
+  q.turn('head',-19-1.5*wave(u,.2),0,-1.5*wave(u))
+  trunk.forEach((b,i)=>q.turn(b,8+3*i))
+  arms(q,(s,a)=>q.turn(a,-62+6*wave(u,s>0?.1:.35),0,s*8))
  },
  attack(q){
-  const t=q.t,S=q.strike,up=q.key([[0,0],[.38,1],[.44,1],[S,0]]),down=q.key([[0,0],[.44,0],[S,1],[.9,1],[1.4,0]]),shock=ring(t,S,4,7)
-  stance(q,1-.6*down);drift(q)
-  q.move('body',0,2.4*up-1.2*down+.7*shock,2.5*up-2*down)
-  q.turn('body',-14*up+9*down+1.5*shock)
-  q.turn('head',-8*up+9*down)
-  arms(q,(s,a,h)=>{q.turn(a,-98*up-44*down,0,s*(9*up+4*down));q.turn(h,-24*up+10*down)})
-  q.clear(limbs)
+  const t=q.t,S=q.strike,up=q.key([[0,0],[.42,1],[.5,1],[S,0]]),down=q.key([[0,0],[.5,0],[S,1],[.92,1],[1.5,0]])
+  stance(q);drift(q)
+  q.move('body',0,2.4*up-.4*down,3*up-5.5*down)
+  q.turn('body',-14*up+20*down)
+  q.turn('head',-5*up-6*down)
+  // The trunk whips after the body.
+  trunk.forEach((b,i)=>q.turn(b,key(t-.06*i,[[0,0],[.42,-7],[.5,-7],[S,8],[.92,10],[1.38,0]])))
+  arms(q,(s,a)=>q.turn(a,-128*up-52*down,0,s*(4*up+12*down)))
  },
  settle(q){
-  const t=q.t,k=q.key([[0,0],[.25,-.05],[1.15,1],[1.6,1]])
-  stance(q,1-smooth(t/.9));lie(q,k,smooth((t-.1)/.8));drift(q,1-smooth(t/.8))
-  q.turn('head',4*hold(t,.1,.4,.5,.85),7*sin(2*PI*1.4*t)*hold(t,.1,.3,.6,.9),0)
-  q.move('body',0,.4*beat(t,1.27,.12),0)
-  q.clear(limbs)
+  const t=q.t,k=q.key([[0,0],[.2,-.03],[1.45,1],[1.9,1]]),trail=smooth((t-.2)/1.1)
+  stance(q,1-smooth(t/1.2));lie(q,k,trail);drift(q,1-smooth(t/.9))
+  q.turn('head',5*hold(t,.1,.5,.8,1.4),6*wave(q.u,0,1.5)*hold(t,.1,.4,.7,1.2))
+  q.clear(['body'])
  },
  sleep(q){
-  const b=(1-cos(2*PI*2*q.u))/2
-  lie(q,1)
+  const b=(1-cos(4*PI*q.u))/2
+  lie(q,1,1)
   q.move('head',0,.9*b,0)
-  arms(q,(s,a)=>q.turn(a,0,0,-s*1*b))
+  q.turn('waist',0,2*wave(q.u))
+  q.turn('hem',0,3*wave(q.u,-.15)-3*wave(0,-.15))
  },
  wake(q){
-  const t=q.t,k=q.key([[0,1],[.3,1.0],[.95,-.06],[1.5,0]]),shake=sin(2*PI*4*(t-.85))*hold(t,.85,.95,1.05,1.35)
-  stance(q,smooth((t-.4)/.7));lie(q,k,q.key([[0,1],[.45,1],[1.15,0]]));drift(q,smooth((t-.5)/.9))
-  q.turn('head',-7*beat(t,.7,.4),11*shake,4*shake)
-  q.clear(limbs)
+  const t=q.t,k=q.key([[0,1],[.35,1],[1.3,-.05],[1.8,0]]),trail=1-smooth((t-.45)/1),shake=sin(2*PI*2.5*(t-1))*hold(t,1,1.15,1.25,1.65)
+  stance(q,smooth((t-.5)/1));lie(q,k,trail);drift(q,smooth((t-.7)/1))
+  q.turn('head',-8*beat(t,.75,.45),10*shake,3*shake)
+  q.clear(['body'])
  },
  hit(q){
-  const k=q.key([[0,0],[.08,1,'out'],[.18,.8],[.5,0]])
+  const k=q.key([[0,0],[.1,1,'out'],[.2,.8],[.55,0]])
   stance(q);drift(q)
   q.move('body',0,.7*k,2.6*k)
-  q.turn('body',-10*k,0,-5*k)
-  q.turn('head',-6*k,10*k,-5*k)
-  arms(q,(s,a,h)=>{q.turn(a,-26*k,0,-s*18*k);q.turn(h,-18*k)})
+  q.turn('body',-12*k,0,-5*k)
+  q.turn('head',-6*k,12*k,-5*k)
+  trunk.forEach((b,i)=>q.turn(b,-6*key(q.t-.04*i,[[0,0],[.12,1],[.2,.8],[.45,0]])))
+  arms(q,(s,a)=>q.turn(a,-24*k,0,-s*20*k))
  },
  death(q){
-  const t=q.t,jolt=q.key([[0,0],[.14,1,'out'],[.45,0]]),fall=q.key([[0,0],[.35,0],[.75,1,'in']]),tip=q.key([[0,0],[.75,0],[.95,.12],[1.35,1,'in']]),knock=ring(t,1.35,2.6,7)
-  q.still=smooth((t-.9)/.3)
-  stance(q,1-fall);drift(q,1-smooth(t/.5))
-  q.move('body',0,1.2*jolt,1.5*jolt)
-  q.turn('body',-9*jolt+(90*tip-4*Math.abs(knock)))
-  q.turn('head',-5*jolt,8*jolt)
-  // The limbs go limp beside the cube and stay flat on the ground while it tips.
-  arms(q,(s,a,h)=>{q.move(a,s*1.6*fall,1*fall-1.4*tip,0);q.turn(a,-20*jolt,0,-s*88*fall);q.turn(h,-14*jolt)})
-  sparks.forEach(([x,y,z],i)=>{const k=smooth((t-.4-i*.06)/.6);q.move('spark_'+i,-(x-Math.sign(x)*3.6)*.8*k,(5-y)*.8*k,(-2.6-z)*.8*k)})
-  q.rest(['head','arm_left','arm_right','hand_left','hand_right'],fall)
+  const t=q.t,arch=q.key([[0,0],[.25,1,'out'],[.6,.7],[.9,0]]),fall=q.key([[0,0],[.5,0],[1.05,1,'in']]),roll=q.key([[0,0],[1,0],[1.6,1]]),knock=ring(t,1.05,3,7)
+  q.still=smooth((t-1)/.3)
+  stance(q,1-smooth((t-.4)/.6));lie(q,0,smooth((t-.45)/.6));drift(q,1-smooth(t/.6))
+  q.move('body',0,2*arch,1.5*arch)
+  q.turn('body',-16*arch)
+  q.turn('head',-10*arch,6*arch,-90*roll+3*knock)
+  q.move('head',5.5*roll,5.5*roll,-1.5*roll)
+  arms(q,(s,a)=>q.turn(a,-30*arch))
+  sparks.forEach(([x,y,z],i)=>{const k=smooth((t-.4-i*.06)/.6);q.move('spark_'+i,-x*.5*k,(5-y)*k,-z*.6*k)})
+  q.rest(['head','chest','waist','hem','arm_left','arm_right'],fall)
  }
 }

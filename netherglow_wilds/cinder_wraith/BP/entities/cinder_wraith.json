@@ -70,7 +70,7 @@
           "random_stop_interval": 0,
           "reach_multiplier": 1.8,
           "speed_multiplier": 1.35,
-          "attack_duration": 1.4,
+          "attack_duration": 1.5,
           "hit_delay_pct": 0.5,
           "on_attack": {
             "event": "modelling:bite",
@@ -123,7 +123,7 @@
       },
       "modelling:fading": {
         "minecraft:timer": {
-          "time": 2.9,
+          "time": 3.1,
           "looping": false,
           "time_down_event": {
             "event": "modelling:remove",
@@ -160,7 +160,7 @@
       },
       "minecraft:collision_box": {
         "width": 0.95,
-        "height": 1.5
+        "height": 2
       },
       "minecraft:fire_immune": true,
       "minecraft:attack": {

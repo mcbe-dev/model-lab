@@ -32,7 +32,7 @@ if(!check){
 for(const {id,dir,owner,model} of targets){
  const {GifReader}=createRequire(path.resolve(owner,'package.json'))('omggif')
  const clips={}
- for(const name of fs.readdirSync(dir+'/RP/animations').filter(f=>f.endsWith('.json'))){
+ for(const name of fs.readdirSync(dir+'/RP/animations').filter(f=>f.endsWith('.json')&&!f.endsWith('.spin.animation.json'))){
   Object.assign(clips,JSON.parse(fs.readFileSync(dir+'/RP/animations/'+name)).animations)
  }
  assert.deepEqual(Object.keys(clips).sort(),model.animations.map(a=>a.name).sort())
